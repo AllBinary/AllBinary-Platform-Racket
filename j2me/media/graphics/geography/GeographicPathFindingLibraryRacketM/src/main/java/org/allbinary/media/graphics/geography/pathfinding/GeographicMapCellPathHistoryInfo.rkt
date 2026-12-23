@@ -22,6 +22,7 @@
 (define GeographicMapCellPathHistoryInfo%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.graphics.geography.pathfinding.GeographicMapCellPathHistoryInfo")
     (field [f_previousGeographicMapCellPosition JR.null])
     (field [f_previousOnPathGeographicMapCellPosition JR.null])
     (field [f_nextUnvisitedOnPathGeographicMapCellPosition JR.null])
@@ -30,44 +31,45 @@
     (define/public (jm_getPreviousGeographicMapCellPosition_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_previousGeographicMapCellPosition this)))))
+        (jreturn (JR.get-field f_previousGeographicMapCellPosition this)))))
     (define/public (jm_setPreviousGeographicMapCellPosition_1 _previousGeographicMapCellPosition)
     (let ()
       (let/ec jreturn
-        (set-field! f_previousGeographicMapCellPosition this _previousGeographicMapCellPosition))))
+        (JR.set-field! f_previousGeographicMapCellPosition this _previousGeographicMapCellPosition))))
     (define/public (jm_getPreviousOnPathGeographicMapCellPosition_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_previousOnPathGeographicMapCellPosition this)))))
+        (jreturn (JR.get-field f_previousOnPathGeographicMapCellPosition this)))))
     (define/public (jm_setPreviousOnPathGeographicMapCellPosition_1 _previousOnPathGeographicMapCellPosition)
     (let ()
       (let/ec jreturn
-        (set-field! f_previousOnPathGeographicMapCellPosition this _previousOnPathGeographicMapCellPosition))))
+        (JR.set-field! f_previousOnPathGeographicMapCellPosition this _previousOnPathGeographicMapCellPosition))))
     (define/public (jm_getNextUnvisitedOnPathGeographicMapCellPosition_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_nextUnvisitedOnPathGeographicMapCellPosition this)))))
+        (jreturn (JR.get-field f_nextUnvisitedOnPathGeographicMapCellPosition this)))))
     (define/public (jm_setNextUnvisitedOnPathGeographicMapCellPosition_1 _nextUnvisitedOnPathGeographicMapCellPosition)
     (let ()
       (let/ec jreturn
-        (set-field! f_nextUnvisitedOnPathGeographicMapCellPosition this _nextUnvisitedOnPathGeographicMapCellPosition))))
+        (JR.set-field! f_nextUnvisitedOnPathGeographicMapCellPosition this _nextUnvisitedOnPathGeographicMapCellPosition))))
     (define/public (jm_getNextOnPathGeographicMapCellPosition_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_nextOnPathGeographicMapCellPosition this)))))
+        (jreturn (JR.get-field f_nextOnPathGeographicMapCellPosition this)))))
     (define/public (jm_setNextOnPathGeographicMapCellPosition_1 _nextOnPathGeographicMapCellPosition)
     (let ()
       (let/ec jreturn
-        (set-field! f_nextOnPathGeographicMapCellPosition this _nextOnPathGeographicMapCellPosition))))
+        (JR.set-field! f_nextOnPathGeographicMapCellPosition this _nextOnPathGeographicMapCellPosition))))
     (define/public (jm_getNextChosenOnPathGeographicMapCellPosition_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_nextChosenOnPathGeographicMapCellPosition this)))))
+        (jreturn (JR.get-field f_nextChosenOnPathGeographicMapCellPosition this)))))
     (define/public (jm_setNextChosenOnPathGeographicMapCellPosition_1 _nextChosenOnPathGeographicMapCellPosition)
     (let ()
       (let/ec jreturn
-        (set-field! f_nextChosenOnPathGeographicMapCellPosition this _nextChosenOnPathGeographicMapCellPosition))))))
+        (JR.set-field! f_nextChosenOnPathGeographicMapCellPosition this _nextChosenOnPathGeographicMapCellPosition))))))
 (define (GeographicMapCellPathHistoryInfo.jclassValue) GeographicMapCellPathHistoryInfo%)
+(JR.registerType "GeographicMapCellPathHistoryInfo" GeographicMapCellPathHistoryInfo%)
 
 (define (GeographicMapCellPathHistoryInfo.jinit_0 this)
     (set-field! f_previousGeographicMapCellPosition this (SimpleGeographicMapCellPositionFactory.jstatic_NULL_GEOGRAPHIC_MAP_CELL_POSITION))

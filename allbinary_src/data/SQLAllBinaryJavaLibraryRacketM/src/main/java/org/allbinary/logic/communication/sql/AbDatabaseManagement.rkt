@@ -1,146 +1,159 @@
--- 
--- To change this license header, choose License Headers in Project Properties. 
--- To change this template file, choose Tools | Templates 
--- and open the template in the editor.  
--- Generated Code Do Not Modify
--- package org.allbinary.logic.communication.sql
+#lang racket/base
+;; 
+;; To change this license header, choose License Headers in Project Properties. 
+;; To change this template file, choose Tools | Templates 
+;; and open the template in the editor.  
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.communication.sql
 
--- local InetAddress = require("java.net.InetAddress")
-local DatabaseConnectionInfoInterface = require("org.allbinary.business.init.db.DatabaseConnectionInfoInterface")
-local DbConnectionInfo = require("org.allbinary.business.init.db.DbConnectionInfo")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
-local AbSqlBean = require("org.allbinary.logic.communication.sql.AbSqlBean")
+(require racket/class racket/lazy-require
+  "../../../../../allbinary_java.rkt"
+  "../../../../../java/net/InetAddress.rkt"
+  "../../../../../java/lang/Boolean.rkt"
+  "./AbSqlBean.rkt")
+(lazy-require ["../../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/logic/string/StringMaker.rkt" (StringMaker.jnew_0)])
+(lazy-require ["../../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
+(provide (all-defined-out))
+(provide (all-from-out "./AbSqlBean.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define AbDatabaseManagement%
+  (class AbSqlBean%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.communication.sql.AbDatabaseManagement")
+    (inherit/super jm_executeSQLStatement_1)
+    (field [f_sqlCommandLog JR.null])
+    (field [f_GRANT_ALL JR.null])
+    (field [f_DOT_STAR JR.null])
+    (field [f_TO JR.null])
+    (field [f_AT_LOCALHOST JR.null])
+    (field [f_IDENTIFIED_BY JR.null])
+    (field [f_WITH_GRANT_OPTION JR.null])
+    (field [f_FAILED JR.null])
+    (field [f_GET_HOST_NAME JR.null])
+    (field [f_METHOD_ADD_USER JR.null])
+    (field [f_METHOD_ADD_USERS JR.null])
+    (field [f_METHOD_ADD_DB JR.null])
+    (field [f_METHOD_ADD_DATABASES JR.null])
+    (field [f_METHOD_ADD_TABLES JR.null])
+    (field [f_UNABLE_TO_CREATE_USER JR.null])
+    (field [f_UNABLE_TO_CREATE_DATABASE JR.null])
+    (field [f_UNABLE_TO_CREATE_TABLES JR.null])
+    (field [f_ADD_TABLES_RESULTS_LABEL JR.null])
+    (define/public (jm_getHostName_0)
+    (let ([_addr JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_FAILED this) this (JR.get-field f_GET_HOST_NAME this) _e)
+            (jreturn JR.null)))])
+            (set! _addr (InetAddress.jm_getLocalHost_0))
+            (jreturn (JR.send _addr jm_getHostName_0))))))
+    (define/public (jm_addDbUser_4 _hostName _db _userName _password)
+    (let ([_stringBuffer JR.null][_sqlStatement JR.null])
+      (let/ec jreturn
+        (set! _stringBuffer (StringMaker.jnew_0))
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_GRANT_ALL this))
+        (JR.send _stringBuffer jm_append_1 _db)
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_DOT_STAR this))
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_TO this))
+        (JR.send _stringBuffer jm_append_1 _userName)
+        (JR.send _stringBuffer jm_append_1 _hostName)
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_IDENTIFIED_BY this))
+        (JR.send _stringBuffer jm_append_1 _password)
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_WITH_GRANT_OPTION this))
+        (set! _sqlStatement (JR.send _stringBuffer jm_toString_0))
+        (JR.send (JR.get-field f_sqlCommandLog this) jm_append_1 _sqlStatement)
+        (JR.send (JR.get-field f_sqlCommandLog this) jm_append_1 (JR.get-field f_NEW_LINE (JR.get-field f_commonSeps this)))
+        (super jm_executeSQLStatement_1 _sqlStatement)
+        (jreturn #t))))
+    (define/public (jm_addDbUser_3 _db _userName _password)
+    (let ([_hostName JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.concat (JR.get-field f_UNABLE_TO_CREATE_USER this) _userName) this (JR.get-field f_METHOD_ADD_USER this) _e)
+            (jreturn #f)))])
+            (JR.send this jm_addDbUser_4 (JR.get-field f_AT_LOCALHOST this) _db _userName _password)
+            (set! _hostName (JR.send this jm_getHostName_0))
+            (when (not (JR.null? _hostName))
+                (begin
+                (JR.send this jm_addDbUser_4 _hostName _db _userName _password)))
+            (jreturn #t)))))
+    (define/public (jm_addDb_1 _db)
+    (let ([_sqlStatement JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.concat (JR.get-field f_UNABLE_TO_CREATE_DATABASE this) _db) this (JR.get-field f_METHOD_ADD_DB this) _e)
+            (jreturn #f)))])
+            (set! _sqlStatement (JR.concat (JR.get-field f_CREATE_DATABASE (JR.get-field f_sqlStrings this)) _db))
+            (JR.send (JR.get-field f_sqlCommandLog this) jm_append_1 _sqlStatement)
+            (JR.send (JR.get-field f_sqlCommandLog this) jm_append_1 (JR.get-field f_NEW_LINE (JR.get-field f_commonSeps this)))
+            (super jm_executeSQLStatement_1 _sqlStatement)
+            (jreturn #t)))))))
+(define (AbDatabaseManagement.jclassValue) AbDatabaseManagement%)
+(JR.registerType "AbDatabaseManagement" AbDatabaseManagement%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! AbDatabaseManagement% AbSqlBean% #f)
 
-local AbDatabaseManagement = {}
-AbDatabaseManagement.__index = AbDatabaseManagement
-AbDatabaseManagement.className = "AbDatabaseManagement"
-setmetatable(AbDatabaseManagement, {__index = AbSqlBean})
+(define (AbDatabaseManagement.jinit_1 this jp1)
+      (cond
+        [(and (JR.namedInstance? jp1 "DatabaseConnectionInfoInterface"))
+         ((lambda (_databaseConnectionInfoInterface)
+  (AbSqlBean.jinit_1 this _databaseConnectionInfoInterface)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    (set-field! f_sqlCommandLog this (StringMaker.jnew_0))
+    (set-field! f_GRANT_ALL this "GRANT SELECT, INSERT, UPDATE, DELETE, CREATE, DROP, INDEX, ALTER ON ")
+    (set-field! f_DOT_STAR this ".*")
+    (set-field! f_TO this " TO ")
+    (set-field! f_AT_LOCALHOST this "@localhost")
+    (set-field! f_IDENTIFIED_BY this " IDENTIFIED BY '")
+    (set-field! f_WITH_GRANT_OPTION this "' WITH GRANT OPTION")
+    (set-field! f_FAILED this "Failed")
+    (set-field! f_GET_HOST_NAME this "getHostName()")
+    (set-field! f_METHOD_ADD_USER this "addUser()")
+    (set-field! f_METHOD_ADD_USERS this "addUsers()")
+    (set-field! f_METHOD_ADD_DB this "addDb()")
+    (set-field! f_METHOD_ADD_DATABASES this "addDatabases()")
+    (set-field! f_METHOD_ADD_TABLES this "addTables()")
+    (set-field! f_UNABLE_TO_CREATE_USER this "Unable to Create User: ")
+    (set-field! f_UNABLE_TO_CREATE_DATABASE this "Unable to Create Database: ")
+    (set-field! f_UNABLE_TO_CREATE_TABLES this "Unable to Create Tables")
+    (set-field! f_ADD_TABLES_RESULTS_LABEL this "Add Table Results: ")
+    (let ()
+      (let/ec jreturn
+        (void)))) jp1)]
+        [else
+         ((lambda (_connectionInfo)
+  (AbSqlBean.jinit_1 this _connectionInfo)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    (set-field! f_sqlCommandLog this (StringMaker.jnew_0))
+    (set-field! f_GRANT_ALL this "GRANT SELECT, INSERT, UPDATE, DELETE, CREATE, DROP, INDEX, ALTER ON ")
+    (set-field! f_DOT_STAR this ".*")
+    (set-field! f_TO this " TO ")
+    (set-field! f_AT_LOCALHOST this "@localhost")
+    (set-field! f_IDENTIFIED_BY this " IDENTIFIED BY '")
+    (set-field! f_WITH_GRANT_OPTION this "' WITH GRANT OPTION")
+    (set-field! f_FAILED this "Failed")
+    (set-field! f_GET_HOST_NAME this "getHostName()")
+    (set-field! f_METHOD_ADD_USER this "addUser()")
+    (set-field! f_METHOD_ADD_USERS this "addUsers()")
+    (set-field! f_METHOD_ADD_DB this "addDb()")
+    (set-field! f_METHOD_ADD_DATABASES this "addDatabases()")
+    (set-field! f_METHOD_ADD_TABLES this "addTables()")
+    (set-field! f_UNABLE_TO_CREATE_USER this "Unable to Create User: ")
+    (set-field! f_UNABLE_TO_CREATE_DATABASE this "Unable to Create Database: ")
+    (set-field! f_UNABLE_TO_CREATE_TABLES this "Unable to Create Tables")
+    (set-field! f_ADD_TABLES_RESULTS_LABEL this "Add Table Results: ")
+    (let ()
+      (let/ec jreturn
+        (void)))) jp1)]))
 
-function AbDatabaseManagement:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.commonStrings = CommonStrings.getInstance()
-    self.sqlCommandLog = StringMaker.new()
-    self.GRANT_ALL = "GRANT SELECT, INSERT, UPDATE, DELETE, CREATE, DROP, INDEX, ALTER ON "
-    self.DOT_STAR = ".*"
-    self.TO = " TO "
-    self.AT_LOCALHOST = "@localhost"
-    self.IDENTIFIED_BY = " IDENTIFIED BY '"
-    self.WITH_GRANT_OPTION = "' WITH GRANT OPTION"
-    self.FAILED = "Failed"
-    self.GET_HOST_NAME = "getHostName()"
-    self.METHOD_ADD_USER = "addUser()"
-    self.METHOD_ADD_USERS = "addUsers()"
-    self.METHOD_ADD_DB = "addDb()"
-    self.METHOD_ADD_DATABASES = "addDatabases()"
-    self.METHOD_ADD_TABLES = "addTables()"
-    self.UNABLE_TO_CREATE_USER = "Unable to Create User: "
-    self.UNABLE_TO_CREATE_DATABASE = "Unable to Create Database: "
-    self.UNABLE_TO_CREATE_TABLES = "Unable to Create Tables"
-    self.ADD_TABLES_RESULTS_LABEL = "Add Table Results: "
-end
-
-function AbDatabaseManagement.new(...)
-    local count = select("#", ...)
-    if count == 1 then return AbDatabaseManagement._new1(...)
-    elseif count == 1 then return AbDatabaseManagement._new1(...)
-    end
-end
-
-
-function AbDatabaseManagement._new1(databaseConnectionInfoInterface)
-    local self = setmetatable(AbSqlBean.new(databaseConnectionInfoInterface), AbDatabaseManagement)
-    self:_init_fields()
-        -- super(...) made self above
-    return self
-end
-
-
-function AbDatabaseManagement._new1(connectionInfo)
-    local self = setmetatable(AbSqlBean.new(connectionInfo), AbDatabaseManagement)
-    self:_init_fields()
-        -- super(...) made self above
-    return self
-end
-
-
-function AbDatabaseManagement:getHostName()
-        local try_ok, try_error = pcall(function()
-            local addr = InetAddress.getLocalHost()
-            return addr:getHostName()
-        end)
-        if not try_ok then
-            local e = try_error
-            self.logUtil:put(self.FAILED, self, self.GET_HOST_NAME, e)
-            return nil
-        end
-end
+(define (AbDatabaseManagement.jnew_1 jp1)
+  (JR.clinitChain AbSqlBean%)
+  (define this (new AbDatabaseManagement% [jclass "AbDatabaseManagement"]))
+  (AbDatabaseManagement.jinit_1 this jp1)
+  this)
 
 
--- throws Exception
-function AbDatabaseManagement:addDbUser(hostName, db, userName, password)
-        local stringBuffer = StringMaker.new()
-        stringBuffer:append(self.GRANT_ALL)
-        stringBuffer:append(db)
-        stringBuffer:append(self.DOT_STAR)
-        stringBuffer:append(self.TO)
-        stringBuffer:append(userName)
-        stringBuffer:append(hostName)
-        stringBuffer:append(self.IDENTIFIED_BY)
-        stringBuffer:append(password)
-        stringBuffer:append(self.WITH_GRANT_OPTION)
-        local sqlStatement = tostring(stringBuffer)
-        self.sqlCommandLog:append(sqlStatement)
-        self.sqlCommandLog:append(self.commonSeps.NEW_LINE)
-        AbSqlBean.executeSQLStatement(self, sqlStatement)
-        return true
-end
-
-
--- Java overloaded method: Lua keeps the last definition
-function AbDatabaseManagement:addDbUser(db, userName, password)
-        local try_ok, try_error = pcall(function()
-            self:addDbUser(self.AT_LOCALHOST, db, userName, password)
-            local hostName = self:getHostName()
-            if hostName ~= nil then
-                self:addDbUser(hostName, db, userName, password)
-            end
-            return true
-        end)
-        if not try_ok then
-            local e = try_error
-            self.logUtil:put(self.UNABLE_TO_CREATE_USER .. userName, self, self.METHOD_ADD_USER, e)
-            return false
-        end
-end
-
-
-function AbDatabaseManagement:addDb(db)
-        local try_ok, try_error = pcall(function()
-            local sqlStatement = tostring(self.sqlStrings.CREATE_DATABASE) .. db
-            self.sqlCommandLog:append(sqlStatement)
-            self.sqlCommandLog:append(self.commonSeps.NEW_LINE)
-            AbSqlBean.executeSQLStatement(self, sqlStatement)
-            return true
-        end)
-        if not try_ok then
-            local e = try_error
-            self.logUtil:put(self.UNABLE_TO_CREATE_DATABASE .. db, self, self.METHOD_ADD_DB, e)
-            return false
-        end
-end
-
-return AbDatabaseManagement
 

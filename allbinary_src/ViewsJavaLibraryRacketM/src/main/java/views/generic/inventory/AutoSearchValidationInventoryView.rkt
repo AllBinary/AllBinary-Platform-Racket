@@ -1,65 +1,61 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package views.generic.inventory
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package views.generic.inventory
 
-local SearchRequest = require("org.allbinary.logic.control.search.SearchRequest")
-local Document = require("org.w3c.dom.Document")
-local Node = require("org.w3c.dom.Node")
-local InventorySearch = require("views.generic.inventory.InventorySearch")
+(require racket/class racket/lazy-require
+  "../../../allbinary_java.rkt"
+  "../../../java/lang/Boolean.rkt"
+  "./InventorySearch.rkt")
+(provide (all-defined-out))
+(provide (all-from-out "./InventorySearch.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define AutoSearchValidationInventoryView%
+  (class InventorySearch%
+    (super-new)
+    (define/override (jm_getClass_0) "views.generic.inventory.AutoSearchValidationInventoryView")
+    (define/public (jm_isValid_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn #t))))
+    (define/public (jm_toValidationInfoDoc_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn JR.null))))
+    (define/public (jm_toValidationInfoNode_1 _document)
+    (let ()
+      (let/ec jreturn
+        (jreturn JR.null))))
+    (define/public (jm_validationInfo_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn JR.null))))))
+(define (AutoSearchValidationInventoryView.jclassValue) AutoSearchValidationInventoryView%)
+(JR.registerType "AutoSearchValidationInventoryView" AutoSearchValidationInventoryView%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! AutoSearchValidationInventoryView% InventorySearch% #f)
 
-local AutoSearchValidationInventoryView = {}
-AutoSearchValidationInventoryView.__index = AutoSearchValidationInventoryView
-AutoSearchValidationInventoryView.className = "AutoSearchValidationInventoryView"
-setmetatable(AutoSearchValidationInventoryView, {__index = InventorySearch})
-
-
-function AutoSearchValidationInventoryView.new(searchRequest)
-    local self = setmetatable(InventorySearch.new(searchRequest), AutoSearchValidationInventoryView)
-        -- super(...) made self above
-    return self
-end
-
-
-function AutoSearchValidationInventoryView:isValid()
-        return true
-end
-
-
-function AutoSearchValidationInventoryView:toValidationInfoDoc()
-        return nil
-end
-
-
-function AutoSearchValidationInventoryView:toValidationInfoNode(document)
-        return nil
-end
+(define (AutoSearchValidationInventoryView.jinit_1 this _searchRequest)
+  (InventorySearch.jinit_1 this _searchRequest)
+    (let ()
+      (let/ec jreturn
+        (void))))
+(define (AutoSearchValidationInventoryView.jnew_1 _searchRequest)
+  (JR.clinitChain InventorySearch%)
+  (define this (new AutoSearchValidationInventoryView% [jclass "AutoSearchValidationInventoryView"]))
+  (AutoSearchValidationInventoryView.jinit_1 this _searchRequest)
+  this)
 
 
-function AutoSearchValidationInventoryView:validationInfo()
-        return nil
-end
-
-return AutoSearchValidationInventoryView
 

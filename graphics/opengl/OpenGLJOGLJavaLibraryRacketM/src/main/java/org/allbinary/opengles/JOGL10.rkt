@@ -1,550 +1,458 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---   
--- Generated Code Do Not Modify
--- package org.allbinary.opengles
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;   
+;; Generated Code Do Not Modify
+;; package org.allbinary.opengles
+
+(require racket/class racket/lazy-require
+  "../../../allbinary_java.rkt"
+  "../../../java/nio/Buffer.rkt"
+  "../../../java/nio/FloatBuffer.rkt"
+  "../../../java/nio/IntBuffer.rkt"
+  "../../../javax/microedition/khronos/opengles/GL10.rkt")
+(lazy-require ["../../../com/jogamp/opengl/glu/GLU.rkt" (GLU.jm_createGLU_1)])
+(lazy-require ["../../../com/jogamp/opengl/GL2.rkt" (GL2.jstatic_GL_LINE GL2.jstatic_GL_QUAD_STRIP)])
+(provide (all-defined-out))
+
+;JOGLEToKhronosGL10
+(define JOGL10%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.opengles.JOGL10")
+    (field [f_RED JR.null])
+    (field [f_GREEN JR.null])
+    (field [f_BLUE JR.null])
+    (field [f_ALPHA JR.null])
+    (field [f_PNAME JR.null])
+    (field [f__PNAME JR.null])
+    (field [f_PARAM JR.null])
+    (field [f_PARAMS JR.null])
+    (field [f_LIGHT JR.null])
+    (field [f_FACE JR.null])
+    (field [f_TARGET JR.null])
+    (field [f_gl10 JR.null])
+    (field [f_glu JR.null])
+    (field [f_GL_LINE 0])
+    (field [f_GL_QUAD_STRIP 0])
+    (define/public (jm_getJOGLGL_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_gl10 this)))))
+    (define/public (jm_glActiveTexture_1 _texture)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_gl10 this) jm_glActiveTexture_1 _texture))))
+    (define/public (jm_glAlphaFunc_2 _func _ref)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_gl10 this) jm_glAlphaFunc_2 _func _ref))))
+    (define/public (jm_glBindTexture_2 _target _texture)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_gl10 this) jm_glBindTexture_2 _target _texture))))
+    (define/public (jm_glBlendFunc_2 _sfactor _dfactor)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_gl10 this) jm_glBlendFunc_2 _sfactor _dfactor))))
+    (define/public (jm_glClear_1 _mask)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_gl10 this) jm_glClear_1 _mask))))
+    (define/public (jm_glClearColor_4 _red _green _blue _alpha)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_gl10 this) jm_glClearColor_4 _red _green _blue _alpha))))
+    (define/public (jm_glClearDepthf_1 _depth)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_gl10 this) jm_glClearDepthf_1 _depth))))
+    (define/public (jm_glClearStencil_1 _s)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_gl10 this) jm_glClearStencil_1 _s))))
+    (define/public (jm_glClientActiveTexture_1 _texture)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_gl10 this) jm_glClientActiveTexture_1 _texture))))
+    (define/public (jm_glColor4f_4 _red _green _blue _alpha)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_gl10 this) jm_glColor4f_4 _red _green _blue _alpha))))
+    (define/public (jm_glColorMask_4 _red _green _blue _alpha)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_gl10 this) jm_glColorMask_4 _red _green _blue _alpha))))
+    (define/public (jm_glColorPointer_4 _size _type _stride _pointer)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_gl10 this) jm_glColorPointer_4 _size _type _stride _pointer))))
+    (define/public (jm_glCompressedTexImage2D_8 _target _level _internalformat _width _height _border _imageSize _data)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_gl10 this) jm_glCompressedTexImage2D_8 _target _level _internalformat _width _height _border _imageSize _data))))
+    (define/public (jm_glCompressedTexSubImage2D_9 _target _level _xoffset _yoffset _width _height _format _imageSize _data)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_gl10 this) jm_glCompressedTexSubImage2D_9 _target _level _xoffset _yoffset _width _height _format _imageSize _data))))
+    (define/public (jm_glCopyTexImage2D_8 _target _level _internalformat _x _y _width _height _border)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_gl10 this) jm_glCopyTexImage2D_8 _target _level _internalformat _x _y _width _height _border))))
+    (define/public (jm_glCopyTexSubImage2D_8 _target _level _xoffset _yoffset _x _y _width _height)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_gl10 this) jm_glCopyTexSubImage2D_8 _target _level _xoffset _yoffset _x _y _width _height))))
+    (define/public (jm_glCullFace_1 _mode)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_gl10 this) jm_glCullFace_1 _mode))))
+    (define/public (jm_glDeleteTextures_3 _n _textures _offset)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_gl10 this) jm_glDeleteTextures_3 _n _textures _offset))))
+    (define/public (jm_glDeleteTextures_2 _n _textures)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_gl10 this) jm_glDeleteTextures_2 _n _textures))))
+    (define/public (jm_glDepthFunc_1 _func)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_gl10 this) jm_glDepthFunc_1 _func))))
+    (define/public (jm_glDepthMask_1 _flag)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_gl10 this) jm_glDepthMask_1 _flag))))
+    (define/public (jm_glDepthRangef_2 _zNear _zFar)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_gl10 this) jm_glDepthRangef_2 _zNear _zFar))))
+    (define/public (jm_glDisable_1 _cap)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_gl10 this) jm_glDisable_1 _cap))))
+    (define/public (jm_glDisableClientState_1 _array)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_gl10 this) jm_glDisableClientState_1 _array))))
+    (define/public (jm_glDrawArrays_3 _mode _first _count)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_gl10 this) jm_glDrawArrays_3 _mode _first _count))))
+    (define/public (jm_glDrawElements_4 _mode _count _type _indices)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_gl10 this) jm_glDrawElements_4 _mode _count _type _indices))))
+    (define/public (jm_glEnable_1 _cap)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_gl10 this) jm_glEnable_1 _cap))))
+    (define/public (jm_glEnableClientState_1 _array)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_gl10 this) jm_glEnableClientState_1 _array))))
+    (define/public (jm_glFinish_0)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_gl10 this) jm_glFinish_0))))
+    (define/public (jm_glFlush_0)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_gl10 this) jm_glFlush_0))))
+    (define/public (jm_glFogf_2 _pname _param)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_gl10 this) jm_glFogf_2 _pname _param))))
+    (define/public (jm_glFogfv_3 _pname _params _offset)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_gl10 this) jm_glFogfv_3 _pname _params _offset))))
+    (define/public (jm_glFogfv_2 _pname _params)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_gl10 this) jm_glFogfv_2 _pname _params))))
+    (define/public (jm_glFrontFace_1 _mode)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_gl10 this) jm_glFrontFace_1 _mode))))
+    (define/public (jm_glFrustumf_6 _left _right _bottom _top _zNear _zFar)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_gl10 this) jm_glFrustumf_6 _left _right _bottom _top _zNear _zFar))))
+    (define/public (jm_glGenTextures_3 _n _textures _offset)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_gl10 this) jm_glGenTextures_3 _n _textures _offset))))
+    (define/public (jm_glGenTextures_2 _n _textures)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_gl10 this) jm_glGenTextures_2 _n _textures))))
+    (define/public (jm_glGetError_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.send (JR.get-field f_gl10 this) jm_glGetError_0)))))
+    (define/public (jm_glGetIntegerv_3 _pname _params _offset)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_gl10 this) jm_glGetIntegerv_3 _pname _params _offset))))
+    (define/public (jm_glGetIntegerv_2 _pname _params)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_gl10 this) jm_glGetIntegerv_2 _pname _params))))
+    (define/public (jm_glGetString_1 _name)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.send (JR.get-field f_gl10 this) jm_glGetString_1 _name)))))
+    (define/public (jm_glHint_2 _target _mode)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_gl10 this) jm_glHint_2 _target _mode))))
+    (define/public (jm_glLightModelf_2 _pname _param)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_gl10 this) jm_glLightModelf_2 _pname _param))))
+    (define/public (jm_glLightModelfv_3 _pname _params _offset)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_gl10 this) jm_glLightModelfv_3 _pname _params _offset))))
+    (define/public (jm_glLightModelfv_2 _pname _params)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_gl10 this) jm_glLightModelfv_2 _pname _params))))
+    (define/public (jm_glLightf_3 _light _pname _param)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_gl10 this) jm_glLightf_3 _light _pname _param))))
+    (define/public (jm_glLightfv_4 _light _pname _params _offset)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_gl10 this) jm_glLightfv_4 _light _pname _params _offset))))
+    (define/public (jm_glLightfv_3 _light _pname _params)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_gl10 this) jm_glLightfv_3 _light _pname _params))))
+    (define/public (jm_glLineWidth_1 _width)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_gl10 this) jm_glLineWidth_1 _width))))
+    (define/public (jm_glLoadIdentity_0)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_gl10 this) jm_glLoadIdentity_0))))
+    (define/public (jm_glLoadMatrixf_2 _m _offset)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_gl10 this) jm_glLoadMatrixf_2 _m _offset))))
+    (define/public (jm_glLoadMatrixf_1 _m)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_gl10 this) jm_glLoadMatrixf_1 _m))))
+    (define/public (jm_glLogicOp_1 _opcode)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_gl10 this) jm_glLogicOp_1 _opcode))))
+    (define/public (jm_glMaterialf_3 _face _pname _param)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_gl10 this) jm_glMaterialf_3 _face _pname _param))))
+    (define/public (jm_glMaterialfv_4 _face _pname _params _offset)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_gl10 this) jm_glMaterialfv_4 _face _pname _params _offset))))
+    (define/public (jm_glMaterialfv_3 _face _pname _params)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_gl10 this) jm_glMaterialfv_3 _face _pname _params))))
+    (define/public (jm_glMatrixMode_1 _mode)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_gl10 this) jm_glMatrixMode_1 _mode))))
+    (define/public (jm_glMultMatrixf_2 _m _offset)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_gl10 this) jm_glMultMatrixf_2 _m _offset))))
+    (define/public (jm_glMultMatrixf_1 _m)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_gl10 this) jm_glMultMatrixf_1 _m))))
+    (define/public (jm_glMultiTexCoord4f_5 _target _s _t _r _q)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_gl10 this) jm_glMultiTexCoord4f_5 _target _s _t _r _q))))
+    (define/public (jm_glNormal3f_3 _nx _ny _nz)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_gl10 this) jm_glNormal3f_3 _nx _ny _nz))))
+    (define/public (jm_glNormalPointer_3 _type _stride _pointer)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_gl10 this) jm_glNormalPointer_3 _type _stride _pointer))))
+    (define/public (jm_glOrthof_6 _left _right _bottom _top _zNear _zFar)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_gl10 this) jm_glOrthof_6 _left _right _bottom _top _zNear _zFar))))
+    (define/public (jm_glPixelStorei_2 _pname _param)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_gl10 this) jm_glPixelStorei_2 _pname _param))))
+    (define/public (jm_glPointSize_1 _size)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_gl10 this) jm_glPointSize_1 _size))))
+    (define/public (jm_glPolygonOffset_2 _factor _units)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_gl10 this) jm_glPolygonOffset_2 _factor _units))))
+    (define/public (jm_glPopMatrix_0)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_gl10 this) jm_glPopMatrix_0))))
+    (define/public (jm_glPushMatrix_0)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_gl10 this) jm_glPushMatrix_0))))
+    (define/public (jm_glReadPixels_7 _x _y _width _height _format _type _pixels)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_gl10 this) jm_glReadPixels_7 _x _y _width _height _format _type _pixels))))
+    (define/public (jm_glRotatef_4 _angle _x _y _z)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_gl10 this) jm_glRotatef_4 _angle _x _y _z))))
+    (define/public (jm_glRotatex_4 _angle _x _y _z)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_gl10 this) jm_glRotatef_4 _angle _x _y _z))))
+    (define/public (jm_glSampleCoverage_2 _value _invert)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_gl10 this) jm_glSampleCoverage_2 _value _invert))))
+    (define/public (jm_glScalef_3 _x _y _z)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_gl10 this) jm_glScalef_3 _x _y _z))))
+    (define/public (jm_glScalex_3 _x _y _z)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_gl10 this) jm_glScalef_3 _x _y _z))))
+    (define/public (jm_glScissor_4 _x _y _width _height)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_gl10 this) jm_glScissor_4 _x _y _width _height))))
+    (define/public (jm_glShadeModel_1 _mode)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_gl10 this) jm_glShadeModel_1 _mode))))
+    (define/public (jm_glStencilFunc_3 _func _ref _mask)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_gl10 this) jm_glStencilFunc_3 _func _ref _mask))))
+    (define/public (jm_glStencilMask_1 _mask)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_gl10 this) jm_glStencilMask_1 _mask))))
+    (define/public (jm_glStencilOp_3 _fail _zfail _zpass)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_gl10 this) jm_glStencilOp_3 _fail _zfail _zpass))))
+    (define/public (jm_glTexCoordPointer_4 _size _type _stride _pointer)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_gl10 this) jm_glTexCoordPointer_4 _size _type _stride _pointer))))
+    (define/public (jm_glTexEnvf_3 _target _pname _param)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_gl10 this) jm_glTexEnvf_3 _target _pname _param))))
+    (define/public (jm_glTexEnvfv_4 _target _pname _params _offset)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_gl10 this) jm_glTexEnvfv_4 _target _pname _params _offset))))
+    (define/public (jm_glTexEnvfv_3 _target _pname _params)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_gl10 this) jm_glTexEnvfv_3 _target _pname _params))))
+    (define/public (jm_glTexImage2D_9 _target _level _internalformat _width _height _border _format _type _pixels)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_gl10 this) jm_glTexImage2D_9 _target _level _internalformat _width _height _border _format _type _pixels))))
+    (define/public (jm_glTexParameterf_3 _target _pname _param)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_gl10 this) jm_glTexParameterf_3 _target _pname _param))))
+    (define/public (jm_glTexParameteri_3 _target _pname _param)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_gl10 this) jm_glTexParameteri_3 _target _pname _param))))
+    (define/public (jm_glTexSubImage2D_9 _target _level _xoffset _yoffset _width _height _format _type _pixels)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_gl10 this) jm_glTexSubImage2D_9 _target _level _xoffset _yoffset _width _height _format _type _pixels))))
+    (define/public (jm_glTranslatef_3 _x _y _z)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_gl10 this) jm_glTranslatef_3 _x _y _z))))
+    (define/public (jm_glVertexPointer_4 _size _type _stride _pointer)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_gl10 this) jm_glVertexPointer_4 _size _type _stride _pointer))))
+    (define/public (jm_glViewport_4 _x _y _width _height)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_gl10 this) jm_glViewport_4 _x _y _width _height))))
+    (define/public (jm_glBegin_1 _i)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_gl10 this) jm_glBegin_1 _i))))
+    (define/public (jm_glEnd_0)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_gl10 this) jm_glEnd_0))))
+    (define/public (jm_glVertex3f_3 _f _f2 _f3)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_gl10 this) jm_glVertex3f_3 _f _f2 _f3))))
+    (define/public (jm_glPolygonMode_2 _i _i1)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_gl10 this) jm_glPolygonMode_2 _i _i1))))))
+(define (JOGL10.jclassValue) JOGL10%)
+(JR.registerType "JOGL10" JOGL10%)
+
+(define (JOGL10.jinit_2 this _gl _gl2)
+    (set-field! f_RED this "red: ")
+    (set-field! f_GREEN this " green: ")
+    (set-field! f_BLUE this " blue: ")
+    (set-field! f_ALPHA this " alpha: ")
+    (set-field! f_PNAME this "pname: ")
+    (set-field! f__PNAME this " pname: ")
+    (set-field! f_PARAM this " param: ")
+    (set-field! f_PARAMS this " params: ")
+    (set-field! f_LIGHT this "light: ")
+    (set-field! f_FACE this "face: ")
+    (set-field! f_TARGET this "target: ")
+    
+    
+    
+    
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_gl10 this _gl2)
+        (JR.set-field! f_glu this (GLU.jm_createGLU_1 (JR.get-field f_gl10 this)))
+        (JR.set-field! f_GL_LINE this (GL2.jstatic_GL_LINE))
+        (JR.set-field! f_GL_QUAD_STRIP this (GL2.jstatic_GL_QUAD_STRIP)))))
+(define (JOGL10.jnew_2 _gl _gl2)
+  (define this (new JOGL10% [jclass "JOGL10"]))
+  (JOGL10.jinit_2 this _gl _gl2)
+  this)
 
-local GLU = require("com.jogamp.opengl.glu.GLU")
-local GL10 = require("org.allbinary.opengles.GL10")
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
-
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
---JOGLEToKhronosGL10
-local JOGL10 = {}
-JOGL10.__index = JOGL10
-JOGL10.className = "JOGL10"
-
-function JOGL10:_init_fields()
-    self.RED = "red: "
-    self.GREEN = " green: "
-    self.BLUE = " blue: "
-    self.ALPHA = " alpha: "
-    self.PNAME = "pname: "
-    self._PNAME = " pname: "
-    self.PARAM = " param: "
-    self.PARAMS = " params: "
-    self.LIGHT = "light: "
-    self.FACE = "face: "
-    self.TARGET = "target: "
-    self.gl10 = nil
-    self.glu = nil
-    self.GL_LINE = nil
-    self.GL_QUAD_STRIP = nil
-end
-
-
-function JOGL10.new(gl, gl2)
-    local self = setmetatable({}, JOGL10)
-    self:_init_fields()
-        self.gl10 = gl2
-        self.glu = GLU.createGLU(self.gl10)
-        self.GL_LINE = com.jogamp.opengl.GL2.GL_LINE
-        self.GL_QUAD_STRIP = com.jogamp.opengl.GL2.GL_QUAD_STRIP
-    return self
-end
-
-
-function JOGL10:getJOGLGL()
-        return self.gl10
-end
-
-
-function JOGL10:glActiveTexture(texture)
-        self.gl10:glActiveTexture(texture)
-end
-
-
-function JOGL10:glAlphaFunc(func, ref)
-        self.gl10:glAlphaFunc(func, ref)
-end
-
-
-function JOGL10:glBindTexture(target, texture)
-        self.gl10:glBindTexture(target, texture)
-end
-
-
-function JOGL10:glBlendFunc(sfactor, dfactor)
-        self.gl10:glBlendFunc(sfactor, dfactor)
-end
-
-
-function JOGL10:glClear(mask)
-        self.gl10:glClear(mask)
-end
-
-
-function JOGL10:glClearColor(red, green, blue, alpha)
-        self.gl10:glClearColor(red, green, blue, alpha)
-end
-
-
-function JOGL10:glClearDepthf(depth)
-        self.gl10:glClearDepthf(depth)
-end
-
-
-function JOGL10:glClearStencil(s)
-        self.gl10:glClearStencil(s)
-end
-
-
-function JOGL10:glClientActiveTexture(texture)
-        self.gl10:glClientActiveTexture(texture)
-end
-
-
-function JOGL10:glColor4f(red, green, blue, alpha)
-        self.gl10:glColor4f(red, green, blue, alpha)
-end
-
-
-function JOGL10:glColorMask(red, green, blue, alpha)
-        self.gl10:glColorMask(red, green, blue, alpha)
-end
-
-
-function JOGL10:glColorPointer(size, type, stride, pointer)
-        self.gl10:glColorPointer(size, type, stride, pointer)
-end
-
-
-function JOGL10:glCompressedTexImage2D(target, level, internalformat, width, height, border, imageSize, data)
-        self.gl10:glCompressedTexImage2D(target, level, internalformat, width, height, border, imageSize, data)
-end
-
-
-function JOGL10:glCompressedTexSubImage2D(target, level, xoffset, yoffset, width, height, format, imageSize, data)
-        self.gl10:glCompressedTexSubImage2D(target, level, xoffset, yoffset, width, height, format, imageSize, data)
-end
-
-
-function JOGL10:glCopyTexImage2D(target, level, internalformat, x, y, width, height, border)
-        self.gl10:glCopyTexImage2D(target, level, internalformat, x, y, width, height, border)
-end
-
-
-function JOGL10:glCopyTexSubImage2D(target, level, xoffset, yoffset, x, y, width, height)
-        self.gl10:glCopyTexSubImage2D(target, level, xoffset, yoffset, x, y, width, height)
-end
-
-
-function JOGL10:glCullFace(mode)
-        self.gl10:glCullFace(mode)
-end
-
-
-function JOGL10:glDeleteTextures(n, textures, offset)
-        self.gl10:glDeleteTextures(n, textures, offset)
-end
-
-
--- Java overloaded method: Lua keeps the last definition
-function JOGL10:glDeleteTextures(n, textures)
-        self.gl10:glDeleteTextures(n, textures)
-end
-
-
-function JOGL10:glDepthFunc(func)
-        self.gl10:glDepthFunc(func)
-end
-
-
-function JOGL10:glDepthMask(flag)
-        self.gl10:glDepthMask(flag)
-end
-
-
-function JOGL10:glDepthRangef(zNear, zFar)
-        self.gl10:glDepthRangef(zNear, zFar)
-end
-
-
-function JOGL10:glDisable(cap)
-        self.gl10:glDisable(cap)
-end
-
-
-function JOGL10:glDisableClientState(array)
-        self.gl10:glDisableClientState(array)
-end
-
-
-function JOGL10:glDrawArrays(mode, first, count)
-        self.gl10:glDrawArrays(mode, first, count)
-end
-
-
-function JOGL10:glDrawElements(mode, count, type, indices)
-        self.gl10:glDrawElements(mode, count, type, indices)
-end
-
-
-function JOGL10:glEnable(cap)
-        self.gl10:glEnable(cap)
-end
-
-
-function JOGL10:glEnableClientState(array)
-        self.gl10:glEnableClientState(array)
-end
-
-
-function JOGL10:glFinish()
-        self.gl10:glFinish()
-end
-
-
-function JOGL10:glFlush()
-        self.gl10:glFlush()
-end
-
-
-function JOGL10:glFogf(pname, param)
-        self.gl10:glFogf(pname, param)
-end
-
-
-function JOGL10:glFogfv(pname, params, offset)
-        self.gl10:glFogfv(pname, params, offset)
-end
-
-
--- Java overloaded method: Lua keeps the last definition
-function JOGL10:glFogfv(pname, params)
-        self.gl10:glFogfv(pname, params)
-end
-
-
-function JOGL10:glFrontFace(mode)
-        self.gl10:glFrontFace(mode)
-end
-
-
-function JOGL10:glFrustumf(left, right, bottom, top, zNear, zFar)
-        self.gl10:glFrustumf(left, right, bottom, top, zNear, zFar)
-end
-
-
-function JOGL10:glGenTextures(n, textures, offset)
-        self.gl10:glGenTextures(n, textures, offset)
-end
-
-
--- Java overloaded method: Lua keeps the last definition
-function JOGL10:glGenTextures(n, textures)
-        self.gl10:glGenTextures(n, textures)
-end
-
-
-function JOGL10:glGetError()
-        return self.gl10:glGetError()
-end
-
-
-function JOGL10:glGetIntegerv(pname, params, offset)
-        self.gl10:glGetIntegerv(pname, params, offset)
-end
-
-
--- Java overloaded method: Lua keeps the last definition
-function JOGL10:glGetIntegerv(pname, params)
-        self.gl10:glGetIntegerv(pname, params)
-end
-
-
-function JOGL10:glGetString(name)
-        return self.gl10:glGetString(name)
-end
-
-
-function JOGL10:glHint(target, mode)
-        self.gl10:glHint(target, mode)
-end
-
-
-function JOGL10:glLightModelf(pname, param)
-        self.gl10:glLightModelf(pname, param)
-end
-
-
-function JOGL10:glLightModelfv(pname, params, offset)
-        self.gl10:glLightModelfv(pname, params, offset)
-end
-
-
--- Java overloaded method: Lua keeps the last definition
-function JOGL10:glLightModelfv(pname, params)
-        self.gl10:glLightModelfv(pname, params)
-end
-
-
-function JOGL10:glLightf(light, pname, param)
-        self.gl10:glLightf(light, pname, param)
-end
-
-
-function JOGL10:glLightfv(light, pname, params, offset)
-        self.gl10:glLightfv(light, pname, params, offset)
-end
-
-
--- Java overloaded method: Lua keeps the last definition
-function JOGL10:glLightfv(light, pname, params)
-        self.gl10:glLightfv(light, pname, params)
-end
-
-
-function JOGL10:glLineWidth(width)
-        self.gl10:glLineWidth(width)
-end
-
-
-function JOGL10:glLoadIdentity()
-        self.gl10:glLoadIdentity()
-end
-
-
-function JOGL10:glLoadMatrixf(m, offset)
-        self.gl10:glLoadMatrixf(m, offset)
-end
-
-
--- Java overloaded method: Lua keeps the last definition
-function JOGL10:glLoadMatrixf(m)
-        self.gl10:glLoadMatrixf(m)
-end
-
-
-function JOGL10:glLogicOp(opcode)
-        self.gl10:glLogicOp(opcode)
-end
-
-
-function JOGL10:glMaterialf(face, pname, param)
-        self.gl10:glMaterialf(face, pname, param)
-end
-
-
-function JOGL10:glMaterialfv(face, pname, params, offset)
-        self.gl10:glMaterialfv(face, pname, params, offset)
-end
-
-
--- Java overloaded method: Lua keeps the last definition
-function JOGL10:glMaterialfv(face, pname, params)
-        self.gl10:glMaterialfv(face, pname, params)
-end
-
-
-function JOGL10:glMatrixMode(mode)
-        self.gl10:glMatrixMode(mode)
-end
-
-
-function JOGL10:glMultMatrixf(m, offset)
-        self.gl10:glMultMatrixf(m, offset)
-end
-
-
--- Java overloaded method: Lua keeps the last definition
-function JOGL10:glMultMatrixf(m)
-        self.gl10:glMultMatrixf(m)
-end
-
-
-function JOGL10:glMultiTexCoord4f(target, s, t, r, q)
-        self.gl10:glMultiTexCoord4f(target, s, t, r, q)
-end
-
-
-function JOGL10:glNormal3f(nx, ny, nz)
-        self.gl10:glNormal3f(nx, ny, nz)
-end
-
-
-function JOGL10:glNormalPointer(type, stride, pointer)
-        self.gl10:glNormalPointer(type, stride, pointer)
-end
-
-
-function JOGL10:glOrthof(left, right, bottom, top, zNear, zFar)
-        self.gl10:glOrthof(left, right, bottom, top, zNear, zFar)
-end
-
-
-function JOGL10:glPixelStorei(pname, param)
-        self.gl10:glPixelStorei(pname, param)
-end
-
-
-function JOGL10:glPointSize(size)
-        self.gl10:glPointSize(size)
-end
-
-
-function JOGL10:glPolygonOffset(factor, units)
-        self.gl10:glPolygonOffset(factor, units)
-end
-
-
-function JOGL10:glPopMatrix()
-        self.gl10:glPopMatrix()
-end
-
-
-function JOGL10:glPushMatrix()
-        self.gl10:glPushMatrix()
-end
-
-
-function JOGL10:glReadPixels(x, y, width, height, format, type, pixels)
-        self.gl10:glReadPixels(x, y, width, height, format, type, pixels)
-end
-
-
-function JOGL10:glRotatef(angle, x, y, z)
-        self.gl10:glRotatef(angle, x, y, z)
-end
-
-
-function JOGL10:glRotatex(angle, x, y, z)
-        self.gl10:glRotatef(angle, x, y, z)
-end
-
-
-function JOGL10:glSampleCoverage(value, invert)
-        self.gl10:glSampleCoverage(value, invert)
-end
-
-
-function JOGL10:glScalef(x, y, z)
-        self.gl10:glScalef(x, y, z)
-end
-
-
-function JOGL10:glScalex(x, y, z)
-        self.gl10:glScalef(x, y, z)
-end
-
-
-function JOGL10:glScissor(x, y, width, height)
-        self.gl10:glScissor(x, y, width, height)
-end
-
-
-function JOGL10:glShadeModel(mode)
-        self.gl10:glShadeModel(mode)
-end
-
-
-function JOGL10:glStencilFunc(func, ref, mask)
-        self.gl10:glStencilFunc(func, ref, mask)
-end
-
-
-function JOGL10:glStencilMask(mask)
-        self.gl10:glStencilMask(mask)
-end
-
-
-function JOGL10:glStencilOp(fail, zfail, zpass)
-        self.gl10:glStencilOp(fail, zfail, zpass)
-end
-
-
-function JOGL10:glTexCoordPointer(size, type, stride, pointer)
-        self.gl10:glTexCoordPointer(size, type, stride, pointer)
-end
-
-
-function JOGL10:glTexEnvf(target, pname, param)
-        self.gl10:glTexEnvf(target, pname, param)
-end
-
-
-function JOGL10:glTexEnvfv(target, pname, params, offset)
-        self.gl10:glTexEnvfv(target, pname, params, offset)
-end
-
-
--- Java overloaded method: Lua keeps the last definition
-function JOGL10:glTexEnvfv(target, pname, params)
-        self.gl10:glTexEnvfv(target, pname, params)
-end
-
-
-function JOGL10:glTexImage2D(target, level, internalformat, width, height, border, format, type, pixels)
-        self.gl10:glTexImage2D(target, level, internalformat, width, height, border, format, type, pixels)
-end
-
-
-function JOGL10:glTexParameterf(target, pname, param)
-        self.gl10:glTexParameterf(target, pname, param)
-end
-
-
-function JOGL10:glTexParameteri(target, pname, param)
-        self.gl10:glTexParameteri(target, pname, param)
-end
-
-
-function JOGL10:glTexSubImage2D(target, level, xoffset, yoffset, width, height, format, type, pixels)
-        self.gl10:glTexSubImage2D(target, level, xoffset, yoffset, width, height, format, type, pixels)
-end
-
-
-function JOGL10:glTranslatef(x, y, z)
-        self.gl10:glTranslatef(x, y, z)
-end
-
-
-function JOGL10:glVertexPointer(size, type, stride, pointer)
-        self.gl10:glVertexPointer(size, type, stride, pointer)
-end
-
-
-function JOGL10:glViewport(x, y, width, height)
-        self.gl10:glViewport(x, y, width, height)
-end
-
-
-function JOGL10:glBegin(i)
-        self.gl10:glBegin(i)
-end
-
-
-function JOGL10:glEnd()
-        self.gl10:glEnd()
-end
-
-
-function JOGL10:glVertex3f(f, f2, f3)
-        self.gl10:glVertex3f(f, f2, f3)
-end
-
-
-function JOGL10:glPolygonMode(i, i1)
-        self.gl10:glPolygonMode(i, i1)
-end
-
-return JOGL10
 

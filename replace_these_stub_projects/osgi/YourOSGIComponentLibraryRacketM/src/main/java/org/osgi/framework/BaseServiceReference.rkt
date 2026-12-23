@@ -1,67 +1,50 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2025 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.osgi.framework
+#lang racket/base
+;; 
+;; AllBinary Open License Version 1 
+;; Copyright (c) 2025 AllBinary 
+;;  
+;; By agreeing to this license you and any business entity you represent are 
+;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;  
+;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;  
+;; Created By: Travis Berthelot 
+;;   
+;; Generated Code Do Not Modify
+;; package org.osgi.framework
 
-local ServiceReference = require("org.osgi.framework.ServiceReference")
+(require racket/class racket/lazy-require
+  "../../../allbinary_java.rkt"
+  "./ServiceReference.rkt")
+(provide (all-defined-out))
+(provide (all-from-out "./ServiceReference.rkt"))
 
--- Java library Throwable. tostring gives the message like Java getMessage.
-local function java_exception(className, message, cause)
-    if cause == nil and type(message) == "table" then
-        cause = message
-        message = tostring(message)
-    end
-    local exception = {className = className, message = message, cause = cause}
-    function exception:getMessage() return self.message end
-    function exception:getCause() return self.cause end
-    function exception:printStackTrace() print(debug.traceback(tostring(self))) end
-    return setmetatable(exception, {__tostring = function(self) if self.message ~= nil then return tostring(self.message) end return self.className end})
-end
+(define BaseServiceReference%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.osgi.framework.BaseServiceReference")
+    (define/public (jm_getProperty_1 _key)
+    (let ()
+      (let/ec jreturn
+        (raise (JR.newException "RuntimeException")))))
+    (define/public (jm_getPropertyKeys_0)
+    (let ()
+      (let/ec jreturn
+        (raise (JR.newException "RuntimeException")))))
+    (define/public (jm_compareTo_1 _o)
+    (let ()
+      (let/ec jreturn
+        (raise (JR.newException "RuntimeException")))))))
+(define (BaseServiceReference.jclassValue) BaseServiceReference%)
+(JR.registerType "BaseServiceReference" BaseServiceReference%)
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
-
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local BaseServiceReference = {}
-BaseServiceReference.__index = BaseServiceReference
-BaseServiceReference.className = "BaseServiceReference"
-
-function BaseServiceReference.new()
-    local self = setmetatable({}, BaseServiceReference)
-    return self
-end
+(define (BaseServiceReference.jinit_0 this)
+  (void))
+(define (BaseServiceReference.jnew_0)
+  (define this (new BaseServiceReference% [jclass "BaseServiceReference"]))
+  (BaseServiceReference.jinit_0 this)
+  this)
 
 
-function BaseServiceReference:getProperty(key)
-        error(java_exception("RuntimeException"), 0)
-end
-
-
-function BaseServiceReference:getPropertyKeys()
-        error(java_exception("RuntimeException"), 0)
-end
-
-
-function BaseServiceReference:compareTo(o)
-        error(java_exception("RuntimeException"), 0)
-end
-
-return BaseServiceReference
 

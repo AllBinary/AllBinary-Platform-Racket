@@ -1,169 +1,126 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.business.category.properties.root
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.business.category.properties.root
 
--- local HashMap = require("java.util.HashMap")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
-local CategoryData = require("org.allbinary.business.category.CategoryData")
-local CategoryHierarchyInterface = require("org.allbinary.business.category.hierarchy.CategoryHierarchyInterface")
-local StdUtil = require("org.allbinary.logic.StdUtil")
-local AbPath = require("org.allbinary.logic.io.path.AbPath")
-local AbPathData = require("org.allbinary.logic.io.path.AbPathData")
-local Document = require("org.w3c.dom.Document")
-local Node = require("org.w3c.dom.Node")
-local RootCategoryPropertiesInterface = require("org.allbinary.business.category.properties.root.RootCategoryPropertiesInterface")
+(require racket/class racket/lazy-require
+  "../../../../../../allbinary_java.rkt"
+  "../../../../../../java/util/HashMap.rkt"
+  "../../../../../../java/lang/Boolean.rkt"
+  "./RootCategoryPropertiesInterface.rkt")
+(lazy-require ["../../../../../../org/allbinary/util/BasicArrayListD.rkt" (BasicArrayListD.jnew_0)])
+(lazy-require ["../../../../../../org/allbinary/business/category/CategoryData.rkt" (CategoryData.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/logic/StdUtil.rkt" (StdUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/logic/io/path/AbPath.rkt" (AbPath.jm_createAbPath_0)])
+(lazy-require ["../../../../../../org/allbinary/logic/io/path/AbPathData.rkt" (AbPathData.jm_getInstance_0)])
+(provide (all-defined-out))
+(provide (all-from-out "./RootCategoryPropertiesInterface.rkt"))
 
--- Java library Throwable. tostring gives the message like Java getMessage.
-local function java_exception(className, message, cause)
-    if cause == nil and type(message) == "table" then
-        cause = message
-        message = tostring(message)
-    end
-    local exception = {className = className, message = message, cause = cause}
-    function exception:getMessage() return self.message end
-    function exception:getCause() return self.cause end
-    function exception:printStackTrace() print(debug.traceback(tostring(self))) end
-    return setmetatable(exception, {__tostring = function(self) if self.message ~= nil then return tostring(self.message) end return self.className end})
-end
+(define RootCategoryPropertiesAbstract%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.business.category.properties.root.RootCategoryPropertiesAbstract")
+    (field [f_category JR.null])
+    (field [f_fileName JR.null])
+    (define/public (jm_getKey_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.send this jm_getValue_0)))))
+    (define/public (jm_getValue_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_category this)))))
+    (define/public (jm_setValue_1 _value)
+    (let ()
+      (let/ec jreturn
+        (raise (JR.newException "Exception" "No Value Allowed")))))
+    (define/public (jm_setRootFilePath_1 jp1)
+      (cond
+        [(and (or (JR.null? jp1) (string? jp1)))
+         ((lambda (_value)
+    (let ()
+      (let/ec jreturn
+        (raise (JR.newException "Exception" "No Value Allowed"))))) jp1)]
+        [else
+         ((lambda (_value)
+    (let ()
+      (let/ec jreturn
+        (raise (JR.newException "RuntimeException"))))) jp1)]))
+    (define/public (jm_getRootFilePath_0)
+    (let ()
+      (let/ec jreturn
+        (raise (JR.newException "Exception" "No Value Allowed")))))
+    (define/public (jm_isRealRoot_0)
+    (let ()
+      (let/ec jreturn
+        (raise (JR.newException "Exception" "No A Real Root")))))
+    (define/public (jm_isRoot_0)
+    (let ()
+      (let/ec jreturn
+        (raise (JR.newException "Exception" "Root but not implemented")))))
+    (define/public (jm_getWebAppPath_1 _categoryHierarchyInterface)
+    (let ()
+      (let/ec jreturn
+        (raise (JR.newException "Exception" "Not Root")))))
+    (define/public (jm_getPath_1 _categoryHierarchyInterface)
+    (let ()
+      (let/ec jreturn
+        (jreturn (AbPath.jm_createAbPath_0)))))
+    (define/public (jm_getFileName_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_fileName this)))))
+    (define/public (jm_isValid_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn #t))))
+    (define/public (jm_toHashMap_0)
+    (let ([_categoryHashMap JR.null])
+      (let/ec jreturn
+        (set! _categoryHashMap (JR.send (StdUtil.jm_getInstance_0) jm_createHashMap_0))
+        (JR.send _categoryHashMap jm_put_2 (JR.get-field f_NAME (CategoryData.jm_getInstance_0)) (JR.get-field f_category this))
+        (jreturn _categoryHashMap))))
+    (define/public (jm_toVector_0)
+    (let ([_categoryVector JR.null])
+      (let/ec jreturn
+        (set! _categoryVector (BasicArrayListD.jnew_0))
+        (JR.send _categoryVector jm_add_1 (JR.get-field f_category this))
+        (jreturn _categoryVector))))
+    (define/public (jm_toValidationInfoDoc_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn JR.null))))
+    (define/public (jm_toValidationInfoNode_1 _document)
+    (let ()
+      (let/ec jreturn
+        (jreturn JR.null))))
+    (define/public (jm_validationInfo_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn JR.null))))))
+(define (RootCategoryPropertiesAbstract.jclassValue) RootCategoryPropertiesAbstract%)
+(JR.registerType "RootCategoryPropertiesAbstract" RootCategoryPropertiesAbstract%)
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
-
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local RootCategoryPropertiesAbstract = {}
-RootCategoryPropertiesAbstract.__index = RootCategoryPropertiesAbstract
-RootCategoryPropertiesAbstract.className = "RootCategoryPropertiesAbstract"
-
-function RootCategoryPropertiesAbstract:_init_fields()
-    self.category = CategoryData.getInstance().ROOTCATEGORY
-    self.fileName = self.category .. tostring(AbPathData.getInstance().EXTENSION_SEP) .. tostring(CategoryData.getInstance().UNCRYPTED_EXTENSION)
-end
-
-
-function RootCategoryPropertiesAbstract.new()
-    local self = setmetatable({}, RootCategoryPropertiesAbstract)
-    self:_init_fields()
-    return self
-end
-
-
-function RootCategoryPropertiesAbstract:getKey()
-        return self:getValue()
-end
-
-
-function RootCategoryPropertiesAbstract:getValue()
-        return self.category
-end
-
-
--- throws Exception
-function RootCategoryPropertiesAbstract:setValue(value)
-        error(java_exception("Exception", "No Value Allowed"), 0)
-end
-
-
--- throws Exception
-function RootCategoryPropertiesAbstract:setRootFilePath(value)
-        error(java_exception("RuntimeException"), 0)
-end
-
-
--- throws Exception
--- Java overloaded method: Lua keeps the last definition
-function RootCategoryPropertiesAbstract:setRootFilePath(value)
-        error(java_exception("Exception", "No Value Allowed"), 0)
-end
-
-
--- throws Exception
-function RootCategoryPropertiesAbstract:getRootFilePath()
-        error(java_exception("Exception", "No Value Allowed"), 0)
-end
-
-
--- throws Exception
-function RootCategoryPropertiesAbstract:isRealRoot()
-        error(java_exception("Exception", "No A Real Root"), 0)
-end
-
-
--- throws Exception
-function RootCategoryPropertiesAbstract:isRoot()
-        error(java_exception("Exception", "Root but not implemented"), 0)
-end
-
-
--- throws Exception
-function RootCategoryPropertiesAbstract:getWebAppPath(categoryHierarchyInterface)
-        error(java_exception("Exception", "Not Root"), 0)
-end
-
-
-function RootCategoryPropertiesAbstract:getPath(categoryHierarchyInterface)
-        return AbPath.createAbPath()
-end
-
-
-function RootCategoryPropertiesAbstract:getFileName()
-        return self.fileName
-end
+(define (RootCategoryPropertiesAbstract.jinit_0 this)
+    (set-field! f_category this (JR.get-field f_ROOTCATEGORY (CategoryData.jm_getInstance_0)))
+    (set-field! f_fileName this (JR.concat (JR.concat (JR.get-field f_category this) (JR.get-field f_EXTENSION_SEP (AbPathData.jm_getInstance_0))) (JR.get-field f_UNCRYPTED_EXTENSION (CategoryData.jm_getInstance_0))))
+    (let ()
+      (let/ec jreturn (void))))
+(define (RootCategoryPropertiesAbstract.jnew_0)
+  (define this (new RootCategoryPropertiesAbstract% [jclass "RootCategoryPropertiesAbstract"]))
+  (RootCategoryPropertiesAbstract.jinit_0 this)
+  this)
 
 
-function RootCategoryPropertiesAbstract:isValid()
-        return true
-end
-
-
-function RootCategoryPropertiesAbstract:toHashMap()
-        local categoryHashMap = StdUtil.getInstance():createHashMap()
-        categoryHashMap:put(CategoryData.getInstance().NAME, self.category)
-        return categoryHashMap
-end
-
-
-function RootCategoryPropertiesAbstract:toVector()
-        local categoryVector = BasicArrayListD.new()
-        categoryVector:add(self.category)
-        return categoryVector
-end
-
-
--- throws Exception
-function RootCategoryPropertiesAbstract:toValidationInfoDoc()
-        return nil
-end
-
-
--- throws Exception
-function RootCategoryPropertiesAbstract:toValidationInfoNode(document)
-        return nil
-end
-
-
--- throws Exception
-function RootCategoryPropertiesAbstract:validationInfo()
-        return nil
-end
-
-return RootCategoryPropertiesAbstract
 

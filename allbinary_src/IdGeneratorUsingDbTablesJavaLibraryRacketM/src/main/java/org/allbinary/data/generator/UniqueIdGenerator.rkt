@@ -1,100 +1,89 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.data.generator
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.data.generator
 
--- local IOException = require("java.io.IOException")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
-local IdGeneratorEntity = require("org.allbinary.data.tables.generator.IdGeneratorEntity")
-local IdGeneratorEntityFactory = require("org.allbinary.data.tables.generator.IdGeneratorEntityFactory")
-local StdUtil = require("org.allbinary.logic.StdUtil")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local IdGeneratorInterface = require("org.allbinary.data.generator.IdGeneratorInterface")
+(require racket/class racket/lazy-require
+  "../../../../allbinary_java.rkt"
+  "../../../../java/io/IOException.rkt"
+  "../../../../java/lang/Long.rkt"
+  "./IdGeneratorInterface.rkt")
+(lazy-require ["../../../../org/allbinary/util/BasicArrayListD.rkt" (BasicArrayListD.jnew_0)])
+(lazy-require ["../../../../org/allbinary/data/tables/generator/IdGeneratorEntityFactory.rkt" (IdGeneratorEntityFactory.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.rkt" (LogConfigTypeFactory.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.rkt" (LogConfigTypes.jstatic_LOGGING)])
+(provide (all-defined-out))
+(provide (all-from-out "./IdGeneratorInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define UniqueIdGenerator%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.data.generator.UniqueIdGenerator")
+    (field [f_logUtil JR.null])
+    (field [f_idGeneratorEntity JR.null])
+    (field [f_name JR.null])
+    (define/public (jm_initialize_1 _value)
+    (let ([_vector JR.null][_commonStrings JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_IDLOGGING (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (set! _commonStrings (CommonStrings.jm_getInstance_0))
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION _commonStrings) this "initialize" _e)))))])
+            (set! _vector (BasicArrayListD.jnew_0))
+            (JR.send _vector jm_add_1 (JR.get-field f_name this))
+            (JR.send _vector jm_add_1 (JR.toString (Long.jm_valueOf_1 _value)))
+            (JR.send (JR.get-field f_idGeneratorEntity this) jm_insert_1 _vector)))))
+    (define/public (jm_setFile_2 _filePathName _name)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_name this _name))))
+    (define/public (jm_getNext_0)
+    (let ([_idLong JR.null][_newValue JR.null][_commonStrings JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_IDLOGGING (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (set! _commonStrings (CommonStrings.jm_getInstance_0))
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION _commonStrings) this "getNext" _e)))
+            (jreturn "Error")))])
+            (set! _idLong (JR.send (JR.get-field f_idGeneratorEntity this) jm_get_1 (JR.get-field f_name this)))
+            (set! _newValue (Long.jm_valueOf_1 (JR.i32 (+ (JR.i64 (JR.toIntegral _idLong)) 1))))
+            (JR.send (JR.get-field f_idGeneratorEntity this) jm_update_2 (JR.get-field f_name this) _newValue)
+            (jreturn (JR.str _idLong))))))))
+(define (UniqueIdGenerator.jclassValue) UniqueIdGenerator%)
+(JR.registerType "UniqueIdGenerator" UniqueIdGenerator%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define UniqueIdGenerator.jcell_EXT 'jnone)
+(define (UniqueIdGenerator.jstatic_EXT)
+  (when (eq? UniqueIdGenerator.jcell_EXT 'jnone) (set! UniqueIdGenerator.jcell_EXT ".unq"))
+  UniqueIdGenerator.jcell_EXT)
+(define (UniqueIdGenerator.jsetstatic_EXT value) (set! UniqueIdGenerator.jcell_EXT value))
 
-local UniqueIdGenerator = {}
-UniqueIdGenerator.__index = UniqueIdGenerator
-UniqueIdGenerator.className = "UniqueIdGenerator"
-
-function UniqueIdGenerator:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.idGeneratorEntity = nil
-    self.name = nil
-end
-
-
-function UniqueIdGenerator.new()
-    local self = setmetatable({}, UniqueIdGenerator)
-    self:_init_fields()
-        self.idGeneratorEntity = IdGeneratorEntityFactory.getInstance()
-    return self
-end
+(define (UniqueIdGenerator.jinit_0 this)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    
+    
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_idGeneratorEntity this (IdGeneratorEntityFactory.jm_getInstance_0)))))
+(define (UniqueIdGenerator.jnew_0)
+  (define this (new UniqueIdGenerator% [jclass "UniqueIdGenerator"]))
+  (UniqueIdGenerator.jinit_0 this)
+  this)
 
 
-function UniqueIdGenerator:initialize(value)
-        local try_ok, try_error = pcall(function()
-            local vector = BasicArrayListD.new()
-            vector:add(self.name)
-            vector:add(tostring(tostring(value)))
-            self.idGeneratorEntity:insert(vector)
-        end)
-        if not try_ok then
-            local e = try_error
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().IDLOGGING) then
-                local commonStrings = CommonStrings.getInstance()
-                self.logUtil:put(commonStrings.EXCEPTION, self, "initialize", e)
-            end
-        end
-end
-
-
--- throws Exception
-function UniqueIdGenerator:setFile(filePathName, name)
-        self.name = name
-end
-
-
--- throws IOException
-function UniqueIdGenerator:getNext()
-        local try_ok, try_error = pcall(function()
-            local idLong = self.idGeneratorEntity:get(self.name)
-            local newValue = tostring(math.tointeger(idLong // 1) + 1)
-            self.idGeneratorEntity:update(self.name, newValue)
-            return tostring(idLong)
-        end)
-        if not try_ok then
-            local e = try_error
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().IDLOGGING) then
-                local commonStrings = CommonStrings.getInstance()
-                self.logUtil:put(commonStrings.EXCEPTION, self, "getNext", e)
-            end
-            return "Error"
-        end
-end
-
-UniqueIdGenerator.EXT = ".unq"
-
-return UniqueIdGenerator
 

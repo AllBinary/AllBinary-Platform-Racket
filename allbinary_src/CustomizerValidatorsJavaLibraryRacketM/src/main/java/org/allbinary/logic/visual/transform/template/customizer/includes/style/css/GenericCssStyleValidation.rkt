@@ -1,139 +1,122 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.logic.visual.transform.template.customizer.includes.style.css
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.visual.transform.template.customizer.includes.style.css
 
--- local HashMap = require("java.util.HashMap")
-local DomNodeInterface = require("org.allbinary.data.tree.dom.DomNodeInterface")
-local ModDomHelper = require("org.allbinary.data.tree.dom.ModDomHelper")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local Validation = require("org.allbinary.logic.control.validate.Validation")
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local StringUtil = require("org.allbinary.logic.string.StringUtil")
-local StylesData = require("org.allbinary.logic.visual.dhtml.style.StylesData")
-local BodyData = require("org.allbinary.logic.visual.transform.template.customizer.bodies.BodyData")
-local Document = require("org.w3c.dom.Document")
-local Node = require("org.w3c.dom.Node")
-local NodeList = require("org.w3c.dom.NodeList")
+(require racket/class racket/lazy-require
+  "../../../../../../../../../../allbinary_java.rkt"
+  "../../../../../../../../../../java/util/HashMap.rkt"
+  "../../../../../../../../../../org/allbinary/data/tree/dom/DomNodeInterface.rkt"
+  "../../../../../../../../../../org/allbinary/logic/control/validate/Validation.rkt"
+  "../../../../../../../../../../java/lang/Boolean.rkt")
+(lazy-require ["../../../../../../../../../../org/allbinary/data/tree/dom/ModDomHelper.rkt" (ModDomHelper.jm_createNameValueNodes_3)])
+(lazy-require ["../../../../../../../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../../../org/allbinary/logic/string/StringMaker.rkt" (StringMaker.jnew_0)])
+(lazy-require ["../../../../../../../../../../org/allbinary/logic/string/StringUtil.rkt" (StringUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../../../org/allbinary/logic/visual/dhtml/style/StylesData.rkt" (StylesData.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../../../org/allbinary/logic/visual/transform/template/customizer/bodies/BodyData.rkt" (BodyData.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.rkt" (LogConfigTypeFactory.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.rkt" (LogConfigTypes.jstatic_LOGGING)])
+(provide (all-defined-out))
+(provide (all-from-out "../../../../../../../../../../org/allbinary/logic/control/validate/Validation.rkt"))
+(provide (all-from-out "../../../../../../../../../../org/allbinary/data/tree/dom/DomNodeInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define GenericCssStyleValidation%
+  (class Validation%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.visual.transform.template.customizer.includes.style.css.GenericCssStyleValidation")
+    (field [f_logUtil JR.null])
+    (define/public (jm_getFormData_1 _hashMap)
+    (let ()
+      (let/ec jreturn (void))))
+    (define/override (jm_isValid_0)
+    (let ([_isValid JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLTAGSERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 "Failed to validate form" this (JR.get-field f_IS_VALID (JR.get-field f_commonStrings this)) _e)))
+            (jreturn #f)))])
+            (set! _isValid #t)
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_VIEW (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.get-field f_START (JR.get-field f_commonStrings this)) this (JR.get-field f_IS_VALID (JR.get-field f_commonStrings this)))))
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_VIEW (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat "End: " (JR.str _isValid)) this (JR.get-field f_IS_VALID (JR.get-field f_commonStrings this)))))
+            (jreturn _isValid)))))
+    (define/override (jm_validationInfo_0)
+    (let ([_stringBuffer JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_VIEWERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 "Failed to generate validation error info" this "validationInfo()" _e)))
+            (jreturn "Error Validating Form")))])
+            (set! _stringBuffer (StringMaker.jnew_0))
+            (jreturn (JR.send _stringBuffer jm_toString_0))))))
+    (define/override (jm_toValidationInfoDoc_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn JR.null))))
+    (define/override (jm_toValidationInfoNode_1 _document)
+    (let ()
+      (let/ec jreturn
+        (jreturn JR.null))))
+    (define/public (jm_toXmlNode_1 _document)
+    (let ([_node JR.null])
+      (let/ec jreturn
+        (set! _node (ModDomHelper.jm_createNameValueNodes_3 _document (JR.get-field f_NAME (BodyData.jm_getInstance_0)) (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0))))
+        (jreturn _node))))))
+(define (GenericCssStyleValidation.jclassValue) GenericCssStyleValidation%)
+(JR.registerType "GenericCssStyleValidation" GenericCssStyleValidation%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! GenericCssStyleValidation% Validation% #f)
 
-local GenericCssStyleValidation = {}
-GenericCssStyleValidation.__index = GenericCssStyleValidation
-GenericCssStyleValidation.className = "GenericCssStyleValidation"
-setmetatable(GenericCssStyleValidation, {__index = Validation})
+(define (GenericCssStyleValidation.jinit_0 this)
+  (Validation.jinit_0 this)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (let ()
+      (let/ec jreturn (void))))
+(define (GenericCssStyleValidation.jnew_0)
+  (JR.clinitChain Validation%)
+  (define this (new GenericCssStyleValidation% [jclass "GenericCssStyleValidation"]))
+  (GenericCssStyleValidation.jinit_0 this)
+  this)
 
-function GenericCssStyleValidation:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-end
+(define (GenericCssStyleValidation.jinit_1 this jp1)
+      (cond
+        [(and (JR.namedInstance? jp1 "Document"))
+         ((lambda (_document)
+  (Validation.jinit_0 this)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (let ([_nodeList JR.null])
+      (let/ec jreturn
+        (set! _nodeList (JR.send _document jm_getElementsByTagName_1 (JR.get-field f_NAME (StylesData.jm_getInstance_0))))))) jp1)]
+        [else
+         ((lambda (_hashMap)
+  (Validation.jinit_0 this)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (let ()
+      (let/ec jreturn
+        (JR.send this jm_getFormData_1 _hashMap)))) jp1)]))
 
-function GenericCssStyleValidation.new(...)
-    local count = select("#", ...)
-    if count == 0 then return GenericCssStyleValidation._new0(...)
-    elseif count == 1 then return GenericCssStyleValidation._new1(...)
-    elseif count == 1 then return GenericCssStyleValidation._new1(...)
-    end
-end
-
-
-function GenericCssStyleValidation._new0()
-    local self = setmetatable(Validation.new(), GenericCssStyleValidation)
-    self:_init_fields()
-    return self
-end
-
-
-function GenericCssStyleValidation._new1(document)
-    local self = setmetatable(Validation.new(), GenericCssStyleValidation)
-    self:_init_fields()
-        local nodeList = document:getElementsByTagName(StylesData.getInstance().NAME)
-    return self
-end
-
-
-function GenericCssStyleValidation._new1(hashMap)
-    local self = setmetatable(Validation.new(), GenericCssStyleValidation)
-    self:_init_fields()
-        self:getFormData(hashMap)
-    return self
-end
-
-
--- throws Exception
-function GenericCssStyleValidation:getFormData(hashMap)
-end
-
-
-function GenericCssStyleValidation:isValid()
-        local try_ok, try_error = pcall(function()
-            local isValid = true
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().VIEW) then
-                self.logUtil:putF(self.commonStrings.START, self, self.commonStrings.IS_VALID)
-            end
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().VIEW) then
-                self.logUtil:putF("End: " .. tostring(isValid), self, self.commonStrings.IS_VALID)
-            end
-            return isValid
-        end)
-        if not try_ok then
-            local e = try_error
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLTAGSERROR) then
-                self.logUtil:put("Failed to validate form", self, self.commonStrings.IS_VALID, e)
-            end
-            return false
-        end
-end
-
-
-function GenericCssStyleValidation:validationInfo()
-        local try_ok, try_error = pcall(function()
-            local stringBuffer = StringMaker.new()
-            return tostring(stringBuffer)
-        end)
-        if not try_ok then
-            local e = try_error
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().VIEWERROR) then
-                self.logUtil:put("Failed to generate validation error info", self, "validationInfo()", e)
-            end
-            return "Error Validating Form"
-        end
-end
-
-
-function GenericCssStyleValidation:toValidationInfoDoc()
-        return nil
-end
+(define (GenericCssStyleValidation.jnew_1 jp1)
+  (JR.clinitChain Validation%)
+  (define this (new GenericCssStyleValidation% [jclass "GenericCssStyleValidation"]))
+  (GenericCssStyleValidation.jinit_1 this jp1)
+  this)
 
 
-function GenericCssStyleValidation:toValidationInfoNode(document)
-        return nil
-end
-
-
--- throws Exception
-function GenericCssStyleValidation:toXmlNode(document)
-        local node = ModDomHelper.createNameValueNodes(document, BodyData.getInstance().NAME, StringUtil.getInstance().EMPTY_STRING)
-        return node
-end
-
-return GenericCssStyleValidation
 

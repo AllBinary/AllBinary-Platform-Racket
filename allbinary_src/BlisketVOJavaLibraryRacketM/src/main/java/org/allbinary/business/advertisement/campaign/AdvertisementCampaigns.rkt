@@ -1,76 +1,62 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.business.advertisement.campaign
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.business.advertisement.campaign
 
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
-local AdvertisementInterface = require("org.allbinary.business.advertisement.AdvertisementInterface")
-local AdvertisementsInterface = require("org.allbinary.business.advertisement.AdvertisementsInterface")
-local AdvertisementSearchInterface = require("org.allbinary.business.advertisement.search.AdvertisementSearchInterface")
-local AdvertisementCampaignsInterface = require("org.allbinary.business.advertisement.campaign.AdvertisementCampaignsInterface")
+(require racket/class racket/lazy-require
+  "../../../../../allbinary_java.rkt"
+  "./AdvertisementCampaignsInterface.rkt")
+(provide (all-defined-out))
+(provide (all-from-out "./AdvertisementCampaignsInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define AdvertisementCampaigns%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.business.advertisement.campaign.AdvertisementCampaigns")
+    (field [f_advertisementsVector JR.null])
+    (define/public (jm_add_1 _advertisementInterface)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_advertisementsVector this) jm_add_1 _advertisementInterface))))
+    (define/public (jm_get_1 _index)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.send (JR.get-field f_advertisementsVector this) jm_get_1 _index)))))
+    (define/public (jm_size_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.send (JR.get-field f_advertisementsVector this) jm_size_0)))))
+    (define/public (jm_isEnabled_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn #t))))
+    (define/public (jm_search_1 _advertisementSearchInterface)
+    (let ()
+      (let/ec jreturn
+        (jreturn JR.null))))))
+(define (AdvertisementCampaigns.jclassValue) AdvertisementCampaigns%)
+(JR.registerType "AdvertisementCampaigns" AdvertisementCampaigns%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local AdvertisementCampaigns = {}
-AdvertisementCampaigns.__index = AdvertisementCampaigns
-AdvertisementCampaigns.className = "AdvertisementCampaigns"
-
-function AdvertisementCampaigns:_init_fields()
-    self.advertisementsVector = nil
-end
-
-
-function AdvertisementCampaigns.new(vector)
-    local self = setmetatable({}, AdvertisementCampaigns)
-    self:_init_fields()
-        self.advertisementsVector = self.advertisementsVector
-    return self
-end
-
-
-function AdvertisementCampaigns:add(advertisementInterface)
-        self.advertisementsVector:add(advertisementInterface)
-end
-
-
-function AdvertisementCampaigns:get(index)
-        return self.advertisementsVector:get(index)
-end
-
-
-function AdvertisementCampaigns:size()
-        return self.advertisementsVector:size()
-end
+(define (AdvertisementCampaigns.jinit_1 this _vector)
+    
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_advertisementsVector this (JR.get-field f_advertisementsVector this)))))
+(define (AdvertisementCampaigns.jnew_1 _vector)
+  (define this (new AdvertisementCampaigns% [jclass "AdvertisementCampaigns"]))
+  (AdvertisementCampaigns.jinit_1 this _vector)
+  this)
 
 
-function AdvertisementCampaigns:isEnabled()
-        return true
-end
-
-
-function AdvertisementCampaigns:search(advertisementSearchInterface)
-        return nil
-end
-
-return AdvertisementCampaigns
 

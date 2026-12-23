@@ -1,90 +1,81 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.media.image.comparison.color
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.media.image.comparison.color
 
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local StringUtil = require("org.allbinary.logic.string.StringUtil")
-local CacheableInterface = require("org.allbinary.logic.util.cache.CacheableInterface")
-local CommonSeps = require("org.allbinary.string.CommonSeps")
+(require racket/class racket/lazy-require
+  "../../../../../../allbinary_java.rkt"
+  "../../../../../../org/allbinary/logic/util/cache/CacheableInterface.rkt"
+  "../../../../../../java/lang/Integer.rkt")
+(lazy-require ["../../../../../../org/allbinary/logic/string/StringMaker.rkt" (StringMaker.jnew_0)])
+(lazy-require ["../../../../../../org/allbinary/logic/string/StringUtil.rkt" (StringUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/string/CommonSeps.rkt" (CommonSeps.jm_getInstance_0)])
+(provide (all-defined-out))
+(provide (all-from-out "../../../../../../org/allbinary/logic/util/cache/CacheableInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define ColorDelta%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.image.comparison.color.ColorDelta")
+    (field [f_rgb1 0])
+    (field [f_rgb2 0])
+    (field [f_key JR.null])
+    (define/public (jm_getKey_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_key this)))))
+    (define/public (jm_getRgb1_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_rgb1 this)))))
+    (define/public (jm_setRgb1_1 _rgb1)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_rgb1 this _rgb1))))
+    (define/public (jm_getRgb2_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_rgb2 this)))))
+    (define/public (jm_setRgb2_1 _rgb2)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_rgb2 this _rgb2))))
+    (define/override (jm_toString_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (StringMaker.jnew_0) jm_append_1 "ColorDelta: ") jm_append_1 (JR.send (StringUtil.jm_getInstance_0) jm_toString_1 (JR.send this jm_getKey_0))) jm_append_1 " RGB1: ") jm_appendint_1 (JR.send this jm_getRgb1_0)) jm_append_1 " RGB2: ") jm_appendint_1 (JR.send this jm_getRgb2_0)) jm_toString_0)))))))
+(define (ColorDelta.jclassValue) ColorDelta%)
+(JR.registerType "ColorDelta" ColorDelta%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define (ColorDelta.jinit_2 this _rgb1 _rgb2)
+    
+    
+    
+    (let ()
+      (let/ec jreturn
+        (JR.send this jm_setRgb1_1 _rgb1)
+        (JR.send this jm_setRgb2_1 _rgb2)
+        (JR.set-field! f_key this (ColorDelta.jm_getKey_2 _rgb1 _rgb2)))))
+(define (ColorDelta.jnew_2 _rgb1 _rgb2)
+  (define this (new ColorDelta% [jclass "ColorDelta"]))
+  (ColorDelta.jinit_2 this _rgb1 _rgb2)
+  this)
 
-local ColorDelta = {}
-ColorDelta.__index = ColorDelta
-ColorDelta.className = "ColorDelta"
-
-function ColorDelta:_init_fields()
-    self.rgb1 = 0
-    self.rgb2 = 0
-    self.key = nil
-end
-
-
-function ColorDelta.new(rgb1, rgb2)
-    local self = setmetatable({}, ColorDelta)
-    self:_init_fields()
-        self:setRgb1(rgb1)
-        self:setRgb2(rgb2)
-        self.key = ColorDelta.getKey(rgb1, rgb2)
-    return self
-end
-
-
-function ColorDelta:getKey()
-        return self.key
-end
-
-
--- Java overloaded method: Lua keeps the last definition
-function ColorDelta.getKey(rgb1, rgb2)
-        return tostring(StringMaker.new():append(tostring(rgb1)):append(CommonSeps.getInstance().UNDERSCORE):append(tostring(rgb2)))
-end
-
-
-function ColorDelta:getRgb1()
-        return self.rgb1
-end
-
-
-function ColorDelta:setRgb1(rgb1)
-        self.rgb1 = rgb1
-end
-
-
-function ColorDelta:getRgb2()
-        return self.rgb2
-end
-
-
-function ColorDelta:setRgb2(rgb2)
-        self.rgb2 = rgb2
-end
+(define (ColorDelta.jm_getKey_2 _rgb1 _rgb2)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.send (JR.send (JR.send (JR.send (StringMaker.jnew_0) jm_append_1 (JR.str _rgb1)) jm_append_1 (JR.get-field f_UNDERSCORE (CommonSeps.jm_getInstance_0))) jm_append_1 (JR.str _rgb2)) jm_toString_0)))))
 
 
-function ColorDelta:toString()
-        return tostring(StringMaker.new():append("ColorDelta: "):append(StringUtil.getInstance():toString(self:getKey())):append(" RGB1: "):appendint(self:getRgb1()):append(" RGB2: "):appendint(self:getRgb2()))
-end
-ColorDelta.__tostring = function(self) return self:toString() end
-
-return ColorDelta
 

@@ -23,12 +23,13 @@
 (define VisualWaypointLayer%
   (class WaypointLayer%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.layer.waypoint.VisualWaypointLayer")
     (define/override (jm_createHudPaintable_0)
     (let ([_rtsLayerHudPaintable JR.null])
       (let/ec jreturn
         (set! _rtsLayerHudPaintable (WaypointInfoHudPaintableSingleton.jm_getInstance_0))
-        (send _rtsLayerHudPaintable jm_setBasicColorP_1 (JR.className (get-field f_allBinaryGameLayerManagerP this)))
-        (send _rtsLayerHudPaintable jm_setRtsLayer_1 this)
+        (JR.send _rtsLayerHudPaintable jm_setBasicColorP_1 (JR.send (JR.get-field f_allBinaryGameLayerManagerP this) jm_getForegroundBasicColor_0))
+        (JR.send _rtsLayerHudPaintable jm_setRtsLayer_1 this)
         (jreturn _rtsLayerHudPaintable))))
     (define/override (jm_getHudPaintable_0)
     (let ([_rtsLayerHudPaintable JR.null])
@@ -36,6 +37,7 @@
         (set! _rtsLayerHudPaintable (WaypointInfoHudPaintableSingleton.jm_getInstance_0))
         (jreturn _rtsLayerHudPaintable))))))
 (define (VisualWaypointLayer.jclassValue) VisualWaypointLayer%)
+(JR.registerType "VisualWaypointLayer" VisualWaypointLayer%)
 
 (JR.registerClass! VisualWaypointLayer% WaypointLayer% #f)
 

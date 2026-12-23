@@ -1,54 +1,47 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.graphics.j2me.workarea.color
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.graphics.j2me.workarea.color
 
-local JPanel = require("org.allbinary.graphics.j2me.workarea.color.JPanel")
+(require racket/class racket/lazy-require
+  "../../../../../../allbinary_java.rkt"
+  "../../../../../../java/awt/BorderLayout.rkt")
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define ColorChooser%
+  (class JPanel%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.j2me.workarea.color.ColorChooser")
+    (field [f_jColorChooser1 JR.null])
+    (define/public (jm_initComponents_0)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_jColorChooser1 this (JColorChooser.jnew_0))
+        (JR.send this jm_setLayout_1 (BorderLayout.jnew_0))
+        (JR.send this jm_add_2 (JR.get-field f_jColorChooser1 this) (BorderLayout.jstatic_CENTER)))))))
+(define (ColorChooser.jclassValue) ColorChooser%)
+(JR.registerType "ColorChooser" ColorChooser%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local ColorChooser = {}
-ColorChooser.__index = ColorChooser
-ColorChooser.className = "ColorChooser"
-setmetatable(ColorChooser, {__index = JPanel})
-
-function ColorChooser:_init_fields()
-    self.jColorChooser1 = nil
-end
-
-
-function ColorChooser.new()
-    local self = setmetatable(JPanel.new(), ColorChooser)
-    self:_init_fields()
-        self:initComponents()
-    return self
-end
+(define (ColorChooser.jinit_0 this)
+    
+    (let ()
+      (let/ec jreturn
+        (JR.send this jm_initComponents_0))))
+(define (ColorChooser.jnew_0)
+  (define this (new ColorChooser% [jclass "ColorChooser"]))
+  (ColorChooser.jinit_0 this)
+  this)
 
 
-function ColorChooser:initComponents()
-        self.jColorChooser1 = JColorChooser.new()
-        self:setLayout(BorderLayout.new())
-        self:add(self.jColorChooser1, java.awt.BorderLayout.CENTER)
-end
-
-return ColorChooser
 

@@ -1,76 +1,70 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.logic.visual.transform.info.objectConfig
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.visual.transform.info.objectConfig
 
-local DomDocumentHelper = require("org.allbinary.data.tree.dom.document.DomDocumentHelper")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local CryptFileReader = require("org.allbinary.logic.control.crypt.file.CryptFileReader")
-local AbPath = require("org.allbinary.logic.io.path.AbPath")
-local TransformInfoInterface = require("org.allbinary.logic.visual.transform.info.TransformInfoInterface")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
+(require racket/class racket/lazy-require
+  "../../../../../../../allbinary_java.rkt")
+(lazy-require ["../../../../../../../org/allbinary/data/tree/dom/document/DomDocumentHelper.rkt" (DomDocumentHelper.jm_create_1)])
+(lazy-require ["../../../../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../../org/allbinary/logic/control/crypt/file/CryptFileReader.rkt" (CryptFileReader.jnew_2)])
+(lazy-require ["../../../../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
+(lazy-require ["../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.rkt" (LogConfigTypeFactory.jm_getInstance_0)])
+(lazy-require ["../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.rkt" (LogConfigTypes.jstatic_LOGGING)])
+(lazy-require ["./TransformInfoObjectConfigData.rkt" (TransformInfoObjectConfigData.jm_getInstance_0)])
+(lazy-require ["./TransformInfoObjectConfig.rkt" (TransformInfoObjectConfig.jnew_2)])
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define TransformInfoObjectConfigNoManipulationFactory%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigNoManipulationFactory")
+    (field [f_logUtil JR.null])
+    (define/public (jm_getInstance_2 _transformInfoInterface _objectConfigFileAbPath)
+    (let ([_transformInfoObjectConfigData JR.null][_data JR.null][_commonStrings JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (set! _commonStrings (CommonStrings.jm_getInstance_0))
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_VIEWERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 "Could Not Load Object Config" this (JR.get-field f_GET_INSTANCE _commonStrings) _e)))
+            (raise _e)))])
+            (set! _transformInfoObjectConfigData (TransformInfoObjectConfigData.jm_getInstance_0))
+            (set! _data (JR.send (CryptFileReader.jnew_2 (JR.get-field f_UNCRYPTED_EXTENSION _transformInfoObjectConfigData) (JR.get-field f_ENCRYPTED_EXTENSION (JR.send _transformInfoObjectConfigData jm_getInstance_0))) jm_get_1 _objectConfigFileAbPath))
+            (jreturn (TransformInfoObjectConfig.jnew_2 _transformInfoInterface (DomDocumentHelper.jm_create_1 _data)))))))))
+(define (TransformInfoObjectConfigNoManipulationFactory.jclassValue) TransformInfoObjectConfigNoManipulationFactory%)
+(JR.registerType "TransformInfoObjectConfigNoManipulationFactory" TransformInfoObjectConfigNoManipulationFactory%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define TransformInfoObjectConfigNoManipulationFactory.jcell_instance 'jnone)
+(define (TransformInfoObjectConfigNoManipulationFactory.jstatic_instance)
+  (when (eq? TransformInfoObjectConfigNoManipulationFactory.jcell_instance 'jnone) (set! TransformInfoObjectConfigNoManipulationFactory.jcell_instance (TransformInfoObjectConfigNoManipulationFactory.jnew_0)))
+  TransformInfoObjectConfigNoManipulationFactory.jcell_instance)
+(define (TransformInfoObjectConfigNoManipulationFactory.jsetstatic_instance value) (set! TransformInfoObjectConfigNoManipulationFactory.jcell_instance value))
 
-local TransformInfoObjectConfigNoManipulationFactory = {}
-TransformInfoObjectConfigNoManipulationFactory.__index = TransformInfoObjectConfigNoManipulationFactory
-TransformInfoObjectConfigNoManipulationFactory.className = "TransformInfoObjectConfigNoManipulationFactory"
+(define (TransformInfoObjectConfigNoManipulationFactory.jinit_0 this)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (let ()
+      (let/ec jreturn (void))))
+(define (TransformInfoObjectConfigNoManipulationFactory.jnew_0)
+  (define this (new TransformInfoObjectConfigNoManipulationFactory% [jclass "TransformInfoObjectConfigNoManipulationFactory"]))
+  (TransformInfoObjectConfigNoManipulationFactory.jinit_0 this)
+  this)
 
-function TransformInfoObjectConfigNoManipulationFactory:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-end
-
-
-function TransformInfoObjectConfigNoManipulationFactory.getInstance()
-        return TransformInfoObjectConfigNoManipulationFactory.instance
-end
-
-
-function TransformInfoObjectConfigNoManipulationFactory.new()
-    local self = setmetatable({}, TransformInfoObjectConfigNoManipulationFactory)
-    self:_init_fields()
-    return self
-end
+(define (TransformInfoObjectConfigNoManipulationFactory.jm_getInstance_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (TransformInfoObjectConfigNoManipulationFactory.jstatic_instance)))))
 
 
--- throws Exception
--- Java overloaded method: Lua keeps the last definition
-function TransformInfoObjectConfigNoManipulationFactory:getInstance(transformInfoInterface, objectConfigFileAbPath)
-        local try_ok, try_error = pcall(function()
-            local transformInfoObjectConfigData = TransformInfoObjectConfigData.getInstance()
-            local data = CryptFileReader.new(transformInfoObjectConfigData.UNCRYPTED_EXTENSION, transformInfoObjectConfigData:getInstance().ENCRYPTED_EXTENSION):get(objectConfigFileAbPath)
-            return TransformInfoObjectConfig.new(transformInfoInterface, DomDocumentHelper.create(data))
-        end)
-        if not try_ok then
-            local e = try_error
-            local commonStrings = CommonStrings.getInstance()
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().VIEWERROR) then
-                self.logUtil:put("Could Not Load Object Config", self, commonStrings.GET_INSTANCE, e)
-            end
-            error(e, 0)
-        end
-end
-
-TransformInfoObjectConfigNoManipulationFactory.instance = TransformInfoObjectConfigNoManipulationFactory.new()
-
-return TransformInfoObjectConfigNoManipulationFactory
 

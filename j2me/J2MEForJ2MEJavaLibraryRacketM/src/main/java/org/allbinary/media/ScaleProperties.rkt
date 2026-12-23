@@ -43,8 +43,8 @@
 (define (ScaleProperties.jsetstatic_instance value) (set! ScaleProperties.jcell_instance value))
 
 (define (ScaleProperties.jinit_0 this)
-    (set-field! f_scaleX this 1.0)
-    (set-field! f_scaleY this 1.0)
+    (set-field! f_scaleX this (JR.f32 1.0))
+    (set-field! f_scaleY this (JR.f32 1.0))
     
     
     

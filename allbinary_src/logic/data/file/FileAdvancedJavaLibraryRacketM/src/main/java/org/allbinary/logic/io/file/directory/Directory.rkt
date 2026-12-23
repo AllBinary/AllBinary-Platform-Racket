@@ -1,241 +1,232 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.logic.io.file.directory
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.io.file.directory
 
--- local FileFilter = require("java.io.FileFilter")
-local PreLogUtil = require("org.allbinary.logic.communication.log.PreLogUtil")
-local AbFile = require("org.allbinary.logic.io.file.AbFile")
-local FileFactory = require("org.allbinary.logic.io.file.FileFactory")
-local FileWrapperUtil = require("org.allbinary.logic.io.file.FileWrapperUtil")
-local AbPath = require("org.allbinary.logic.io.path.AbPath")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
+(require racket/class racket/lazy-require
+  "../../../../../../allbinary_java.rkt"
+  "../../../../../../java/io/FileFilter.rkt")
+(lazy-require ["../../../../../../org/allbinary/logic/communication/log/PreLogUtil.rkt" (PreLogUtil.jm_putOE_4 PreLogUtil.jm_put_3)])
+(lazy-require ["../../../../../../org/allbinary/logic/io/file/FileFactory.rkt" (FileFactory.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/logic/io/file/FileWrapperUtil.rkt" (FileWrapperUtil.jm_wrapFiles_1)])
+(lazy-require ["../../../../../../org/allbinary/util/BasicArrayListD.rkt" (BasicArrayListD.jnew_0)])
+(provide (all-defined-out))
 
--- Java library Throwable. tostring gives the message like Java getMessage.
-local function java_exception(className, message, cause)
-    if cause == nil and type(message) == "table" then
-        cause = message
-        message = tostring(message)
-    end
-    local exception = {className = className, message = message, cause = cause}
-    function exception:getMessage() return self.message end
-    function exception:getCause() return self.cause end
-    function exception:printStackTrace() print(debug.traceback(tostring(self))) end
-    return setmetatable(exception, {__tostring = function(self) if self.message ~= nil then return tostring(self.message) end return self.className end})
-end
+(define Directory%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.io.file.directory.Directory")
+    (define/public (jm_create_1 jp1)
+      (cond
+        [(and (or (JR.null? jp1) (string? jp1)))
+         ((lambda (_directory)
+    (let ([_directoryFile JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (PreLogUtil.jm_putOE_4 (JR.concat "Error Creating Directories: " _directory) this "create" _e)
+            (jreturn #f)))])
+            (set! _directoryFile (JR.send (FileFactory.jm_getInstance_0) jm_getInstance_1 _directory))
+            (when (not (JR.send _directoryFile jm_isDirectory_0))
+                (begin
+                (PreLogUtil.jm_put_3 (JR.concat "Creating Directories: " _directory) this "create")
+                (when (not (JR.send _directoryFile jm_mkdirs_0))
+                    (begin
+                    (jreturn #f)))))
+            (jreturn #t))))) jp1)]
+        [else
+         ((lambda (_directoryAbPath)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.send this jm_create_1 (JR.send _directoryAbPath jm_toFileSystemString_0)))))) jp1)]))
+    (define/public (jm_remove_1 jp1)
+      (cond
+        [(and (or (JR.null? jp1) (string? jp1)))
+         ((lambda (_existingDirectory)
+    (let ([_existingDirectoryFile JR.null])
+      (let/ec jreturn
+        (set! _existingDirectoryFile (JR.send (FileFactory.jm_getInstance_0) jm_getInstance_1 _existingDirectory))
+        (if (JR.send _existingDirectoryFile jm_isDirectory_0)
+            (begin
+            (if (> (JR.length (JR.send _existingDirectoryFile jm_list_0)) 0)
+                (begin
+                (raise (JR.newException "Exception" (JR.concat (JR.concat "Did not remove category: " _existingDirectory) " because files exist"))))
+                (when (JR.send _existingDirectoryFile jm_delete_0)
+                (begin
+                (PreLogUtil.jm_put_3 (JR.concat "Successfully Removed: " _existingDirectory) "Directory" "remove")))))
+            (begin
+            (raise (JR.newException "Exception" (JR.concat "Category Directory Is Missing:" _existingDirectory)))))))) jp1)]
+        [else
+         ((lambda (_existingDirectoryAbPath)
+    (let ()
+      (let/ec jreturn
+        (JR.send this jm_remove_1 (JR.send _existingDirectoryAbPath jm_toFileSystemString_0))))) jp1)]))
+    (define/public (jm_search_2 jp1 jp2)
+      (cond
+        [(and (or (JR.null? jp1) (string? jp1)) (JR.namedInstance? jp2 "AbFile"))
+         ((lambda (_searchValue _file)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.send this jm_search_3 _searchValue _file #f))))) jp1 jp2)]
+        [(and (exact-integer? jp1) (JR.namedInstance? jp2 "AbFile"))
+         ((lambda (_level _file)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.send this jm_search_3 _level _file #f))))) jp1 jp2)]
+        [(and (JR.namedInstance? jp1 "FileFilter") (JR.namedInstance? jp2 "AbFile"))
+         ((lambda (_fileFilter _file)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.send this jm_search_3 _fileFilter _file #f))))) jp1 jp2)]
+        [else
+         ((lambda (_file _isRecursiveSearch)
+    (let ([_fileList JR.null][_recursiveFileList JR.null][_fileArray JR.null][_files JR.null][_index JR.null])
+      (let/ec jreturn
+        (set! _fileList (BasicArrayListD.jnew_0))
+        (set! _recursiveFileList JR.null)
+        (when (JR.send _file jm_isDirectory_0)
+            (begin
+            (set! _fileArray (JR.send _file jm_listFiles_0))
+            (when (JR.null? _fileArray)
+                (begin
+                (jreturn _fileList)))
+            (set! _files (FileWrapperUtil.jm_wrapFiles_1 _fileArray))
+            (when (JR.null? _files)
+                (begin
+                (jreturn _fileList)))
+            (begin
+                (set! _index 0)
+                (let/ec jbreak (let jloop () (when (< _index (JR.length _files))
+                    (let/ec jcontinue
+                (JR.send _fileList jm_add_1 (vector-ref _files _index))
+                (when _isRecursiveSearch
+                    (begin
+                    (set! _recursiveFileList (JR.send this jm_search_2 (vector-ref _files _index) _isRecursiveSearch))
+                    (JR.send _fileList jm_addAllList_1 _recursiveFileList))))
+                    (set! _index (JR.i32 (+ _index 1))) (jloop)))))))
+        (jreturn _fileList)))) jp1 jp2)]))
+    (define/public (jm_search_3 jp1 jp2 jp3)
+      (cond
+        [(and (or (JR.null? jp1) (string? jp1)) (JR.namedInstance? jp2 "AbFile") (boolean? jp3))
+         ((lambda (_searchValue _file _isRecursiveSearch)
+    (let ([_fileList JR.null][_recursiveFileList JR.null][_fileArray JR.null][_files JR.null][_index JR.null])
+      (let/ec jreturn
+        (set! _fileList (BasicArrayListD.jnew_0))
+        (set! _recursiveFileList JR.null)
+        (when (JR.send _file jm_isDirectory_0)
+            (begin
+            (set! _fileArray (JR.send _file jm_listFiles_0))
+            (when (JR.null? _fileArray)
+                (begin
+                (jreturn _fileList)))
+            (set! _files (FileWrapperUtil.jm_wrapFiles_1 _fileArray))
+            (when (JR.null? _files)
+                (begin
+                (jreturn _fileList)))
+            (begin
+                (set! _index 0)
+                (let/ec jbreak (let jloop () (when (< _index (JR.length _files))
+                    (let/ec jcontinue
+                (when (>= (JR.send (JR.send (vector-ref _files _index) jm_getPath_0) jm_indexOf_1 _searchValue) 0)
+                    (begin
+                    (JR.send _fileList jm_add_1 (vector-ref _files _index))))
+                (when _isRecursiveSearch
+                    (begin
+                    (set! _recursiveFileList (JR.send this jm_search_3 _searchValue (vector-ref _files _index) _isRecursiveSearch))
+                    (JR.send _fileList jm_addAllList_1 _recursiveFileList))))
+                    (set! _index (JR.i32 (+ _index 1))) (jloop)))))))
+        (jreturn _fileList)))) jp1 jp2 jp3)]
+        [(and (exact-integer? jp1) (JR.namedInstance? jp2 "AbFile") (boolean? jp3))
+         ((lambda (_level _file _isRecursiveSearch)
+    (let ([_fileList JR.null][_recursiveFileList JR.null][_fileArray JR.null][_files JR.null][_index JR.null])
+      (let/ec jreturn
+        (set! _fileList (BasicArrayListD.jnew_0))
+        (set! _recursiveFileList JR.null)
+        (when (JR.send _file jm_isDirectory_0)
+            (begin
+            (set! _fileArray (JR.send _file jm_listFiles_0))
+            (when (JR.null? _fileArray)
+                (begin
+                (jreturn _fileList)))
+            (set! _files (FileWrapperUtil.jm_wrapFiles_1 _fileArray))
+            (when (JR.null? _files)
+                (begin
+                (jreturn _fileList)))
+            (begin
+                (set! _index 0)
+                (let/ec jbreak (let jloop () (when (< _index (JR.length _files))
+                    (let/ec jcontinue
+                (JR.send _fileList jm_add_1 (vector-ref _files _index))
+                (when (<= _level 0)
+                    (begin
+                    (jreturn _fileList)))
+                (set! _recursiveFileList (JR.send this jm_search_3 (JR.i32 (- _level 1)) (vector-ref _files _index) _isRecursiveSearch))
+                (JR.send _fileList jm_addAllList_1 _recursiveFileList))
+                    (set! _index (JR.i32 (+ _index 1))) (jloop)))))))
+        (jreturn _fileList)))) jp1 jp2 jp3)]
+        [else
+         ((lambda (_fileFilter _file _isRecursiveSearch)
+    (let ([_fileList JR.null][_recursiveFileList JR.null][_fileArray JR.null][_files JR.null][_size JR.null][_index JR.null])
+      (let/ec jreturn
+        (set! _fileList (BasicArrayListD.jnew_0))
+        (set! _recursiveFileList JR.null)
+        (when (JR.send _file jm_isDirectory_0)
+            (begin
+            (set! _fileArray (JR.send _file jm_listFilesFileFilter_1 _fileFilter))
+            (when (JR.null? _fileArray)
+                (begin
+                (jreturn _fileList)))
+            (set! _files (FileWrapperUtil.jm_wrapFiles_1 _fileArray))
+            (when (JR.null? _files)
+                (begin
+                (jreturn _fileList)))
+            (set! _size (JR.length _files))
+            (begin
+                (set! _index 0)
+                (let/ec jbreak (let jloop () (when (< _index _size)
+                    (let/ec jcontinue
+                (JR.send _fileList jm_add_1 (vector-ref _files _index))
+                (when _isRecursiveSearch
+                    (begin
+                    (set! _recursiveFileList (JR.send this jm_search_3 _fileFilter (vector-ref _files _index) _isRecursiveSearch))
+                    (JR.send _fileList jm_addAllList_1 _recursiveFileList))))
+                    (set! _index (JR.i32 (+ _index 1))) (jloop)))))))
+        (jreturn _fileList)))) jp1 jp2 jp3)]))
+    (define/public (jm_search_1 _file)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.send this jm_search_2 _file #f)))))))
+(define (Directory.jclassValue) Directory%)
+(JR.registerType "Directory" Directory%)
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define Directory.jcell_instance 'jnone)
+(define (Directory.jstatic_instance)
+  (when (eq? Directory.jcell_instance 'jnone) (set! Directory.jcell_instance (Directory.jnew_0)))
+  Directory.jcell_instance)
+(define (Directory.jsetstatic_instance value) (set! Directory.jcell_instance value))
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define (Directory.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
+(define (Directory.jnew_0)
+  (define this (new Directory% [jclass "Directory"]))
+  (Directory.jinit_0 this)
+  this)
 
-local Directory = {}
-Directory.__index = Directory
-Directory.className = "Directory"
-
-
-function Directory.getInstance()
-        return Directory.instance
-end
-
-
-function Directory.new()
-    local self = setmetatable({}, Directory)
-    return self
-end
+(define (Directory.jm_getInstance_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (Directory.jstatic_instance)))))
 
 
-function Directory:create(directoryAbPath)
-        return self:create(directoryAbPath:toFileSystemString())
-end
-
-
--- throws Exception
-function Directory:remove(existingDirectoryAbPath)
-        self:remove(existingDirectoryAbPath:toFileSystemString())
-end
-
-
--- Java overloaded method: Lua keeps the last definition
-function Directory:create(directory)
-        local try_ok, try_error = pcall(function()
-            local directoryFile = FileFactory.getInstance():getInstance(directory)
-            if not directoryFile:isDirectory() then
-                PreLogUtil.put("Creating Directories: " .. directory, self, "create")
-                if not directoryFile:mkdirs() then
-                    return false
-                end
-            end
-            return true
-        end)
-        if not try_ok then
-            local e = try_error
-            PreLogUtil.putOE("Error Creating Directories: " .. directory, self, "create", e)
-            return false
-        end
-end
-
-
--- throws Exception
--- Java overloaded method: Lua keeps the last definition
-function Directory:remove(existingDirectory)
-        local existingDirectoryFile = FileFactory.getInstance():getInstance(existingDirectory)
-        if existingDirectoryFile:isDirectory() then
-            if (existingDirectoryFile:list().n or #existingDirectoryFile:list()) > 0 then
-                error(java_exception("Exception", "Did not remove category: " .. existingDirectory .. " because files exist"), 0)
-            elseif existingDirectoryFile:delete() then
-                PreLogUtil.put("Successfully Removed: " .. existingDirectory, "Directory", "remove")
-            end
-        else
-            error(java_exception("Exception", "Category Directory Is Missing:" .. existingDirectory), 0)
-        end
-end
-
-
-function Directory:search(fileFilter, file)
-        return self:search(fileFilter, file, false)
-end
-
-
--- Java overloaded method: Lua keeps the last definition
-function Directory:search(fileFilter, file, isRecursiveSearch)
-        local fileList = BasicArrayListD.new()
-        local recursiveFileList = nil
-        if file:isDirectory() then
-            local fileArray = file:listFilesFileFilter(fileFilter)
-            if fileArray == nil then
-                return fileList
-            end
-            local files = FileWrapperUtil.wrapFiles(fileArray)
-            if files == nil then
-                return fileList
-            end
-            local size = (files.n or #files)
-            for index = 0, size - 1 do
-                fileList:add(files[index + 1])
-                if isRecursiveSearch then
-                    recursiveFileList = self:search(fileFilter, files[index + 1], isRecursiveSearch)
-                    fileList:addAllList(recursiveFileList)
-                end
-            end
-        end
-        return fileList
-end
-
-
--- Java overloaded method: Lua keeps the last definition
-function Directory:search(file)
-        return self:search(file, false)
-end
-
-
--- Java overloaded method: Lua keeps the last definition
-function Directory:search(file, isRecursiveSearch)
-        local fileList = BasicArrayListD.new()
-        local recursiveFileList = nil
-        if file:isDirectory() then
-            local fileArray = file:listFiles()
-            if fileArray == nil then
-                return fileList
-            end
-            local files = FileWrapperUtil.wrapFiles(fileArray)
-            if files == nil then
-                return fileList
-            end
-            for index = 0, (files.n or #files) - 1 do
-                fileList:add(files[index + 1])
-                if isRecursiveSearch then
-                    recursiveFileList = self:search(files[index + 1], isRecursiveSearch)
-                    fileList:addAllList(recursiveFileList)
-                end
-            end
-        end
-        return fileList
-end
-
-
--- Java overloaded method: Lua keeps the last definition
-function Directory:search(searchValue, file)
-        return self:search(searchValue, file, false)
-end
-
-
--- Java overloaded method: Lua keeps the last definition
-function Directory:search(searchValue, file, isRecursiveSearch)
-        local fileList = BasicArrayListD.new()
-        local recursiveFileList = nil
-        if file:isDirectory() then
-            local fileArray = file:listFiles()
-            if fileArray == nil then
-                return fileList
-            end
-            local files = FileWrapperUtil.wrapFiles(fileArray)
-            if files == nil then
-                return fileList
-            end
-            for index = 0, (files.n or #files) - 1 do
-                if files[index + 1]:getPath():indexOf(searchValue) >= 0 then
-                    fileList:add(files[index + 1])
-                end
-                if isRecursiveSearch then
-                    recursiveFileList = self:search(searchValue, files[index + 1], isRecursiveSearch)
-                    fileList:addAllList(recursiveFileList)
-                end
-            end
-        end
-        return fileList
-end
-
-
--- Java overloaded method: Lua keeps the last definition
-function Directory:search(level, file)
-        return self:search(level, file, false)
-end
-
-
--- Java overloaded method: Lua keeps the last definition
-function Directory:search(level, file, isRecursiveSearch)
-        local fileList = BasicArrayListD.new()
-        local recursiveFileList = nil
-        if file:isDirectory() then
-            local fileArray = file:listFiles()
-            if fileArray == nil then
-                return fileList
-            end
-            local files = FileWrapperUtil.wrapFiles(fileArray)
-            if files == nil then
-                return fileList
-            end
-            for index = 0, (files.n or #files) - 1 do
-                fileList:add(files[index + 1])
-                if level <= 0 then
-                    return fileList
-                end
-                recursiveFileList = self:search(level - 1, files[index + 1], isRecursiveSearch)
-                fileList:addAllList(recursiveFileList)
-            end
-        end
-        return fileList
-end
-
-Directory.instance = Directory.new()
-
-return Directory
 

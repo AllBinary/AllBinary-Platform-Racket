@@ -1,102 +1,94 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.business.category.properties.root.store.theme
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.business.category.properties.root.store.theme
 
--- local HashMap = require("java.util.HashMap")
--- local HttpServletRequest = require("javax.servlet.http.HttpServletRequest")
-local RootStoreCategoryProperties = require("org.allbinary.business.category.properties.root.store.RootStoreCategoryProperties")
-local StoreFrontFactory = require("org.allbinary.business.context.modules.storefront.StoreFrontFactory")
-local StoreFrontInterface = require("org.allbinary.business.context.modules.storefront.StoreFrontInterface")
-local FREEBLISKET_PATH_GLOBALS = require("org.allbinary.globals.FREEBLISKET_PATH_GLOBALS")
-local URLGLOBALS = require("org.allbinary.globals.URLGLOBALS")
-local AbPath = require("org.allbinary.logic.io.path.AbPath")
-local AbPathData = require("org.allbinary.logic.io.path.AbPathData")
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local StringUtil = require("org.allbinary.logic.string.StringUtil")
-local TransformInfoHttpStoreInterface = require("org.allbinary.logic.visual.transform.info.TransformInfoHttpStoreInterface")
-local TransformInfoInterface = require("org.allbinary.logic.visual.transform.info.TransformInfoInterface")
-local Node = require("org.w3c.dom.Node")
+(require racket/class racket/lazy-require
+  "../../../../../../../../allbinary_java.rkt"
+  "../../../../../../../../java/util/HashMap.rkt"
+  "../../../../../../../../org/allbinary/business/category/properties/root/store/RootStoreCategoryProperties.rkt")
+(lazy-require ["../../../../../../../../org/allbinary/business/context/modules/storefront/StoreFrontFactory.rkt" (StoreFrontFactory.jm_getInstance_1)])
+(lazy-require ["../../../../../../../../org/allbinary/globals/FREEBLISKET_PATH_GLOBALS.rkt" (FREEBLISKET_PATH_GLOBALS.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../org/allbinary/globals/URLGLOBALS.rkt" (URLGLOBALS.jm_getMainPath_0)])
+(lazy-require ["../../../../../../../../org/allbinary/logic/io/path/AbPath.rkt" (AbPath.jnew_2)])
+(lazy-require ["../../../../../../../../org/allbinary/logic/io/path/AbPathData.rkt" (AbPathData.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../org/allbinary/logic/string/StringMaker.rkt" (StringMaker.jnew_0)])
+(lazy-require ["../../../../../../../../org/allbinary/logic/string/StringUtil.rkt" (StringUtil.jm_getInstance_0)])
+(provide (all-defined-out))
+(provide (all-from-out "../../../../../../../../org/allbinary/business/category/properties/root/store/RootStoreCategoryProperties.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define RootStoreThemeCategoryProperties%
+  (class RootStoreCategoryProperties%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.business.category.properties.root.store.theme.RootStoreThemeCategoryProperties")
+    (define/override (jm_initPath_0)
+    (let ([_transformInfoHttpStoreInterface JR.null][_storeFrontInterface JR.null][_stringBuffer JR.null][_abPath JR.null][_httpServletRequest JR.null])
+      (let/ec jreturn
+        (set! _transformInfoHttpStoreInterface (JR.get-field f_transformInfoInterface this))
+        (set! _storeFrontInterface (StoreFrontFactory.jm_getInstance_1 (JR.send _transformInfoHttpStoreInterface jm_getStoreName_0)))
+        (set! _stringBuffer (StringMaker.jnew_0))
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_SEPARATOR (AbPathData.jm_getInstance_0)))
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_XSLPATH (FREEBLISKET_PATH_GLOBALS.jm_getInstance_0)))
+        (JR.send _stringBuffer jm_append_1 (JR.send _storeFrontInterface jm_getName_0))
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_SEPARATOR (AbPathData.jm_getInstance_0)))
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_THEMEPATH (FREEBLISKET_PATH_GLOBALS.jm_getInstance_0)))
+        (set! _abPath (AbPath.jnew_2 (JR.send _stringBuffer jm_toString_0) (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0))))
+        (set! _httpServletRequest (JR.send (JR.send _transformInfoHttpStoreInterface jm_getPageContext_0) jm_getRequest_0))
+        (JR.set-field! f_webAppAbPath this (AbPath.jnew_2 (JR.concat (JR.str (JR.send _httpServletRequest jm_getContextPath_0)) (JR.send _abPath jm_toString_0)) (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0))))
+        (JR.send this jm_setRootFilePath_1 (AbPath.jnew_2 (JR.concat (URLGLOBALS.jm_getMainPath_0) (JR.send _abPath jm_toString_0)) (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))))))))
+(define (RootStoreThemeCategoryProperties.jclassValue) RootStoreThemeCategoryProperties%)
+(JR.registerType "RootStoreThemeCategoryProperties" RootStoreThemeCategoryProperties%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! RootStoreThemeCategoryProperties% RootStoreCategoryProperties% #f)
 
-local RootStoreThemeCategoryProperties = {}
-RootStoreThemeCategoryProperties.__index = RootStoreThemeCategoryProperties
-RootStoreThemeCategoryProperties.className = "RootStoreThemeCategoryProperties"
-setmetatable(RootStoreThemeCategoryProperties, {__index = RootStoreCategoryProperties})
+(define (RootStoreThemeCategoryProperties.jinit_1 this _transformInfoInterface)
+  (RootStoreCategoryProperties.jinit_1 this _transformInfoInterface)
+    (let ()
+      (let/ec jreturn
+        (void))))
+(define (RootStoreThemeCategoryProperties.jnew_1 _transformInfoInterface)
+  (JR.clinitChain RootStoreCategoryProperties%)
+  (define this (new RootStoreThemeCategoryProperties% [jclass "RootStoreThemeCategoryProperties"]))
+  (RootStoreThemeCategoryProperties.jinit_1 this _transformInfoInterface)
+  this)
 
-function RootStoreThemeCategoryProperties.new(...)
-    local count = select("#", ...)
-    if count == 1 then return RootStoreThemeCategoryProperties._new1(...)
-    elseif count == 2 then return RootStoreThemeCategoryProperties._new2(...)
-    elseif count == 2 then return RootStoreThemeCategoryProperties._new2(...)
-    elseif count == 2 then return RootStoreThemeCategoryProperties._new2(...)
-    end
-end
+(define (RootStoreThemeCategoryProperties.jinit_2 this jp1 jp2)
+      (cond
+        [(and (JR.namedInstance? jp1 "TransformInfoInterface") (JR.namedInstance? jp2 "AbPath"))
+         ((lambda (_transformInfoInterface _abPath)
+  (RootStoreCategoryProperties.jinit_2 this _transformInfoInterface _abPath)
+    (let ()
+      (let/ec jreturn
+        (void)))) jp1 jp2)]
+        [(and (JR.namedInstance? jp1 "TransformInfoInterface") (JR.namedInstance? jp2 "Node"))
+         ((lambda (_transformInfoInterface _node)
+  (RootStoreCategoryProperties.jinit_2 this _transformInfoInterface _node)
+    (let ()
+      (let/ec jreturn
+        (void)))) jp1 jp2)]
+        [else
+         ((lambda (_transformInfoInterface _categoryPropertiesHashMap)
+  (RootStoreCategoryProperties.jinit_2 this _transformInfoInterface _categoryPropertiesHashMap)
+    (let ()
+      (let/ec jreturn
+        (void)))) jp1 jp2)]))
 
-
-function RootStoreThemeCategoryProperties._new1(transformInfoInterface)
-    local self = setmetatable(RootStoreCategoryProperties.new(transformInfoInterface), RootStoreThemeCategoryProperties)
-        -- super(...) made self above
-    return self
-end
-
-
-function RootStoreThemeCategoryProperties._new2(transformInfoInterface, abPath)
-    local self = setmetatable(RootStoreCategoryProperties.new(transformInfoInterface, abPath), RootStoreThemeCategoryProperties)
-        -- super(...) made self above
-    return self
-end
-
-
-function RootStoreThemeCategoryProperties._new2(transformInfoInterface, node)
-    local self = setmetatable(RootStoreCategoryProperties.new(transformInfoInterface, node), RootStoreThemeCategoryProperties)
-        -- super(...) made self above
-    return self
-end
-
-
-function RootStoreThemeCategoryProperties._new2(transformInfoInterface, categoryPropertiesHashMap)
-    local self = setmetatable(RootStoreCategoryProperties.new(transformInfoInterface, categoryPropertiesHashMap), RootStoreThemeCategoryProperties)
-        -- super(...) made self above
-    return self
-end
+(define (RootStoreThemeCategoryProperties.jnew_2 jp1 jp2)
+  (JR.clinitChain RootStoreCategoryProperties%)
+  (define this (new RootStoreThemeCategoryProperties% [jclass "RootStoreThemeCategoryProperties"]))
+  (RootStoreThemeCategoryProperties.jinit_2 this jp1 jp2)
+  this)
 
 
--- throws Exception
-function RootStoreThemeCategoryProperties:initPath()
-        local transformInfoHttpStoreInterface = self.transformInfoInterface
-        local storeFrontInterface = StoreFrontFactory.getInstance(transformInfoHttpStoreInterface:getStoreName())
-        local stringBuffer = StringMaker.new()
-        stringBuffer:append(AbPathData.getInstance().SEPARATOR)
-        stringBuffer:append(self.FREEBLISKET_PATH_GLOBALS:getInstance().XSLPATH)
-        stringBuffer:append(storeFrontInterface:getName())
-        stringBuffer:append(AbPathData.getInstance().SEPARATOR)
-        stringBuffer:append(self.FREEBLISKET_PATH_GLOBALS:getInstance().THEMEPATH)
-        local abPath = AbPath.new(tostring(stringBuffer), StringUtil.getInstance().EMPTY_STRING)
-        local httpServletRequest = transformInfoHttpStoreInterface:getPageContext():getRequest()
-        self.webAppAbPath = AbPath.new(tostring(httpServletRequest:getContextPath()) .. tostring(abPath), StringUtil.getInstance().EMPTY_STRING)
-        self:setRootFilePath(AbPath.new(tostring(self.URLGLOBALS:getMainPath()) .. tostring(abPath), StringUtil.getInstance().EMPTY_STRING))
-end
-
-return RootStoreThemeCategoryProperties
 

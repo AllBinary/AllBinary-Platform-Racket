@@ -30,7 +30,7 @@
     (define/public (jm_getGradient_0)
     (let ()
       (let/ec jreturn
-        (jreturn (/ (JR.send this jm_getDeltaY_0) (JR.send this jm_getDeltaX_0))))))
+        (jreturn (JR.fdiv (JR.send this jm_getDeltaY_0) (JR.send this jm_getDeltaX_0))))))
     (define/public (jm_update_0)
     (let ()
       (let/ec jreturn

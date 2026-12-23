@@ -1,61 +1,46 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.business.advertisement.campaign
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.business.advertisement.campaign
 
-local AdvertisementsInterface = require("org.allbinary.business.advertisement.AdvertisementsInterface")
-local AdvertisementSearchInterface = require("org.allbinary.business.advertisement.search.AdvertisementSearchInterface")
+(require racket/class racket/lazy-require
+  "../../../../../allbinary_java.rkt")
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define AdvertisementCampaignInterface%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.business.advertisement.campaign.AdvertisementCampaignInterface")
+    (define/public (jm_getName_0)
+      (raise (JR.newException "AbstractMethodError" "getName")))
+    (define/public (jm_getComponent_0)
+      (raise (JR.newException "AbstractMethodError" "getComponent")))
+    (define/public (jm_setName_1 _name)
+      (raise (JR.newException "AbstractMethodError" "setName")))
+    (define/public (jm_setComponentName_1 _name)
+      (raise (JR.newException "AbstractMethodError" "setComponentName")))
+    (define/public (jm_search_1 _advertisementSearchInterface)
+      (raise (JR.newException "AbstractMethodError" "search")))))
+(define (AdvertisementCampaignInterface.jclassValue) AdvertisementCampaignInterface%)
+(JR.registerType "AdvertisementCampaignInterface" AdvertisementCampaignInterface%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
--- Java interface
-local AdvertisementCampaignInterface = {}
-AdvertisementCampaignInterface.__index = AdvertisementCampaignInterface
-AdvertisementCampaignInterface.className = "AdvertisementCampaignInterface"
-
-
-function AdvertisementCampaignInterface:getName()
-    error("abstract method getName")
-end
-
-
-function AdvertisementCampaignInterface:getComponent()
-    error("abstract method getComponent")
-end
-
-
-function AdvertisementCampaignInterface:setName(name)
-    error("abstract method setName")
-end
+(define (AdvertisementCampaignInterface.jinit_0 this)
+  (void))
+(define (AdvertisementCampaignInterface.jnew_0)
+  (define this (new AdvertisementCampaignInterface% [jclass "AdvertisementCampaignInterface"]))
+  (AdvertisementCampaignInterface.jinit_0 this)
+  this)
 
 
-function AdvertisementCampaignInterface:setComponentName(name)
-    error("abstract method setComponentName")
-end
-
-
-function AdvertisementCampaignInterface:search(advertisementSearchInterface)
-    error("abstract method search")
-end
-
-return AdvertisementCampaignInterface
 

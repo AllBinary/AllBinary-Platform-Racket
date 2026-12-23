@@ -22,6 +22,7 @@
 (define GeographicPathFinderBase%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.graphics.geography.pathfinding.GeographicPathFinderBase")
     (field [f_commonStrings JR.null])
     (define/public (jm_searchTotalPath_3 _startPathFindingNodeList _endPathFindingNodeList _totalPaths)
     (let ()
@@ -32,6 +33,7 @@
       (let/ec jreturn
         (raise (JR.newException "RuntimeException")))))))
 (define (GeographicPathFinderBase.jclassValue) GeographicPathFinderBase%)
+(JR.registerType "GeographicPathFinderBase" GeographicPathFinderBase%)
 
 (define GeographicPathFinderBase.jcell_NULL_GEOGRAPHIC_PATH_FINDER_BASE 'jnone)
 (define (GeographicPathFinderBase.jstatic_NULL_GEOGRAPHIC_PATH_FINDER_BASE)

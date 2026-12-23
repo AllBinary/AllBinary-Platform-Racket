@@ -1,136 +1,141 @@
--- Generated Code Do Not Modify
--- package org.allbinary.time
+#lang racket/base
+;; Generated Code Do Not Modify
+;; package org.allbinary.time
 
--- local Calendar = require("java.util.Calendar")
-local Assertions = require("org.junit.jupiter.api.Assertions")
-local DisplayName = require("org.junit.jupiter.api.DisplayName")
-local Test = require("org.junit.jupiter.api.Test")
+(require racket/class racket/lazy-require
+  "../../../allbinary_java.rkt"
+  "../../../java/util/Calendar.rkt"
+  "./TimeTypeUtil.rkt")
+(lazy-require ["../../../org/junit/jupiter/api/Assertions.rkt" (Assertions.jm_assertEquals_3 Assertions.jm_assertTrue_2 Assertions.jm_assertFalse_2 Assertions.jm_assertFalse_1 Assertions.jm_assertEquals_2 Assertions.jm_assertSame_2)])
+(provide (all-defined-out))
 
-local function java_new_array(default, size, ...)
-    local array = {n = size}
-    for index = 1, size do
-        if select("#", ...) > 0 then array[index] = java_new_array(default, ...) else array[index] = default end
-    end
-    return array
-end
+(define TimeTypeTest%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.time.TimeTypeTest")
+    (define/public (jm_isNight_returnsTrue_for_hours_less_than_6_0)
+    (let ([_util JR.null][_h JR.null])
+      (let/ec jreturn
+        (let/ec jbreak (JR.forEach (JR.typedArray #\I (vector 0 1 2 3 4 5)) (lambda (_h)
+                (let/ec jcontinue
+            (set! _util (TimeTypeTest_TestableTimeTypeUtil.jnew_1 _h))
+            (Assertions.jm_assertTrue_2 (JR.send _util jm_isNight_0) (JR.concat "Expected night for hour=" (JR.str _h))))))))))
+    (define/public (jm_isNight_returnsTrue_for_hours_greater_than_18_0)
+    (let ([_util JR.null][_h JR.null])
+      (let/ec jreturn
+        (let/ec jbreak (JR.forEach (JR.typedArray #\I (vector 19 20 21 22 23)) (lambda (_h)
+                (let/ec jcontinue
+            (set! _util (TimeTypeTest_TestableTimeTypeUtil.jnew_1 _h))
+            (Assertions.jm_assertTrue_2 (JR.send _util jm_isNight_0) (JR.concat "Expected night for hour=" (JR.str _h))))))))))
+    (define/public (jm_isNight_returnsFalse_for_boundary_hours_6_and_18_0)
+    (let ([_util JR.null][_h JR.null])
+      (let/ec jreturn
+        (let/ec jbreak (JR.forEach (JR.typedArray #\I (vector 6 18)) (lambda (_h)
+                (let/ec jcontinue
+            (set! _util (TimeTypeTest_TestableTimeTypeUtil.jnew_1 _h))
+            (Assertions.jm_assertFalse_2 (JR.send _util jm_isNight_0) (JR.concat "Expected day for boundary hour=" (JR.str _h))))))))))
+    (define/public (jm_getNightOrDay_returns_expected_label_0)
+    (let ([_nightUtil JR.null][_dayUtil JR.null])
+      (let/ec jreturn
+        (set! _nightUtil (TimeTypeTest_TestableTimeTypeUtil.jnew_1 0))
+        (Assertions.jm_assertEquals_2 (JR.get-field f_NIGHT _nightUtil) (JR.send _nightUtil jm_getNightOrDay_0))
+        (set! _dayUtil (TimeTypeTest_TestableTimeTypeUtil.jnew_1 12))
+        (Assertions.jm_assertEquals_2 (JR.get-field f_DAY _dayUtil) (JR.send _dayUtil jm_getNightOrDay_0)))))
+    (define/public (jm_getHourOfDay_long_converts_epoch_to_local_hour_0)
+    (let ([_util JR.null][_millis JR.null][_h JR.null])
+      (let/ec jreturn
+        (set! _util (TimeTypeUtil.jnew_0))
+        (let/ec jbreak (JR.forEach (JR.typedArray #\I (vector 0 6 12 18 23)) (lambda (_h)
+                (let/ec jcontinue
+            (set! _millis (TimeTypeTest.jm_millisForHourLocal_1 _h))
+            (Assertions.jm_assertEquals_3 _h (JR.send _util jm_getHourOfDay_1 _millis) (JR.concat "Hour mismatch for h=" (JR.str _h))))))))))
+    (define/public (jm_isNight_long_expected_ranges_0)
+    (let ([_util JR.null][_millis JR.null][_h JR.null])
+      (let/ec jreturn
+        (set! _util (TimeTypeUtil.jnew_0))
+        (let/ec jbreak (JR.forEach (JR.typedArray #\I (vector 0 1 2 3 4 5 19 20 21 22 23)) (lambda (_h)
+                (let/ec jcontinue
+            (set! _millis (TimeTypeTest.jm_millisForHourLocal_1 _h))
+            (Assertions.jm_assertTrue_2 (JR.send _util jm_isNight_1 _millis) (JR.concat "Expected night for hour=" (JR.str _h)))))))
+        (let/ec jbreak (JR.forEach (JR.typedArray #\I (vector 6 7 12 18)) (lambda (_h)
+                (let/ec jcontinue
+            (set! _millis (TimeTypeTest.jm_millisForHourLocal_1 _h))
+            (Assertions.jm_assertFalse_2 (JR.send _util jm_isNight_1 _millis) (JR.concat "Expected day for hour=" (JR.str _h))))))))))
+    (define/public (jm_getNightOrDay_long_consistency_0)
+    (let ([_util JR.null][_nightMillis JR.null][_dayMillis JR.null])
+      (let/ec jreturn
+        (set! _util (TimeTypeUtil.jnew_0))
+        (set! _nightMillis (TimeTypeTest.jm_millisForHourLocal_1 0))
+        (set! _dayMillis (TimeTypeTest.jm_millisForHourLocal_1 12))
+        (Assertions.jm_assertEquals_2 (JR.get-field f_NIGHT _util) (JR.send _util jm_getNightOrDay_1 _nightMillis))
+        (Assertions.jm_assertEquals_2 (JR.get-field f_DAY _util) (JR.send _util jm_getNightOrDay_1 _dayMillis)))))
+    (define/public (jm_boundaries_day_for_long_based_api_0)
+    (let ([_util JR.null][_millis JR.null][_h JR.null])
+      (let/ec jreturn
+        (set! _util (TimeTypeUtil.jnew_0))
+        (let/ec jbreak (JR.forEach (JR.typedArray #\I (vector 6 18)) (lambda (_h)
+                (let/ec jcontinue
+            (set! _millis (TimeTypeTest.jm_millisForHourLocal_1 _h))
+            (Assertions.jm_assertFalse_1 (JR.send _util jm_isNight_1 _millis))
+            (Assertions.jm_assertEquals_2 (JR.get-field f_DAY _util) (JR.send _util jm_getNightOrDay_1 _millis)))))))))
+    (define/public (jm_constants_accessible_and_stable_0)
+    (let ([_util JR.null])
+      (let/ec jreturn
+        (set! _util (TimeTypeUtil.jnew_0))
+        (Assertions.jm_assertEquals_2 "Night" (JR.get-field f_NIGHT _util))
+        (Assertions.jm_assertEquals_2 "Day" (JR.get-field f_DAY _util)))))
+    (define/public (jm_getInstance_returns_same_singleton_0)
+    (let ([_a JR.null][_b JR.null])
+      (let/ec jreturn
+        (set! _a (TimeTypeUtil.jm_getInstance_0))
+        (set! _b (TimeTypeUtil.jm_getInstance_0))
+        (Assertions.jm_assertSame_2 _a _b))))))
+(define (TimeTypeTest.jclassValue) TimeTypeTest%)
+(JR.registerType "TimeTypeTest" TimeTypeTest%)
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define (TimeTypeTest.jinit_0 this)
+  (void))
+(define (TimeTypeTest.jnew_0)
+  (define this (new TimeTypeTest% [jclass "TimeTypeTest"]))
+  (TimeTypeTest.jinit_0 this)
+  this)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define (TimeTypeTest.jm_millisForHourLocal_1 _hour)
+    (let ([_cal JR.null])
+      (let/ec jreturn
+        (set! _cal (Calendar.jm_getInstance_0))
+        (JR.send _cal jm_set_2 (Calendar.jstatic_HOUR_OF_DAY) _hour)
+        (JR.send _cal jm_set_2 (Calendar.jstatic_MINUTE) 0)
+        (JR.send _cal jm_set_2 (Calendar.jstatic_SECOND) 0)
+        (JR.send _cal jm_set_2 (Calendar.jstatic_MILLISECOND) 0)
+        (jreturn (JR.send _cal jm_getTimeInMillis_0)))))
 
-local TimeTypeTest = {}
-TimeTypeTest.__index = TimeTypeTest
-TimeTypeTest.className = "TimeTypeTest"
-local TestableTimeTypeUtil = {}
-    TestableTimeTypeUtil.__index = TestableTimeTypeUtil
-    TestableTimeTypeUtil.className = "TestableTimeTypeUtil"
-    setmetatable(TestableTimeTypeUtil, {__index = TimeTypeUtil})
-    TimeTypeTest.TestableTimeTypeUtil = TestableTimeTypeUtil
+(define TimeTypeTest_TestableTimeTypeUtil%
+  (class TimeTypeUtil%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.time.TimeTypeTest_TestableTimeTypeUtil")
+    (field [f_hour 0])
+    (define/override (jm_getHourOfDay_0)
+    (let ()
+      (let/ec jreturn
+            (jreturn (JR.get-field f_hour this)))))))
+(define (TimeTypeTest_TestableTimeTypeUtil.jclassValue) TimeTypeTest_TestableTimeTypeUtil%)
+(JR.registerType "TimeTypeTest_TestableTimeTypeUtil" TimeTypeTest_TestableTimeTypeUtil%)
 
-    function TestableTimeTypeUtil:_init_fields()
-        self.hour = nil
-    end
-    
+(JR.registerClass! TimeTypeTest_TestableTimeTypeUtil% TimeTypeUtil% #f)
 
-    function TimeTypeTest.new(hour)
-        local self = setmetatable(TimeTypeUtil.new(), TimeTypeTest)
-        self:_init_fields()
-            self.hour = hour
-        return self
-    end
-    
-
-    function TimeTypeTest:getHourOfDay()
-            return self.hour
-    end
-
-
-function TimeTypeTest.new()
-    local self = setmetatable({}, TimeTypeTest)
-    return self
-end
-
-
-function TimeTypeTest.millisForHourLocal(hour)
-        local cal = Calendar.getInstance()
-        cal:set(Calendar.HOUR_OF_DAY, hour)
-        cal:set(Calendar.MINUTE, 0)
-        cal:set(Calendar.SECOND, 0)
-        cal:set(Calendar.MILLISECOND, 0)
-        return cal:getTimeInMillis()
-end
+(define (TimeTypeTest_TestableTimeTypeUtil.jinit_1 this _hour)
+  (TimeTypeUtil.jinit_0 this)
+        
+    (let ()
+      (let/ec jreturn
+            (JR.set-field! f_hour this _hour))))
+(define (TimeTypeTest_TestableTimeTypeUtil.jnew_1 _hour)
+  (JR.clinitChain TimeTypeUtil%)
+  (define this (new TimeTypeTest_TestableTimeTypeUtil% [jclass "TimeTypeTest_TestableTimeTypeUtil"]))
+  (TimeTypeTest_TestableTimeTypeUtil.jinit_1 this _hour)
+  this)
 
 
-function TimeTypeTest:isNight_returnsTrue_for_hours_less_than_6()
-        --[[ Otherwise - statement - ForEachStmt ]]
-end
 
-
-function TimeTypeTest:isNight_returnsTrue_for_hours_greater_than_18()
-        --[[ Otherwise - statement - ForEachStmt ]]
-end
-
-
-function TimeTypeTest:isNight_returnsFalse_for_boundary_hours_6_and_18()
-        --[[ Otherwise - statement - ForEachStmt ]]
-end
-
-
-function TimeTypeTest:getNightOrDay_returns_expected_label()
-        local nightUtil = TestableTimeTypeUtil.new(0)
-        Assertions.assertEquals(nightUtil.NIGHT, nightUtil:getNightOrDay())
-        local dayUtil = TestableTimeTypeUtil.new(12)
-        Assertions.assertEquals(dayUtil.DAY, dayUtil:getNightOrDay())
-end
-
-
-function TimeTypeTest:getHourOfDay_long_converts_epoch_to_local_hour()
-        local util = TimeTypeUtil.new()
-        --[[ Otherwise - statement - ForEachStmt ]]
-end
-
-
-function TimeTypeTest:isNight_long_expected_ranges()
-        local util = TimeTypeUtil.new()
-        --[[ Otherwise - statement - ForEachStmt ]]
-        --[[ Otherwise - statement - ForEachStmt ]]
-end
-
-
-function TimeTypeTest:getNightOrDay_long_consistency()
-        local util = TimeTypeUtil.new()
-        local nightMillis = TimeTypeTest.millisForHourLocal(0)
-        local dayMillis = TimeTypeTest.millisForHourLocal(12)
-        Assertions.assertEquals(util.NIGHT, util:getNightOrDay(nightMillis))
-        Assertions.assertEquals(util.DAY, util:getNightOrDay(dayMillis))
-end
-
-
-function TimeTypeTest:boundaries_day_for_long_based_api()
-        local util = TimeTypeUtil.new()
-        --[[ Otherwise - statement - ForEachStmt ]]
-end
-
-
-function TimeTypeTest:constants_accessible_and_stable()
-        local util = TimeTypeUtil.new()
-        Assertions.assertEquals("Night", util.NIGHT)
-        Assertions.assertEquals("Day", util.DAY)
-end
-
-
-function TimeTypeTest:getInstance_returns_same_singleton()
-        local a = TimeTypeUtil.getInstance()
-        local b = TimeTypeUtil.getInstance()
-        Assertions.assertSame(a, b)
-end
-
-return TimeTypeTest
 

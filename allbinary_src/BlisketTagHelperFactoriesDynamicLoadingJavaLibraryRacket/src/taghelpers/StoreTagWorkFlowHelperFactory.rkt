@@ -1,53 +1,57 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package taghelpers
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package taghelpers
 
--- local HashMap = require("java.util.HashMap")
--- local PageContext = require("javax.servlet.jsp.PageContext")
-local HelperFactory = require("admin.taghelpers.HelperFactory")
-local LicensingException = require("org.allbinary.logic.system.security.licensing.LicensingException")
-local TagHelperFactoryInterface = require("admin.taghelpers.TagHelperFactoryInterface")
+(require racket/class racket/lazy-require
+  "../allbinary_java.rkt"
+  "../java/util/HashMap.rkt"
+  "../admin/taghelpers/TagHelperFactoryInterface.rkt")
+(lazy-require ["../admin/taghelpers/HelperFactory.rkt" (HelperFactory.jm_getInstance_4)])
+(provide (all-defined-out))
+(provide (all-from-out "../admin/taghelpers/TagHelperFactoryInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define StoreTagWorkFlowHelperFactory%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "taghelpers.StoreTagWorkFlowHelperFactory")
+    (define/public (jm_getInstance_2 _propertiesHashMap _pageContext)
+    (let ()
+      (let/ec jreturn
+        (jreturn (HelperFactory.jm_getInstance_4 (StoreTagWorkFlowHelperFactory.jstatic_FACTORYNAME) (StoreTagWorkFlowHelperFactory.jstatic_CLASSNAME) _propertiesHashMap _pageContext)))))))
+(define (StoreTagWorkFlowHelperFactory.jclassValue) StoreTagWorkFlowHelperFactory%)
+(JR.registerType "StoreTagWorkFlowHelperFactory" StoreTagWorkFlowHelperFactory%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define StoreTagWorkFlowHelperFactory.jcell_CLASSNAME 'jnone)
+(define (StoreTagWorkFlowHelperFactory.jstatic_CLASSNAME)
+  (when (eq? StoreTagWorkFlowHelperFactory.jcell_CLASSNAME 'jnone) (set! StoreTagWorkFlowHelperFactory.jcell_CLASSNAME "taghelpers.StoreTagWorkFlowHelper"))
+  StoreTagWorkFlowHelperFactory.jcell_CLASSNAME)
+(define (StoreTagWorkFlowHelperFactory.jsetstatic_CLASSNAME value) (set! StoreTagWorkFlowHelperFactory.jcell_CLASSNAME value))
 
-local StoreTagWorkFlowHelperFactory = {}
-StoreTagWorkFlowHelperFactory.__index = StoreTagWorkFlowHelperFactory
-StoreTagWorkFlowHelperFactory.className = "StoreTagWorkFlowHelperFactory"
+(define StoreTagWorkFlowHelperFactory.jcell_FACTORYNAME 'jnone)
+(define (StoreTagWorkFlowHelperFactory.jstatic_FACTORYNAME)
+  (when (eq? StoreTagWorkFlowHelperFactory.jcell_FACTORYNAME 'jnone) (set! StoreTagWorkFlowHelperFactory.jcell_FACTORYNAME "taghelpers.StoreTagWorkFlowHelperFactory"))
+  StoreTagWorkFlowHelperFactory.jcell_FACTORYNAME)
+(define (StoreTagWorkFlowHelperFactory.jsetstatic_FACTORYNAME value) (set! StoreTagWorkFlowHelperFactory.jcell_FACTORYNAME value))
+
+(define (StoreTagWorkFlowHelperFactory.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
+(define (StoreTagWorkFlowHelperFactory.jnew_0)
+  (define this (new StoreTagWorkFlowHelperFactory% [jclass "StoreTagWorkFlowHelperFactory"]))
+  (StoreTagWorkFlowHelperFactory.jinit_0 this)
+  this)
 
 
-function StoreTagWorkFlowHelperFactory.new()
-    local self = setmetatable({}, StoreTagWorkFlowHelperFactory)
-    return self
-end
-
-
--- throws Exception, LicensingException
-function StoreTagWorkFlowHelperFactory:getInstance(propertiesHashMap, pageContext)
-        return HelperFactory.getInstance(StoreTagWorkFlowHelperFactory.FACTORYNAME, StoreTagWorkFlowHelperFactory.CLASSNAME, propertiesHashMap, pageContext)
-end
-
-StoreTagWorkFlowHelperFactory.CLASSNAME = "taghelpers.StoreTagWorkFlowHelper"
-StoreTagWorkFlowHelperFactory.FACTORYNAME = "taghelpers.StoreTagWorkFlowHelperFactory"
-
-return StoreTagWorkFlowHelperFactory
 

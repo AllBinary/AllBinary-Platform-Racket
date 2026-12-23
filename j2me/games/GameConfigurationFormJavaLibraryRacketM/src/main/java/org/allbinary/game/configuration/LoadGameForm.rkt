@@ -98,7 +98,7 @@
         (if (JR.get-field f_areChoices this)
             (begin
             (set! _choiceGroup (JR.send this jm_get_1 0))
-            (set! _value (JR.valueCall (JR.send _choiceGroup jm_getString_1 (JR.send _choiceGroup jm_getSelectedIndex_0)) 'jm_intValue_0))
+            (set! _value (JR.valueCall (Integer.jm_valueOf_1 (JR.send _choiceGroup jm_getString_1 (JR.send _choiceGroup jm_getSelectedIndex_0))) 'jm_intValue_0))
             (jreturn _value))
             (begin
             (jreturn (JR.i32 (- 1))))))))))

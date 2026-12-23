@@ -1,69 +1,67 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.data.tables.user.commerce.inventory.item.permissions
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.data.tables.user.commerce.inventory.item.permissions
 
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
+(require racket/class racket/lazy-require
+  "../../../../../../../../../allbinary_java.rkt")
+(lazy-require ["../../../../../../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.rkt" (LogConfigTypeFactory.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.rkt" (LogConfigTypes.jstatic_LOGGING)])
+(lazy-require ["./PermissionItemsEntity.rkt" (PermissionItemsEntity.jnew_0)])
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define PermissionItemsEntityFactory%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.data.tables.user.commerce.inventory.item.permissions.PermissionItemsEntityFactory")
+    (field [f_logUtil JR.null])))
+(define (PermissionItemsEntityFactory.jclassValue) PermissionItemsEntityFactory%)
+(JR.registerType "PermissionItemsEntityFactory" PermissionItemsEntityFactory%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define PermissionItemsEntityFactory.jcell_instance 'jnone)
+(define (PermissionItemsEntityFactory.jstatic_instance)
+  (when (eq? PermissionItemsEntityFactory.jcell_instance 'jnone) (set! PermissionItemsEntityFactory.jcell_instance (PermissionItemsEntityFactory.jnew_0)))
+  PermissionItemsEntityFactory.jcell_instance)
+(define (PermissionItemsEntityFactory.jsetstatic_instance value) (set! PermissionItemsEntityFactory.jcell_instance value))
 
-local PermissionItemsEntityFactory = {}
-PermissionItemsEntityFactory.__index = PermissionItemsEntityFactory
-PermissionItemsEntityFactory.className = "PermissionItemsEntityFactory"
+(define (PermissionItemsEntityFactory.jinit_0 this)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (let ()
+      (let/ec jreturn (void))))
+(define (PermissionItemsEntityFactory.jnew_0)
+  (define this (new PermissionItemsEntityFactory% [jclass "PermissionItemsEntityFactory"]))
+  (PermissionItemsEntityFactory.jinit_0 this)
+  this)
 
-function PermissionItemsEntityFactory:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-end
+(define (PermissionItemsEntityFactory.jm_getInstance_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (PermissionItemsEntityFactory.jstatic_instance)))))
+
+(define (PermissionItemsEntityFactory.jm_getPermissionItemsEntityInstance_0)
+    (let ([_logUtil JR.null][_commonStrings JR.null])
+      (let/ec jreturn
+        (set! _logUtil (LogUtil.jm_getInstance_0))
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (set! _commonStrings (CommonStrings.jm_getInstance_0))
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_ENTITYFACTORYERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send _logUtil jm_put_4 (JR.get-field f_EXCEPTION _commonStrings) "PermissionItemsEntityFactory" (JR.get-field f_GET_INSTANCE _commonStrings) _e)))
+            (jreturn JR.null)))])
+            (jreturn (PermissionItemsEntity.jnew_0))))))
 
 
-function PermissionItemsEntityFactory.getInstance()
-        return PermissionItemsEntityFactory.instance
-end
-
-
-function PermissionItemsEntityFactory.new()
-    local self = setmetatable({}, PermissionItemsEntityFactory)
-    self:_init_fields()
-    return self
-end
-
-
-function PermissionItemsEntityFactory.getPermissionItemsEntityInstance()
-        local logUtil = LogUtil.getInstance()
-        local try_ok, try_error = pcall(function()
-            return PermissionItemsEntity.new()
-        end)
-        if not try_ok then
-            local e = try_error
-            local commonStrings = CommonStrings.getInstance()
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().ENTITYFACTORYERROR) then
-                logUtil:put(commonStrings.EXCEPTION, "PermissionItemsEntityFactory", commonStrings.GET_INSTANCE, e)
-            end
-            return nil
-        end
-end
-
-PermissionItemsEntityFactory.instance = PermissionItemsEntityFactory.new()
-
-return PermissionItemsEntityFactory
 

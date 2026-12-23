@@ -1,46 +1,40 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.business.advertisement.area
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.business.advertisement.area
 
-local DisplayInBrowserContraintsInterface = require("org.allbinary.logic.control.contraints.display.browser.DisplayInBrowserContraintsInterface")
-local TwoDimensionalConstraintInterface = require("org.allbinary.logic.control.contraints.size.TwoDimensionalConstraintInterface")
+(require racket/class racket/lazy-require
+  "../../../../../allbinary_java.rkt")
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define AdvertisementAreaConstraintsInterface%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.business.advertisement.area.AdvertisementAreaConstraintsInterface")
+    (define/public (jm_getDisplayInBrowserContraints_0)
+      (raise (JR.newException "AbstractMethodError" "getDisplayInBrowserContraints")))
+    (define/public (jm_getTwoDimensionContraints_0)
+      (raise (JR.newException "AbstractMethodError" "getTwoDimensionContraints")))))
+(define (AdvertisementAreaConstraintsInterface.jclassValue) AdvertisementAreaConstraintsInterface%)
+(JR.registerType "AdvertisementAreaConstraintsInterface" AdvertisementAreaConstraintsInterface%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
--- Java interface
-local AdvertisementAreaConstraintsInterface = {}
-AdvertisementAreaConstraintsInterface.__index = AdvertisementAreaConstraintsInterface
-AdvertisementAreaConstraintsInterface.className = "AdvertisementAreaConstraintsInterface"
-
-
-function AdvertisementAreaConstraintsInterface:getDisplayInBrowserContraints()
-    error("abstract method getDisplayInBrowserContraints")
-end
+(define (AdvertisementAreaConstraintsInterface.jinit_0 this)
+  (void))
+(define (AdvertisementAreaConstraintsInterface.jnew_0)
+  (define this (new AdvertisementAreaConstraintsInterface% [jclass "AdvertisementAreaConstraintsInterface"]))
+  (AdvertisementAreaConstraintsInterface.jinit_0 this)
+  this)
 
 
-function AdvertisementAreaConstraintsInterface:getTwoDimensionContraints()
-    error("abstract method getTwoDimensionContraints")
-end
-
-return AdvertisementAreaConstraintsInterface
 

@@ -81,7 +81,6 @@
 
 (define OpenGLESImage.jcell_TYPE 'jnone)
 (define (OpenGLESImage.jstatic_TYPE)
-  (JR.clinitChain Image%)
   (when (eq? OpenGLESImage.jcell_TYPE 'jnone) (set! OpenGLESImage.jcell_TYPE 4))
   OpenGLESImage.jcell_TYPE)
 (define (OpenGLESImage.jsetstatic_TYPE value)

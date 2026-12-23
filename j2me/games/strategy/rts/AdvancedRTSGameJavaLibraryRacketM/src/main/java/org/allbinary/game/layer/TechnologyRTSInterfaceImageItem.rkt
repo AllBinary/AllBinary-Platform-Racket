@@ -30,6 +30,7 @@
 (define TechnologyRTSInterfaceImageItem%
   (class ABCustomImageItem%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.layer.TechnologyRTSInterfaceImageItem")
     (field [f_rtsInterface JR.null])
     (field [f_primitiveLongUtil JR.null])
     (field [f_LEVEL JR.null])
@@ -47,40 +48,41 @@
     (define/override (jm_updateMeasurement_1 _graphics)
     (let ([_font JR.null][_fontHeight JR.null][_imageHeight JR.null][_image JR.null])
       (let/ec jreturn
-        (set! _font (send _graphics jm_getFont_0))
-        (set! _fontHeight (send _font jm_getHeight_0))
+        (set! _font (JR.send _graphics jm_getFont_0))
+        (set! _fontHeight (JR.send _font jm_getHeight_0))
         (set! _imageHeight 0)
-        (set! _image (send this jm_getImage_0))
+        (set! _image (JR.send this jm_getImage_0))
         (when (not (eq? _image (NullImage.jstatic_NULL_IMAGE)))
             (begin
-            (set! _imageHeight (send _image jm_getHeight_0))))
-        (set-field! f_adjustedCostLabelY this (JR.i32 (- (JR.i32 (+ (JR.i32 (- (get-field f_yOffset this))) _imageHeight)) (JR.i32 (* 3 _fontHeight)))))
-        (set-field! f_adjustedCostY this (JR.i32 (- (JR.i32 (+ (JR.i32 (- (get-field f_yOffset this))) _imageHeight)) (JR.i32 (* 2 _fontHeight)))))
-        (set-field! f_adjustedCostX this (JR.i32 (+ 2 (JR.i32 (* (string-length (get-field f_DOLLAR this)) (JR.i32 (- _fontHeight 1)))))))
-        (set-field! f_adjustedLevelY this (JR.i32 (- (JR.i32 (+ (JR.i32 (- (get-field f_yOffset this))) _imageHeight)) _fontHeight)))
-        (set-field! f_adjustedLevelX this (JR.i32 (+ 2 (JR.i32 (* (string-length (get-field f_LEVEL this)) (JR.i32 (- _fontHeight 1)))))))
-        (set-field! f_myFontProcessor this (MyFontProcessor.jm_getInstance_0)))))
+            (set! _imageHeight (JR.send _image jm_getHeight_0))))
+        (JR.set-field! f_adjustedCostLabelY this (JR.i32 (- (JR.i32 (+ (JR.i32 (- (JR.get-field f_yOffset this))) _imageHeight)) (JR.i32 (* 3 _fontHeight)))))
+        (JR.set-field! f_adjustedCostY this (JR.i32 (- (JR.i32 (+ (JR.i32 (- (JR.get-field f_yOffset this))) _imageHeight)) (JR.i32 (* 2 _fontHeight)))))
+        (JR.set-field! f_adjustedCostX this (JR.i32 (+ 2 (JR.i32 (* (string-length (JR.get-field f_DOLLAR this)) (JR.i32 (- _fontHeight 1)))))))
+        (JR.set-field! f_adjustedLevelY this (JR.i32 (- (JR.i32 (+ (JR.i32 (- (JR.get-field f_yOffset this))) _imageHeight)) _fontHeight)))
+        (JR.set-field! f_adjustedLevelX this (JR.i32 (+ 2 (JR.i32 (* (string-length (JR.get-field f_LEVEL this)) (JR.i32 (- _fontHeight 1)))))))
+        (JR.set-field! f_myFontProcessor this (MyFontProcessor.jm_getInstance_0)))))
     (define/public (jm_getRtsInterface_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_rtsInterface this)))))
+        (jreturn (JR.get-field f_rtsInterface this)))))
     (define/public (jm_update_0)
     (let ()
       (let/ec jreturn
-        (set-field! f_costString this (send (get-field f_primitiveLongUtil this) jm_getCharArray_1 (send (send this jm_getRtsInterface_0) jm_getUpgradeCost_0)))
-        (set-field! f_levelString this (send (get-field f_primitiveLongUtil this) jm_getCharArray_1 (send (send this jm_getRtsInterface_0) jm_getLevel_0))))))
+        (JR.set-field! f_costString this (JR.send (JR.get-field f_primitiveLongUtil this) jm_getCharArray_1 (JR.send (JR.send this jm_getRtsInterface_0) jm_getUpgradeCost_0)))
+        (JR.set-field! f_levelString this (JR.send (JR.get-field f_primitiveLongUtil this) jm_getCharArray_1 (JR.send (JR.send this jm_getRtsInterface_0) jm_getLevel_0))))))
     (define/override (jm_paintXY_3 _graphics _x _y)
     (let ([_xa JR.null])
       (let/ec jreturn
-        (send (get-field f_myFontProcessor this) jm_process_1 _graphics)
+        (JR.send (JR.get-field f_myFontProcessor this) jm_process_1 _graphics)
         (super jm_paintXY_3 _graphics _x _y)
         (set! _xa (JR.i32 (+ _x 2)))
-        (send _graphics jm_drawString_4 (get-field f_COST this) _xa (JR.i32 (+ _y (get-field f_adjustedCostLabelY this))) 0)
-        (send _graphics jm_drawString_4 (get-field f_DOLLAR this) _xa (JR.i32 (+ _y (get-field f_adjustedCostY this))) 0)
-        (send _graphics jm_drawChars_6 (get-field f_costString this) 0 (get-field f_costLength this) (JR.i32 (+ _x (get-field f_adjustedCostX this))) (JR.i32 (+ _y (get-field f_adjustedCostY this))) 0)
-        (send _graphics jm_drawString_4 (get-field f_LEVEL this) _xa (JR.i32 (+ _y (get-field f_adjustedLevelY this))) 0)
-        (send _graphics jm_drawChars_6 (get-field f_levelString this) 0 (get-field f_levelLength this) (JR.i32 (+ _x (get-field f_adjustedLevelX this))) (JR.i32 (+ _y (get-field f_adjustedLevelY this))) 0))))))
+        (JR.send _graphics jm_drawString_4 (JR.get-field f_COST this) _xa (JR.i32 (+ _y (JR.get-field f_adjustedCostLabelY this))) 0)
+        (JR.send _graphics jm_drawString_4 (JR.get-field f_DOLLAR this) _xa (JR.i32 (+ _y (JR.get-field f_adjustedCostY this))) 0)
+        (JR.send _graphics jm_drawChars_6 (JR.get-field f_costString this) 0 (JR.get-field f_costLength this) (JR.i32 (+ _x (JR.get-field f_adjustedCostX this))) (JR.i32 (+ _y (JR.get-field f_adjustedCostY this))) 0)
+        (JR.send _graphics jm_drawString_4 (JR.get-field f_LEVEL this) _xa (JR.i32 (+ _y (JR.get-field f_adjustedLevelY this))) 0)
+        (JR.send _graphics jm_drawChars_6 (JR.get-field f_levelString this) 0 (JR.get-field f_levelLength this) (JR.i32 (+ _x (JR.get-field f_adjustedLevelX this))) (JR.i32 (+ _y (JR.get-field f_adjustedLevelY this))) 0))))))
 (define (TechnologyRTSInterfaceImageItem.jclassValue) TechnologyRTSInterfaceImageItem%)
+(JR.registerType "TechnologyRTSInterfaceImageItem" TechnologyRTSInterfaceImageItem%)
 
 (JR.registerClass! TechnologyRTSInterfaceImageItem% ABCustomImageItem% #f)
 
@@ -92,9 +94,9 @@
     (set-field! f_COST this "Cost")
     (set-field! f_DOLLAR this "$")
     (set-field! f_myFontProcessor this (UpdateMyFontProcessor.jnew_1 this))
-    (set-field! f_costString this (send (CharArrayFactory.jm_getInstance_0) jm_getZeroCharArray_0))
+    (set-field! f_costString this (JR.send (CharArrayFactory.jm_getInstance_0) jm_getZeroCharArray_0))
     
-    (set-field! f_levelString this (send (CharArrayFactory.jm_getInstance_0) jm_getZeroCharArray_0))
+    (set-field! f_levelString this (JR.send (CharArrayFactory.jm_getInstance_0) jm_getZeroCharArray_0))
     
     
     
@@ -104,8 +106,8 @@
     (let ()
       (let/ec jreturn
         (void)
-        (set-field! f_rtsInterface this _rtsInterface)
-        (send this jm_update_0))))
+        (JR.set-field! f_rtsInterface this _rtsInterface)
+        (JR.send this jm_update_0))))
 (define (TechnologyRTSInterfaceImageItem.jnew_6 _label _img _layout _altText _basicColor _rtsInterface)
   (JR.clinitChain ABCustomImageItem%)
   (define this (new TechnologyRTSInterfaceImageItem% [jclass "TechnologyRTSInterfaceImageItem"]))

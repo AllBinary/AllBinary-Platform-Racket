@@ -153,7 +153,7 @@
     (define/override (jm_paint_1 _graphics)
     (let ([_delta JR.null][_deltaX JR.null][_deltaY JR.null][_size JR.null][_formTypeFactory JR.null][_item JR.null][_diffX JR.null][_index JR.null])
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this (JR.get-field f_PAINT (JR.get-field f_canvasStrings this)) _e)))])
             (JR.send (JR.get-field f_processor this) jm_process_0)
             (set! _delta 0)

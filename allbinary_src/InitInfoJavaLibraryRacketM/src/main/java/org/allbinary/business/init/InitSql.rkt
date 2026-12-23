@@ -1,347 +1,326 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.business.init
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.business.init
 
--- local Connection = require("java.sql.Connection")
--- local DriverManager = require("java.sql.DriverManager")
--- local ResultSet = require("java.sql.ResultSet")
--- local ResultSetMetaData = require("java.sql.ResultSetMetaData")
--- local SQLException = require("java.sql.SQLException")
--- local Statement = require("java.sql.Statement")
--- local HashMap = require("java.util.HashMap")
--- local Set = require("java.util.Set")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
-local DatabaseConnectionInfoInterface = require("org.allbinary.business.init.db.DatabaseConnectionInfoInterface")
-local DbConnectionInfo = require("org.allbinary.business.init.db.DbConnectionInfo")
-local StdUtil = require("org.allbinary.logic.StdUtil")
-local PreLogUtil = require("org.allbinary.logic.communication.log.PreLogUtil")
-local LogConfigTypeFactory = require("org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory")
-local LogConfigTypes = require("org.allbinary.logic.communication.log.config.type.LogConfigTypes")
-local SqlStrings = require("org.allbinary.logic.communication.sql.SqlStrings")
-local SqlTypeStrings = require("org.allbinary.logic.communication.sql.SqlTypeStrings")
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local StringUtil = require("org.allbinary.logic.string.StringUtil")
-local StringValidationUtil = require("org.allbinary.logic.string.StringValidationUtil")
-local CommonSeps = require("org.allbinary.string.CommonSeps")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
+(require racket/class racket/lazy-require
+  "../../../../allbinary_java.rkt"
+  "../../../../java/sql/Connection.rkt"
+  "../../../../java/sql/DriverManager.rkt"
+  "../../../../java/sql/ResultSet.rkt"
+  "../../../../java/sql/ResultSetMetaData.rkt"
+  "../../../../java/sql/SQLException.rkt"
+  "../../../../java/sql/Statement.rkt"
+  "../../../../java/util/HashMap.rkt"
+  "../../../../java/util/Set.rkt")
+(lazy-require ["../../../../org/allbinary/logic/StdUtil.rkt" (StdUtil.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/logic/communication/log/PreLogUtil.rkt" (PreLogUtil.jm_put_3 PreLogUtil.jm_putOE_4)])
+(lazy-require ["../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.rkt" (LogConfigTypeFactory.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.rkt" (LogConfigTypes.jstatic_LOGGING)])
+(lazy-require ["../../../../org/allbinary/logic/communication/sql/SqlStrings.rkt" (SqlStrings.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/logic/communication/sql/SqlTypeStrings.rkt" (SqlTypeStrings.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/logic/string/StringMaker.rkt" (StringMaker.jnew_0)])
+(lazy-require ["../../../../org/allbinary/logic/string/StringUtil.rkt" (StringUtil.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/logic/string/StringValidationUtil.rkt" (StringValidationUtil.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/string/CommonSeps.rkt" (CommonSeps.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define InitSql%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.business.init.InitSql")
+    (field [f_stringUtil JR.null])
+    (field [f_commonSeps JR.null])
+    (field [f_sqlTypeStrings JR.null])
+    (field [f_sqlStrings JR.null])
+    (field [f_stdUtil JR.null])
+    (field [f_INSERT JR.null])
+    (field [f_UPDATE JR.null])
+    (field [f_databaseConnectionInfoInterface JR.null])
+    (field [f_userid JR.null])
+    (field [f_password JR.null])
+    (field [f_tableName JR.null])
+    (field [f_conn JR.null])
+    (field [f_useridAndPassword #f])
+    (field [f_SUCCESS_SQL_STATEMENT JR.null])
+    (field [f_FAILED_SQL_STATEMENT JR.null])
+    (field [f_INIT_SQL JR.null])
+    (field [f_commonStrings JR.null])
+    (field [f_EQUAL_QUOTE JR.null])
+    (field [f_METHOD_GET_ROW JR.null])
+    (field [f_METHOD_UPDATE_WHERE JR.null])
+    (field [f_ROW_VALUE_LABEL JR.null])
+    (field [f_NO_RESULTS_IN_RESULT_SET JR.null])
+    (field [f_INSERT_END JR.null])
+    (define/public (jm_setTable_1 _tableName)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_tableName this _tableName))))
+    (define/public (jm_setDatabaseConnectionInfoInterface_1 _databaseConnectionInfoInterface)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_databaseConnectionInfoInterface this _databaseConnectionInfoInterface))))
+    (define/public (jm_createTable_1 _tableData)
+    (let ([_stringBuffer JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLLOGGINGERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (PreLogUtil.jm_putOE_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) (JR.get-field f_INIT_SQL this) "createTable()" _e)))
+            (jreturn #f)))])
+            (set! _stringBuffer (StringMaker.jnew_0))
+            (JR.send _stringBuffer jm_append_1 "Creating Table: ")
+            (JR.send _stringBuffer jm_append_1 _tableData)
+            (PreLogUtil.jm_put_3 (JR.send _stringBuffer jm_toString_0) (JR.get-field f_INIT_SQL this) "createTable()")
+            (JR.send this jm_executeSQLStatement_1 _tableData)
+            (jreturn #t)))))
+    (define/public (jm_dropTable_0)
+    (let ([_sqlStatement JR.null])
+      (let/ec jreturn
+        (set! _sqlStatement (JR.concat (JR.get-field f_DROP_TABLE (JR.get-field f_sqlStrings this)) (JR.get-field f_tableName this)))
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLLOGGINGERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (PreLogUtil.jm_putOE_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) (JR.get-field f_INIT_SQL this) "dropTables()" _e)))
+            (jreturn #f)))])
+            (JR.send this jm_executeSQLStatement_1 _sqlStatement)
+            (jreturn #t)))))
+    (define/public (jm_getRow_1 _keysAndValues)
+    (let ([_stringBuffer JR.null][_result JR.null][_set JR.null][_keyArray JR.null][_size JR.null][_key JR.null][_value JR.null][_i JR.null][_sqlStatement JR.null][_rset JR.null][_resultSetMetaData JR.null][_columnCount JR.null][_columnName JR.null][_field JR.null][_index JR.null])
+      (let/ec jreturn
+        (set! _stringBuffer (StringMaker.jnew_0))
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_SELECT_ALL_FROM (JR.get-field f_sqlStrings this)))
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_tableName this))
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_WHERE (JR.get-field f_sqlStrings this)))
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLLOGGINGERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (PreLogUtil.jm_putOE_4 (JR.concat (JR.get-field f_FAILED_SQL_STATEMENT this) (JR.str _stringBuffer)) (JR.get-field f_INIT_SQL this) (JR.get-field f_METHOD_GET_ROW this) _e)))
+            (jreturn JR.null)))])
+            (set! _result JR.null)
+            (set! _set (JR.send _keysAndValues jm_keySet_0))
+            (set! _keyArray (JR.send _set jm_toArray_0))
+            (set! _size (JR.length _keyArray))
+            (begin
+                (set! _i 0)
+                (let/ec jbreak (let jloop () (when (< _i _size)
+                    (let/ec jcontinue
+                (set! _key (vector-ref _keyArray _i))
+                (set! _value (JR.copyString (JR.send _keysAndValues jm_get_1 _key)))
+                (JR.send _stringBuffer jm_append_1 _key)
+                (JR.send _stringBuffer jm_append_1 (JR.get-field f_EQUAL_QUOTE (JR.get-field f_sqlStrings this)))
+                (JR.send _stringBuffer jm_append_1 (JR.send this jm_getValue_1 _value))
+                (JR.send _stringBuffer jm_append_1 (JR.get-field f_CLOSE_QUOTE (JR.get-field f_sqlStrings this)))
+                (when (< _i (JR.i32 (- _size 1)))
+                    (begin
+                    (JR.send _stringBuffer jm_append_1 (JR.get-field f_AND (JR.get-field f_sqlStrings this))))))
+                    (set! _i (JR.i32 (+ _i 1))) (jloop)))))
+            (set! _sqlStatement (JR.send _stringBuffer jm_toString_0))
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLLOGGING (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (PreLogUtil.jm_put_3 (JR.concat (JR.get-field f_SQL_STATEMENT_LABEL (JR.get-field f_sqlStrings this)) _sqlStatement) (JR.get-field f_INIT_SQL this) (JR.get-field f_METHOD_GET_ROW this))))
+            (set! _rset (JR.send this jm_executeSQLStatement_1 _sqlStatement))
+            (set! _resultSetMetaData (JR.send _rset jm_getMetaData_0))
+            (let/ec jbreak (let jloop () (when (JR.send _rset jm_next_0)
+                    (let/ec jcontinue
+                (set! _result (JR.send (JR.get-field f_stdUtil this) jm_createHashMap_0))
+                (set! _columnCount (JR.send _resultSetMetaData jm_getColumnCount_0))
+                (begin
+                    (set! _index 1)
+                    (let/ec jbreak (let jloop () (when (<= _index _columnCount)
+                        (let/ec jcontinue
+                    (set! _columnName (JR.send _resultSetMetaData jm_getColumnName_1 _index))
+                    (set! _field (JR.send _rset jm_getString_1 _columnName))
+                    (JR.send _result jm_put_2 _columnName _field))
+                        (set! _index (JR.i32 (+ _index 1))) (jloop)))))
+                (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLLOGGING (LogConfigTypeFactory.jm_getInstance_0)))
+                    (begin
+                    (PreLogUtil.jm_put_3 (JR.concat (JR.get-field f_ROW_VALUE_LABEL this) (JR.send _result jm_toString_0)) (JR.get-field f_INIT_SQL this) (JR.get-field f_METHOD_GET_ROW this))))
+                (jreturn _result)) (jloop))))
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLLOGGINGERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (PreLogUtil.jm_put_3 (JR.get-field f_NO_RESULTS_IN_RESULT_SET this) (JR.get-field f_INIT_SQL this) (JR.get-field f_METHOD_GET_ROW this))))
+            (jreturn JR.null)))))
+    (define/public (jm_updateWhere_3 _key _value _updatedKeyValuePairs)
+    (let ([_stringBuffer JR.null][_columnArray JR.null][_size JR.null][_columnName JR.null][_columnValue JR.null][_i JR.null][_sqlStatement JR.null])
+      (let/ec jreturn
+        (set! _stringBuffer (StringMaker.jnew_0))
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_UPDATE (JR.get-field f_sqlStrings this)))
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_tableName this))
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_SET (JR.get-field f_sqlStrings this)))
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLLOGGINGERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (PreLogUtil.jm_putOE_4 (JR.concat (JR.get-field f_FAILED_SQL_STATEMENT this) (JR.str _stringBuffer)) (JR.get-field f_INIT_SQL this) (JR.get-field f_METHOD_UPDATE_WHERE this) _e)))))])
+            (set! _columnArray (JR.send (JR.send _updatedKeyValuePairs jm_keySet_0) jm_toArray_0))
+            (set! _size (JR.length _columnArray))
+            (begin
+                (set! _i 0)
+                (let/ec jbreak (let jloop () (when (< _i _size)
+                    (let/ec jcontinue
+                (set! _columnName (JR.toString (vector-ref _columnArray _i)))
+                (JR.send _stringBuffer jm_append_1 (JR.get-field f_SPACE (JR.get-field f_commonSeps this)))
+                (JR.send _stringBuffer jm_append_1 _columnName)
+                (JR.send _stringBuffer jm_append_1 (JR.get-field f_EQUAL_QUOTE this))
+                (set! _columnValue (JR.send _updatedKeyValuePairs jm_get_1 _columnName))
+                (if (JR.null? _columnValue)
+                    (begin
+                    (set! _columnValue (JR.get-field f_EMPTY_STRING (JR.get-field f_stringUtil this))))
+                    (begin
+                    (void)))
+                (JR.send _stringBuffer jm_append_1 (JR.send this jm_getValue_1 _columnValue))
+                (JR.send _stringBuffer jm_append_1 (JR.get-field f_CLOSE_QUOTE (JR.get-field f_sqlStrings this)))
+                (when (< _i (JR.i32 (- _size 1)))
+                    (begin
+                    (JR.send _stringBuffer jm_append_1 (JR.get-field f_COMMA (JR.get-field f_commonSeps this))))))
+                    (set! _i (JR.i32 (+ _i 1))) (jloop)))))
+            (JR.send _stringBuffer jm_append_1 (JR.get-field f_WHERE (JR.get-field f_sqlStrings this)))
+            (JR.send _stringBuffer jm_append_1 _key)
+            (JR.send _stringBuffer jm_append_1 (JR.get-field f_EQUAL_QUOTE (JR.get-field f_sqlStrings this)))
+            (JR.send _stringBuffer jm_append_1 (JR.send this jm_getValue_1 _value))
+            (JR.send _stringBuffer jm_append_1 (JR.get-field f_CLOSE_QUOTE (JR.get-field f_sqlStrings this)))
+            (set! _sqlStatement (JR.send _stringBuffer jm_toString_0))
+            (JR.send this jm_executeSQLStatement_1 _sqlStatement)
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLLOGGING (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (PreLogUtil.jm_put_3 (JR.concat (JR.get-field f_SUCCESS_SQL_STATEMENT this) _sqlStatement) (JR.get-field f_INIT_SQL this) (JR.get-field f_METHOD_UPDATE_WHERE this))))))))
+    (define/public (jm_insert_1 _values)
+    (let ([_stringBuffer JR.null][_size JR.null][_value JR.null][_i JR.null][_sqlStatement JR.null])
+      (let/ec jreturn
+        (set! _stringBuffer (StringMaker.jnew_0))
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_INSERT_INTO (JR.get-field f_sqlStrings this)))
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_tableName this))
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_VALUES (JR.get-field f_sqlStrings this)))
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLLOGGINGERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (PreLogUtil.jm_putOE_4 (JR.concat (JR.get-field f_FAILED_SQL_STATEMENT this) (JR.send _stringBuffer jm_toString_0)) (JR.get-field f_INIT_SQL this) (JR.get-field f_INSERT this) _e)))))])
+            (set! _size (JR.send _values jm_size_0))
+            (begin
+                (set! _i 0)
+                (let/ec jbreak (let jloop () (when (< _i (JR.i32 (- _size 1)))
+                    (let/ec jcontinue
+                (set! _value (JR.send this jm_getValue_1 (JR.send _values jm_get_1 _i)))
+                (JR.send _stringBuffer jm_append_1 _value)
+                (JR.send _stringBuffer jm_append_1 (JR.get-field f_SINGLE_QUOTE_COMMA_SEP (JR.get-field f_sqlStrings this))))
+                    (set! _i (JR.i32 (+ _i 1))) (jloop)))))
+            (set! _value (JR.send this jm_getValue_1 (JR.send _values jm_get_1 (JR.i32 (- (JR.send _values jm_size_0) 1)))))
+            (JR.send _stringBuffer jm_append_1 _value)
+            (JR.send _stringBuffer jm_append_1 (JR.get-field f_INSERT_END this))
+            (set! _sqlStatement (JR.send _stringBuffer jm_toString_0))
+            (JR.send this jm_executeSQLStatement_1 _sqlStatement)
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLLOGGING (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (PreLogUtil.jm_put_3 (JR.concat (JR.get-field f_SUCCESS_SQL_STATEMENT this) _sqlStatement) (JR.get-field f_INIT_SQL this) (JR.get-field f_INSERT this))))))))
+    (define/public (jm_getValue_1 _value)
+    (let ()
+      (let/ec jreturn
+        (if (JR.send (StringValidationUtil.jm_getInstance_0) jm_isEmpty_1 _value)
+            (begin
+            (jreturn (JR.get-field f_EMPTY_STRING (JR.get-field f_stringUtil this))))
+            (begin
+            (jreturn _value))))))
+    (define/public (jm_executeSQLStatement_1 _statement)
+    (let ([_stmt JR.null][_rset JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "SQLException")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLLOGGINGERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (PreLogUtil.jm_putOE_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) (JR.get-field f_INIT_SQL this) "executeSQLStatement()" _e)))
+            (raise _e)))][(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLLOGGINGERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (PreLogUtil.jm_putOE_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) (JR.get-field f_INIT_SQL this) "executeSQLStatement()" _e)))
+            (raise _e)))])
+            (when (JR.null? (JR.get-field f_conn this))
+                (begin
+                (JR.send this jm_initialize_0)))
+            (set! _stmt (JR.send (JR.get-field f_conn this) jm_createStatement_0))
+            (JR.send _stmt jm_execute_1 _statement)
+            (set! _rset (JR.send _stmt jm_getResultSet_0))
+            (JR.send _stmt jm_close_0)
+            (jreturn _rset)))))
+    (define/public (jm_createConnection_0)
+    (let ()
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "SQLException")) (lambda (jerror) (let ([_se (JR.caughtThrowable jerror)])
+            (PreLogUtil.jm_putOE_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) (JR.get-field f_INIT_SQL this) "createConnection()" _se)
+            (raise _se)))])
+            (if (eq? (JR.get-field f_useridAndPassword this) #t)
+                (begin
+                (JR.set-field! f_conn this (DriverManager.jm_getConnection_3 (JR.send (JR.get-field f_databaseConnectionInfoInterface this) jm_getUrl_0) (JR.get-field f_userid this) (JR.get-field f_password this))))
+                (begin
+                (JR.set-field! f_conn this (DriverManager.jm_getConnection_1 (JR.send (JR.get-field f_databaseConnectionInfoInterface this) jm_getUrl_0)))))))))
+    (define/public (jm_initialize_0)
+    (let ([_jdbcDriver JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_se (JR.caughtThrowable jerror)])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLLOGGINGERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (PreLogUtil.jm_putOE_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) (JR.get-field f_INIT_SQL this) "initialize()" _se)))
+            (raise _se)))])
+            (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+                (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLLOGGINGERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                    (begin
+                    (PreLogUtil.jm_putOE_4 (JR.concat "LoadDriver Failed: " (JR.send (JR.get-field f_databaseConnectionInfoInterface this) jm_getJdbcDriver_0)) (JR.get-field f_INIT_SQL this) "initialize()" _e)))
+                (raise _e)))])
+                (set! _jdbcDriver (JR.send (JR.get-field f_databaseConnectionInfoInterface this) jm_getJdbcDriver_0))
+                (PreLogUtil.jm_put_3 (JR.send (JR.send (JR.send (JR.send (JR.send (StringMaker.jnew_0) jm_append_1 "Loading DbConnnectionInfo: ") jm_append_1 (JR.javaClass (JR.get-field f_databaseConnectionInfoInterface this))) jm_append_1 " Driver: ") jm_append_1 _jdbcDriver) jm_toString_0) (JR.get-field f_INIT_SQL this) "initialize()")
+                (JR.classCall (Class.jm_forName_1 _jdbcDriver) 'jm_newInstance_0))
+            (when (and (JR.null? (JR.get-field f_userid this)) (JR.null? (JR.get-field f_password this)))
+                (begin
+                (JR.set-field! f_useridAndPassword this #t)))
+            (JR.send this jm_createConnection_0)))))
+    (define/public (jm_getDatabaseConnectionInfoInterface_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_databaseConnectionInfoInterface this)))))))
+(define (InitSql.jclassValue) InitSql%)
+(JR.registerType "InitSql" InitSql%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local InitSql = {}
-InitSql.__index = InitSql
-InitSql.className = "InitSql"
-
-function InitSql:_init_fields()
-    self.stringUtil = StringUtil.getInstance()
-    self.commonSeps = CommonSeps.getInstance()
-    self.sqlTypeStrings = SqlTypeStrings.getInstance()
-    self.sqlStrings = SqlStrings.getInstance()
-    self.stdUtil = StdUtil.getInstance()
-    self.INSERT = "insert"
-    self.UPDATE = "update"
-    self.databaseConnectionInfoInterface = nil
-    self.userid = nil
-    self.password = nil
-    self.tableName = nil
-    self.conn = nil
-    self.useridAndPassword = false
-    self.SUCCESS_SQL_STATEMENT = "Success\nSQL Statement: "
-    self.FAILED_SQL_STATEMENT = "Failed\nSQL Statement: "
-    self.INIT_SQL = "InitSql"
-    self.commonStrings = CommonStrings.getInstance()
-    self.EQUAL_QUOTE = "=\""
-    self.METHOD_GET_ROW = "getRow()"
-    self.METHOD_UPDATE_WHERE = "updateWhere()"
-    self.ROW_VALUE_LABEL = "Row Value: "
-    self.NO_RESULTS_IN_RESULT_SET = "No Results in ResultSet"
-    self.INSERT_END = "')"
-end
-
-
-function InitSql.new(databaseConnectionInfoInterface)
-    local self = setmetatable({}, InitSql)
-    self:_init_fields()
-        self:setDatabaseConnectionInfoInterface(databaseConnectionInfoInterface)
-    return self
-end
-
-
-function InitSql:setTable(tableName)
-        self.tableName = tableName
-end
-
-
-function InitSql:setDatabaseConnectionInfoInterface(databaseConnectionInfoInterface)
-        self.databaseConnectionInfoInterface = databaseConnectionInfoInterface
-end
-
-
-function InitSql:createTable(tableData)
-        local try_ok, try_error = pcall(function()
-            local stringBuffer = StringMaker.new()
-            stringBuffer:append("Creating Table: ")
-            stringBuffer:append(tableData)
-            PreLogUtil.put(tostring(stringBuffer), self.INIT_SQL, "createTable()")
-            self:executeSQLStatement(tableData)
-            return true
-        end)
-        if not try_ok then
-            local e = try_error
-            if LogConfigTypes.LOGGING:contains(LogConfigTypeFactory.getInstance().SQLLOGGINGERROR) then
-                PreLogUtil.putOE(self.commonStrings.EXCEPTION, self.INIT_SQL, "createTable()", e)
-            end
-            return false
-        end
-end
-
-
-function InitSql:dropTable()
-        local sqlStatement = tostring(self.sqlStrings.DROP_TABLE) .. self.tableName
-        local try_ok, try_error = pcall(function()
-            self:executeSQLStatement(sqlStatement)
-            return true
-        end)
-        if not try_ok then
-            local e = try_error
-            if LogConfigTypes.LOGGING:contains(LogConfigTypeFactory.getInstance().SQLLOGGINGERROR) then
-                PreLogUtil.putOE(self.commonStrings.EXCEPTION, self.INIT_SQL, "dropTables()", e)
-            end
-            return false
-        end
-end
-
-
-function InitSql:getRow(keysAndValues)
-        local stringBuffer = StringMaker.new()
-        stringBuffer:append(self.sqlStrings.SELECT_ALL_FROM)
-        stringBuffer:append(self.tableName)
-        stringBuffer:append(self.sqlStrings.WHERE)
-        local try_ok, try_error = pcall(function()
-            local result = nil
-            local set = keysAndValues:keySet()
-            local keyArray = set:toArray()
-            local size = (keyArray.n or #keyArray)
-            for i = 0, size - 1 do
-                local key = keyArray[i + 1]
-                local value = tostring(keysAndValues:get(key))
-                stringBuffer:append(key)
-                stringBuffer:append(self.sqlStrings.EQUAL_QUOTE)
-                stringBuffer:append(self:getValue(value))
-                stringBuffer:append(self.sqlStrings.CLOSE_QUOTE)
-                if i < size - 1 then
-                    stringBuffer:append(self.sqlStrings.AND)
-                end
-            end
-            local sqlStatement = tostring(stringBuffer)
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLLOGGING) then
-                PreLogUtil.put(tostring(self.sqlStrings.SQL_STATEMENT_LABEL) .. sqlStatement, self.INIT_SQL, self.METHOD_GET_ROW)
-            end
-            local rset = self:executeSQLStatement(sqlStatement)
-            local resultSetMetaData = rset:getMetaData()
-            while rset:next() do
-                result = self.stdUtil:createHashMap()
-                local columnCount = resultSetMetaData:getColumnCount()
-                for index = 1, columnCount do
-                    local columnName = resultSetMetaData:getColumnName(index)
-                    local field = rset:getString(columnName)
-                    result:put(columnName, field)
-                end
-                if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLLOGGING) then
-                    PreLogUtil.put(self.ROW_VALUE_LABEL .. tostring(result), self.INIT_SQL, self.METHOD_GET_ROW)
-                end
-                return result
-            end
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLLOGGINGERROR) then
-                PreLogUtil.put(self.NO_RESULTS_IN_RESULT_SET, self.INIT_SQL, self.METHOD_GET_ROW)
-            end
-            return nil
-        end)
-        if not try_ok then
-            local e = try_error
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLLOGGINGERROR) then
-                PreLogUtil.putOE(self.FAILED_SQL_STATEMENT .. tostring(stringBuffer), self.INIT_SQL, self.METHOD_GET_ROW, e)
-            end
-            return nil
-        end
-end
-
-
-function InitSql:updateWhere(key, value, updatedKeyValuePairs)
-        local stringBuffer = StringMaker.new()
-        stringBuffer:append(self.sqlStrings.UPDATE)
-        stringBuffer:append(self.tableName)
-        stringBuffer:append(self.sqlStrings.SET)
-        local try_ok, try_error = pcall(function()
-            local columnArray = updatedKeyValuePairs:keySet():toArray()
-            local size = (columnArray.n or #columnArray)
-            for i = 0, size - 1 do
-                local columnName = tostring(columnArray[i + 1])
-                stringBuffer:append(self.commonSeps.SPACE)
-                stringBuffer:append(columnName)
-                stringBuffer:append(self.EQUAL_QUOTE)
-                local columnValue = updatedKeyValuePairs:get(columnName)
-                if columnValue == nil then
-                    columnValue = self.stringUtil.EMPTY_STRING
-                else
-                end
-                stringBuffer:append(self:getValue(columnValue))
-                stringBuffer:append(self.sqlStrings.CLOSE_QUOTE)
-                if i < size - 1 then
-                    stringBuffer:append(self.commonSeps.COMMA)
-                end
-            end
-            stringBuffer:append(self.sqlStrings.WHERE)
-            stringBuffer:append(key)
-            stringBuffer:append(self.sqlStrings.EQUAL_QUOTE)
-            stringBuffer:append(self:getValue(value))
-            stringBuffer:append(self.sqlStrings.CLOSE_QUOTE)
-            local sqlStatement = tostring(stringBuffer)
-            self:executeSQLStatement(sqlStatement)
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLLOGGING) then
-                PreLogUtil.put(self.SUCCESS_SQL_STATEMENT .. sqlStatement, self.INIT_SQL, self.METHOD_UPDATE_WHERE)
-            end
-        end)
-        if not try_ok then
-            local e = try_error
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLLOGGINGERROR) then
-                PreLogUtil.putOE(self.FAILED_SQL_STATEMENT .. tostring(stringBuffer), self.INIT_SQL, self.METHOD_UPDATE_WHERE, e)
-            end
-        end
-end
-
-
-function InitSql:insert(values)
-        local stringBuffer = StringMaker.new()
-        stringBuffer:append(self.sqlStrings.INSERT_INTO)
-        stringBuffer:append(self.tableName)
-        stringBuffer:append(self.sqlStrings.VALUES)
-        local try_ok, try_error = pcall(function()
-            local size = values:size()
-            for i = 0, size - 1 - 1 do
-                local value = self:getValue(values:get(i))
-                stringBuffer:append(value)
-                stringBuffer:append(self.sqlStrings.SINGLE_QUOTE_COMMA_SEP)
-            end
-            local value = self:getValue(values:get(values:size() - 1))
-            stringBuffer:append(value)
-            stringBuffer:append(self.INSERT_END)
-            local sqlStatement = tostring(stringBuffer)
-            self:executeSQLStatement(sqlStatement)
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLLOGGING) then
-                PreLogUtil.put(self.SUCCESS_SQL_STATEMENT .. sqlStatement, self.INIT_SQL, self.INSERT)
-            end
-        end)
-        if not try_ok then
-            local e = try_error
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLLOGGINGERROR) then
-                PreLogUtil.putOE(self.FAILED_SQL_STATEMENT .. tostring(stringBuffer), self.INIT_SQL, self.INSERT, e)
-            end
-        end
-end
-
-
-function InitSql:getValue(value)
-        if StringValidationUtil.getInstance():isEmpty(value) then
-            return self.stringUtil.EMPTY_STRING
-        else
-            return value
-        end
-end
-
-
--- throws Exception, SQLException
-function InitSql:executeSQLStatement(statement)
-        local try_ok, try_error = pcall(function()
-            if self.conn == nil then
-                self:initialize()
-            end
-            local stmt = self.conn:createStatement()
-            stmt:execute(statement)
-            local rset = stmt:getResultSet()
-            stmt:close()
-            return rset
-        end)
-        if not try_ok then
-            local e = try_error
-            if LogConfigTypes.LOGGING:contains(LogConfigTypeFactory.getInstance().SQLLOGGINGERROR) then
-                PreLogUtil.putOE(self.commonStrings.EXCEPTION, self.INIT_SQL, "executeSQLStatement()", e)
-            end
-            error(e, 0)
-        end
-end
-
-
--- throws SQLException
-function InitSql:createConnection()
-        local try_ok, try_error = pcall(function()
-            if self.useridAndPassword == true then
-                self.conn = DriverManager.getConnection(self.databaseConnectionInfoInterface:getUrl(), self.userid, self.password)
-            else
-                self.conn = DriverManager.getConnection(self.databaseConnectionInfoInterface:getUrl())
-            end
-        end)
-        if not try_ok then
-            local se = try_error
-            PreLogUtil.putOE(self.commonStrings.EXCEPTION, self.INIT_SQL, "createConnection()", se)
-            error(se, 0)
-        end
-end
-
-
--- throws Exception
-function InitSql:initialize()
-        local try_ok, try_error = pcall(function()
-            local try_ok, try_error = pcall(function()
-                local jdbcDriver = self.databaseConnectionInfoInterface:getJdbcDriver()
-                PreLogUtil.put(tostring(StringMaker.new():append("Loading DbConnnectionInfo: "):append(getmetatable(self.databaseConnectionInfoInterface).className):append(" Driver: "):append(jdbcDriver)), self.INIT_SQL, "initialize()")
-                Class.forName(jdbcDriver):newInstance()
-            end)
-            if not try_ok then
-                local e = try_error
-                if LogConfigTypes.LOGGING:contains(LogConfigTypeFactory.getInstance().SQLLOGGINGERROR) then
-                    PreLogUtil.putOE("LoadDriver Failed: " .. tostring(self.databaseConnectionInfoInterface:getJdbcDriver()), self.INIT_SQL, "initialize()", e)
-                end
-                error(e, 0)
-            end
-            if self.userid == nil and self.password == nil then
-                self.useridAndPassword = true
-            end
-            self:createConnection()
-        end)
-        if not try_ok then
-            local se = try_error
-            if LogConfigTypes.LOGGING:contains(LogConfigTypeFactory.getInstance().SQLLOGGINGERROR) then
-                PreLogUtil.putOE(self.commonStrings.EXCEPTION, self.INIT_SQL, "initialize()", se)
-            end
-            error(se, 0)
-        end
-end
+(define (InitSql.jinit_1 this _databaseConnectionInfoInterface)
+    (set-field! f_stringUtil this (StringUtil.jm_getInstance_0))
+    (set-field! f_commonSeps this (CommonSeps.jm_getInstance_0))
+    (set-field! f_sqlTypeStrings this (SqlTypeStrings.jm_getInstance_0))
+    (set-field! f_sqlStrings this (SqlStrings.jm_getInstance_0))
+    (set-field! f_stdUtil this (StdUtil.jm_getInstance_0))
+    (set-field! f_INSERT this "insert")
+    (set-field! f_UPDATE this "update")
+    
+    
+    
+    
+    
+    
+    (set-field! f_SUCCESS_SQL_STATEMENT this "Success\nSQL Statement: ")
+    (set-field! f_FAILED_SQL_STATEMENT this "Failed\nSQL Statement: ")
+    (set-field! f_INIT_SQL this "InitSql")
+    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    (set-field! f_EQUAL_QUOTE this "=\"")
+    (set-field! f_METHOD_GET_ROW this "getRow()")
+    (set-field! f_METHOD_UPDATE_WHERE this "updateWhere()")
+    (set-field! f_ROW_VALUE_LABEL this "Row Value: ")
+    (set-field! f_NO_RESULTS_IN_RESULT_SET this "No Results in ResultSet")
+    (set-field! f_INSERT_END this "')")
+    (let ()
+      (let/ec jreturn
+        (JR.send this jm_setDatabaseConnectionInfoInterface_1 _databaseConnectionInfoInterface))))
+(define (InitSql.jnew_1 _databaseConnectionInfoInterface)
+  (define this (new InitSql% [jclass "InitSql"]))
+  (InitSql.jinit_1 this _databaseConnectionInfoInterface)
+  this)
 
 
-function InitSql:getDatabaseConnectionInfoInterface()
-        return self.databaseConnectionInfoInterface
-end
-
-return InitSql
 

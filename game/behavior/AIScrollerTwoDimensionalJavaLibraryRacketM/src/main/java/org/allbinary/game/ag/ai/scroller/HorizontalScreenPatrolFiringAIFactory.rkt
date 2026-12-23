@@ -24,11 +24,13 @@
 (define HorizontalScreenPatrolFiringAIFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.ag.ai.scroller.HorizontalScreenPatrolFiringAIFactory")
     (define/public (jm_getInstance_3 _hashtable _ownerLayerInterface _gameInput)
     (let ()
       (let/ec jreturn
         (jreturn (HorizontalScreenPatrolAI.jnew_3 _hashtable _ownerLayerInterface _gameInput)))))))
 (define (HorizontalScreenPatrolFiringAIFactory.jclassValue) HorizontalScreenPatrolFiringAIFactory%)
+(JR.registerType "HorizontalScreenPatrolFiringAIFactory" HorizontalScreenPatrolFiringAIFactory%)
 
 (define (HorizontalScreenPatrolFiringAIFactory.jinit_0 this)
   (void))

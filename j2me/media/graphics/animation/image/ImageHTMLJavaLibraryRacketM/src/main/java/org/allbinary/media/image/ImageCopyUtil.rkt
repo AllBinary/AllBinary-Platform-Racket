@@ -1,116 +1,94 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.media.image
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.media.image
 
--- local Graphics = require("javax.microedition.lcdui.Graphics")
--- local Image = require("javax.microedition.lcdui.Image")
-local Anchor = require("org.allbinary.graphics.Anchor")
-local BasicColorFactory = require("org.allbinary.graphics.color.BasicColorFactory")
-local BasicColorSetUtil = require("org.allbinary.graphics.color.BasicColorSetUtil")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
+(require racket/class racket/lazy-require
+  "../../../../allbinary_java.rkt")
+(lazy-require ["../../../../org/allbinary/graphics/Anchor.rkt" (Anchor.jstatic_TOP_LEFT)])
+(lazy-require ["../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["./ImageCreationUtil.rkt" (ImageCreationUtil.jm_getInstance_0)])
+(provide (all-defined-out))
 
--- Java library Throwable. tostring gives the message like Java getMessage.
-local function java_exception(className, message, cause)
-    if cause == nil and type(message) == "table" then
-        cause = message
-        message = tostring(message)
-    end
-    local exception = {className = className, message = message, cause = cause}
-    function exception:getMessage() return self.message end
-    function exception:getCause() return self.cause end
-    function exception:printStackTrace() print(debug.traceback(tostring(self))) end
-    return setmetatable(exception, {__tostring = function(self) if self.message ~= nil then return tostring(self.message) end return self.className end})
-end
+(define ImageCopyUtil%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.image.ImageCopyUtil")
+    (field [f_logUtil JR.null])
+    (field [f_imageCreationUtil JR.null])
+    (field [f_anchor 0])
+    (define/public (jm_createImageForRotation_1 _originalImage)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.send this jm_createImage_1 _originalImage)))))
+    (define/public (jm_createImage_1 _originalImage)
+    (let ([_image JR.null])
+      (let/ec jreturn
+        (set! _image (JR.send (JR.get-field f_imageCreationUtil this) jm_getInstance_2 (JR.send _originalImage jm_getWidth_0) (JR.send _originalImage jm_getHeight_0)))
+        (if (JR.send _image jm_isMutable_0)
+            (begin
+            (JR.send (JR.send _image jm_getGraphics_0) jm_drawImage_4 _originalImage 0 0 (JR.get-field f_anchor this))
+            (jreturn _image))
+            (begin
+            (raise (JR.newException "Exception" "Not Mutable")))))))
+    (define/public (jm_createImageScale_3 _originalImage _canvasScale _resize)
+    (let ([_newWidth JR.null][_newHeight JR.null][_image JR.null][_halfWidthDelta JR.null][_halfHeightDelta JR.null][_graphics JR.null])
+      (let/ec jreturn
+        (set! _newWidth (JR.castIntegral 'INT (JR.f32 (* (JR.f32 (JR.send _originalImage jm_getWidth_0)) _canvasScale))))
+        (set! _newHeight (JR.castIntegral 'INT (JR.f32 (* (JR.f32 (JR.send _originalImage jm_getHeight_0)) _canvasScale))))
+        (when _resize
+            (begin
+            (when (< _newWidth _newHeight)
+                (begin
+                (set! _newWidth _newHeight)))
+            (when (< _newHeight _newWidth)
+                (begin
+                (set! _newHeight _newWidth)))))
+        (set! _image (JR.send (JR.get-field f_imageCreationUtil this) jm_getInstance_2 _newWidth _newHeight))
+        (if (JR.send _image jm_isMutable_0)
+            (begin
+            (set! _halfWidthDelta (JR.idiv (JR.i32 (- _newWidth (JR.send _originalImage jm_getWidth_0))) 2))
+            (set! _halfHeightDelta (JR.idiv (JR.i32 (- _newHeight (JR.send _originalImage jm_getHeight_0))) 2))
+            (set! _graphics (JR.send _image jm_getGraphics_0))
+            (JR.send _graphics jm_drawImage_4 _originalImage _halfWidthDelta _halfHeightDelta (JR.get-field f_anchor this))
+            (jreturn _image))
+            (begin
+            (raise (JR.newException "Exception" "Not Mutable")))))))))
+(define (ImageCopyUtil.jclassValue) ImageCopyUtil%)
+(JR.registerType "ImageCopyUtil" ImageCopyUtil%)
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define ImageCopyUtil.jcell_instance 'jnone)
+(define (ImageCopyUtil.jstatic_instance)
+  (when (eq? ImageCopyUtil.jcell_instance 'jnone) (set! ImageCopyUtil.jcell_instance (ImageCopyUtil.jnew_0)))
+  ImageCopyUtil.jcell_instance)
+(define (ImageCopyUtil.jsetstatic_instance value) (set! ImageCopyUtil.jcell_instance value))
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define (ImageCopyUtil.jinit_0 this)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_imageCreationUtil this (ImageCreationUtil.jm_getInstance_0))
+    (set-field! f_anchor this (Anchor.jstatic_TOP_LEFT))
+    (let ()
+      (let/ec jreturn (void))))
+(define (ImageCopyUtil.jnew_0)
+  (define this (new ImageCopyUtil% [jclass "ImageCopyUtil"]))
+  (ImageCopyUtil.jinit_0 this)
+  this)
 
-local ImageCopyUtil = {}
-ImageCopyUtil.__index = ImageCopyUtil
-ImageCopyUtil.className = "ImageCopyUtil"
-
-function ImageCopyUtil:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.imageCreationUtil = ImageCreationUtil.getInstance()
-    self.anchor = Anchor.TOP_LEFT
-end
-
-
-function ImageCopyUtil.getInstance()
-        return ImageCopyUtil.instance
-end
+(define (ImageCopyUtil.jm_getInstance_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (ImageCopyUtil.jstatic_instance)))))
 
 
-function ImageCopyUtil.new()
-    local self = setmetatable({}, ImageCopyUtil)
-    self:_init_fields()
-    return self
-end
-
-
--- throws Exception
-function ImageCopyUtil:createImageForRotation(originalImage)
-        return self:createImage(originalImage)
-end
-
-
--- throws Exception
-function ImageCopyUtil:createImage(originalImage)
-        local image = self.imageCreationUtil:getInstance(originalImage:getWidth(), originalImage:getHeight())
-        if image:isMutable() then
-            image:getGraphics():drawImage(originalImage, 0, 0, self.anchor)
-            return image
-        else
-            error(java_exception("Exception", "Not Mutable"), 0)
-        end
-end
-
-
--- throws Exception
-function ImageCopyUtil:createImageScale(originalImage, canvasScale, resize)
-        local newWidth = java_int((originalImage:getWidth() * canvasScale))
-        local newHeight = java_int((originalImage:getHeight() * canvasScale))
-        if resize then
-            if newWidth < newHeight then
-                newWidth = newHeight
-            end
-            if newHeight < newWidth then
-                newHeight = newWidth
-            end
-        end
-        local image = self.imageCreationUtil:getInstance(newWidth, newHeight)
-        if image:isMutable() then
-            local halfWidthDelta = (newWidth - originalImage:getWidth()) / 2
-            local halfHeightDelta = (newHeight - originalImage:getHeight()) / 2
-            local graphics = image:getGraphics()
-            graphics:drawImage(originalImage, halfWidthDelta, halfHeightDelta, self.anchor)
-            return image
-        else
-            error(java_exception("Exception", "Not Mutable"), 0)
-        end
-end
-
-ImageCopyUtil.instance = ImageCopyUtil.new()
-
-return ImageCopyUtil
 

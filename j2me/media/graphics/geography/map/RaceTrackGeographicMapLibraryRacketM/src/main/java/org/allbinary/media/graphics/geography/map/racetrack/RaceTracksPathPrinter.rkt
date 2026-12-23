@@ -25,29 +25,31 @@
 (define RaceTracksPathPrinter%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.graphics.geography.map.racetrack.RaceTracksPathPrinter")
     (define/public (jm_printPath_1 _list)
     (let ([_size JR.null][_anyType JR.null][_index JR.null])
       (let/ec jreturn
-        (set! _size (send _list jm_size_0))
+        (set! _size (JR.send _list jm_size_0))
         (begin
             (set! _index 0)
             (let/ec jbreak (let jloop () (when (< _index _size)
                 (let/ec jcontinue
-            (set! _anyType (send _list jm_get_1 _index))
-            (PreLogUtil.jm_put_3 (send (send (send (send (StringMaker.jnew_0) jm_append_1 "pathList.add(cellPositionFactory.getInstance") jm_append_1 (JR.toString _anyType)) jm_append_1 ");") jm_toString_0) this "printPath"))
+            (set! _anyType (JR.send _list jm_get_1 _index))
+            (PreLogUtil.jm_put_3 (JR.send (JR.send (JR.send (JR.send (StringMaker.jnew_0) jm_append_1 "pathList.add(cellPositionFactory.getInstance") jm_append_1 (JR.toString _anyType)) jm_append_1 ");") jm_toString_0) this "printPath"))
                 (set! _index (JR.i32 (+ _index 1))) (jloop))))))))
     (define/public (jm_printPaths_1 _list)
     (let ([_size JR.null][_index JR.null])
       (let/ec jreturn
-        (set! _size (send _list jm_size_0))
+        (set! _size (JR.send _list jm_size_0))
         (begin
             (set! _index 0)
             (let/ec jbreak (let jloop () (when (< _index _size)
                 (let/ec jcontinue
-            (JR.println (send (send (send (send (StringMaker.jnew_0) jm_append_1 " Path ") jm_appendint_1 _index) jm_append_1 (get-field f_COLON_SEP (CommonLabels.jm_getInstance_0))) jm_toString_0))
-            (send this jm_printPath_1 (send _list jm_get_1 _index)))
+            (JR.println (JR.send (JR.send (JR.send (JR.send (StringMaker.jnew_0) jm_append_1 " Path ") jm_appendint_1 _index) jm_append_1 (JR.get-field f_COLON_SEP (CommonLabels.jm_getInstance_0))) jm_toString_0))
+            (JR.send this jm_printPath_1 (JR.send _list jm_get_1 _index)))
                 (set! _index (JR.i32 (+ _index 1))) (jloop))))))))))
 (define (RaceTracksPathPrinter.jclassValue) RaceTracksPathPrinter%)
+(JR.registerType "RaceTracksPathPrinter" RaceTracksPathPrinter%)
 
 (define (RaceTracksPathPrinter.jinit_0 this)
   (void))

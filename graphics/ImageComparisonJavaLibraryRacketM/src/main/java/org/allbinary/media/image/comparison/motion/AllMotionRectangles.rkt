@@ -1,137 +1,124 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.media.image.comparison.motion
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.media.image.comparison.motion
 
--- local awt = require("java.awt")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
-local ImageComparisonResult = require("org.allbinary.media.image.comparison.ImageComparisonResult")
-local PixelDelta = require("org.allbinary.media.image.comparison.pixel.PixelDelta")
-local MotionRectangles = require("org.allbinary.media.image.comparison.motion.MotionRectangles")
+(require racket/class racket/lazy-require
+  "../../../../../../allbinary_java.rkt"
+  "../../../../../../java/awt/Rectangle.rkt"
+  "./MotionRectangles.rkt")
+(lazy-require ["./MotionRectangle.rkt" (MotionRectangle.jnew_1)])
+(provide (all-defined-out))
+(provide (all-from-out "./MotionRectangles.rkt"))
 
--- Java library Throwable. tostring gives the message like Java getMessage.
-local function java_exception(className, message, cause)
-    if cause == nil and type(message) == "table" then
-        cause = message
-        message = tostring(message)
-    end
-    local exception = {className = className, message = message, cause = cause}
-    function exception:getMessage() return self.message end
-    function exception:getCause() return self.cause end
-    function exception:printStackTrace() print(debug.traceback(tostring(self))) end
-    return setmetatable(exception, {__tostring = function(self) if self.message ~= nil then return tostring(self.message) end return self.className end})
-end
+(define AllMotionRectangles%
+  (class MotionRectangles%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.image.comparison.motion.AllMotionRectangles")
+    (define/public (jm_createMotionRectangles_1 _imageComparisonInfo)
+    (let ([_vector JR.null][_size JR.null][_pixelDelta JR.null][_index JR.null])
+      (let/ec jreturn
+        (set! _vector (JR.send _imageComparisonInfo jm_getNonMatchingPixelVector_0))
+        (set! _size (JR.send _vector jm_size_0))
+        (begin
+            (set! _index 0)
+            (let/ec jbreak (let jloop () (when (< _index _size)
+                (let/ec jcontinue
+            (set! _pixelDelta (JR.send _vector jm_get_1 _index))
+            (JR.send this jm_addPixelDeltaToAMotionRectangle_1 _pixelDelta))
+                (set! _index (JR.i32 (+ _index 1))) (jloop))))))))
+    (define/public (jm_addPixelDeltaToExistingMotionRectangle_1 _pixelDelta)
+    (let ([_vector JR.null][_size JR.null][_motionRectangle JR.null][_newWidth JR.null][_newHeight JR.null][_index JR.null])
+      (let/ec jreturn
+        (set! _vector (JR.send this jm_getVector_0))
+        (set! _size (JR.send _vector jm_size_0))
+        (begin
+            (set! _index 0)
+            (let/ec jbreak (let jloop () (when (< _index _size)
+                (let/ec jcontinue
+            (set! _motionRectangle (JR.send _vector jm_get_1 _index))
+            (when (JR.send this jm_shouldPixelDeltaPartOfMotionRectangle_2 _motionRectangle _pixelDelta)
+                (begin
+                (set! _newWidth (JR.i32 (- (JR.send (JR.send _pixelDelta jm_getPoint_0) jm_getX_0) (JR.get-field f_x (JR.send _motionRectangle jm_getRectangle_0)))))
+                (set! _newHeight (JR.i32 (- (JR.send (JR.send _pixelDelta jm_getPoint_0) jm_getY_0) (JR.get-field f_y (JR.send _motionRectangle jm_getRectangle_0)))))
+                (when (< _newWidth (JR.get-field f_width (JR.send _motionRectangle jm_getRectangle_0)))
+                    (begin
+                    (set! _newWidth (JR.get-field f_width (JR.send _motionRectangle jm_getRectangle_0)))))
+                (when (< _newHeight (JR.get-field f_height (JR.send _motionRectangle jm_getRectangle_0)))
+                    (begin
+                    (set! _newHeight (JR.get-field f_height (JR.send _motionRectangle jm_getRectangle_0)))))
+                (JR.send (JR.send _motionRectangle jm_getRectangle_0) jm_setSize_2 _newWidth _newHeight)
+                (jreturn #t))))
+                (set! _index (JR.i32 (+ _index 1))) (jloop)))))
+        (jreturn #f))))
+    (define/public (jm_addPixelDeltaToAMotionRectangle_1 _pixelDelta)
+    (let ([_newRectangle JR.null][_motionRectangle JR.null])
+      (let/ec jreturn
+        (when (not (JR.send this jm_addPixelDeltaToExistingMotionRectangle_1 _pixelDelta))
+            (begin
+            (set! _newRectangle (Rectangle.jnew_4 (JR.send (JR.send _pixelDelta jm_getPoint_0) jm_getX_0) (JR.send (JR.send _pixelDelta jm_getPoint_0) jm_getY_0) 1 1))
+            (set! _motionRectangle (MotionRectangle.jnew_1 _newRectangle))
+            (JR.send (JR.send _motionRectangle jm_getPixelDeltaVector_0) jm_add_1 _pixelDelta)
+            (JR.send (JR.send this jm_getVector_0) jm_add_1 _motionRectangle))))))
+    (define/public (jm_shouldPixelDeltaPartOfMotionRectangle_2 _motionRectangle _pixelDelta)
+    (let ([_isPixelLeftOfTheRectangle JR.null])
+      (let/ec jreturn
+        (set! _isPixelLeftOfTheRectangle #f)
+        (when (> (JR.get-field f_y (JR.send _motionRectangle jm_getRectangle_0)) (JR.send (JR.send _pixelDelta jm_getPoint_0) jm_getY_0))
+            (begin
+            (raise (JR.newException "Exception" "PixelAboveTheRectangle"))))
+        (when (> (JR.get-field f_x (JR.send _motionRectangle jm_getRectangle_0)) (JR.send (JR.send _pixelDelta jm_getPoint_0) jm_getX_0))
+            (begin
+            (set! _isPixelLeftOfTheRectangle #t)))
+        (when (not _isPixelLeftOfTheRectangle)
+            (begin
+            (jreturn (JR.send this jm_isPixelDeltaLikelyPartOfMotionRectangle_2 _motionRectangle _pixelDelta))))
+        (jreturn #f))))
+    (define/public (jm_isPixelDeltaLikelyPartOfMotionRectangle_2 _motionRectangle _pixelDelta)
+    (let ([_maxX JR.null][_maxY JR.null][_horizontalDistance JR.null][_verticalDistance JR.null])
+      (let/ec jreturn
+        (set! _maxX (JR.i32 (+ (JR.get-field f_x (JR.send _motionRectangle jm_getRectangle_0)) (JR.get-field f_width (JR.send _motionRectangle jm_getRectangle_0)))))
+        (set! _maxY (JR.i32 (+ (JR.get-field f_y (JR.send _motionRectangle jm_getRectangle_0)) (JR.get-field f_height (JR.send _motionRectangle jm_getRectangle_0)))))
+        (set! _horizontalDistance (JR.i32 (- (JR.send (JR.send _pixelDelta jm_getPoint_0) jm_getX_0) _maxX)))
+        (set! _verticalDistance (JR.i32 (- (JR.send (JR.send _pixelDelta jm_getPoint_0) jm_getY_0) _maxY)))
+        (when (and (< _horizontalDistance (JR.get-field f_MAX_PIXEL_DISTANCE_THRESHOLD this)) (< _verticalDistance (JR.get-field f_MAX_PIXEL_DISTANCE_THRESHOLD this)))
+            (begin
+            (jreturn #t)))
+        (jreturn #f))))))
+(define (AllMotionRectangles.jclassValue) AllMotionRectangles%)
+(JR.registerType "AllMotionRectangles" AllMotionRectangles%)
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(JR.registerClass! AllMotionRectangles% MotionRectangles% #f)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define AllMotionRectangles.jcell_NAME 'jnone)
+(define (AllMotionRectangles.jstatic_NAME)
+  (when (eq? AllMotionRectangles.jcell_NAME 'jnone) (set! AllMotionRectangles.jcell_NAME "allMotionRectangles_"))
+  AllMotionRectangles.jcell_NAME)
+(define (AllMotionRectangles.jsetstatic_NAME value)
+  (JR.clinitChain MotionRectangles%) (set! AllMotionRectangles.jcell_NAME value))
 
-local AllMotionRectangles = {}
-AllMotionRectangles.__index = AllMotionRectangles
-AllMotionRectangles.className = "AllMotionRectangles"
-setmetatable(AllMotionRectangles, {__index = MotionRectangles})
-
-
-function AllMotionRectangles.new(imageComparisonResult)
-    local self = setmetatable(MotionRectangles.new(AllMotionRectangles.NAME, imageComparisonResult), AllMotionRectangles)
-        -- super(...) made self above
-        self:createMotionRectangles(imageComparisonResult)
-    return self
-end
+(define (AllMotionRectangles.jinit_1 this _imageComparisonResult)
+  (MotionRectangles.jinit_2 this (AllMotionRectangles.jstatic_NAME) _imageComparisonResult)
+    (let ()
+      (let/ec jreturn
+        (void)
+        (JR.send this jm_createMotionRectangles_1 _imageComparisonResult))))
+(define (AllMotionRectangles.jnew_1 _imageComparisonResult)
+  (JR.clinitChain MotionRectangles%)
+  (define this (new AllMotionRectangles% [jclass "AllMotionRectangles"]))
+  (AllMotionRectangles.jinit_1 this _imageComparisonResult)
+  this)
 
 
--- throws Exception
-function AllMotionRectangles:createMotionRectangles(imageComparisonInfo)
-        local vector = imageComparisonInfo:getNonMatchingPixelVector()
-        local size = vector:size()
-        for index = 0, size - 1 do
-            local pixelDelta = vector:get(index)
-            self:addPixelDeltaToAMotionRectangle(pixelDelta)
-        end
-end
-
-
--- throws Exception
-function AllMotionRectangles:addPixelDeltaToExistingMotionRectangle(pixelDelta)
-        local vector = self:getVector()
-        local size = vector:size()
-        for index = 0, size - 1 do
-            local motionRectangle = vector:get(index)
-            if self:shouldPixelDeltaPartOfMotionRectangle(motionRectangle, pixelDelta) then
-                local newWidth = pixelDelta:getPoint():getX() - motionRectangle:getRectangle().x
-                local newHeight = pixelDelta:getPoint():getY() - motionRectangle:getRectangle().y
-                if newWidth < motionRectangle:getRectangle().width then
-                    newWidth = motionRectangle:getRectangle().width
-                end
-                if newHeight < motionRectangle:getRectangle().height then
-                    newHeight = motionRectangle:getRectangle().height
-                end
-                motionRectangle:getRectangle():setSize(newWidth, newHeight)
-                return true
-            end
-        end
-        return false
-end
-
-
--- throws Exception
-function AllMotionRectangles:addPixelDeltaToAMotionRectangle(pixelDelta)
-        if not self:addPixelDeltaToExistingMotionRectangle(pixelDelta) then
-            local newRectangle = Rectangle.new(pixelDelta:getPoint():getX(), pixelDelta:getPoint():getY(), 1, 1)
-            local motionRectangle = MotionRectangle.new(newRectangle)
-            motionRectangle:getPixelDeltaVector():add(pixelDelta)
-            self:getVector():add(motionRectangle)
-        end
-end
-
-
--- throws Exception
-function AllMotionRectangles:shouldPixelDeltaPartOfMotionRectangle(motionRectangle, pixelDelta)
-        local isPixelLeftOfTheRectangle = false
-        if motionRectangle:getRectangle().y > pixelDelta:getPoint():getY() then
-            error(java_exception("Exception", "PixelAboveTheRectangle"), 0)
-        end
-        if motionRectangle:getRectangle().x > pixelDelta:getPoint():getX() then
-            isPixelLeftOfTheRectangle = true
-        end
-        if not isPixelLeftOfTheRectangle then
-            return self:isPixelDeltaLikelyPartOfMotionRectangle(motionRectangle, pixelDelta)
-        end
-        return false
-end
-
-
--- throws Exception
-function AllMotionRectangles:isPixelDeltaLikelyPartOfMotionRectangle(motionRectangle, pixelDelta)
-        local maxX = motionRectangle:getRectangle().x + motionRectangle:getRectangle().width
-        local maxY = motionRectangle:getRectangle().y + motionRectangle:getRectangle().height
-        local horizontalDistance = pixelDelta:getPoint():getX() - maxX
-        local verticalDistance = pixelDelta:getPoint():getY() - maxY
-        if horizontalDistance < self.MAX_PIXEL_DISTANCE_THRESHOLD and verticalDistance < self.MAX_PIXEL_DISTANCE_THRESHOLD then
-            return true
-        end
-        return false
-end
-
-AllMotionRectangles.NAME = "allMotionRectangles_"
-
-return AllMotionRectangles
 

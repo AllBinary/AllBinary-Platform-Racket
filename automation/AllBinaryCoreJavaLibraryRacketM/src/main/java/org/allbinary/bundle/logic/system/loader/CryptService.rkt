@@ -1,103 +1,84 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.bundle.logic.system.loader
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.bundle.logic.system.loader
 
--- local ByteArrayInputStream = require("java.io.ByteArrayInputStream")
--- local InputStream = require("java.io.InputStream")
-local Globals = require("org.allbinary.globals.Globals")
-local URLGLOBALS = require("org.allbinary.globals.URLGLOBALS")
-local BasicTextJDialog = require("org.allbinary.gui.dialog.BasicTextJDialog")
-local ExitCloseListener = require("org.allbinary.gui.dialog.ExitCloseListener")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local AbCryptUtil = require("org.allbinary.logic.system.security.AbCryptUtil")
-local AbKeys = require("org.allbinary.logic.system.security.AbKeys")
-local AbeClientInformationInterface = require("org.allbinary.logic.system.security.licensing.AbeClientInformationInterface")
-local AbeLicenseInterface = require("org.allbinary.logic.system.security.licensing.AbeLicenseInterface")
-local AbeLicenseInterfaceFactory = require("org.allbinary.logic.system.security.licensing.AbeLicenseInterfaceFactory")
-local AbeNoLicense = require("org.allbinary.logic.system.security.licensing.AbeNoLicense")
-local LicensingException = require("org.allbinary.logic.system.security.licensing.LicensingException")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
+(require racket/class racket/lazy-require
+  "../../../../../../allbinary_java.rkt"
+  "../../../../../../java/io/ByteArrayInputStream.rkt"
+  "../../../../../../java/io/InputStream.rkt")
+(lazy-require ["../../../../../../org/allbinary/globals/Globals.rkt" (Globals.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/globals/URLGLOBALS.rkt" (URLGLOBALS.jm_getWebappPath_0)])
+(lazy-require ["../../../../../../org/allbinary/gui/dialog/BasicTextJDialog.rkt" (BasicTextJDialog.jnew_1)])
+(lazy-require ["../../../../../../org/allbinary/gui/dialog/ExitCloseListener.rkt" (ExitCloseListener.jnew_0)])
+(lazy-require ["../../../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/logic/system/security/AbCryptUtil.rkt" (AbCryptUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/logic/system/security/AbKeys.rkt" (AbKeys.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/logic/system/security/licensing/AbeLicenseInterfaceFactory.rkt" (AbeLicenseInterfaceFactory.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/logic/system/security/licensing/AbeNoLicense.rkt" (AbeNoLicense.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define CryptService%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.bundle.logic.system.loader.CryptService")
+    (field [f_logUtil JR.null])
+    (field [f_commonStrings JR.null])
+    (field [f_abCryptUtil JR.null])
+    (define/public (jm_getDecryptedInputStream_3 _abeClientInformation _name _inputStream)
+    (let ([_key JR.null][_decrypted JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "LicensingException")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (JR.send this jm_showLicenseDialog_2 _abeClientInformation _e)))][(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (JR.send this jm_showLicenseDialog_2 _abeClientInformation _e)))])
+            (set! _key (JR.send (AbKeys.jm_getInstance_0) jm_getKey_2 _abeClientInformation _name))
+            (set! _decrypted (JR.send (JR.get-field f_abCryptUtil this) jm_decrypt_2 _inputStream _key))
+            (jreturn (ByteArrayInputStream.jnew_1 _decrypted)))
+        (jreturn JR.null))))
+    (define/public (jm_showLicenseDialog_2 _abeClientInformation _e)
+    (let ([_basicTextJDialog JR.null][_abeLicenseInterface JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e3 (JR.caughtThrowable jerror)])
+            (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this (JR.get-field f_INIT (JR.get-field f_commonStrings this)) _e3)))])
+            (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this (JR.get-field f_INIT (JR.get-field f_commonStrings this)) _e)
+            (set! _basicTextJDialog (BasicTextJDialog.jnew_1 (JR.send _e jm_getMessage_0)))
+            (with-handlers ([(lambda (jerror) (JR.catches? jerror "LicensingException")) (lambda (jerror) (let ([_e2 (JR.caughtThrowable jerror)])
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this (JR.get-field f_INIT (JR.get-field f_commonStrings this)) _e2)))])
+                (set! _abeLicenseInterface (JR.send (AbeLicenseInterfaceFactory.jm_getInstance_0) jm_getLicenseInstance_1 _abeClientInformation))
+                (when (not (eq? _abeLicenseInterface (AbeNoLicense.jm_getInstance_0)))
+                    (begin
+                    (when (JR.send _abeLicenseInterface jm_isValid_0)
+                        (begin
+                        (JR.send _basicTextJDialog jm_setText_1 "Subscription Invalid"))))))
+            (JR.send _basicTextJDialog jm_addCloseListener_1 (ExitCloseListener.jnew_0))
+            (JR.send _basicTextJDialog jm_setVisible_1 #t)))))))
+(define (CryptService.jclassValue) CryptService%)
+(JR.registerType "CryptService" CryptService%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local CryptService = {}
-CryptService.__index = CryptService
-CryptService.className = "CryptService"
-
-function CryptService:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.commonStrings = CommonStrings.getInstance()
-    self.abCryptUtil = AbCryptUtil.getInstance()
-end
+(define (CryptService.jinit_0 this)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    (set-field! f_abCryptUtil this (AbCryptUtil.jm_getInstance_0))
+    (let ()
+      (let/ec jreturn
+        (JR.send (Globals.jm_getInstance_0) jm_init_2 (JR.classCall (JR.javaClass this) 'jm_getClassLoader_0) "./")
+        (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat "Set Globals: " (URLGLOBALS.jm_getWebappPath_0)) this (JR.get-field f_CONSTRUCTOR (JR.get-field f_commonStrings this))))))
+(define (CryptService.jnew_0)
+  (define this (new CryptService% [jclass "CryptService"]))
+  (CryptService.jinit_0 this)
+  this)
 
 
-function CryptService.new()
-    local self = setmetatable({}, CryptService)
-    self:_init_fields()
-        Globals.getInstance():init(getmetatable(self):getClassLoader(), "./")
-        self.logUtil:putF("Set Globals: " .. tostring(self.URLGLOBALS:getWebappPath()), self, self.commonStrings.CONSTRUCTOR)
-    return self
-end
-
-
-function CryptService:getDecryptedInputStream(abeClientInformation, name, inputStream)
-        local try_ok, try_error = pcall(function()
-            local key = AbKeys.getInstance():getKey(abeClientInformation, name)
-            local decrypted = self.abCryptUtil:decrypt(inputStream, key)
-            return ByteArrayInputStream.new(decrypted)
-        end)
-        if not try_ok then
-            local e = try_error
-            self:showLicenseDialog(abeClientInformation, e)
-        end
-        return nil
-end
-
-
-function CryptService:showLicenseDialog(abeClientInformation, e)
-        local try_ok, try_error = pcall(function()
-            self.logUtil:put(self.commonStrings.EXCEPTION, self, self.commonStrings.INIT, e)
-            local basicTextJDialog = BasicTextJDialog.new(tostring(e))
-            local try_ok, try_error = pcall(function()
-                local abeLicenseInterface = AbeLicenseInterfaceFactory.getInstance():getLicenseInstance(abeClientInformation)
-                if abeLicenseInterface ~= AbeNoLicense.getInstance() then
-                    if abeLicenseInterface:isValid() then
-                        basicTextJDialog:setText("Subscription Invalid")
-                    end
-                end
-            end)
-            if not try_ok then
-                local e2 = try_error
-                self.logUtil:put(self.commonStrings.EXCEPTION, self, self.commonStrings.INIT, e2)
-            end
-            basicTextJDialog:addCloseListener(ExitCloseListener.new())
-            basicTextJDialog:setVisible(true)
-        end)
-        if not try_ok then
-            local e3 = try_error
-            self.logUtil:put(self.commonStrings.EXCEPTION, self, self.commonStrings.INIT, e3)
-        end
-end
-
-return CryptService
 

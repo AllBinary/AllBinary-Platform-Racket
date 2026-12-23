@@ -1,310 +1,286 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.input.automation.actions.script.condition.processors.input
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.input.automation.actions.script.condition.processors.input
 
--- local KeyEvent = require("java.awt.event.KeyEvent")
--- local HashMap = require("java.util.HashMap")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
-local DomNodeHelper = require("org.allbinary.data.tree.dom.DomNodeHelper")
-local DomSearchHelper = require("org.allbinary.data.tree.dom.DomSearchHelper")
-local ModDomHelper = require("org.allbinary.data.tree.dom.ModDomHelper")
-local KeySingletonFactory = require("org.allbinary.input.KeySingletonFactory")
-local KeyUtil = require("org.allbinary.input.KeyUtil")
-local StdUtil = require("org.allbinary.logic.StdUtil")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local CommonLabels = require("org.allbinary.string.CommonLabels")
-local Document = require("org.w3c.dom.Document")
-local Node = require("org.w3c.dom.Node")
-local NodeList = require("org.w3c.dom.NodeList")
-local BasicProfileActionScriptInput = require("org.allbinary.input.automation.actions.script.condition.processors.input.BasicProfileActionScriptInput")
-local KeyboardActionScriptInputInterface = require("org.allbinary.input.automation.actions.script.condition.processors.input.KeyboardActionScriptInputInterface")
+(require racket/class racket/lazy-require
+  "../../../../../../../../../allbinary_java.rkt"
+  "../../../../../../../../../java/awt/event/KeyEvent.rkt"
+  "../../../../../../../../../java/util/HashMap.rkt"
+  "../../../../../../../../../java/lang/Integer.rkt"
+  "../../../../../../../../../java/lang/Long.rkt"
+  "../../../../../../../../../java/lang/Boolean.rkt"
+  "./BasicProfileActionScriptInput.rkt"
+  "./KeyboardActionScriptInputInterface.rkt")
+(lazy-require ["../../../../../../../../../org/allbinary/util/BasicArrayListD.rkt" (BasicArrayListD.jnew_0)])
+(lazy-require ["../../../../../../../../../org/allbinary/data/tree/dom/DomNodeHelper.rkt" (DomNodeHelper.jm_getTextNodeValue_1)])
+(lazy-require ["../../../../../../../../../org/allbinary/data/tree/dom/DomSearchHelper.rkt" (DomSearchHelper.jm_getNode_2)])
+(lazy-require ["../../../../../../../../../org/allbinary/data/tree/dom/ModDomHelper.rkt" (ModDomHelper.jm_createNodeWithValueNodes_3)])
+(lazy-require ["../../../../../../../../../org/allbinary/input/KeySingletonFactory.rkt" (KeySingletonFactory.jm_getInstance_1 KeySingletonFactory.jm_getHashtable_0)])
+(lazy-require ["../../../../../../../../../org/allbinary/input/KeyUtil.rkt" (KeyUtil.jm_isNormallyDisplayed_1)])
+(lazy-require ["../../../../../../../../../org/allbinary/logic/StdUtil.rkt" (StdUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../../org/allbinary/logic/string/StringMaker.rkt" (StringMaker.jnew_0)])
+(lazy-require ["../../../../../../../../../org/allbinary/string/CommonLabels.rkt" (CommonLabels.jm_getInstance_0)])
+(lazy-require ["./KeyboardActionScriptInputJPanel.rkt" (KeyboardActionScriptInputJPanel.jnew_1)])
+(lazy-require ["./KeyboardActionScriptInputData.rkt" (KeyboardActionScriptInputData.jstatic_KEY KeyboardActionScriptInputData.jstatic_DELAY_BETWEEN_KEYS KeyboardActionScriptInputData.jstatic_PRESS KeyboardActionScriptInputData.jstatic_RELEASE KeyboardActionScriptInputData.jstatic_NAME)])
+(lazy-require ["./KeyboardInputAutomationProcessor.rkt" (KeyboardInputAutomationProcessor.jm_process_1)])
+(provide (all-defined-out))
+(provide (all-from-out "./BasicProfileActionScriptInput.rkt"))
+(provide (all-from-out "./KeyboardActionScriptInputInterface.rkt"))
 
--- Java library Throwable. tostring gives the message like Java getMessage.
-local function java_exception(className, message, cause)
-    if cause == nil and type(message) == "table" then
-        cause = message
-        message = tostring(message)
-    end
-    local exception = {className = className, message = message, cause = cause}
-    function exception:getMessage() return self.message end
-    function exception:getCause() return self.cause end
-    function exception:printStackTrace() print(debug.traceback(tostring(self))) end
-    return setmetatable(exception, {__tostring = function(self) if self.message ~= nil then return tostring(self.message) end return self.className end})
-end
+(define KeyboardActionScriptInput%
+  (class BasicProfileActionScriptInput%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.input.automation.actions.script.condition.processors.input.KeyboardActionScriptInput")
+    (field [f_keyArray JR.null])
+    (field [f_keyboardActionScriptInputJPanel JR.null])
+    (field [f_press #f])
+    (field [f_release #f])
+    (field [f_delayBetweenKeys 0])
+    (define/public (jm_getDelayBetweenKeys_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_delayBetweenKeys this)))))
+    (define/public (jm_setDelayBetweenKeys_1 _delayBetweenKeys)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_delayBetweenKeys this _delayBetweenKeys))))
+    (define/public (jm_isPress_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_press this)))))
+    (define/public (jm_setPress_1 _press)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_press this _press))))
+    (define/public (jm_isRelease_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_release this)))))
+    (define/public (jm_setRelease_1 _release)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_release this _release))))
+    (define/public (jm_isNormal_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (and (JR.send this jm_isRelease_0) (JR.send this jm_isPress_0))))))
+    (define/public (jm_setNormal_0)
+    (let ()
+      (let/ec jreturn
+        (JR.send this jm_setPress_1 #t)
+        (JR.send this jm_setRelease_1 #t))))
+    (define/public (jm_getKeyArray_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_keyArray this)))))
+    (define/public (jm_setKeyArray_1 _keyArray)
+    (let ()
+      (let/ec jreturn
+        (when (not (JR.null? _keyArray))
+            (begin
+            (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat (JR.get-field f_START (CommonLabels.jm_getInstance_0)) (JR.str (JR.length _keyArray))) this "setKeyArray")))
+        (JR.set-field! f_keyArray this _keyArray))))
+    (define/override (jm_showDialog_0)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.send (JR.get-field f_keyboardActionScriptInputJPanel this) jm_getKeyActionJDialog_0) jm_setVisible_1 #t))))
+    (define/public (jm_getText_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.send this jm_getText_1 (JR.send this jm_getKeyArray_0))))))
+    (define/public (jm_setText_1 _text)
+    (let ([_integerArray JR.null])
+      (let/ec jreturn
+        (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat (JR.get-field f_START (CommonLabels.jm_getInstance_0)) _text) this "setText")
+        (set! _integerArray (JR.send this jm_integerArrayValue_1 _text))
+        (JR.send this jm_setKeyArray_1 _integerArray))))
+    (define/public (jm_integerArrayValue_1 _text)
+    (let ([_vector JR.null][_index JR.null][_aChar JR.null][_endIndex JR.null][_nextCharString JR.null][_integerArray JR.null])
+      (let/ec jreturn
+        (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat (JR.get-field f_START (CommonLabels.jm_getInstance_0)) _text) this "integerArrayValue")
+        (set! _vector (BasicArrayListD.jnew_0))
+        (set! _index 0)
+        (let/ec jbreak (let jloop () (when (< _index (string-length _text))
+                (let/ec jcontinue
+            (set! _aChar (JR.charAt _text _index))
+            (when (= _aChar (char->integer #\&))
+                (begin
+                (when (eq? (JR.charAt _text (JR.i32 (+ _index 1))) (char->integer #\#))
+                    (begin
+                    (set! _endIndex (JR.indexOf _text (char->integer #\;) (JR.i32 (+ _index 1))))
+                    (when (not (= _endIndex (JR.i32 (- 1))))
+                        (begin
+                        (set! _nextCharString (JR.substring _text (JR.i32 (+ _index 2)) _endIndex))
+                        (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat (JR.concat (JR.get-field f_NEXT (CommonLabels.jm_getInstance_0)) " Char String: ") _nextCharString) this "integerArrayValue")
+                        (JR.send _vector jm_add_1 (Integer.jm_valueOf_1 (JR.substring _nextCharString _index (string-length _nextCharString))))
+                        (set! _index (JR.i32 (+ (JR.i32 (+ _index (string-length _nextCharString))) 3)))
+                        (jcontinue (void))))))))
+            (JR.send _vector jm_add_1 (JR.send (KeySingletonFactory.jm_getHashtable_0) jm_get_1 (JR.charString _aChar)))
+            (set! _index (JR.i32 (+ _index 1)))) (jloop))))
+        (set! _integerArray (JR.send _vector jm_toArrayType_1 (JR.newArray JR.null (JR.send _vector jm_size_0))))
+        (jreturn _integerArray))))
+    (define/public (jm_toHashMap_0)
+    (let ([_hashMap JR.null][_index JR.null])
+      (let/ec jreturn
+        (set! _hashMap (JR.send (StdUtil.jm_getInstance_0) jm_createHashMap_0))
+        (begin
+            (set! _index 0)
+            (let/ec jbreak (let jloop () (when (< _index (JR.length (JR.send this jm_getKeyArray_0)))
+                (let/ec jcontinue
+            (JR.send _hashMap jm_put_2 (JR.concat (KeyboardActionScriptInputData.jstatic_KEY) (JR.str _index)) (JR.str (vector-ref (JR.send this jm_getKeyArray_0) _index))))
+                (set! _index (JR.i32 (+ _index 1))) (jloop)))))
+        (JR.send _hashMap jm_put_2 (KeyboardActionScriptInputData.jstatic_DELAY_BETWEEN_KEYS) (JR.str (JR.send this jm_getDelayBetweenKeys_0)))
+        (JR.send _hashMap jm_put_2 (KeyboardActionScriptInputData.jstatic_PRESS) (JR.boolean (JR.send this jm_isPress_0)))
+        (JR.send _hashMap jm_put_2 (KeyboardActionScriptInputData.jstatic_RELEASE) (JR.boolean (JR.send this jm_isRelease_0)))
+        (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat "HashMap: " (JR.send _hashMap jm_toString_0)) this "toHashMap()")
+        (jreturn _hashMap))))
+    (define/override (jm_toXmlNode_1 _document)
+    (let ([_node JR.null])
+      (let/ec jreturn
+        (set! _node (super jm_toXmlNode_1 _document))
+        (JR.send _node jm_appendChild_1 (ModDomHelper.jm_createNodeWithValueNodes_3 _document (KeyboardActionScriptInputData.jstatic_NAME) (JR.send this jm_toHashMap_0)))
+        (jreturn _node))))
+    (define/override (jm_process_1 _frame)
+    (let ()
+      (let/ec jreturn
+        (KeyboardInputAutomationProcessor.jm_process_1 this))))
+    (define/public (jm_log_0)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.send this jm_toString_0) this "log"))))
+    (define/override (jm_toString_0)
+    (let ([_stringBuffer JR.null])
+      (let/ec jreturn
+        (set! _stringBuffer (StringMaker.jnew_0))
+        (JR.send _stringBuffer jm_append_1 (super jm_toString_0))
+        (JR.send _stringBuffer jm_append_1 " Text: ")
+        (JR.send _stringBuffer jm_append_1 (JR.send this jm_getText_0))
+        (JR.send _stringBuffer jm_append_1 " isPress: ")
+        (JR.send _stringBuffer jm_appendboolean_1 (JR.send this jm_isPress_0))
+        (JR.send _stringBuffer jm_append_1 " isRelease: ")
+        (JR.send _stringBuffer jm_appendboolean_1 (JR.send this jm_isRelease_0))
+        (JR.send _stringBuffer jm_append_1 " Between Key Delay: ")
+        (JR.send _stringBuffer jm_appendint_1 (JR.send this jm_getDelayBetweenKeys_0))
+        (jreturn (JR.send _stringBuffer jm_toString_0)))))))
+(define (KeyboardActionScriptInput.jclassValue) KeyboardActionScriptInput%)
+(JR.registerType "KeyboardActionScriptInput" KeyboardActionScriptInput%)
 
-local function java_new_array(default, size, ...)
-    local array = {n = size}
-    for index = 1, size do
-        if select("#", ...) > 0 then array[index] = java_new_array(default, ...) else array[index] = default end
-    end
-    return array
-end
+(JR.registerClass! KeyboardActionScriptInput% BasicProfileActionScriptInput% #f)
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define KeyboardActionScriptInput.jcell_NAME 'jnone)
+(define (KeyboardActionScriptInput.jstatic_NAME)
+  (when (eq? KeyboardActionScriptInput.jcell_NAME 'jnone) (set! KeyboardActionScriptInput.jcell_NAME "Keyboard"))
+  KeyboardActionScriptInput.jcell_NAME)
+(define (KeyboardActionScriptInput.jsetstatic_NAME value)
+  (JR.clinitChain BasicProfileActionScriptInput%) (set! KeyboardActionScriptInput.jcell_NAME value))
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define (KeyboardActionScriptInput.jinit_1 this _node)
+  (BasicProfileActionScriptInput.jinit_2 this (KeyboardActionScriptInput.jstatic_NAME) _node)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_keyArray this (vector (KeySingletonFactory.jm_getInstance_1 (KeyEvent.jstatic_VK_0))))
+    
+    
+    
+    
+    (let ([_actionNode JR.null][_nodeList JR.null][_vector JR.null][_childNode JR.null][_value JR.null][_time JR.null][_keyString JR.null][_index JR.null])
+      (let/ec jreturn
+        (void)
+        (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.get-field f_START (JR.get-field f_commonStrings this)) this (JR.get-field f_CONSTRUCTOR (JR.get-field f_commonStrings this)))
+        (set! _actionNode (DomSearchHelper.jm_getNode_2 (KeyboardActionScriptInputData.jstatic_NAME) (JR.send _node jm_getChildNodes_0)))
+        (if (not (JR.null? _actionNode))
+            (begin
+            (set! _nodeList (JR.send _actionNode jm_getChildNodes_0))
+            (set! _vector (BasicArrayListD.jnew_0))
+            (begin
+                (set! _index 0)
+                (let/ec jbreak (let jloop () (when (< _index (JR.send _nodeList jm_getLength_0))
+                    (let/ec jcontinue
+                (set! _childNode (JR.send _nodeList jm_item_1 _index))
+                (if (JR.send (JR.send _childNode jm_getNodeName_0) jm_startsWith_1 (KeyboardActionScriptInputData.jstatic_KEY))
+                    (begin
+                    (set! _keyString (DomNodeHelper.jm_getTextNodeValue_1 _childNode))
+                    (JR.send _vector jm_add_1 (Integer.jm_valueOf_1 _keyString)))
+                    (if (eq? (JR.send (JR.send _childNode jm_getNodeName_0) jm_compareTo_1 (KeyboardActionScriptInputData.jstatic_DELAY_BETWEEN_KEYS)) 0)
+                    (begin
+                    (set! _time (DomNodeHelper.jm_getTextNodeValue_1 _childNode))
+                    (JR.send this jm_setDelayBetweenKeys_1 (JR.valueCall (Integer.jm_valueOf_1 _time) 'jm_intValue_0)))
+                    (if (eq? (JR.send (JR.send _childNode jm_getNodeName_0) jm_compareTo_1 (KeyboardActionScriptInputData.jstatic_PRESS)) 0)
+                    (begin
+                    (set! _value (DomNodeHelper.jm_getTextNodeValue_1 _childNode))
+                    (JR.send this jm_setPress_1 (Boolean.jm_valueOf_1 _value)))
+                    (if (eq? (JR.send (JR.send _childNode jm_getNodeName_0) jm_compareTo_1 (KeyboardActionScriptInputData.jstatic_RELEASE)) 0)
+                    (begin
+                    (set! _value (DomNodeHelper.jm_getTextNodeValue_1 _childNode))
+                    (JR.send this jm_setRelease_1 (Boolean.jm_valueOf_1 _value)))
+                    (begin
+                    (raise (JR.newException "Exception" "Action Script Input Unknown Node"))))))))
+                    (set! _index (JR.i32 (+ _index 1))) (jloop)))))
+            (JR.send this jm_setKeyArray_1 (JR.send _vector jm_toArrayType_1 (JR.newArray JR.null (JR.send _vector jm_size_0)))))
+            (begin
+            (raise (JR.newException "Exception" "Action Script Input Node Null"))))
+        (JR.send this jm_setAllowsChildren_1 #f)
+        (when (and (not (JR.send this jm_isPress_0)) (not (JR.send this jm_isRelease_0)))
+            (begin
+            (JR.send this jm_setNormal_0)))
+        (JR.set-field! f_keyboardActionScriptInputJPanel this (KeyboardActionScriptInputJPanel.jnew_1 this)))))
+(define (KeyboardActionScriptInput.jnew_1 _node)
+  (JR.clinitChain BasicProfileActionScriptInput%)
+  (define this (new KeyboardActionScriptInput% [jclass "KeyboardActionScriptInput"]))
+  (KeyboardActionScriptInput.jinit_1 this _node)
+  this)
 
-local KeyboardActionScriptInput = {}
-KeyboardActionScriptInput.__index = KeyboardActionScriptInput
-KeyboardActionScriptInput.className = "KeyboardActionScriptInput"
-setmetatable(KeyboardActionScriptInput, {__index = BasicProfileActionScriptInput})
+(define (KeyboardActionScriptInput.jinit_0 this)
+  (BasicProfileActionScriptInput.jinit_1 this (KeyboardActionScriptInput.jstatic_NAME))
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_keyArray this (vector (KeySingletonFactory.jm_getInstance_1 (KeyEvent.jstatic_VK_0))))
+    
+    
+    
+    
+    (let ()
+      (let/ec jreturn
+        (void)
+        (when (and (not (JR.send this jm_isPress_0)) (not (JR.send this jm_isRelease_0)))
+            (begin
+            (JR.send this jm_setNormal_0)))
+        (JR.send this jm_setAllowsChildren_1 #f)
+        (JR.send this jm_setTime_1 120)
+        (JR.set-field! f_keyboardActionScriptInputJPanel this (KeyboardActionScriptInputJPanel.jnew_1 this)))))
+(define (KeyboardActionScriptInput.jnew_0)
+  (JR.clinitChain BasicProfileActionScriptInput%)
+  (define this (new KeyboardActionScriptInput% [jclass "KeyboardActionScriptInput"]))
+  (KeyboardActionScriptInput.jinit_0 this)
+  this)
 
-function KeyboardActionScriptInput:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.keyArray = {KeySingletonFactory.getInstance(KeyEvent.VK_0)}
-    self.keyboardActionScriptInputJPanel = nil
-    self.press = false
-    self.release = false
-    self.delayBetweenKeys = 0
-end
-
-function KeyboardActionScriptInput.new(...)
-    local count = select("#", ...)
-    if count == 1 then return KeyboardActionScriptInput._new1(...)
-    elseif count == 0 then return KeyboardActionScriptInput._new0(...)
-    end
-end
-
-
-function KeyboardActionScriptInput._new1(node)
-    local self = setmetatable(BasicProfileActionScriptInput.new(KeyboardActionScriptInput.NAME, node), KeyboardActionScriptInput)
-    self:_init_fields()
-        -- super(...) made self above
-        self.logUtil:putF(self.commonStrings.START, self, self.commonStrings.CONSTRUCTOR)
-        local actionNode = DomSearchHelper.getNode(KeyboardActionScriptInputData.NAME, node:getChildNodes())
-        if actionNode ~= nil then
-            local nodeList = actionNode:getChildNodes()
-            local vector = BasicArrayListD.new()
-            for index = 0, nodeList:getLength() - 1 do
-                local childNode = nodeList:item(index)
-                if childNode:getNodeName():startsWith(KeyboardActionScriptInputData.KEY) then
-                    local keyString = DomNodeHelper.getTextNodeValue(childNode)
-                    vector:add(tostring(keyString))
-                elseif childNode:getNodeName():compareTo(KeyboardActionScriptInputData.DELAY_BETWEEN_KEYS) == 0 then
-                    local time = DomNodeHelper.getTextNodeValue(childNode)
-                    self:setDelayBetweenKeys(math.tointeger(tostring(time) // 1))
-                elseif childNode:getNodeName():compareTo(KeyboardActionScriptInputData.PRESS) == 0 then
-                    local value = DomNodeHelper.getTextNodeValue(childNode)
-                    self:setPress(tostring(value))
-                elseif childNode:getNodeName():compareTo(KeyboardActionScriptInputData.RELEASE) == 0 then
-                    local value = DomNodeHelper.getTextNodeValue(childNode)
-                    self:setRelease(tostring(value))
-                else
-                    error(java_exception("Exception", "Action Script Input Unknown Node"), 0)
-                end
-            end
-            self:setKeyArray(vector:toArrayType(java_new_array(nil, vector:size())))
-        else
-            error(java_exception("Exception", "Action Script Input Node Null"), 0)
-        end
-        self:setAllowsChildren(false)
-        if not self:isPress() and not self:isRelease() then
-            self:setNormal()
-        end
-        self.keyboardActionScriptInputJPanel = KeyboardActionScriptInputJPanel.new(self)
-    return self
-end
-
-
-function KeyboardActionScriptInput._new0()
-    local self = setmetatable(BasicProfileActionScriptInput.new(KeyboardActionScriptInput.NAME), KeyboardActionScriptInput)
-    self:_init_fields()
-        -- super(...) made self above
-        if not self:isPress() and not self:isRelease() then
-            self:setNormal()
-        end
-        self:setAllowsChildren(false)
-        self:setTime(120)
-        self.keyboardActionScriptInputJPanel = KeyboardActionScriptInputJPanel.new(self)
-    return self
-end
-
-
-function KeyboardActionScriptInput:getDelayBetweenKeys()
-        return self.delayBetweenKeys
-end
-
-
-function KeyboardActionScriptInput:setDelayBetweenKeys(delayBetweenKeys)
-        self.delayBetweenKeys = delayBetweenKeys
-end
-
-
-function KeyboardActionScriptInput:isPress()
-        return self.press
-end
-
-
-function KeyboardActionScriptInput:setPress(press)
-        self.press = press
-end
-
-
-function KeyboardActionScriptInput:isRelease()
-        return self.release
-end
-
-
-function KeyboardActionScriptInput:setRelease(release)
-        self.release = release
-end
-
-
-function KeyboardActionScriptInput:isNormal()
-        return self:isRelease() and self:isPress()
-end
-
-
-function KeyboardActionScriptInput:setNormal()
-        self:setPress(true)
-        self:setRelease(true)
-end
-
-
-function KeyboardActionScriptInput:getKeyArray()
-        return self.keyArray
-end
-
-
-function KeyboardActionScriptInput:setKeyArray(keyArray)
-        if keyArray ~= nil then
-            self.logUtil:putF(CommonLabels.getInstance().START + (keyArray.n or #keyArray), self, "setKeyArray")
-        end
-        self.keyArray = keyArray
-end
-
-
-function KeyboardActionScriptInput:showDialog()
-        self.keyboardActionScriptInputJPanel:getKeyActionJDialog():setVisible(true)
-end
-
-
-function KeyboardActionScriptInput:getText()
-        return self:getText(self:getKeyArray())
-end
-
-
-function KeyboardActionScriptInput:setText(text)
-        self.logUtil:putF(tostring(CommonLabels.getInstance().START) .. text, self, "setText")
-        local integerArray = self:integerArrayValue(text)
-        self:setKeyArray(integerArray)
-end
-
-
--- Java overloaded method: Lua keeps the last definition
-function KeyboardActionScriptInput.getText(integerArray)
-        local index = 0
-        local stringBuffer = StringMaker.new()
-        while index < (integerArray.n or #integerArray) do
-            local nextInteger = integerArray[index + 1]
-            if KeyUtil.isNormallyDisplayed(nextInteger) then
-                stringBuffer:append(KeyEvent.getKeyText(nextInteger))
-            else
-                stringBuffer:append("&#" .. tostring(nextInteger) .. ";")
-            end
-            index = index + 1
-        end
-        return tostring(stringBuffer)
-end
-
-
-function KeyboardActionScriptInput:integerArrayValue(text)
-        self.logUtil:putF(tostring(CommonLabels.getInstance().START) .. text, self, "integerArrayValue")
-        local vector = BasicArrayListD.new()
-        local index = 0
-        while index < #text do
-            do
-            local aChar = string.sub(text, (index) + 1, (index) + 1)
-            if aChar == "&" then
-                if string.sub(text, (index + 1) + 1, (index + 1) + 1) == "#" then
-                    local endIndex = ((string.find(text, ";", (index + 1) + 1, true) or 0) - 1)
-                    if endIndex ~= -1 then
-                        local nextCharString = string.sub(text, (index + 2) + 1, endIndex)
-                        self.logUtil:putF(tostring(CommonLabels.getInstance().NEXT) .. " Char String: " .. nextCharString, self, "integerArrayValue")
-                        vector:add(tostring(string.sub(nextCharString, (index) + 1, #nextCharString)))
-                        index = index + #nextCharString + 3
-                        goto continue_N69468
-                    end
-                end
-            end
-            vector:add(KeySingletonFactory.getHashtable():get(tostring(aChar)))
-            index = index + 1
-            end
-            ::continue_N69468::
-        end
-        local integerArray = vector:toArrayType(java_new_array(nil, vector:size()))
-        return integerArray
-end
-
-
-function KeyboardActionScriptInput:toHashMap()
-        local hashMap = StdUtil.getInstance():createHashMap()
-        for index = 0, (self:getKeyArray().n or #self:getKeyArray()) - 1 do
-            hashMap:put(KeyboardActionScriptInputData.KEY + index, tostring(self:getKeyArray()[index + 1]))
-        end
-        hashMap:put(KeyboardActionScriptInputData.DELAY_BETWEEN_KEYS, tostring(self:getDelayBetweenKeys()))
-        hashMap:put(KeyboardActionScriptInputData.PRESS, tostring(self:isPress()))
-        hashMap:put(KeyboardActionScriptInputData.RELEASE, tostring(self:isRelease()))
-        self.logUtil:putF("HashMap: " .. tostring(hashMap), self, "toHashMap()")
-        return hashMap
-end
-
-
--- throws Exception
-function KeyboardActionScriptInput:toXmlNode(document)
-        local node = BasicProfileActionScriptInput.toXmlNode(self, document)
-        node:appendChild(ModDomHelper.createNodeWithValueNodes(document, KeyboardActionScriptInputData.NAME, self:toHashMap()))
-        return node
-end
-
-
--- throws Exception
-function KeyboardActionScriptInput:process(frame)
-        KeyboardInputAutomationProcessor.process(self)
-end
-
-
-function KeyboardActionScriptInput:log()
-        self.logUtil:putF(tostring(self), self, "log")
-end
+(define (KeyboardActionScriptInput.jm_getText_1 _integerArray)
+  (JR.clinitChain BasicProfileActionScriptInput%)
+    (let ([_index JR.null][_stringBuffer JR.null][_nextInteger JR.null])
+      (let/ec jreturn
+        (set! _index 0)
+        (set! _stringBuffer (StringMaker.jnew_0))
+        (let/ec jbreak (let jloop () (when (< _index (JR.length _integerArray))
+                (let/ec jcontinue
+            (set! _nextInteger (vector-ref _integerArray _index))
+            (if (KeyUtil.jm_isNormallyDisplayed_1 _nextInteger)
+                (begin
+                (JR.send _stringBuffer jm_append_1 (KeyEvent.jm_getKeyText_1 _nextInteger)))
+                (begin
+                (JR.send _stringBuffer jm_append_1 (JR.concat (JR.concat "&#" (JR.str _nextInteger)) ";"))))
+            (set! _index (JR.i32 (+ _index 1)))) (jloop))))
+        (jreturn (JR.send _stringBuffer jm_toString_0)))))
 
 
-function KeyboardActionScriptInput:toString()
-        local stringBuffer = StringMaker.new()
-        stringBuffer:append(tostring(BasicProfileActionScriptInput))
-        stringBuffer:append(" Text: ")
-        stringBuffer:append(self:getText())
-        stringBuffer:append(" isPress: ")
-        stringBuffer:appendboolean(self:isPress())
-        stringBuffer:append(" isRelease: ")
-        stringBuffer:appendboolean(self:isRelease())
-        stringBuffer:append(" Between Key Delay: ")
-        stringBuffer:appendint(self:getDelayBetweenKeys())
-        return tostring(stringBuffer)
-end
-KeyboardActionScriptInput.__tostring = function(self) return self:toString() end
-
-KeyboardActionScriptInput.NAME = "Keyboard"
-
-return KeyboardActionScriptInput
 

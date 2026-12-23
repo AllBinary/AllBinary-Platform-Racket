@@ -22,16 +22,17 @@
 (define GeographicMapCellTypeFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.graphics.geography.map.GeographicMapCellTypeFactory")
     (field [f_logUtil JR.null])
     (field [f_geographicMapCellTypeArray JR.null])
     (define/public (jm_get_1 _type)
     (let ()
       (let/ec jreturn
-        (jreturn (vector-ref (get-field f_geographicMapCellTypeArray this) _type)))))
+        (jreturn (vector-ref (JR.get-field f_geographicMapCellTypeArray this) _type)))))
     (define/public (jm_getGeographicMapCellTypeArray_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_geographicMapCellTypeArray this)))))
+        (jreturn (JR.get-field f_geographicMapCellTypeArray this)))))
     (define/public (jm_getStartType_0)
     (let ()
       (let/ec jreturn
@@ -49,6 +50,7 @@
       (let/ec jreturn
         (raise (JR.newException "RuntimeException")))))))
 (define (GeographicMapCellTypeFactory.jclassValue) GeographicMapCellTypeFactory%)
+(JR.registerType "GeographicMapCellTypeFactory" GeographicMapCellTypeFactory%)
 
 (define GeographicMapCellTypeFactory.jcell_instance 'jnone)
 (define (GeographicMapCellTypeFactory.jstatic_instance)

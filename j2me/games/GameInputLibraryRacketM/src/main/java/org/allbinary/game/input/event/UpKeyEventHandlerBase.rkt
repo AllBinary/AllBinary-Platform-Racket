@@ -57,7 +57,7 @@
             (set! _index (JR.send (JR.get-field f_list this) jm_size_0))
             (let/ec jbreak (let jloop () (when (>= (let ([jvalue (JR.i32 (- _index 1))]) (set! _index jvalue) jvalue) 0)
                 (let/ec jcontinue
-            (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
                 (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this (JR.get-field f_FIRE_EVENT (EventStrings.jm_getInstance_0)) _e)))])
                 (set! _playerGameInput (vector-ref (JR.get-field f_objectArray (JR.get-field f_list this)) _index))
                 (JR.send _playerGameInput jm_onUpKeyEvent_1 _eventObject))) (jloop)))))
@@ -65,7 +65,7 @@
         (set! _eventListenerInterface JR.null)
         (let/ec jbreak (let jloop () (when (< _index (JR.send (JR.get-field f_eventListenerInterfaceList this) jm_size_0))
                 (let/ec jcontinue
-            (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
                 (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this (JR.get-field f_FIRE_EVENT (EventStrings.jm_getInstance_0)) _e)))])
                 (set! _eventListenerInterface (JR.send (JR.get-field f_eventListenerInterfaceList this) jm_get_1 _index))
                 (JR.send this jm_processForInteger_2 _eventObject _eventListenerInterface))
@@ -86,7 +86,7 @@
             (set! _index 0)
             (let/ec jbreak (let jloop () (when (< _index (JR.send (JR.get-field f_list this) jm_size_0))
                 (let/ec jcontinue
-            (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
                 (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this (JR.get-field f_TOSTRING (JR.get-field f_commonStrings this)) _e)))])
                 (set! _eventListenerInterface (JR.send (JR.get-field f_list this) jm_get_1 _index))
                 (JR.send _stringBuffer jm_append_1 (UpKeyEventHandlerBase.jstatic_LISTENER_LABEL))
@@ -100,7 +100,6 @@
 
 (define UpKeyEventHandlerBase.jcell_TOTAL_LISTENERS 'jnone)
 (define (UpKeyEventHandlerBase.jstatic_TOTAL_LISTENERS)
-  (JR.clinitChain BasicEventHandler%)
   (when (eq? UpKeyEventHandlerBase.jcell_TOTAL_LISTENERS 'jnone) (set! UpKeyEventHandlerBase.jcell_TOTAL_LISTENERS " Total PlayerGameInput Listeners: "))
   UpKeyEventHandlerBase.jcell_TOTAL_LISTENERS)
 (define (UpKeyEventHandlerBase.jsetstatic_TOTAL_LISTENERS value)
@@ -108,7 +107,6 @@
 
 (define UpKeyEventHandlerBase.jcell_LISTENER_LABEL 'jnone)
 (define (UpKeyEventHandlerBase.jstatic_LISTENER_LABEL)
-  (JR.clinitChain BasicEventHandler%)
   (when (eq? UpKeyEventHandlerBase.jcell_LISTENER_LABEL 'jnone) (set! UpKeyEventHandlerBase.jcell_LISTENER_LABEL " PlayerGameInput Listener: "))
   UpKeyEventHandlerBase.jcell_LISTENER_LABEL)
 (define (UpKeyEventHandlerBase.jsetstatic_LISTENER_LABEL value)

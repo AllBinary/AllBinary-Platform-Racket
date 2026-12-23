@@ -43,7 +43,7 @@
     (define/override (jm_paint_1 _graphics)
     (let ([_viewPosition JR.null][_x JR.null][_y JR.null][_animationInterface JR.null][_delta JR.null][_index JR.null][_commonStrings JR.null][_canvasStrings JR.null])
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (set! _commonStrings (CommonStrings.jm_getInstance_0))
             (set! _canvasStrings (CanvasStrings.jm_getInstance_0))
             (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION _commonStrings) this (JR.get-field f_PAINT _canvasStrings) _e)))])

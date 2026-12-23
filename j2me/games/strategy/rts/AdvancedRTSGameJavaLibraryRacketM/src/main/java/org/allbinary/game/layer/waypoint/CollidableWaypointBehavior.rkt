@@ -23,6 +23,7 @@
 (define CollidableWaypointBehavior%
   (class CollidableRTSBehavior%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.layer.waypoint.CollidableWaypointBehavior")
     (define/override (jm_isCollision_2 _ownerLayer _collisionLayer)
     (let ()
       (let/ec jreturn
@@ -38,6 +39,7 @@
     (let ()
       (let/ec jreturn (void))))))
 (define (CollidableWaypointBehavior.jclassValue) CollidableWaypointBehavior%)
+(JR.registerType "CollidableWaypointBehavior" CollidableWaypointBehavior%)
 
 (JR.registerClass! CollidableWaypointBehavior% CollidableRTSBehavior% #f)
 

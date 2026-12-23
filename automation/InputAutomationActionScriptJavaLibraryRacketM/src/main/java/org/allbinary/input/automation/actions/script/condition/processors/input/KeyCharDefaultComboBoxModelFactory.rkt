@@ -1,55 +1,57 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.input.automation.actions.script.condition.processors.input
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.input.automation.actions.script.condition.processors.input
 
--- local swing = require("javax.swing")
-local KeyStrokeMap = require("abbot.tester.KeyStrokeMap")
-local KeySingletonFactory = require("org.allbinary.input.KeySingletonFactory")
+(require racket/class racket/lazy-require
+  "../../../../../../../../../allbinary_java.rkt"
+  "../../../../../../../../../java/lang/Integer.rkt"
+  "../../../../../../../../../java/lang/Character.rkt")
+(lazy-require ["../../../../../../../../../abbot/tester/KeyStrokeMap.rkt" (KeyStrokeMap.jm_getChar_1)])
+(lazy-require ["../../../../../../../../../org/allbinary/input/KeySingletonFactory.rkt" (KeySingletonFactory.jm_getArray_0)])
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define KeyCharDefaultComboBoxModelFactory%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.input.automation.actions.script.condition.processors.input.KeyCharDefaultComboBoxModelFactory")))
+(define (KeyCharDefaultComboBoxModelFactory.jclassValue) KeyCharDefaultComboBoxModelFactory%)
+(JR.registerType "KeyCharDefaultComboBoxModelFactory" KeyCharDefaultComboBoxModelFactory%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define (KeyCharDefaultComboBoxModelFactory.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
+(define (KeyCharDefaultComboBoxModelFactory.jnew_0)
+  (define this (new KeyCharDefaultComboBoxModelFactory% [jclass "KeyCharDefaultComboBoxModelFactory"]))
+  (KeyCharDefaultComboBoxModelFactory.jinit_0 this)
+  this)
 
-local KeyCharDefaultComboBoxModelFactory = {}
-KeyCharDefaultComboBoxModelFactory.__index = KeyCharDefaultComboBoxModelFactory
-KeyCharDefaultComboBoxModelFactory.className = "KeyCharDefaultComboBoxModelFactory"
+(define (KeyCharDefaultComboBoxModelFactory.jm_getInstance_0)
+    (let ([_defaultComboBoxModel JR.null][_keyArray JR.null][_nextKey JR.null][_keyStroke JR.null][_keyChar JR.null][_index JR.null])
+      (let/ec jreturn
+        (set! _defaultComboBoxModel (DefaultComboBoxModel.jnew_0))
+        (set! _keyArray (KeySingletonFactory.jm_getArray_0))
+        (begin
+            (set! _index 0)
+            (let/ec jbreak (let jloop () (when (< _index (JR.length _keyArray))
+                (let/ec jcontinue
+            (set! _nextKey (vector-ref _keyArray _index))
+            (set! _keyStroke (KeyStroke.jm_getKeyStroke_2 (JR.i32 (JR.toIntegral _nextKey)) 0))
+            (set! _keyChar (KeyStrokeMap.jm_getChar_1 _keyStroke))
+            (JR.send _defaultComboBoxModel jm_addElement_1 (JR.charString _keyChar)))
+                (set! _index (JR.i32 (+ _index 1))) (jloop)))))
+        (jreturn _defaultComboBoxModel))))
 
 
-function KeyCharDefaultComboBoxModelFactory.new()
-    local self = setmetatable({}, KeyCharDefaultComboBoxModelFactory)
-    return self
-end
-
-
-function KeyCharDefaultComboBoxModelFactory.getInstance()
-        local defaultComboBoxModel = DefaultComboBoxModel.new()
-        local keyArray = KeySingletonFactory.getArray()
-        for index = 0, (keyArray.n or #keyArray) - 1 do
-            local nextKey = keyArray[index + 1]
-            local keyStroke = KeyStroke.getKeyStroke(math.tointeger(nextKey // 1), 0)
-            local keyChar = KeyStrokeMap.getChar(keyStroke)
-            defaultComboBoxModel:addElement(tostring(keyChar))
-        end
-        return defaultComboBoxModel
-end
-
-return KeyCharDefaultComboBoxModelFactory
 

@@ -23,15 +23,17 @@
 (define PlayerOwnedRTSLayers%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.layer.PlayerOwnedRTSLayers")
     (field [f_rtsLayerList JR.null])
     (define/override (jm_toString_0)
     (let ([_stringBuffer JR.null])
       (let/ec jreturn
         (set! _stringBuffer (StringMaker.jnew_0))
-        (send _stringBuffer jm_append_1 "All: ")
-        (send _stringBuffer jm_appendint_1 (send (get-field f_rtsLayerList this) jm_size_0))
-        (jreturn (send _stringBuffer jm_toString_0)))))))
+        (JR.send _stringBuffer jm_append_1 "All: ")
+        (JR.send _stringBuffer jm_appendint_1 (JR.send (JR.get-field f_rtsLayerList this) jm_size_0))
+        (jreturn (JR.send _stringBuffer jm_toString_0)))))))
 (define (PlayerOwnedRTSLayers.jclassValue) PlayerOwnedRTSLayers%)
+(JR.registerType "PlayerOwnedRTSLayers" PlayerOwnedRTSLayers%)
 
 (define (PlayerOwnedRTSLayers.jinit_0 this)
     (set-field! f_rtsLayerList this (BasicArrayListD.jnew_0))

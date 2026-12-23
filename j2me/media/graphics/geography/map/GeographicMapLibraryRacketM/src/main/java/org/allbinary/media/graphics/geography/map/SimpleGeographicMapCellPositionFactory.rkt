@@ -24,11 +24,13 @@
 (define SimpleGeographicMapCellPositionFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.graphics.geography.map.SimpleGeographicMapCellPositionFactory")
     (define/public (jm_getInstance_7 _geographicMapInterface _i_column _i_row _columns _rows _width _height)
     (let ()
       (let/ec jreturn
         (jreturn (GeographicMapCellPosition.jnew_6 _i_column _i_row _columns _rows _width _height)))))))
 (define (SimpleGeographicMapCellPositionFactory.jclassValue) SimpleGeographicMapCellPositionFactory%)
+(JR.registerType "SimpleGeographicMapCellPositionFactory" SimpleGeographicMapCellPositionFactory%)
 
 (define SimpleGeographicMapCellPositionFactory.jcell_NULL_GEOGRAPHIC_MAP_CELL_POSITION 'jnone)
 (define (SimpleGeographicMapCellPositionFactory.jstatic_NULL_GEOGRAPHIC_MAP_CELL_POSITION)

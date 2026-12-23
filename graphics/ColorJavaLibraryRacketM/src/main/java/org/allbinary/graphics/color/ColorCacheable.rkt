@@ -1,64 +1,59 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.graphics.color
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.graphics.color
 
--- local awt = require("java.awt")
-local CacheableInterface = require("org.allbinary.logic.util.cache.CacheableInterface")
+(require racket/class racket/lazy-require
+  "../../../../allbinary_java.rkt"
+  "../../../../java/awt/Color.rkt"
+  "../../../../org/allbinary/logic/util/cache/CacheableInterface.rkt"
+  "../../../../java/lang/Integer.rkt")
+(provide (all-defined-out))
+(provide (all-from-out "../../../../org/allbinary/logic/util/cache/CacheableInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define ColorCacheable%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.color.ColorCacheable")
+    (field [f_key JR.null])
+    (field [f_color JR.null])
+    (define/public (jm_getKey_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_key this)))))
+    (define/public (jm_getColor_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_color this)))))
+    (define/public (jm_setColor_1 _color)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_color this _color))))))
+(define (ColorCacheable.jclassValue) ColorCacheable%)
+(JR.registerType "ColorCacheable" ColorCacheable%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local ColorCacheable = {}
-ColorCacheable.__index = ColorCacheable
-ColorCacheable.className = "ColorCacheable"
-
-function ColorCacheable:_init_fields()
-    self.key = nil
-    self.color = nil
-end
-
-
-function ColorCacheable.new(key)
-    local self = setmetatable({}, ColorCacheable)
-    self:_init_fields()
-        self.key = key
-        self.color = Color.new(math.tointeger((key) // 1))
-    return self
-end
-
-
-function ColorCacheable:getKey()
-        return self.key
-end
-
-
-function ColorCacheable:getColor()
-        return self.color
-end
+(define (ColorCacheable.jinit_1 this _key)
+    
+    
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_key this _key)
+        (JR.set-field! f_color this (Color.jnew_1 (JR.i32 (JR.toIntegral _key)))))))
+(define (ColorCacheable.jnew_1 _key)
+  (define this (new ColorCacheable% [jclass "ColorCacheable"]))
+  (ColorCacheable.jinit_1 this _key)
+  this)
 
 
-function ColorCacheable:setColor(color)
-        self.color = color
-end
-
-return ColorCacheable
 

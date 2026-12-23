@@ -1,64 +1,61 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package views.compound
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package views.compound
 
--- local InputStream = require("java.io.InputStream")
--- local URIResolver = require("javax.xml.transform.URIResolver")
-local BasicUriResolver = require("org.allbinary.data.tree.dom.BasicUriResolver")
-local StoreUriResolver = require("org.allbinary.data.tree.dom.StoreUriResolver")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local AbeClientInformationInterface = require("org.allbinary.logic.system.security.licensing.AbeClientInformationInterface")
-local ServiceClientInformationInterfaceFactory = require("org.allbinary.logic.system.security.licensing.ServiceClientInformationInterfaceFactory")
-local AbTransformer = require("org.allbinary.logic.visual.transform.AbTransformer")
-local TransformInfoInterface = require("org.allbinary.logic.visual.transform.info.TransformInfoInterface")
-local CompoundContextTransformInfoObjectConfig = require("views.compound.objectConfig.CompoundContextTransformInfoObjectConfig")
+(require racket/class racket/lazy-require
+  "../../allbinary_java.rkt"
+  "../../java/io/InputStream.rkt"
+  "../../org/allbinary/logic/visual/transform/AbTransformer.rkt")
+(lazy-require ["../../org/allbinary/data/tree/dom/StoreUriResolver.rkt" (StoreUriResolver.jnew_2)])
+(lazy-require ["../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../org/allbinary/logic/system/security/licensing/ServiceClientInformationInterfaceFactory.rkt" (ServiceClientInformationInterfaceFactory.jm_getInstance_0)])
+(lazy-require ["../../views/compound/objectConfig/CompoundContextTransformInfoObjectConfig.rkt" (CompoundContextTransformInfoObjectConfig.jnew_3)])
+(lazy-require ["../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.rkt" (LogConfigTypeFactory.jm_getInstance_0)])
+(lazy-require ["../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.rkt" (LogConfigTypes.jstatic_LOGGING)])
+(provide (all-defined-out))
+(provide (all-from-out "../../org/allbinary/logic/visual/transform/AbTransformer.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define CompoundTransform%
+  (class AbTransformer%
+    (super-new)
+    (define/override (jm_getClass_0) "views.compound.CompoundTransform")
+    (field [f_abeClientInformation JR.null])))
+(define (CompoundTransform.jclassValue) CompoundTransform%)
+(JR.registerType "CompoundTransform" CompoundTransform%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! CompoundTransform% AbTransformer% #f)
 
-local CompoundTransform = {}
-CompoundTransform.__index = CompoundTransform
-CompoundTransform.className = "CompoundTransform"
-setmetatable(CompoundTransform, {__index = AbTransformer})
+(define (CompoundTransform.jinit_1 this _transformInfoInterface)
+  (AbTransformer.jinit_1 this _transformInfoInterface)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_abeClientInformation this (ServiceClientInformationInterfaceFactory.jm_getInstance_0))
+    (let ([_objectConfig JR.null][_templateInputStream JR.null])
+      (let/ec jreturn
+        (void)
+        (JR.send this jm_setURIResolver_1 (StoreUriResolver.jnew_2 (JR.send this jm_getTransformInfoInterface_0) (JR.send this jm_getURIResolver_0)))
+        (set! _objectConfig (CompoundContextTransformInfoObjectConfig.jnew_3 (JR.get-field f_abeClientInformation this) (JR.send this jm_getTransformInfoInterface_0) (JR.send (JR.send (JR.send this jm_getTransformInfoInterface_0) jm_getObjectConfigInterface_0) jm_toXmlDoc_0)))
+        (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_VIEW (LogConfigTypeFactory.jm_getInstance_0)))
+            (begin
+            (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat "\nObjectConfig: \n" (JR.send _objectConfig jm_toString_0)) this (JR.get-field f_CONSTRUCTOR (JR.get-field f_commonStrings this)))))
+        (set! _templateInputStream (JR.send _objectConfig jm_createInputStream_0))
+        (JR.send this jm_setInputStream_1 _templateInputStream))))
+(define (CompoundTransform.jnew_1 _transformInfoInterface)
+  (JR.clinitChain AbTransformer%)
+  (define this (new CompoundTransform% [jclass "CompoundTransform"]))
+  (CompoundTransform.jinit_1 this _transformInfoInterface)
+  this)
 
-function CompoundTransform:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.abeClientInformation = ServiceClientInformationInterfaceFactory.getInstance()
-end
 
-
-function CompoundTransform.new(transformInfoInterface)
-    local self = setmetatable(AbTransformer.new(transformInfoInterface), CompoundTransform)
-    self:_init_fields()
-        -- super(...) made self above
-        self:setURIResolver(StoreUriResolver.new(self:getTransformInfoInterface(), self:getURIResolver()))
-        local objectConfig = CompoundContextTransformInfoObjectConfig.new(self.abeClientInformation, self:getTransformInfoInterface(), self:getTransformInfoInterface():getObjectConfigInterface():toXmlDoc())
-        if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().VIEW) then
-            self.logUtil:putF("\nObjectConfig: \n" .. tostring(objectConfig), self, self.commonStrings.CONSTRUCTOR)
-        end
-        local templateInputStream = objectConfig:createInputStream()
-        self:setInputStream(templateInputStream)
-    return self
-end
-
-return CompoundTransform
 

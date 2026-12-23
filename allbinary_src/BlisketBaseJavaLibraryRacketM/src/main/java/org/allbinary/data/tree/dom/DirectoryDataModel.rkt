@@ -1,109 +1,95 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.data.tree.dom
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.data.tree.dom
 
-local XmlDocumentHelper = require("org.allbinary.data.tree.dom.document.XmlDocumentHelper")
-local AbFile = require("org.allbinary.logic.io.file.AbFile")
-local Directory = require("org.allbinary.logic.io.file.directory.Directory")
-local TransformInterface = require("org.allbinary.logic.visual.transform.TransformInterface")
-local TransformDocumentFactory = require("org.allbinary.logic.visual.transform.data.TransformDocumentFactory")
-local TransformDocumentInterface = require("org.allbinary.logic.visual.transform.data.TransformDocumentInterface")
-local TransformInfoInterface = require("org.allbinary.logic.visual.transform.info.TransformInfoInterface")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local Document = require("org.w3c.dom.Document")
-local Node = require("org.w3c.dom.Node")
-local DomNodeInterface = require("org.allbinary.data.tree.dom.DomNodeInterface")
+(require racket/class racket/lazy-require
+  "../../../../../allbinary_java.rkt"
+  "../../../../../org/allbinary/logic/visual/transform/TransformInterface.rkt"
+  "./DomNodeInterface.rkt")
+(lazy-require ["../../../../../org/allbinary/data/tree/dom/document/XmlDocumentHelper.rkt" (XmlDocumentHelper.jm_toString_1)])
+(lazy-require ["../../../../../org/allbinary/logic/io/file/directory/Directory.rkt" (Directory.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/logic/visual/transform/data/TransformDocumentFactory.rkt" (TransformDocumentFactory.jm_getInstance_0)])
+(lazy-require ["./FileDomDataModel.rkt" (FileDomDataModel.jnew_1)])
+(provide (all-defined-out))
+(provide (all-from-out "./DomNodeInterface.rkt"))
+(provide (all-from-out "../../../../../org/allbinary/logic/visual/transform/TransformInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define DirectoryDataModel%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.data.tree.dom.DirectoryDataModel")
+    (field [f_fileBasicArrayList JR.null])
+    (field [f_transformDocumentInterface JR.null])
+    (field [f_NO_TYPE 0])
+    (define/public (jm_getTypeId_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_NO_TYPE this)))))
+    (define/public (jm_getTransformInfoInterface_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn JR.null))))
+    (define/public (jm_setTransformDocumentInterface_1 _transformDocumentInterface)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_transformDocumentInterface this _transformDocumentInterface))))
+    (define/public (jm_getTransformDocumentInterface_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_transformDocumentInterface this)))))
+    (define/public (jm_toXmlNode_1 _document)
+    (let ([_dirNode JR.null][_size JR.null][_nextFile JR.null][_fileNode JR.null][_index JR.null])
+      (let/ec jreturn
+        (set! _dirNode (JR.send _document jm_createElement_1 "dir"))
+        (set! _size (JR.send (JR.get-field f_fileBasicArrayList this) jm_size_0))
+        (set! _nextFile JR.null)
+        (set! _fileNode JR.null)
+        (begin
+            (set! _index 0)
+            (let/ec jbreak (let jloop () (when (< _index _size)
+                (let/ec jcontinue
+            (set! _nextFile (JR.send (JR.get-field f_fileBasicArrayList this) jm_get_1 _index))
+            (set! _fileNode (JR.send (FileDomDataModel.jnew_1 _nextFile) jm_toXmlNode_1 _document))
+            (JR.send _dirNode jm_appendChild_1 _fileNode))
+                (set! _index (JR.i32 (+ _index 1))) (jloop)))))
+        (jreturn _dirNode))))
+    (define/public (jm_toXmlDoc_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.send (JR.send this jm_getTransformDocumentInterface_0) jm_getDoc_0)))))
+    (define/public (jm_view_0)
+    (let ([_node JR.null])
+      (let/ec jreturn
+        (set! _node (JR.send this jm_toXmlNode_1 (JR.send (JR.send this jm_getTransformDocumentInterface_0) jm_getDoc_0)))
+        (JR.send (JR.send (JR.send this jm_getTransformDocumentInterface_0) jm_getBaseNode_0) jm_appendChild_1 _node)
+        (jreturn (XmlDocumentHelper.jm_toString_1 (JR.send (JR.send this jm_getTransformDocumentInterface_0) jm_getDoc_0))))))))
+(define (DirectoryDataModel.jclassValue) DirectoryDataModel%)
+(JR.registerType "DirectoryDataModel" DirectoryDataModel%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local DirectoryDataModel = {}
-DirectoryDataModel.__index = DirectoryDataModel
-DirectoryDataModel.className = "DirectoryDataModel"
-
-function DirectoryDataModel:_init_fields()
-    self.fileBasicArrayList = nil
-    self.transformDocumentInterface = nil
-    self.NO_TYPE = 0
-end
-
-
-function DirectoryDataModel.new(file)
-    local self = setmetatable({}, DirectoryDataModel)
-    self:_init_fields()
-        self.fileBasicArrayList = Directory.getInstance():search(file)
-        self.transformDocumentInterface = TransformDocumentFactory.getInstance()
-    return self
-end
-
-
-function DirectoryDataModel:getTypeId()
-        return self.NO_TYPE
-end
-
-
--- throws Exception
-function DirectoryDataModel:getTransformInfoInterface()
-        return nil
-end
-
-
-function DirectoryDataModel:setTransformDocumentInterface(transformDocumentInterface)
-        self.transformDocumentInterface = transformDocumentInterface
-end
-
-
-function DirectoryDataModel:getTransformDocumentInterface()
-        return self.transformDocumentInterface
-end
-
-
--- throws Exception
-function DirectoryDataModel:toXmlNode(document)
-        local dirNode = document:createElement("dir")
-        local size = self.fileBasicArrayList:size()
-        local nextFile = nil
-        local fileNode = nil
-        for index = 0, size - 1 do
-            nextFile = self.fileBasicArrayList:get(index)
-            fileNode = FileDomDataModel.new(nextFile):toXmlNode(document)
-            dirNode:appendChild(fileNode)
-        end
-        return dirNode
-end
-
-
--- throws Exception
-function DirectoryDataModel:toXmlDoc()
-        return self:getTransformDocumentInterface():getDoc()
-end
+(define (DirectoryDataModel.jinit_1 this _file)
+    
+    
+    (set-field! f_NO_TYPE this 0)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_fileBasicArrayList this (JR.send (Directory.jm_getInstance_0) jm_search_1 _file))
+        (JR.set-field! f_transformDocumentInterface this (TransformDocumentFactory.jm_getInstance_0)))))
+(define (DirectoryDataModel.jnew_1 _file)
+  (define this (new DirectoryDataModel% [jclass "DirectoryDataModel"]))
+  (DirectoryDataModel.jinit_1 this _file)
+  this)
 
 
--- throws Exception
-function DirectoryDataModel:view()
-        local node = self:toXmlNode(self:getTransformDocumentInterface():getDoc())
-        self:getTransformDocumentInterface():getBaseNode():appendChild(node)
-        return XmlDocumentHelper.toString(self:getTransformDocumentInterface():getDoc())
-end
-
-return DirectoryDataModel
 

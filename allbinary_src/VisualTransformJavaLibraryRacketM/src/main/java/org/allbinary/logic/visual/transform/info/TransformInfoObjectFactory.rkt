@@ -1,121 +1,100 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.logic.visual.transform.info
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.visual.transform.info
 
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local AbeFactory = require("org.allbinary.logic.system.loader.AbeFactory")
-local AbeClientInformationInterface = require("org.allbinary.logic.system.security.licensing.AbeClientInformationInterface")
-local LicensingException = require("org.allbinary.logic.system.security.licensing.LicensingException")
-local TransformInterface = require("org.allbinary.logic.visual.transform.TransformInterface")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
+(require racket/class racket/lazy-require
+  "../../../../../../allbinary_java.rkt")
+(lazy-require ["../../../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/logic/string/StringMaker.rkt" (StringMaker.jnew_0)])
+(lazy-require ["../../../../../../org/allbinary/logic/system/loader/AbeFactory.rkt" (AbeFactory.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.rkt" (LogConfigTypeFactory.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.rkt" (LogConfigTypes.jstatic_LOGGING)])
+(provide (all-defined-out))
 
--- Java library Throwable. tostring gives the message like Java getMessage.
-local function java_exception(className, message, cause)
-    if cause == nil and type(message) == "table" then
-        cause = message
-        message = tostring(message)
-    end
-    local exception = {className = className, message = message, cause = cause}
-    function exception:getMessage() return self.message end
-    function exception:getCause() return self.cause end
-    function exception:printStackTrace() print(debug.traceback(tostring(self))) end
-    return setmetatable(exception, {__tostring = function(self) if self.message ~= nil then return tostring(self.message) end return self.className end})
-end
+(define TransformInfoObjectFactory%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.visual.transform.info.TransformInfoObjectFactory")
+    (field [f_logUtil JR.null])
+    (define/public (jm_getInstance_2 _abeClientInformation _transformInfoInterface)
+    (let ([_commonStrings JR.null][_params JR.null][_classes JR.null][_anyType JR.null][_stringBuffer JR.null][_error JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "LicensingException")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (set! _error "Failed To Get Instance: ")
+            (when (not (JR.null? _transformInfoInterface))
+                (begin
+                (set! _error (JR.concat _error (JR.send _transformInfoInterface jm_getName_0)))))
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_TAGHELPERFACTORYERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (set! _commonStrings (CommonStrings.jm_getInstance_0))
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 _error this (JR.get-field f_GET_INSTANCE _commonStrings) _e)))
+            (raise _e)))][(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (set! _error "Failed To Get Instance: ")
+            (when (not (JR.null? _transformInfoInterface))
+                (begin
+                (set! _error (JR.concat _error (JR.send _transformInfoInterface jm_getName_0)))))
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_TAGHELPERFACTORYERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (set! _commonStrings (CommonStrings.jm_getInstance_0))
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 _error this (JR.get-field f_GET_INSTANCE _commonStrings) _e)))
+            (raise _e)))])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_TAGHELPERFACTORY (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (set! _commonStrings (CommonStrings.jm_getInstance_0))
+                (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat "Creating View: " (JR.send _transformInfoInterface jm_getName_0)) this (JR.get-field f_GET_INSTANCE _commonStrings))))
+            (set! _params (JR.newArray JR.null 1))
+            (set! _classes (JR.newArray JR.null 1))
+            (vector-set! _classes 0 "TransformInfoInterface")
+            (vector-set! _params 0 _transformInfoInterface)
+            (set! _anyType (JR.send (AbeFactory.jm_getInstance_0) jm_getInstance_4 _abeClientInformation (JR.send _transformInfoInterface jm_getObjectFile_0) _classes _params))
+            (when (JR.null? _anyType)
+                (begin
+                (if (not (JR.null? _transformInfoInterface))
+                    (begin
+                    (set! _stringBuffer (StringMaker.jnew_0))
+                    (JR.send _stringBuffer jm_append_1 "\nNo Such View Name: ")
+                    (JR.send _stringBuffer jm_append_1 (JR.send _transformInfoInterface jm_getName_0))
+                    (JR.send _stringBuffer jm_append_1 "\nNo Such View Object: ")
+                    (JR.send _stringBuffer jm_append_1 (JR.send _transformInfoInterface jm_getObjectFile_0))
+                    (raise (JR.newException "Exception" (JR.send _stringBuffer jm_toString_0))))
+                    (begin
+                    (raise (JR.newException "Exception" "No Such View Object since transformInfo is null"))))))
+            (jreturn _anyType)))))))
+(define (TransformInfoObjectFactory.jclassValue) TransformInfoObjectFactory%)
+(JR.registerType "TransformInfoObjectFactory" TransformInfoObjectFactory%)
 
-local function java_new_array(default, size, ...)
-    local array = {n = size}
-    for index = 1, size do
-        if select("#", ...) > 0 then array[index] = java_new_array(default, ...) else array[index] = default end
-    end
-    return array
-end
+(define TransformInfoObjectFactory.jcell_instance 'jnone)
+(define (TransformInfoObjectFactory.jstatic_instance)
+  (when (eq? TransformInfoObjectFactory.jcell_instance 'jnone) (set! TransformInfoObjectFactory.jcell_instance (TransformInfoObjectFactory.jnew_0)))
+  TransformInfoObjectFactory.jcell_instance)
+(define (TransformInfoObjectFactory.jsetstatic_instance value) (set! TransformInfoObjectFactory.jcell_instance value))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define (TransformInfoObjectFactory.jinit_0 this)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (let ()
+      (let/ec jreturn (void))))
+(define (TransformInfoObjectFactory.jnew_0)
+  (define this (new TransformInfoObjectFactory% [jclass "TransformInfoObjectFactory"]))
+  (TransformInfoObjectFactory.jinit_0 this)
+  this)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local TransformInfoObjectFactory = {}
-TransformInfoObjectFactory.__index = TransformInfoObjectFactory
-TransformInfoObjectFactory.className = "TransformInfoObjectFactory"
-
-function TransformInfoObjectFactory:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-end
+(define (TransformInfoObjectFactory.jm_getInstance_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (TransformInfoObjectFactory.jstatic_instance)))))
 
 
-function TransformInfoObjectFactory.getInstance()
-        return TransformInfoObjectFactory.instance
-end
-
-
-function TransformInfoObjectFactory.new()
-    local self = setmetatable({}, TransformInfoObjectFactory)
-    self:_init_fields()
-    return self
-end
-
-
--- throws Exception
--- Java overloaded method: Lua keeps the last definition
-function TransformInfoObjectFactory:getInstance(abeClientInformation, transformInfoInterface)
-        local try_ok, try_error = pcall(function()
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().TAGHELPERFACTORY) then
-                local commonStrings = CommonStrings.getInstance()
-                self.logUtil:putF("Creating View: " .. transformInfoInterface:getName(), self, commonStrings.GET_INSTANCE)
-            end
-            local params = java_new_array(nil, 1)
-            local classes = java_new_array(nil, 1)
-            classes[1] = TransformInfoInterface
-            params[1] = transformInfoInterface
-            local anyType = AbeFactory.getInstance():getInstance(abeClientInformation, transformInfoInterface:getObjectFile(), classes, params)
-            if anyType == nil then
-                if transformInfoInterface ~= nil then
-                    local stringBuffer = StringMaker.new()
-                    stringBuffer:append("\nNo Such View Name: ")
-                    stringBuffer:append(transformInfoInterface:getName())
-                    stringBuffer:append("\nNo Such View Object: ")
-                    stringBuffer:append(transformInfoInterface:getObjectFile())
-                    error(java_exception("Exception", tostring(stringBuffer)), 0)
-                else
-                    error(java_exception("Exception", "No Such View Object since transformInfo is null"), 0)
-                end
-            end
-            return anyType
-        end)
-        if not try_ok then
-            local e = try_error
-            local error = "Failed To Get Instance: "
-            if transformInfoInterface ~= nil then
-                error = error .. transformInfoInterface:getName()
-            end
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().TAGHELPERFACTORYERROR) then
-                local commonStrings = CommonStrings.getInstance()
-                self.logUtil:put(error, self, commonStrings.GET_INSTANCE, e)
-            end
-            error(e, 0)
-        end
-end
-
-TransformInfoObjectFactory.instance = TransformInfoObjectFactory.new()
-
-return TransformInfoObjectFactory
 

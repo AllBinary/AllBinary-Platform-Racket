@@ -34,7 +34,7 @@
     (define/public (jm_process_3 _midletCommandListener _command _canvas)
     (let ([_commonStrings JR.null])
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (set! _commonStrings (CommonStrings.jm_getInstance_0))
             (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION _commonStrings) this (JR.get-field f_PROCESS _commonStrings) _e)))])
             (when (and (Desktop.jm_isDesktopSupported_0) (JR.send (Desktop.jm_getDesktop_0) jm_isSupported_1 (JR.get-field f_BROWSE (Desktop.jstatic_Action))))

@@ -23,6 +23,7 @@
 (define PathFindingNodeCostInfoFactoryBase%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.graphics.geography.pathfinding.PathFindingNodeCostInfoFactoryBase")
     (define/public (jm_create_5 _geographicMapInterface _comingFromGeographicMapCellPosition _geographicMapCellPosition _costFromStart _costToEnd)
     (let ()
       (let/ec jreturn
@@ -32,6 +33,7 @@
       (let/ec jreturn
         (raise (JR.newException "RuntimeException")))))))
 (define (PathFindingNodeCostInfoFactoryBase.jclassValue) PathFindingNodeCostInfoFactoryBase%)
+(JR.registerType "PathFindingNodeCostInfoFactoryBase" PathFindingNodeCostInfoFactoryBase%)
 
 (define PathFindingNodeCostInfoFactoryBase.jcell_NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASE 'jnone)
 (define (PathFindingNodeCostInfoFactoryBase.jstatic_NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASE)

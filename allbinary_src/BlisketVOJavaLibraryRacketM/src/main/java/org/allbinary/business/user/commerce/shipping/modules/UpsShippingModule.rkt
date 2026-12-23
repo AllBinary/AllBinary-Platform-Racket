@@ -1,63 +1,56 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.business.user.commerce.shipping.modules
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.business.user.commerce.shipping.modules
 
-local OrderInterface = require("org.allbinary.business.user.commerce.inventory.order.OrderInterface")
-local Money = require("org.allbinary.business.user.commerce.money.Money")
-local ShippingInterface = require("org.allbinary.business.user.commerce.shipping.modules.ShippingInterface")
+(require racket/class racket/lazy-require
+  "../../../../../../../allbinary_java.rkt"
+  "./ShippingInterface.rkt")
+(lazy-require ["../../../../../../../org/allbinary/business/user/commerce/money/Money.rkt" (Money.jnew_0)])
+(provide (all-defined-out))
+(provide (all-from-out "./ShippingInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define UpsShippingModule%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.business.user.commerce.shipping.modules.UpsShippingModule")
+    (field [f_name JR.null])
+    (field [f_description JR.null])
+    (define/public (jm_getCost_1 _order)
+    (let ()
+      (let/ec jreturn
+        (jreturn (Money.jnew_0)))))
+    (define/public (jm_getDescription_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_description this)))))
+    (define/public (jm_getName_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_name this)))))))
+(define (UpsShippingModule.jclassValue) UpsShippingModule%)
+(JR.registerType "UpsShippingModule" UpsShippingModule%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local UpsShippingModule = {}
-UpsShippingModule.__index = UpsShippingModule
-UpsShippingModule.className = "UpsShippingModule"
-
-function UpsShippingModule:_init_fields()
-    self.name = "UPS"
-    self.description = "Brown Mail"
-end
-
-
-function UpsShippingModule.new()
-    local self = setmetatable({}, UpsShippingModule)
-    self:_init_fields()
-    return self
-end
-
-
-function UpsShippingModule:getCost(order)
-        return Money.new()
-end
-
-
-function UpsShippingModule:getDescription()
-        return self.description
-end
+(define (UpsShippingModule.jinit_0 this)
+    (set-field! f_name this "UPS")
+    (set-field! f_description this "Brown Mail")
+    (let ()
+      (let/ec jreturn (void))))
+(define (UpsShippingModule.jnew_0)
+  (define this (new UpsShippingModule% [jclass "UpsShippingModule"]))
+  (UpsShippingModule.jinit_0 this)
+  this)
 
 
-function UpsShippingModule:getName()
-        return self.name
-end
-
-return UpsShippingModule
 

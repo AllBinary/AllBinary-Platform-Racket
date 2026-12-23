@@ -1,112 +1,100 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.media.image.comparison
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.media.image.comparison
 
--- local BufferedImage = require("java.awt.image.BufferedImage")
-local ImageOutputData = require("org.allbinary.input.automation.ImageOutputData")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local LongUtil = require("org.allbinary.logic.java.number.LongUtil")
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local AutomaticCacheInterface = require("org.allbinary.logic.util.cache.AutomaticCacheInterface")
-local MediaDataFactory = require("org.allbinary.logic.visual.media.MediaDataFactory")
-local ImagePersistanceUtil = require("org.allbinary.media.image.ImagePersistanceUtil")
-local BufferedImageCacheable = require("org.allbinary.media.image.cache.BufferedImageCacheable")
-local ImageIOInterface = require("org.allbinary.media.image.io.ImageIOInterface")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
+(require racket/class racket/lazy-require
+  "../../../../../allbinary_java.rkt"
+  "../../../../../java/awt/image/BufferedImage.rkt"
+  "../../../../../org/allbinary/media/image/io/ImageIOInterface.rkt"
+  "../../../../../java/lang/Long.rkt")
+(lazy-require ["../../../../../org/allbinary/input/automation/ImageOutputData.rkt" (ImageOutputData.jstatic_SAVE_PATH)])
+(lazy-require ["../../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/logic/java/number/LongUtil.rkt" (LongUtil.jm_fillIn_1)])
+(lazy-require ["../../../../../org/allbinary/logic/string/StringMaker.rkt" (StringMaker.jnew_0)])
+(lazy-require ["../../../../../org/allbinary/logic/visual/media/MediaDataFactory.rkt" (MediaDataFactory.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/media/image/ImagePersistanceUtil.rkt" (ImagePersistanceUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
+(lazy-require ["./ImageComparisonResultCacheSingleton.rkt" (ImageComparisonResultCacheSingleton.jm_getInstance_0)])
+(lazy-require ["./ChangedPixelsUtil.rkt" (ChangedPixelsUtil.jm_generateBufferedImageChacheables_1)])
+(provide (all-defined-out))
+(provide (all-from-out "../../../../../org/allbinary/media/image/io/ImageIOInterface.rkt"))
 
-local function java_new_array(default, size, ...)
-    local array = {n = size}
-    for index = 1, size do
-        if select("#", ...) > 0 then array[index] = java_new_array(default, ...) else array[index] = default end
-    end
-    return array
-end
+(define ComparisonImageInputOutput%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.image.comparison.ComparisonImageInputOutput")
+    (field [f_logUtil JR.null])
+    (define/public (jm_save_1 _frame)
+    (let ([_commonStrings JR.null][_imageComparisonResultFrameCacheable JR.null][_imageComparisonResult JR.null])
+      (let/ec jreturn
+        (set! _commonStrings (CommonStrings.jm_getInstance_0))
+        (if (> _frame 0)
+            (begin
+            (set! _imageComparisonResultFrameCacheable (JR.send (ImageComparisonResultCacheSingleton.jm_getInstance_0) jm_get_1 _frame))
+            (if (not (JR.null? _imageComparisonResultFrameCacheable))
+                (begin
+                (set! _imageComparisonResult (JR.send _imageComparisonResultFrameCacheable jm_getImageComparisonResult_0))
+                (JR.send this jm_save_2 _imageComparisonResult (JR.send _imageComparisonResultFrameCacheable jm_getFrame_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat "Comparison Results Not Available for Output: " (JR.str _frame)) this (JR.get-field f_SAVE _commonStrings)))))
+            (begin
+            (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat "No Comparison Results: for first frame: " (JR.str _frame)) this (JR.get-field f_SAVE _commonStrings)))))))
+    (define/public (jm_save_2 _imageComparisonResult _frame)
+    (let ([_commonStrings JR.null][_filePathStringBuffer JR.null][_filePathStringBuffer1 JR.null][_filePath1 JR.null][_filePathStringBuffer2 JR.null][_filePath2 JR.null][_bufferedImageCacheables JR.null][_bufferedImageArray JR.null][_imagePersistanceUtil JR.null])
+      (let/ec jreturn
+        (set! _commonStrings (CommonStrings.jm_getInstance_0))
+        (set! _filePathStringBuffer (StringMaker.jnew_0))
+        (JR.send _filePathStringBuffer jm_append_1 (ImageOutputData.jstatic_SAVE_PATH))
+        (JR.send _filePathStringBuffer jm_append_1 (LongUtil.jm_fillIn_1 (JR.str _frame)))
+        (JR.send _filePathStringBuffer jm_append_1 (ComparisonImageInputOutput.jstatic_ROOT_NAME))
+        (set! _filePathStringBuffer1 (StringMaker.jnew_0))
+        (JR.send _filePathStringBuffer1 jm_append_1 (JR.send _filePathStringBuffer jm_toString_0))
+        (JR.send _filePathStringBuffer1 jm_append_1 "_1")
+        (JR.send _filePathStringBuffer1 jm_append_1 (JR.send (JR.get-field f_JPG (MediaDataFactory.jm_getInstance_0)) jm_getExtension_0))
+        (set! _filePath1 (JR.send _filePathStringBuffer1 jm_toString_0))
+        (set! _filePathStringBuffer2 (StringMaker.jnew_0))
+        (JR.send _filePathStringBuffer2 jm_append_1 (JR.send _filePathStringBuffer jm_toString_0))
+        (JR.send _filePathStringBuffer2 jm_append_1 "_2")
+        (JR.send _filePathStringBuffer2 jm_append_1 (JR.send (JR.get-field f_JPG (MediaDataFactory.jm_getInstance_0)) jm_getExtension_0))
+        (set! _filePath2 (JR.send _filePathStringBuffer2 jm_toString_0))
+        (set! _bufferedImageCacheables (ChangedPixelsUtil.jm_generateBufferedImageChacheables_1 _imageComparisonResult))
+        (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat "Comparison Image File Path 1: " _filePath1) this (JR.get-field f_SAVE _commonStrings))
+        (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat "Comparison Image File Path 2: " _filePath2) this (JR.get-field f_SAVE _commonStrings))
+        (set! _bufferedImageArray (JR.newArray JR.null 2))
+        (vector-set! _bufferedImageArray 0 (JR.send (vector-ref _bufferedImageCacheables 0) jm_getBufferedImage_0))
+        (vector-set! _bufferedImageArray 1 (JR.send (vector-ref _bufferedImageCacheables 1) jm_getBufferedImage_0))
+        (set! _imagePersistanceUtil (ImagePersistanceUtil.jm_getInstance_0))
+        (JR.send _imagePersistanceUtil jm_saveWithImageIO_2 _filePath1 (vector-ref _bufferedImageArray 0))
+        (JR.send _imagePersistanceUtil jm_saveWithImageIO_2 _filePath2 (vector-ref _bufferedImageArray 1)))))))
+(define (ComparisonImageInputOutput.jclassValue) ComparisonImageInputOutput%)
+(JR.registerType "ComparisonImageInputOutput" ComparisonImageInputOutput%)
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define ComparisonImageInputOutput.jcell_ROOT_NAME 'jnone)
+(define (ComparisonImageInputOutput.jstatic_ROOT_NAME)
+  (when (eq? ComparisonImageInputOutput.jcell_ROOT_NAME 'jnone) (set! ComparisonImageInputOutput.jcell_ROOT_NAME "_Changed_"))
+  ComparisonImageInputOutput.jcell_ROOT_NAME)
+(define (ComparisonImageInputOutput.jsetstatic_ROOT_NAME value) (set! ComparisonImageInputOutput.jcell_ROOT_NAME value))
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local ComparisonImageInputOutput = {}
-ComparisonImageInputOutput.__index = ComparisonImageInputOutput
-ComparisonImageInputOutput.className = "ComparisonImageInputOutput"
-
-function ComparisonImageInputOutput:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-end
+(define (ComparisonImageInputOutput.jinit_0 this)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (let ()
+      (let/ec jreturn (void))))
+(define (ComparisonImageInputOutput.jnew_0)
+  (define this (new ComparisonImageInputOutput% [jclass "ComparisonImageInputOutput"]))
+  (ComparisonImageInputOutput.jinit_0 this)
+  this)
 
 
-function ComparisonImageInputOutput.new()
-    local self = setmetatable({}, ComparisonImageInputOutput)
-    self:_init_fields()
-    return self
-end
-
-
--- throws Exception
-function ComparisonImageInputOutput:save(frame)
-        local commonStrings = CommonStrings.getInstance()
-        if frame > 0 then
-            local imageComparisonResultFrameCacheable = (ImageComparisonResultCacheSingleton.getInstance()):get(frame)
-            if imageComparisonResultFrameCacheable ~= nil then
-                local imageComparisonResult = imageComparisonResultFrameCacheable:getImageComparisonResult()
-                self:save(imageComparisonResult, imageComparisonResultFrameCacheable:getFrame())
-            else
-                self.logUtil:putF("Comparison Results Not Available for Output: " .. tostring(frame), self, commonStrings.SAVE)
-            end
-        else
-            self.logUtil:putF("No Comparison Results: for first frame: " .. tostring(frame), self, commonStrings.SAVE)
-        end
-end
-
-
--- throws Exception
--- Java overloaded method: Lua keeps the last definition
-function ComparisonImageInputOutput:save(imageComparisonResult, frame)
-        local commonStrings = CommonStrings.getInstance()
-        local filePathStringBuffer = StringMaker.new()
-        filePathStringBuffer:append(ImageOutputData.SAVE_PATH)
-        filePathStringBuffer:append(LongUtil.fillIn(tostring(frame)))
-        filePathStringBuffer:append(ComparisonImageInputOutput.ROOT_NAME)
-        local filePathStringBuffer1 = StringMaker.new()
-        filePathStringBuffer1:append(tostring(filePathStringBuffer))
-        filePathStringBuffer1:append("_1")
-        filePathStringBuffer1:append(MediaDataFactory.getInstance().JPG:getExtension())
-        local filePath1 = tostring(filePathStringBuffer1)
-        local filePathStringBuffer2 = StringMaker.new()
-        filePathStringBuffer2:append(tostring(filePathStringBuffer))
-        filePathStringBuffer2:append("_2")
-        filePathStringBuffer2:append(MediaDataFactory.getInstance().JPG:getExtension())
-        local filePath2 = tostring(filePathStringBuffer2)
-        local bufferedImageCacheables = ChangedPixelsUtil.generateBufferedImageChacheables(imageComparisonResult)
-        self.logUtil:putF("Comparison Image File Path 1: " .. filePath1, self, commonStrings.SAVE)
-        self.logUtil:putF("Comparison Image File Path 2: " .. filePath2, self, commonStrings.SAVE)
-        local bufferedImageArray = java_new_array(nil, 2)
-        bufferedImageArray[1] = bufferedImageCacheables[1]:getBufferedImage()
-        bufferedImageArray[2] = bufferedImageCacheables[2]:getBufferedImage()
-        local imagePersistanceUtil = ImagePersistanceUtil.getInstance()
-        imagePersistanceUtil:saveWithImageIO(filePath1, bufferedImageArray[1])
-        imagePersistanceUtil:saveWithImageIO(filePath2, bufferedImageArray[2])
-end
-
-ComparisonImageInputOutput.ROOT_NAME = "_Changed_"
-
-return ComparisonImageInputOutput
 

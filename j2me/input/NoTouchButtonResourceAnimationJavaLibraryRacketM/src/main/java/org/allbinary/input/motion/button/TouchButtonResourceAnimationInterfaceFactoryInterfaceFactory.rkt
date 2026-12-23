@@ -28,14 +28,15 @@
 (define TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory%
   (class BaseResourceAnimationInterfaceFactoryInterfaceFactory%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.input.motion.button.TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory")
     (define/override (jm_init_1 _level)
     (let ()
       (let/ec jreturn
-        (send this jm_initImageCache_2 (ImageCacheFactory.jm_getInstance_0) _level))))
+        (JR.send this jm_initImageCache_2 (ImageCacheFactory.jm_getInstance_0) _level))))
     (define/override (jm_initImageCache_2 _imageCache _level)
     (let ()
       (let/ec jreturn
-        (when (send this jm_isInitialized_0)
+        (when (JR.send this jm_isInitialized_0)
             (begin
             (jreturn (void))))
         (super jm_init_1 _level))))
@@ -43,7 +44,7 @@
     (let ([_resourceLoadingLevelFactory JR.null])
       (let/ec jreturn
         (set! _resourceLoadingLevelFactory (ResourceLoadingLevelFactory.jm_getInstance_0))
-        (if (= _level (JR.className (get-field f_LOAD_TOUCH _resourceLoadingLevelFactory)))
+        (if (= _level (JR.send (JR.get-field f_LOAD_TOUCH _resourceLoadingLevelFactory) jm_getLevel_0))
             (begin
             (jreturn #t))
             (begin
@@ -51,17 +52,18 @@
     (define/override (jm_isFeature_0)
     (let ()
       (let/ec jreturn
-        (if (not (send (Features.jm_getInstance_0) jm_isDefault_1 (get-field f_OPENGL (OpenGLFeatureFactory.jm_getInstance_0))))
+        (if (not (JR.send (Features.jm_getInstance_0) jm_isDefault_1 (JR.get-field f_OPENGL (OpenGLFeatureFactory.jm_getInstance_0))))
             (begin
             (jreturn #t))
             (begin
             (jreturn #f))))))))
 (define (TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory.jclassValue) TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory%)
+(JR.registerType "TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory" TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory%)
 
 (JR.registerClass! TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory% BaseResourceAnimationInterfaceFactoryInterfaceFactory% #f)
 
 (define (TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory.jinit_1 this _name)
-  (BaseResourceAnimationInterfaceFactoryInterfaceFactory.jinit_4 this _name (send (StdUtil.jm_getInstance_0) jm_createHashtable_0) (send (StdUtil.jm_getInstance_0) jm_createHashtable_0) (send (StdUtil.jm_getInstance_0) jm_createHashtable_0))
+  (BaseResourceAnimationInterfaceFactoryInterfaceFactory.jinit_4 this _name (JR.send (StdUtil.jm_getInstance_0) jm_createHashtable_0) (JR.send (StdUtil.jm_getInstance_0) jm_createHashtable_0) (JR.send (StdUtil.jm_getInstance_0) jm_createHashtable_0))
     (let ()
       (let/ec jreturn
         (void))))

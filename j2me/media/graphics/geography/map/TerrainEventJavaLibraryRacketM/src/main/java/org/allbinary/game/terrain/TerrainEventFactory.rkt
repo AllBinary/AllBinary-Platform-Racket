@@ -25,11 +25,13 @@
 (define TerrainEventFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.terrain.TerrainEventFactory")
     (define/public (jm_getInstance_0)
     (let ()
       (let/ec jreturn
-        (jreturn (TerrainEvent.jnew_1 (get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0)))))))))
+        (jreturn (TerrainEvent.jnew_1 (JR.get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0)))))))))
 (define (TerrainEventFactory.jclassValue) TerrainEventFactory%)
+(JR.registerType "TerrainEventFactory" TerrainEventFactory%)
 
 (define (TerrainEventFactory.jinit_0 this)
     (let ()

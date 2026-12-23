@@ -1,62 +1,58 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2011 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.business.init
+#lang racket/base
+;; 
+;; AllBinary Open License Version 1 
+;; Copyright (c) 2011 AllBinary 
+;;  
+;; By agreeing to this license you and any business entity you represent are 
+;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;  
+;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;  
+;; Created By: Travis Berthelot 
+;;   
+;; Generated Code Do Not Modify
+;; package org.allbinary.business.init
 
-local Directory = require("org.allbinary.logic.io.file.directory.Directory")
-local AbPath = require("org.allbinary.logic.io.path.AbPath")
+(require racket/class racket/lazy-require
+  "../../../../allbinary_java.rkt")
+(lazy-require ["../../../../org/allbinary/logic/io/file/directory/Directory.rkt" (Directory.jm_getInstance_0)])
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define InitInfo2%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.business.init.InitInfo2")
+    (field [f_directory JR.null])
+    (define/public (jm_isTestHtmlPathValid_1 _value)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.send (JR.get-field f_directory this) jm_create_1 _value)))))
+    (define/public (jm_isMainPathValid_1 _value)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.send (JR.get-field f_directory this) jm_create_1 _value)))))))
+(define (InitInfo2.jclassValue) InitInfo2%)
+(JR.registerType "InitInfo2" InitInfo2%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define InitInfo2.jcell_instance 'jnone)
+(define (InitInfo2.jstatic_instance)
+  (when (eq? InitInfo2.jcell_instance 'jnone) (set! InitInfo2.jcell_instance (InitInfo2.jnew_0)))
+  InitInfo2.jcell_instance)
+(define (InitInfo2.jsetstatic_instance value) (set! InitInfo2.jcell_instance value))
 
-local InitInfo2 = {}
-InitInfo2.__index = InitInfo2
-InitInfo2.className = "InitInfo2"
+(define (InitInfo2.jinit_0 this)
+    (set-field! f_directory this (Directory.jm_getInstance_0))
+  (void))
+(define (InitInfo2.jnew_0)
+  (define this (new InitInfo2% [jclass "InitInfo2"]))
+  (InitInfo2.jinit_0 this)
+  this)
 
-function InitInfo2:_init_fields()
-    self.directory = Directory.getInstance()
-end
-
-function InitInfo2.new()
-    local self = setmetatable({}, InitInfo2)
-    self:_init_fields()
-    return self
-end
-
-
-function InitInfo2.getInstance()
-        return InitInfo2.instance
-end
+(define (InitInfo2.jm_getInstance_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (InitInfo2.jstatic_instance)))))
 
 
-function InitInfo2:isTestHtmlPathValid(value)
-        return self.directory:create(value)
-end
-
-
-function InitInfo2:isMainPathValid(value)
-        return self.directory:create(value)
-end
-
-InitInfo2.instance = InitInfo2.new()
-
-return InitInfo2
 

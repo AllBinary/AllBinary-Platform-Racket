@@ -1,115 +1,87 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.media.image
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.media.image
 
--- local Image = require("javax.microedition.lcdui.Image")
-local ImageCache = require("org.allbinary.image.ImageCache")
-local PlaynImmutableImage = require("org.microemu.device.playn.PlaynImmutableImage")
-local PlaynMutableImage = require("org.microemu.device.playn.PlaynMutableImage")
-local Canvas = require("playn.core.Canvas")
-local CoreImage = require("playn.core.CoreImage")
-local ImageImpl = require("playn.core.ImageImpl")
-local HTMLPlaynUtil = require("playn.html.HTMLPlaynUtil")
+(require racket/class racket/lazy-require
+  "../../../../allbinary_java.rkt")
+(lazy-require ["../../../../playn/html/HTMLPlaynUtil.rkt" (HTMLPlaynUtil.jm_getInstance_0)])
+(lazy-require ["./ImageCreationUtil.rkt" (ImageCreationUtil.jm_getInstance_0)])
+(provide (all-defined-out))
 
--- Java library Throwable. tostring gives the message like Java getMessage.
-local function java_exception(className, message, cause)
-    if cause == nil and type(message) == "table" then
-        cause = message
-        message = tostring(message)
-    end
-    local exception = {className = className, message = message, cause = cause}
-    function exception:getMessage() return self.message end
-    function exception:getCause() return self.cause end
-    function exception:printStackTrace() print(debug.traceback(tostring(self))) end
-    return setmetatable(exception, {__tostring = function(self) if self.message ~= nil then return tostring(self.message) end return self.className end})
-end
+(define ImageScaleUtil%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.image.ImageScaleUtil")
+    (field [f_playnUtil JR.null])
+    (define/public (jm_createImage2_7 _imageCache _originalImage _scaleNominatorX _scaleDenominatorX _scaleNominatorY _scaleDenominatorY _cached)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.send this jm_createImage3_8 _imageCache _originalImage _scaleNominatorX _scaleDenominatorX _scaleNominatorY _scaleDenominatorY _cached #t)))))
+    (define/public (jm_createImage3_8 _imageCache _originalImage _scaleNominatorX _scaleDenominatorX _scaleNominatorY _scaleDenominatorY _cached _mutable)
+    (let ([_scaleX JR.null][_scaleY JR.null])
+      (let/ec jreturn
+        (set! _scaleX (JR.f32 (JR.fdiv _scaleNominatorX _scaleDenominatorX)))
+        (set! _scaleY (JR.f32 (JR.fdiv _scaleNominatorY _scaleDenominatorY)))
+        (jreturn (JR.send this jm_createImage_5 _imageCache _originalImage _scaleX _scaleY _cached)))))
+    (define/public (jm_createImage_5 _imageCache _originalImage _scaleX _scaleY _cached)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.send this jm_createImageInternal_3 _originalImage _scaleX _scaleY)))))
+    (define/public (jm_createImageInternal_3 _originalImage _scaleX _scaleY)
+    (let ([_image JR.null][_originalPlayNImage JR.null][_originalHTMLImage JR.null][_htmlImage JR.null][_canvasImage JR.null][_canvas JR.null])
+      (let/ec jreturn
+        (set! _image (JR.send (ImageCreationUtil.jm_getInstance_0) jm_createImageWH_2 (JR.castIntegral 'INT (JR.f32 (* (JR.f32 (JR.send _originalImage jm_getWidth_0)) _scaleX))) (JR.castIntegral 'INT (JR.f32 (* (JR.f32 (JR.send _originalImage jm_getHeight_0)) _scaleY)))))
+        (if (JR.send _image jm_isMutable_0)
+            (begin
+            (set! _originalPlayNImage JR.null)
+            (if (JR.send _originalImage jm_isMutable_0)
+                (begin
+                (set! _originalHTMLImage _originalImage)
+                (set! _originalPlayNImage (JR.send _originalHTMLImage jm_getImage_0)))
+                (begin
+                (set! _originalHTMLImage _originalImage)
+                (set! _originalPlayNImage (JR.send _originalHTMLImage jm_getImage_0))))
+            (set! _htmlImage _image)
+            (set! _canvasImage (JR.send _htmlImage jm_getImage_0))
+            (set! _canvas (JR.send (JR.get-field f_playnUtil this) jm_getCanvas_1 _canvasImage))
+            (JR.send _canvas jm_drawScale_9 _originalPlayNImage 0 0 (JR.send _image jm_getWidth_0) (JR.send _image jm_getHeight_0) 0 0 (JR.send _originalImage jm_getWidth_0) (JR.send _originalImage jm_getHeight_0))
+            (jreturn _image))
+            (begin
+            (raise (JR.newException "Exception" "Not Mutable")))))))))
+(define (ImageScaleUtil.jclassValue) ImageScaleUtil%)
+(JR.registerType "ImageScaleUtil" ImageScaleUtil%)
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define ImageScaleUtil.jcell_instance 'jnone)
+(define (ImageScaleUtil.jstatic_instance)
+  (when (eq? ImageScaleUtil.jcell_instance 'jnone) (set! ImageScaleUtil.jcell_instance (ImageScaleUtil.jnew_0)))
+  ImageScaleUtil.jcell_instance)
+(define (ImageScaleUtil.jsetstatic_instance value) (set! ImageScaleUtil.jcell_instance value))
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define (ImageScaleUtil.jinit_0 this)
+    (set-field! f_playnUtil this (HTMLPlaynUtil.jm_getInstance_0))
+    (let ()
+      (let/ec jreturn (void))))
+(define (ImageScaleUtil.jnew_0)
+  (define this (new ImageScaleUtil% [jclass "ImageScaleUtil"]))
+  (ImageScaleUtil.jinit_0 this)
+  this)
 
-local ImageScaleUtil = {}
-ImageScaleUtil.__index = ImageScaleUtil
-ImageScaleUtil.className = "ImageScaleUtil"
-
-function ImageScaleUtil:_init_fields()
-    self.playnUtil = HTMLPlaynUtil.getInstance()
-end
-
-
-function ImageScaleUtil.getInstance()
-        return ImageScaleUtil.instance
-end
-
-
-function ImageScaleUtil.new()
-    local self = setmetatable({}, ImageScaleUtil)
-    self:_init_fields()
-    return self
-end
-
-
--- throws Exception
-function ImageScaleUtil:createImage2(imageCache, originalImage, scaleNominatorX, scaleDenominatorX, scaleNominatorY, scaleDenominatorY, cached)
-        return self:createImage3(imageCache, originalImage, scaleNominatorX, scaleDenominatorX, scaleNominatorY, scaleDenominatorY, cached, true)
-end
-
-
--- throws Exception
-function ImageScaleUtil:createImage3(imageCache, originalImage, scaleNominatorX, scaleDenominatorX, scaleNominatorY, scaleDenominatorY, cached, mutable)
-        local scaleX = scaleNominatorX / scaleDenominatorX
-        local scaleY = scaleNominatorY / scaleDenominatorY
-        return self:createImage(imageCache, originalImage, scaleX, scaleY, cached)
-end
-
-
--- throws Exception
-function ImageScaleUtil:createImage(imageCache, originalImage, scaleX, scaleY, cached)
-        return self:createImageInternal(originalImage, scaleX, scaleY)
-end
+(define (ImageScaleUtil.jm_getInstance_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (ImageScaleUtil.jstatic_instance)))))
 
 
--- throws Exception
-function ImageScaleUtil:createImageInternal(originalImage, scaleX, scaleY)
-        local image = ImageCreationUtil.getInstance():createImageWH(java_int((originalImage:getWidth() * scaleX)), java_int((originalImage:getHeight() * scaleY)))
-        if image:isMutable() then
-            local originalPlayNImage = nil
-            if originalImage:isMutable() then
-                local originalHTMLImage = originalImage
-                originalPlayNImage = originalHTMLImage:getImage()
-            else
-                local originalHTMLImage = originalImage
-                originalPlayNImage = originalHTMLImage:getImage()
-            end
-            local htmlImage = image
-            local canvasImage = htmlImage:getImage()
-            local canvas = self.playnUtil:getCanvas(canvasImage)
-            canvas:drawScale(originalPlayNImage, 0, 0, image:getWidth(), image:getHeight(), 0, 0, originalImage:getWidth(), originalImage:getHeight())
-            return image
-        else
-            error(java_exception("Exception", "Not Mutable"), 0)
-        end
-end
-
-ImageScaleUtil.instance = ImageScaleUtil.new()
-
-return ImageScaleUtil
 

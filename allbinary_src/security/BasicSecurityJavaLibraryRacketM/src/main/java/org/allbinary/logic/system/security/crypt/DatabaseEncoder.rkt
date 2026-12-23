@@ -45,7 +45,7 @@
 (define (DatabaseEncoder.jm_encode_1 _value)
     (let ([_array JR.null][_stringBuffer JR.null][_index JR.null][_commonStrings JR.null])
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (set! _commonStrings (CommonStrings.jm_getInstance_0))
             (PreLogUtil.jm_putOE_4 (JR.get-field f_EXCEPTION _commonStrings) "DatabaseEncoder" "decode" _e)
             (jreturn (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))))])
@@ -65,7 +65,7 @@
 (define (DatabaseEncoder.jm_decode_1 _value)
     (let ([_tokenizer JR.null][_vector JR.null][_size JR.null][_decode JR.null][_byteOfData JR.null][_index JR.null][_commonStrings JR.null])
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (set! _commonStrings (CommonStrings.jm_getInstance_0))
             (PreLogUtil.jm_putSE_4 (JR.get-field f_EXCEPTION _commonStrings) "DatabaseEncoder" "decode" _e)
             (jreturn (JR.get-field f_NULL_BYTE_ARRAY (NullUtil.jm_getInstance_0)))))])

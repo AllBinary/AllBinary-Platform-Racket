@@ -1,97 +1,62 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.business.user.commerce.inventory.item
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.business.user.commerce.inventory.item
 
-local StreetAddress = require("org.allbinary.business.user.address.StreetAddress")
-local ItemInterface = require("org.allbinary.business.user.commerce.inventory.item.ItemInterface")
+(require racket/class racket/lazy-require
+  "../../../../../../../allbinary_java.rkt"
+  "./ItemInterface.rkt")
+(provide (all-defined-out))
+(provide (all-from-out "./ItemInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define OrderItemInterface%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.business.user.commerce.inventory.item.OrderItemInterface")
+    (define/public (jm_setGroup_1 _value)
+      (raise (JR.newException "AbstractMethodError" "setGroup")))
+    (define/public (jm_setTax_1 _value)
+      (raise (JR.newException "AbstractMethodError" "setTax")))
+    (define/public (jm_setShippingType_1 _value)
+      (raise (JR.newException "AbstractMethodError" "setShippingType")))
+    (define/public (jm_setShippingCost_1 _value)
+      (raise (JR.newException "AbstractMethodError" "setShippingCost")))
+    (define/public (jm_setShippingAddress_1 _value)
+      (raise (JR.newException "AbstractMethodError" "setShippingAddress")))
+    (define/public (jm_setSpecial_1 _value)
+      (raise (JR.newException "AbstractMethodError" "setSpecial")))
+    (define/public (jm_getGroup_0)
+      (raise (JR.newException "AbstractMethodError" "getGroup")))
+    (define/public (jm_getTax_0)
+      (raise (JR.newException "AbstractMethodError" "getTax")))
+    (define/public (jm_getShippingType_0)
+      (raise (JR.newException "AbstractMethodError" "getShippingType")))
+    (define/public (jm_getShippingCost_0)
+      (raise (JR.newException "AbstractMethodError" "getShippingCost")))
+    (define/public (jm_getShippingAddress_0)
+      (raise (JR.newException "AbstractMethodError" "getShippingAddress")))
+    (define/public (jm_getSpecial_0)
+      (raise (JR.newException "AbstractMethodError" "getSpecial")))))
+(define (OrderItemInterface.jclassValue) OrderItemInterface%)
+(JR.registerType "OrderItemInterface" OrderItemInterface%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
--- Java interface
-local OrderItemInterface = {}
-OrderItemInterface.__index = OrderItemInterface
-OrderItemInterface.className = "OrderItemInterface"
-setmetatable(OrderItemInterface, {__index = ItemInterface})
-
-
-function OrderItemInterface:setGroup(value)
-    error("abstract method setGroup")
-end
-
-
-function OrderItemInterface:setTax(value)
-    error("abstract method setTax")
-end
-
-
-function OrderItemInterface:setShippingType(value)
-    error("abstract method setShippingType")
-end
-
-
-function OrderItemInterface:setShippingCost(value)
-    error("abstract method setShippingCost")
-end
-
-
-function OrderItemInterface:setShippingAddress(value)
-    error("abstract method setShippingAddress")
-end
-
-
-function OrderItemInterface:setSpecial(value)
-    error("abstract method setSpecial")
-end
+(define (OrderItemInterface.jinit_0 this)
+  (void))
+(define (OrderItemInterface.jnew_0)
+  (define this (new OrderItemInterface% [jclass "OrderItemInterface"]))
+  (OrderItemInterface.jinit_0 this)
+  this)
 
 
-function OrderItemInterface:getGroup()
-    error("abstract method getGroup")
-end
-
-
-function OrderItemInterface:getTax()
-    error("abstract method getTax")
-end
-
-
-function OrderItemInterface:getShippingType()
-    error("abstract method getShippingType")
-end
-
-
-function OrderItemInterface:getShippingCost()
-    error("abstract method getShippingCost")
-end
-
-
-function OrderItemInterface:getShippingAddress()
-    error("abstract method getShippingAddress")
-end
-
-
-function OrderItemInterface:getSpecial()
-    error("abstract method getSpecial")
-end
-
-return OrderItemInterface
 

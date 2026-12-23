@@ -1,87 +1,72 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---   
--- Generated Code Do Not Modify
--- package org.allbinary.logic.system.os
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;   
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.system.os
+
+(require racket/class racket/lazy-require
+  "../../../../../allbinary_java.rkt"
+  "../../../../../java/lang/System.rkt")
+(provide (all-defined-out))
+
+;ActualPlatform
+(define SystemProperties%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.system.os.SystemProperties")
+    (field [f_OS_NAME JR.null])
+    (field [f_OS_ARCH JR.null])
+    (field [f_OS_VERSION JR.null])
+    (define/public (jm_getName_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (System.jm_getProperty_1 (JR.get-field f_OS_NAME this))))))
+    (define/public (jm_getArch_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (System.jm_getProperty_1 (JR.get-field f_OS_ARCH this))))))
+    (define/public (jm_getVersion_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (System.jm_getProperty_1 (JR.get-field f_OS_VERSION this))))))
+    (define/public (jm_getUserHomePath_0)
+    (let ()
+      (let/ec jreturn
+        (raise (JR.newException "RuntimeException")))))))
+(define (SystemProperties.jclassValue) SystemProperties%)
+(JR.registerType "SystemProperties" SystemProperties%)
+
+(define SystemProperties.jcell_instance 'jnone)
+(define (SystemProperties.jstatic_instance)
+  (when (eq? SystemProperties.jcell_instance 'jnone) (set! SystemProperties.jcell_instance (SystemProperties.jnew_0)))
+  SystemProperties.jcell_instance)
+(define (SystemProperties.jsetstatic_instance value) (set! SystemProperties.jcell_instance value))
+
+(define (SystemProperties.jinit_0 this)
+    (set-field! f_OS_NAME this "os.name")
+    (set-field! f_OS_ARCH this "os.arch")
+    (set-field! f_OS_VERSION this "os.version")
+    (let ()
+      (let/ec jreturn (void))))
+(define (SystemProperties.jnew_0)
+  (define this (new SystemProperties% [jclass "SystemProperties"]))
+  (SystemProperties.jinit_0 this)
+  this)
+
+(define (SystemProperties.jm_getInstance_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (SystemProperties.jstatic_instance)))))
 
 
--- Java library Throwable. tostring gives the message like Java getMessage.
-local function java_exception(className, message, cause)
-    if cause == nil and type(message) == "table" then
-        cause = message
-        message = tostring(message)
-    end
-    local exception = {className = className, message = message, cause = cause}
-    function exception:getMessage() return self.message end
-    function exception:getCause() return self.cause end
-    function exception:printStackTrace() print(debug.traceback(tostring(self))) end
-    return setmetatable(exception, {__tostring = function(self) if self.message ~= nil then return tostring(self.message) end return self.className end})
-end
-
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
-
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
---ActualPlatform
-local SystemProperties = {}
-SystemProperties.__index = SystemProperties
-SystemProperties.className = "SystemProperties"
-
-function SystemProperties:_init_fields()
-    self.OS_NAME = "os.name"
-    self.OS_ARCH = "os.arch"
-    self.OS_VERSION = "os.version"
-end
-
-
-function SystemProperties.getInstance()
-        return SystemProperties.instance
-end
-
-
-function SystemProperties.new()
-    local self = setmetatable({}, SystemProperties)
-    self:_init_fields()
-    return self
-end
-
-
-function SystemProperties:getName()
-        return System.getProperty(self.OS_NAME)
-end
-
-
-function SystemProperties:getArch()
-        return System.getProperty(self.OS_ARCH)
-end
-
-
-function SystemProperties:getVersion()
-        return System.getProperty(self.OS_VERSION)
-end
-
-
-function SystemProperties:getUserHomePath()
-        error(java_exception("RuntimeException"), 0)
-end
-
-SystemProperties.instance = SystemProperties.new()
-
-return SystemProperties
 

@@ -28,30 +28,32 @@
 (define GeographicMapCellPositionFactory%
   (class GeographicMapCellPositionBaseFactory%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.graphics.geography.map.GeographicMapCellPositionFactory")
     (field [f_logUtil JR.null])
     (define/override (jm_getInstance_1 _geographicMapInterface)
     (let ([_commonStrings JR.null][_allBinaryTiledLayer JR.null][_geographicMapCellPositionFactoryCanBeNull JR.null])
       (let/ec jreturn
         (set! _commonStrings (CommonStrings.jm_getInstance_0))
-        (set! _allBinaryTiledLayer (send _geographicMapInterface jm_getAllBinaryTiledLayer_0))
-        (set! _geographicMapCellPositionFactoryCanBeNull (JR.className (GeographicMapCellPositionFactory.jstatic_hashtable)))
+        (set! _allBinaryTiledLayer (JR.send _geographicMapInterface jm_getAllBinaryTiledLayer_0))
+        (set! _geographicMapCellPositionFactoryCanBeNull (JR.send (GeographicMapCellPositionFactory.jstatic_hashtable) jm_get_1 (JR.send _allBinaryTiledLayer jm_getDataId_0)))
         (if (JR.null? _geographicMapCellPositionFactoryCanBeNull)
             (begin
-            (send (get-field f_logUtil this) jm_putF_3 (send (send (send (StringMaker.jnew_0) jm_append_1 "Creating GeographicMapCellPositionFactory for TileLayer: ") jm_appendint_1 (JR.className (send _allBinaryTiledLayer jm_getDataId_0))) jm_toString_0) this (get-field f_GET_INSTANCE _commonStrings))
+            (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.send (JR.send (JR.send (StringMaker.jnew_0) jm_append_1 "Creating GeographicMapCellPositionFactory for TileLayer: ") jm_appendint_1 (JR.valueCall (JR.send _allBinaryTiledLayer jm_getDataId_0) 'jm_intValue_0)) jm_toString_0) this (JR.get-field f_GET_INSTANCE _commonStrings))
             (set! _geographicMapCellPositionFactoryCanBeNull (BasicGeographicMapCellPositionFactory.jnew_1 _geographicMapInterface))
-            (JR.className (GeographicMapCellPositionFactory.jstatic_hashtable))
+            (JR.send (GeographicMapCellPositionFactory.jstatic_hashtable) jm_put_2 (JR.send _allBinaryTiledLayer jm_getDataId_0) _geographicMapCellPositionFactoryCanBeNull)
             (jreturn _geographicMapCellPositionFactoryCanBeNull))
             (begin
-            (send (get-field f_logUtil this) jm_putF_3 (send (send (send (StringMaker.jnew_0) jm_append_1 "Reusing GeographicMapCellPositionFactory for TileLayer: ") jm_appendint_1 (JR.className (send _allBinaryTiledLayer jm_getDataId_0))) jm_toString_0) this (get-field f_GET_INSTANCE _commonStrings))
+            (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.send (JR.send (JR.send (StringMaker.jnew_0) jm_append_1 "Reusing GeographicMapCellPositionFactory for TileLayer: ") jm_appendint_1 (JR.valueCall (JR.send _allBinaryTiledLayer jm_getDataId_0) 'jm_intValue_0)) jm_toString_0) this (JR.get-field f_GET_INSTANCE _commonStrings))
             (jreturn _geographicMapCellPositionFactoryCanBeNull))))))))
 (define (GeographicMapCellPositionFactory.jclassValue) GeographicMapCellPositionFactory%)
+(JR.registerType "GeographicMapCellPositionFactory" GeographicMapCellPositionFactory%)
 
 (JR.registerClass! GeographicMapCellPositionFactory% GeographicMapCellPositionBaseFactory% #f)
 
 (define GeographicMapCellPositionFactory.jcell_hashtable 'jnone)
 (define (GeographicMapCellPositionFactory.jstatic_hashtable)
   (JR.clinitChain GeographicMapCellPositionBaseFactory%)
-  (when (eq? GeographicMapCellPositionFactory.jcell_hashtable 'jnone) (set! GeographicMapCellPositionFactory.jcell_hashtable (send (StdUtil.jm_getInstance_0) jm_createHashtable_0)))
+  (when (eq? GeographicMapCellPositionFactory.jcell_hashtable 'jnone) (set! GeographicMapCellPositionFactory.jcell_hashtable (JR.send (StdUtil.jm_getInstance_0) jm_createHashtable_0)))
   GeographicMapCellPositionFactory.jcell_hashtable)
 (define (GeographicMapCellPositionFactory.jsetstatic_hashtable value)
   (JR.clinitChain GeographicMapCellPositionBaseFactory%) (set! GeographicMapCellPositionFactory.jcell_hashtable value))

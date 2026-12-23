@@ -1,71 +1,74 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.logic.communication.log
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.communication.log
 
-local NullUtil = require("org.allbinary.logic.NullUtil")
-local LogFormatUtil = require("org.allbinary.logic.communication.log.LogFormatUtil")
+(require racket/class racket/lazy-require
+  "../../../../../allbinary_java.rkt")
+(lazy-require ["../../../../../org/allbinary/logic/NullUtil.rkt" (NullUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/logic/communication/log/LogFormatUtil.rkt" (LogFormatUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../android/util/Log.rkt" (Log.jm_i_2)])
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+;ActualPlatform
+(define PreLogUtil%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.communication.log.PreLogUtil")))
+(define (PreLogUtil.jclassValue) PreLogUtil%)
+(JR.registerType "PreLogUtil" PreLogUtil%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define PreLogUtil.jcell_LABEL 'jnone)
+(define (PreLogUtil.jstatic_LABEL)
+  (when (eq? PreLogUtil.jcell_LABEL 'jnone) (set! PreLogUtil.jcell_LABEL "org.allbinary"))
+  PreLogUtil.jcell_LABEL)
+(define (PreLogUtil.jsetstatic_LABEL value) (set! PreLogUtil.jcell_LABEL value))
 
---ActualPlatform
-local PreLogUtil = {}
-PreLogUtil.__index = PreLogUtil
-PreLogUtil.className = "PreLogUtil"
+(define (PreLogUtil.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
+(define (PreLogUtil.jnew_0)
+  (define this (new PreLogUtil% [jclass "PreLogUtil"]))
+  (PreLogUtil.jinit_0 this)
+  this)
+
+(define (PreLogUtil.jm_put_3 _specialMessage _anyType _functionName)
+    (let ()
+      (let/ec jreturn
+        (PreLogUtil.jm_putOE_4 _specialMessage _anyType _functionName (JR.get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0))))))
+
+(define (PreLogUtil.jm_putOE_4 _specialMessage _anyType _functionName _exception)
+    (let ([_className JR.null][_actualClassName JR.null][_message JR.null])
+      (let/ec jreturn
+        (set! _className (PreLogUtil.jstatic_LABEL))
+        (set! _actualClassName (JR.javaClass _anyType))
+        (when (not (JR.null? _actualClassName))
+            (begin
+            (set! _className _actualClassName)))
+        (set! _message (JR.send (LogFormatUtil.jm_getInstance_0) jm_get_4 _className _functionName _specialMessage _exception))
+        (Log.jm_i_2 (PreLogUtil.jstatic_LABEL) _message))))
+
+(define (PreLogUtil.jm_putS_3 _specialMessage _className _functionName)
+    (let ()
+      (let/ec jreturn
+        (PreLogUtil.jm_putSE_4 _specialMessage _className _functionName (JR.get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0))))))
+
+(define (PreLogUtil.jm_putSE_4 _specialMessage _className _functionName _exception)
+    (let ([_message JR.null])
+      (let/ec jreturn
+        (set! _message (JR.send (LogFormatUtil.jm_getInstance_0) jm_get_4 _className _functionName _specialMessage _exception))
+        (Log.jm_i_2 _className _message))))
 
 
-function PreLogUtil.new()
-    local self = setmetatable({}, PreLogUtil)
-    return self
-end
-
-
-function PreLogUtil.put(specialMessage, anyType, functionName)
-        PreLogUtil.putOE(specialMessage, anyType, functionName, NullUtil.getInstance().NULL_OBJECT)
-end
-
-
-function PreLogUtil.putOE(specialMessage, anyType, functionName, exception)
-        local className = PreLogUtil.LABEL
-        local actualClassName = getmetatable(anyType).className
-        if actualClassName ~= nil then
-            className = actualClassName
-        end
-        local message = LogFormatUtil.getInstance():get(className, functionName, specialMessage, exception)
-        android.util.Log:i(PreLogUtil.LABEL, message)
-end
-
-
-function PreLogUtil.putS(specialMessage, className, functionName)
-        PreLogUtil.putSE(specialMessage, className, functionName, NullUtil.getInstance().NULL_OBJECT)
-end
-
-
-function PreLogUtil.putSE(specialMessage, className, functionName, exception)
-        local message = LogFormatUtil.getInstance():get(className, functionName, specialMessage, exception)
-        android.util.Log:i(className, message)
-end
-
-PreLogUtil.LABEL = "org.allbinary"
-
-return PreLogUtil
 

@@ -21,11 +21,13 @@
 (define PathFinderGraphVisitorFactoryBase%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.graphics.geography.pathfinding.PathFinderGraphVisitorFactoryBase")
     (define/public (jm_getInstance_1 _geographicMapInterface)
     (let ()
       (let/ec jreturn
         (raise (JR.newException "RuntimeException")))))))
 (define (PathFinderGraphVisitorFactoryBase.jclassValue) PathFinderGraphVisitorFactoryBase%)
+(JR.registerType "PathFinderGraphVisitorFactoryBase" PathFinderGraphVisitorFactoryBase%)
 
 (define (PathFinderGraphVisitorFactoryBase.jinit_0 this)
   (void))

@@ -1,62 +1,63 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.logic.visual.dhtml.html.input
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.visual.dhtml.html.input
 
-local HtmlValueInput = require("org.allbinary.logic.visual.dhtml.html.input.HtmlValueInput")
+(require racket/class racket/lazy-require
+  "../../../../../../../allbinary_java.rkt"
+  "../../../../../../../java/lang/Integer.rkt"
+  "./HtmlValueInput.rkt")
+(provide (all-defined-out))
+(provide (all-from-out "./HtmlValueInput.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define HtmlLengthInput%
+  (class HtmlValueInput%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.visual.dhtml.html.input.HtmlLengthInput")
+    (field [f_MAXLENGTH JR.null])
+    (field [f_SIZE JR.null])
+    (field [f_length JR.null])
+    (field [f_size JR.null])
+    (define/public (jm_setMaxLength_1 _length)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_length this (JR.copyString (JR.str _length)))
+        (JR.send this jm_addAttribute_2 (JR.get-field f_MAXLENGTH this) (JR.get-field f_length this)))))
+    (define/public (jm_setSize_1 _size)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_size this (JR.copyString (JR.str _size)))
+        (JR.send this jm_addAttribute_2 (JR.get-field f_MAXLENGTH this) (JR.get-field f_size this)))))))
+(define (HtmlLengthInput.jclassValue) HtmlLengthInput%)
+(JR.registerType "HtmlLengthInput" HtmlLengthInput%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! HtmlLengthInput% HtmlValueInput% #f)
 
-local HtmlLengthInput = {}
-HtmlLengthInput.__index = HtmlLengthInput
-HtmlLengthInput.className = "HtmlLengthInput"
-setmetatable(HtmlLengthInput, {__index = HtmlValueInput})
-
-function HtmlLengthInput:_init_fields()
-    self.MAXLENGTH = "MAXLENGTH"
-    self.SIZE = "SIZE"
-    self.length = nil
-    self.size = nil
-end
-
-
-function HtmlLengthInput.new(before, type, name, value, after)
-    local self = setmetatable(HtmlValueInput.new(before, type, name, value, after), HtmlLengthInput)
-    self:_init_fields()
-        -- super(...) made self above
-    return self
-end
+(define (HtmlLengthInput.jinit_5 this _before _type _name _value _after)
+  (HtmlValueInput.jinit_5 this _before _type _name _value _after)
+    (set-field! f_MAXLENGTH this "MAXLENGTH")
+    (set-field! f_SIZE this "SIZE")
+    
+    
+    (let ()
+      (let/ec jreturn
+        (void))))
+(define (HtmlLengthInput.jnew_5 _before _type _name _value _after)
+  (JR.clinitChain HtmlValueInput%)
+  (define this (new HtmlLengthInput% [jclass "HtmlLengthInput"]))
+  (HtmlLengthInput.jinit_5 this _before _type _name _value _after)
+  this)
 
 
-function HtmlLengthInput:setMaxLength(length)
-        (self.n or #self) = tostring(length)
-        self:addAttribute(self.MAXLENGTH, (self.n or #self))
-end
-
-
-function HtmlLengthInput:setSize(size)
-        self.size = tostring(size)
-        self:addAttribute(self.MAXLENGTH, self.size)
-end
-
-return HtmlLengthInput
 

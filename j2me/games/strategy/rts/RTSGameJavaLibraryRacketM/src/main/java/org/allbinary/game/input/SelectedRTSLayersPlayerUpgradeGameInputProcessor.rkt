@@ -23,11 +23,13 @@
 (define SelectedRTSLayersPlayerUpgradeGameInputProcessor%
   (class SelectedRTSLayersPlayerGameInputProcessor%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.input.SelectedRTSLayersPlayerUpgradeGameInputProcessor")
     (define/override (jm_processEvent_2 _allbinaryLayerManager _gameKeyEvent)
     (let ()
       (let/ec jreturn
-        (JR.className (get-field f_selectedRTSLayersPlayerGameInput this)))))))
+        (JR.send (JR.get-field f_selectedRTSLayersPlayerGameInput this) jm_upgrade_0))))))
 (define (SelectedRTSLayersPlayerUpgradeGameInputProcessor.jclassValue) SelectedRTSLayersPlayerUpgradeGameInputProcessor%)
+(JR.registerType "SelectedRTSLayersPlayerUpgradeGameInputProcessor" SelectedRTSLayersPlayerUpgradeGameInputProcessor%)
 
 (JR.registerClass! SelectedRTSLayersPlayerUpgradeGameInputProcessor% SelectedRTSLayersPlayerGameInputProcessor% #f)
 

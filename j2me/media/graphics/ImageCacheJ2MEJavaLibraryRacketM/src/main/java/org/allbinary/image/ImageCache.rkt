@@ -63,7 +63,7 @@
         (set! _image (JR.send this jm_getFromAvailable_3 _foundIndex _width _height))
         (when (eq? _image (NullImage.jstatic_NULL_IMAGE))
             (begin
-            (JR.set-field! f_volume this (JR.i32 (+ (JR.get-field f_volume this) (JR.i32 (* _width _height)))))
+            (JR.update! (JR.get-field f_volume this) jold (JR.i32 (+ jold (JR.i32 (* _width _height)))))
             (when (> (JR.get-field f_volume this) 32000)
                 (begin
                 (JR.send (JR.get-field f_tsUtil this) jm_gc_0)
@@ -77,7 +77,7 @@
                     (set! _foundIndex (JR.get-field f_nextIndex this))
                     (vector-set! _widths (JR.get-field f_nextIndex this) _width)
                     (vector-set! (JR.get-field f_heights this) (JR.get-field f_nextIndex this) _height)
-                    (JR.set-field! f_nextIndex this (JR.i32 (+ (JR.get-field f_nextIndex this) 1)))))
+                    (JR.update! (JR.get-field f_nextIndex this) jold (JR.i32 (+ jold 1)))))
                 (JR.send (vector-ref (JR.get-field f_listOfList this) _foundIndex) jm_add_1 _image)))))
         (jreturn _image))))
     (define/override (jm_getWithKey_1 _key)
@@ -91,7 +91,7 @@
             (when (JR.null? _resourceInputStream)
                 (begin
                 (raise (JR.newException "RuntimeException" (JR.send (JR.send (JR.send (StringMaker.jnew_0) jm_append_1 "Image resource is not available for key: ") jm_append_1 (JR.send (StringUtil.jm_getInstance_0) jm_toString_1 _key)) jm_toString_0)))))
-            (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
                 (JR.send (JR.get-field f_logUtil this) jm_put_4 "Exception: Trying Again After GC" this (JR.get-field f_GET (JR.get-field f_commonStrings this)) _e)
                 (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.send (JR.send (JR.send (StringMaker.jnew_0) jm_append_1 "InputStream: ") jm_append_1 (JR.send (StringUtil.jm_getInstance_0) jm_toString_1 _resourceInputStream)) jm_toString_0) this (JR.get-field f_GET (JR.get-field f_commonStrings this)))
                 (JR.send (JR.get-field f_tsUtil this) jm_gc_0)

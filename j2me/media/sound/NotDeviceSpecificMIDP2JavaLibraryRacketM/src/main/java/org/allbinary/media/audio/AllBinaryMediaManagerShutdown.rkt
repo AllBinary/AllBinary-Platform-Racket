@@ -23,8 +23,10 @@
 
 (define AllBinaryMediaManagerShutdown%
   (class JObject%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.audio.AllBinaryMediaManagerShutdown")))
 (define (AllBinaryMediaManagerShutdown.jclassValue) AllBinaryMediaManagerShutdown%)
+(JR.registerType "AllBinaryMediaManagerShutdown" AllBinaryMediaManagerShutdown%)
 
 (define AllBinaryMediaManagerShutdown.jcell_instance 'jnone)
 (define (AllBinaryMediaManagerShutdown.jstatic_instance)
@@ -44,7 +46,7 @@
       (let/ec jreturn
         (set! _logUtil (LogUtil.jm_getInstance_0))
         (set! _commonStrings (CommonStrings.jm_getInstance_0))
-        (send _logUtil jm_putF_3 (get-field f_START _commonStrings) (AllBinaryMediaManagerShutdown.jstatic_instance) "shutdown")
+        (JR.send _logUtil jm_putF_3 (JR.get-field f_START _commonStrings) (AllBinaryMediaManagerShutdown.jstatic_instance) "shutdown")
         (AllBinaryMediaManager.jm_shutdown_1 _soundsFactoryInterface))))
 
 

@@ -1,41 +1,39 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.data.generator
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.data.generator
 
--- local IOException = require("java.io.IOException")
+(require racket/class racket/lazy-require
+  "../../../../allbinary_java.rkt"
+  "../../../../java/io/IOException.rkt")
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define IdGeneratorInterface%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.data.generator.IdGeneratorInterface")
+    (define/public (jm_getNext_0)
+      (raise (JR.newException "AbstractMethodError" "getNext")))))
+(define (IdGeneratorInterface.jclassValue) IdGeneratorInterface%)
+(JR.registerType "IdGeneratorInterface" IdGeneratorInterface%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
--- Java interface
-local IdGeneratorInterface = {}
-IdGeneratorInterface.__index = IdGeneratorInterface
-IdGeneratorInterface.className = "IdGeneratorInterface"
+(define (IdGeneratorInterface.jinit_0 this)
+  (void))
+(define (IdGeneratorInterface.jnew_0)
+  (define this (new IdGeneratorInterface% [jclass "IdGeneratorInterface"]))
+  (IdGeneratorInterface.jinit_0 this)
+  this)
 
 
--- throws IOException
-function IdGeneratorInterface:getNext()
-    error("abstract method getNext")
-end
-
-return IdGeneratorInterface
 

@@ -1,76 +1,67 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.game.displayable.canvas
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.game.displayable.canvas
 
-local GameInfo = require("org.allbinary.game.GameInfo")
-local MyCanvas = require("org.allbinary.graphics.displayable.MyCanvas")
-local StringUtil = require("org.allbinary.logic.string.StringUtil")
+(require racket/class racket/lazy-require
+  "../../../../../allbinary_java.rkt")
+(lazy-require ["../../../../../org/allbinary/logic/string/StringUtil.rkt" (StringUtil.jm_getInstance_0)])
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define EndGameInfo%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.displayable.canvas.EndGameInfo")
+    (field [f_NORMAL_GAME_OVER JR.null])
+    (field [f_NORMAL_GAME_OVER_WIN JR.null])
+    (field [f_gameOverStr JR.null])
+    (field [f_winStr JR.null])
+    (define/public (jm_update_2 _gameInfo _myCanvas)
+    (let ()
+      (let/ec jreturn
+        (JR.send this jm_setGameOverStr_1 (JR.get-field f_NORMAL_GAME_OVER this))
+        (JR.send this jm_setWinStr_1 (JR.get-field f_NORMAL_GAME_OVER_WIN this)))))
+    (define/public (jm_getGameOverStr_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_gameOverStr this)))))
+    (define/public (jm_setGameOverStr_1 _gameOverStr)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_gameOverStr this _gameOverStr))))
+    (define/public (jm_getWinStr_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_winStr this)))))
+    (define/public (jm_setWinStr_1 _winStr)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_winStr this _winStr))))))
+(define (EndGameInfo.jclassValue) EndGameInfo%)
+(JR.registerType "EndGameInfo" EndGameInfo%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local EndGameInfo = {}
-EndGameInfo.__index = EndGameInfo
-EndGameInfo.className = "EndGameInfo"
-
-function EndGameInfo:_init_fields()
-    self.NORMAL_GAME_OVER = "Game Over"
-    self.NORMAL_GAME_OVER_WIN = "You Won"
-    self.gameOverStr = StringUtil.getInstance().EMPTY_STRING
-    self.winStr = self.gameOverStr
-end
-
-
-function EndGameInfo.new()
-    local self = setmetatable({}, EndGameInfo)
-    self:_init_fields()
-    return self
-end
-
-
-function EndGameInfo:update(gameInfo, myCanvas)
-        self:setGameOverStr(self.NORMAL_GAME_OVER)
-        self:setWinStr(self.NORMAL_GAME_OVER_WIN)
-end
-
-
-function EndGameInfo:getGameOverStr()
-        return self.gameOverStr
-end
-
-
-function EndGameInfo:setGameOverStr(gameOverStr)
-        self.gameOverStr = gameOverStr
-end
-
-
-function EndGameInfo:getWinStr()
-        return self.winStr
-end
+(define (EndGameInfo.jinit_0 this)
+    (set-field! f_NORMAL_GAME_OVER this "Game Over")
+    (set-field! f_NORMAL_GAME_OVER_WIN this "You Won")
+    (set-field! f_gameOverStr this (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
+    (set-field! f_winStr this (JR.get-field f_gameOverStr this))
+    (let ()
+      (let/ec jreturn (void))))
+(define (EndGameInfo.jnew_0)
+  (define this (new EndGameInfo% [jclass "EndGameInfo"]))
+  (EndGameInfo.jinit_0 this)
+  this)
 
 
-function EndGameInfo:setWinStr(winStr)
-        self.winStr = winStr
-end
-
-return EndGameInfo
 

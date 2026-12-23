@@ -1,149 +1,127 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.logic.io.file
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.io.file
 
--- local FileChannel = require("java.nio.channels.FileChannel")
--- local FileLock = require("java.nio.channels.FileLock")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
-local StdUtil = require("org.allbinary.logic.StdUtil")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local AbFileOutputStream = require("org.allbinary.logic.io.AbFileOutputStream")
-local StreamUtil = require("org.allbinary.logic.io.StreamUtil")
+(require racket/class racket/lazy-require
+  "../../../../../allbinary_java.rkt"
+  "../../../../../java/nio/channels/FileChannel.rkt"
+  "../../../../../java/nio/channels/FileLock.rkt")
+(lazy-require ["../../../../../org/allbinary/util/BasicArrayListD.rkt" (BasicArrayListD.jnew_0)])
+(lazy-require ["../../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/logic/io/AbFileOutputStream.rkt" (AbFileOutputStream.jm_createFromAbFileAppend_2)])
+(lazy-require ["../../../../../org/allbinary/logic/io/StreamUtil.rkt" (StreamUtil.jm_getInstance_0)])
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define FileLockUtil%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.io.file.FileLockUtil")
+    (field [f_logUtil JR.null])
+    (define/public (jm_getAll_2 _vector _isReturnOnFailure)
+    (let ([_fileLockVector JR.null][_size JR.null][_file JR.null][_fileLock JR.null][_index JR.null])
+      (let/ec jreturn
+        (set! _fileLockVector (BasicArrayListD.jnew_0))
+        (set! _size (JR.send _vector jm_size_0))
+        (begin
+            (set! _index 0)
+            (let/ec jbreak (let jloop () (when (< _index _size)
+                (let/ec jcontinue
+            (set! _file (JR.send _vector jm_get_1 _index))
+            (set! _fileLock (JR.send this jm_getLock_1 _file))
+            (if (not (JR.null? _fileLock))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat "File Lock Obtained: " (JR.send _file jm_getAbsolutePath_0)) this "getAll")
+                (JR.send _fileLockVector jm_add_1 _fileLock))
+                (when _isReturnOnFailure
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat "Total Locks Obtained: " (JR.str (JR.send _fileLockVector jm_size_0))) this "getAll")
+                (jreturn _fileLockVector)))))
+                (set! _index (JR.i32 (+ _index 1))) (jloop)))))
+        (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat "Total Locks Obtained: " (JR.str (JR.send _fileLockVector jm_size_0))) this "getAll")
+        (jreturn _fileLockVector))))
+    (define/public (jm_getAllPossible_1 _vector)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.send this jm_getAll_2 _vector #f)))))
+    (define/public (jm_getAllOrNone_1 _vector)
+    (let ([_fileLockVector JR.null])
+      (let/ec jreturn
+        (set! _fileLockVector (JR.send this jm_getAll_2 _vector #t))
+        (if (not (= (JR.send _vector jm_size_0) (JR.send _fileLockVector jm_size_0)))
+            (begin
+            (jreturn (BasicArrayListD.jnew_0)))
+            (begin
+            (jreturn _fileLockVector))))))
+    (define/public (jm_getLock_1 jp1)
+      (cond
+        [(and (JR.namedInstance? jp1 "AbFile"))
+         ((lambda (_file)
+    (let ()
+      (let/ec jreturn
+        (dynamic-wind void (lambda () (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (JR.send (JR.get-field f_logUtil this) jm_put_4 "Exception returns null" this "getLock" _e)
+            (jreturn JR.null)))])
+            (jreturn (JR.send this jm_getLock_1 (AbFileOutputStream.jm_createFromAbFileAppend_2 _file #t)))))
+            (lambda ()
+            (void)))))) jp1)]
+        [(and (JR.namedInstance? jp1 "AbFileOutputStream"))
+         ((lambda (_fileOutputStream)
+    (let ([_fileLock JR.null])
+      (let/ec jreturn
+        (dynamic-wind void (lambda () (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (JR.send (JR.get-field f_logUtil this) jm_put_4 "Exception returns null" this "getLock" _e)
+            (jreturn JR.null)))])
+            (set! _fileLock (JR.send this jm_getLock_1 (JR.send _fileOutputStream jm_getChannel_0)))
+            (jreturn _fileLock)))
+            (lambda ()
+            (JR.send (JR.get-field f_logUtil this) jm_putF_3 "Finally - Closing FileOutputStream" this "getLock")
+            (JR.send (StreamUtil.jm_getInstance_0) jm_close_1 _fileOutputStream)))))) jp1)]
+        [else
+         ((lambda (_fileChannel)
+    (let ([_fileLock JR.null])
+      (let/ec jreturn
+        (dynamic-wind void (lambda () (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (JR.send (JR.get-field f_logUtil this) jm_put_4 "Exception returns null" this "getLock" _e)
+            (jreturn JR.null)))])
+            (set! _fileLock (JR.send _fileChannel jm_tryLock_0))
+            (jreturn _fileLock)))
+            (lambda ()
+            (JR.send (JR.get-field f_logUtil this) jm_putF_3 "Finally - Closing FileChannel" this "getLock")
+            (JR.send _fileChannel jm_close_0)))))) jp1)]))))
+(define (FileLockUtil.jclassValue) FileLockUtil%)
+(JR.registerType "FileLockUtil" FileLockUtil%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define FileLockUtil.jcell_instance 'jnone)
+(define (FileLockUtil.jstatic_instance)
+  (when (eq? FileLockUtil.jcell_instance 'jnone) (set! FileLockUtil.jcell_instance (FileLockUtil.jnew_0)))
+  FileLockUtil.jcell_instance)
+(define (FileLockUtil.jsetstatic_instance value) (set! FileLockUtil.jcell_instance value))
 
-local FileLockUtil = {}
-FileLockUtil.__index = FileLockUtil
-FileLockUtil.className = "FileLockUtil"
+(define (FileLockUtil.jinit_0 this)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (let ()
+      (let/ec jreturn (void))))
+(define (FileLockUtil.jnew_0)
+  (define this (new FileLockUtil% [jclass "FileLockUtil"]))
+  (FileLockUtil.jinit_0 this)
+  this)
 
-function FileLockUtil:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-end
-
-
-function FileLockUtil.getInstance()
-        return FileLockUtil.instance
-end
-
-
-function FileLockUtil.new()
-    local self = setmetatable({}, FileLockUtil)
-    self:_init_fields()
-    return self
-end
-
-
--- throws Exception
-function FileLockUtil:getAll(vector, isReturnOnFailure)
-        local fileLockVector = BasicArrayListD.new()
-        local size = vector:size()
-        for index = 0, size - 1 do
-            local file = vector:get(index)
-            local fileLock = self:getLock(file)
-            if fileLock ~= nil then
-                self.logUtil:putF("File Lock Obtained: " .. tostring(file:getAbsolutePath()), self, "getAll")
-                fileLockVector:add(fileLock)
-            elseif isReturnOnFailure then
-                self.logUtil:putF("Total Locks Obtained: " .. tostring(fileLockVector:size()), self, "getAll")
-                return fileLockVector
-            end
-        end
-        self.logUtil:putF("Total Locks Obtained: " .. tostring(fileLockVector:size()), self, "getAll")
-        return fileLockVector
-end
-
-
--- throws Exception
-function FileLockUtil:getAllPossible(vector)
-        return self:getAll(vector, false)
-end
-
-
--- throws Exception
-function FileLockUtil:getAllOrNone(vector)
-        local fileLockVector = self:getAll(vector, true)
-        if vector:size() ~= fileLockVector:size() then
-            return BasicArrayListD.new()
-        else
-            return fileLockVector
-        end
-end
-
-
--- throws Exception
-function FileLockUtil:getLock(file)
-        local try_ok, try_error = pcall(function()
-            return self:getLock(AbFileOutputStream.createFromAbFileAppend(file, true))
-        end)
-        if not try_ok then
-            local e = try_error
-            self.logUtil:put("Exception returns null", self, "getLock", e)
-            return nil
-        end
-        do -- finally
-        end
-end
-
-
--- throws Exception
--- Java overloaded method: Lua keeps the last definition
-function FileLockUtil:getLock(fileOutputStream)
-        local try_ok, try_error = pcall(function()
-            local fileLock = self:getLock(fileOutputStream:getChannel())
-            return fileLock
-        end)
-        if not try_ok then
-            local e = try_error
-            self.logUtil:put("Exception returns null", self, "getLock", e)
-            return nil
-        end
-        do -- finally
-            self.logUtil:putF("Finally - Closing FileOutputStream", self, "getLock")
-            StreamUtil.getInstance():close(fileOutputStream)
-        end
-end
+(define (FileLockUtil.jm_getInstance_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (FileLockUtil.jstatic_instance)))))
 
 
--- throws Exception
--- Java overloaded method: Lua keeps the last definition
-function FileLockUtil:getLock(fileChannel)
-        local try_ok, try_error = pcall(function()
-            local fileLock = fileChannel:tryLock()
-            return fileLock
-        end)
-        if not try_ok then
-            local e = try_error
-            self.logUtil:put("Exception returns null", self, "getLock", e)
-            return nil
-        end
-        do -- finally
-            self.logUtil:putF("Finally - Closing FileChannel", self, "getLock")
-            fileChannel:close()
-        end
-end
-
-FileLockUtil.instance = FileLockUtil.new()
-
-return FileLockUtil
 

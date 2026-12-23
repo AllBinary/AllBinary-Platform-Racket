@@ -80,7 +80,7 @@
     (define/override (jm_paint_1 _graphics)
     (let ([_start JR.null][_size JR.null][_dx JR.null][_dy JR.null][_item JR.null][_index JR.null])
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (PreLogUtil.jm_put_3 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this (JR.get-field f_PAINT (JR.get-field f_canvasStrings this)))))])
             (JR.send (JR.get-field f_myFontProcessor this) jm_process_1 _graphics)
             (set! _start (JR.send this jm_getStartIndex_0))

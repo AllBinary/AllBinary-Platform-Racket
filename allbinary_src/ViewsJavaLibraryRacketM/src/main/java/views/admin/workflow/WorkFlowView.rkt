@@ -1,89 +1,75 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package views.admin.workflow
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package views.admin.workflow
 
-local DomNodeInterface = require("org.allbinary.data.tree.dom.DomNodeInterface")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local WorkFlowInterface = require("org.allbinary.logic.control.workflow.WorkFlowInterface")
-local TransformInfoInterface = require("org.allbinary.logic.visual.transform.info.TransformInfoInterface")
-local Document = require("org.w3c.dom.Document")
-local Node = require("org.w3c.dom.Node")
-local HttpStoreComponentView = require("views.business.context.modules.storefront.HttpStoreComponentView")
+(require racket/class racket/lazy-require
+  "../../../allbinary_java.rkt"
+  "../../../org/allbinary/data/tree/dom/DomNodeInterface.rkt"
+  "../../../views/business/context/modules/storefront/HttpStoreComponentView.rkt")
+(lazy-require ["../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.rkt" (LogConfigTypeFactory.jm_getInstance_0)])
+(lazy-require ["../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.rkt" (LogConfigTypes.jstatic_LOGGING)])
+(provide (all-defined-out))
+(provide (all-from-out "../../../views/business/context/modules/storefront/HttpStoreComponentView.rkt"))
+(provide (all-from-out "../../../org/allbinary/data/tree/dom/DomNodeInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define WorkFlowView%
+  (class HttpStoreComponentView%
+    (super-new)
+    (define/override (jm_getClass_0) "views.admin.workflow.WorkFlowView")
+    (field [f_workFlowInterface JR.null])
+    (define/public (jm_toXmlNode_1 _document)
+    (let ()
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_VIEWERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this "toXmlNode()" _e)))
+            (jreturn JR.null)))])
+            (jreturn JR.null)))))
+    (define/public (jm_addDomNodeInterfaces_0)
+    (let ()
+      (let/ec jreturn
+        (JR.send this jm_addDomNodeInterface_1 this))))
+    (define/override (jm_view_0)
+    (let ()
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_TAGHELPERERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this "view()" _e)))
+            (raise _e)))])
+            (JR.send this jm_addDomNodeInterfaces_0)
+            (jreturn (super jm_view_0))))))))
+(define (WorkFlowView.jclassValue) WorkFlowView%)
+(JR.registerType "WorkFlowView" WorkFlowView%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! WorkFlowView% HttpStoreComponentView% #f)
 
-local WorkFlowView = {}
-WorkFlowView.__index = WorkFlowView
-WorkFlowView.className = "WorkFlowView"
-setmetatable(WorkFlowView, {__index = HttpStoreComponentView})
-
-function WorkFlowView:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.workFlowInterface = nil
-end
-
-
-function WorkFlowView.new(transformInfoInterface)
-    local self = setmetatable(HttpStoreComponentView.new(transformInfoInterface), WorkFlowView)
-    self:_init_fields()
-        -- super(...) made self above
-    return self
-end
-
-
-function WorkFlowView:toXmlNode(document)
-        local try_ok, try_error = pcall(function()
-            return nil
-        end)
-        if not try_ok then
-            local e = try_error
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().VIEWERROR) then
-                self.logUtil:put(self.commonStrings.EXCEPTION, self, "toXmlNode()", e)
-            end
-            return nil
-        end
-end
-
-
-function WorkFlowView:addDomNodeInterfaces()
-        self:addDomNodeInterface(self)
-end
+(define (WorkFlowView.jinit_1 this _transformInfoInterface)
+  (HttpStoreComponentView.jinit_1 this _transformInfoInterface)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    
+    (let ()
+      (let/ec jreturn
+        (void))))
+(define (WorkFlowView.jnew_1 _transformInfoInterface)
+  (JR.clinitChain HttpStoreComponentView%)
+  (define this (new WorkFlowView% [jclass "WorkFlowView"]))
+  (WorkFlowView.jinit_1 this _transformInfoInterface)
+  this)
 
 
--- throws Exception
-function WorkFlowView:view()
-        local try_ok, try_error = pcall(function()
-            self:addDomNodeInterfaces()
-            return HttpStoreComponentView.view(self)
-        end)
-        if not try_ok then
-            local e = try_error
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().TAGHELPERERROR) then
-                self.logUtil:put(self.commonStrings.EXCEPTION, self, "view()", e)
-            end
-            error(e, 0)
-        end
-end
-
-return WorkFlowView
 

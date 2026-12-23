@@ -32,7 +32,7 @@
     (define/override (jm_update_0)
     (let ([_list JR.null])
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this (JR.get-field f_UPDATE (JR.get-field f_commonStrings this)) _e)))])
             (set! _list (JR.send this jm_getGameKeyEventList_0))
             (JR.send (JR.get-field f_gameInputProcessorInterface this) jm_onInput_1 _list)))))

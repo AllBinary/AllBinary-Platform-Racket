@@ -32,46 +32,48 @@
 (define AllBinaryArrayImageRotationAnimationFactory%
   (class BaseImageAnimationFactory%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.animation.image.AllBinaryArrayImageRotationAnimationFactory")
     (field [f_imageArray JR.null])
     (field [f_angleIncrement 0])
     (define/public (jm_init_0)
     (let ()
       (let/ec jreturn
-        (send this jm_setImageArray_1 (send (ImageToRotationImageArrayUtil.jm_getInstance_0) jm_generate_3 (send this jm_getImage_0) (send this jm_getAngleIncrement_0) (get-field f_TOTAL_ANGLE (AngleFactory.jm_getInstance_0)))))))
+        (JR.send this jm_setImageArray_1 (JR.send (ImageToRotationImageArrayUtil.jm_getInstance_0) jm_generate_3 (JR.send this jm_getImage_0) (JR.send this jm_getAngleIncrement_0) (JR.castIntegral 'INT (JR.get-field f_TOTAL_ANGLE (AngleFactory.jm_getInstance_0))))))))
     (define/public (jm_initDXY_2 _dx _dy)
     (let ()
       (let/ec jreturn
-        (set-field! f_dx (get-field f_animationFactoryInitializationVisitor this) _dx)
-        (set-field! f_dy (get-field f_animationFactoryInitializationVisitor this) _dy)
-        (set-field! f_originalDx (get-field f_animationFactoryInitializationVisitor this) _dx)
-        (set-field! f_originalDy (get-field f_animationFactoryInitializationVisitor this) _dy))))
+        (JR.set-field! f_dx (JR.get-field f_animationFactoryInitializationVisitor this) _dx)
+        (JR.set-field! f_dy (JR.get-field f_animationFactoryInitializationVisitor this) _dy)
+        (JR.set-field! f_originalDx (JR.get-field f_animationFactoryInitializationVisitor this) _dx)
+        (JR.set-field! f_originalDy (JR.get-field f_animationFactoryInitializationVisitor this) _dy))))
     (define/override (jm_getInstance_1 _instanceId)
     (let ([_scaledImageArray JR.null][_size JR.null][_image JR.null][_index JR.null])
       (let/ec jreturn
-        (set! _scaledImageArray (JR.newArray JR.null (JR.length (get-field f_imageArray this))))
+        (set! _scaledImageArray (JR.newArray JR.null (JR.length (JR.get-field f_imageArray this))))
         (set! _size (JR.length _scaledImageArray))
-        (set! _image (send this jm_getImage_0))
+        (set! _image (JR.send this jm_getImage_0))
         (begin
             (set! _index 0)
             (let/ec jbreak (let jloop () (when (< _index _size)
                 (let/ec jcontinue
-            (vector-set! _scaledImageArray _index (JR.className (get-field f_animationFactoryImageScaleUtil this))))
+            (vector-set! _scaledImageArray _index (JR.send (JR.get-field f_animationFactoryImageScaleUtil this) jm_createImage_5 _image (JR.send _image jm_getWidth_0) (JR.send _image jm_getHeight_0) (JR.get-field f_scaleWidth (JR.get-field f_scaleProperties this)) (JR.get-field f_scaleHeight (JR.get-field f_scaleProperties this)))))
                 (set! _index (JR.i32 (+ _index 1))) (jloop)))))
-        (if (or (not (= (get-field f_dx (get-field f_animationFactoryInitializationVisitor this)) 0)) (not (= (get-field f_dy (get-field f_animationFactoryInitializationVisitor this)) 0)))
+        (if (or (not (= (JR.get-field f_dx (JR.get-field f_animationFactoryInitializationVisitor this)) 0)) (not (= (JR.get-field f_dy (JR.get-field f_animationFactoryInitializationVisitor this)) 0)))
             (begin
-            (JR.className (get-field f_animationFactoryImageScaleUtil this))
-            (jreturn (AdjustedImageArrayRotationAnimation.jnew_6 _scaledImageArray (AngleInfo.jm_getInstance_1 (JR.i16 (send this jm_getAngleIncrement_0))) (get-field f_TOTAL_ANGLE (AngleFactory.jm_getInstance_0)) (get-field f_dx (get-field f_animationFactoryInitializationVisitor this)) (get-field f_dy (get-field f_animationFactoryInitializationVisitor this)) (JR.className (get-field f_animationBehaviorFactory this)))))
+            (JR.send (JR.get-field f_animationFactoryImageScaleUtil this) jm_processAdjust_1 this)
+            (jreturn (AdjustedImageArrayRotationAnimation.jnew_6 _scaledImageArray (AngleInfo.jm_getInstance_1 (JR.castIntegral 'SHORT (JR.send this jm_getAngleIncrement_0))) (JR.castIntegral 'INT (JR.get-field f_TOTAL_ANGLE (AngleFactory.jm_getInstance_0))) (JR.get-field f_dx (JR.get-field f_animationFactoryInitializationVisitor this)) (JR.get-field f_dy (JR.get-field f_animationFactoryInitializationVisitor this)) (JR.send (JR.get-field f_animationBehaviorFactory this) jm_getOrCreateInstance_0))))
             (begin
-            (jreturn (ImageArrayRotationAnimation.jnew_4 _scaledImageArray (AngleInfo.jm_getInstance_1 (JR.i16 (send this jm_getAngleIncrement_0))) (get-field f_TOTAL_ANGLE (AngleFactory.jm_getInstance_0)) (JR.className (get-field f_animationBehaviorFactory this)))))))))
+            (jreturn (ImageArrayRotationAnimation.jnew_4 _scaledImageArray (AngleInfo.jm_getInstance_1 (JR.castIntegral 'SHORT (JR.send this jm_getAngleIncrement_0))) (JR.castIntegral 'INT (JR.get-field f_TOTAL_ANGLE (AngleFactory.jm_getInstance_0))) (JR.send (JR.get-field f_animationBehaviorFactory this) jm_getOrCreateInstance_0))))))))
     (define/public (jm_setImageArray_1 _imageArray)
     (let ()
       (let/ec jreturn
-        (set-field! f_imageArray this _imageArray))))
+        (JR.set-field! f_imageArray this _imageArray))))
     (define/public (jm_getAngleIncrement_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_angleIncrement this)))))))
+        (jreturn (JR.get-field f_angleIncrement this)))))))
 (define (AllBinaryArrayImageRotationAnimationFactory.jclassValue) AllBinaryArrayImageRotationAnimationFactory%)
+(JR.registerType "AllBinaryArrayImageRotationAnimationFactory" AllBinaryArrayImageRotationAnimationFactory%)
 
 (JR.registerClass! AllBinaryArrayImageRotationAnimationFactory% BaseImageAnimationFactory% #f)
 
@@ -82,8 +84,8 @@
     (let ()
       (let/ec jreturn
         (void)
-        (set-field! f_angleIncrement this _angleIncrement)
-        (send this jm_init_0))))
+        (JR.set-field! f_angleIncrement this _angleIncrement)
+        (JR.send this jm_init_0))))
 (define (AllBinaryArrayImageRotationAnimationFactory.jnew_5 _image _width _height _angleIncrement _animationBehaviorFactory)
   (JR.clinitChain BaseImageAnimationFactory%)
   (define this (new AllBinaryArrayImageRotationAnimationFactory% [jclass "AllBinaryArrayImageRotationAnimationFactory"]))
@@ -94,16 +96,16 @@
   (JR.clinitChain BaseImageAnimationFactory%)
     (let ([_arrayImageRotationAnimationFactory JR.null])
       (let/ec jreturn
-        (set! _arrayImageRotationAnimationFactory (AllBinaryArrayImageRotationAnimationFactory.jnew_5 _image (send _image jm_getWidth_0) (send _image jm_getHeight_0) (JR.idiv (get-field f_TOTAL_ANGLE (AngleFactory.jm_getInstance_0)) (send (GameConfigurationCentral.jm_getInstance_0) jm_getGameControlFidelity_0)) (AnimationBehaviorFactory.jm_getInstance_0)))
-        (send _arrayImageRotationAnimationFactory jm_initDXY_2 _dx _dy)
+        (set! _arrayImageRotationAnimationFactory (AllBinaryArrayImageRotationAnimationFactory.jnew_5 _image (JR.send _image jm_getWidth_0) (JR.send _image jm_getHeight_0) (JR.idiv (JR.get-field f_TOTAL_ANGLE (AngleFactory.jm_getInstance_0)) (JR.send (GameConfigurationCentral.jm_getInstance_0) jm_getGameControlFidelity_0)) (AnimationBehaviorFactory.jm_getInstance_0)))
+        (JR.send _arrayImageRotationAnimationFactory jm_initDXY_2 _dx _dy)
         (jreturn _arrayImageRotationAnimationFactory))))
 
 (define (AllBinaryArrayImageRotationAnimationFactory.jm_createFactoryA_4 _image _dx _dy _angleIncrement)
   (JR.clinitChain BaseImageAnimationFactory%)
     (let ([_arrayImageRotationAnimationFactory JR.null])
       (let/ec jreturn
-        (set! _arrayImageRotationAnimationFactory (AllBinaryArrayImageRotationAnimationFactory.jnew_5 _image (send _image jm_getWidth_0) (send _image jm_getHeight_0) _angleIncrement (AnimationBehaviorFactory.jm_getInstance_0)))
-        (send _arrayImageRotationAnimationFactory jm_initDXY_2 _dx _dy)
+        (set! _arrayImageRotationAnimationFactory (AllBinaryArrayImageRotationAnimationFactory.jnew_5 _image (JR.send _image jm_getWidth_0) (JR.send _image jm_getHeight_0) _angleIncrement (AnimationBehaviorFactory.jm_getInstance_0)))
+        (JR.send _arrayImageRotationAnimationFactory jm_initDXY_2 _dx _dy)
         (jreturn _arrayImageRotationAnimationFactory))))
 
 

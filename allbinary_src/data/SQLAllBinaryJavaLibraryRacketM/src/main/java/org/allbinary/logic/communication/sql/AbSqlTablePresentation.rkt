@@ -1,43 +1,44 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.logic.communication.sql
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.communication.sql
 
-local DbConnectionInfo = require("org.allbinary.business.init.db.DbConnectionInfo")
-local AbSqlBasic = require("org.allbinary.logic.communication.sql.AbSqlBasic")
+(require racket/class racket/lazy-require
+  "../../../../../allbinary_java.rkt"
+  "./AbSqlBasic.rkt")
+(provide (all-defined-out))
+(provide (all-from-out "./AbSqlBasic.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define AbSqlTablePresentation%
+  (class AbSqlBasic%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.communication.sql.AbSqlTablePresentation")))
+(define (AbSqlTablePresentation.jclassValue) AbSqlTablePresentation%)
+(JR.registerType "AbSqlTablePresentation" AbSqlTablePresentation%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! AbSqlTablePresentation% AbSqlBasic% #f)
 
-local AbSqlTablePresentation = {}
-AbSqlTablePresentation.__index = AbSqlTablePresentation
-AbSqlTablePresentation.className = "AbSqlTablePresentation"
-setmetatable(AbSqlTablePresentation, {__index = AbSqlBasic})
+(define (AbSqlTablePresentation.jinit_1 this _databaseConnectionInfoInterface)
+  (AbSqlBasic.jinit_1 this _databaseConnectionInfoInterface)
+    (let ()
+      (let/ec jreturn
+        (void))))
+(define (AbSqlTablePresentation.jnew_1 _databaseConnectionInfoInterface)
+  (JR.clinitChain AbSqlBasic%)
+  (define this (new AbSqlTablePresentation% [jclass "AbSqlTablePresentation"]))
+  (AbSqlTablePresentation.jinit_1 this _databaseConnectionInfoInterface)
+  this)
 
 
-function AbSqlTablePresentation.new(databaseConnectionInfoInterface)
-    local self = setmetatable(AbSqlBasic.new(databaseConnectionInfoInterface), AbSqlTablePresentation)
-        -- super(...) made self above
-    return self
-end
-
-return AbSqlTablePresentation
 

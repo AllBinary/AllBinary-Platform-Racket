@@ -21,6 +21,7 @@
 (define OpenGLESImageProperties%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.image.opengles.OpenGLESImageProperties")
     (field [f_textureID 0])
     (field [f_scaleX 0.0])
     (field [f_scaleY 0.0])
@@ -32,17 +33,18 @@
     (field [f_bluef 0.0])
     (field [f_alphaf 0.0])))
 (define (OpenGLESImageProperties.jclassValue) OpenGLESImageProperties%)
+(JR.registerType "OpenGLESImageProperties" OpenGLESImageProperties%)
 
 (define (OpenGLESImageProperties.jinit_0 this)
     (set-field! f_textureID this (JR.i32 (- 1)))
-    (set-field! f_scaleX this 1.0)
-    (set-field! f_scaleY this 1.0)
-    (set-field! f_scaleX2 this 1.0)
-    (set-field! f_scaleY2 this 1.0)
+    (set-field! f_scaleX this (JR.f32 1.0))
+    (set-field! f_scaleY this (JR.f32 1.0))
+    (set-field! f_scaleX2 this (JR.f32 1.0))
+    (set-field! f_scaleY2 this (JR.f32 1.0))
     
-    (set-field! f_redf this 1.0)
-    (set-field! f_greenf this 1.0)
-    (set-field! f_bluef this 1.0)
+    (set-field! f_redf this (JR.f32 1.0))
+    (set-field! f_greenf this (JR.f32 1.0))
+    (set-field! f_bluef this (JR.f32 1.0))
     
   (void))
 (define (OpenGLESImageProperties.jnew_0)

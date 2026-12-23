@@ -61,7 +61,9 @@
     (let ([_recordStore JR.null][_highScoreBytes JR.null][_recordId JR.null])
       (let/ec jreturn
         (set! _recordStore (NullRecordStore.jstatic_NULL_RECORD_STORE))
-        (dynamic-wind void (lambda () (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+        (dynamic-wind void (lambda () (with-handlers ([(lambda (jerror) (JR.catches? jerror "RecordStoreException")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this (JR.get-field f_ADD (JR.get-field f_commonStrings this)) _e)))][(lambda (jerror) (JR.catches? jerror "IOException")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this (JR.get-field f_ADD (JR.get-field f_commonStrings this)) _e)))][(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this (JR.get-field f_ADD (JR.get-field f_commonStrings this)) _e)))])
             (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.send (JR.send (JR.send (StringMaker.jnew_0) jm_append_1 "Adding HighScore: ") jm_appendlong_1 (JR.send _newHighScore jm_getScore_0)) jm_toString_0) this (JR.get-field f_ADD (JR.get-field f_commonStrings this)))
             (when (JR.send this jm_isTooManyHighScores_0)
@@ -73,7 +75,7 @@
             (set! _recordId (JR.send _recordStore jm_addRecord_3 _highScoreBytes 0 (JR.length _highScoreBytes)))
             (JR.send this jm_load_0)))
             (lambda ()
-            (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (with-handlers ([(lambda (jerror) (JR.catches? jerror "RecordStoreException")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
                 (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this (JR.get-field f_ADD (JR.get-field f_commonStrings this)) _e)))])
                 (when (not (JR.null? _recordStore))
                     (begin
@@ -83,7 +85,8 @@
     (let ([_recordStore JR.null][_recordEnum JR.null][_scoreComparator JR.null][_bestHighScore JR.null][_recordAsBytes JR.null][_byteArrayInputStream JR.null][_inputStream JR.null][_id JR.null][_name JR.null][_nextScore JR.null][_nextCurrentHighScore JR.null])
       (let/ec jreturn
         (set! _recordStore (NullRecordStore.jstatic_NULL_RECORD_STORE))
-        (dynamic-wind void (lambda () (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+        (dynamic-wind void (lambda () (with-handlers ([(lambda (jerror) (JR.catches? jerror "RecordStoreException")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this "removeLowestHighScore" _e)))][(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this "removeLowestHighScore" _e)))])
             (set! _recordStore (RecordStore.jm_openRecordStore_2 (JR.send this jm_getRecordId_1 (JR.get-field f_abeClientInformation this)) #t))
             (set! _recordEnum (JR.send _recordStore jm_enumerateRecords_3 (NullRecordFilter.jstatic_NULL_RECORD_FILTER) (NullRecordComparator.jstatic_NULL_RECORD_COMPARATOR) #t))
@@ -111,7 +114,7 @@
                 (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.send (JR.send (JR.send (StringMaker.jnew_0) jm_append_1 "Removing Lowest HighScore: ") jm_appendlong_1 (JR.send _bestHighScore jm_getScore_0)) jm_toString_0) this (JR.get-field f_LOAD (JR.get-field f_commonStrings this)))
                 (JR.send _recordStore jm_deleteRecord_1 (JR.send _bestHighScore jm_getId_0))))))
             (lambda ()
-            (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (with-handlers ([(lambda (jerror) (JR.catches? jerror "RecordStoreException")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
                 (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this "removeLowestHighScore" _e)))])
                 (when (not (JR.null? _recordStore))
                     (begin
@@ -121,8 +124,11 @@
     (let ([_recordStore JR.null][_recordEnum JR.null][_recordAsBytes JR.null][_byteArrayInputStream JR.null][_inputStream JR.null][_id JR.null][_name JR.null][_score JR.null][_newHighScore JR.null][_list JR.null][_size JR.null][_lastIndex JR.null][_highScore JR.null][_index JR.null])
       (let/ec jreturn
         (set! _recordStore (NullRecordStore.jstatic_NULL_RECORD_STORE))
-        (dynamic-wind void (lambda () (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
-            (JR.send (JR.get-field f_logUtil this) jm_put_4 "No High Scores" this (JR.get-field f_LOAD (JR.get-field f_commonStrings this)) _e)))])
+        (dynamic-wind void (lambda () (with-handlers ([(lambda (jerror) (JR.catches? jerror "RecordStoreNotFoundException")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (JR.send (JR.get-field f_logUtil this) jm_put_4 "No High Scores" this (JR.get-field f_LOAD (JR.get-field f_commonStrings this)) _e)))][(lambda (jerror) (JR.catches? jerror "RecordStoreException")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_UNKNOWN (JR.get-field f_commonStrings this)) this (JR.get-field f_LOAD (JR.get-field f_commonStrings this)) _e)))][(lambda (jerror) (JR.catches? jerror "IOException")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_UNKNOWN (JR.get-field f_commonStrings this)) this (JR.get-field f_LOAD (JR.get-field f_commonStrings this)) _e)))][(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_UNKNOWN (JR.get-field f_commonStrings this)) this (JR.get-field f_LOAD (JR.get-field f_commonStrings this)) _e)))])
             (set! _recordStore (RecordStore.jm_openRecordStore_2 (JR.send this jm_getRecordId_1 (JR.get-field f_abeClientInformation this)) #t))
             (JR.send this jm_setList_1 (BasicArrayListD.jnew_0))
             (set! _recordEnum (JR.send _recordStore jm_enumerateRecords_3 (NullRecordFilter.jstatic_NULL_RECORD_FILTER) (NullRecordComparator.jstatic_NULL_RECORD_COMPARATOR) #t))
@@ -137,7 +143,7 @@
                     (begin
                     (set! _byteArrayInputStream (ByteArrayInputStream.jnew_1 _recordAsBytes))
                     (set! _inputStream (DataInputStream.jnew_1 _byteArrayInputStream))
-                    (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+                    (with-handlers ([(lambda (jerror) (JR.catches? jerror "EOFException")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
                         (JR.send (JR.get-field f_logUtil this) jm_put_4 "EOF" this (JR.get-field f_LOAD (JR.get-field f_commonStrings this)) _e)
                         (raise _e)))])
                         (set! _name (JR.send _inputStream jm_readUTF_0))
@@ -158,7 +164,7 @@
                                 (set! _index (JR.i32 (+ _index 1))) (jloop)))))
                         (JR.send _list jm_addAt_2 _lastIndex _newHighScore))))) (jloop))))))
             (lambda ()
-            (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (with-handlers ([(lambda (jerror) (JR.catches? jerror "RecordStoreException")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
                 (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this (JR.get-field f_LOAD (JR.get-field f_commonStrings this)) _e)))])
                 (when (not (JR.null? _recordStore))
                     (begin
@@ -176,7 +182,7 @@
     (define/override (jm_isBestScore_1 _newHighScore)
     (let ([_list JR.null][_size JR.null][_highScore JR.null][_index JR.null])
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this (JR.get-field f_ADD (JR.get-field f_commonStrings this)) _e)
             (raise _e)))])
             (if (not (JR.send this jm_isTooManyHighScores_0))

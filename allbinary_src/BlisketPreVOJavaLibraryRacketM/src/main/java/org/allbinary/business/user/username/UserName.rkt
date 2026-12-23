@@ -1,128 +1,115 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.business.user.username
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.business.user.username
 
--- local HashMap = require("java.util.HashMap")
-local UserData = require("org.allbinary.business.user.UserData")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local BooleanFactory = require("org.allbinary.logic.java.bool.BooleanFactory")
-local StringUtil = require("org.allbinary.logic.string.StringUtil")
-local StringValidationUtil = require("org.allbinary.logic.string.StringValidationUtil")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
+(require racket/class racket/lazy-require
+  "../../../../../allbinary_java.rkt"
+  "../../../../../java/util/HashMap.rkt"
+  "../../../../../java/lang/Boolean.rkt")
+(lazy-require ["../../../../../org/allbinary/business/user/UserData.rkt" (UserData.jstatic_USERNAME UserData.jstatic_MAXLEN)])
+(lazy-require ["../../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/logic/java/bool/BooleanFactory.rkt" (BooleanFactory.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/logic/string/StringUtil.rkt" (StringUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/logic/string/StringValidationUtil.rkt" (StringValidationUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.rkt" (LogConfigTypeFactory.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.rkt" (LogConfigTypes.jstatic_LOGGING)])
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define UserName%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.business.user.username.UserName")
+    (field [f_logUtil JR.null])
+    (field [f_userName JR.null])
+    (define/public (jm_isValid_0)
+    (let ()
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLTAGSERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 "Failed to validate form" this "isUserNameValid()" _e)))
+            (jreturn #f)))])
+            (jreturn (JR.send this jm_isValid_1 (JR.get-field f_userName this)))))))
+    (define/public (jm_get_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_userName this)))))
+    (define/public (jm_isValid_1 _aUserName)
+    (let ([_commonStrings JR.null][_booleanFactory JR.null][_valid JR.null])
+      (let/ec jreturn
+        (set! _commonStrings (CommonStrings.jm_getInstance_0))
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLTAGSERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 "Failed to validate form" this (JR.get-field f_IS_VALID _commonStrings) _e)))
+            (jreturn #f)))])
+            (set! _booleanFactory (BooleanFactory.jm_getInstance_0))
+            (set! _valid (JR.get-field f_TRUE _booleanFactory))
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_VALIDATION (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat "UserName: " _aUserName) this (JR.get-field f_IS_VALID _commonStrings))))
+            (when (not (JR.send (StringValidationUtil.jm_getInstance_0) jm_isValidRequired_3 _aUserName 5 (UserData.jstatic_MAXLEN)))
+                (begin
+                (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_VALIDATION (LogConfigTypeFactory.jm_getInstance_0)))
+                    (begin
+                    (JR.send (JR.get-field f_logUtil this) jm_putF_3 "UserName is invalid" this (JR.get-field f_IS_VALID _commonStrings))))
+                (set! _valid (JR.get-field f_FALSE _booleanFactory))))
+            (jreturn _valid)))))))
+(define (UserName.jclassValue) UserName%)
+(JR.registerType "UserName" UserName%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define UserName.jcell_instance 'jnone)
+(define (UserName.jstatic_instance)
+  (when (eq? UserName.jcell_instance 'jnone) (set! UserName.jcell_instance (UserName.jnew_0)))
+  UserName.jcell_instance)
+(define (UserName.jsetstatic_instance value) (set! UserName.jcell_instance value))
 
-local UserName = {}
-UserName.__index = UserName
-UserName.className = "UserName"
+(define (UserName.jinit_0 this)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    
+    (let ()
+      (let/ec jreturn (void))))
+(define (UserName.jnew_0)
+  (define this (new UserName% [jclass "UserName"]))
+  (UserName.jinit_0 this)
+  this)
 
-function UserName:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.userName = nil
-end
+(define (UserName.jinit_1 this _hashMap)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_userName this (JR.send _hashMap jm_get_1 (UserData.jstatic_USERNAME))))))
+(define (UserName.jnew_1 _hashMap)
+  (define this (new UserName% [jclass "UserName"]))
+  (UserName.jinit_1 this _hashMap)
+  this)
 
-function UserName.new(...)
-    local count = select("#", ...)
-    if count == 0 then return UserName._new0(...)
-    elseif count == 1 then return UserName._new1(...)
-    end
-end
+(define (UserName.jm_getInstance_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (UserName.jstatic_instance)))))
 
-
-function UserName.getInstance()
-        return UserName.instance
-end
-
-
-function UserName._new0()
-    local self = setmetatable({}, UserName)
-    self:_init_fields()
-    return self
-end
-
-
-function UserName._new1(hashMap)
-    local self = setmetatable({}, UserName)
-    self:_init_fields()
-        self.userName = hashMap:get(UserData.USERNAME)
-    return self
-end
-
-
-function UserName:isValid()
-        local try_ok, try_error = pcall(function()
-            return self:isValid(self.userName)
-        end)
-        if not try_ok then
-            local e = try_error
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLTAGSERROR) then
-                self.logUtil:put("Failed to validate form", self, "isUserNameValid()", e)
-            end
-            return false
-        end
-end
-
-
-function UserName:get()
-        return self.userName
-end
-
-
--- Java overloaded method: Lua keeps the last definition
-function UserName:isValid(aUserName)
-        local commonStrings = CommonStrings.getInstance()
-        local try_ok, try_error = pcall(function()
-            local booleanFactory = BooleanFactory.getInstance()
-            local valid = booleanFactory.TRUE
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().VALIDATION) then
-                self.logUtil:putF("UserName: " .. aUserName, self, commonStrings.IS_VALID)
-            end
-            if not StringValidationUtil.getInstance():isValidRequired(aUserName, 5, UserData.MAXLEN) then
-                if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().VALIDATION) then
-                    self.logUtil:putF("UserName is invalid", self, commonStrings.IS_VALID)
-                end
-                valid = booleanFactory.FALSE
-            end
-            return valid
-        end)
-        if not try_ok then
-            local e = try_error
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLTAGSERROR) then
-                self.logUtil:put("Failed to validate form", self, commonStrings.IS_VALID, e)
-            end
-            return false
-        end
-end
+(define (UserName.jm_getValidationInfo_1 _aUserName)
+    (let ()
+      (let/ec jreturn
+        (when (not (JR.send (StringValidationUtil.jm_getInstance_0) jm_isValidRequired_3 _aUserName 5 (UserData.jstatic_MAXLEN)))
+            (begin
+            (jreturn "Please enter a User Name with more than 5 characters.<br/>")))
+        (jreturn (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0))))))
 
 
-function UserName.getValidationInfo(aUserName)
-        if not StringValidationUtil.getInstance():isValidRequired(aUserName, 5, UserData.MAXLEN) then
-            return "Please enter a User Name with more than 5 characters.<br/>"
-        end
-        return StringUtil.getInstance().EMPTY_STRING
-end
-
-UserName.instance = UserName.new()
-
-return UserName
 

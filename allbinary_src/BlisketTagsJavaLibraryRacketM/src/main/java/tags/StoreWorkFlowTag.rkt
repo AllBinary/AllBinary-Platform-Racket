@@ -1,104 +1,93 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package tags
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package tags
 
--- local Method = require("java.lang.reflect.Method")
--- local JspTagException = require("javax.servlet.jsp.JspTagException")
-local AbResponseHandler = require("org.allbinary.logic.communication.http.request.AbResponseHandler")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local LicensingException = require("org.allbinary.logic.system.security.licensing.LicensingException")
-local TransformInfoData = require("org.allbinary.logic.visual.transform.info.TransformInfoData")
-local StoreTagWorkFlowHelperFactory = require("taghelpers.StoreTagWorkFlowHelperFactory")
-local HelperTag = require("tags.HelperTag")
+(require racket/class racket/lazy-require
+  "../allbinary_java.rkt"
+  "../java/lang/Integer.rkt"
+  "./HelperTag.rkt")
+(lazy-require ["../org/allbinary/logic/communication/http/request/AbResponseHandler.rkt" (AbResponseHandler.jm_sendJspTagLicensingRedirect_2 AbResponseHandler.jm_sendJspTagRedirect_2)])
+(lazy-require ["../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../org/allbinary/logic/visual/transform/info/TransformInfoData.rkt" (TransformInfoData.jm_getInstance_0)])
+(lazy-require ["../taghelpers/StoreTagWorkFlowHelperFactory.rkt" (StoreTagWorkFlowHelperFactory.jnew_0)])
+(lazy-require ["../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.rkt" (LogConfigTypeFactory.jm_getInstance_0)])
+(lazy-require ["../org/allbinary/logic/communication/log/config/type/LogConfigTypes.rkt" (LogConfigTypes.jstatic_LOGGING)])
+(provide (all-defined-out))
+(provide (all-from-out "./HelperTag.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+;and hidden field removal
+(define StoreWorkFlowTag%
+  (class HelperTag%
+    (super-new)
+    (define/override (jm_getClass_0) "tags.StoreWorkFlowTag")
+    (field [f_viewName JR.null])
+    (field [f_viewFile JR.null])
+    (define/public (jm_setName_1 _value)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_viewName this _value)
+        (JR.send (JR.send this jm_getPropertiesHashMap_0) jm_put_2 (JR.get-field f_NAME (TransformInfoData.jm_getInstance_0)) (JR.get-field f_viewName this)))))
+    (define/public (jm_process_0)
+    (let ([_helperClass JR.null][_method JR.null][_result JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLTAGSERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this (JR.get-field f_PROCESS (JR.get-field f_commonStrings this)) _e)))
+            (raise _e)))])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_JSPTAG (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.get-field f_START (JR.get-field f_commonStrings this)) this (JR.get-field f_PROCESS (JR.get-field f_commonStrings this)))))
+            (set! _helperClass (JR.javaClass (JR.send this jm_getHelper_0)))
+            (set! _method (JR.send _helperClass jm_getMethod_2 (JR.get-field f_PROCESS (JR.get-field f_commonStrings this)) JR.null))
+            (set! _result (JR.send _method jm_invoke_2 (JR.send this jm_getHelper_0) JR.null))
+            (jreturn (JR.i32 (JR.toIntegral _result)))))))
+    (define/public (jm_doStartTag_0)
+    (let ()
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "LicensingException")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (AbResponseHandler.jm_sendJspTagLicensingRedirect_2 (JR.get-field f_pageContext this) _e)
+            (jreturn (HelperTag.jstatic_SKIP_BODY))))][(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (AbResponseHandler.jm_sendJspTagRedirect_2 (JR.get-field f_pageContext this) _e)
+            (jreturn (HelperTag.jstatic_SKIP_BODY))))])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_JSPTAG (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.get-field f_START (JR.get-field f_commonStrings this)) this (JR.get-field f_DO_START_TAG (JR.get-field f_tagStrings this)))))
+            (JR.send this jm_setHelper_0)
+            (jreturn (JR.send this jm_process_0))))))))
+(define (StoreWorkFlowTag.jclassValue) StoreWorkFlowTag%)
+(JR.registerType "StoreWorkFlowTag" StoreWorkFlowTag%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! StoreWorkFlowTag% HelperTag% #f)
 
---and hidden field removal
-local StoreWorkFlowTag = {}
-StoreWorkFlowTag.__index = StoreWorkFlowTag
-StoreWorkFlowTag.className = "StoreWorkFlowTag"
-setmetatable(StoreWorkFlowTag, {__index = HelperTag})
-
-function StoreWorkFlowTag:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.viewName = nil
-    self.viewFile = nil
-end
-
-
-function StoreWorkFlowTag.new()
-    local self = setmetatable(HelperTag.new(StoreTagWorkFlowHelperFactory.new()), StoreWorkFlowTag)
-    self:_init_fields()
-        -- super(...) made self above
-        if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().JSPTAG) then
-            self.logUtil:putF(self.commonStrings.START, self, self.commonStrings.CONSTRUCTOR)
-        end
-    return self
-end
+(define (StoreWorkFlowTag.jinit_0 this)
+  (HelperTag.jinit_1 this (StoreTagWorkFlowHelperFactory.jnew_0))
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    
+    
+    (let ()
+      (let/ec jreturn
+        (void)
+        (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_JSPTAG (LogConfigTypeFactory.jm_getInstance_0)))
+            (begin
+            (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.get-field f_START (JR.get-field f_commonStrings this)) this (JR.get-field f_CONSTRUCTOR (JR.get-field f_commonStrings this))))))))
+(define (StoreWorkFlowTag.jnew_0)
+  (JR.clinitChain HelperTag%)
+  (define this (new StoreWorkFlowTag% [jclass "StoreWorkFlowTag"]))
+  (StoreWorkFlowTag.jinit_0 this)
+  this)
 
 
-function StoreWorkFlowTag:setName(value)
-        self.viewName = value
-        self:getPropertiesHashMap():put(TransformInfoData.getInstance().NAME, self.viewName)
-end
-
-
--- throws Exception
-function StoreWorkFlowTag:process()
-        local try_ok, try_error = pcall(function()
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().JSPTAG) then
-                self.logUtil:putF(self.commonStrings.START, self, self.commonStrings.PROCESS)
-            end
-            local helperClass = getmetatable(self:getHelper())
-            local method = helperClass:getMethod(self.commonStrings.PROCESS, nil)
-            local result = method:invoke(self:getHelper(), nil)
-            return math.tointeger(result // 1)
-        end)
-        if not try_ok then
-            local e = try_error
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLTAGSERROR) then
-                self.logUtil:put(self.commonStrings.EXCEPTION, self, self.commonStrings.PROCESS, e)
-            end
-            error(e, 0)
-        end
-end
-
-
--- throws JspTagException
-function StoreWorkFlowTag:doStartTag()
-        local try_ok, try_error = pcall(function()
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().JSPTAG) then
-                self.logUtil:putF(self.commonStrings.START, self, self.tagStrings.DO_START_TAG)
-            end
-            self:setHelper()
-            return self:process()
-        end)
-        if not try_ok then
-            local e = try_error
-            AbResponseHandler.sendJspTagLicensingRedirect(self.pageContext, e)
-            return self.SKIP_BODY
-        end
-end
-
-return StoreWorkFlowTag
 

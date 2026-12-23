@@ -1,48 +1,46 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.logic.visual.transform
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.visual.transform
 
--- local URIResolver = require("javax.xml.transform.URIResolver")
-local BasicUriResolver = require("org.allbinary.data.tree.dom.BasicUriResolver")
-local StoreUriResolver = require("org.allbinary.data.tree.dom.StoreUriResolver")
-local AbeClientInformationInterface = require("org.allbinary.logic.system.security.licensing.AbeClientInformationInterface")
-local TransformInfoInterface = require("org.allbinary.logic.visual.transform.info.TransformInfoInterface")
-local BasicTransformer = require("org.allbinary.logic.visual.transform.BasicTransformer")
+(require racket/class racket/lazy-require
+  "../../../../../allbinary_java.rkt"
+  "./BasicTransformer.rkt")
+(lazy-require ["../../../../../org/allbinary/data/tree/dom/StoreUriResolver.rkt" (StoreUriResolver.jnew_2)])
+(provide (all-defined-out))
+(provide (all-from-out "./BasicTransformer.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define StoreTransformer%
+  (class BasicTransformer%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.visual.transform.StoreTransformer")))
+(define (StoreTransformer.jclassValue) StoreTransformer%)
+(JR.registerType "StoreTransformer" StoreTransformer%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! StoreTransformer% BasicTransformer% #f)
 
-local StoreTransformer = {}
-StoreTransformer.__index = StoreTransformer
-StoreTransformer.className = "StoreTransformer"
-setmetatable(StoreTransformer, {__index = BasicTransformer})
+(define (StoreTransformer.jinit_2 this _abeClientInformation _transformInfoInterface)
+  (BasicTransformer.jinit_2 this _abeClientInformation _transformInfoInterface)
+    (let ()
+      (let/ec jreturn
+        (void)
+        (JR.send this jm_setURIResolver_1 (StoreUriResolver.jnew_2 (JR.send this jm_getTransformInfoInterface_0) (JR.send this jm_getURIResolver_0))))))
+(define (StoreTransformer.jnew_2 _abeClientInformation _transformInfoInterface)
+  (JR.clinitChain BasicTransformer%)
+  (define this (new StoreTransformer% [jclass "StoreTransformer"]))
+  (StoreTransformer.jinit_2 this _abeClientInformation _transformInfoInterface)
+  this)
 
 
-function StoreTransformer.new(abeClientInformation, transformInfoInterface)
-    local self = setmetatable(BasicTransformer.new(abeClientInformation, transformInfoInterface), StoreTransformer)
-        -- super(...) made self above
-        self:setURIResolver(StoreUriResolver.new(self:getTransformInfoInterface(), self:getURIResolver()))
-    return self
-end
-
-return StoreTransformer
 

@@ -171,7 +171,7 @@
     (define/public (jm_createName_0)
     (let ()
       (let/ec jreturn
-        (jreturn (JR.send (JR.send (JR.send (JR.send (StringMaker.jnew_0) jm_append_1 (JR.get-field f_poolName this)) jm_append_1 (ThreadPool.jstatic_ROOT_NAME)) jm_appendint_1 (let ([jvalue (JR.get-field f_threadID this)]) (JR.set-field! f_threadID this (JR.i32 (+ (JR.get-field f_threadID this) 1))) jvalue)) jm_toString_0)))))))
+        (jreturn (JR.send (JR.send (JR.send (JR.send (StringMaker.jnew_0) jm_append_1 (JR.get-field f_poolName this)) jm_append_1 (ThreadPool.jstatic_ROOT_NAME)) jm_appendint_1 (JR.update-post! (JR.get-field f_threadID this) jold (JR.i32 (+ jold 1)))) jm_toString_0)))))))
 (define (ThreadPool.jclassValue) ThreadPool%)
 (JR.registerType "ThreadPool" ThreadPool%)
 

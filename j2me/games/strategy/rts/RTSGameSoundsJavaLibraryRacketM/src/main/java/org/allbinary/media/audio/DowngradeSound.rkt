@@ -21,8 +21,10 @@
 
 (define DowngradeSound%
   (class CompositeSound%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.audio.DowngradeSound")))
 (define (DowngradeSound.jclassValue) DowngradeSound%)
+(JR.registerType "DowngradeSound" DowngradeSound%)
 
 (JR.registerClass! DowngradeSound% CompositeSound% #f)
 

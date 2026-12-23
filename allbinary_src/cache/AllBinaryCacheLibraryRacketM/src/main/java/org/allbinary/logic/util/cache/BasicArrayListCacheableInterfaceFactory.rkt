@@ -24,11 +24,13 @@
 (define BasicArrayListCacheableInterfaceFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.util.cache.BasicArrayListCacheableInterfaceFactory")
     (define/public (jm_getInstance_1 _key)
     (let ()
       (let/ec jreturn
         (jreturn (BasicArrayListCacheable.jnew_0)))))))
 (define (BasicArrayListCacheableInterfaceFactory.jclassValue) BasicArrayListCacheableInterfaceFactory%)
+(JR.registerType "BasicArrayListCacheableInterfaceFactory" BasicArrayListCacheableInterfaceFactory%)
 
 (define (BasicArrayListCacheableInterfaceFactory.jinit_0 this)
   (void))

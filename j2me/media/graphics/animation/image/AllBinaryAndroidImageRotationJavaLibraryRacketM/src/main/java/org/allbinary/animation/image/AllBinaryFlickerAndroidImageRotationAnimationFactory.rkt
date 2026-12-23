@@ -1,85 +1,73 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.animation.image
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.animation.image
 
--- local Image = require("javax.microedition.lcdui.Image")
--- local NullImage = require("javax.microedition.lcdui.NullImage")
-local Animation = require("org.allbinary.animation.Animation")
-local AnimationBehaviorFactory = require("org.allbinary.animation.AnimationBehaviorFactory")
-local AnimationInterfaceFactoryInterface = require("org.allbinary.animation.AnimationInterfaceFactoryInterface")
-local ForcedLogUtil = require("org.allbinary.logic.communication.log.ForcedLogUtil")
-local ImageCopyUtil = require("org.allbinary.media.image.ImageCopyUtil")
-local AngleFactory = require("org.allbinary.math.AngleFactory")
-local AngleInfo = require("org.allbinary.math.AngleInfo")
-local ScaleProperties = require("org.allbinary.media.ScaleProperties")
+(require racket/class racket/lazy-require
+  "../../../../allbinary_java.rkt"
+  "../../../../org/allbinary/animation/AnimationInterfaceFactoryInterface.rkt")
+(lazy-require ["../../../../javax/microedition/lcdui/NullImage.rkt" (NullImage.jstatic_NULL_IMAGE)])
+(lazy-require ["../../../../org/allbinary/media/image/ImageCopyUtil.rkt" (ImageCopyUtil.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/math/AngleFactory.rkt" (AngleFactory.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/math/AngleInfo.rkt" (AngleInfo.jm_getInstance_1)])
+(lazy-require ["./AllBinaryFlickerAndroidImageRotationAnimation.rkt" (AllBinaryFlickerAndroidImageRotationAnimation.jnew_5)])
+(provide (all-defined-out))
+(provide (all-from-out "../../../../org/allbinary/animation/AnimationInterfaceFactoryInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define AllBinaryFlickerAndroidImageRotationAnimationFactory%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.animation.image.AllBinaryFlickerAndroidImageRotationAnimationFactory")
+    (field [f_image JR.null])
+    (field [f_angleIncrement 0])
+    (field [f_animationBehaviorFactory JR.null])
+    (define/public (jm_getInstance_1 _instanceId)
+    (let ([_image JR.null])
+      (let/ec jreturn
+        (set! _image (JR.send (ImageCopyUtil.jm_getInstance_0) jm_createImage_1 (JR.send this jm_getImage_0)))
+        (jreturn (AllBinaryFlickerAndroidImageRotationAnimation.jnew_5 (JR.send this jm_getImage_0) _image (AngleInfo.jm_getInstance_1 (JR.get-field f_angleIncrement this)) (JR.get-field f_TOTAL_ANGLE (AngleFactory.jm_getInstance_0)) (JR.send (JR.get-field f_animationBehaviorFactory this) jm_getOrCreateInstance_0))))))
+    (define/public (jm_getAngleIncrement_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_angleIncrement this)))))
+    (define/public (jm_setImage_1 _image)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_image this _image))))
+    (define/public (jm_getImage_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_image this)))))
+    (define/public (jm_setInitialScale_1 _scaleProperties)
+    (let ()
+      (let/ec jreturn (void))))))
+(define (AllBinaryFlickerAndroidImageRotationAnimationFactory.jclassValue) AllBinaryFlickerAndroidImageRotationAnimationFactory%)
+(JR.registerType "AllBinaryFlickerAndroidImageRotationAnimationFactory" AllBinaryFlickerAndroidImageRotationAnimationFactory%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local AllBinaryFlickerAndroidImageRotationAnimationFactory = {}
-AllBinaryFlickerAndroidImageRotationAnimationFactory.__index = AllBinaryFlickerAndroidImageRotationAnimationFactory
-AllBinaryFlickerAndroidImageRotationAnimationFactory.className = "AllBinaryFlickerAndroidImageRotationAnimationFactory"
-
-function AllBinaryFlickerAndroidImageRotationAnimationFactory:_init_fields()
-    self.image = NullImage.NULL_IMAGE
-    self.angleIncrement = nil
-    self.animationBehaviorFactory = nil
-end
-
-
-function AllBinaryFlickerAndroidImageRotationAnimationFactory.new(image, width, height, angleIncrement, animationBehaviorFactory)
-    local self = setmetatable({}, AllBinaryFlickerAndroidImageRotationAnimationFactory)
-    self:_init_fields()
-        self:setImage(image)
-        self.angleIncrement = angleIncrement
-        self.animationBehaviorFactory = animationBehaviorFactory
-    return self
-end
-
-
--- throws Exception
-function AllBinaryFlickerAndroidImageRotationAnimationFactory:getInstance(instanceId)
-        local image = ImageCopyUtil.getInstance():createImage(self:getImage())
-        return AllBinaryFlickerAndroidImageRotationAnimation.new(self:getImage(), image, AngleInfo.getInstance(self.angleIncrement), AngleFactory.getInstance().TOTAL_ANGLE, self.animationBehaviorFactory:getOrCreateInstance())
-end
-
-
-function AllBinaryFlickerAndroidImageRotationAnimationFactory:getAngleIncrement()
-        return self.angleIncrement
-end
-
-
-function AllBinaryFlickerAndroidImageRotationAnimationFactory:setImage(image)
-        self.image = image
-end
+(define (AllBinaryFlickerAndroidImageRotationAnimationFactory.jinit_5 this _image _width _height _angleIncrement _animationBehaviorFactory)
+    (set-field! f_image this (NullImage.jstatic_NULL_IMAGE))
+    
+    
+    (let ()
+      (let/ec jreturn
+        (JR.send this jm_setImage_1 _image)
+        (JR.set-field! f_angleIncrement this _angleIncrement)
+        (JR.set-field! f_animationBehaviorFactory this _animationBehaviorFactory))))
+(define (AllBinaryFlickerAndroidImageRotationAnimationFactory.jnew_5 _image _width _height _angleIncrement _animationBehaviorFactory)
+  (define this (new AllBinaryFlickerAndroidImageRotationAnimationFactory% [jclass "AllBinaryFlickerAndroidImageRotationAnimationFactory"]))
+  (AllBinaryFlickerAndroidImageRotationAnimationFactory.jinit_5 this _image _width _height _angleIncrement _animationBehaviorFactory)
+  this)
 
 
-function AllBinaryFlickerAndroidImageRotationAnimationFactory:getImage()
-        return self.image
-end
-
-
-function AllBinaryFlickerAndroidImageRotationAnimationFactory:setInitialScale(scaleProperties)
-end
-
-return AllBinaryFlickerAndroidImageRotationAnimationFactory
 

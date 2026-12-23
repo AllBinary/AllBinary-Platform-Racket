@@ -22,9 +22,11 @@
 (define TechEventListenerInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.rts.technology.event.TechEventListenerInterface")
     (define/public (jm_onTechEvent_1 _event)
       (raise (JR.newException "AbstractMethodError" "onTechEvent")))))
 (define (TechEventListenerInterface.jclassValue) TechEventListenerInterface%)
+(JR.registerType "TechEventListenerInterface" TechEventListenerInterface%)
 
 (define (TechEventListenerInterface.jinit_0 this)
   (void))

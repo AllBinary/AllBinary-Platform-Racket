@@ -24,8 +24,10 @@
 
 (define LayerUtil%
   (class JObject%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.layer.LayerUtil")))
 (define (LayerUtil.jclassValue) LayerUtil%)
+(JR.registerType "LayerUtil" LayerUtil%)
 
 (define LayerUtil.jcell_HASHTABLE 'jnone)
 (define (LayerUtil.jstatic_HASHTABLE)
@@ -46,18 +48,18 @@
         (set! _commonSeps (CommonSeps.jm_getInstance_0))
         (set! _positionStrings (PositionStrings.jm_getInstance_0))
         (set! _stringBuffer (StringMaker.jnew_0))
-        (send _stringBuffer jm_append_1 (LayerUtil.jstatic_HASHTABLE))
-        (send _stringBuffer jm_append_1 (send (StringUtil.jm_getInstance_0) jm_toString_1 _hashtable))
-        (send _stringBuffer jm_append_1 (get-field f_SPACE _commonSeps))
-        (send _stringBuffer jm_append_1 (get-field f_X_LABEL _positionStrings))
-        (send _stringBuffer jm_appendint_1 _x)
-        (send _stringBuffer jm_append_1 (get-field f_SPACE _commonSeps))
-        (send _stringBuffer jm_append_1 (get-field f_Y_LABEL _positionStrings))
-        (send _stringBuffer jm_appendint_1 _y)
-        (send _stringBuffer jm_append_1 (get-field f_SPACE _commonSeps))
-        (send _stringBuffer jm_append_1 (get-field f_Z_LABEL _positionStrings))
-        (send _stringBuffer jm_appendint_1 _z)
-        (jreturn (send _stringBuffer jm_toString_0)))))
+        (JR.send _stringBuffer jm_append_1 (LayerUtil.jstatic_HASHTABLE))
+        (JR.send _stringBuffer jm_append_1 (JR.send (StringUtil.jm_getInstance_0) jm_toString_1 _hashtable))
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_SPACE _commonSeps))
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_X_LABEL _positionStrings))
+        (JR.send _stringBuffer jm_appendint_1 _x)
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_SPACE _commonSeps))
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_Y_LABEL _positionStrings))
+        (JR.send _stringBuffer jm_appendint_1 _y)
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_SPACE _commonSeps))
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_Z_LABEL _positionStrings))
+        (JR.send _stringBuffer jm_appendint_1 _z)
+        (jreturn (JR.send _stringBuffer jm_toString_0)))))
 
 
 

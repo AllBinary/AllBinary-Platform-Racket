@@ -25,6 +25,7 @@
 (define RaceTrackGeographicMapCellTypeFactory%
   (class GeographicMapCellTypeFactory%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.graphics.geography.map.racetrack.RaceTrackGeographicMapCellTypeFactory")
     (field [f_EMPTY_CELL_TYPE JR.null])
     (field [f_EASY_CELL_TYPE JR.null])
     (field [f_BOTTOM_LEFT_TURN_ROAD_CELL_TYPE JR.null])
@@ -39,23 +40,24 @@
     (define/override (jm_getStartType_0)
     (let ()
       (let/ec jreturn
-        (jreturn (send (get-field f_START_LINE_ROAD_CELL_TYPE this) jm_getType_0)))))
+        (jreturn (JR.send (JR.get-field f_START_LINE_ROAD_CELL_TYPE this) jm_getType_0)))))
     (define/override (jm_getEndType_0)
     (let ()
       (let/ec jreturn
-        (jreturn (send (get-field f_FINISH_LINE_ROAD_CELL_TYPE this) jm_getType_0)))))
+        (jreturn (JR.send (JR.get-field f_FINISH_LINE_ROAD_CELL_TYPE this) jm_getType_0)))))
     (define/override (jm_getEmptyType_0)
     (let ()
       (let/ec jreturn
-        (jreturn (send (get-field f_EMPTY_CELL_TYPE this) jm_getType_0)))))
+        (jreturn (JR.send (JR.get-field f_EMPTY_CELL_TYPE this) jm_getType_0)))))
     (define/override (jm_isPath_1 _cellType)
     (let ()
       (let/ec jreturn
-        (when (and (not (eq? _cellType (get-field f_EMPTY_CELL_TYPE this))) (not (eq? _cellType (get-field f_EASY_CELL_TYPE this))))
+        (when (and (not (eq? _cellType (JR.get-field f_EMPTY_CELL_TYPE this))) (not (eq? _cellType (JR.get-field f_EASY_CELL_TYPE this))))
             (begin
             (jreturn #t)))
         (jreturn #f))))))
 (define (RaceTrackGeographicMapCellTypeFactory.jclassValue) RaceTrackGeographicMapCellTypeFactory%)
+(JR.registerType "RaceTrackGeographicMapCellTypeFactory" RaceTrackGeographicMapCellTypeFactory%)
 
 (JR.registerClass! RaceTrackGeographicMapCellTypeFactory% GeographicMapCellTypeFactory% #f)
 
@@ -70,7 +72,7 @@
 (define (RaceTrackGeographicMapCellTypeFactory.jinit_0 this)
   (GeographicMapCellTypeFactory.jinit_0 this)
     (set-field! f_EMPTY_CELL_TYPE this (GeographicMapCellType.jnew_2 0 (JR.i32 (- 1))))
-    (set-field! f_EASY_CELL_TYPE this (get-field f_EMPTY_CELL_TYPE this))
+    (set-field! f_EASY_CELL_TYPE this (JR.get-field f_EMPTY_CELL_TYPE this))
     
     
     
@@ -83,14 +85,14 @@
     (let ([_raceTrackGeographicMapCellTypes JR.null])
       (let/ec jreturn
         (set! _raceTrackGeographicMapCellTypes (RaceTrackGeographicMapCellTypes.jm_getInstance_0))
-        (set-field! f_BOTTOM_LEFT_TURN_ROAD_CELL_TYPE this (get-field f_BOTTOM_LEFT_TURN_ROAD_CELL_TYPE _raceTrackGeographicMapCellTypes))
-        (set-field! f_BOTTOM_RIGHT_TURN_ROAD_CELL_TYPE this (get-field f_BOTTOM_RIGHT_TURN_ROAD_CELL_TYPE _raceTrackGeographicMapCellTypes))
-        (set-field! f_TOP_LEFT_TURN_ROAD_CELL_TYPE this (get-field f_TOP_LEFT_TURN_ROAD_CELL_TYPE _raceTrackGeographicMapCellTypes))
-        (set-field! f_TOP_RIGHT_TURN_ROAD_CELL_TYPE this (get-field f_TOP_RIGHT_TURN_ROAD_CELL_TYPE _raceTrackGeographicMapCellTypes))
-        (set-field! f_HORIZONTAL_STRAIGHT_ROAD_CELL_TYPE this (get-field f_HORIZONTAL_STRAIGHT_ROAD_CELL_TYPE _raceTrackGeographicMapCellTypes))
-        (set-field! f_VERTICAL_STRAIGHT_ROAD_CELL_TYPE this (get-field f_VERTICAL_STRAIGHT_ROAD_CELL_TYPE _raceTrackGeographicMapCellTypes))
-        (set-field! f_START_LINE_ROAD_CELL_TYPE this (get-field f_START_LINE_ROAD_CELL_TYPE _raceTrackGeographicMapCellTypes))
-        (set-field! f_DEFAULT_FINISH_LINE_ROAD_CELL_TYPE this (get-field f_DEFAULT_FINISH_LINE_ROAD_CELL_TYPE _raceTrackGeographicMapCellTypes)))))
+        (JR.set-field! f_BOTTOM_LEFT_TURN_ROAD_CELL_TYPE this (JR.get-field f_BOTTOM_LEFT_TURN_ROAD_CELL_TYPE _raceTrackGeographicMapCellTypes))
+        (JR.set-field! f_BOTTOM_RIGHT_TURN_ROAD_CELL_TYPE this (JR.get-field f_BOTTOM_RIGHT_TURN_ROAD_CELL_TYPE _raceTrackGeographicMapCellTypes))
+        (JR.set-field! f_TOP_LEFT_TURN_ROAD_CELL_TYPE this (JR.get-field f_TOP_LEFT_TURN_ROAD_CELL_TYPE _raceTrackGeographicMapCellTypes))
+        (JR.set-field! f_TOP_RIGHT_TURN_ROAD_CELL_TYPE this (JR.get-field f_TOP_RIGHT_TURN_ROAD_CELL_TYPE _raceTrackGeographicMapCellTypes))
+        (JR.set-field! f_HORIZONTAL_STRAIGHT_ROAD_CELL_TYPE this (JR.get-field f_HORIZONTAL_STRAIGHT_ROAD_CELL_TYPE _raceTrackGeographicMapCellTypes))
+        (JR.set-field! f_VERTICAL_STRAIGHT_ROAD_CELL_TYPE this (JR.get-field f_VERTICAL_STRAIGHT_ROAD_CELL_TYPE _raceTrackGeographicMapCellTypes))
+        (JR.set-field! f_START_LINE_ROAD_CELL_TYPE this (JR.get-field f_START_LINE_ROAD_CELL_TYPE _raceTrackGeographicMapCellTypes))
+        (JR.set-field! f_DEFAULT_FINISH_LINE_ROAD_CELL_TYPE this (JR.get-field f_DEFAULT_FINISH_LINE_ROAD_CELL_TYPE _raceTrackGeographicMapCellTypes)))))
 (define (RaceTrackGeographicMapCellTypeFactory.jnew_0)
   (JR.clinitChain GeographicMapCellTypeFactory%)
   (define this (new RaceTrackGeographicMapCellTypeFactory% [jclass "RaceTrackGeographicMapCellTypeFactory"]))

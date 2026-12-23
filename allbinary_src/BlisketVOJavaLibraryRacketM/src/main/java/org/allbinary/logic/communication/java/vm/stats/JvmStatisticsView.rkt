@@ -1,55 +1,55 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.logic.communication.java.vm.stats
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.communication.java.vm.stats
 
--- local HashMap = require("java.util.HashMap")
-local DomNodeInterface = require("org.allbinary.data.tree.dom.DomNodeInterface")
-local ModDomHelper = require("org.allbinary.data.tree.dom.ModDomHelper")
-local Document = require("org.w3c.dom.Document")
-local Node = require("org.w3c.dom.Node")
-local JvmStatisticsMapping = require("org.allbinary.logic.communication.java.vm.stats.JvmStatisticsMapping")
+(require racket/class racket/lazy-require
+  "../../../../../../../allbinary_java.rkt"
+  "../../../../../../../java/util/HashMap.rkt"
+  "../../../../../../../org/allbinary/data/tree/dom/DomNodeInterface.rkt"
+  "./JvmStatisticsMapping.rkt")
+(lazy-require ["../../../../../../../org/allbinary/data/tree/dom/ModDomHelper.rkt" (ModDomHelper.jm_createNameValueNodes_3)])
+(lazy-require ["./JvmStatisticsData.rkt" (JvmStatisticsData.jstatic_NAME)])
+(provide (all-defined-out))
+(provide (all-from-out "./JvmStatisticsMapping.rkt"))
+(provide (all-from-out "../../../../../../../org/allbinary/data/tree/dom/DomNodeInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define JvmStatisticsView%
+  (class JvmStatisticsMapping%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.communication.java.vm.stats.JvmStatisticsView")
+    (define/public (jm_toXmlNode_1 _document)
+    (let ([_hashMap JR.null][_node JR.null])
+      (let/ec jreturn
+        (set! _hashMap (JR.send this jm_toHashMap_0))
+        (set! _node (ModDomHelper.jm_createNameValueNodes_3 _document (JvmStatisticsData.jstatic_NAME) _hashMap))
+        (jreturn _node))))))
+(define (JvmStatisticsView.jclassValue) JvmStatisticsView%)
+(JR.registerType "JvmStatisticsView" JvmStatisticsView%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! JvmStatisticsView% JvmStatisticsMapping% #f)
 
-local JvmStatisticsView = {}
-JvmStatisticsView.__index = JvmStatisticsView
-JvmStatisticsView.className = "JvmStatisticsView"
-setmetatable(JvmStatisticsView, {__index = JvmStatisticsMapping})
-
-
-function JvmStatisticsView.new()
-    local self = setmetatable(JvmStatisticsMapping.new(), JvmStatisticsView)
-        -- super(...) made self above
-    return self
-end
+(define (JvmStatisticsView.jinit_0 this)
+  (JvmStatisticsMapping.jinit_0 this)
+    (let ()
+      (let/ec jreturn
+        (void))))
+(define (JvmStatisticsView.jnew_0)
+  (JR.clinitChain JvmStatisticsMapping%)
+  (define this (new JvmStatisticsView% [jclass "JvmStatisticsView"]))
+  (JvmStatisticsView.jinit_0 this)
+  this)
 
 
--- throws Exception
-function JvmStatisticsView:toXmlNode(document)
-        local hashMap = self:toHashMap()
-        local node = ModDomHelper.createNameValueNodes(document, JvmStatisticsData.NAME, hashMap)
-        return node
-end
-
-return JvmStatisticsView
 

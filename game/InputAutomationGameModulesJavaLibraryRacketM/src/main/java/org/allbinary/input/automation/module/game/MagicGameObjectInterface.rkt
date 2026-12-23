@@ -1,36 +1,38 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.input.automation.module.game
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.input.automation.module.game
 
-local MeteredGameObjectInterface = require("org.allbinary.input.automation.module.game.MeteredGameObjectInterface")
+(require racket/class racket/lazy-require
+  "../../../../../../allbinary_java.rkt"
+  "./MeteredGameObjectInterface.rkt")
+(provide (all-defined-out))
+(provide (all-from-out "./MeteredGameObjectInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define MagicGameObjectInterface%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.input.automation.module.game.MagicGameObjectInterface")))
+(define (MagicGameObjectInterface.jclassValue) MagicGameObjectInterface%)
+(JR.registerType "MagicGameObjectInterface" MagicGameObjectInterface%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define (MagicGameObjectInterface.jinit_0 this)
+  (void))
+(define (MagicGameObjectInterface.jnew_0)
+  (define this (new MagicGameObjectInterface% [jclass "MagicGameObjectInterface"]))
+  (MagicGameObjectInterface.jinit_0 this)
+  this)
 
--- Java interface
-local MagicGameObjectInterface = {}
-MagicGameObjectInterface.__index = MagicGameObjectInterface
-MagicGameObjectInterface.className = "MagicGameObjectInterface"
-setmetatable(MagicGameObjectInterface, {__index = MeteredGameObjectInterface})
 
-return MagicGameObjectInterface
 

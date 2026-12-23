@@ -22,8 +22,10 @@
 
 (define RaceTrackGameFeature%
   (class GameFeature%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.graphics.geography.map.racetrack.RaceTrackGameFeature")))
 (define (RaceTrackGameFeature.jclassValue) RaceTrackGameFeature%)
+(JR.registerType "RaceTrackGameFeature" RaceTrackGameFeature%)
 
 (JR.registerClass! RaceTrackGameFeature% GameFeature% #f)
 

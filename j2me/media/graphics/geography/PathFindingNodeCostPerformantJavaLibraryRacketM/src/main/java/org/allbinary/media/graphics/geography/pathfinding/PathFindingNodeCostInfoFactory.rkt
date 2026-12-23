@@ -23,18 +23,20 @@
 (define PathFindingNodeCostInfoFactory%
   (class PathFindingNodeCostInfoFactoryBase%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.graphics.geography.pathfinding.PathFindingNodeCostInfoFactory")
     (define/override (jm_create_5 _geographicMapInterface _goingToGeographicMapCellPosition _geographicMapCellPosition _costFromStart _costToEnd)
     (let ()
       (let/ec jreturn (void))))
     (define/override (jm_getTotalCost_3 _geographicMapInterface _comingFromGeographicMapCellPosition _geographicMapCellPosition)
     (let ([_geographicMapCellType JR.null][_geographicMapCellType2 JR.null][_raceTrackGeographicMapCellType JR.null][_raceTrackGeographicMapCellType2 JR.null])
       (let/ec jreturn
-        (set! _geographicMapCellType (send _geographicMapInterface jm_getCellTypeAt_1 _comingFromGeographicMapCellPosition))
-        (set! _geographicMapCellType2 (send _geographicMapInterface jm_getCellTypeAt_1 _geographicMapCellPosition))
+        (set! _geographicMapCellType (JR.send _geographicMapInterface jm_getCellTypeAt_1 _comingFromGeographicMapCellPosition))
+        (set! _geographicMapCellType2 (JR.send _geographicMapInterface jm_getCellTypeAt_1 _geographicMapCellPosition))
         (set! _raceTrackGeographicMapCellType _geographicMapCellType)
         (set! _raceTrackGeographicMapCellType2 _geographicMapCellType2)
-        (jreturn (JR.i64 (+ (send _raceTrackGeographicMapCellType jm_getTravelCost_0) (send _raceTrackGeographicMapCellType2 jm_getTravelCost_0)))))))))
+        (jreturn (JR.i64 (+ (JR.castIntegral 'LONG (JR.send _raceTrackGeographicMapCellType jm_getTravelCost_0)) (JR.send _raceTrackGeographicMapCellType2 jm_getTravelCost_0)))))))))
 (define (PathFindingNodeCostInfoFactory.jclassValue) PathFindingNodeCostInfoFactory%)
+(JR.registerType "PathFindingNodeCostInfoFactory" PathFindingNodeCostInfoFactory%)
 
 (JR.registerClass! PathFindingNodeCostInfoFactory% PathFindingNodeCostInfoFactoryBase% #f)
 

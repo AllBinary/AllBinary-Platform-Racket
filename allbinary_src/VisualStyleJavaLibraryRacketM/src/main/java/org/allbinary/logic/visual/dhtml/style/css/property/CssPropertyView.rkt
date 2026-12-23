@@ -1,76 +1,72 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.logic.visual.dhtml.style.css.property
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.visual.dhtml.style.css.property
 
-local DomNodeInterface = require("org.allbinary.data.tree.dom.DomNodeInterface")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
-local Document = require("org.w3c.dom.Document")
-local Node = require("org.w3c.dom.Node")
+(require racket/class racket/lazy-require
+  "../../../../../../../../allbinary_java.rkt"
+  "../../../../../../../../org/allbinary/data/tree/dom/DomNodeInterface.rkt")
+(lazy-require ["../../../../../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
+(lazy-require ["./CssProperty.rkt" (CssProperty.jnew_1)])
+(provide (all-defined-out))
+(provide (all-from-out "../../../../../../../../org/allbinary/data/tree/dom/DomNodeInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define CssPropertyView%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.visual.dhtml.style.css.property.CssPropertyView")
+    (field [f_commonStrings JR.null])
+    (field [f_cssProperty JR.null])
+    (define/public (jm_getProperty_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_cssProperty this)))))
+    (define/public (jm_toXmlNode_1 _document)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.send (JR.get-field f_cssProperty this) jm_toXmlNode_1 _document)))))))
+(define (CssPropertyView.jclassValue) CssPropertyView%)
+(JR.registerType "CssPropertyView" CssPropertyView%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define (CssPropertyView.jinit_1 this jp1)
+      (cond
+        [(and (or (JR.null? jp1) (string? jp1)))
+         ((lambda (_name)
+    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_cssProperty this (CssProperty.jnew_1 _name))))) jp1)]
+        [(and (JR.namedInstance? jp1 "Node"))
+         ((lambda (_node)
+    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_cssProperty this (CssProperty.jnew_1 _node))))) jp1)]
+        [else
+         ((lambda (_cssProperty)
+    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_cssProperty this _cssProperty)))) jp1)]))
 
-local CssPropertyView = {}
-CssPropertyView.__index = CssPropertyView
-CssPropertyView.className = "CssPropertyView"
-
-function CssPropertyView:_init_fields()
-    self.commonStrings = CommonStrings.getInstance()
-    self.cssProperty = nil
-end
-
-function CssPropertyView.new(...)
-    local count = select("#", ...)
-    if count == 1 then return CssPropertyView._new1(...)
-    elseif count == 1 then return CssPropertyView._new1(...)
-    end
-end
-
-
-function CssPropertyView._new1(name)
-    local self = setmetatable({}, CssPropertyView)
-    self:_init_fields()
-        self.cssProperty = CssProperty.new(name)
-    return self
-end
-
-
-function CssPropertyView._new1(node)
-    local self = setmetatable({}, CssPropertyView)
-    self:_init_fields()
-        self.cssProperty = CssProperty.new(node)
-    return self
-end
-
-
-function CssPropertyView:getProperty()
-        return self.cssProperty
-end
+(define (CssPropertyView.jnew_1 jp1)
+  (define this (new CssPropertyView% [jclass "CssPropertyView"]))
+  (CssPropertyView.jinit_1 this jp1)
+  this)
 
 
--- throws Exception
-function CssPropertyView:toXmlNode(document)
-        return self.cssProperty:toXmlNode(document)
-end
-
-return CssPropertyView
 

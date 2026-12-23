@@ -1,53 +1,56 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.logic.communication.log
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.communication.log
 
-local NullUtil = require("org.allbinary.logic.NullUtil")
-local StringUtil = require("org.allbinary.logic.string.StringUtil")
+(require racket/class racket/lazy-require
+  "../../../../../allbinary_java.rkt")
+(lazy-require ["../../../../../org/allbinary/logic/NullUtil.rkt" (NullUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/logic/string/StringUtil.rkt" (StringUtil.jm_getInstance_0)])
+(lazy-require ["./Log.rkt" (Log.jnew_4)])
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+;ActualPlatform
+(define LogFactory%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.communication.log.LogFactory")))
+(define (LogFactory.jclassValue) LogFactory%)
+(JR.registerType "LogFactory" LogFactory%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define LogFactory.jcell_LOG 'jnone)
+(define (LogFactory.jstatic_LOG)
+  (when (eq? LogFactory.jcell_LOG 'jnone) (set! LogFactory.jcell_LOG (Log.jnew_4 (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)) (JR.get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0)) (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)) (JR.get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0)))))
+  LogFactory.jcell_LOG)
+(define (LogFactory.jsetstatic_LOG value) (set! LogFactory.jcell_LOG value))
 
---ActualPlatform
-local LogFactory = {}
-LogFactory.__index = LogFactory
-LogFactory.className = "LogFactory"
+(define (LogFactory.jinit_0 this)
+  (void))
+(define (LogFactory.jnew_0)
+  (define this (new LogFactory% [jclass "LogFactory"]))
+  (LogFactory.jinit_0 this)
+  this)
 
-function LogFactory.new()
-    local self = setmetatable({}, LogFactory)
-    return self
-end
+(define (LogFactory.jm_getInstance_4 _specialMessage _anyType _functionName _exception)
+    (let ()
+      (let/ec jreturn
+        (jreturn (Log.jnew_4 _specialMessage _anyType _functionName _exception)))))
+
+(define (LogFactory.jm_getInstanceF_3 _specialMessage _anyType _functionName)
+    (let ()
+      (let/ec jreturn
+        (jreturn (LogFactory.jstatic_LOG)))))
 
 
-function LogFactory.getInstance(specialMessage, anyType, functionName, exception)
-        return Log.new(specialMessage, anyType, functionName, exception)
-end
-
-
-function LogFactory.getInstanceF(specialMessage, anyType, functionName)
-        return LogFactory.LOG
-end
-
-LogFactory.LOG = Log.new(StringUtil.getInstance().EMPTY_STRING, NullUtil.getInstance().NULL_OBJECT, StringUtil.getInstance().EMPTY_STRING, NullUtil.getInstance().NULL_OBJECT)
-
-return LogFactory
 

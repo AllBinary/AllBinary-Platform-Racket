@@ -1,34 +1,28 @@
--- Generated Code Do Not Modify
--- package org.allbinary.logic.control.crypt.file
+#lang racket/base
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.control.crypt.file
 
-local AbPath = require("org.allbinary.logic.io.path.AbPath")
-local Document = require("org.w3c.dom.Document")
+(require racket/class racket/lazy-require
+  "../../../../../../allbinary_java.rkt")
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define CryptFileWriter%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.control.crypt.file.CryptFileWriter")
+    (define/public (jm_write_2 _fileAbPath _document)
+    (let ()
+      (let/ec jreturn (void))))))
+(define (CryptFileWriter.jclassValue) CryptFileWriter%)
+(JR.registerType "CryptFileWriter" CryptFileWriter%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local CryptFileWriter = {}
-CryptFileWriter.__index = CryptFileWriter
-CryptFileWriter.className = "CryptFileWriter"
-
-
-function CryptFileWriter.new(decryptedExtension, encryptedExtension)
-    local self = setmetatable({}, CryptFileWriter)
-    return self
-end
+(define (CryptFileWriter.jinit_2 this _decryptedExtension _encryptedExtension)
+    (let ()
+      (let/ec jreturn (void))))
+(define (CryptFileWriter.jnew_2 _decryptedExtension _encryptedExtension)
+  (define this (new CryptFileWriter% [jclass "CryptFileWriter"]))
+  (CryptFileWriter.jinit_2 this _decryptedExtension _encryptedExtension)
+  this)
 
 
--- throws Exception
-function CryptFileWriter:write(fileAbPath, document)
-end
-
-return CryptFileWriter
 

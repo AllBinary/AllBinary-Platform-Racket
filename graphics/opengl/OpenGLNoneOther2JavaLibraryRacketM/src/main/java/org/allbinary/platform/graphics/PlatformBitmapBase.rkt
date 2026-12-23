@@ -23,6 +23,7 @@
 (define PlatformBitmapBase%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.platform.graphics.PlatformBitmapBase")
     (field [f_alpha 0])
     (field [f_basicColor JR.null])
     (define/public (jm_getWidth_0)
@@ -38,6 +39,7 @@
       (let/ec jreturn
         (jreturn (NullImage.jstatic_NULL_IMAGE)))))))
 (define (PlatformBitmapBase.jclassValue) PlatformBitmapBase%)
+(JR.registerType "PlatformBitmapBase" PlatformBitmapBase%)
 
 (define PlatformBitmapBase.jcell_NULL_PLATFORM_BITMAP_BASE 'jnone)
 (define (PlatformBitmapBase.jstatic_NULL_PLATFORM_BITMAP_BASE)
@@ -47,7 +49,7 @@
 
 (define (PlatformBitmapBase.jinit_0 this)
     (set-field! f_alpha this 255)
-    (set-field! f_basicColor this (get-field f_NULL_COLOR (BasicColorFactory.jm_getInstance_0)))
+    (set-field! f_basicColor this (JR.get-field f_NULL_COLOR (BasicColorFactory.jm_getInstance_0)))
   (void))
 (define (PlatformBitmapBase.jnew_0)
   (define this (new PlatformBitmapBase% [jclass "PlatformBitmapBase"]))

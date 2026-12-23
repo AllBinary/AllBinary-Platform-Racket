@@ -1,58 +1,54 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.business.user.commerce.money.payment
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.business.user.commerce.money.payment
 
--- local ServletRequest = require("javax.servlet.ServletRequest")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
+(require racket/class racket/lazy-require
+  "../../../../../../../allbinary_java.rkt")
+(lazy-require ["../../../../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
+(lazy-require ["../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.rkt" (LogConfigTypeFactory.jm_getInstance_0)])
+(lazy-require ["../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.rkt" (LogConfigTypes.jstatic_LOGGING)])
+(lazy-require ["./Payment.rkt" (Payment.jnew_1)])
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define PaymentFactory%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.business.user.commerce.money.payment.PaymentFactory")))
+(define (PaymentFactory.jclassValue) PaymentFactory%)
+(JR.registerType "PaymentFactory" PaymentFactory%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define (PaymentFactory.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
+(define (PaymentFactory.jnew_0)
+  (define this (new PaymentFactory% [jclass "PaymentFactory"]))
+  (PaymentFactory.jinit_0 this)
+  this)
 
-local PaymentFactory = {}
-PaymentFactory.__index = PaymentFactory
-PaymentFactory.className = "PaymentFactory"
+(define (PaymentFactory.jm_getInstance_1 _request)
+    (let ([_logUtil JR.null][_commonStrings JR.null])
+      (let/ec jreturn
+        (set! _logUtil (LogUtil.jm_getInstance_0))
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (set! _commonStrings (CommonStrings.jm_getInstance_0))
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_FACTORYERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send _logUtil jm_put_4 (JR.get-field f_EXCEPTION _commonStrings) "PaymentFactory" (JR.get-field f_GET_INSTANCE _commonStrings) _e)))
+            (jreturn JR.null)))])
+            (jreturn (Payment.jnew_1 _request))))))
 
 
-function PaymentFactory.new()
-    local self = setmetatable({}, PaymentFactory)
-    return self
-end
-
-
-function PaymentFactory.getInstance(request)
-        local logUtil = LogUtil.getInstance()
-        local try_ok, try_error = pcall(function()
-            return Payment.new(request)
-        end)
-        if not try_ok then
-            local e = try_error
-            local commonStrings = CommonStrings.getInstance()
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().FACTORYERROR) then
-                logUtil:put(commonStrings.EXCEPTION, "PaymentFactory", commonStrings.GET_INSTANCE, e)
-            end
-            return nil
-        end
-end
-
-return PaymentFactory
 

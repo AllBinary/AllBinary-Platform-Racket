@@ -1,41 +1,41 @@
--- Generated Code Do Not Modify
--- package org.allbinary.graphics.opengles
+#lang racket/base
+;; Generated Code Do Not Modify
+;; package org.allbinary.graphics.opengles
 
--- local GL10 = require("javax.microedition.khronos.opengles.GL10")
-local ObjectThreedOpenGLProcessor = require("org.allbinary.graphics.threed.min3d.renderer.processor.ObjectThreedOpenGLProcessor")
+(require racket/class racket/lazy-require
+  "../../../../allbinary_java.rkt"
+  "../../../../org/allbinary/graphics/threed/min3d/renderer/processor/ObjectThreedOpenGLProcessor.rkt")
+(provide (all-defined-out))
+(provide (all-from-out "../../../../org/allbinary/graphics/threed/min3d/renderer/processor/ObjectThreedOpenGLProcessor.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define EnableFacesShaderOpenGLProcessor%
+  (class ObjectThreedOpenGLProcessor%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.opengles.EnableFacesShaderOpenGLProcessor")
+    (define/override (jm_process_2 _gl _anyType)
+    (let ()
+      (let/ec jreturn (void))))))
+(define (EnableFacesShaderOpenGLProcessor.jclassValue) EnableFacesShaderOpenGLProcessor%)
+(JR.registerType "EnableFacesShaderOpenGLProcessor" EnableFacesShaderOpenGLProcessor%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define EnableFacesShaderOpenGLProcessor.jcell_instance 'jnone)
+(define (EnableFacesShaderOpenGLProcessor.jstatic_instance)
+  (when (eq? EnableFacesShaderOpenGLProcessor.jcell_instance 'jnone) (set! EnableFacesShaderOpenGLProcessor.jcell_instance (EnableFacesShaderOpenGLProcessor.jnew_0)))
+  EnableFacesShaderOpenGLProcessor.jcell_instance)
+(define (EnableFacesShaderOpenGLProcessor.jsetstatic_instance value) (set! EnableFacesShaderOpenGLProcessor.jcell_instance value))
 
-local EnableFacesShaderOpenGLProcessor = {}
-EnableFacesShaderOpenGLProcessor.__index = EnableFacesShaderOpenGLProcessor
-EnableFacesShaderOpenGLProcessor.className = "EnableFacesShaderOpenGLProcessor"
-setmetatable(EnableFacesShaderOpenGLProcessor, {__index = ObjectThreedOpenGLProcessor})
+(define (EnableFacesShaderOpenGLProcessor.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
+(define (EnableFacesShaderOpenGLProcessor.jnew_0)
+  (define this (new EnableFacesShaderOpenGLProcessor% [jclass "EnableFacesShaderOpenGLProcessor"]))
+  (EnableFacesShaderOpenGLProcessor.jinit_0 this)
+  this)
 
-
-function EnableFacesShaderOpenGLProcessor.getInstance()
-        return EnableFacesShaderOpenGLProcessor.instance
-end
-
-
-function EnableFacesShaderOpenGLProcessor.new()
-    local self = setmetatable(ObjectThreedOpenGLProcessor.new(), EnableFacesShaderOpenGLProcessor)
-    return self
-end
+(define (EnableFacesShaderOpenGLProcessor.jm_getInstance_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (EnableFacesShaderOpenGLProcessor.jstatic_instance)))))
 
 
-function EnableFacesShaderOpenGLProcessor:process(gl, anyType)
-end
-
-EnableFacesShaderOpenGLProcessor.instance = EnableFacesShaderOpenGLProcessor.new()
-
-return EnableFacesShaderOpenGLProcessor
 

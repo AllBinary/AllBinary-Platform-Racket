@@ -22,8 +22,10 @@
 
 (define SelectRTSLayerVisitor%
   (class Visitor%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.input.SelectRTSLayerVisitor")))
 (define (SelectRTSLayerVisitor.jclassValue) SelectRTSLayerVisitor%)
+(JR.registerType "SelectRTSLayerVisitor" SelectRTSLayerVisitor%)
 
 (JR.registerClass! SelectRTSLayerVisitor% Visitor% #f)
 

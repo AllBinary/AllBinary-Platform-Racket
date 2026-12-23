@@ -21,6 +21,7 @@
 (define TrueTypeFontUtilBase%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.emulator.device.TrueTypeFontUtilBase")
     (define/public (jm_getAsTextureSize_1 _textureSize)
     (let ()
       (let/ec jreturn
@@ -30,6 +31,7 @@
       (let/ec jreturn
         (jreturn (JR.i32 (- 1))))))))
 (define (TrueTypeFontUtilBase.jclassValue) TrueTypeFontUtilBase%)
+(JR.registerType "TrueTypeFontUtilBase" TrueTypeFontUtilBase%)
 
 (define (TrueTypeFontUtilBase.jinit_1 this _scale)
     (let ()

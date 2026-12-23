@@ -21,9 +21,11 @@
 (define VehiclePropertiesCompositeInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.layer.VehiclePropertiesCompositeInterface")
     (define/public (jm_getVehicleProperties_0)
       (raise (JR.newException "AbstractMethodError" "getVehicleProperties")))))
 (define (VehiclePropertiesCompositeInterface.jclassValue) VehiclePropertiesCompositeInterface%)
+(JR.registerType "VehiclePropertiesCompositeInterface" VehiclePropertiesCompositeInterface%)
 
 (define (VehiclePropertiesCompositeInterface.jinit_0 this)
   (void))

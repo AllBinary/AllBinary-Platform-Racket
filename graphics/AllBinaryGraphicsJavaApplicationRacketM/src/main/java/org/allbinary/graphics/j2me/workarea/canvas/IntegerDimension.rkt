@@ -1,67 +1,59 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.graphics.j2me.workarea.canvas
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.graphics.j2me.workarea.canvas
+
+(require racket/class racket/lazy-require
+  "../../../../../../allbinary_java.rkt")
+(provide (all-defined-out))
+
+(define IntegerDimension%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.j2me.workarea.canvas.IntegerDimension")
+    (field [f_width 0])
+    (field [f_height 0])
+    (define/public (jm_getWidth_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_width this)))))
+    (define/public (jm_setWidth_1 _width)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_width this _width))))
+    (define/public (jm_getHeight_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_height this)))))
+    (define/public (jm_setHeight_1 _height)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_height this _height))))))
+(define (IntegerDimension.jclassValue) IntegerDimension%)
+(JR.registerType "IntegerDimension" IntegerDimension%)
+
+(define (IntegerDimension.jinit_2 this _width _height)
+    
+    
+    (let ()
+      (let/ec jreturn
+        (JR.send this jm_setWidth_1 _width)
+        (JR.send this jm_setHeight_1 _height))))
+(define (IntegerDimension.jnew_2 _width _height)
+  (define this (new IntegerDimension% [jclass "IntegerDimension"]))
+  (IntegerDimension.jinit_2 this _width _height)
+  this)
 
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
-
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local IntegerDimension = {}
-IntegerDimension.__index = IntegerDimension
-IntegerDimension.className = "IntegerDimension"
-
-function IntegerDimension:_init_fields()
-    self.width = 0
-    self.height = 0
-end
-
-
-function IntegerDimension.new(width, height)
-    local self = setmetatable({}, IntegerDimension)
-    self:_init_fields()
-        self:setWidth(width)
-        self:setHeight(height)
-    return self
-end
-
-
-function IntegerDimension:getWidth()
-        return self.width
-end
-
-
-function IntegerDimension:setWidth(width)
-        self.width = width
-end
-
-
-function IntegerDimension:getHeight()
-        return self.height
-end
-
-
-function IntegerDimension:setHeight(height)
-        self.height = height
-end
-
-return IntegerDimension
 

@@ -1,74 +1,53 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.data.tables.user.commerce.money.payment
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.data.tables.user.commerce.money.payment
 
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
-local PaymentInterface = require("org.allbinary.business.user.commerce.money.payment.PaymentInterface")
-local BasicDataTableInterface = require("org.allbinary.data.tables.BasicDataTableInterface")
+(require racket/class racket/lazy-require
+  "../../../../../../../../allbinary_java.rkt"
+  "../../../../../../../../org/allbinary/data/tables/BasicDataTableInterface.rkt"
+  "../../../../../../../../java/lang/Integer.rkt")
+(provide (all-defined-out))
+(provide (all-from-out "../../../../../../../../org/allbinary/data/tables/BasicDataTableInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define PaymentEntityInterface%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.data.tables.user.commerce.money.payment.PaymentEntityInterface")
+    (define/public (jm_getLastId_1 _userName)
+      (raise (JR.newException "AbstractMethodError" "getLastId")))
+    (define/public (jm_setDefault_2 _userName _index)
+      (raise (JR.newException "AbstractMethodError" "setDefault")))
+    (define/public (jm_getDefault_1 _userName)
+      (raise (JR.newException "AbstractMethodError" "getDefault")))
+    (define/public (jm_get_1 _userName)
+      (raise (JR.newException "AbstractMethodError" "get")))
+    (define/public (jm_add_2 _userName _paymentInterface)
+      (raise (JR.newException "AbstractMethodError" "add")))
+    (define/public (jm_remove_2 _userName _index)
+      (raise (JR.newException "AbstractMethodError" "remove")))
+    (define/public (jm_insert_1 _values)
+      (raise (JR.newException "AbstractMethodError" "insert")))))
+(define (PaymentEntityInterface.jclassValue) PaymentEntityInterface%)
+(JR.registerType "PaymentEntityInterface" PaymentEntityInterface%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
--- Java interface
-local PaymentEntityInterface = {}
-PaymentEntityInterface.__index = PaymentEntityInterface
-PaymentEntityInterface.className = "PaymentEntityInterface"
-setmetatable(PaymentEntityInterface, {__index = BasicDataTableInterface})
-
-
-function PaymentEntityInterface:getLastId(userName)
-    error("abstract method getLastId")
-end
-
-
-function PaymentEntityInterface:setDefault(userName, index)
-    error("abstract method setDefault")
-end
-
-
-function PaymentEntityInterface:getDefault(userName)
-    error("abstract method getDefault")
-end
-
-
-function PaymentEntityInterface:get(userName)
-    error("abstract method get")
-end
+(define (PaymentEntityInterface.jinit_0 this)
+  (void))
+(define (PaymentEntityInterface.jnew_0)
+  (define this (new PaymentEntityInterface% [jclass "PaymentEntityInterface"]))
+  (PaymentEntityInterface.jinit_0 this)
+  this)
 
 
-function PaymentEntityInterface:add(userName, paymentInterface)
-    error("abstract method add")
-end
-
-
-function PaymentEntityInterface:remove(userName, index)
-    error("abstract method remove")
-end
-
-
-function PaymentEntityInterface:insert(values)
-    error("abstract method insert")
-end
-
-return PaymentEntityInterface
 

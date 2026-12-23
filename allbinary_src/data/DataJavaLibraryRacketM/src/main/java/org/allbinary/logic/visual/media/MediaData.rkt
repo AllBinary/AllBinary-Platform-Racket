@@ -1,117 +1,100 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.logic.visual.media
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.visual.media
 
--- local HashMap = require("java.util.HashMap")
-local StdUtil = require("org.allbinary.logic.StdUtil")
+(require racket/class racket/lazy-require
+  "../../../../../allbinary_java.rkt"
+  "../../../../../java/util/HashMap.rkt")
+(lazy-require ["../../../../../org/allbinary/logic/StdUtil.rkt" (StdUtil.jm_getInstance_0)])
+(lazy-require ["./MediaTypeData.rkt" (MediaTypeData.jm_getInstance_0)])
+(lazy-require ["./MediaDataFactory.rkt" (MediaDataFactory.jm_getInstance_0)])
+(provide (all-defined-out))
 
--- Java library Throwable. tostring gives the message like Java getMessage.
-local function java_exception(className, message, cause)
-    if cause == nil and type(message) == "table" then
-        cause = message
-        message = tostring(message)
-    end
-    local exception = {className = className, message = message, cause = cause}
-    function exception:getMessage() return self.message end
-    function exception:getCause() return self.cause end
-    function exception:printStackTrace() print(debug.traceback(tostring(self))) end
-    return setmetatable(exception, {__tostring = function(self) if self.message ~= nil then return tostring(self.message) end return self.className end})
-end
+(define MediaData%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.visual.media.MediaData")
+    (field [f_name JR.null])
+    (field [f_type JR.null])
+    (field [f_extension JR.null])
+    (define/public (jm_getName_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_name this)))))
+    (define/public (jm_getType_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_type this)))))
+    (define/public (jm_getExtension_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_extension this)))))
+    (define/public (jm_isConvertableTo_1 _mediaData)
+    (let ()
+      (let/ec jreturn
+        (when (and (eq? this (JR.get-field f_GIF (MediaDataFactory.jm_getInstance_0))) (eq? _mediaData (JR.get-field f_JPG (MediaDataFactory.jm_getInstance_0))))
+            (begin
+            (jreturn #t)))
+        (jreturn #f))))
+    (define/override (jm_toString_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.send this jm_getName_0)))))))
+(define (MediaData.jclassValue) MediaData%)
+(JR.registerType "MediaData" MediaData%)
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define MediaData.jcell_hashMap 'jnone)
+(define (MediaData.jstatic_hashMap)
+  (when (eq? MediaData.jcell_hashMap 'jnone) (set! MediaData.jcell_hashMap (JR.send (StdUtil.jm_getInstance_0) jm_createHashMap_0)))
+  MediaData.jcell_hashMap)
+(define (MediaData.jsetstatic_hashMap value) (set! MediaData.jcell_hashMap value))
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define (MediaData.jinit_1 this _a_Name)
+    
+    
+    
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_name this _a_Name)
+        (JR.set-field! f_extension this (JR.concat "." (JR.get-field f_name this)))
+        (JR.set-field! f_type this (JR.get-field f_NOT_RESIZABLE_MEDIA (MediaTypeData.jm_getInstance_0)))
+        (JR.send (MediaData.jstatic_hashMap) jm_put_2 _a_Name this))))
+(define (MediaData.jnew_1 _a_Name)
+  (define this (new MediaData% [jclass "MediaData"]))
+  (MediaData.jinit_1 this _a_Name)
+  this)
 
-local MediaData = {}
-MediaData.__index = MediaData
-MediaData.className = "MediaData"
+(define (MediaData.jm_get_1 _a_Name)
+    (let ([_mediaData JR.null])
+      (let/ec jreturn
+        (set! _mediaData (JR.send (MediaData.jstatic_hashMap) jm_get_1 _a_Name))
+        (if (not (JR.null? _mediaData))
+            (begin
+            (jreturn _mediaData))
+            (begin
+            (raise (JR.newException "Exception" "No Such MediaData")))))))
 
-function MediaData:_init_fields()
-    self.name = nil
-    self.type = nil
-    self.extension = nil
-end
+(define (MediaData.jm_getDefault_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_JPG (MediaDataFactory.jm_getInstance_0))))))
 
-
-function MediaData.new(a_Name)
-    local self = setmetatable({}, MediaData)
-    self:_init_fields()
-        self.name = a_Name
-        self.extension = "." .. self.name
-        self.type = MediaTypeData.getInstance().NOT_RESIZABLE_MEDIA
-        MediaData.hashMap:put(a_Name, self)
-    return self
-end
-
-
-function MediaData:getName()
-        return self.name
-end
-
-
-function MediaData:getType()
-        return self.type
-end
-
-
-function MediaData:getExtension()
-        return self.extension
-end
-
-
-function MediaData:isConvertableTo(mediaData)
-        if self == MediaDataFactory.getInstance().GIF and mediaData == MediaDataFactory.getInstance().JPG then
-            return true
-        end
-        return false
-end
-
-
-function MediaData:toString()
-        return self:getName()
-end
-MediaData.__tostring = function(self) return self:toString() end
-
-
--- throws Exception
-function MediaData.get(a_Name)
-        local mediaData = MediaData.hashMap:get(a_Name)
-        if mediaData ~= nil then
-            return mediaData
-        else
-            error(java_exception("Exception", "No Such MediaData"), 0)
-        end
-end
+(define (MediaData.jm_toHashMap_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (MediaData.jstatic_hashMap)))))
 
 
-function MediaData.getDefault()
-        return MediaDataFactory.getInstance().JPG
-end
-
-
-function MediaData.toHashMap()
-        return MediaData.hashMap
-end
-
-MediaData.hashMap = StdUtil.getInstance():createHashMap()
-
-return MediaData
 

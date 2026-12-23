@@ -1,227 +1,337 @@
--- Generated Code Do Not Modify
--- package org.allbinary.game.input
+#lang racket/base
+;; Generated Code Do Not Modify
+;; package org.allbinary.game.input
 
-local KeyEvent = require("android.view.KeyEvent")
-local ActivityFractureUtil = require("org.allbinary.android.ActivityFractureUtil")
-local CommonPhoneStrings = require("org.allbinary.string.CommonPhoneStrings")
-local AbPathData = require("org.allbinary.logic.io.path.AbPathData")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
+(require racket/class racket/lazy-require
+  "../../../../allbinary_java.rkt"
+  "../../../../org/allbinary/android/ActivityFractureUtil.rkt")
+(lazy-require ["../../../../android/view/KeyEvent.rkt" (KeyEvent.jstatic_KEYCODE_UNKNOWN KeyEvent.jstatic_KEYCODE_SOFT_LEFT KeyEvent.jstatic_KEYCODE_SOFT_RIGHT KeyEvent.jstatic_KEYCODE_HOME KeyEvent.jstatic_KEYCODE_BACK KeyEvent.jstatic_KEYCODE_CALL KeyEvent.jstatic_KEYCODE_ENDCALL KeyEvent.jstatic_KEYCODE_0 KeyEvent.jstatic_KEYCODE_1 KeyEvent.jstatic_KEYCODE_2 KeyEvent.jstatic_KEYCODE_3 KeyEvent.jstatic_KEYCODE_4 KeyEvent.jstatic_KEYCODE_5 KeyEvent.jstatic_KEYCODE_6 KeyEvent.jstatic_KEYCODE_7 KeyEvent.jstatic_KEYCODE_8 KeyEvent.jstatic_KEYCODE_9 KeyEvent.jstatic_KEYCODE_STAR KeyEvent.jstatic_KEYCODE_POUND KeyEvent.jstatic_KEYCODE_DPAD_UP KeyEvent.jstatic_KEYCODE_DPAD_DOWN KeyEvent.jstatic_KEYCODE_DPAD_LEFT KeyEvent.jstatic_KEYCODE_DPAD_RIGHT KeyEvent.jstatic_KEYCODE_DPAD_CENTER KeyEvent.jstatic_KEYCODE_VOLUME_UP KeyEvent.jstatic_KEYCODE_VOLUME_DOWN KeyEvent.jstatic_KEYCODE_POWER KeyEvent.jstatic_KEYCODE_CAMERA KeyEvent.jstatic_KEYCODE_CLEAR KeyEvent.jstatic_KEYCODE_A KeyEvent.jstatic_KEYCODE_B KeyEvent.jstatic_KEYCODE_C KeyEvent.jstatic_KEYCODE_D KeyEvent.jstatic_KEYCODE_E KeyEvent.jstatic_KEYCODE_F KeyEvent.jstatic_KEYCODE_G KeyEvent.jstatic_KEYCODE_H KeyEvent.jstatic_KEYCODE_I KeyEvent.jstatic_KEYCODE_J KeyEvent.jstatic_KEYCODE_K KeyEvent.jstatic_KEYCODE_L KeyEvent.jstatic_KEYCODE_M KeyEvent.jstatic_KEYCODE_N KeyEvent.jstatic_KEYCODE_O KeyEvent.jstatic_KEYCODE_P KeyEvent.jstatic_KEYCODE_Q KeyEvent.jstatic_KEYCODE_R KeyEvent.jstatic_KEYCODE_S KeyEvent.jstatic_KEYCODE_T KeyEvent.jstatic_KEYCODE_U KeyEvent.jstatic_KEYCODE_V KeyEvent.jstatic_KEYCODE_W KeyEvent.jstatic_KEYCODE_X KeyEvent.jstatic_KEYCODE_Y KeyEvent.jstatic_KEYCODE_Z KeyEvent.jstatic_KEYCODE_COMMA KeyEvent.jstatic_KEYCODE_PERIOD KeyEvent.jstatic_KEYCODE_ALT_LEFT KeyEvent.jstatic_KEYCODE_ALT_RIGHT KeyEvent.jstatic_KEYCODE_SHIFT_LEFT KeyEvent.jstatic_KEYCODE_SHIFT_RIGHT KeyEvent.jstatic_KEYCODE_TAB KeyEvent.jstatic_KEYCODE_SPACE KeyEvent.jstatic_KEYCODE_SYM KeyEvent.jstatic_KEYCODE_EXPLORER KeyEvent.jstatic_KEYCODE_ENVELOPE KeyEvent.jstatic_KEYCODE_ENTER KeyEvent.jstatic_KEYCODE_DEL KeyEvent.jstatic_KEYCODE_GRAVE KeyEvent.jstatic_KEYCODE_MINUS KeyEvent.jstatic_KEYCODE_EQUALS KeyEvent.jstatic_KEYCODE_LEFT_BRACKET KeyEvent.jstatic_KEYCODE_RIGHT_BRACKET KeyEvent.jstatic_KEYCODE_BACKSLASH KeyEvent.jstatic_KEYCODE_SEMICOLON KeyEvent.jstatic_KEYCODE_APOSTROPHE KeyEvent.jstatic_KEYCODE_SLASH KeyEvent.jstatic_KEYCODE_AT KeyEvent.jstatic_KEYCODE_NUM KeyEvent.jstatic_KEYCODE_HEADSETHOOK KeyEvent.jstatic_KEYCODE_FOCUS KeyEvent.jstatic_KEYCODE_PLUS KeyEvent.jstatic_KEYCODE_MENU KeyEvent.jstatic_KEYCODE_NOTIFICATION KeyEvent.jstatic_KEYCODE_SEARCH)])
+(lazy-require ["../../../../org/allbinary/string/CommonPhoneStrings.rkt" (CommonPhoneStrings.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/logic/io/path/AbPathData.rkt" (AbPathData.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["./AndroidGameKey.rkt" (AndroidGameKey.jnew_2)])
+(provide (all-defined-out))
+(provide (all-from-out "../../../../org/allbinary/android/ActivityFractureUtil.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define AndroidKeyFactory%
+  (class ActivityFractureUtil%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.input.AndroidKeyFactory")
+    (field [f_logUtil JR.null])
+    (field [f_UNKNOWN JR.null])
+    (field [f_KEYCODE_BUTTON_L1 JR.null])
+    (field [f_KEYCODE_BUTTON_R1 JR.null])
+    (field [f_KEYCODE_BUTTON_THUMBR JR.null])
+    (field [f_KEYCODE_BUTTON_THUMBL JR.null])
+    (field [f_KEYCODE_BUTTON_START JR.null])
+    (field [f_KEYCODE_BUTTON_MODE JR.null])
+    (field [f_KEYCODE_BUTTON_B JR.null])
+    (field [f_KEYCODE_BUTTON_A JR.null])
+    (field [f_KEYCODE_BUTTON_X JR.null])
+    (field [f_KEYCODE_BUTTON_Y JR.null])
+    (field [f_KEYCODE_BUTTON_L2 JR.null])
+    (field [f_KEYCODE_BUTTON_R2 JR.null])
+    (field [f_KEYCODE_BUTTON_SELECT JR.null])
+    (field [f_KEYCODE_BUTTON_C JR.null])
+    (field [f_KEYCODE_BUTTON_Z JR.null])
+    (field [f_KEYCODE_BUTTON_1 JR.null])
+    (field [f_KEYCODE_BUTTON_10 JR.null])
+    (field [f_KEYCODE_BUTTON_11 JR.null])
+    (field [f_KEYCODE_BUTTON_12 JR.null])
+    (field [f_KEYCODE_BUTTON_13 JR.null])
+    (field [f_KEYCODE_BUTTON_14 JR.null])
+    (field [f_KEYCODE_BUTTON_15 JR.null])
+    (field [f_KEYCODE_BUTTON_16 JR.null])
+    (field [f_KEYCODE_BUTTON_2 JR.null])
+    (field [f_KEYCODE_BUTTON_3 JR.null])
+    (field [f_KEYCODE_BUTTON_4 JR.null])
+    (field [f_KEYCODE_BUTTON_5 JR.null])
+    (field [f_KEYCODE_BUTTON_6 JR.null])
+    (field [f_KEYCODE_BUTTON_7 JR.null])
+    (field [f_KEYCODE_BUTTON_8 JR.null])
+    (field [f_KEYCODE_BUTTON_9 JR.null])
+    (field [f_SOFT_LEFT JR.null])
+    (field [f_SOFT_RIGHT JR.null])
+    (field [f_HOME JR.null])
+    (field [f_BACK JR.null])
+    (field [f_CALL JR.null])
+    (field [f_ENDCALL JR.null])
+    (field [f_ZERO JR.null])
+    (field [f_ONE JR.null])
+    (field [f_TWO JR.null])
+    (field [f_THREE JR.null])
+    (field [f_FOUR JR.null])
+    (field [f_FIVE JR.null])
+    (field [f_SIX JR.null])
+    (field [f_SEVEN JR.null])
+    (field [f_EIGHT JR.null])
+    (field [f_NINE JR.null])
+    (field [f_STAR JR.null])
+    (field [f_POUND JR.null])
+    (field [f_DPAD_UP JR.null])
+    (field [f_DPAD_DOWN JR.null])
+    (field [f_DPAD_LEFT JR.null])
+    (field [f_DPAD_RIGHT JR.null])
+    (field [f_DPAD_CENTER JR.null])
+    (field [f_VOLUME_UP JR.null])
+    (field [f_VOLUME_DOWN JR.null])
+    (field [f_POWER JR.null])
+    (field [f_CAMERA JR.null])
+    (field [f_CLEAR JR.null])
+    (field [f_A JR.null])
+    (field [f_B JR.null])
+    (field [f_C JR.null])
+    (field [f_D JR.null])
+    (field [f_E JR.null])
+    (field [f_F JR.null])
+    (field [f_G JR.null])
+    (field [f_H JR.null])
+    (field [f_I JR.null])
+    (field [f_J JR.null])
+    (field [f_K JR.null])
+    (field [f_L JR.null])
+    (field [f_M JR.null])
+    (field [f_N JR.null])
+    (field [f_O JR.null])
+    (field [f_P JR.null])
+    (field [f_Q JR.null])
+    (field [f_R JR.null])
+    (field [f_S JR.null])
+    (field [f_T JR.null])
+    (field [f_U JR.null])
+    (field [f_V JR.null])
+    (field [f_W JR.null])
+    (field [f_X JR.null])
+    (field [f_Y JR.null])
+    (field [f_Z JR.null])
+    (field [f_COMMA JR.null])
+    (field [f_PERIOD JR.null])
+    (field [f_ALT_LEFT JR.null])
+    (field [f_ALT_RIGHT JR.null])
+    (field [f_SHIFT_LEFT JR.null])
+    (field [f_SHIFT_RIGHT JR.null])
+    (field [f_TAB JR.null])
+    (field [f_SPACE JR.null])
+    (field [f_SYM JR.null])
+    (field [f_EXPLORER JR.null])
+    (field [f_ENVELOPE JR.null])
+    (field [f_ENTER JR.null])
+    (field [f_DEL JR.null])
+    (field [f_GRAVE JR.null])
+    (field [f_MINUS JR.null])
+    (field [f_EQUALS JR.null])
+    (field [f_LEFT_BRACKET JR.null])
+    (field [f_RIGHT_BRACKET JR.null])
+    (field [f_BACKSLASH JR.null])
+    (field [f_SEMICOLON JR.null])
+    (field [f_APOSTROPHE JR.null])
+    (field [f_SLASH JR.null])
+    (field [f_AT JR.null])
+    (field [f_NUM JR.null])
+    (field [f_HEADSETHOOK JR.null])
+    (field [f_FOCUS JR.null])
+    (field [f_PLUS JR.null])
+    (field [f_MENU JR.null])
+    (field [f_NOTIFICATION JR.null])
+    (field [f_SEARCH JR.null])
+    (define/public (jm_init_0)
+    (let ([_commonStrings JR.null])
+      (let/ec jreturn
+        (set! _commonStrings (CommonStrings.jm_getInstance_0))
+        (JR.send (JR.get-field f_logUtil this) jm_putF_3 "Start/End" this (JR.get-field f_INIT _commonStrings)))))
+    (define/public (jm_isSubmission_1 _input)
+    (let ()
+      (let/ec jreturn
+        (if (eq? _input (JR.get-field f_ENTER this))
+            (begin
+            (jreturn #t))
+            (when (eq? _input (JR.get-field f_DPAD_CENTER this))
+            (begin
+            (jreturn #t))))
+        (jreturn #f))))
+    (define/public (jm_isDelete_1 _input)
+    (let ()
+      (let/ec jreturn
+        (jreturn #f))))
+    (define/public (jm_isBackSpace_1 _input)
+    (let ()
+      (let/ec jreturn
+        (when (eq? _input (JR.get-field f_DEL this))
+            (begin
+            (jreturn #t)))
+        (jreturn #f))))
+    (define/public (jm_isLeft_1 _input)
+    (let ()
+      (let/ec jreturn
+        (when (eq? _input (JR.get-field f_DPAD_LEFT this))
+            (begin
+            (jreturn #t)))
+        (jreturn #f))))
+    (define/public (jm_isRight_1 _input)
+    (let ()
+      (let/ec jreturn
+        (when (eq? _input (JR.get-field f_DPAD_RIGHT this))
+            (begin
+            (jreturn #t)))
+        (jreturn #f))))
+    (define/public (jm_isUp_1 _input)
+    (let ()
+      (let/ec jreturn
+        (when (eq? _input (JR.get-field f_DPAD_UP this))
+            (begin
+            (jreturn #t)))
+        (jreturn #f))))
+    (define/public (jm_isDown_1 _input)
+    (let ()
+      (let/ec jreturn
+        (when (eq? _input (JR.get-field f_DPAD_DOWN this))
+            (begin
+            (jreturn #t)))
+        (jreturn #f))))
+    (define/public (jm_isEnter_1 _input)
+    (let ()
+      (let/ec jreturn
+        (if (eq? _input (JR.get-field f_DPAD_CENTER this))
+            (begin
+            (jreturn #t))
+            (if (eq? _input (JR.get-field f_ENTER this))
+            (begin
+            (jreturn #t))
+            (when (eq? _input (JR.get-field f_CALL this))
+            (begin
+            (jreturn #t)))))
+        (jreturn #f))))))
+(define (AndroidKeyFactory.jclassValue) AndroidKeyFactory%)
+(JR.registerType "AndroidKeyFactory" AndroidKeyFactory%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! AndroidKeyFactory% ActivityFractureUtil% #f)
 
-local AndroidKeyFactory = {}
-AndroidKeyFactory.__index = AndroidKeyFactory
-AndroidKeyFactory.className = "AndroidKeyFactory"
-setmetatable(AndroidKeyFactory, {__index = ActivityFractureUtil})
-
-function AndroidKeyFactory:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.UNKNOWN = AndroidGameKey.new(KeyEvent.KEYCODE_UNKNOWN, "UNKNOWN")
-    self.KEYCODE_BUTTON_L1 = self.UNKNOWN
-    self.KEYCODE_BUTTON_R1 = self.UNKNOWN
-    self.KEYCODE_BUTTON_THUMBR = self.UNKNOWN
-    self.KEYCODE_BUTTON_THUMBL = self.UNKNOWN
-    self.KEYCODE_BUTTON_START = self.UNKNOWN
-    self.KEYCODE_BUTTON_MODE = self.UNKNOWN
-    self.KEYCODE_BUTTON_B = self.UNKNOWN
-    self.KEYCODE_BUTTON_A = self.UNKNOWN
-    self.KEYCODE_BUTTON_X = self.UNKNOWN
-    self.KEYCODE_BUTTON_Y = self.UNKNOWN
-    self.KEYCODE_BUTTON_L2 = self.UNKNOWN
-    self.KEYCODE_BUTTON_R2 = self.UNKNOWN
-    self.KEYCODE_BUTTON_SELECT = self.UNKNOWN
-    self.KEYCODE_BUTTON_C = self.UNKNOWN
-    self.KEYCODE_BUTTON_Z = self.UNKNOWN
-    self.KEYCODE_BUTTON_1 = self.UNKNOWN
-    self.KEYCODE_BUTTON_10 = self.UNKNOWN
-    self.KEYCODE_BUTTON_11 = self.UNKNOWN
-    self.KEYCODE_BUTTON_12 = self.UNKNOWN
-    self.KEYCODE_BUTTON_13 = self.UNKNOWN
-    self.KEYCODE_BUTTON_14 = self.UNKNOWN
-    self.KEYCODE_BUTTON_15 = self.UNKNOWN
-    self.KEYCODE_BUTTON_16 = self.UNKNOWN
-    self.KEYCODE_BUTTON_2 = self.UNKNOWN
-    self.KEYCODE_BUTTON_3 = self.UNKNOWN
-    self.KEYCODE_BUTTON_4 = self.UNKNOWN
-    self.KEYCODE_BUTTON_5 = self.UNKNOWN
-    self.KEYCODE_BUTTON_6 = self.UNKNOWN
-    self.KEYCODE_BUTTON_7 = self.UNKNOWN
-    self.KEYCODE_BUTTON_8 = self.UNKNOWN
-    self.KEYCODE_BUTTON_9 = self.UNKNOWN
-    self.SOFT_LEFT = AndroidGameKey.new(KeyEvent.KEYCODE_SOFT_LEFT, "SOFT_LEFT")
-    self.SOFT_RIGHT = AndroidGameKey.new(KeyEvent.KEYCODE_SOFT_RIGHT, "SOFT_RIGHT")
-    self.HOME = AndroidGameKey.new(KeyEvent.KEYCODE_HOME, "HOME")
-    self.BACK = AndroidGameKey.new(KeyEvent.KEYCODE_BACK, "BACK")
-    self.CALL = AndroidGameKey.new(KeyEvent.KEYCODE_CALL, "CALL")
-    self.ENDCALL = AndroidGameKey.new(KeyEvent.KEYCODE_ENDCALL, "ENDCALL")
-    self.ZERO = AndroidGameKey.new(KeyEvent.KEYCODE_0, CommonPhoneStrings.getInstance().ZERO)
-    self.ONE = AndroidGameKey.new(KeyEvent.KEYCODE_1, CommonPhoneStrings.getInstance().ONE)
-    self.TWO = AndroidGameKey.new(KeyEvent.KEYCODE_2, CommonPhoneStrings.getInstance().TWO)
-    self.THREE = AndroidGameKey.new(KeyEvent.KEYCODE_3, CommonPhoneStrings.getInstance().THREE)
-    self.FOUR = AndroidGameKey.new(KeyEvent.KEYCODE_4, CommonPhoneStrings.getInstance().FOUR)
-    self.FIVE = AndroidGameKey.new(KeyEvent.KEYCODE_5, CommonPhoneStrings.getInstance().FIVE)
-    self.SIX = AndroidGameKey.new(KeyEvent.KEYCODE_6, CommonPhoneStrings.getInstance().SIX)
-    self.SEVEN = AndroidGameKey.new(KeyEvent.KEYCODE_7, CommonPhoneStrings.getInstance().SEVEN)
-    self.EIGHT = AndroidGameKey.new(KeyEvent.KEYCODE_8, CommonPhoneStrings.getInstance().EIGHT)
-    self.NINE = AndroidGameKey.new(KeyEvent.KEYCODE_9, CommonPhoneStrings.getInstance().NINE)
-    self.STAR = AndroidGameKey.new(KeyEvent.KEYCODE_STAR, CommonPhoneStrings.getInstance().STAR)
-    self.POUND = AndroidGameKey.new(KeyEvent.KEYCODE_POUND, CommonPhoneStrings.getInstance().POUND)
-    self.DPAD_UP = AndroidGameKey.new(KeyEvent.KEYCODE_DPAD_UP, "UP")
-    self.DPAD_DOWN = AndroidGameKey.new(KeyEvent.KEYCODE_DPAD_DOWN, "DOWN")
-    self.DPAD_LEFT = AndroidGameKey.new(KeyEvent.KEYCODE_DPAD_LEFT, "LEFT")
-    self.DPAD_RIGHT = AndroidGameKey.new(KeyEvent.KEYCODE_DPAD_RIGHT, "RIGHT")
-    self.DPAD_CENTER = AndroidGameKey.new(KeyEvent.KEYCODE_DPAD_CENTER, "CENTER")
-    self.VOLUME_UP = AndroidGameKey.new(KeyEvent.KEYCODE_VOLUME_UP, "VOLUME_UP")
-    self.VOLUME_DOWN = AndroidGameKey.new(KeyEvent.KEYCODE_VOLUME_DOWN, "VOLUME_DOWN")
-    self.POWER = AndroidGameKey.new(KeyEvent.KEYCODE_POWER, "POWER")
-    self.CAMERA = AndroidGameKey.new(KeyEvent.KEYCODE_CAMERA, "CAMERA")
-    self.CLEAR = AndroidGameKey.new(KeyEvent.KEYCODE_CLEAR, "CLEAR")
-    self.A = AndroidGameKey.new(KeyEvent.KEYCODE_A, "A")
-    self.B = AndroidGameKey.new(KeyEvent.KEYCODE_B, "B")
-    self.C = AndroidGameKey.new(KeyEvent.KEYCODE_C, "C")
-    self.D = AndroidGameKey.new(KeyEvent.KEYCODE_D, "D")
-    self.E = AndroidGameKey.new(KeyEvent.KEYCODE_E, "E")
-    self.F = AndroidGameKey.new(KeyEvent.KEYCODE_F, "F")
-    self.G = AndroidGameKey.new(KeyEvent.KEYCODE_G, "G")
-    self.H = AndroidGameKey.new(KeyEvent.KEYCODE_H, "H")
-    self.I = AndroidGameKey.new(KeyEvent.KEYCODE_I, "I")
-    self.J = AndroidGameKey.new(KeyEvent.KEYCODE_J, "J")
-    self.K = AndroidGameKey.new(KeyEvent.KEYCODE_K, "K")
-    self.L = AndroidGameKey.new(KeyEvent.KEYCODE_L, "L")
-    self.M = AndroidGameKey.new(KeyEvent.KEYCODE_M, "M")
-    self.N = AndroidGameKey.new(KeyEvent.KEYCODE_N, "N")
-    self.O = AndroidGameKey.new(KeyEvent.KEYCODE_O, "O")
-    self.P = AndroidGameKey.new(KeyEvent.KEYCODE_P, "P")
-    self.Q = AndroidGameKey.new(KeyEvent.KEYCODE_Q, "Q")
-    self.R = AndroidGameKey.new(KeyEvent.KEYCODE_R, "R")
-    self.S = AndroidGameKey.new(KeyEvent.KEYCODE_S, "S")
-    self.T = AndroidGameKey.new(KeyEvent.KEYCODE_T, "T")
-    self.U = AndroidGameKey.new(KeyEvent.KEYCODE_U, "U")
-    self.V = AndroidGameKey.new(KeyEvent.KEYCODE_V, "V")
-    self.W = AndroidGameKey.new(KeyEvent.KEYCODE_W, "W")
-    self.X = AndroidGameKey.new(KeyEvent.KEYCODE_X, "X")
-    self.Y = AndroidGameKey.new(KeyEvent.KEYCODE_Y, "Y")
-    self.Z = AndroidGameKey.new(KeyEvent.KEYCODE_Z, "Z")
-    self.COMMA = AndroidGameKey.new(KeyEvent.KEYCODE_COMMA, "COMMA")
-    self.PERIOD = AndroidGameKey.new(KeyEvent.KEYCODE_PERIOD, AbPathData.getInstance().EXTENSION_SEP)
-    self.ALT_LEFT = AndroidGameKey.new(KeyEvent.KEYCODE_ALT_LEFT, "ALT_LEFT")
-    self.ALT_RIGHT = AndroidGameKey.new(KeyEvent.KEYCODE_ALT_RIGHT, "ALT_RIGHT")
-    self.SHIFT_LEFT = AndroidGameKey.new(KeyEvent.KEYCODE_SHIFT_LEFT, "SHIFT_LEFT")
-    self.SHIFT_RIGHT = AndroidGameKey.new(KeyEvent.KEYCODE_SHIFT_RIGHT, "SHIFT_RIGHT")
-    self.TAB = AndroidGameKey.new(KeyEvent.KEYCODE_TAB, "TAB")
-    self.SPACE = AndroidGameKey.new(KeyEvent.KEYCODE_SPACE, "SPACE")
-    self.SYM = AndroidGameKey.new(KeyEvent.KEYCODE_SYM, "SYM")
-    self.EXPLORER = AndroidGameKey.new(KeyEvent.KEYCODE_EXPLORER, "EXPLORER")
-    self.ENVELOPE = AndroidGameKey.new(KeyEvent.KEYCODE_ENVELOPE, "ENVELOPE")
-    self.ENTER = AndroidGameKey.new(KeyEvent.KEYCODE_ENTER, "ENTER")
-    self.DEL = AndroidGameKey.new(KeyEvent.KEYCODE_DEL, "DEL")
-    self.GRAVE = AndroidGameKey.new(KeyEvent.KEYCODE_GRAVE, "GRAVE")
-    self.MINUS = AndroidGameKey.new(KeyEvent.KEYCODE_MINUS, "MINUS")
-    self.EQUALS = AndroidGameKey.new(KeyEvent.KEYCODE_EQUALS, "EQUALS")
-    self.LEFT_BRACKET = AndroidGameKey.new(KeyEvent.KEYCODE_LEFT_BRACKET, "LEFT_BRACKET")
-    self.RIGHT_BRACKET = AndroidGameKey.new(KeyEvent.KEYCODE_RIGHT_BRACKET, "RIGHT_BRACKET")
-    self.BACKSLASH = AndroidGameKey.new(KeyEvent.KEYCODE_BACKSLASH, "BACKSLASH")
-    self.SEMICOLON = AndroidGameKey.new(KeyEvent.KEYCODE_SEMICOLON, "SEMICOLON")
-    self.APOSTROPHE = AndroidGameKey.new(KeyEvent.KEYCODE_APOSTROPHE, "APOSTROPHE")
-    self.SLASH = AndroidGameKey.new(KeyEvent.KEYCODE_SLASH, "SLASH")
-    self.AT = AndroidGameKey.new(KeyEvent.KEYCODE_AT, "AT")
-    self.NUM = AndroidGameKey.new(KeyEvent.KEYCODE_NUM, "NUM")
-    self.HEADSETHOOK = AndroidGameKey.new(KeyEvent.KEYCODE_HEADSETHOOK, "HEADSETHOOK")
-    self.FOCUS = AndroidGameKey.new(KeyEvent.KEYCODE_FOCUS, "FOCUS")
-    self.PLUS = AndroidGameKey.new(KeyEvent.KEYCODE_PLUS, "PLUS")
-    self.MENU = AndroidGameKey.new(KeyEvent.KEYCODE_MENU, "MENU")
-    self.NOTIFICATION = AndroidGameKey.new(KeyEvent.KEYCODE_NOTIFICATION, "NOTIFICATION")
-    self.SEARCH = AndroidGameKey.new(KeyEvent.KEYCODE_SEARCH, "SEARCH")
-end
-
-function AndroidKeyFactory.new()
-    local self = setmetatable(ActivityFractureUtil.new(), AndroidKeyFactory)
-    self:_init_fields()
-    return self
-end
+(define (AndroidKeyFactory.jinit_0 this)
+  (ActivityFractureUtil.jinit_0 this)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_UNKNOWN this (AndroidGameKey.jnew_2 (KeyEvent.jstatic_KEYCODE_UNKNOWN) "UNKNOWN"))
+    (set-field! f_KEYCODE_BUTTON_L1 this (JR.get-field f_UNKNOWN this))
+    (set-field! f_KEYCODE_BUTTON_R1 this (JR.get-field f_UNKNOWN this))
+    (set-field! f_KEYCODE_BUTTON_THUMBR this (JR.get-field f_UNKNOWN this))
+    (set-field! f_KEYCODE_BUTTON_THUMBL this (JR.get-field f_UNKNOWN this))
+    (set-field! f_KEYCODE_BUTTON_START this (JR.get-field f_UNKNOWN this))
+    (set-field! f_KEYCODE_BUTTON_MODE this (JR.get-field f_UNKNOWN this))
+    (set-field! f_KEYCODE_BUTTON_B this (JR.get-field f_UNKNOWN this))
+    (set-field! f_KEYCODE_BUTTON_A this (JR.get-field f_UNKNOWN this))
+    (set-field! f_KEYCODE_BUTTON_X this (JR.get-field f_UNKNOWN this))
+    (set-field! f_KEYCODE_BUTTON_Y this (JR.get-field f_UNKNOWN this))
+    (set-field! f_KEYCODE_BUTTON_L2 this (JR.get-field f_UNKNOWN this))
+    (set-field! f_KEYCODE_BUTTON_R2 this (JR.get-field f_UNKNOWN this))
+    (set-field! f_KEYCODE_BUTTON_SELECT this (JR.get-field f_UNKNOWN this))
+    (set-field! f_KEYCODE_BUTTON_C this (JR.get-field f_UNKNOWN this))
+    (set-field! f_KEYCODE_BUTTON_Z this (JR.get-field f_UNKNOWN this))
+    (set-field! f_KEYCODE_BUTTON_1 this (JR.get-field f_UNKNOWN this))
+    (set-field! f_KEYCODE_BUTTON_10 this (JR.get-field f_UNKNOWN this))
+    (set-field! f_KEYCODE_BUTTON_11 this (JR.get-field f_UNKNOWN this))
+    (set-field! f_KEYCODE_BUTTON_12 this (JR.get-field f_UNKNOWN this))
+    (set-field! f_KEYCODE_BUTTON_13 this (JR.get-field f_UNKNOWN this))
+    (set-field! f_KEYCODE_BUTTON_14 this (JR.get-field f_UNKNOWN this))
+    (set-field! f_KEYCODE_BUTTON_15 this (JR.get-field f_UNKNOWN this))
+    (set-field! f_KEYCODE_BUTTON_16 this (JR.get-field f_UNKNOWN this))
+    (set-field! f_KEYCODE_BUTTON_2 this (JR.get-field f_UNKNOWN this))
+    (set-field! f_KEYCODE_BUTTON_3 this (JR.get-field f_UNKNOWN this))
+    (set-field! f_KEYCODE_BUTTON_4 this (JR.get-field f_UNKNOWN this))
+    (set-field! f_KEYCODE_BUTTON_5 this (JR.get-field f_UNKNOWN this))
+    (set-field! f_KEYCODE_BUTTON_6 this (JR.get-field f_UNKNOWN this))
+    (set-field! f_KEYCODE_BUTTON_7 this (JR.get-field f_UNKNOWN this))
+    (set-field! f_KEYCODE_BUTTON_8 this (JR.get-field f_UNKNOWN this))
+    (set-field! f_KEYCODE_BUTTON_9 this (JR.get-field f_UNKNOWN this))
+    (set-field! f_SOFT_LEFT this (AndroidGameKey.jnew_2 (KeyEvent.jstatic_KEYCODE_SOFT_LEFT) "SOFT_LEFT"))
+    (set-field! f_SOFT_RIGHT this (AndroidGameKey.jnew_2 (KeyEvent.jstatic_KEYCODE_SOFT_RIGHT) "SOFT_RIGHT"))
+    (set-field! f_HOME this (AndroidGameKey.jnew_2 (KeyEvent.jstatic_KEYCODE_HOME) "HOME"))
+    (set-field! f_BACK this (AndroidGameKey.jnew_2 (KeyEvent.jstatic_KEYCODE_BACK) "BACK"))
+    (set-field! f_CALL this (AndroidGameKey.jnew_2 (KeyEvent.jstatic_KEYCODE_CALL) "CALL"))
+    (set-field! f_ENDCALL this (AndroidGameKey.jnew_2 (KeyEvent.jstatic_KEYCODE_ENDCALL) "ENDCALL"))
+    (set-field! f_ZERO this (AndroidGameKey.jnew_2 (KeyEvent.jstatic_KEYCODE_0) (JR.get-field f_ZERO (CommonPhoneStrings.jm_getInstance_0))))
+    (set-field! f_ONE this (AndroidGameKey.jnew_2 (KeyEvent.jstatic_KEYCODE_1) (JR.get-field f_ONE (CommonPhoneStrings.jm_getInstance_0))))
+    (set-field! f_TWO this (AndroidGameKey.jnew_2 (KeyEvent.jstatic_KEYCODE_2) (JR.get-field f_TWO (CommonPhoneStrings.jm_getInstance_0))))
+    (set-field! f_THREE this (AndroidGameKey.jnew_2 (KeyEvent.jstatic_KEYCODE_3) (JR.get-field f_THREE (CommonPhoneStrings.jm_getInstance_0))))
+    (set-field! f_FOUR this (AndroidGameKey.jnew_2 (KeyEvent.jstatic_KEYCODE_4) (JR.get-field f_FOUR (CommonPhoneStrings.jm_getInstance_0))))
+    (set-field! f_FIVE this (AndroidGameKey.jnew_2 (KeyEvent.jstatic_KEYCODE_5) (JR.get-field f_FIVE (CommonPhoneStrings.jm_getInstance_0))))
+    (set-field! f_SIX this (AndroidGameKey.jnew_2 (KeyEvent.jstatic_KEYCODE_6) (JR.get-field f_SIX (CommonPhoneStrings.jm_getInstance_0))))
+    (set-field! f_SEVEN this (AndroidGameKey.jnew_2 (KeyEvent.jstatic_KEYCODE_7) (JR.get-field f_SEVEN (CommonPhoneStrings.jm_getInstance_0))))
+    (set-field! f_EIGHT this (AndroidGameKey.jnew_2 (KeyEvent.jstatic_KEYCODE_8) (JR.get-field f_EIGHT (CommonPhoneStrings.jm_getInstance_0))))
+    (set-field! f_NINE this (AndroidGameKey.jnew_2 (KeyEvent.jstatic_KEYCODE_9) (JR.get-field f_NINE (CommonPhoneStrings.jm_getInstance_0))))
+    (set-field! f_STAR this (AndroidGameKey.jnew_2 (KeyEvent.jstatic_KEYCODE_STAR) (JR.get-field f_STAR (CommonPhoneStrings.jm_getInstance_0))))
+    (set-field! f_POUND this (AndroidGameKey.jnew_2 (KeyEvent.jstatic_KEYCODE_POUND) (JR.get-field f_POUND (CommonPhoneStrings.jm_getInstance_0))))
+    (set-field! f_DPAD_UP this (AndroidGameKey.jnew_2 (KeyEvent.jstatic_KEYCODE_DPAD_UP) "UP"))
+    (set-field! f_DPAD_DOWN this (AndroidGameKey.jnew_2 (KeyEvent.jstatic_KEYCODE_DPAD_DOWN) "DOWN"))
+    (set-field! f_DPAD_LEFT this (AndroidGameKey.jnew_2 (KeyEvent.jstatic_KEYCODE_DPAD_LEFT) "LEFT"))
+    (set-field! f_DPAD_RIGHT this (AndroidGameKey.jnew_2 (KeyEvent.jstatic_KEYCODE_DPAD_RIGHT) "RIGHT"))
+    (set-field! f_DPAD_CENTER this (AndroidGameKey.jnew_2 (KeyEvent.jstatic_KEYCODE_DPAD_CENTER) "CENTER"))
+    (set-field! f_VOLUME_UP this (AndroidGameKey.jnew_2 (KeyEvent.jstatic_KEYCODE_VOLUME_UP) "VOLUME_UP"))
+    (set-field! f_VOLUME_DOWN this (AndroidGameKey.jnew_2 (KeyEvent.jstatic_KEYCODE_VOLUME_DOWN) "VOLUME_DOWN"))
+    (set-field! f_POWER this (AndroidGameKey.jnew_2 (KeyEvent.jstatic_KEYCODE_POWER) "POWER"))
+    (set-field! f_CAMERA this (AndroidGameKey.jnew_2 (KeyEvent.jstatic_KEYCODE_CAMERA) "CAMERA"))
+    (set-field! f_CLEAR this (AndroidGameKey.jnew_2 (KeyEvent.jstatic_KEYCODE_CLEAR) "CLEAR"))
+    (set-field! f_A this (AndroidGameKey.jnew_2 (KeyEvent.jstatic_KEYCODE_A) "A"))
+    (set-field! f_B this (AndroidGameKey.jnew_2 (KeyEvent.jstatic_KEYCODE_B) "B"))
+    (set-field! f_C this (AndroidGameKey.jnew_2 (KeyEvent.jstatic_KEYCODE_C) "C"))
+    (set-field! f_D this (AndroidGameKey.jnew_2 (KeyEvent.jstatic_KEYCODE_D) "D"))
+    (set-field! f_E this (AndroidGameKey.jnew_2 (KeyEvent.jstatic_KEYCODE_E) "E"))
+    (set-field! f_F this (AndroidGameKey.jnew_2 (KeyEvent.jstatic_KEYCODE_F) "F"))
+    (set-field! f_G this (AndroidGameKey.jnew_2 (KeyEvent.jstatic_KEYCODE_G) "G"))
+    (set-field! f_H this (AndroidGameKey.jnew_2 (KeyEvent.jstatic_KEYCODE_H) "H"))
+    (set-field! f_I this (AndroidGameKey.jnew_2 (KeyEvent.jstatic_KEYCODE_I) "I"))
+    (set-field! f_J this (AndroidGameKey.jnew_2 (KeyEvent.jstatic_KEYCODE_J) "J"))
+    (set-field! f_K this (AndroidGameKey.jnew_2 (KeyEvent.jstatic_KEYCODE_K) "K"))
+    (set-field! f_L this (AndroidGameKey.jnew_2 (KeyEvent.jstatic_KEYCODE_L) "L"))
+    (set-field! f_M this (AndroidGameKey.jnew_2 (KeyEvent.jstatic_KEYCODE_M) "M"))
+    (set-field! f_N this (AndroidGameKey.jnew_2 (KeyEvent.jstatic_KEYCODE_N) "N"))
+    (set-field! f_O this (AndroidGameKey.jnew_2 (KeyEvent.jstatic_KEYCODE_O) "O"))
+    (set-field! f_P this (AndroidGameKey.jnew_2 (KeyEvent.jstatic_KEYCODE_P) "P"))
+    (set-field! f_Q this (AndroidGameKey.jnew_2 (KeyEvent.jstatic_KEYCODE_Q) "Q"))
+    (set-field! f_R this (AndroidGameKey.jnew_2 (KeyEvent.jstatic_KEYCODE_R) "R"))
+    (set-field! f_S this (AndroidGameKey.jnew_2 (KeyEvent.jstatic_KEYCODE_S) "S"))
+    (set-field! f_T this (AndroidGameKey.jnew_2 (KeyEvent.jstatic_KEYCODE_T) "T"))
+    (set-field! f_U this (AndroidGameKey.jnew_2 (KeyEvent.jstatic_KEYCODE_U) "U"))
+    (set-field! f_V this (AndroidGameKey.jnew_2 (KeyEvent.jstatic_KEYCODE_V) "V"))
+    (set-field! f_W this (AndroidGameKey.jnew_2 (KeyEvent.jstatic_KEYCODE_W) "W"))
+    (set-field! f_X this (AndroidGameKey.jnew_2 (KeyEvent.jstatic_KEYCODE_X) "X"))
+    (set-field! f_Y this (AndroidGameKey.jnew_2 (KeyEvent.jstatic_KEYCODE_Y) "Y"))
+    (set-field! f_Z this (AndroidGameKey.jnew_2 (KeyEvent.jstatic_KEYCODE_Z) "Z"))
+    (set-field! f_COMMA this (AndroidGameKey.jnew_2 (KeyEvent.jstatic_KEYCODE_COMMA) "COMMA"))
+    (set-field! f_PERIOD this (AndroidGameKey.jnew_2 (KeyEvent.jstatic_KEYCODE_PERIOD) (JR.get-field f_EXTENSION_SEP (AbPathData.jm_getInstance_0))))
+    (set-field! f_ALT_LEFT this (AndroidGameKey.jnew_2 (KeyEvent.jstatic_KEYCODE_ALT_LEFT) "ALT_LEFT"))
+    (set-field! f_ALT_RIGHT this (AndroidGameKey.jnew_2 (KeyEvent.jstatic_KEYCODE_ALT_RIGHT) "ALT_RIGHT"))
+    (set-field! f_SHIFT_LEFT this (AndroidGameKey.jnew_2 (KeyEvent.jstatic_KEYCODE_SHIFT_LEFT) "SHIFT_LEFT"))
+    (set-field! f_SHIFT_RIGHT this (AndroidGameKey.jnew_2 (KeyEvent.jstatic_KEYCODE_SHIFT_RIGHT) "SHIFT_RIGHT"))
+    (set-field! f_TAB this (AndroidGameKey.jnew_2 (KeyEvent.jstatic_KEYCODE_TAB) "TAB"))
+    (set-field! f_SPACE this (AndroidGameKey.jnew_2 (KeyEvent.jstatic_KEYCODE_SPACE) "SPACE"))
+    (set-field! f_SYM this (AndroidGameKey.jnew_2 (KeyEvent.jstatic_KEYCODE_SYM) "SYM"))
+    (set-field! f_EXPLORER this (AndroidGameKey.jnew_2 (KeyEvent.jstatic_KEYCODE_EXPLORER) "EXPLORER"))
+    (set-field! f_ENVELOPE this (AndroidGameKey.jnew_2 (KeyEvent.jstatic_KEYCODE_ENVELOPE) "ENVELOPE"))
+    (set-field! f_ENTER this (AndroidGameKey.jnew_2 (KeyEvent.jstatic_KEYCODE_ENTER) "ENTER"))
+    (set-field! f_DEL this (AndroidGameKey.jnew_2 (KeyEvent.jstatic_KEYCODE_DEL) "DEL"))
+    (set-field! f_GRAVE this (AndroidGameKey.jnew_2 (KeyEvent.jstatic_KEYCODE_GRAVE) "GRAVE"))
+    (set-field! f_MINUS this (AndroidGameKey.jnew_2 (KeyEvent.jstatic_KEYCODE_MINUS) "MINUS"))
+    (set-field! f_EQUALS this (AndroidGameKey.jnew_2 (KeyEvent.jstatic_KEYCODE_EQUALS) "EQUALS"))
+    (set-field! f_LEFT_BRACKET this (AndroidGameKey.jnew_2 (KeyEvent.jstatic_KEYCODE_LEFT_BRACKET) "LEFT_BRACKET"))
+    (set-field! f_RIGHT_BRACKET this (AndroidGameKey.jnew_2 (KeyEvent.jstatic_KEYCODE_RIGHT_BRACKET) "RIGHT_BRACKET"))
+    (set-field! f_BACKSLASH this (AndroidGameKey.jnew_2 (KeyEvent.jstatic_KEYCODE_BACKSLASH) "BACKSLASH"))
+    (set-field! f_SEMICOLON this (AndroidGameKey.jnew_2 (KeyEvent.jstatic_KEYCODE_SEMICOLON) "SEMICOLON"))
+    (set-field! f_APOSTROPHE this (AndroidGameKey.jnew_2 (KeyEvent.jstatic_KEYCODE_APOSTROPHE) "APOSTROPHE"))
+    (set-field! f_SLASH this (AndroidGameKey.jnew_2 (KeyEvent.jstatic_KEYCODE_SLASH) "SLASH"))
+    (set-field! f_AT this (AndroidGameKey.jnew_2 (KeyEvent.jstatic_KEYCODE_AT) "AT"))
+    (set-field! f_NUM this (AndroidGameKey.jnew_2 (KeyEvent.jstatic_KEYCODE_NUM) "NUM"))
+    (set-field! f_HEADSETHOOK this (AndroidGameKey.jnew_2 (KeyEvent.jstatic_KEYCODE_HEADSETHOOK) "HEADSETHOOK"))
+    (set-field! f_FOCUS this (AndroidGameKey.jnew_2 (KeyEvent.jstatic_KEYCODE_FOCUS) "FOCUS"))
+    (set-field! f_PLUS this (AndroidGameKey.jnew_2 (KeyEvent.jstatic_KEYCODE_PLUS) "PLUS"))
+    (set-field! f_MENU this (AndroidGameKey.jnew_2 (KeyEvent.jstatic_KEYCODE_MENU) "MENU"))
+    (set-field! f_NOTIFICATION this (AndroidGameKey.jnew_2 (KeyEvent.jstatic_KEYCODE_NOTIFICATION) "NOTIFICATION"))
+    (set-field! f_SEARCH this (AndroidGameKey.jnew_2 (KeyEvent.jstatic_KEYCODE_SEARCH) "SEARCH"))
+  (void))
+(define (AndroidKeyFactory.jnew_0)
+  (JR.clinitChain ActivityFractureUtil%)
+  (define this (new AndroidKeyFactory% [jclass "AndroidKeyFactory"]))
+  (AndroidKeyFactory.jinit_0 this)
+  this)
 
 
-function AndroidKeyFactory:init()
-        local commonStrings = CommonStrings.getInstance()
-        self.logUtil:putF("Start/End", self, commonStrings.INIT)
-end
-
-
-function AndroidKeyFactory:isSubmission(input)
-        if input == self.ENTER then
-            return true
-        elseif input == self.DPAD_CENTER then
-            return true
-        end
-        return false
-end
-
-
-function AndroidKeyFactory:isDelete(input)
-        return false
-end
-
-
-function AndroidKeyFactory:isBackSpace(input)
-        if input == self.DEL then
-            return true
-        end
-        return false
-end
-
-
-function AndroidKeyFactory:isLeft(input)
-        if input == self.DPAD_LEFT then
-            return true
-        end
-        return false
-end
-
-
-function AndroidKeyFactory:isRight(input)
-        if input == self.DPAD_RIGHT then
-            return true
-        end
-        return false
-end
-
-
-function AndroidKeyFactory:isUp(input)
-        if input == self.DPAD_UP then
-            return true
-        end
-        return false
-end
-
-
-function AndroidKeyFactory:isDown(input)
-        if input == self.DPAD_DOWN then
-            return true
-        end
-        return false
-end
-
-
-function AndroidKeyFactory:isEnter(input)
-        if input == self.DPAD_CENTER then
-            return true
-        elseif input == self.ENTER then
-            return true
-        elseif input == self.CALL then
-            return true
-        end
-        return false
-end
-
-return AndroidKeyFactory
 

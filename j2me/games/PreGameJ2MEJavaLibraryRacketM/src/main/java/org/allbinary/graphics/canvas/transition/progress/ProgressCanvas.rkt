@@ -147,13 +147,13 @@
     (let ()
       (let/ec jreturn
         (JR.send this jm_setText_1 (JR.send (JR.send (JR.send (StringMaker.jnew_0) jm_append_1 _text) jm_append_1 (JR.toString (JR.send (SmallIntegerSingletonFactory.jm_getInstance_0) jm_getAt_1 _index))) jm_toString_0))
-        (JR.send (JR.get-field f_gauge this) jm_setValue_1 (+ (JR.send (JR.get-field f_gauge this) jm_getValue_0) (/ (JR.send this jm_getMaxValue_0) (JR.toDouble _value)))))))
+        (JR.send (JR.get-field f_gauge this) jm_setValue_1 (+ (JR.send (JR.get-field f_gauge this) jm_getValue_0) (JR.f32 (JR.fdiv (JR.send this jm_getMaxValue_0) (JR.f32 _value))))))))
     (define/public (jm_addPortion_3 _value _text _index)
     (let ()
       (let/ec jreturn
         (JR.send this jm_setText_1 (JR.send (JR.send (JR.send (StringMaker.jnew_0) jm_append_1 _text) jm_append_1 (JR.toString (JR.send (SmallIntegerSingletonFactory.jm_getInstance_0) jm_getAt_1 _index))) jm_toString_0))
         (PreLogUtil.jm_put_3 (JR.get-field f_text this) this (JR.get-field f_ADD_PORTION this))
-        (JR.send (JR.get-field f_gauge this) jm_setValue_1 (+ (JR.send (JR.get-field f_gauge this) jm_getValue_0) (/ (JR.send this jm_getMaxValue_0) (JR.toDouble _value)))))))
+        (JR.send (JR.get-field f_gauge this) jm_setValue_1 (+ (JR.send (JR.get-field f_gauge this) jm_getValue_0) (JR.f32 (JR.fdiv (JR.send this jm_getMaxValue_0) (JR.f32 _value))))))))
     (define/public (jm_addNormalPortion_2 _value _text)
     (let ()
       (let/ec jreturn
@@ -161,12 +161,12 @@
             (begin
             (PreLogUtil.jm_put_3 _text this (JR.get-field f_ADD_PORTION this))))
         (JR.send this jm_setText_1 _text)
-        (JR.send (JR.get-field f_gauge this) jm_setValue_1 (+ (JR.send (JR.get-field f_gauge this) jm_getValue_0) (/ (JR.send this jm_getMaxValue_0) (JR.toDouble _value)))))))
+        (JR.send (JR.get-field f_gauge this) jm_setValue_1 (+ (JR.send (JR.get-field f_gauge this) jm_getValue_0) (JR.f32 (JR.fdiv (JR.send this jm_getMaxValue_0) (JR.f32 _value))))))))
     (define/public (jm_setValue_1 _value)
     (let ()
       (let/ec jreturn
-        (JR.set-field! f_value this (JR.toDouble _value))
-        (JR.send (JR.get-field f_gauge this) jm_setValue_1 (JR.toDouble _value)))))
+        (JR.set-field! f_value this (JR.f32 _value))
+        (JR.send (JR.get-field f_gauge this) jm_setValue_1 (JR.f32 _value)))))
     (define/override (jm_paint_1 _graphics)
     (let ()
       (let/ec jreturn
@@ -179,7 +179,7 @@
         (JR.send _graphics jm_fillRect_4 0 0 (JR.send (JR.get-field f_displayInfo this) jm_getLastWidth_0) (JR.send (JR.get-field f_displayInfo this) jm_getLastHeight_0))
         (JR.send (JR.get-field f_gauge this) jm_paintXY_3 _graphics 0 0)
         (JR.set-field! f_hasPainted this #t))))
-    (define/override (jm_paintThreed_1 _graphics)
+    (define/public (jm_paintThreed_1 _graphics)
     (let ()
       (let/ec jreturn (void))))
     (define/public (jm_getValue_0)
@@ -212,7 +212,7 @@
     
     
     (set-field! f_GAUGE_PAINTABLE this (ProgressPaintable.jnew_1 this))
-    (set-field! f_maxValue this 100.0)
+    (set-field! f_maxValue this (JR.f32 100.0))
     
     (set-field! f_TEXT this (JR.get-field f_LOADING (JR.get-field f_commonStrings this)))
     (set-field! f_updateMyFontProcessor this (UpdateMyFontProcessor.jnew_1 this))
@@ -228,7 +228,7 @@
       [janon_m1 (lambda (janonSelf)
     (let ()
       (let/ec jreturn
-            (send (get-field f_pathFindingThreadPool this) jm_runAPriorityTask_0))))]
+            (send _pathFindingThreadPool jm_runAPriorityTask_0))))]
       [janon (new (class (Processor.jclassValue) (super-new)
         (define/override (jm_process_0) (janon_m1 this))) [jclass "Processor"])])
     (JR.clinitChain (Processor.jclassValue))

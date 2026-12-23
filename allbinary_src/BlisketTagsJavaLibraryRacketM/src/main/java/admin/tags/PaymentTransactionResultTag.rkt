@@ -1,44 +1,46 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package admin.tags
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package admin.tags
 
-local PaymentTransactionResultHelperFactory = require("admin.taghelpers.PaymentTransactionResultHelperFactory")
-local TableTag = require("admin.tags.TableTag")
+(require racket/class racket/lazy-require
+  "../../allbinary_java.rkt"
+  "./TableTag.rkt")
+(lazy-require ["../../admin/taghelpers/PaymentTransactionResultHelperFactory.rkt" (PaymentTransactionResultHelperFactory.jnew_0)])
+(provide (all-defined-out))
+(provide (all-from-out "./TableTag.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define PaymentTransactionResultTag%
+  (class TableTag%
+    (super-new)
+    (define/override (jm_getClass_0) "admin.tags.PaymentTransactionResultTag")))
+(define (PaymentTransactionResultTag.jclassValue) PaymentTransactionResultTag%)
+(JR.registerType "PaymentTransactionResultTag" PaymentTransactionResultTag%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! PaymentTransactionResultTag% TableTag% #f)
 
-local PaymentTransactionResultTag = {}
-PaymentTransactionResultTag.__index = PaymentTransactionResultTag
-PaymentTransactionResultTag.className = "PaymentTransactionResultTag"
-setmetatable(PaymentTransactionResultTag, {__index = TableTag})
+(define (PaymentTransactionResultTag.jinit_0 this)
+  (TableTag.jinit_0 this)
+    (let ()
+      (let/ec jreturn
+        (JR.send this jm_setTagHelperFactory_1 (PaymentTransactionResultHelperFactory.jnew_0))
+        (JR.send this jm_setTagRequestHelperFactory_1 (PaymentTransactionResultHelperFactory.jnew_0)))))
+(define (PaymentTransactionResultTag.jnew_0)
+  (JR.clinitChain TableTag%)
+  (define this (new PaymentTransactionResultTag% [jclass "PaymentTransactionResultTag"]))
+  (PaymentTransactionResultTag.jinit_0 this)
+  this)
 
 
-function PaymentTransactionResultTag.new()
-    local self = setmetatable(TableTag.new(), PaymentTransactionResultTag)
-        self:setTagHelperFactory(PaymentTransactionResultHelperFactory.new())
-        self:setTagRequestHelperFactory(PaymentTransactionResultHelperFactory.new())
-    return self
-end
-
-return PaymentTransactionResultTag
 

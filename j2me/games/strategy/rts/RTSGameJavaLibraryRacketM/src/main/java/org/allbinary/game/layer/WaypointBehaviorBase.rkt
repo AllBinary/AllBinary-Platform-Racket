@@ -26,6 +26,7 @@
 (define WaypointBehaviorBase%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.layer.WaypointBehaviorBase")
     (field [f_ownedWaypointList JR.null])
     (field [f_waypointOverridesAttacking #f])
     (field [f_waypoint JR.null])
@@ -33,7 +34,7 @@
     (define/public (jm_getName_0)
     (let ()
       (let/ec jreturn
-        (jreturn (JR.className this)))))
+        (jreturn (JR.javaClass this)))))
     (define/public (jm_isRunning_0)
     (let ()
       (let/ec jreturn
@@ -44,19 +45,19 @@
     (define/public (jm_getOwnedWaypointList_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_ownedWaypointList this)))))
+        (jreturn (JR.get-field f_ownedWaypointList this)))))
     (define/public (jm_getWaypoint_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_waypoint this)))))
+        (jreturn (JR.get-field f_waypoint this)))))
     (define/public (jm_setWaypoint_1 _waypoint)
     (let ()
       (let/ec jreturn
-        (set-field! f_waypoint this _waypoint))))
+        (JR.set-field! f_waypoint this _waypoint))))
     (define/public (jm_getSteeringVisitorList_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_steeringVisitorList this)))))
+        (jreturn (JR.get-field f_steeringVisitorList this)))))
     (define/public (jm_getMovementLogicAsString_0)
     (let ()
       (let/ec jreturn
@@ -92,7 +93,7 @@
     (define/public (jm_isWaypointOverridesAttacking_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_waypointOverridesAttacking this)))))
+        (jreturn (JR.get-field f_waypointOverridesAttacking this)))))
     (define/public (jm_getNextUnvisitedPathGeographicMapCellPosition_0)
     (let ()
       (let/ec jreturn
@@ -125,6 +126,7 @@
     (let ()
       (let/ec jreturn (void))))))
 (define (WaypointBehaviorBase.jclassValue) WaypointBehaviorBase%)
+(JR.registerType "WaypointBehaviorBase" WaypointBehaviorBase%)
 
 (define (WaypointBehaviorBase.jinit_0 this)
     
@@ -133,7 +135,7 @@
     (set-field! f_steeringVisitorList this (BasicArrayListD.jnew_0))
     (let ()
       (let/ec jreturn
-        (set-field! f_ownedWaypointList this (BasicArrayListS.jnew_1 1)))))
+        (JR.set-field! f_ownedWaypointList this (BasicArrayListS.jnew_1 1)))))
 (define (WaypointBehaviorBase.jnew_0)
   (define this (new WaypointBehaviorBase% [jclass "WaypointBehaviorBase"]))
   (WaypointBehaviorBase.jinit_0 this)

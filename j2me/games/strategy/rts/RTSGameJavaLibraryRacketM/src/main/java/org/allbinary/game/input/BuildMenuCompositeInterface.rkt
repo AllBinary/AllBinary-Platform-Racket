@@ -21,6 +21,7 @@
 (define BuildMenuCompositeInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.input.BuildMenuCompositeInterface")
     (define/public (jm_getCurrentScrollSelectionForm_0)
       (raise (JR.newException "AbstractMethodError" "getCurrentScrollSelectionForm")))
     (define/public (jm_setCurrentScrollSelectionForm_1 _currentScrollSelectionForm)
@@ -28,6 +29,7 @@
     (define/public (jm_getBuildingScrollSelectionForm_0)
       (raise (JR.newException "AbstractMethodError" "getBuildingScrollSelectionForm")))))
 (define (BuildMenuCompositeInterface.jclassValue) BuildMenuCompositeInterface%)
+(JR.registerType "BuildMenuCompositeInterface" BuildMenuCompositeInterface%)
 
 (define (BuildMenuCompositeInterface.jinit_0 this)
   (void))

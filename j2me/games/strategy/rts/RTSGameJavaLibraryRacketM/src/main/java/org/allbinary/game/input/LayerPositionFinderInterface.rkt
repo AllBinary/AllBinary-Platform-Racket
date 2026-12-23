@@ -21,9 +21,11 @@
 (define LayerPositionFinderInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.input.LayerPositionFinderInterface")
     (define/public (jm_getLayerInterface_1 _geographicMapCellPosition)
       (raise (JR.newException "AbstractMethodError" "getLayerInterface")))))
 (define (LayerPositionFinderInterface.jclassValue) LayerPositionFinderInterface%)
+(JR.registerType "LayerPositionFinderInterface" LayerPositionFinderInterface%)
 
 (define (LayerPositionFinderInterface.jinit_0 this)
   (void))

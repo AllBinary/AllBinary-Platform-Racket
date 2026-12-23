@@ -1,47 +1,44 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.business.context.modules.storefront.statistics.users
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.business.context.modules.storefront.statistics.users
 
-local TableMappingInterface = require("org.allbinary.data.tables.TableMappingInterface")
+(require racket/class racket/lazy-require
+  "../../../../../../../../allbinary_java.rkt"
+  "../../../../../../../../org/allbinary/data/tables/TableMappingInterface.rkt"
+  "../../../../../../../../java/lang/Long.rkt")
+(provide (all-defined-out))
+(provide (all-from-out "../../../../../../../../org/allbinary/data/tables/TableMappingInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+;import org.allbinary.business.user.commerce.money.Money;
+(define StoreFrontUsersStatisticsInterface%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.business.context.modules.storefront.statistics.users.StoreFrontUsersStatisticsInterface")
+    (define/public (jm_getNumberOfUsers_0)
+      (raise (JR.newException "AbstractMethodError" "getNumberOfUsers")))
+    (define/public (jm_getNumberOfUsersByRole_1 _role)
+      (raise (JR.newException "AbstractMethodError" "getNumberOfUsersByRole")))))
+(define (StoreFrontUsersStatisticsInterface.jclassValue) StoreFrontUsersStatisticsInterface%)
+(JR.registerType "StoreFrontUsersStatisticsInterface" StoreFrontUsersStatisticsInterface%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
---import org.allbinary.business.user.commerce.money.Money;
--- Java interface
-local StoreFrontUsersStatisticsInterface = {}
-StoreFrontUsersStatisticsInterface.__index = StoreFrontUsersStatisticsInterface
-StoreFrontUsersStatisticsInterface.className = "StoreFrontUsersStatisticsInterface"
-setmetatable(StoreFrontUsersStatisticsInterface, {__index = TableMappingInterface})
-
-
-function StoreFrontUsersStatisticsInterface:getNumberOfUsers()
-    error("abstract method getNumberOfUsers")
-end
+(define (StoreFrontUsersStatisticsInterface.jinit_0 this)
+  (void))
+(define (StoreFrontUsersStatisticsInterface.jnew_0)
+  (define this (new StoreFrontUsersStatisticsInterface% [jclass "StoreFrontUsersStatisticsInterface"]))
+  (StoreFrontUsersStatisticsInterface.jinit_0 this)
+  this)
 
 
-function StoreFrontUsersStatisticsInterface:getNumberOfUsersByRole(role)
-    error("abstract method getNumberOfUsersByRole")
-end
-
-return StoreFrontUsersStatisticsInterface
 

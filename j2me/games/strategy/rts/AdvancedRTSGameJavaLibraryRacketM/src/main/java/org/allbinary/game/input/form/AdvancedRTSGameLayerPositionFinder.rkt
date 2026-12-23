@@ -26,15 +26,17 @@
 (define AdvancedRTSGameLayerPositionFinder%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.input.form.AdvancedRTSGameLayerPositionFinder")
     (define/public (jm_getLayerInterface_1 _geographicMapCellPosition)
     (let ([_layerInterface JR.null])
       (let/ec jreturn
-        (set! _layerInterface (send (DropCellPositionHistory.jm_getInstance_0) jm_getLayerInterface_1 _geographicMapCellPosition))
+        (set! _layerInterface (JR.send (DropCellPositionHistory.jm_getInstance_0) jm_getLayerInterface_1 _geographicMapCellPosition))
         (when (eq? _layerInterface (AllBinaryLayer.jstatic_NULL_ALLBINARY_LAYER))
             (begin
-            (set! _layerInterface (send (WaypointCellPositionHistory.jm_getInstance_0) jm_getLayerInterface_1 _geographicMapCellPosition))))
+            (set! _layerInterface (JR.send (WaypointCellPositionHistory.jm_getInstance_0) jm_getLayerInterface_1 _geographicMapCellPosition))))
         (jreturn _layerInterface))))))
 (define (AdvancedRTSGameLayerPositionFinder.jclassValue) AdvancedRTSGameLayerPositionFinder%)
+(JR.registerType "AdvancedRTSGameLayerPositionFinder" AdvancedRTSGameLayerPositionFinder%)
 
 (define AdvancedRTSGameLayerPositionFinder.jcell_instance 'jnone)
 (define (AdvancedRTSGameLayerPositionFinder.jstatic_instance)

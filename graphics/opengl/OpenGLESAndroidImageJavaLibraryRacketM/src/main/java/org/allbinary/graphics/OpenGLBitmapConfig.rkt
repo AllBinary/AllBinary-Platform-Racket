@@ -1,46 +1,40 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2026 AllBinary 
--- 
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
--- 
--- Created By: Travis Berthelot 
---  
--- Generated Code Do Not Modify
--- package org.allbinary.graphics
+#lang racket/base
+;; 
+;; AllBinary Open License Version 1 
+;; Copyright (c) 2026 AllBinary 
+;; 
+;; By agreeing to this license you and any business entity you represent are 
+;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;; 
+;; Created By: Travis Berthelot 
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.graphics
 
-local Bitmap = require("android.graphics.Bitmap")
+(require racket/class racket/lazy-require
+  "../../../allbinary_java.rkt")
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define OpenGLBitmapConfig%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.OpenGLBitmapConfig")
+    (field [f_bitmapConfig JR.null])))
+(define (OpenGLBitmapConfig.jclassValue) OpenGLBitmapConfig%)
+(JR.registerType "OpenGLBitmapConfig" OpenGLBitmapConfig%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local OpenGLBitmapConfig = {}
-OpenGLBitmapConfig.__index = OpenGLBitmapConfig
-OpenGLBitmapConfig.className = "OpenGLBitmapConfig"
-
-function OpenGLBitmapConfig:_init_fields()
-    self.bitmapConfig = nil
-end
+(define (OpenGLBitmapConfig.jinit_1 this _bitmapConfig)
+    
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_bitmapConfig this _bitmapConfig))))
+(define (OpenGLBitmapConfig.jnew_1 _bitmapConfig)
+  (define this (new OpenGLBitmapConfig% [jclass "OpenGLBitmapConfig"]))
+  (OpenGLBitmapConfig.jinit_1 this _bitmapConfig)
+  this)
 
 
-function OpenGLBitmapConfig.new(bitmapConfig)
-    local self = setmetatable({}, OpenGLBitmapConfig)
-    self:_init_fields()
-        self.bitmapConfig = bitmapConfig
-    return self
-end
-
-return OpenGLBitmapConfig
 

@@ -22,12 +22,14 @@
 (define LocalPlayerBuildingEventHandler%
   (class BasicEventHandler%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.layer.building.event.LocalPlayerBuildingEventHandler")
     (define/override (jm_process_2 _eventObject _eventListenerInterface)
     (let ([_buildingEventListenerInterface JR.null])
       (let/ec jreturn
         (set! _buildingEventListenerInterface _eventListenerInterface)
-        (send _buildingEventListenerInterface jm_onBuildingEvent_1 _eventObject))))))
+        (JR.send _buildingEventListenerInterface jm_onBuildingEvent_1 _eventObject))))))
 (define (LocalPlayerBuildingEventHandler.jclassValue) LocalPlayerBuildingEventHandler%)
+(JR.registerType "LocalPlayerBuildingEventHandler" LocalPlayerBuildingEventHandler%)
 
 (JR.registerClass! LocalPlayerBuildingEventHandler% BasicEventHandler% #f)
 

@@ -60,11 +60,11 @@
     (define/public (jm_nextFrame_0)
     (let ()
       (let/ec jreturn
-        (JR.set-field! f_totalFrames this (JR.i64 (+ (JR.get-field f_totalFrames this) 1))))))
+        (JR.update! (JR.get-field f_totalFrames this) jold (JR.i64 (+ jold 1))))))
     (define/public (jm_nextRefresh_0)
     (let ()
       (let/ec jreturn
-        (JR.set-field! f_totalRefreshes this (JR.i64 (+ (JR.get-field f_totalRefreshes this) 1))))))
+        (JR.update! (JR.get-field f_totalRefreshes this) jold (JR.i64 (+ jold 1))))))
     (define/public (jm_getRefreshRate_0)
     (let ([_elapsed JR.null][_time JR.null])
       (let/ec jreturn

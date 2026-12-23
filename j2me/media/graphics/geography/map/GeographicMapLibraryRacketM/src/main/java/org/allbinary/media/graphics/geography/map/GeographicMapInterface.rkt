@@ -22,6 +22,7 @@
 (define GeographicMapInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.graphics.geography.map.GeographicMapInterface")
     (define/public (jm_getId_0)
       (raise (JR.newException "AbstractMethodError" "getId")))
     (define/public (jm_getName_0)
@@ -51,6 +52,7 @@
     (define/public (jm_getBackgroundBasicColor_0)
       (raise (JR.newException "AbstractMethodError" "getBackgroundBasicColor")))))
 (define (GeographicMapInterface.jclassValue) GeographicMapInterface%)
+(JR.registerType "GeographicMapInterface" GeographicMapInterface%)
 
 (define (GeographicMapInterface.jinit_0 this)
   (void))

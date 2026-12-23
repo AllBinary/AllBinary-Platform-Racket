@@ -1,65 +1,61 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.business.init.db
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.business.init.db
 
-local PreLogUtil = require("org.allbinary.logic.communication.log.PreLogUtil")
-local DbConnectionInfo = require("org.allbinary.business.init.db.DbConnectionInfo")
+(require racket/class racket/lazy-require
+  "../../../../../allbinary_java.rkt"
+  "./DbConnectionInfo.rkt")
+(lazy-require ["../../../../../org/allbinary/logic/communication/log/PreLogUtil.rkt" (PreLogUtil.jm_put_3)])
+(provide (all-defined-out))
+(provide (all-from-out "./DbConnectionInfo.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+;import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
+(define DbInitInfo%
+  (class DbConnectionInfo%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.business.init.db.DbInitInfo")
+    (define/override (jm_getUrl_0)
+    (let ([_url JR.null])
+      (let/ec jreturn
+        (set! _url (super jm_getUrl_0))
+        (PreLogUtil.jm_put_3 (JR.concat "Url: " _url) this "getUrl")
+        (jreturn _url))))
+    (define/public (jm_write_0)
+    (let ()
+      (let/ec jreturn (void))))
+    (define/public (jm_load_0)
+    (let ()
+      (let/ec jreturn (void))))
+    (define/public (jm_setHasRead_1 _value)
+    (let ()
+      (let/ec jreturn (void))))))
+(define (DbInitInfo.jclassValue) DbInitInfo%)
+(JR.registerType "DbInitInfo" DbInitInfo%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! DbInitInfo% DbConnectionInfo% #f)
 
---import org.allbinary.logic.communication.log.config.type.LogConfigTypes;
-local DbInitInfo = {}
-DbInitInfo.__index = DbInitInfo
-DbInitInfo.className = "DbInitInfo"
-setmetatable(DbInitInfo, {__index = DbConnectionInfo})
-
-
-function DbInitInfo.new(initFileName, read)
-    local self = setmetatable(DbConnectionInfo.new(), DbInitInfo)
-        -- super(...) made self above
-    return self
-end
-
-
-function DbInitInfo:getUrl()
-        local url = DbConnectionInfo.getUrl(self)
-        PreLogUtil.put("Url: " .. url, self, "getUrl")
-        return url
-end
-
-
--- throws Exception
-function DbInitInfo:write()
-end
-
-
--- throws Exception
-function DbInitInfo:load()
-end
+(define (DbInitInfo.jinit_2 this _initFileName _read)
+  (DbConnectionInfo.jinit_0 this)
+    (let ()
+      (let/ec jreturn
+        (void))))
+(define (DbInitInfo.jnew_2 _initFileName _read)
+  (JR.clinitChain DbConnectionInfo%)
+  (define this (new DbInitInfo% [jclass "DbInitInfo"]))
+  (DbInitInfo.jinit_2 this _initFileName _read)
+  this)
 
 
-function DbInitInfo:setHasRead(value)
-end
-
-return DbInitInfo
 

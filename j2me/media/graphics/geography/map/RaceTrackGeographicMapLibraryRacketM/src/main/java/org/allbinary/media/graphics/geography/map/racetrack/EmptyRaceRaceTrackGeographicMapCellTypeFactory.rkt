@@ -25,8 +25,10 @@
 
 (define EmptyRaceRaceTrackGeographicMapCellTypeFactory%
   (class RaceTrackGeographicMapCellTypeFactory%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.graphics.geography.map.racetrack.EmptyRaceRaceTrackGeographicMapCellTypeFactory")))
 (define (EmptyRaceRaceTrackGeographicMapCellTypeFactory.jclassValue) EmptyRaceRaceTrackGeographicMapCellTypeFactory%)
+(JR.registerType "EmptyRaceRaceTrackGeographicMapCellTypeFactory" EmptyRaceRaceTrackGeographicMapCellTypeFactory%)
 
 (JR.registerClass! EmptyRaceRaceTrackGeographicMapCellTypeFactory% RaceTrackGeographicMapCellTypeFactory% #f)
 
@@ -43,9 +45,9 @@
     (let ([_commonStrings JR.null])
       (let/ec jreturn
         (set! _commonStrings (CommonStrings.jm_getInstance_0))
-        (set-field! f_EMPTY_CELL_TYPE this (RaceTrackGeographicMapCellType.jnew_4 (get-field f_EMPTY _commonStrings) 0 (get-field f_MAX_NODE_COST (PathFindingNodeCostInfoData.jm_getInstance_0)) 1))
-        (set-field! f_EASY_CELL_TYPE this (RaceTrackGeographicMapCellType.jnew_4 "Easy" 19 1 0))
-        (set-field! f_FINISH_LINE_ROAD_CELL_TYPE this (get-field f_DEFAULT_FINISH_LINE_ROAD_CELL_TYPE this)))))
+        (JR.set-field! f_EMPTY_CELL_TYPE this (RaceTrackGeographicMapCellType.jnew_4 (JR.get-field f_EMPTY _commonStrings) 0 (JR.get-field f_MAX_NODE_COST (PathFindingNodeCostInfoData.jm_getInstance_0)) 1))
+        (JR.set-field! f_EASY_CELL_TYPE this (RaceTrackGeographicMapCellType.jnew_4 "Easy" 19 1 0))
+        (JR.set-field! f_FINISH_LINE_ROAD_CELL_TYPE this (JR.get-field f_DEFAULT_FINISH_LINE_ROAD_CELL_TYPE this)))))
 (define (EmptyRaceRaceTrackGeographicMapCellTypeFactory.jnew_0)
   (JR.clinitChain RaceTrackGeographicMapCellTypeFactory%)
   (define this (new EmptyRaceRaceTrackGeographicMapCellTypeFactory% [jclass "EmptyRaceRaceTrackGeographicMapCellTypeFactory"]))

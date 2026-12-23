@@ -1,66 +1,51 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.input.automation.module.actions.script.condition.processors.output
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.input.automation.module.actions.script.condition.processors.output
 
-local DomSearchHelper = require("org.allbinary.data.tree.dom.DomSearchHelper")
-local Node = require("org.w3c.dom.Node")
+(require racket/class racket/lazy-require
+  "../../../../../../../../../../allbinary_java.rkt")
+(lazy-require ["../../../../../../../../../../org/allbinary/data/tree/dom/DomSearchHelper.rkt" (DomSearchHelper.jm_getNodeNoThrow_2)])
+(lazy-require ["./ImageActionScriptOutputData.rkt" (ImageActionScriptOutputData.jstatic_NAME)])
+(lazy-require ["./ImageActionScriptOutput.rkt" (ImageActionScriptOutput.jnew_1)])
+(provide (all-defined-out))
 
--- Java library Throwable. tostring gives the message like Java getMessage.
-local function java_exception(className, message, cause)
-    if cause == nil and type(message) == "table" then
-        cause = message
-        message = tostring(message)
-    end
-    local exception = {className = className, message = message, cause = cause}
-    function exception:getMessage() return self.message end
-    function exception:getCause() return self.cause end
-    function exception:printStackTrace() print(debug.traceback(tostring(self))) end
-    return setmetatable(exception, {__tostring = function(self) if self.message ~= nil then return tostring(self.message) end return self.className end})
-end
+(define ProfileActionScriptOutputFactory%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.input.automation.module.actions.script.condition.processors.output.ProfileActionScriptOutputFactory")))
+(define (ProfileActionScriptOutputFactory.jclassValue) ProfileActionScriptOutputFactory%)
+(JR.registerType "ProfileActionScriptOutputFactory" ProfileActionScriptOutputFactory%)
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define (ProfileActionScriptOutputFactory.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
+(define (ProfileActionScriptOutputFactory.jnew_0)
+  (define this (new ProfileActionScriptOutputFactory% [jclass "ProfileActionScriptOutputFactory"]))
+  (ProfileActionScriptOutputFactory.jinit_0 this)
+  this)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local ProfileActionScriptOutputFactory = {}
-ProfileActionScriptOutputFactory.__index = ProfileActionScriptOutputFactory
-ProfileActionScriptOutputFactory.className = "ProfileActionScriptOutputFactory"
-
-
-function ProfileActionScriptOutputFactory.new()
-    local self = setmetatable({}, ProfileActionScriptOutputFactory)
-    return self
-end
+(define (ProfileActionScriptOutputFactory.jm_getInstance_1 _node)
+    (let ([_profileActionScriptOutputInterface JR.null])
+      (let/ec jreturn
+        (set! _profileActionScriptOutputInterface JR.null)
+        (if (not (JR.null? (DomSearchHelper.jm_getNodeNoThrow_2 (ImageActionScriptOutputData.jstatic_NAME) (JR.send _node jm_getChildNodes_0))))
+            (begin
+            (set! _profileActionScriptOutputInterface (ImageActionScriptOutput.jnew_1 _node)))
+            (begin
+            (raise (JR.newException "Exception" "No Such ActionScript Output"))))
+        (jreturn _profileActionScriptOutputInterface))))
 
 
--- throws Exception
-function ProfileActionScriptOutputFactory.getInstance(node)
-        local profileActionScriptOutputInterface = nil
-        if DomSearchHelper.getNodeNoThrow(ImageActionScriptOutputData.NAME, node:getChildNodes()) ~= nil then
-            profileActionScriptOutputInterface = ImageActionScriptOutput.new(node)
-        else
-            error(java_exception("Exception", "No Such ActionScript Output"), 0)
-        end
-        return profileActionScriptOutputInterface
-end
-
-return ProfileActionScriptOutputFactory
 

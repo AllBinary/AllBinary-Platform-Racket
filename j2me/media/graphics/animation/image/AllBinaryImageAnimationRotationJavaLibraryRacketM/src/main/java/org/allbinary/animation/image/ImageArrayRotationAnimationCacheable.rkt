@@ -27,20 +27,22 @@
 (define ImageArrayRotationAnimationCacheable%
   (class AdjustedImageArrayRotationAnimation%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.animation.image.ImageArrayRotationAnimationCacheable")
     (define/public (jm_getKey_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0))))))
+        (jreturn (JR.get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0))))))
     (define/override (jm_toString_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0))))))))
+        (jreturn (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0))))))))
 (define (ImageArrayRotationAnimationCacheable.jclassValue) ImageArrayRotationAnimationCacheable%)
+(JR.registerType "ImageArrayRotationAnimationCacheable" ImageArrayRotationAnimationCacheable%)
 
 (JR.registerClass! ImageArrayRotationAnimationCacheable% AdjustedImageArrayRotationAnimation% #f)
 
 (define (ImageArrayRotationAnimationCacheable.jinit_2 this _anyType _animationBehavior)
-  (AdjustedImageArrayRotationAnimation.jinit_6 this (send _anyType jm_getImageArray_0) (send _anyType jm_getAngleInfoP_0) (send _anyType jm_getTotalAngle_0) (send _anyType jm_getDx_0) (send _anyType jm_getDy_0) _animationBehavior)
+  (AdjustedImageArrayRotationAnimation.jinit_6 this (JR.send _anyType jm_getImageArray_0) (JR.send _anyType jm_getAngleInfoP_0) (JR.send _anyType jm_getTotalAngle_0) (JR.send _anyType jm_getDx_0) (JR.send _anyType jm_getDy_0) _animationBehavior)
     (let ()
       (let/ec jreturn
         (void))))

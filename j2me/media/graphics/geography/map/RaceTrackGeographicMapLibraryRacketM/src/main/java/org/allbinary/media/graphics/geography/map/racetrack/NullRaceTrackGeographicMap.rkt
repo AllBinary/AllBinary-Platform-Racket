@@ -24,6 +24,7 @@
 (define NullRaceTrackGeographicMap%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.graphics.geography.map.racetrack.NullRaceTrackGeographicMap")
     (define/public (jm_getId_0)
     (let ()
       (let/ec jreturn
@@ -97,6 +98,7 @@
       (let/ec jreturn
         (raise (JR.newException "RuntimeException")))))))
 (define (NullRaceTrackGeographicMap.jclassValue) NullRaceTrackGeographicMap%)
+(JR.registerType "NullRaceTrackGeographicMap" NullRaceTrackGeographicMap%)
 
 (define NullRaceTrackGeographicMap.jcell_NULL_RACE_TRACK_GEOGRAPHIC_MAP 'jnone)
 (define (NullRaceTrackGeographicMap.jstatic_NULL_RACE_TRACK_GEOGRAPHIC_MAP)

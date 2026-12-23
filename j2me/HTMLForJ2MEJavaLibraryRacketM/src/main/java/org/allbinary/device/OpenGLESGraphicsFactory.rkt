@@ -1,31 +1,28 @@
--- Generated Code Do Not Modify
--- package org.allbinary.device
+#lang racket/base
+;; Generated Code Do Not Modify
+;; package org.allbinary.device
+
+(require racket/class racket/lazy-require
+  "../../../allbinary_java.rkt")
+(provide (all-defined-out))
+
+(define OpenGLESGraphicsFactory%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.device.OpenGLESGraphicsFactory")
+    (define/public (jm_getOpenGLESGraphicsInstance_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn JR.null))))))
+(define (OpenGLESGraphicsFactory.jclassValue) OpenGLESGraphicsFactory%)
+(JR.registerType "OpenGLESGraphicsFactory" OpenGLESGraphicsFactory%)
+
+(define (OpenGLESGraphicsFactory.jinit_0 this)
+  (void))
+(define (OpenGLESGraphicsFactory.jnew_0)
+  (define this (new OpenGLESGraphicsFactory% [jclass "OpenGLESGraphicsFactory"]))
+  (OpenGLESGraphicsFactory.jinit_0 this)
+  this)
 
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
-
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local OpenGLESGraphicsFactory = {}
-OpenGLESGraphicsFactory.__index = OpenGLESGraphicsFactory
-OpenGLESGraphicsFactory.className = "OpenGLESGraphicsFactory"
-
-function OpenGLESGraphicsFactory.new()
-    local self = setmetatable({}, OpenGLESGraphicsFactory)
-    return self
-end
-
-
-function OpenGLESGraphicsFactory:getOpenGLESGraphicsInstance()
-        return nil
-end
-
-return OpenGLESGraphicsFactory
 

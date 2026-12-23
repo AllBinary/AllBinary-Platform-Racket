@@ -29,6 +29,7 @@
 (define BaseRaceTrackGeographicMap%
   (class BasicGeographicMap%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.graphics.geography.map.racetrack.BaseRaceTrackGeographicMap")
     (field [f_logUtil JR.null])
     (field [f_raceTrackInfo JR.null])
     (field [f_raceTrackData JR.null])
@@ -36,27 +37,27 @@
     (define/public (jm_getRaceTrackInfo_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_raceTrackInfo this)))))
+        (jreturn (JR.get-field f_raceTrackInfo this)))))
     (define/public (jm_setRaceTrackInfo_1 _aRaceTrackInfo)
     (let ()
       (let/ec jreturn
-        (set-field! f_raceTrackInfo this _aRaceTrackInfo))))
+        (JR.set-field! f_raceTrackInfo this _aRaceTrackInfo))))
     (define/public (jm_setMiniBasicGeographicMap_1 _miniBasicGeographicMap)
     (let ()
       (let/ec jreturn
-        (set-field! f_miniGeographicMap this _miniBasicGeographicMap))))
+        (JR.set-field! f_miniGeographicMap this _miniBasicGeographicMap))))
     (define/public (jm_getMiniBasicGeographicMap_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_miniGeographicMap this)))))
+        (jreturn (JR.get-field f_miniGeographicMap this)))))
     (define/public (jm_getRaceTrackData_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_raceTrackData this)))))
+        (jreturn (JR.get-field f_raceTrackData this)))))
     (define/public (jm_setRaceTrackData_1 _raceTrackData)
     (let ()
       (let/ec jreturn
-        (set-field! f_raceTrackData this _raceTrackData))))
+        (JR.set-field! f_raceTrackData this _raceTrackData))))
     (define/override (jm_getId_0)
     (let ()
       (let/ec jreturn
@@ -90,11 +91,12 @@
       (let/ec jreturn
         (jreturn (super jm_getBackgroundBasicColor_0)))))))
 (define (BaseRaceTrackGeographicMap.jclassValue) BaseRaceTrackGeographicMap%)
+(JR.registerType "BaseRaceTrackGeographicMap" BaseRaceTrackGeographicMap%)
 
 (JR.registerClass! BaseRaceTrackGeographicMap% BasicGeographicMap% #f)
 
 (define (BaseRaceTrackGeographicMap.jinit_7 this _raceTrackInfo _raceTrackData _tiledLayer _miniGeographicMap _geographicMapCellPositionFactoryInterface _geographicMapCellPositionBaseFactory _geographicMapCellTypeFactory)
-  (BasicGeographicMap.jinit_9 this (send _raceTrackInfo jm_getId_0) (send _raceTrackInfo jm_getName_0) (send _raceTrackData jm_getCellTypeIdToGeographicMapCellTypeArray_0) _tiledLayer (send _raceTrackInfo jm_getForegroundBasicColor_0) (send _raceTrackInfo jm_getBackgroundBasicColor_0) _geographicMapCellPositionFactoryInterface _geographicMapCellPositionBaseFactory _geographicMapCellTypeFactory)
+  (BasicGeographicMap.jinit_9 this (JR.send _raceTrackInfo jm_getId_0) (JR.send _raceTrackInfo jm_getName_0) (JR.send _raceTrackData jm_getCellTypeIdToGeographicMapCellTypeArray_0) _tiledLayer (JR.send _raceTrackInfo jm_getForegroundBasicColor_0) (JR.send _raceTrackInfo jm_getBackgroundBasicColor_0) _geographicMapCellPositionFactoryInterface _geographicMapCellPositionBaseFactory _geographicMapCellTypeFactory)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     
     
@@ -102,21 +104,21 @@
     (let ([_miniTiledLayer JR.null][_error JR.null][_commonStrings JR.null])
       (let/ec jreturn
         (void)
-        (set-field! f_raceTrackInfo this _raceTrackInfo)
-        (set-field! f_raceTrackData this _raceTrackData)
-        (set-field! f_miniGeographicMap this _miniGeographicMap)
-        (set! _miniTiledLayer (send (get-field f_miniGeographicMap this) jm_getAllBinaryTiledLayer_0))
-        (when (not (= (send _miniTiledLayer jm_getColumns_0) (JR.className (send this jm_getGeographicMapCellPositionFactory_0))))
+        (JR.set-field! f_raceTrackInfo this _raceTrackInfo)
+        (JR.set-field! f_raceTrackData this _raceTrackData)
+        (JR.set-field! f_miniGeographicMap this _miniGeographicMap)
+        (set! _miniTiledLayer (JR.send (JR.get-field f_miniGeographicMap this) jm_getAllBinaryTiledLayer_0))
+        (when (not (= (JR.send _miniTiledLayer jm_getColumns_0) (JR.send (JR.send this jm_getGeographicMapCellPositionFactory_0) jm_getColumns_0)))
             (begin
-            (set! _error (send (send (send (send (send (StringMaker.jnew_0) jm_append_1 "RaceTrackMap has incorrect Mini Map columns: ") jm_appendint_1 (send _miniTiledLayer jm_getColumns_0)) jm_append_1 " != ") jm_appendint_1 (JR.className (send this jm_getGeographicMapCellPositionFactory_0))) jm_toString_0))
+            (set! _error (JR.send (JR.send (JR.send (JR.send (JR.send (StringMaker.jnew_0) jm_append_1 "RaceTrackMap has incorrect Mini Map columns: ") jm_appendint_1 (JR.send _miniTiledLayer jm_getColumns_0)) jm_append_1 " != ") jm_appendint_1 (JR.send (JR.send this jm_getGeographicMapCellPositionFactory_0) jm_getColumns_0)) jm_toString_0))
             (set! _commonStrings (CommonStrings.jm_getInstance_0))
-            (send (get-field f_logUtil this) jm_putF_3 (get-field f_EXCEPTION _commonStrings) this (get-field f_CONSTRUCTOR _commonStrings))
+            (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.get-field f_EXCEPTION _commonStrings) this (JR.get-field f_CONSTRUCTOR _commonStrings))
             (raise (JR.newException "Exception" _error))))
-        (when (not (= (send _miniTiledLayer jm_getRows_0) (JR.className (send this jm_getGeographicMapCellPositionFactory_0))))
+        (when (not (= (JR.send _miniTiledLayer jm_getRows_0) (JR.send (JR.send this jm_getGeographicMapCellPositionFactory_0) jm_getRows_0)))
             (begin
             (set! _error "RaceTrackMap has incorrect Mini Map rows")
             (set! _commonStrings (CommonStrings.jm_getInstance_0))
-            (send (get-field f_logUtil this) jm_putF_3 (get-field f_EXCEPTION _commonStrings) this (get-field f_CONSTRUCTOR _commonStrings))
+            (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.get-field f_EXCEPTION _commonStrings) this (JR.get-field f_CONSTRUCTOR _commonStrings))
             (raise (JR.newException "Exception" _error)))))))
 (define (BaseRaceTrackGeographicMap.jnew_7 _raceTrackInfo _raceTrackData _tiledLayer _miniGeographicMap _geographicMapCellPositionFactoryInterface _geographicMapCellPositionBaseFactory _geographicMapCellTypeFactory)
   (JR.clinitChain BasicGeographicMap%)

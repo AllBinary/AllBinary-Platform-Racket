@@ -1,51 +1,49 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package admin.tags
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package admin.tags
 
--- local HashMap = require("java.util.HashMap")
-local BasicGroupItemsHelperFactory = require("admin.taghelpers.BasicGroupItemsHelperFactory")
-local BasicGroupItemsRequestHelperFactory = require("admin.taghelpers.BasicGroupItemsRequestHelperFactory")
-local TableTag = require("admin.tags.TableTag")
+(require racket/class racket/lazy-require
+  "../../allbinary_java.rkt"
+  "../../java/util/HashMap.rkt"
+  "./TableTag.rkt")
+(lazy-require ["../../admin/taghelpers/BasicGroupItemsHelperFactory.rkt" (BasicGroupItemsHelperFactory.jnew_0)])
+(lazy-require ["../../admin/taghelpers/BasicGroupItemsRequestHelperFactory.rkt" (BasicGroupItemsRequestHelperFactory.jnew_0)])
+(provide (all-defined-out))
+(provide (all-from-out "./TableTag.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define BasicGroupItemsTag%
+  (class TableTag%
+    (super-new)
+    (define/override (jm_getClass_0) "admin.tags.BasicGroupItemsTag")))
+(define (BasicGroupItemsTag.jclassValue) BasicGroupItemsTag%)
+(JR.registerType "BasicGroupItemsTag" BasicGroupItemsTag%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! BasicGroupItemsTag% TableTag% #f)
 
-local BasicGroupItemsTag = {}
-BasicGroupItemsTag.__index = BasicGroupItemsTag
-BasicGroupItemsTag.className = "BasicGroupItemsTag"
-setmetatable(BasicGroupItemsTag, {__index = TableTag})
+(define (BasicGroupItemsTag.jinit_0 this)
+  (TableTag.jinit_0 this)
+    
+    (let ()
+      (let/ec jreturn
+        (JR.send this jm_setTagHelperFactory_1 (BasicGroupItemsHelperFactory.jnew_0))
+        (JR.send this jm_setTagRequestHelperFactory_1 (BasicGroupItemsRequestHelperFactory.jnew_0)))))
+(define (BasicGroupItemsTag.jnew_0)
+  (JR.clinitChain TableTag%)
+  (define this (new BasicGroupItemsTag% [jclass "BasicGroupItemsTag"]))
+  (BasicGroupItemsTag.jinit_0 this)
+  this)
 
-function BasicGroupItemsTag:_init_fields()
-    self.propertiesHashMap = nil
-end
 
-
-function BasicGroupItemsTag.new()
-    local self = setmetatable(TableTag.new(), BasicGroupItemsTag)
-    self:_init_fields()
-        self:setTagHelperFactory(BasicGroupItemsHelperFactory.new())
-        self:setTagRequestHelperFactory(BasicGroupItemsRequestHelperFactory.new())
-    return self
-end
-
-return BasicGroupItemsTag
 

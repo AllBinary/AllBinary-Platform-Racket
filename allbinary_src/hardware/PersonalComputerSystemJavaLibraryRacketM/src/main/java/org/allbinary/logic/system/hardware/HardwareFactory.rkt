@@ -50,7 +50,7 @@
 (define (HardwareFactory.jm_getInstance_1 _os)
     (let ([_operatingSystems JR.null])
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (raise _e)))])
             (set! _operatingSystems (OperatingSystems.jm_getInstance_0))
             (if (eq? (JR.send (JR.send _os jm_getName_0) jm_compareTo_1 (JR.get-field f_LINUX _operatingSystems)) 0)

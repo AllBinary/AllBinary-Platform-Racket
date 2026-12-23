@@ -1,210 +1,195 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.data.tables.transform.info
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.data.tables.transform.info
 
--- local HashMap = require("java.util.HashMap")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
--- local PageContext = require("javax.servlet.jsp.PageContext")
-local StoreFrontData = require("org.allbinary.business.context.modules.storefront.StoreFrontData")
-local EntryData = require("org.allbinary.business.entry.EntryData")
-local UserDbInitInfo = require("org.allbinary.business.init.db.UserDbInitInfo")
-local DomDocumentHelper = require("org.allbinary.data.tree.dom.document.DomDocumentHelper")
-local StdUtil = require("org.allbinary.logic.StdUtil")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local AbSqlBean = require("org.allbinary.logic.communication.sql.AbSqlBean")
-local Encoder = require("org.allbinary.logic.control.crypt.Encoder")
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local AbeClientInformationInterface = require("org.allbinary.logic.system.security.licensing.AbeClientInformationInterface")
-local ServiceClientInformationInterfaceFactory = require("org.allbinary.logic.system.security.licensing.ServiceClientInformationInterfaceFactory")
-local TransformInfoData = require("org.allbinary.logic.visual.transform.info.TransformInfoData")
-local TransformInfoFactoryInterface = require("org.allbinary.logic.visual.transform.info.TransformInfoFactoryInterface")
-local TransformInfoInterface = require("org.allbinary.logic.visual.transform.info.TransformInfoInterface")
-local TransformInfoObjectConfigAndManipulatorFactoryBase = require("org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigAndManipulatorFactoryBase")
-local TransformInfoObjectConfigGeneratorFactoryInterface = require("org.allbinary.logic.visual.transform.info.objectConfig.generator.TransformInfoObjectConfigGeneratorFactoryInterface")
-local TransformInfoEntityInterface = require("org.allbinary.data.tables.transform.info.TransformInfoEntityInterface")
+(require racket/class racket/lazy-require
+  "../../../../../../allbinary_java.rkt"
+  "../../../../../../java/util/HashMap.rkt"
+  "../../../../../../org/allbinary/logic/communication/sql/AbSqlBean.rkt"
+  "./TransformInfoEntityInterface.rkt")
+(lazy-require ["../../../../../../org/allbinary/util/BasicArrayListD.rkt" (BasicArrayListD.jnew_0)])
+(lazy-require ["../../../../../../org/allbinary/business/context/modules/storefront/StoreFrontData.rkt" (StoreFrontData.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/business/entry/EntryData.rkt" (EntryData.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/business/init/db/UserDbInitInfo.rkt" (UserDbInitInfo.jnew_0)])
+(lazy-require ["../../../../../../org/allbinary/data/tree/dom/document/DomDocumentHelper.rkt" (DomDocumentHelper.jm_create_1)])
+(lazy-require ["../../../../../../org/allbinary/logic/StdUtil.rkt" (StdUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/logic/control/crypt/Encoder.rkt" (Encoder.jm_decode_1)])
+(lazy-require ["../../../../../../org/allbinary/logic/string/StringMaker.rkt" (StringMaker.jnew_0)])
+(lazy-require ["../../../../../../org/allbinary/logic/system/security/licensing/ServiceClientInformationInterfaceFactory.rkt" (ServiceClientInformationInterfaceFactory.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/logic/visual/transform/info/TransformInfoData.rkt" (TransformInfoData.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.rkt" (LogConfigTypeFactory.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.rkt" (LogConfigTypes.jstatic_LOGGING)])
+(provide (all-defined-out))
+(provide (all-from-out "../../../../../../org/allbinary/logic/communication/sql/AbSqlBean.rkt"))
+(provide (all-from-out "./TransformInfoEntityInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define TransformInfoEntity%
+  (class AbSqlBean%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.data.tables.transform.info.TransformInfoEntity")
+    (inherit/super jm_deleteWhere_2 jm_getRow_1 jm_createTable_1 jm_updateWhere_3)
+    (field [f_abeClientInformation JR.null])
+    (field [f_transformInfoFactoryInterface JR.null])
+    (field [f_transformInfoObjectConfigAndManipulatorFactoryInterface JR.null])
+    (field [f_transformInfoObjectConfigGeneratorFactoryInterface JR.null])
+    (define/override (jm_insert_1 _values)
+    (let ()
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLLOGGING (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_FAILURE (JR.get-field f_commonStrings this)) this (JR.get-field f_INSERT this) _e)))))])
+            (super jm_insert_1 _values)
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLLOGGING (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.get-field f_SUCCESS (JR.get-field f_commonStrings this)) this (JR.get-field f_INSERT this))))))))
+    (define/public (jm_delete_1 _value)
+    (let ()
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLLOGGING (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_FAILURE (JR.get-field f_commonStrings this)) this (JR.get-field f_delete (JR.get-field f_commonStrings this)) _e)))))])
+            (super jm_deleteWhere_2 (JR.get-field f_NAME (TransformInfoData.jm_getInstance_0)) _value)
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLLOGGING (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.get-field f_SUCCESS (JR.get-field f_commonStrings this)) this (JR.get-field f_delete (JR.get-field f_commonStrings this)))))))))
+    (define/public (jm_get_3 _name _propertiesHashMap _pageContext)
+    (let ([_transformInfoData JR.null][_keysAndValues JR.null][_hashMap JR.null][_anyType JR.null][_string JR.null][_objectData JR.null])
+      (let/ec jreturn
+        (set! _transformInfoData (TransformInfoData.jm_getInstance_0))
+        (set! _keysAndValues (JR.send (StdUtil.jm_getInstance_0) jm_createHashMap_0))
+        (JR.send _keysAndValues jm_put_2 (JR.get-field f_NAME _transformInfoData) _name)
+        (set! _hashMap (super jm_getRow_1 _keysAndValues))
+        (if (not (JR.null? _hashMap))
+            (begin
+            (set! _anyType (JR.send _hashMap jm_get_1 (JR.get-field f_OBJECTCONFIG _transformInfoData)))
+            (when (not (JR.null? _anyType))
+                (begin
+                (set! _string _anyType)
+                (JR.send _hashMap jm_put_2 (JR.get-field f_OBJECTCONFIG _transformInfoData) (JR.copyString (Encoder.jm_decode_1 _string)))))
+            (set! _objectData (JR.send _hashMap jm_get_1 (JR.get-field f_DATA _transformInfoData)))
+            (when (not (JR.null? _objectData))
+                (begin
+                (set! _string _objectData)
+                (JR.send _hashMap jm_put_2 (JR.get-field f_DATA _transformInfoData) (JR.copyString (Encoder.jm_decode_1 _string)))))
+            (jreturn (JR.send (JR.get-field f_transformInfoFactoryInterface this) jm_getInstance_3 _hashMap _propertiesHashMap _pageContext)))
+            (begin
+            (jreturn JR.null))))))
+    (define/public (jm_getObjectConfigs_1 _storeName)
+    (let ([_objectConfigVector JR.null][_objectConfigColumnVector JR.null][_size JR.null][_objectConfigString JR.null][_i JR.null])
+      (let/ec jreturn
+        (set! _objectConfigVector (BasicArrayListD.jnew_0))
+        (set! _objectConfigColumnVector (JR.send this jm_getColumnWhere_3 (JR.get-field f_OBJECTCONFIG (TransformInfoData.jm_getInstance_0)) (JR.get-field f_NAME (StoreFrontData.jm_getInstance_0)) _storeName))
+        (set! _size (JR.send _objectConfigColumnVector jm_size_0))
+        (begin
+            (set! _i 0)
+            (let/ec jbreak (let jloop () (when (< _i _size)
+                (let/ec jcontinue
+            (set! _objectConfigString (JR.send _objectConfigColumnVector jm_get_1 _i))
+            (set! _objectConfigString (JR.copyString (Encoder.jm_decode_1 _objectConfigString)))
+            (JR.send _objectConfigVector jm_add_1 (JR.send (JR.get-field f_transformInfoObjectConfigAndManipulatorFactoryInterface this) jm_getInstance_3 (JR.get-field f_abeClientInformation this) this (DomDocumentHelper.jm_create_1 _objectConfigString))))
+                (set! _i (JR.i32 (+ _i 1))) (jloop)))))
+        (jreturn _objectConfigVector))))
+    (define/public (jm_getNames_1 _storeName)
+    (let ([_viewNameVector JR.null][_columnVector JR.null][_size JR.null][_viewNameString JR.null][_i JR.null])
+      (let/ec jreturn
+        (set! _viewNameVector (BasicArrayListD.jnew_0))
+        (set! _columnVector (JR.send this jm_getColumnWhere_3 (JR.get-field f_NAME (TransformInfoData.jm_getInstance_0)) (JR.get-field f_NAME (StoreFrontData.jm_getInstance_0)) _storeName))
+        (set! _size (JR.send _columnVector jm_size_0))
+        (begin
+            (set! _i 0)
+            (let/ec jbreak (let jloop () (when (< _i _size)
+                (let/ec jcontinue
+            (set! _viewNameString (JR.send _columnVector jm_get_1 _i))
+            (JR.send _viewNameVector jm_add_1 _viewNameString))
+                (set! _i (JR.i32 (+ _i 1))) (jloop)))))
+        (jreturn _viewNameVector))))
+    (define/public (jm_createTableStatement_0)
+    (let ([_transformInfoData JR.null][_stringBuffer JR.null])
+      (let/ec jreturn
+        (set! _transformInfoData (TransformInfoData.jm_getInstance_0))
+        (set! _stringBuffer (StringMaker.jnew_0))
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_CREATE_TABLE (JR.get-field f_sqlStrings this)))
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_tableName this))
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_START (JR.get-field f_sqlStrings this)))
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_NAME _transformInfoData))
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_MAX_CHAR_COLUMN_NOT_NULL (JR.get-field f_sqlTypeStrings this)))
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_NAME (StoreFrontData.jm_getInstance_0)))
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_MAX_CHAR_COLUMN_NOT_NULL (JR.get-field f_sqlTypeStrings this)))
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_OBJECTFILENAME _transformInfoData))
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_MAX_CHAR_COLUMN_NOT_NULL (JR.get-field f_sqlTypeStrings this)))
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_OBJECT _transformInfoData))
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_BLOB_NOT_NULL (JR.get-field f_sqlTypeStrings this)))
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_OBJECTCONFIGFILENAME _transformInfoData))
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_MAX_CHAR_COLUMN_NOT_NULL (JR.get-field f_sqlTypeStrings this)))
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_OBJECTCONFIG _transformInfoData))
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_BLOB_NOT_NULL (JR.get-field f_sqlTypeStrings this)))
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_TEMPLATEFILENAME _transformInfoData))
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_MAX_CHAR_COLUMN_NOT_NULL (JR.get-field f_sqlTypeStrings this)))
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_TEMPLATE _transformInfoData))
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_BLOB_NOT_NULL (JR.get-field f_sqlTypeStrings this)))
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_DATAFILENAME _transformInfoData))
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_MAX_CHAR_COLUMN_NOT_NULL (JR.get-field f_sqlTypeStrings this)))
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_DATA _transformInfoData))
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_BLOB_NOT_NULL (JR.get-field f_sqlTypeStrings this)))
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_LASTMODIFIED (EntryData.jm_getInstance_0)))
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_TIMECREATED (EntryData.jm_getInstance_0)))
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_MAX_BIG_INT_UNSIGNED_NOT_NULL (JR.get-field f_sqlTypeStrings this)))
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_PRIMARY_KEY (JR.get-field f_sqlStrings this)))
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_NAME _transformInfoData))
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_END (JR.get-field f_sqlStrings this)))
+        (jreturn (JR.send _stringBuffer jm_toString_0)))))
+    (define/public (jm_createTable_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (super jm_createTable_1 (JR.send this jm_createTableStatement_0))))))
+    (define/public (jm_update_1 _updatedValues)
+    (let ()
+      (let/ec jreturn
+        (super jm_updateWhere_3 (JR.get-field f_NAME (TransformInfoData.jm_getInstance_0)) (JR.send _updatedValues jm_get_1 (JR.get-field f_NAME (TransformInfoData.jm_getInstance_0))) _updatedValues))))
+    (define/override (jm_dropTable_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (super jm_dropTable_0)))))))
+(define (TransformInfoEntity.jclassValue) TransformInfoEntity%)
+(JR.registerType "TransformInfoEntity" TransformInfoEntity%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! TransformInfoEntity% AbSqlBean% #f)
 
-local TransformInfoEntity = {}
-TransformInfoEntity.__index = TransformInfoEntity
-TransformInfoEntity.className = "TransformInfoEntity"
-setmetatable(TransformInfoEntity, {__index = AbSqlBean})
-
-function TransformInfoEntity:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.tableName = "transforminfo"
-    self.abeClientInformation = ServiceClientInformationInterfaceFactory.getInstance()
-    self.transformInfoFactoryInterface = nil
-    self.transformInfoObjectConfigAndManipulatorFactoryInterface = nil
-    self.transformInfoObjectConfigGeneratorFactoryInterface = nil
-end
-
-
-function TransformInfoEntity.new(transformInfoObjectConfigGeneratorFactoryInterface, transformInfoObjectConfigAndManipulatorFactoryInterface, transformInfoFactoryInterface)
-    local self = setmetatable(AbSqlBean.new(UserDbInitInfo.new()), TransformInfoEntity)
-    self:_init_fields()
-        -- super(...) made self above
-        self:setTableName(self.tableName)
-        self.transformInfoObjectConfigGeneratorFactoryInterface = transformInfoObjectConfigGeneratorFactoryInterface
-        self.transformInfoObjectConfigAndManipulatorFactoryInterface = transformInfoObjectConfigAndManipulatorFactoryInterface
-        self.transformInfoFactoryInterface = transformInfoFactoryInterface
-    return self
-end
-
-
-function TransformInfoEntity:insert(values)
-        local try_ok, try_error = pcall(function()
-            AbSqlBean.insert(self, values)
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLLOGGING) then
-                self.logUtil:putF(self.commonStrings.SUCCESS, self, self.INSERT)
-            end
-        end)
-        if not try_ok then
-            local e = try_error
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLLOGGING) then
-                self.logUtil:put(self.commonStrings.FAILURE, self, self.INSERT, e)
-            end
-        end
-end
-
-
-function TransformInfoEntity:delete(value)
-        local try_ok, try_error = pcall(function()
-            AbSqlBean.deleteWhere(self, TransformInfoData.getInstance().NAME, value)
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLLOGGING) then
-                self.logUtil:putF(self.commonStrings.SUCCESS, self, self.commonStrings.delete)
-            end
-        end)
-        if not try_ok then
-            local e = try_error
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLLOGGING) then
-                self.logUtil:put(self.commonStrings.FAILURE, self, self.commonStrings.delete, e)
-            end
-        end
-end
-
-
--- throws Exception
-function TransformInfoEntity:get(name, propertiesHashMap, pageContext)
-        local transformInfoData = TransformInfoData.getInstance()
-        local keysAndValues = StdUtil.getInstance():createHashMap()
-        keysAndValues:put(transformInfoData.NAME, name)
-        local hashMap = AbSqlBean.getRow(self, keysAndValues)
-        if hashMap ~= nil then
-            local anyType = hashMap:get(transformInfoData.OBJECTCONFIG)
-            if anyType ~= nil then
-                local string = anyType
-                hashMap:put(transformInfoData.OBJECTCONFIG, tostring(Encoder.decode(string)))
-            end
-            local objectData = hashMap:get(transformInfoData.DATA)
-            if objectData ~= nil then
-                local string = objectData
-                hashMap:put(transformInfoData.DATA, tostring(Encoder.decode(string)))
-            end
-            return self.transformInfoFactoryInterface:getInstance(hashMap, propertiesHashMap, pageContext)
-        else
-            return nil
-        end
-end
-
-
--- throws Exception
-function TransformInfoEntity:getObjectConfigs(storeName)
-        local objectConfigVector = BasicArrayListD.new()
-        local objectConfigColumnVector = self:getColumnWhere(TransformInfoData.getInstance().OBJECTCONFIG, StoreFrontData.getInstance().NAME, storeName)
-        local size = objectConfigColumnVector:size()
-        for i = 0, size - 1 do
-            local objectConfigString = objectConfigColumnVector:get(i)
-            objectConfigString = tostring(Encoder.decode(objectConfigString))
-            objectConfigVector:add(self.transformInfoObjectConfigAndManipulatorFactoryInterface:getInstance(self.abeClientInformation, self, DomDocumentHelper.create(objectConfigString)))
-        end
-        return objectConfigVector
-end
-
-
--- throws Exception
-function TransformInfoEntity:getNames(storeName)
-        local viewNameVector = BasicArrayListD.new()
-        local columnVector = self:getColumnWhere(TransformInfoData.getInstance().NAME, StoreFrontData.getInstance().NAME, storeName)
-        local size = columnVector:size()
-        for i = 0, size - 1 do
-            local viewNameString = columnVector:get(i)
-            viewNameVector:add(viewNameString)
-        end
-        return viewNameVector
-end
-
-
-function TransformInfoEntity:createTableStatement()
-        local transformInfoData = TransformInfoData.getInstance()
-        local stringBuffer = StringMaker.new()
-        stringBuffer:append(self.sqlStrings.CREATE_TABLE)
-        stringBuffer:append(self.tableName)
-        stringBuffer:append(self.sqlStrings.START)
-        stringBuffer:append(transformInfoData.NAME)
-        stringBuffer:append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
-        stringBuffer:append(StoreFrontData.getInstance().NAME)
-        stringBuffer:append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
-        stringBuffer:append(transformInfoData.OBJECTFILENAME)
-        stringBuffer:append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
-        stringBuffer:append(transformInfoData.OBJECT)
-        stringBuffer:append(self.sqlTypeStrings.BLOB_NOT_NULL)
-        stringBuffer:append(transformInfoData.OBJECTCONFIGFILENAME)
-        stringBuffer:append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
-        stringBuffer:append(transformInfoData.OBJECTCONFIG)
-        stringBuffer:append(self.sqlTypeStrings.BLOB_NOT_NULL)
-        stringBuffer:append(transformInfoData.TEMPLATEFILENAME)
-        stringBuffer:append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
-        stringBuffer:append(transformInfoData.TEMPLATE)
-        stringBuffer:append(self.sqlTypeStrings.BLOB_NOT_NULL)
-        stringBuffer:append(transformInfoData.DATAFILENAME)
-        stringBuffer:append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
-        stringBuffer:append(transformInfoData.DATA)
-        stringBuffer:append(self.sqlTypeStrings.BLOB_NOT_NULL)
-        stringBuffer:append(EntryData.getInstance().LASTMODIFIED)
-        stringBuffer:append(EntryData.getInstance().TIMECREATED)
-        stringBuffer:append(self.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL)
-        stringBuffer:append(self.sqlStrings.PRIMARY_KEY)
-        stringBuffer:append(transformInfoData.NAME)
-        stringBuffer:append(self.sqlStrings.END)
-        return tostring(stringBuffer)
-end
-
-
-function TransformInfoEntity:createTable()
-        return AbSqlBean.createTable(self, self:createTableStatement())
-end
+(define (TransformInfoEntity.jinit_3 this _transformInfoObjectConfigGeneratorFactoryInterface _transformInfoObjectConfigAndManipulatorFactoryInterface _transformInfoFactoryInterface)
+  (AbSqlBean.jinit_1 this (UserDbInitInfo.jnew_0))
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_tableName this "transforminfo")
+    (set-field! f_abeClientInformation this (ServiceClientInformationInterfaceFactory.jm_getInstance_0))
+    
+    
+    
+    (let ()
+      (let/ec jreturn
+        (void)
+        (JR.send this jm_setTableName_1 (JR.get-field f_tableName this))
+        (JR.set-field! f_transformInfoObjectConfigGeneratorFactoryInterface this _transformInfoObjectConfigGeneratorFactoryInterface)
+        (JR.set-field! f_transformInfoObjectConfigAndManipulatorFactoryInterface this _transformInfoObjectConfigAndManipulatorFactoryInterface)
+        (JR.set-field! f_transformInfoFactoryInterface this _transformInfoFactoryInterface))))
+(define (TransformInfoEntity.jnew_3 _transformInfoObjectConfigGeneratorFactoryInterface _transformInfoObjectConfigAndManipulatorFactoryInterface _transformInfoFactoryInterface)
+  (JR.clinitChain AbSqlBean%)
+  (define this (new TransformInfoEntity% [jclass "TransformInfoEntity"]))
+  (TransformInfoEntity.jinit_3 this _transformInfoObjectConfigGeneratorFactoryInterface _transformInfoObjectConfigAndManipulatorFactoryInterface _transformInfoFactoryInterface)
+  this)
 
 
-function TransformInfoEntity:update(updatedValues)
-        AbSqlBean.updateWhere(self, TransformInfoData.getInstance().NAME, updatedValues:get(TransformInfoData.getInstance().NAME), updatedValues)
-end
-
-
-function TransformInfoEntity:dropTable()
-        return AbSqlBean.dropTable(self)
-end
-
-return TransformInfoEntity
 

@@ -29,20 +29,22 @@
 (define RTSTouchButtonsBuilder%
   (class BaseTouchInput%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.input.motion.button.RTSTouchButtonsBuilder")
     (field [f_logUtil JR.null])
     (define/override (jm_getList_0)
     (let ([_list JR.null])
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (_e)
-            (send (get-field f_logUtil this) jm_put_4 (get-field f_EXCEPTION (get-field f_commonStrings this)) this (get-field f_CONSTRUCTOR (get-field f_commonStrings this)) _e)
-            (jreturn (send (BasicArrayListUtil.jm_getInstance_0) jm_getImmutableInstance_0)))])
-            (send (get-field f_logUtil this) jm_putF_3 (get-field f_START (get-field f_commonStrings this)) this (get-field f_CONSTRUCTOR (get-field f_commonStrings this)))
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this (JR.get-field f_CONSTRUCTOR (JR.get-field f_commonStrings this)) _e)
+            (jreturn (JR.send (BasicArrayListUtil.jm_getInstance_0) jm_getImmutableInstance_0))))])
+            (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.get-field f_START (JR.get-field f_commonStrings this)) this (JR.get-field f_CONSTRUCTOR (JR.get-field f_commonStrings this)))
             (set! _list (BasicArrayListD.jnew_0))
-            (send _list jm_addAllList_1 (send (BasicTouchButtonsBuilder.jnew_0) jm_getList_0))
-            (send _list jm_addAllList_1 (send (BuildingScrollTouchButtonsBuilder.jnew_0) jm_getList_0))
-            (send _list jm_addAllList_1 (send (UpgradeDowngradeTouchButtonsBuilder.jnew_0) jm_getList_0))
+            (JR.send _list jm_addAllList_1 (JR.send (BasicTouchButtonsBuilder.jnew_0) jm_getList_0))
+            (JR.send _list jm_addAllList_1 (JR.send (BuildingScrollTouchButtonsBuilder.jnew_0) jm_getList_0))
+            (JR.send _list jm_addAllList_1 (JR.send (UpgradeDowngradeTouchButtonsBuilder.jnew_0) jm_getList_0))
             (jreturn _list)))))))
 (define (RTSTouchButtonsBuilder.jclassValue) RTSTouchButtonsBuilder%)
+(JR.registerType "RTSTouchButtonsBuilder" RTSTouchButtonsBuilder%)
 
 (JR.registerClass! RTSTouchButtonsBuilder% BaseTouchInput% #f)
 

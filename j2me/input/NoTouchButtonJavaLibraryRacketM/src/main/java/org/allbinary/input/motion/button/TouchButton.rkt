@@ -49,7 +49,7 @@
     (define/public (jm_updateRectangle_0)
     (let ([_x JR.null][_y JR.null][_pointFactory JR.null][_point JR.null])
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this "updateRectangle" _e)))])
             (set! _x (JR.i32 (* (JR.send (JR.get-field f_rawRectangle this) jm_getWidth_0) (JR.send (JR.get-field f_cellPosition this) jm_getColumn_0))))
             (set! _y (JR.i32 (* (JR.send (JR.get-field f_rawRectangle this) jm_getHeight_0) (JR.send (JR.get-field f_cellPosition this) jm_getRow_0))))

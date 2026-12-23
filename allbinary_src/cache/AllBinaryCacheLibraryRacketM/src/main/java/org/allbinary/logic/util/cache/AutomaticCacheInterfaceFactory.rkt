@@ -20,8 +20,10 @@
 
 (define AutomaticCacheInterfaceFactory%
   (class JObject%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.util.cache.AutomaticCacheInterfaceFactory")))
 (define (AutomaticCacheInterfaceFactory.jclassValue) AutomaticCacheInterfaceFactory%)
+(JR.registerType "AutomaticCacheInterfaceFactory" AutomaticCacheInterfaceFactory%)
 
 (define (AutomaticCacheInterfaceFactory.jinit_0 this)
     (let ()
@@ -34,7 +36,7 @@
 (define (AutomaticCacheInterfaceFactory.jm_getInstance_3 _cacheableInterfaceFactoryInterface _cacheType _cachePolicy)
     (let ()
       (let/ec jreturn
-        (raise (JR.newException "Exception" (JR.concat "No such " (send _cacheType jm_toString_0)))))))
+        (raise (JR.newException "Exception" (JR.concat "No such " (JR.send _cacheType jm_toString_0)))))))
 
 
 

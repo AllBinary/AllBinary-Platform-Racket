@@ -236,7 +236,6 @@
 
 (define InputMappingHelpPaintable.jcell_AND 'jnone)
 (define (InputMappingHelpPaintable.jstatic_AND)
-  (JR.clinitChain HelpPaintable%)
   (when (eq? InputMappingHelpPaintable.jcell_AND 'jnone) (set! InputMappingHelpPaintable.jcell_AND " and "))
   InputMappingHelpPaintable.jcell_AND)
 (define (InputMappingHelpPaintable.jsetstatic_AND value)
@@ -244,7 +243,6 @@
 
 (define InputMappingHelpPaintable.jcell_SEP 'jnone)
 (define (InputMappingHelpPaintable.jstatic_SEP)
-  (JR.clinitChain HelpPaintable%)
   (when (eq? InputMappingHelpPaintable.jcell_SEP 'jnone) (set! InputMappingHelpPaintable.jcell_SEP ", "))
   InputMappingHelpPaintable.jcell_SEP)
 (define (InputMappingHelpPaintable.jsetstatic_SEP value)
@@ -252,7 +250,6 @@
 
 (define InputMappingHelpPaintable.jcell_MORE_THAN_TWO_IN_LIST_AND 'jnone)
 (define (InputMappingHelpPaintable.jstatic_MORE_THAN_TWO_IN_LIST_AND)
-  (JR.clinitChain HelpPaintable%)
   (when (eq? InputMappingHelpPaintable.jcell_MORE_THAN_TWO_IN_LIST_AND 'jnone) (set! InputMappingHelpPaintable.jcell_MORE_THAN_TWO_IN_LIST_AND ", and "))
   InputMappingHelpPaintable.jcell_MORE_THAN_TWO_IN_LIST_AND)
 (define (InputMappingHelpPaintable.jsetstatic_MORE_THAN_TWO_IN_LIST_AND value)

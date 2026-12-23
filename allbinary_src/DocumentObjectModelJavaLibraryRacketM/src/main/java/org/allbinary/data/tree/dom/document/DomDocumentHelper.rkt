@@ -1,102 +1,85 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.data.tree.dom.document
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.data.tree.dom.document
 
--- local InputStream = require("java.io.InputStream")
--- local StringBufferInputStream = require("java.io.StringBufferInputStream")
--- local DocumentBuilder = require("javax.xml.parsers.DocumentBuilder")
--- local DocumentBuilderFactory = require("javax.xml.parsers.DocumentBuilderFactory")
-local CommonPhoneStrings = require("org.allbinary.string.CommonPhoneStrings")
-local Document = require("org.w3c.dom.Document")
+(require racket/class racket/lazy-require
+  "../../../../../../allbinary_java.rkt"
+  "../../../../../../java/io/InputStream.rkt"
+  "../../../../../../java/io/StringBufferInputStream.rkt"
+  "../../../../../../java/lang/System.rkt")
+(lazy-require ["../../../../../../org/allbinary/string/CommonPhoneStrings.rkt" (CommonPhoneStrings.jm_getInstance_0)])
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define DomDocumentHelper%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.data.tree.dom.document.DomDocumentHelper")))
+(define (DomDocumentHelper.jclassValue) DomDocumentHelper%)
+(JR.registerType "DomDocumentHelper" DomDocumentHelper%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define (DomDocumentHelper.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
+(define (DomDocumentHelper.jnew_0)
+  (define this (new DomDocumentHelper% [jclass "DomDocumentHelper"]))
+  (DomDocumentHelper.jinit_0 this)
+  this)
 
-local DomDocumentHelper = {}
-DomDocumentHelper.__index = DomDocumentHelper
-DomDocumentHelper.className = "DomDocumentHelper"
+(define (DomDocumentHelper.jm_init_0)
+    (let ([_commonPhoneStrings JR.null][_LIMIT JR.null])
+      (let/ec jreturn
+        (set! _commonPhoneStrings (CommonPhoneStrings.jm_getInstance_0))
+        (System.jm_setProperty_2 "jdk.xml.maxElementDepth" (JR.get-field f_ZERO _commonPhoneStrings))
+        (System.jm_setProperty_2 "jdk.xml.xpathExprOpLimit" (JR.get-field f_ZERO _commonPhoneStrings))
+        (System.jm_setProperty_2 "jdk.xml.xpathTotalOpLimit" (JR.get-field f_ZERO _commonPhoneStrings))
+        (set! _LIMIT "500000")
+        (System.jm_setProperty_2 "jdk.xml.maxGeneralEntitySizeLimit" _LIMIT)
+        (System.jm_setProperty_2 "jdk.xml.totalEntitySizeLimit" _LIMIT))))
 
+(define (DomDocumentHelper.jm_create_0)
+    (let ([_factory JR.null][_builder JR.null][_document JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (jreturn JR.null)))])
+            (set! _factory (DocumentBuilderFactory.jm_newInstance_0))
+            (set! _builder (JR.send _factory jm_newDocumentBuilder_0))
+            (set! _document (JR.send _builder jm_newDocument_0))
+            (jreturn _document)))))
 
-function DomDocumentHelper.new()
-    local self = setmetatable({}, DomDocumentHelper)
-    return self
-end
-
-
-function DomDocumentHelper.init()
-        local commonPhoneStrings = CommonPhoneStrings.getInstance()
-        System.setProperty("jdk.xml.maxElementDepth", commonPhoneStrings.ZERO)
-        System.setProperty("jdk.xml.xpathExprOpLimit", commonPhoneStrings.ZERO)
-        System.setProperty("jdk.xml.xpathTotalOpLimit", commonPhoneStrings.ZERO)
-        local LIMIT = "500000"
-        System.setProperty("jdk.xml.maxGeneralEntitySizeLimit", LIMIT)
-        System.setProperty("jdk.xml.totalEntitySizeLimit", LIMIT)
-end
-
-
-function DomDocumentHelper.create()
-        local try_ok, try_error = pcall(function()
-            local factory = DocumentBuilderFactory.newInstance()
-            local builder = factory:newDocumentBuilder()
-            local document = builder:newDocument()
-            return document
-        end)
-        if not try_ok then
-            local e = try_error
-            return nil
-        end
-end
-
-
--- throws Exception
--- Java overloaded method: Lua keeps the last definition
-function DomDocumentHelper.create(inputStream)
-        local try_ok, try_error = pcall(function()
-            local factory = DocumentBuilderFactory.newInstance()
-            local builder = factory:newDocumentBuilder()
-            local document = builder:parse(inputStream)
-            return document
-        end)
-        if not try_ok then
-            local e = try_error
-            error(e, 0)
-        end
-end
+(define (DomDocumentHelper.jm_create_1 jp1)
+      (cond
+        [(and (or (JR.null? jp1) (string? jp1)))
+         ((lambda (_xmlString)
+    (let ([_factory JR.null][_builder JR.null][_document JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (raise _e)))])
+            (set! _factory (DocumentBuilderFactory.jm_newInstance_0))
+            (set! _builder (JR.send _factory jm_newDocumentBuilder_0))
+            (set! _document (JR.send _builder jm_parse_1 (StringBufferInputStream.jnew_1 _xmlString)))
+            (jreturn _document))))) jp1)]
+        [else
+         ((lambda (_inputStream)
+    (let ([_factory JR.null][_builder JR.null][_document JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (raise _e)))])
+            (set! _factory (DocumentBuilderFactory.jm_newInstance_0))
+            (set! _builder (JR.send _factory jm_newDocumentBuilder_0))
+            (set! _document (JR.send _builder jm_parse_1 _inputStream))
+            (jreturn _document))))) jp1)]))
 
 
--- throws Exception
--- Java overloaded method: Lua keeps the last definition
-function DomDocumentHelper.create(xmlString)
-        local try_ok, try_error = pcall(function()
-            local factory = DocumentBuilderFactory.newInstance()
-            local builder = factory:newDocumentBuilder()
-            local document = builder:parse(StringBufferInputStream.new(xmlString))
-            return document
-        end)
-        if not try_ok then
-            local e = try_error
-            error(e, 0)
-        end
-end
-
-return DomDocumentHelper
 

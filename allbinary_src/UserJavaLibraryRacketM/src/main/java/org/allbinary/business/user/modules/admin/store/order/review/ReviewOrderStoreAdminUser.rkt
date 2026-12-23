@@ -1,69 +1,65 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.business.user.modules.admin.store.order.review
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.business.user.modules.admin.store.order.review
 
--- local HashMap = require("java.util.HashMap")
-local User = require("org.allbinary.business.user.modules.User")
-local WeblisketSessionInterface = require("org.allbinary.logic.communication.http.request.session.WeblisketSessionInterface")
+(require racket/class racket/lazy-require
+  "../../../../../../../../../allbinary_java.rkt"
+  "../../../../../../../../../java/util/HashMap.rkt"
+  "../../../../../../../../../org/allbinary/business/user/modules/User.rkt")
+(provide (all-defined-out))
+(provide (all-from-out "../../../../../../../../../org/allbinary/business/user/modules/User.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define ReviewOrderStoreAdminUser%
+  (class User%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.business.user.modules.admin.store.order.review.ReviewOrderStoreAdminUser")
+    (define/override (jm_validateSession_1 _weblisketSession)
+    (let ()
+      (let/ec jreturn
+        (super jm_validateSession_1 _weblisketSession)
+        (JR.send this jm_updateSession_1 _weblisketSession))))
+    (define/override (jm_updateSession_1 _weblisketSession)
+    (let ()
+      (let/ec jreturn
+        (JR.send _weblisketSession jm_setStoreName_1 (JR.send this jm_getPermissions_0)))))))
+(define (ReviewOrderStoreAdminUser.jclassValue) ReviewOrderStoreAdminUser%)
+(JR.registerType "ReviewOrderStoreAdminUser" ReviewOrderStoreAdminUser%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! ReviewOrderStoreAdminUser% User% #f)
 
-local ReviewOrderStoreAdminUser = {}
-ReviewOrderStoreAdminUser.__index = ReviewOrderStoreAdminUser
-ReviewOrderStoreAdminUser.className = "ReviewOrderStoreAdminUser"
-setmetatable(ReviewOrderStoreAdminUser, {__index = User})
+(define (ReviewOrderStoreAdminUser.jinit_0 this)
+  (User.jinit_0 this)
+    (let ()
+      (let/ec jreturn
+        (void))))
+(define (ReviewOrderStoreAdminUser.jnew_0)
+  (JR.clinitChain User%)
+  (define this (new ReviewOrderStoreAdminUser% [jclass "ReviewOrderStoreAdminUser"]))
+  (ReviewOrderStoreAdminUser.jinit_0 this)
+  this)
 
-function ReviewOrderStoreAdminUser.new(...)
-    local count = select("#", ...)
-    if count == 0 then return ReviewOrderStoreAdminUser._new0(...)
-    elseif count == 1 then return ReviewOrderStoreAdminUser._new1(...)
-    end
-end
-
-
-function ReviewOrderStoreAdminUser._new0()
-    local self = setmetatable(User.new(), ReviewOrderStoreAdminUser)
-        -- super(...) made self above
-    return self
-end
-
-
-function ReviewOrderStoreAdminUser._new1(userHashMap)
-    local self = setmetatable(User.new(userHashMap), ReviewOrderStoreAdminUser)
-        -- super(...) made self above
-    return self
-end
-
-
-function ReviewOrderStoreAdminUser:validateSession(weblisketSession)
-        User.validateSession(self, weblisketSession)
-        self:updateSession(weblisketSession)
-end
+(define (ReviewOrderStoreAdminUser.jinit_1 this _userHashMap)
+  (User.jinit_1 this _userHashMap)
+    (let ()
+      (let/ec jreturn
+        (void))))
+(define (ReviewOrderStoreAdminUser.jnew_1 _userHashMap)
+  (JR.clinitChain User%)
+  (define this (new ReviewOrderStoreAdminUser% [jclass "ReviewOrderStoreAdminUser"]))
+  (ReviewOrderStoreAdminUser.jinit_1 this _userHashMap)
+  this)
 
 
-function ReviewOrderStoreAdminUser:updateSession(weblisketSession)
-        weblisketSession:setStoreName(self:getPermissions())
-end
-
-return ReviewOrderStoreAdminUser
 

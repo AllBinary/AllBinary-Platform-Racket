@@ -1,47 +1,43 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.logic.visual.transform.data
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.visual.transform.data
 
--- local PageContext = require("javax.servlet.jsp.PageContext")
-local WeblisketSession = require("org.allbinary.logic.communication.http.request.session.WeblisketSession")
+(require racket/class racket/lazy-require
+  "../../../../../../allbinary_java.rkt")
+(lazy-require ["./TransformHttpRequestDocument.rkt" (TransformHttpRequestDocument.jnew_2)])
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define TransformHttpRequestDocumentFactory%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.visual.transform.data.TransformHttpRequestDocumentFactory")))
+(define (TransformHttpRequestDocumentFactory.jclassValue) TransformHttpRequestDocumentFactory%)
+(JR.registerType "TransformHttpRequestDocumentFactory" TransformHttpRequestDocumentFactory%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define (TransformHttpRequestDocumentFactory.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
+(define (TransformHttpRequestDocumentFactory.jnew_0)
+  (define this (new TransformHttpRequestDocumentFactory% [jclass "TransformHttpRequestDocumentFactory"]))
+  (TransformHttpRequestDocumentFactory.jinit_0 this)
+  this)
 
-local TransformHttpRequestDocumentFactory = {}
-TransformHttpRequestDocumentFactory.__index = TransformHttpRequestDocumentFactory
-TransformHttpRequestDocumentFactory.className = "TransformHttpRequestDocumentFactory"
-
-
-function TransformHttpRequestDocumentFactory.new()
-    local self = setmetatable({}, TransformHttpRequestDocumentFactory)
-    return self
-end
+(define (TransformHttpRequestDocumentFactory.jm_getInstance_2 _pageContext _weblisketSession)
+    (let ()
+      (let/ec jreturn
+        (jreturn (TransformHttpRequestDocument.jnew_2 _pageContext _weblisketSession)))))
 
 
--- throws Exception
-function TransformHttpRequestDocumentFactory.getInstance(pageContext, weblisketSession)
-        return TransformHttpRequestDocument.new(pageContext, weblisketSession)
-end
-
-return TransformHttpRequestDocumentFactory
 

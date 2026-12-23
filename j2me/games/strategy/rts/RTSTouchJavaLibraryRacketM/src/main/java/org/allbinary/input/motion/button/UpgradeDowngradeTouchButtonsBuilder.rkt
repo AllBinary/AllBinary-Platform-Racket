@@ -34,27 +34,29 @@
 (define UpgradeDowngradeTouchButtonsBuilder%
   (class BaseTouchInput%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.input.motion.button.UpgradeDowngradeTouchButtonsBuilder")
     (field [f_logUtil JR.null])
     (define/override (jm_getList_0)
     (let ([_list JR.null][_touchButtonLocationHelper JR.null][_cellPositionFactory JR.null][_basicTouchButtonCellPositionFactory JR.null][_commonButtons JR.null][_UP JR.null][_DOWN JR.null])
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (_e)
-            (send (get-field f_logUtil this) jm_put_4 (get-field f_EXCEPTION (get-field f_commonStrings this)) this (get-field f_CONSTRUCTOR (get-field f_commonStrings this)) _e)
-            (jreturn (send (BasicArrayListUtil.jm_getInstance_0) jm_getImmutableInstance_0)))])
-            (send (get-field f_logUtil this) jm_putF_3 (get-field f_START (get-field f_commonStrings this)) this (get-field f_CONSTRUCTOR (get-field f_commonStrings this)))
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this (JR.get-field f_CONSTRUCTOR (JR.get-field f_commonStrings this)) _e)
+            (jreturn (JR.send (BasicArrayListUtil.jm_getInstance_0) jm_getImmutableInstance_0))))])
+            (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.get-field f_START (JR.get-field f_commonStrings this)) this (JR.get-field f_CONSTRUCTOR (JR.get-field f_commonStrings this)))
             (set! _list (BasicArrayListD.jnew_0))
             (set! _touchButtonLocationHelper (TouchButtonLocationHelper.jnew_0))
             (set! _cellPositionFactory (CellPositionFactory.jm_getInstance_0))
             (set! _basicTouchButtonCellPositionFactory (BasicTouchButtonCellPositionFactory.jnew_0))
-            (when (and (not (eq? (get-field f_SECOND_FROM_TOP_LEFT _basicTouchButtonCellPositionFactory) (get-field f_NONE _cellPositionFactory))) (not (eq? (get-field f_SECOND_FROM_TOP_RIGHT _basicTouchButtonCellPositionFactory) (get-field f_NONE _cellPositionFactory))))
+            (when (and (not (eq? (JR.get-field f_SECOND_FROM_TOP_LEFT _basicTouchButtonCellPositionFactory) (JR.get-field f_NONE _cellPositionFactory))) (not (eq? (JR.get-field f_SECOND_FROM_TOP_RIGHT _basicTouchButtonCellPositionFactory) (JR.get-field f_NONE _cellPositionFactory))))
                 (begin
                 (set! _commonButtons (CommonButtons.jm_getInstance_0))
-                (set! _UP (TouchButton.jm_createButton_6 (get-field f_SPECIAL_BUTTON_TWO (BasicTouchInputFactory.jm_getInstance_0)) (TouchButtonUpgradeResource.jm_getInstance_0) (get-field f_NORMAL_BUTTON _commonButtons) (get-field f_SECOND_FROM_TOP_LEFT _basicTouchButtonCellPositionFactory) (send _touchButtonLocationHelper jm_getColumnsRemainderHalf_0) (send _touchButtonLocationHelper jm_getRowsRemainderHalf_0)))
-                (set! _DOWN (TouchButton.jm_createButton_6 (get-field f_SPECIAL_BUTTON_ONE (BasicTouchInputFactory.jm_getInstance_0)) (TouchButtonDowngradeResource.jm_getInstance_0) (get-field f_NORMAL_BUTTON _commonButtons) (get-field f_SECOND_FROM_TOP_RIGHT _basicTouchButtonCellPositionFactory) (send _touchButtonLocationHelper jm_getColumnsRemainderHalf_0) (send _touchButtonLocationHelper jm_getRowsRemainderHalf_0)))
-                (send _list jm_add_1 _UP)
-                (send _list jm_add_1 _DOWN)))
+                (set! _UP (TouchButton.jm_createButton_6 (JR.get-field f_SPECIAL_BUTTON_TWO (BasicTouchInputFactory.jm_getInstance_0)) (TouchButtonUpgradeResource.jm_getInstance_0) (JR.get-field f_NORMAL_BUTTON _commonButtons) (JR.get-field f_SECOND_FROM_TOP_LEFT _basicTouchButtonCellPositionFactory) (JR.send _touchButtonLocationHelper jm_getColumnsRemainderHalf_0) (JR.send _touchButtonLocationHelper jm_getRowsRemainderHalf_0)))
+                (set! _DOWN (TouchButton.jm_createButton_6 (JR.get-field f_SPECIAL_BUTTON_ONE (BasicTouchInputFactory.jm_getInstance_0)) (TouchButtonDowngradeResource.jm_getInstance_0) (JR.get-field f_NORMAL_BUTTON _commonButtons) (JR.get-field f_SECOND_FROM_TOP_RIGHT _basicTouchButtonCellPositionFactory) (JR.send _touchButtonLocationHelper jm_getColumnsRemainderHalf_0) (JR.send _touchButtonLocationHelper jm_getRowsRemainderHalf_0)))
+                (JR.send _list jm_add_1 _UP)
+                (JR.send _list jm_add_1 _DOWN)))
             (jreturn _list)))))))
 (define (UpgradeDowngradeTouchButtonsBuilder.jclassValue) UpgradeDowngradeTouchButtonsBuilder%)
+(JR.registerType "UpgradeDowngradeTouchButtonsBuilder" UpgradeDowngradeTouchButtonsBuilder%)
 
 (JR.registerClass! UpgradeDowngradeTouchButtonsBuilder% BaseTouchInput% #f)
 

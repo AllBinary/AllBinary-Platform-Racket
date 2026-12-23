@@ -44,9 +44,9 @@
     (let ([_commonStrings JR.null][_key JR.null][_keySpec JR.null][_keyFactory JR.null][_secretKey JR.null][_cipher JR.null])
       (let/ec jreturn
         (set! _commonStrings (CommonStrings.jm_getInstance_0))
-        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (PreLogUtil.jm_putOE_4 "init Failed" this (JR.get-field f_INIT _commonStrings) _e)))])
-            (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
                 (PreLogUtil.jm_putOE_4 (JR.get-field f_EXCEPTION _commonStrings) this (JR.get-field f_INIT _commonStrings) _e)))])
                 (Security.jm_addProvider_1 (BouncyCastleProvider.jnew_0)))
             (set! _key (JR.send (JR.get-field f_tsUtil this) jm_getByteArray_1 _keyAsString))
@@ -58,14 +58,14 @@
     (define/public (jm_encrypt_1 _array)
     (let ()
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (PreLogUtil.jm_putOE_4 "Encrypt Failed" this "encrypt" _e)
             (jreturn (JR.get-field f_NULL_BYTE_ARRAY (NullUtil.jm_getInstance_0)))))])
             (jreturn (JR.send (JR.get-field f_secretComposite this) jm_encrypt_1 _array))))))
     (define/public (jm_decrypt_1 _array)
     (let ()
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (PreLogUtil.jm_putOE_4 "decrypt Failed" this "decrypt" _e)
             (jreturn (JR.get-field f_NULL_BYTE_ARRAY (NullUtil.jm_getInstance_0)))))])
             (jreturn (JR.send (JR.get-field f_secretComposite this) jm_decrypt_1 _array))))))))

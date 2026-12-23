@@ -22,12 +22,14 @@
 
 (define NullRTSFormInputFactory%
   (class JObject%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.input.form.NullRTSFormInputFactory")))
 (define (NullRTSFormInputFactory.jclassValue) NullRTSFormInputFactory%)
+(JR.registerType "NullRTSFormInputFactory" NullRTSFormInputFactory%)
 
 (define NullRTSFormInputFactory.jcell_SINGLETON 'jnone)
 (define (NullRTSFormInputFactory.jstatic_SINGLETON)
-  (when (eq? NullRTSFormInputFactory.jcell_SINGLETON 'jnone) (set! NullRTSFormInputFactory.jcell_SINGLETON (RTSFormInput.jnew_1 (get-field f_NONE_ARRAY (BasicGroupFactory.jm_getInstance_0)))))
+  (when (eq? NullRTSFormInputFactory.jcell_SINGLETON 'jnone) (set! NullRTSFormInputFactory.jcell_SINGLETON (RTSFormInput.jnew_1 (JR.get-field f_NONE_ARRAY (BasicGroupFactory.jm_getInstance_0)))))
   NullRTSFormInputFactory.jcell_SINGLETON)
 (define (NullRTSFormInputFactory.jsetstatic_SINGLETON value) (set! NullRTSFormInputFactory.jcell_SINGLETON value))
 

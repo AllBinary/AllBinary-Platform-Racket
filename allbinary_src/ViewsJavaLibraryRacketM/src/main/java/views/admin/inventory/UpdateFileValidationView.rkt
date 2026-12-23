@@ -1,228 +1,208 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package views.admin.inventory
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package views.admin.inventory
 
-local StoreFrontFactory = require("org.allbinary.business.context.modules.storefront.StoreFrontFactory")
-local StoreFrontInterface = require("org.allbinary.business.context.modules.storefront.StoreFrontInterface")
-local BasicItemData = require("org.allbinary.business.user.commerce.inventory.item.BasicItemData")
-local BasicItemValidation = require("org.allbinary.business.user.commerce.inventory.item.BasicItemValidation")
-local MoneyException = require("org.allbinary.business.user.commerce.money.MoneyException")
-local InventoryEntity = require("org.allbinary.data.tables.user.commerce.inventory.item.InventoryEntity")
-local InventoryEntityFactory = require("org.allbinary.data.tables.user.commerce.inventory.item.InventoryEntityFactory")
-local GLOBALS2 = require("org.allbinary.globals.GLOBALS2")
-local URLGLOBALS = require("org.allbinary.globals.URLGLOBALS")
-local HttpFileUploadUtil = require("org.allbinary.logic.communication.http.file.upload.HttpFileUploadUtil")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local ValidationComponentInterface = require("org.allbinary.logic.control.validate.ValidationComponentInterface")
-local AbFile = require("org.allbinary.logic.io.file.AbFile")
-local FileData = require("org.allbinary.logic.io.file.FileData")
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local StringValidationUtil = require("org.allbinary.logic.string.StringValidationUtil")
-local TransformInfoInterface = require("org.allbinary.logic.visual.transform.info.TransformInfoInterface")
-local CommonSeps = require("org.allbinary.string.CommonSeps")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
-local FileItem = require("org.apache.commons.fileupload.FileItem")
-local Document = require("org.w3c.dom.Document")
-local Node = require("org.w3c.dom.Node")
-local InventoryItemView = require("views.admin.inventory.InventoryItemView")
+(require racket/class racket/lazy-require
+  "../../../allbinary_java.rkt"
+  "../../../org/allbinary/logic/control/validate/ValidationComponentInterface.rkt"
+  "../../../java/lang/Boolean.rkt"
+  "./InventoryItemView.rkt")
+(lazy-require ["../../../org/allbinary/business/context/modules/storefront/StoreFrontFactory.rkt" (StoreFrontFactory.jm_getInstance_1)])
+(lazy-require ["../../../org/allbinary/business/user/commerce/inventory/item/BasicItemValidation.rkt" (BasicItemValidation.jnew_1)])
+(lazy-require ["../../../org/allbinary/data/tables/user/commerce/inventory/item/InventoryEntityFactory.rkt" (InventoryEntityFactory.jm_getInstance_0)])
+(lazy-require ["../../../org/allbinary/globals/GLOBALS2.rkt" (GLOBALS2.jstatic_ADMINCOMMAND)])
+(lazy-require ["../../../org/allbinary/globals/URLGLOBALS.rkt" (URLGLOBALS.jm_getWebappPath_0)])
+(lazy-require ["../../../org/allbinary/logic/communication/http/file/upload/HttpFileUploadUtil.rkt" (HttpFileUploadUtil.jm_log_1 HttpFileUploadUtil.jm_getInstance_0)])
+(lazy-require ["../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../org/allbinary/logic/io/file/AbFile.rkt" (AbFile.jm_createAbFile_1)])
+(lazy-require ["../../../org/allbinary/logic/io/file/FileData.rkt" (FileData.jm_getInstance_0)])
+(lazy-require ["../../../org/allbinary/logic/string/StringMaker.rkt" (StringMaker.jnew_0)])
+(lazy-require ["../../../org/allbinary/logic/string/StringValidationUtil.rkt" (StringValidationUtil.jm_getInstance_0)])
+(lazy-require ["../../../org/allbinary/string/CommonSeps.rkt" (CommonSeps.jm_getInstance_0)])
+(lazy-require ["../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
+(lazy-require ["../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.rkt" (LogConfigTypeFactory.jm_getInstance_0)])
+(lazy-require ["../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.rkt" (LogConfigTypes.jstatic_LOGGING)])
+(provide (all-defined-out))
+(provide (all-from-out "./InventoryItemView.rkt"))
+(provide (all-from-out "../../../org/allbinary/logic/control/validate/ValidationComponentInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define UpdateFileValidationView%
+  (class InventoryItemView%
+    (super-new)
+    (define/override (jm_getClass_0) "views.admin.inventory.UpdateFileValidationView")
+    (define/public (jm_isValid_0)
+    (let ([_command JR.null][_storeFrontInterface JR.null][_stringBuffer JR.null][_fullCategory JR.null][_categoryFile JR.null][_inventoryEntity JR.null][_anyType JR.null][_fileItem JR.null][_size JR.null][_fileName JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_VIEW (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 "Exception in validation" this (JR.get-field f_IS_VALID (JR.get-field f_commonStrings this)) _e)))
+            (jreturn #f)))])
+            (set! _command (JR.send (JR.send this jm_getRequestHashMap_0) jm_get_1 (GLOBALS2.jstatic_ADMINCOMMAND)))
+            (when (or (JR.null? _command) (not (= (JR.compareTo _command (UpdateFileValidationView.jstatic_UPDATEPRODUCT)) 0)))
+                (begin
+                (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_VIEW (LogConfigTypeFactory.jm_getInstance_0)))
+                    (begin
+                    (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat "Invalid AdminCommand=" _command) this (JR.get-field f_IS_VALID (JR.get-field f_commonStrings this)))))
+                (jreturn #f)))
+            (when (eq? (JR.send (BasicItemValidation.jnew_1 (JR.get-field f_itemInterface this)) jm_isValid_0) #f)
+                (begin
+                (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_VIEW (LogConfigTypeFactory.jm_getInstance_0)))
+                    (begin
+                    (JR.send (JR.get-field f_logUtil this) jm_putF_3 "BasicItem is not valid" this (JR.get-field f_IS_VALID (JR.get-field f_commonStrings this)))))
+                (jreturn #f)))
+            (set! _storeFrontInterface (StoreFrontFactory.jm_getInstance_1 (JR.send (JR.send this jm_getWeblisketSession_0) jm_getStoreName_0)))
+            (set! _stringBuffer (StringMaker.jnew_0))
+            (JR.send _stringBuffer jm_append_1 (URLGLOBALS.jm_getWebappPath_0))
+            (JR.send _stringBuffer jm_append_1 (JR.send _storeFrontInterface jm_getCurrentHostNamePath_0))
+            (JR.send _stringBuffer jm_append_1 (JR.send (JR.get-field f_itemInterface this) jm_getCategory_0))
+            (set! _fullCategory (JR.send _stringBuffer jm_toString_0))
+            (set! _categoryFile (AbFile.jm_createAbFile_1 _fullCategory))
+            (when (not (JR.send _categoryFile jm_isDirectory_0))
+                (begin
+                (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_VIEW (LogConfigTypeFactory.jm_getInstance_0)))
+                    (begin
+                    (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat "Category Does Not Exist: " _fullCategory) this (JR.get-field f_IS_VALID (JR.get-field f_commonStrings this)))))
+                (jreturn #f)))
+            (set! _inventoryEntity (JR.send (InventoryEntityFactory.jm_getInstance_0) jm_getInventoryEntityInstance_0))
+            (when (JR.null? (JR.send _inventoryEntity jm_getItem_1 (JR.send (JR.get-field f_itemInterface this) jm_getId_0)))
+                (begin
+                (jreturn #f)))
+            (set! _anyType (JR.send (JR.send this jm_getRequestHashMap_0) jm_get_1 (JR.get-field f_IMAGE (JR.get-field f_basicItemData this))))
+            (when (JR.send (HttpFileUploadUtil.jm_getInstance_0) jm_isValid_1 _anyType)
+                (begin
+                (set! _fileItem _anyType)
+                (set! _size (JR.send _fileItem jm_getSize_0))
+                (set! _fileName (JR.send _fileItem jm_getName_0))
+                (HttpFileUploadUtil.jm_log_1 _fileItem)
+                (when (eq? (JR.send this jm_isValid_2 _fileName _size) #f)
+                    (begin
+                    (jreturn #f)))))
+            (jreturn #t)))))
+    (define/public (jm_toValidationInfoDoc_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn JR.null))))
+    (define/public (jm_toValidationInfoNode_1 _document)
+    (let ()
+      (let/ec jreturn
+        (jreturn JR.null))))
+    (define/public (jm_validationInfo_0)
+    (let ([_stringBuffer JR.null][_command JR.null][_storeFrontInterface JR.null][_fullCategory JR.null][_anyType JR.null][_fileItem JR.null][_size JR.null][_fileName JR.null][_fileItemFieldName JR.null])
+      (let/ec jreturn
+        (set! _stringBuffer (StringMaker.jnew_0))
+        (set! _command (JR.send (JR.send this jm_getRequestHashMap_0) jm_get_1 (GLOBALS2.jstatic_ADMINCOMMAND)))
+        (when (or (JR.null? _command) (not (= (JR.compareTo _command (UpdateFileValidationView.jstatic_UPDATEPRODUCT)) 0)))
+            (begin
+            (jreturn (JR.get-field f_SPACE (CommonSeps.jm_getInstance_0)))))
+        (JR.send _stringBuffer jm_append_1 (JR.send (BasicItemValidation.jnew_1 (JR.get-field f_itemInterface this)) jm_validationInfo_0))
+        (set! _storeFrontInterface (StoreFrontFactory.jm_getInstance_1 (JR.send (JR.send this jm_getWeblisketSession_0) jm_getStoreName_0)))
+        (set! _fullCategory (JR.concat (JR.concat (JR.str (URLGLOBALS.jm_getWebappPath_0)) (JR.send _storeFrontInterface jm_getCurrentHostNamePath_0)) (JR.send (JR.get-field f_itemInterface this) jm_getCategory_0)))
+        (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_VIEW (LogConfigTypeFactory.jm_getInstance_0)))
+            (begin
+            (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat "Category: " _fullCategory) this "validationInfo()")))
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "MoneyException")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_VIEW (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_putF_3 "Existing Item With MoneyException" this "validationInfo()")))))])
+            (when (JR.null? (JR.send (JR.send (InventoryEntityFactory.jm_getInstance_0) jm_getInventoryEntityInstance_0) jm_getItem_1 (JR.send (JR.get-field f_itemInterface this) jm_getId_0)))
+                (begin
+                (JR.send _stringBuffer jm_append_1 "Item does not exist.<br>"))))
+        (set! _anyType (JR.send (JR.send this jm_getRequestHashMap_0) jm_get_1 (JR.get-field f_IMAGE (JR.get-field f_basicItemData this))))
+        (when (JR.send (HttpFileUploadUtil.jm_getInstance_0) jm_isValid_1 _anyType)
+            (begin
+            (set! _fileItem _anyType)
+            (set! _size (JR.send _fileItem jm_getSize_0))
+            (set! _fileName (JR.send _fileItem jm_getName_0))
+            (set! _fileItemFieldName (JR.send _fileItem jm_getFieldName_0))
+            (JR.send this jm_validationInfo_4 _stringBuffer _fileName _fileItemFieldName _size)))
+        (jreturn (JR.send _stringBuffer jm_toString_0)))))
+    (define/public (jm_isValid_2 _fileName _size)
+    (let ([_fileData JR.null][_stringBuffer JR.null])
+      (let/ec jreturn
+        (set! _fileData (FileData.jm_getInstance_0))
+        (when (> _size (JR.get-field f_MINIMAGEFILESIZE _fileData))
+            (begin
+            (if (< _size (JR.get-field f_MAXIMAGEFILESIZE _fileData))
+                (begin
+                (when (not (JR.send (StringValidationUtil.jm_getInstance_0) jm_isValidRequired_3 _fileName (JR.get-field f_MINLEN _fileData) (JR.get-field f_MAXLEN _fileData)))
+                    (begin
+                    (jreturn #f))))
+                (begin
+                (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_VIEW (LogConfigTypeFactory.jm_getInstance_0)))
+                    (begin
+                    (set! _stringBuffer (StringMaker.jnew_0))
+                    (JR.send _stringBuffer jm_append_1 "File Size To Large: ")
+                    (JR.send _stringBuffer jm_appendlong_1 _size)
+                    (JR.send _stringBuffer jm_append_1 ">")
+                    (JR.send _stringBuffer jm_appendint_1 (JR.get-field f_MAXIMAGEFILESIZE _fileData))
+                    (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.send _stringBuffer jm_toString_0) this (JR.get-field f_IS_VALID (JR.get-field f_commonStrings this)))))
+                (jreturn #f)))
+            (JR.send this jm_processImageFiles_0)))
+        (jreturn #t))))
+    (define/public (jm_validationInfo_4 _stringBuffer _fileName _fileItemFieldName _size)
+    (let ([_fileData JR.null])
+      (let/ec jreturn
+        (set! _fileData (FileData.jm_getInstance_0))
+        (when (> _size (JR.get-field f_MINIMAGEFILESIZE _fileData))
+            (begin
+            (when (= (JR.compareTo _fileItemFieldName (JR.get-field f_IMAGE (JR.get-field f_basicItemData this))) 0)
+                (begin
+                (if (< _size (JR.get-field f_MAXIMAGEFILESIZE _fileData))
+                    (begin
+                    (when (not (JR.send (StringValidationUtil.jm_getInstance_0) jm_isValidRequired_3 _fileName (JR.get-field f_MINLEN _fileData) (JR.get-field f_MAXLEN _fileData)))
+                        (begin
+                        (JR.send _stringBuffer jm_append_1 "FileName must be >")
+                        (JR.send _stringBuffer jm_appendint_1 (JR.get-field f_MINLEN _fileData))
+                        (JR.send _stringBuffer jm_append_1 "and <")
+                        (JR.send _stringBuffer jm_appendint_1 (JR.get-field f_MAXLEN _fileData))
+                        (JR.send _stringBuffer jm_append_1 "<br />"))))
+                    (begin
+                    (JR.send _stringBuffer jm_append_1 "Image File Is Not The Right Size. ")
+                    (JR.send _stringBuffer jm_appendint_1 (JR.get-field f_MINIMAGEFILESIZE _fileData))
+                    (JR.send _stringBuffer jm_append_1 "< > ")
+                    (JR.send _stringBuffer jm_appendint_1 (JR.get-field f_MAXIMAGEFILESIZE _fileData))
+                    (JR.send _stringBuffer jm_append_1 "<br />"))))))))))
+    (define/override (jm_getTransformInfoInterface_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (super jm_getTransformInfoInterface_0)))))))
+(define (UpdateFileValidationView.jclassValue) UpdateFileValidationView%)
+(JR.registerType "UpdateFileValidationView" UpdateFileValidationView%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! UpdateFileValidationView% InventoryItemView% #f)
 
-local UpdateFileValidationView = {}
-UpdateFileValidationView.__index = UpdateFileValidationView
-UpdateFileValidationView.className = "UpdateFileValidationView"
-setmetatable(UpdateFileValidationView, {__index = InventoryItemView})
+(define UpdateFileValidationView.jcell_UPDATEPRODUCT 'jnone)
+(define (UpdateFileValidationView.jstatic_UPDATEPRODUCT)
+  (JR.clinitChain InventoryItemView%)
+  (when (eq? UpdateFileValidationView.jcell_UPDATEPRODUCT 'jnone) (set! UpdateFileValidationView.jcell_UPDATEPRODUCT (JR.get-field f_UPDATE (CommonStrings.jm_getInstance_0))))
+  UpdateFileValidationView.jcell_UPDATEPRODUCT)
+(define (UpdateFileValidationView.jsetstatic_UPDATEPRODUCT value)
+  (JR.clinitChain InventoryItemView%) (set! UpdateFileValidationView.jcell_UPDATEPRODUCT value))
 
-function UpdateFileValidationView:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-end
-
-
-function UpdateFileValidationView.new(transformInfoInterface)
-    local self = setmetatable(InventoryItemView.new(transformInfoInterface), UpdateFileValidationView)
-    self:_init_fields()
-        -- super(...) made self above
-    return self
-end
-
-
-function UpdateFileValidationView:isValid()
-        local try_ok, try_error = pcall(function()
-            local command = self:getRequestHashMap():get(self.GLOBALS2.ADMINCOMMAND)
-            if command == nil or ((command < UpdateFileValidationView.UPDATEPRODUCT and -1) or (command > UpdateFileValidationView.UPDATEPRODUCT and 1) or 0) ~= 0 then
-                if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().VIEW) then
-                    self.logUtil:putF("Invalid AdminCommand=" .. command, self, self.commonStrings.IS_VALID)
-                end
-                return false
-            end
-            if BasicItemValidation.new(self.itemInterface):isValid() == false then
-                if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().VIEW) then
-                    self.logUtil:putF("BasicItem is not valid", self, self.commonStrings.IS_VALID)
-                end
-                return false
-            end
-            local storeFrontInterface = StoreFrontFactory.getInstance(self:getWeblisketSession():getStoreName())
-            local stringBuffer = StringMaker.new()
-            stringBuffer:append(self.URLGLOBALS:getWebappPath())
-            stringBuffer:append(storeFrontInterface:getCurrentHostNamePath())
-            stringBuffer:append(self.itemInterface:getCategory())
-            local fullCategory = tostring(stringBuffer)
-            local categoryFile = AbFile.createAbFile(fullCategory)
-            if not categoryFile:isDirectory() then
-                if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().VIEW) then
-                    self.logUtil:putF("Category Does Not Exist: " .. fullCategory, self, self.commonStrings.IS_VALID)
-                end
-                return false
-            end
-            local inventoryEntity = InventoryEntityFactory.getInstance():getInventoryEntityInstance()
-            if inventoryEntity:getItem(self.itemInterface:getId()) == nil then
-                return false
-            end
-            local anyType = self:getRequestHashMap():get(self.basicItemData.IMAGE)
-            if HttpFileUploadUtil.getInstance():isValid(anyType) then
-                local fileItem = anyType
-                local size = fileItem:getSize()
-                local fileName = fileItem:getName()
-                HttpFileUploadUtil.log(fileItem)
-                if self:isValid(fileName, size) == false then
-                    return false
-                end
-            end
-            return true
-        end)
-        if not try_ok then
-            local e = try_error
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().VIEW) then
-                self.logUtil:put("Exception in validation", self, self.commonStrings.IS_VALID, e)
-            end
-            return false
-        end
-end
-
-
-function UpdateFileValidationView:toValidationInfoDoc()
-        return nil
-end
-
-
-function UpdateFileValidationView:toValidationInfoNode(document)
-        return nil
-end
-
-
--- throws Exception
-function UpdateFileValidationView:validationInfo()
-        local stringBuffer = StringMaker.new()
-        local command = self:getRequestHashMap():get(self.GLOBALS2.ADMINCOMMAND)
-        if command == nil or ((command < UpdateFileValidationView.UPDATEPRODUCT and -1) or (command > UpdateFileValidationView.UPDATEPRODUCT and 1) or 0) ~= 0 then
-            return CommonSeps.getInstance().SPACE
-        end
-        stringBuffer:append(BasicItemValidation.new(self.itemInterface):validationInfo())
-        local storeFrontInterface = StoreFrontFactory.getInstance(self:getWeblisketSession():getStoreName())
-        local fullCategory = self.URLGLOBALS:getWebappPath() + storeFrontInterface:getCurrentHostNamePath() + self.itemInterface:getCategory()
-        if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().VIEW) then
-            self.logUtil:putF("Category: " .. fullCategory, self, "validationInfo()")
-        end
-        local try_ok, try_error = pcall(function()
-            if InventoryEntityFactory.getInstance():getInventoryEntityInstance():getItem(self.itemInterface:getId()) == nil then
-                stringBuffer:append("Item does not exist.<br>")
-            end
-        end)
-        if not try_ok then
-            local e = try_error
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().VIEW) then
-                self.logUtil:putF("Existing Item With MoneyException", self, "validationInfo()")
-            end
-        end
-        local anyType = self:getRequestHashMap():get(self.basicItemData.IMAGE)
-        if HttpFileUploadUtil.getInstance():isValid(anyType) then
-            local fileItem = anyType
-            local size = fileItem:getSize()
-            local fileName = fileItem:getName()
-            local fileItemFieldName = fileItem:getFieldName()
-            self:validationInfo(stringBuffer, fileName, fileItemFieldName, size)
-        end
-        return tostring(stringBuffer)
-end
-
-
--- throws Exception
--- Java overloaded method: Lua keeps the last definition
-function UpdateFileValidationView:isValid(fileName, size)
-        local fileData = FileData.getInstance()
-        if size > fileData.MINIMAGEFILESIZE then
-            if size < fileData.MAXIMAGEFILESIZE then
-                if not StringValidationUtil.getInstance():isValidRequired(fileName, fileData.MINLEN, fileData.MAXLEN) then
-                    return false
-                end
-            else
-                if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().VIEW) then
-                    local stringBuffer = StringMaker.new()
-                    stringBuffer:append("File Size To Large: ")
-                    stringBuffer:appendlong(size)
-                    stringBuffer:append(">")
-                    stringBuffer:appendint(java_int(fileData.MAXIMAGEFILESIZE))
-                    self.logUtil:putF(tostring(stringBuffer), self, self.commonStrings.IS_VALID)
-                end
-                return false
-            end
-            self:processImageFiles()
-        end
-        return true
-end
-
-
--- Java overloaded method: Lua keeps the last definition
-function UpdateFileValidationView:validationInfo(stringBuffer, fileName, fileItemFieldName, size)
-        local fileData = FileData.getInstance()
-        if size > fileData.MINIMAGEFILESIZE then
-            if ((fileItemFieldName < self.basicItemData.IMAGE and -1) or (fileItemFieldName > self.basicItemData.IMAGE and 1) or 0) == 0 then
-                if size < fileData.MAXIMAGEFILESIZE then
-                    if not StringValidationUtil.getInstance():isValidRequired(fileName, fileData.MINLEN, fileData.MAXLEN) then
-                        stringBuffer:append("FileName must be >")
-                        stringBuffer:appendint(java_int(fileData.MINLEN))
-                        stringBuffer:append("and <")
-                        stringBuffer:appendint(java_int(fileData.MAXLEN))
-                        stringBuffer:append("<br />")
-                    end
-                else
-                    stringBuffer:append("Image File Is Not The Right Size. ")
-                    stringBuffer:appendint(java_int(fileData.MINIMAGEFILESIZE))
-                    stringBuffer:append("< > ")
-                    stringBuffer:appendint(java_int(fileData.MAXIMAGEFILESIZE))
-                    stringBuffer:append("<br />")
-                end
-            end
-        end
-end
+(define (UpdateFileValidationView.jinit_1 this _transformInfoInterface)
+  (InventoryItemView.jinit_1 this _transformInfoInterface)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (let ()
+      (let/ec jreturn
+        (void))))
+(define (UpdateFileValidationView.jnew_1 _transformInfoInterface)
+  (JR.clinitChain InventoryItemView%)
+  (define this (new UpdateFileValidationView% [jclass "UpdateFileValidationView"]))
+  (UpdateFileValidationView.jinit_1 this _transformInfoInterface)
+  this)
 
 
--- throws Exception
-function UpdateFileValidationView:getTransformInfoInterface()
-        return InventoryItemView.getTransformInfoInterface(self)
-end
-
-UpdateFileValidationView.UPDATEPRODUCT = CommonStrings.getInstance().UPDATE
-
-return UpdateFileValidationView
 

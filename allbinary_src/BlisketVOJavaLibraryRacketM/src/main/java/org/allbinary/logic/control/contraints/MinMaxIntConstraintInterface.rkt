@@ -1,54 +1,44 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.logic.control.contraints
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.control.contraints
+
+(require racket/class racket/lazy-require
+  "../../../../../allbinary_java.rkt")
+(provide (all-defined-out))
+
+(define MinMaxIntConstraintInterface%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.control.contraints.MinMaxIntConstraintInterface")
+    (define/public (jm_getMax_0)
+      (raise (JR.newException "AbstractMethodError" "getMax")))
+    (define/public (jm_getMin_0)
+      (raise (JR.newException "AbstractMethodError" "getMin")))
+    (define/public (jm_setMax_1 _max)
+      (raise (JR.newException "AbstractMethodError" "setMax")))
+    (define/public (jm_setMin_1 _min)
+      (raise (JR.newException "AbstractMethodError" "setMin")))))
+(define (MinMaxIntConstraintInterface.jclassValue) MinMaxIntConstraintInterface%)
+(JR.registerType "MinMaxIntConstraintInterface" MinMaxIntConstraintInterface%)
+
+(define (MinMaxIntConstraintInterface.jinit_0 this)
+  (void))
+(define (MinMaxIntConstraintInterface.jnew_0)
+  (define this (new MinMaxIntConstraintInterface% [jclass "MinMaxIntConstraintInterface"]))
+  (MinMaxIntConstraintInterface.jinit_0 this)
+  this)
 
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
-
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
--- Java interface
-local MinMaxIntConstraintInterface = {}
-MinMaxIntConstraintInterface.__index = MinMaxIntConstraintInterface
-MinMaxIntConstraintInterface.className = "MinMaxIntConstraintInterface"
-
-
-function MinMaxIntConstraintInterface:getMax()
-    error("abstract method getMax")
-end
-
-
-function MinMaxIntConstraintInterface:getMin()
-    error("abstract method getMin")
-end
-
-
-function MinMaxIntConstraintInterface:setMax(max)
-    error("abstract method setMax")
-end
-
-
-function MinMaxIntConstraintInterface:setMin(min)
-    error("abstract method setMin")
-end
-
-return MinMaxIntConstraintInterface
 

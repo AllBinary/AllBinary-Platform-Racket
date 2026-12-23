@@ -1,234 +1,211 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.logic.system.hardware.components.linux
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.system.hardware.components.linux
 
--- local FileReader = require("java.io.FileReader")
--- local LineNumberReader = require("java.io.LineNumberReader")
--- local HashMap = require("java.util.HashMap")
-local StdUtil = require("org.allbinary.logic.StdUtil")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local LogConfigTypeFactory = require("org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory")
-local LogConfigTypes = require("org.allbinary.logic.communication.log.config.type.LogConfigTypes")
-local AbFile = require("org.allbinary.logic.io.file.AbFile")
-local FilePathData = require("org.allbinary.logic.io.file.FilePathData")
-local SubDirectory = require("org.allbinary.logic.io.file.directory.SubDirectory")
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local CpuInterface = require("org.allbinary.logic.system.hardware.components.interfaces.CpuInterface")
-local HardwareComponentInterface = require("org.allbinary.logic.system.hardware.components.interfaces.HardwareComponentInterface")
-local CommonLabels = require("org.allbinary.string.CommonLabels")
-local CommonSeps = require("org.allbinary.string.CommonSeps")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
+(require racket/class racket/lazy-require
+  "../../../../../../../allbinary_java.rkt"
+  "../../../../../../../java/io/FileReader.rkt"
+  "../../../../../../../java/io/LineNumberReader.rkt"
+  "../../../../../../../java/util/HashMap.rkt"
+  "../../../../../../../org/allbinary/logic/system/hardware/components/interfaces/CpuInterface.rkt"
+  "../../../../../../../org/allbinary/logic/system/hardware/components/interfaces/HardwareComponentInterface.rkt")
+(lazy-require ["../../../../../../../org/allbinary/logic/StdUtil.rkt" (StdUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.rkt" (LogConfigTypeFactory.jm_getInstance_0)])
+(lazy-require ["../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.rkt" (LogConfigTypes.jstatic_LOGGING)])
+(lazy-require ["../../../../../../../org/allbinary/logic/io/file/AbFile.rkt" (AbFile.jm_createAbFile_1)])
+(lazy-require ["../../../../../../../org/allbinary/logic/io/file/FilePathData.rkt" (FilePathData.jm_getInstance_0)])
+(lazy-require ["../../../../../../../org/allbinary/logic/io/file/directory/SubDirectory.rkt" (SubDirectory.jm_getInstance_0)])
+(lazy-require ["../../../../../../../org/allbinary/logic/string/StringMaker.rkt" (StringMaker.jnew_0)])
+(lazy-require ["../../../../../../../org/allbinary/string/CommonLabels.rkt" (CommonLabels.jm_getInstance_0)])
+(lazy-require ["../../../../../../../org/allbinary/string/CommonSeps.rkt" (CommonSeps.jm_getInstance_0)])
+(lazy-require ["../../../../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
+(lazy-require ["./CpuInfo.rkt" (CpuInfo.jstatic_PROCESSOR CpuInfo.jstatic_VENDORID CpuInfo.jstatic_CPUFAMILY CpuInfo.jstatic_MODEL CpuInfo.jstatic_MODELNAME CpuInfo.jstatic_STEPPING CpuInfo.jstatic_CPUMHZ CpuInfo.jstatic_CACHESIZE)])
+(provide (all-defined-out))
+(provide (all-from-out "../../../../../../../org/allbinary/logic/system/hardware/components/interfaces/CpuInterface.rkt"))
+(provide (all-from-out "../../../../../../../org/allbinary/logic/system/hardware/components/interfaces/HardwareComponentInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define Cpu%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.system.hardware.components.linux.Cpu")
+    (field [f_logUtil JR.null])
+    (field [f_commonStrings JR.null])
+    (field [f_CPUFILE JR.null])
+    (field [f_cpuHashMap JR.null])
+    (define/public (jm_init_1 _filePath)
+    (let ([_lineNumberReader JR.null])
+      (let/ec jreturn
+        (set! _lineNumberReader JR.null)
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_OS (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.send (JR.send (JR.send (StringMaker.jnew_0) jm_append_1 "Cpu Data: ") jm_append_1 (JR.send this jm_toString_0)) jm_toString_0) this (JR.get-field f_CONSTRUCTOR (JR.get-field f_commonStrings this)) _e)))
+            (raise _e)))])
+            (JR.send this jm_init_2 _lineNumberReader _filePath)))))
+    (define/public (jm_init_2 _lineNumberReader _filePath)
+    (let ([_fileReader JR.null][_fileVector JR.null][_file JR.null][_nextLine JR.null][_index JR.null][_key JR.null][_valueIndex JR.null][_value JR.null])
+      (let/ec jreturn
+        (dynamic-wind void (lambda () (begin
+            (set! _fileReader (FileReader.jnew_1 _filePath))
+            (set! _lineNumberReader (LineNumberReader.jnew_1 _fileReader))
+            (JR.set-field! f_cpuHashMap this (JR.send (StdUtil.jm_getInstance_0) jm_createHashMap_0))
+            (when (JR.null? _lineNumberReader)
+                (begin
+                (set! _fileVector (JR.send (SubDirectory.jm_getInstance_0) jm_search_2 _filePath (AbFile.jm_createAbFile_1 (JR.get-field f_PATH_START (FilePathData.jm_getInstance_0)))))
+                (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_OS (LogConfigTypeFactory.jm_getInstance_0)))
+                    (begin
+                    (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.send (JR.send (JR.send (StringMaker.jnew_0) jm_append_1 "Cpu File BasicArrayList Size: ") jm_appendint_1 (JR.send _fileVector jm_size_0)) jm_toString_0) this (JR.get-field f_CONSTRUCTOR (JR.get-field f_commonStrings this)))))
+                (when (not (JR.send _fileVector jm_isEmpty_0))
+                    (begin
+                    (set! _file (JR.send _fileVector jm_get_1 0))
+                    (set! _lineNumberReader (LineNumberReader.jnew_1 (FileReader.jnew_1 (JR.send _file jm_getPath_0))))))))
+            (when (not (JR.null? _lineNumberReader))
+                (begin
+                (set! _nextLine (JR.send _lineNumberReader jm_readLine_0))
+                (let/ec jbreak (let jloop () (when (not (JR.null? _nextLine))
+                        (let/ec jcontinue
+                    (set! _index (JR.indexOf _nextLine (char->integer #\:)))
+                    (when (>= _index 0)
+                        (begin
+                        (set! _key (JR.substring _nextLine 0 _index))
+                        (set! _valueIndex (JR.i32 (+ _index 1)))
+                        (set! _value (JR.substring _nextLine _valueIndex (string-length _nextLine)))
+                        (when (>= (JR.indexOf _key (JR.toString (CpuInfo.jstatic_PROCESSOR))) 0)
+                            (begin
+                            (JR.send (JR.get-field f_cpuHashMap this) jm_put_2 (CpuInfo.jstatic_PROCESSOR) _value)))
+                        (when (>= (JR.indexOf _key (JR.toString (CpuInfo.jstatic_VENDORID))) 0)
+                            (begin
+                            (JR.send (JR.get-field f_cpuHashMap this) jm_put_2 (CpuInfo.jstatic_VENDORID) _value)))
+                        (when (>= (JR.indexOf _key (JR.toString (CpuInfo.jstatic_CPUFAMILY))) 0)
+                            (begin
+                            (JR.send (JR.get-field f_cpuHashMap this) jm_put_2 (CpuInfo.jstatic_CPUFAMILY) _value)))
+                        (when (>= (JR.indexOf _key (JR.toString (CpuInfo.jstatic_MODEL))) 0)
+                            (begin
+                            (JR.send (JR.get-field f_cpuHashMap this) jm_put_2 (CpuInfo.jstatic_MODEL) _value)))
+                        (when (>= (JR.indexOf _key (JR.toString (CpuInfo.jstatic_MODELNAME))) 0)
+                            (begin
+                            (JR.send (JR.get-field f_cpuHashMap this) jm_put_2 (CpuInfo.jstatic_MODELNAME) _value)))
+                        (when (>= (JR.indexOf _key (JR.toString (CpuInfo.jstatic_STEPPING))) 0)
+                            (begin
+                            (JR.send (JR.get-field f_cpuHashMap this) jm_put_2 (CpuInfo.jstatic_STEPPING) _value)))
+                        (when (>= (JR.indexOf _key (JR.toString (CpuInfo.jstatic_CPUMHZ))) 0)
+                            (begin
+                            (JR.send (JR.get-field f_cpuHashMap this) jm_put_2 (CpuInfo.jstatic_CPUMHZ) _value)))
+                        (when (>= (JR.indexOf _key (JR.toString (CpuInfo.jstatic_CACHESIZE))) 0)
+                            (begin
+                            (JR.send (JR.get-field f_cpuHashMap this) jm_put_2 (CpuInfo.jstatic_CACHESIZE) _value)))))
+                    (set! _nextLine (JR.send _lineNumberReader jm_readLine_0))) (jloop))))))))
+            (lambda ()
+            (when (not (JR.null? _lineNumberReader))
+                (begin
+                (JR.send _lineNumberReader jm_close_0))))))))
+    (define/public (jm_getProcessor_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.send (JR.get-field f_cpuHashMap this) jm_get_1 (CpuInfo.jstatic_PROCESSOR))))))
+    (define/public (jm_getVendorId_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.send (JR.get-field f_cpuHashMap this) jm_get_1 (CpuInfo.jstatic_VENDORID))))))
+    (define/public (jm_getCpuFamily_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.send (JR.get-field f_cpuHashMap this) jm_get_1 (CpuInfo.jstatic_CPUFAMILY))))))
+    (define/public (jm_getModel_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.send (JR.get-field f_cpuHashMap this) jm_get_1 (CpuInfo.jstatic_MODEL))))))
+    (define/public (jm_getModelName_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.send (JR.get-field f_cpuHashMap this) jm_get_1 (CpuInfo.jstatic_MODELNAME))))))
+    (define/public (jm_getStepping_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.send (JR.get-field f_cpuHashMap this) jm_get_1 (CpuInfo.jstatic_STEPPING))))))
+    (define/public (jm_getCpuSpeed_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.send (JR.get-field f_cpuHashMap this) jm_get_1 (CpuInfo.jstatic_CPUMHZ))))))
+    (define/public (jm_getCacheSize_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.send (JR.get-field f_cpuHashMap this) jm_get_1 (CpuInfo.jstatic_CACHESIZE))))))
+    (define/public (jm_compareTo_1 jp1)
+      (cond
+        [(and (JR.namedInstance? jp1 "CpuInterface"))
+         ((lambda (_cpuInterface)
+    (let ()
+      (let/ec jreturn
+        (jreturn #t)))) jp1)]
+        [else
+         ((lambda (_componentInterface)
+    (let ()
+      (let/ec jreturn
+        (jreturn #t)))) jp1)]))
+    (define/override (jm_toString_0)
+    (let ([_commonLabels JR.null][_commonSeps JR.null][_stringMaker JR.null])
+      (let/ec jreturn
+        (set! _commonLabels (CommonLabels.jm_getInstance_0))
+        (set! _commonSeps (CommonSeps.jm_getInstance_0))
+        (set! _stringMaker (StringMaker.jnew_0))
+        (JR.send (JR.send (JR.send _stringMaker jm_append_1 (JR.toString (CpuInfo.jstatic_PROCESSOR))) jm_append_1 (JR.get-field f_COLON_SEP _commonLabels)) jm_append_1 (JR.send this jm_getProcessor_0))
+        (JR.send _stringMaker jm_append_1 (JR.get-field f_NEW_LINE _commonSeps))
+        (JR.send (JR.send (JR.send _stringMaker jm_append_1 (JR.toString (CpuInfo.jstatic_VENDORID))) jm_append_1 (JR.get-field f_COLON_SEP _commonLabels)) jm_append_1 (JR.send this jm_getVendorId_0))
+        (JR.send _stringMaker jm_append_1 (JR.get-field f_NEW_LINE _commonSeps))
+        (JR.send (JR.send (JR.send _stringMaker jm_append_1 (JR.toString (CpuInfo.jstatic_CPUFAMILY))) jm_append_1 (JR.get-field f_COLON_SEP _commonLabels)) jm_append_1 (JR.send this jm_getCpuFamily_0))
+        (JR.send _stringMaker jm_append_1 (JR.get-field f_NEW_LINE _commonSeps))
+        (JR.send (JR.send (JR.send _stringMaker jm_append_1 (JR.toString (CpuInfo.jstatic_MODEL))) jm_append_1 (JR.get-field f_COLON_SEP _commonLabels)) jm_append_1 (JR.send this jm_getModel_0))
+        (JR.send _stringMaker jm_append_1 (JR.get-field f_NEW_LINE _commonSeps))
+        (JR.send (JR.send (JR.send _stringMaker jm_append_1 (JR.toString (CpuInfo.jstatic_MODELNAME))) jm_append_1 (JR.get-field f_COLON_SEP _commonLabels)) jm_append_1 (JR.send this jm_getModelName_0))
+        (JR.send _stringMaker jm_append_1 (JR.get-field f_NEW_LINE _commonSeps))
+        (JR.send (JR.send (JR.send _stringMaker jm_append_1 (JR.toString (CpuInfo.jstatic_STEPPING))) jm_append_1 (JR.get-field f_COLON_SEP _commonLabels)) jm_append_1 (JR.send this jm_getStepping_0))
+        (JR.send _stringMaker jm_append_1 (JR.get-field f_NEW_LINE _commonSeps))
+        (JR.send (JR.send (JR.send _stringMaker jm_append_1 (JR.toString (CpuInfo.jstatic_CPUMHZ))) jm_append_1 (JR.get-field f_COLON_SEP _commonLabels)) jm_append_1 (JR.send this jm_getCpuSpeed_0))
+        (JR.send _stringMaker jm_append_1 (JR.get-field f_NEW_LINE _commonSeps))
+        (JR.send (JR.send (JR.send _stringMaker jm_append_1 (JR.toString (CpuInfo.jstatic_CACHESIZE))) jm_append_1 (JR.get-field f_COLON_SEP _commonLabels)) jm_append_1 (JR.send this jm_getCacheSize_0))
+        (jreturn (JR.send _stringMaker jm_toString_0)))))))
+(define (Cpu.jclassValue) Cpu%)
+(JR.registerType "Cpu" Cpu%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define (Cpu.jinit_1 this _filePath)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    (set-field! f_CPUFILE this "/proc/cpuinfo")
+    
+    (let ()
+      (let/ec jreturn
+        (JR.send this jm_init_1 _filePath))))
+(define (Cpu.jnew_1 _filePath)
+  (define this (new Cpu% [jclass "Cpu"]))
+  (Cpu.jinit_1 this _filePath)
+  this)
 
-local Cpu = {}
-Cpu.__index = Cpu
-Cpu.className = "Cpu"
-
-function Cpu:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.commonStrings = CommonStrings.getInstance()
-    self.CPUFILE = "/proc/cpuinfo"
-    self.cpuHashMap = nil
-end
-
-function Cpu.new(...)
-    local count = select("#", ...)
-    if count == 1 then return Cpu._new1(...)
-    elseif count == 0 then return Cpu._new0(...)
-    end
-end
-
-
-function Cpu._new1(filePath)
-    local self = setmetatable({}, Cpu)
-    self:_init_fields()
-        self:init(filePath)
-    return self
-end
-
-
-function Cpu._new0()
-    local self = setmetatable({}, Cpu)
-    self:_init_fields()
-        self:init(self.CPUFILE)
-    return self
-end
-
-
--- throws Exception
-function Cpu:init(filePath)
-        local lineNumberReader = nil
-        local try_ok, try_error = pcall(function()
-            self:init(lineNumberReader, filePath)
-        end)
-        if not try_ok then
-            local e = try_error
-            if LogConfigTypes.LOGGING:contains(LogConfigTypeFactory.getInstance().OS) then
-                self.logUtil:put(tostring(StringMaker.new():append("Cpu Data: "):append(tostring(self))), self, self.commonStrings.CONSTRUCTOR, e)
-            end
-            error(e, 0)
-        end
-end
-
-
--- throws Exception
--- Java overloaded method: Lua keeps the last definition
-function Cpu:init(lineNumberReader, filePath)
-        local try_ok, try_error = pcall(function()
-            local fileReader = FileReader.new(filePath)
-            lineNumberReader = LineNumberReader.new(fileReader)
-            self.cpuHashMap = StdUtil.getInstance():createHashMap()
-            if lineNumberReader == nil then
-                local fileVector = SubDirectory.getInstance():search(filePath, AbFile.createAbFile(FilePathData.getInstance().PATH_START))
-                if LogConfigTypes.LOGGING:contains(LogConfigTypeFactory.getInstance().OS) then
-                    self.logUtil:putF(tostring(StringMaker.new():append("Cpu File BasicArrayList Size: "):appendint(fileVector:size())), self, self.commonStrings.CONSTRUCTOR)
-                end
-                if not fileVector:isEmpty() then
-                    local file = fileVector:get(0)
-                    lineNumberReader = LineNumberReader.new(FileReader.new(file:getPath()))
-                end
-            end
-            if lineNumberReader ~= nil then
-                local nextLine = lineNumberReader:readLine()
-                while nextLine ~= nil do
-                    local index = ((string.find(nextLine, ":", 1, true) or 0) - 1)
-                    if index >= 0 then
-                        local key = string.sub(nextLine, (0) + 1, index)
-                        local valueIndex = index + 1
-                        local value = string.sub(nextLine, (valueIndex) + 1, #nextLine)
-                        if ((string.find(key, tostring(CpuInfo.PROCESSOR), 1, true) or 0) - 1) >= 0 then
-                            self.cpuHashMap:put(CpuInfo.PROCESSOR, value)
-                        end
-                        if ((string.find(key, tostring(CpuInfo.VENDORID), 1, true) or 0) - 1) >= 0 then
-                            self.cpuHashMap:put(CpuInfo.VENDORID, value)
-                        end
-                        if ((string.find(key, tostring(CpuInfo.CPUFAMILY), 1, true) or 0) - 1) >= 0 then
-                            self.cpuHashMap:put(CpuInfo.CPUFAMILY, value)
-                        end
-                        if ((string.find(key, tostring(CpuInfo.MODEL), 1, true) or 0) - 1) >= 0 then
-                            self.cpuHashMap:put(CpuInfo.MODEL, value)
-                        end
-                        if ((string.find(key, tostring(CpuInfo.MODELNAME), 1, true) or 0) - 1) >= 0 then
-                            self.cpuHashMap:put(CpuInfo.MODELNAME, value)
-                        end
-                        if ((string.find(key, tostring(CpuInfo.STEPPING), 1, true) or 0) - 1) >= 0 then
-                            self.cpuHashMap:put(CpuInfo.STEPPING, value)
-                        end
-                        if ((string.find(key, tostring(CpuInfo.CPUMHZ), 1, true) or 0) - 1) >= 0 then
-                            self.cpuHashMap:put(CpuInfo.CPUMHZ, value)
-                        end
-                        if ((string.find(key, tostring(CpuInfo.CACHESIZE), 1, true) or 0) - 1) >= 0 then
-                            self.cpuHashMap:put(CpuInfo.CACHESIZE, value)
-                        end
-                    end
-                    nextLine = lineNumberReader:readLine()
-                end
-            end
-        end)
-        do -- finally
-            if lineNumberReader ~= nil then
-                lineNumberReader:close()
-            end
-        end
-        if not try_ok then error(try_error, 0) end
-end
-
-
-function Cpu:getProcessor()
-        return self.cpuHashMap:get(CpuInfo.PROCESSOR)
-end
-
-
-function Cpu:getVendorId()
-        return self.cpuHashMap:get(CpuInfo.VENDORID)
-end
-
-
-function Cpu:getCpuFamily()
-        return self.cpuHashMap:get(CpuInfo.CPUFAMILY)
-end
-
-
-function Cpu:getModel()
-        return self.cpuHashMap:get(CpuInfo.MODEL)
-end
-
-
-function Cpu:getModelName()
-        return self.cpuHashMap:get(CpuInfo.MODELNAME)
-end
-
-
-function Cpu:getStepping()
-        return self.cpuHashMap:get(CpuInfo.STEPPING)
-end
-
-
-function Cpu:getCpuSpeed()
-        return self.cpuHashMap:get(CpuInfo.CPUMHZ)
-end
-
-
-function Cpu:getCacheSize()
-        return self.cpuHashMap:get(CpuInfo.CACHESIZE)
-end
-
-
-function Cpu:compareTo(cpuInterface)
-        return true
-end
-
-
--- Java overloaded method: Lua keeps the last definition
-function Cpu:compareTo(componentInterface)
-        return true
-end
+(define (Cpu.jinit_0 this)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    (set-field! f_CPUFILE this "/proc/cpuinfo")
+    
+    (let ()
+      (let/ec jreturn
+        (JR.send this jm_init_1 (JR.get-field f_CPUFILE this)))))
+(define (Cpu.jnew_0)
+  (define this (new Cpu% [jclass "Cpu"]))
+  (Cpu.jinit_0 this)
+  this)
 
 
-function Cpu:toString()
-        local commonLabels = CommonLabels.getInstance()
-        local commonSeps = CommonSeps.getInstance()
-        local stringMaker = StringMaker.new()
-        stringMaker:append(tostring(CpuInfo.PROCESSOR)):append(commonLabels.COLON_SEP):append(self:getProcessor())
-        stringMaker:append(commonSeps.NEW_LINE)
-        stringMaker:append(tostring(CpuInfo.VENDORID)):append(commonLabels.COLON_SEP):append(self:getVendorId())
-        stringMaker:append(commonSeps.NEW_LINE)
-        stringMaker:append(tostring(CpuInfo.CPUFAMILY)):append(commonLabels.COLON_SEP):append(self:getCpuFamily())
-        stringMaker:append(commonSeps.NEW_LINE)
-        stringMaker:append(tostring(CpuInfo.MODEL)):append(commonLabels.COLON_SEP):append(self:getModel())
-        stringMaker:append(commonSeps.NEW_LINE)
-        stringMaker:append(tostring(CpuInfo.MODELNAME)):append(commonLabels.COLON_SEP):append(self:getModelName())
-        stringMaker:append(commonSeps.NEW_LINE)
-        stringMaker:append(tostring(CpuInfo.STEPPING)):append(commonLabels.COLON_SEP):append(self:getStepping())
-        stringMaker:append(commonSeps.NEW_LINE)
-        stringMaker:append(tostring(CpuInfo.CPUMHZ)):append(commonLabels.COLON_SEP):append(self:getCpuSpeed())
-        stringMaker:append(commonSeps.NEW_LINE)
-        stringMaker:append(tostring(CpuInfo.CACHESIZE)):append(commonLabels.COLON_SEP):append(self:getCacheSize())
-        return tostring(stringMaker)
-end
-Cpu.__tostring = function(self) return self:toString() end
-
-return Cpu
 

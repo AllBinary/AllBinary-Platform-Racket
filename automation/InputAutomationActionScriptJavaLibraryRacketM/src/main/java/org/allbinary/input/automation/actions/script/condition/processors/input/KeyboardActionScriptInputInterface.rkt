@@ -1,91 +1,61 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.input.automation.actions.script.condition.processors.input
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.input.automation.actions.script.condition.processors.input
 
-local ProfileActionScriptInputInterface = require("org.allbinary.input.automation.actions.script.condition.processors.input.ProfileActionScriptInputInterface")
+(require racket/class racket/lazy-require
+  "../../../../../../../../../allbinary_java.rkt"
+  "../../../../../../../../../java/lang/Integer.rkt"
+  "./ProfileActionScriptInputInterface.rkt")
+(provide (all-defined-out))
+(provide (all-from-out "./ProfileActionScriptInputInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define KeyboardActionScriptInputInterface%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.input.automation.actions.script.condition.processors.input.KeyboardActionScriptInputInterface")
+    (define/public (jm_getDelayBetweenKeys_0)
+      (raise (JR.newException "AbstractMethodError" "getDelayBetweenKeys")))
+    (define/public (jm_getKeyArray_0)
+      (raise (JR.newException "AbstractMethodError" "getKeyArray")))
+    (define/public (jm_isPress_0)
+      (raise (JR.newException "AbstractMethodError" "isPress")))
+    (define/public (jm_isRelease_0)
+      (raise (JR.newException "AbstractMethodError" "isRelease")))
+    (define/public (jm_isNormal_0)
+      (raise (JR.newException "AbstractMethodError" "isNormal")))
+    (define/public (jm_setPress_1 _press)
+      (raise (JR.newException "AbstractMethodError" "setPress")))
+    (define/public (jm_setRelease_1 _release)
+      (raise (JR.newException "AbstractMethodError" "setRelease")))
+    (define/public (jm_setNormal_0)
+      (raise (JR.newException "AbstractMethodError" "setNormal")))
+    (define/public (jm_getText_0)
+      (raise (JR.newException "AbstractMethodError" "getText")))
+    (define/public (jm_setText_1 _text)
+      (raise (JR.newException "AbstractMethodError" "setText")))
+    (define/public (jm_log_0)
+      (raise (JR.newException "AbstractMethodError" "log")))))
+(define (KeyboardActionScriptInputInterface.jclassValue) KeyboardActionScriptInputInterface%)
+(JR.registerType "KeyboardActionScriptInputInterface" KeyboardActionScriptInputInterface%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
--- Java interface
-local KeyboardActionScriptInputInterface = {}
-KeyboardActionScriptInputInterface.__index = KeyboardActionScriptInputInterface
-KeyboardActionScriptInputInterface.className = "KeyboardActionScriptInputInterface"
-setmetatable(KeyboardActionScriptInputInterface, {__index = ProfileActionScriptInputInterface})
-
-
-function KeyboardActionScriptInputInterface:getDelayBetweenKeys()
-    error("abstract method getDelayBetweenKeys")
-end
-
-
-function KeyboardActionScriptInputInterface:getKeyArray()
-    error("abstract method getKeyArray")
-end
-
-
-function KeyboardActionScriptInputInterface:isPress()
-    error("abstract method isPress")
-end
-
-
-function KeyboardActionScriptInputInterface:isRelease()
-    error("abstract method isRelease")
-end
-
-
-function KeyboardActionScriptInputInterface:isNormal()
-    error("abstract method isNormal")
-end
-
-
-function KeyboardActionScriptInputInterface:setPress(press)
-    error("abstract method setPress")
-end
+(define (KeyboardActionScriptInputInterface.jinit_0 this)
+  (void))
+(define (KeyboardActionScriptInputInterface.jnew_0)
+  (define this (new KeyboardActionScriptInputInterface% [jclass "KeyboardActionScriptInputInterface"]))
+  (KeyboardActionScriptInputInterface.jinit_0 this)
+  this)
 
 
-function KeyboardActionScriptInputInterface:setRelease(release)
-    error("abstract method setRelease")
-end
-
-
-function KeyboardActionScriptInputInterface:setNormal()
-    error("abstract method setNormal")
-end
-
-
-function KeyboardActionScriptInputInterface:getText()
-    error("abstract method getText")
-end
-
-
-function KeyboardActionScriptInputInterface:setText(text)
-    error("abstract method setText")
-end
-
-
-function KeyboardActionScriptInputInterface:log()
-    error("abstract method log")
-end
-
-return KeyboardActionScriptInputInterface
 

@@ -1,53 +1,53 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.logic.visual.dhtml.html.input
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.visual.dhtml.html.input
 
-local BooleanFactory = require("org.allbinary.logic.java.bool.BooleanFactory")
-local HtmlValueInput = require("org.allbinary.logic.visual.dhtml.html.input.HtmlValueInput")
+(require racket/class racket/lazy-require
+  "../../../../../../../allbinary_java.rkt"
+  "./HtmlValueInput.rkt")
+(lazy-require ["../../../../../../../org/allbinary/logic/java/bool/BooleanFactory.rkt" (BooleanFactory.jm_getInstance_0)])
+(lazy-require ["./HtmlInputData.rkt" (HtmlInputData.jm_getInstance_0)])
+(provide (all-defined-out))
+(provide (all-from-out "./HtmlValueInput.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define HtmlRadioInput%
+  (class HtmlValueInput%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.visual.dhtml.html.input.HtmlRadioInput")
+    (inherit/super jm_addAttribute_2)
+    (field [f_CHECKED JR.null])
+    (define/public (jm_setSelected_0)
+    (let ()
+      (let/ec jreturn
+        (super jm_addAttribute_2 (JR.get-field f_CHECKED this) (JR.get-field f_TRUE_STRING (BooleanFactory.jm_getInstance_0))))))))
+(define (HtmlRadioInput.jclassValue) HtmlRadioInput%)
+(JR.registerType "HtmlRadioInput" HtmlRadioInput%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! HtmlRadioInput% HtmlValueInput% #f)
 
-local HtmlRadioInput = {}
-HtmlRadioInput.__index = HtmlRadioInput
-HtmlRadioInput.className = "HtmlRadioInput"
-setmetatable(HtmlRadioInput, {__index = HtmlValueInput})
-
-function HtmlRadioInput:_init_fields()
-    self.CHECKED = "checked"
-end
-
-
-function HtmlRadioInput.new(before, name, value, after)
-    local self = setmetatable(HtmlValueInput.new(before, HtmlInputData.getInstance().RADIO, name, value, after), HtmlRadioInput)
-    self:_init_fields()
-        -- super(...) made self above
-    return self
-end
+(define (HtmlRadioInput.jinit_4 this _before _name _value _after)
+  (HtmlValueInput.jinit_5 this _before (JR.get-field f_RADIO (HtmlInputData.jm_getInstance_0)) _name _value _after)
+    (set-field! f_CHECKED this "checked")
+    (let ()
+      (let/ec jreturn
+        (void))))
+(define (HtmlRadioInput.jnew_4 _before _name _value _after)
+  (JR.clinitChain HtmlValueInput%)
+  (define this (new HtmlRadioInput% [jclass "HtmlRadioInput"]))
+  (HtmlRadioInput.jinit_4 this _before _name _value _after)
+  this)
 
 
-function HtmlRadioInput:setSelected()
-        HtmlValueInput.addAttribute(self, self.CHECKED, BooleanFactory.getInstance().TRUE_STRING)
-end
-
-return HtmlRadioInput
 

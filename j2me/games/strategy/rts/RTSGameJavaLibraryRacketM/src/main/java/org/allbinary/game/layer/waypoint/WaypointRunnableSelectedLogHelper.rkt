@@ -26,17 +26,19 @@
 (define WaypointRunnableSelectedLogHelper%
   (class WaypointRunnableLogHelper%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.layer.waypoint.WaypointRunnableSelectedLogHelper")
     (field [f_logUtil JR.null])
     (field [f_commonStrings JR.null])
     (define/override (jm_start_1 _pathFindingLayerInterface)
     (let ()
       (let/ec jreturn
-        (send (get-field f_logUtil this) jm_putF_3 (send (send (send (StringMaker.jnew_0) jm_append_1 (send _pathFindingLayerInterface jm_getName_0)) jm_append_1 (get-field f_START_RUNNABLE (get-field f_commonStrings this))) jm_toString_0) this (get-field f_RUN (get-field f_commonStrings this))))))
+        (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.send (JR.send (JR.send (StringMaker.jnew_0) jm_append_1 (JR.send _pathFindingLayerInterface jm_getName_0)) jm_append_1 (JR.get-field f_START_RUNNABLE (JR.get-field f_commonStrings this))) jm_toString_0) this (JR.get-field f_RUN (JR.get-field f_commonStrings this))))))
     (define/override (jm_end_1 _pathFindingLayerInterface)
     (let ()
       (let/ec jreturn
-        (send (get-field f_logUtil this) jm_putF_3 (send (send (send (StringMaker.jnew_0) jm_append_1 (send _pathFindingLayerInterface jm_getName_0)) jm_append_1 (get-field f_END_RUNNABLE (get-field f_commonStrings this))) jm_toString_0) this (get-field f_RUN (get-field f_commonStrings this))))))))
+        (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.send (JR.send (JR.send (StringMaker.jnew_0) jm_append_1 (JR.send _pathFindingLayerInterface jm_getName_0)) jm_append_1 (JR.get-field f_END_RUNNABLE (JR.get-field f_commonStrings this))) jm_toString_0) this (JR.get-field f_RUN (JR.get-field f_commonStrings this))))))))
 (define (WaypointRunnableSelectedLogHelper.jclassValue) WaypointRunnableSelectedLogHelper%)
+(JR.registerType "WaypointRunnableSelectedLogHelper" WaypointRunnableSelectedLogHelper%)
 
 (JR.registerClass! WaypointRunnableSelectedLogHelper% WaypointRunnableLogHelper% #f)
 

@@ -1,118 +1,109 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.business.category.hierarchy
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.business.category.hierarchy
 
--- local HashMap = require("java.util.HashMap")
-local CategoryData = require("org.allbinary.business.category.CategoryData")
-local CategoryInterface = require("org.allbinary.business.category.CategoryInterface")
-local StringUtil = require("org.allbinary.logic.string.StringUtil")
-local CategoryHierarchyInterface = require("org.allbinary.business.category.hierarchy.CategoryHierarchyInterface")
+(require racket/class racket/lazy-require
+  "../../../../../allbinary_java.rkt"
+  "../../../../../java/util/HashMap.rkt"
+  "../../../../../java/lang/Integer.rkt"
+  "./CategoryHierarchyInterface.rkt")
+(lazy-require ["../../../../../org/allbinary/business/category/CategoryData.rkt" (CategoryData.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/logic/string/StringUtil.rkt" (StringUtil.jm_getInstance_0)])
+(provide (all-defined-out))
+(provide (all-from-out "./CategoryHierarchyInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define CategoryHierarchy%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.business.category.hierarchy.CategoryHierarchy")
+    (field [f_rootCategoryInterface JR.null])
+    (field [f_parentCategoryInterface JR.null])
+    (field [f_level 0])
+    (define/public (jm_getLevel_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_level this)))))
+    (define/public (jm_getLevelString_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.str (JR.get-field f_level this))))))
+    (define/public (jm_setLevel_1 _level)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_level this _level))))
+    (define/public (jm_setParent_1 _categoryInterface)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_parentCategoryInterface this _categoryInterface))))
+    (define/public (jm_setRoot_1 _categoryInterface)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_rootCategoryInterface this _categoryInterface))))
+    (define/public (jm_getRoot_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_rootCategoryInterface this)))))
+    (define/public (jm_getParent_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_parentCategoryInterface this)))))))
+(define (CategoryHierarchy.jclassValue) CategoryHierarchy%)
+(JR.registerType "CategoryHierarchy" CategoryHierarchy%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define (CategoryHierarchy.jinit_2 this _rootCategoryInterface _parentCategoryInterface)
+    
+    
+    
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_level this 0)
+        (JR.send this jm_setRoot_1 _rootCategoryInterface)
+        (JR.send this jm_setParent_1 _parentCategoryInterface))))
+(define (CategoryHierarchy.jnew_2 _rootCategoryInterface _parentCategoryInterface)
+  (define this (new CategoryHierarchy% [jclass "CategoryHierarchy"]))
+  (CategoryHierarchy.jinit_2 this _rootCategoryInterface _parentCategoryInterface)
+  this)
 
-local CategoryHierarchy = {}
-CategoryHierarchy.__index = CategoryHierarchy
-CategoryHierarchy.className = "CategoryHierarchy"
+(define (CategoryHierarchy.jinit_3 this jp1 jp2 jp3)
+      (cond
+        [(and (JR.namedInstance? jp1 "CategoryInterface") (JR.namedInstance? jp2 "CategoryInterface") (exact-integer? jp3))
+         ((lambda (_rootCategoryInterface _parentCategoryInterface _level)
+    
+    
+    
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_level this _level)
+        (JR.send this jm_setRoot_1 _rootCategoryInterface)
+        (JR.send this jm_setParent_1 _parentCategoryInterface)))) jp1 jp2 jp3)]
+        [else
+         ((lambda (_rootCategoryInterface _parentCategoryInterface _categoryPropertiesHashMap)
+    
+    
+    
+    (let ([_levelString JR.null])
+      (let/ec jreturn
+        (set! _levelString (JR.send (StringUtil.jm_getInstance_0) jm_getNonNull_1 (JR.send _categoryPropertiesHashMap jm_get_1 (JR.get-field f_LEVEL (CategoryData.jm_getInstance_0)))))
+        (JR.set-field! f_level this (JR.valueCall (Integer.jm_valueOf_1 _levelString) 'jm_intValue_0))
+        (JR.send this jm_setRoot_1 _rootCategoryInterface)
+        (JR.send this jm_setParent_1 _parentCategoryInterface)))) jp1 jp2 jp3)]))
 
-function CategoryHierarchy:_init_fields()
-    self.rootCategoryInterface = nil
-    self.parentCategoryInterface = nil
-    self.level = nil
-end
-
-function CategoryHierarchy.new(...)
-    local count = select("#", ...)
-    if count == 2 then return CategoryHierarchy._new2(...)
-    elseif count == 3 then return CategoryHierarchy._new3(...)
-    elseif count == 3 then return CategoryHierarchy._new3(...)
-    end
-end
-
-
-function CategoryHierarchy._new2(rootCategoryInterface, parentCategoryInterface)
-    local self = setmetatable({}, CategoryHierarchy)
-    self:_init_fields()
-        self.level = 0
-        self:setRoot(rootCategoryInterface)
-        self:setParent(parentCategoryInterface)
-    return self
-end
-
-
-function CategoryHierarchy._new3(rootCategoryInterface, parentCategoryInterface, level)
-    local self = setmetatable({}, CategoryHierarchy)
-    self:_init_fields()
-        self.level = level
-        self:setRoot(rootCategoryInterface)
-        self:setParent(parentCategoryInterface)
-    return self
-end
-
-
-function CategoryHierarchy._new3(rootCategoryInterface, parentCategoryInterface, categoryPropertiesHashMap)
-    local self = setmetatable({}, CategoryHierarchy)
-    self:_init_fields()
-        local levelString = StringUtil.getInstance():getNonNull(categoryPropertiesHashMap:get(CategoryData.getInstance().LEVEL))
-        self.level = math.tointeger(tostring(levelString) // 1)
-        self:setRoot(rootCategoryInterface)
-        self:setParent(parentCategoryInterface)
-    return self
-end
-
-
-function CategoryHierarchy:getLevel()
-        return self.level
-end
-
-
-function CategoryHierarchy:getLevelString()
-        return tostring(self.level)
-end
-
-
-function CategoryHierarchy:setLevel(level)
-        self.level = level
-end
-
-
-function CategoryHierarchy:setParent(categoryInterface)
-        self.parentCategoryInterface = categoryInterface
-end
-
-
-function CategoryHierarchy:setRoot(categoryInterface)
-        self.rootCategoryInterface = categoryInterface
-end
-
-
-function CategoryHierarchy:getRoot()
-        return self.rootCategoryInterface
-end
+(define (CategoryHierarchy.jnew_3 jp1 jp2 jp3)
+  (define this (new CategoryHierarchy% [jclass "CategoryHierarchy"]))
+  (CategoryHierarchy.jinit_3 this jp1 jp2 jp3)
+  this)
 
 
-function CategoryHierarchy:getParent()
-        return self.parentCategoryInterface
-end
-
-return CategoryHierarchy
 

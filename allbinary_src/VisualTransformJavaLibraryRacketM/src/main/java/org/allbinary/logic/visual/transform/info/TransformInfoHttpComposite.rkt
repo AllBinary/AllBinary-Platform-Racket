@@ -1,76 +1,69 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.logic.visual.transform.info
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.visual.transform.info
 
--- local HashMap = require("java.util.HashMap")
--- local PageContext = require("javax.servlet.jsp.PageContext")
-local WeblisketSession = require("org.allbinary.logic.communication.http.request.session.WeblisketSession")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
+(require racket/class racket/lazy-require
+  "../../../../../../allbinary_java.rkt"
+  "../../../../../../java/util/HashMap.rkt")
+(lazy-require ["../../../../../../org/allbinary/logic/communication/http/request/session/WeblisketSession.rkt" (WeblisketSession.jnew_2)])
+(lazy-require ["../../../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.rkt" (LogConfigTypeFactory.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.rkt" (LogConfigTypes.jstatic_LOGGING)])
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define TransformInfoHttpComposite%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.visual.transform.info.TransformInfoHttpComposite")
+    (field [f_logUtil JR.null])
+    (field [f_commonStrings JR.null])
+    (field [f_transformInfoInterface JR.null])
+    (define/public (jm_getTransformInfoInterface_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_transformInfoInterface this)))))
+    (define/public (jm_getWeblisketSession_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (WeblisketSession.jnew_2 (JR.send this jm_getPropertiesHashMap_0) (JR.send this jm_getPageContext_0))))))
+    (define/public (jm_getPageContext_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.send (JR.get-field f_transformInfoInterface this) jm_getPageContext_0)))))
+    (define/public (jm_getPropertiesHashMap_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.send (JR.get-field f_transformInfoInterface this) jm_getPropertiesHashMap_0)))))))
+(define (TransformInfoHttpComposite.jclassValue) TransformInfoHttpComposite%)
+(JR.registerType "TransformInfoHttpComposite" TransformInfoHttpComposite%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local TransformInfoHttpComposite = {}
-TransformInfoHttpComposite.__index = TransformInfoHttpComposite
-TransformInfoHttpComposite.className = "TransformInfoHttpComposite"
-
-function TransformInfoHttpComposite:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.commonStrings = CommonStrings.getInstance()
-    self.transformInfoInterface = nil
-end
-
-
-function TransformInfoHttpComposite.new(transformInfoInterface)
-    local self = setmetatable({}, TransformInfoHttpComposite)
-    self:_init_fields()
-        if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().VIEW) then
-            self.logUtil:putF("View Name: " .. transformInfoInterface:getName(), self, self.commonStrings.CONSTRUCTOR)
-        end
-        self.transformInfoInterface = transformInfoInterface
-    return self
-end
-
-
--- throws Exception
-function TransformInfoHttpComposite:getTransformInfoInterface()
-        return self.transformInfoInterface
-end
-
-
-function TransformInfoHttpComposite:getWeblisketSession()
-        return WeblisketSession.new(self:getPropertiesHashMap(), self:getPageContext())
-end
-
-
-function TransformInfoHttpComposite:getPageContext()
-        return self.transformInfoInterface:getPageContext()
-end
+(define (TransformInfoHttpComposite.jinit_1 this _transformInfoInterface)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    
+    (let ()
+      (let/ec jreturn
+        (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_VIEW (LogConfigTypeFactory.jm_getInstance_0)))
+            (begin
+            (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat "View Name: " (JR.send _transformInfoInterface jm_getName_0)) this (JR.get-field f_CONSTRUCTOR (JR.get-field f_commonStrings this)))))
+        (JR.set-field! f_transformInfoInterface this _transformInfoInterface))))
+(define (TransformInfoHttpComposite.jnew_1 _transformInfoInterface)
+  (define this (new TransformInfoHttpComposite% [jclass "TransformInfoHttpComposite"]))
+  (TransformInfoHttpComposite.jinit_1 this _transformInfoInterface)
+  this)
 
 
-function TransformInfoHttpComposite:getPropertiesHashMap()
-        return self.transformInfoInterface:getPropertiesHashMap()
-end
-
-return TransformInfoHttpComposite
 

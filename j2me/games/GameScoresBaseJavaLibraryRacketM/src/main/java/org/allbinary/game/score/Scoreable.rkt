@@ -30,11 +30,11 @@
     (define/public (jm_addPoints_1 _points)
     (let ()
       (let/ec jreturn
-        (JR.set-field! f_points this (JR.i32 (+ (JR.get-field f_points this) _points))))))
+        (JR.update! (JR.get-field f_points this) jold (JR.i32 (+ jold _points))))))
     (define/public (jm_removePoints_1 _points)
     (let ()
       (let/ec jreturn
-        (JR.set-field! f_points this (JR.i32 (- (JR.get-field f_points this) _points))))))
+        (JR.update! (JR.get-field f_points this) jold (JR.i32 (- jold _points))))))
     (define/public (jm_setPoints_1 _points)
     (let ()
       (let/ec jreturn

@@ -21,9 +21,11 @@
 (define CurrentGeographicMapCellPositionInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.graphics.geography.map.CurrentGeographicMapCellPositionInterface")
     (define/public (jm_getCurrentGeographicMapCellPosition_0)
       (raise (JR.newException "AbstractMethodError" "getCurrentGeographicMapCellPosition")))))
 (define (CurrentGeographicMapCellPositionInterface.jclassValue) CurrentGeographicMapCellPositionInterface%)
+(JR.registerType "CurrentGeographicMapCellPositionInterface" CurrentGeographicMapCellPositionInterface%)
 
 (define (CurrentGeographicMapCellPositionInterface.jinit_0 this)
   (void))

@@ -23,8 +23,10 @@
 (define SelectedRTSLayersPlayerGameInputProcessor%
   (class GameInputProcessor%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.input.SelectedRTSLayersPlayerGameInputProcessor")
     (field [f_selectedRTSLayersPlayerGameInput JR.null])))
 (define (SelectedRTSLayersPlayerGameInputProcessor.jclassValue) SelectedRTSLayersPlayerGameInputProcessor%)
+(JR.registerType "SelectedRTSLayersPlayerGameInputProcessor" SelectedRTSLayersPlayerGameInputProcessor%)
 
 (JR.registerClass! SelectedRTSLayersPlayerGameInputProcessor% GameInputProcessor% #f)
 
@@ -33,7 +35,7 @@
     
     (let ()
       (let/ec jreturn
-        (set-field! f_selectedRTSLayersPlayerGameInput this _selectedRTSLayersPlayerGameInput))))
+        (JR.set-field! f_selectedRTSLayersPlayerGameInput this _selectedRTSLayersPlayerGameInput))))
 (define (SelectedRTSLayersPlayerGameInputProcessor.jnew_1 _selectedRTSLayersPlayerGameInput)
   (JR.clinitChain GameInputProcessor%)
   (define this (new SelectedRTSLayersPlayerGameInputProcessor% [jclass "SelectedRTSLayersPlayerGameInputProcessor"]))

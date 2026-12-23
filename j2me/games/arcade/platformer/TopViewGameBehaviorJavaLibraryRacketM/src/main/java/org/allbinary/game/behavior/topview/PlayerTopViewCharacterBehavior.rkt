@@ -28,24 +28,26 @@
 (define PlayerTopViewCharacterBehavior%
   (class TopViewCharacterBehavior%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.behavior.topview.PlayerTopViewCharacterBehavior")
     (field [f_logUtil JR.null])
     (define/override (jm_terrainEvent_6 _layer _direction _x _y _geographicMapInterfaceArray _geographicMapCellPosition)
     (let ()
       (let/ec jreturn
-        (send (TrackingEventHandler.jm_getInstance_0) jm_fireEvent_1 (send (TrackingEventCircularStaticPool.jm_getInstance_0) jm_getNextInstance_1 _layer)))))
+        (JR.send (TrackingEventHandler.jm_getInstance_0) jm_fireEvent_1 (JR.send (TrackingEventCircularStaticPool.jm_getInstance_0) jm_getNextInstance_1 _layer)))))
     (define/override (jm_terrainMove_4 _layer _geographicMapInterfaceArray _x _y)
     (let ([_basicGeographicMapUtil JR.null])
       (let/ec jreturn
         (set! _basicGeographicMapUtil (BasicGeographicMapUtil.jm_getInstance_0))
-        (send _basicGeographicMapUtil jm_setPosition_3 _geographicMapInterfaceArray _x _y))))
+        (JR.send _basicGeographicMapUtil jm_setPosition_3 _geographicMapInterfaceArray _x _y))))
     (define/public (jm_moveIfOnScreen_3 _layer _ax _ay)
     (let ()
       (let/ec jreturn (void))))
     (define/public (jm_isTiledLayerMoveable_3 _terrainTiledLayer _x _y)
     (let ()
       (let/ec jreturn
-        (jreturn (and (or (< (JR.i32 (+ (send _terrainTiledLayer jm_getXP_0) (send (DisplayInfoSingleton.jm_getInstance_0) jm_getLastWidth_0))) (send _terrainTiledLayer jm_getWidth_0)) (< _x 0)) (or (> (send _terrainTiledLayer jm_getXP_0) 0) (> _x 0)))))))))
+        (jreturn (and (or (< (JR.i32 (+ (JR.send _terrainTiledLayer jm_getXP_0) (JR.send (DisplayInfoSingleton.jm_getInstance_0) jm_getLastWidth_0))) (JR.send _terrainTiledLayer jm_getWidth_0)) (< _x 0)) (or (> (JR.send _terrainTiledLayer jm_getXP_0) 0) (> _x 0)))))))))
 (define (PlayerTopViewCharacterBehavior.jclassValue) PlayerTopViewCharacterBehavior%)
+(JR.registerType "PlayerTopViewCharacterBehavior" PlayerTopViewCharacterBehavior%)
 
 (JR.registerClass! PlayerTopViewCharacterBehavior% TopViewCharacterBehavior% #f)
 

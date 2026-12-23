@@ -75,7 +75,7 @@
       (let/ec jreturn
         (when (< (JR.get-field f_currentSpeed this) 20)
             (begin
-            (JR.set-field! f_currentSpeed this (JR.i32 (+ (JR.get-field f_currentSpeed this) 1))))))))
+            (JR.update! (JR.get-field f_currentSpeed this) jold (JR.i32 (+ jold 1))))))))
     (define/public (jm_drop_0)
     (let ([_ownerLayerInterface JR.null][_y JR.null])
       (let/ec jreturn

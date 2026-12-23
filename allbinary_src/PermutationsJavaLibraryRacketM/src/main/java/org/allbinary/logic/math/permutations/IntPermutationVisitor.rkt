@@ -15,19 +15,20 @@
 (define IntPermutationVisitor%
   (class Visitor%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.math.permutations.IntPermutationVisitor")
     (field [f_data JR.null])
     (field [f_stringBuilder JR.null])
     (define/override (jm_visit_1 _anyType)
     (let ()
       (let/ec jreturn
-        (send (get-field f_stringBuilder this) jm_delete_2 0 (send (get-field f_stringBuilder this) jm_length_0))
-        (send this jm_print_2 (get-field f_data this) (get-field f_stringBuilder this))
-        (jreturn (get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0))))))
+        (JR.send (JR.get-field f_stringBuilder this) jm_delete_2 0 (JR.valueCall (JR.get-field f_stringBuilder this) 'jm_length_0))
+        (JR.send this jm_print_2 (JR.get-field f_data this) (JR.get-field f_stringBuilder this))
+        (jreturn (JR.get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0))))))
     (define/public (jm_print_1 _data)
     (let ([_stringBuilder JR.null])
       (let/ec jreturn
         (set! _stringBuilder (StringMaker.jnew_0))
-        (send this jm_print_2 _data _stringBuilder))))
+        (JR.send this jm_print_2 _data _stringBuilder))))
     (define/public (jm_print_2 _data _stringBuilder)
     (let ([_commonSeps JR.null][_size JR.null][_i JR.null])
       (let/ec jreturn
@@ -37,11 +38,12 @@
             (set! _i 0)
             (let/ec jbreak (let jloop () (when (< _i _size)
                 (let/ec jcontinue
-            (send _stringBuilder jm_appendint_1 (vector-ref _data _i))
-            (send _stringBuilder jm_append_1 (get-field f_SPACE _commonSeps)))
+            (JR.send _stringBuilder jm_appendint_1 (vector-ref _data _i))
+            (JR.send _stringBuilder jm_append_1 (JR.get-field f_SPACE _commonSeps)))
                 (set! _i (JR.i32 (+ _i 1))) (jloop)))))
-        (JR.println (send _stringBuilder jm_toString_0)))))))
+        (JR.println (JR.send _stringBuilder jm_toString_0)))))))
 (define (IntPermutationVisitor.jclassValue) IntPermutationVisitor%)
+(JR.registerType "IntPermutationVisitor" IntPermutationVisitor%)
 
 (JR.registerClass! IntPermutationVisitor% Visitor% #f)
 
@@ -51,7 +53,7 @@
     (set-field! f_stringBuilder this (StringMaker.jnew_0))
     (let ()
       (let/ec jreturn
-        (set-field! f_data this _data))))
+        (JR.set-field! f_data this _data))))
 (define (IntPermutationVisitor.jnew_1 _data)
   (JR.clinitChain Visitor%)
   (define this (new IntPermutationVisitor% [jclass "IntPermutationVisitor"]))

@@ -1,55 +1,48 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.logic.system.security.licensing
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.system.security.licensing
+
+(require racket/class racket/lazy-require
+  "../../../../../../allbinary_java.rkt")
+(provide (all-defined-out))
+
+(define LicenseType%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.system.security.licensing.LicenseType")
+    (field [f_name JR.null])
+    (define/public (jm_setName_1 _name)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_name this _name))))
+    (define/public (jm_getName_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_name this)))))))
+(define (LicenseType.jclassValue) LicenseType%)
+(JR.registerType "LicenseType" LicenseType%)
+
+(define (LicenseType.jinit_1 this _name)
+    
+    (let ()
+      (let/ec jreturn
+        (JR.send this jm_setName_1 _name))))
+(define (LicenseType.jnew_1 _name)
+  (define this (new LicenseType% [jclass "LicenseType"]))
+  (LicenseType.jinit_1 this _name)
+  this)
 
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
-
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local LicenseType = {}
-LicenseType.__index = LicenseType
-LicenseType.className = "LicenseType"
-
-function LicenseType:_init_fields()
-    self.name = nil
-end
-
-
-function LicenseType.new(name)
-    local self = setmetatable({}, LicenseType)
-    self:_init_fields()
-        self:setName(name)
-    return self
-end
-
-
-function LicenseType:setName(name)
-        self.name = name
-end
-
-
-function LicenseType:getName()
-        return self.name
-end
-
-return LicenseType
 

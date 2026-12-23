@@ -25,11 +25,13 @@
 (define BasicGeographicMapFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.graphics.geography.map.racetrack.BasicGeographicMapFactory")
     (define/public (jm_getInstance_5 _raceTrackInfo _raceTrackData _tiledLayerFactoryInterface _geographicMapCellPositionFactoryInterface _geographicMapCellTypeFactory)
     (let ()
       (let/ec jreturn
-        (jreturn (BasicGeographicMap.jnew_9 (send (SmallIntegerSingletonFactory.jm_getInstance_0) jm_getAt_1 (JR.i32 (+ (JR.i32 (+ (JR.className (send _raceTrackInfo jm_getId_0)) 100)) 1))) (send _raceTrackInfo jm_getName_0) (send _raceTrackData jm_getCellTypeIdToGeographicMapCellTypeArray_0) (send _tiledLayerFactoryInterface jm_getMiniInstance_1 _raceTrackData) (get-field f_CLEAR_COLOR (BasicColorFactory.jm_getInstance_0)) (get-field f_CLEAR_COLOR (BasicColorFactory.jm_getInstance_0)) _geographicMapCellPositionFactoryInterface (GeographicMapCellPositionBaseFactory.jnew_0) _geographicMapCellTypeFactory)))))))
+        (jreturn (BasicGeographicMap.jnew_9 (JR.send (SmallIntegerSingletonFactory.jm_getInstance_0) jm_getAt_1 (JR.i32 (+ (JR.i32 (+ (JR.valueCall (JR.send _raceTrackInfo jm_getId_0) 'jm_intValue_0) 100)) 1))) (JR.send _raceTrackInfo jm_getName_0) (JR.send _raceTrackData jm_getCellTypeIdToGeographicMapCellTypeArray_0) (JR.send _tiledLayerFactoryInterface jm_getMiniInstance_1 _raceTrackData) (JR.get-field f_CLEAR_COLOR (BasicColorFactory.jm_getInstance_0)) (JR.get-field f_CLEAR_COLOR (BasicColorFactory.jm_getInstance_0)) _geographicMapCellPositionFactoryInterface (GeographicMapCellPositionBaseFactory.jnew_0) _geographicMapCellTypeFactory)))))))
 (define (BasicGeographicMapFactory.jclassValue) BasicGeographicMapFactory%)
+(JR.registerType "BasicGeographicMapFactory" BasicGeographicMapFactory%)
 
 (define (BasicGeographicMapFactory.jinit_0 this)
   (void))

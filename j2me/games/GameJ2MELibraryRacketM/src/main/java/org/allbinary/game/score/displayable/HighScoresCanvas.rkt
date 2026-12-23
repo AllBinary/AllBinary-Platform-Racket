@@ -79,7 +79,7 @@
     (define/public (jm_executeUpdate_0)
     (let ()
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this (JR.get-field f_UPDATE (JR.get-field f_commonStrings this)) _e)))])
             (JR.send (JR.get-field f_highScoresFactoryInterface this) jm_fetchHighScores_2 (JR.send this jm_getGameInfo_0) this)))))
     (define/public (jm_getHighScoresPaintable_0)
@@ -89,7 +89,7 @@
     (define/public (jm_setHighScoresArray_1 _highScoresArray)
     (let ()
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this (JR.get-field f_UPDATE (JR.get-field f_commonStrings this)) _e)))])
             (if (not (JR.null? _highScoresArray))
                 (begin
@@ -143,7 +143,6 @@
 
 (define HighScoresCanvas.jcell_NAME 'jnone)
 (define (HighScoresCanvas.jstatic_NAME)
-  (JR.clinitChain GameCommandCanvas%)
   (when (eq? HighScoresCanvas.jcell_NAME 'jnone) (set! HighScoresCanvas.jcell_NAME "HighScoresCanvas"))
   HighScoresCanvas.jcell_NAME)
 (define (HighScoresCanvas.jsetstatic_NAME value)

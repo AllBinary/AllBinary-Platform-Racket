@@ -89,7 +89,7 @@
     (define/public (jm_updateMeasurement_1 _graphics)
     (let ([_font JR.null][_rectangle JR.null])
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this (JR.get-field f_ON_DISPLAY_CHANGE_EVENT (JR.get-field f_canvasStrings this)) _e)))])
             (set! _font (JR.send _graphics jm_getFont_0))
             (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (StringMaker.jnew_0) jm_append_1 (JR.get-field f_START (JR.get-field f_commonStrings this))) jm_append_1 (JR.get-field f_FD_WIDTH (JR.get-field f_canvasStrings this))) jm_appendint_1 (MyFontProcessor.jm_defaultCharWidth_1 _font)) jm_append_1 (JR.get-field f_FD_HEIGHT (JR.get-field f_canvasStrings this))) jm_appendint_1 (JR.send _font jm_getHeight_0)) jm_toString_0) this (JR.get-field f_UPDATE_MEASUREMENT (JR.get-field f_canvasStrings this)))
@@ -189,7 +189,7 @@
     (define/public (jm_addGameKeyEvent_3 _keyCode _deviceId _repeated)
     (let ([_gameKey JR.null][_gameKeyEvent JR.null])
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (JR.send (JR.get-field f_logUtil this) jm_put_4 "Key Event Error" this (JR.get-field f_ADD_KEY_EVENT (JR.get-field f_gameInputStrings this)) _e)))])
             (set! _gameKey (JR.send (JR.get-field f_inputToGameKeyMapping this) jm_getInstanceForCanvas_2 this _keyCode))
             (if (not (eq? _gameKey (JR.get-field f_NONE (JR.get-field f_gameKeyFactory this))))
@@ -202,7 +202,7 @@
     (define/public (jm_removeGameKeyEvent_3 _keyCode _deviceId _repeated)
     (let ([_gameKey JR.null][_gameKeyEvent JR.null])
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (JR.send (JR.get-field f_logUtil this) jm_put_4 "Key Event Error" this (JR.get-field f_REMOVE_KEY_EVENT (JR.get-field f_gameInputStrings this)) _e)))])
             (set! _gameKey (JR.send (JR.get-field f_inputToGameKeyMapping this) jm_getInstanceForCanvas_2 this _keyCode))
             (if (not (eq? _gameKey (JR.get-field f_NONE (JR.get-field f_gameKeyFactory this))))
@@ -233,7 +233,6 @@
 
 (define GameCommandCanvas.jcell_id 'jnone)
 (define (GameCommandCanvas.jstatic_id)
-  (JR.clinitChain MyCanvas%)
   (when (eq? GameCommandCanvas.jcell_id 'jnone) (set! GameCommandCanvas.jcell_id 0))
   GameCommandCanvas.jcell_id)
 (define (GameCommandCanvas.jsetstatic_id value)
@@ -271,7 +270,7 @@
         (JR.send this jm_initCommands_1 _cmdListener)
         (when (not (eq? _cmdListener (NullCommandListener.jstatic_NULL_COMMAND_LISTENER)))
             (begin
-            (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
                 (raise (JR.newException "RuntimeException"))))])
                 (JR.send this jm_initMenu_0)
                 (JR.send (JR.get-field f_repaintProcessor this) jm_process_0)))))))

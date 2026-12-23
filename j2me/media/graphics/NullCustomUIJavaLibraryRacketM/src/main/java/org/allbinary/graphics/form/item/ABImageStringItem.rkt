@@ -8,8 +8,10 @@
 
 (define ABImageStringItem%
   (class JObject%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.form.item.ABImageStringItem")))
 (define (ABImageStringItem.jclassValue) ABImageStringItem%)
+(JR.registerType "ABImageStringItem" ABImageStringItem%)
 
 (define (ABImageStringItem.jinit_0 this)
   (void))

@@ -1,125 +1,104 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.media.image
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.media.image
 
--- local Image = require("javax.microedition.lcdui.Image")
-local PlaynImmutableImage = require("org.microemu.device.playn.PlaynImmutableImage")
-local PlaynMutableImage = require("org.microemu.device.playn.PlaynMutableImage")
-local CanvasImage = require("playn.core.CanvasImage")
-local CanvasSurface = require("playn.core.CanvasSurface")
+(require racket/class racket/lazy-require
+  "../../../../allbinary_java.rkt")
+(lazy-require ["./ImageCreationUtil.rkt" (ImageCreationUtil.jm_getInstance_0)])
+(provide (all-defined-out))
 
--- Java library Throwable. tostring gives the message like Java getMessage.
-local function java_exception(className, message, cause)
-    if cause == nil and type(message) == "table" then
-        cause = message
-        message = tostring(message)
-    end
-    local exception = {className = className, message = message, cause = cause}
-    function exception:getMessage() return self.message end
-    function exception:getCause() return self.cause end
-    function exception:printStackTrace() print(debug.traceback(tostring(self))) end
-    return setmetatable(exception, {__tostring = function(self) if self.message ~= nil then return tostring(self.message) end return self.className end})
-end
+(define ImageRotationUtil%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.image.ImageRotationUtil")
+    (define/public (jm_rotateImage_3 _originalImage _image _totalAngle)
+    (let ([_htmlImage JR.null][_canvasImage JR.null][_canvasSurface JR.null][_image2 JR.null])
+      (let/ec jreturn
+        (if (JR.send _image jm_isMutable_0)
+            (begin
+            (set! _htmlImage _image)
+            (set! _canvasImage (JR.send _htmlImage jm_getImage_0))
+            (set! _canvasSurface (JR.send _htmlImage jm_getCanvasSurface_1 _canvasImage))
+            (JR.send _canvasSurface jm_translate_2 (JR.idiv (JR.send _originalImage jm_getWidth_0) 2) (JR.idiv (JR.send _originalImage jm_getHeight_0) 2))
+            (set! _image2 (JR.send this jm_rotateImageCanvasSurface_4 _originalImage _image _canvasSurface _totalAngle))
+            (JR.send this jm_drawImage_3 _originalImage _image _canvasSurface)
+            (jreturn _image2))
+            (begin
+            (jreturn JR.null))))))
+    (define/public (jm_rotateImageCanvasSurfaceClear_4 _originalImage _image _canvasSurface _totalAngle)
+    (let ()
+      (let/ec jreturn
+        (if (JR.send _image jm_isMutable_0)
+            (begin
+            (JR.send _canvasSurface jm_translate_2 (JR.idiv (JR.i32 (- (JR.send _originalImage jm_getWidth_0))) 2) (JR.idiv (JR.i32 (- (JR.send _originalImage jm_getHeight_0))) 2))
+            (JR.send _canvasSurface jm_clear_0)
+            (JR.send _canvasSurface jm_translate_2 (JR.idiv (JR.send _originalImage jm_getWidth_0) 2) (JR.idiv (JR.send _originalImage jm_getHeight_0) 2))
+            (jreturn (JR.send this jm_rotateImageCanvasSurface_4 _originalImage _image _canvasSurface _totalAngle)))
+            (begin
+            (jreturn JR.null))))))
+    (define/public (jm_rotateImageCanvasSurface_4 _originalImage _image _canvasSurface _totalAngle)
+    (let ()
+      (let/ec jreturn
+        (if (JR.send _image jm_isMutable_0)
+            (begin
+            (JR.send _canvasSurface jm_rotate_1 (JR.f32 (toRadians _totalAngle)))
+            (jreturn _image))
+            (begin
+            (jreturn JR.null))))))
+    (define/public (jm_drawImage_3 _originalImage _image _canvasSurface)
+    (let ([_originalPlayNImage JR.null][_originalHTMLImage JR.null])
+      (let/ec jreturn
+        (set! _originalPlayNImage JR.null)
+        (if (JR.send _originalImage jm_isMutable_0)
+            (begin
+            (set! _originalHTMLImage _originalImage)
+            (set! _originalPlayNImage (JR.send _originalHTMLImage jm_getImage_0)))
+            (begin
+            (set! _originalHTMLImage _originalImage)
+            (set! _originalPlayNImage (JR.send _originalHTMLImage jm_getImage_0))))
+        (JR.send _canvasSurface jm_drawImage_3 _originalPlayNImage (JR.idiv (JR.i32 (- (JR.send _originalImage jm_getWidth_0))) 2) (JR.idiv (JR.i32 (- (JR.send _originalImage jm_getHeight_0))) 2)))))
+    (define/public (jm_createRotatedImage_2 _originalImage _rotationInDegrees)
+    (let ([_image JR.null][_rotatedImage JR.null])
+      (let/ec jreturn
+        (set! _image (JR.send (ImageCreationUtil.jm_getInstance_0) jm_createImageWH_2 (JR.send _originalImage jm_getWidth_0) (JR.send _originalImage jm_getHeight_0)))
+        (set! _rotatedImage (JR.send this jm_rotateImage_3 _originalImage _image _rotationInDegrees))
+        (when (JR.null? _rotatedImage)
+            (begin
+            (raise (JR.newException "Exception" "Not Mutable"))))
+        (jreturn _rotatedImage))))))
+(define (ImageRotationUtil.jclassValue) ImageRotationUtil%)
+(JR.registerType "ImageRotationUtil" ImageRotationUtil%)
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define ImageRotationUtil.jcell_instance 'jnone)
+(define (ImageRotationUtil.jstatic_instance)
+  (when (eq? ImageRotationUtil.jcell_instance 'jnone) (set! ImageRotationUtil.jcell_instance (ImageRotationUtil.jnew_0)))
+  ImageRotationUtil.jcell_instance)
+(define (ImageRotationUtil.jsetstatic_instance value) (set! ImageRotationUtil.jcell_instance value))
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define (ImageRotationUtil.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
+(define (ImageRotationUtil.jnew_0)
+  (define this (new ImageRotationUtil% [jclass "ImageRotationUtil"]))
+  (ImageRotationUtil.jinit_0 this)
+  this)
 
-local ImageRotationUtil = {}
-ImageRotationUtil.__index = ImageRotationUtil
-ImageRotationUtil.className = "ImageRotationUtil"
-
-
-function ImageRotationUtil.getInstance()
-        return ImageRotationUtil.instance
-end
-
-
-function ImageRotationUtil.new()
-    local self = setmetatable({}, ImageRotationUtil)
-    return self
-end
-
-
-function ImageRotationUtil:rotateImage(originalImage, image, totalAngle)
-        if image:isMutable() then
-            local htmlImage = image
-            local canvasImage = htmlImage:getImage()
-            local canvasSurface = htmlImage:getCanvasSurface(canvasImage)
-            canvasSurface:translate(originalImage:getWidth() / 2, originalImage:getHeight() / 2)
-            local image2 = self:rotateImageCanvasSurface(originalImage, image, canvasSurface, totalAngle)
-            self:drawImage(originalImage, image, canvasSurface)
-            return image2
-        else
-            return nil
-        end
-end
-
-
-function ImageRotationUtil:rotateImageCanvasSurfaceClear(originalImage, image, canvasSurface, totalAngle)
-        if image:isMutable() then
-            canvasSurface:translate(-originalImage:getWidth() / 2, -originalImage:getHeight() / 2)
-            canvasSurface:clear()
-            canvasSurface:translate(originalImage:getWidth() / 2, originalImage:getHeight() / 2)
-            return self:rotateImageCanvasSurface(originalImage, image, canvasSurface, totalAngle)
-        else
-            return nil
-        end
-end
-
-
-function ImageRotationUtil:rotateImageCanvasSurface(originalImage, image, canvasSurface, totalAngle)
-        if image:isMutable() then
-            canvasSurface:rotate((math.rad(totalAngle) + 0.0))
-            return image
-        else
-            return nil
-        end
-end
-
-
-function ImageRotationUtil:drawImage(originalImage, image, canvasSurface)
-        local originalPlayNImage = nil
-        if originalImage:isMutable() then
-            local originalHTMLImage = originalImage
-            originalPlayNImage = originalHTMLImage:getImage()
-        else
-            local originalHTMLImage = originalImage
-            originalPlayNImage = originalHTMLImage:getImage()
-        end
-        canvasSurface:drawImage(originalPlayNImage, -originalImage:getWidth() / 2, -originalImage:getHeight() / 2)
-end
+(define (ImageRotationUtil.jm_getInstance_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (ImageRotationUtil.jstatic_instance)))))
 
 
--- throws Exception
-function ImageRotationUtil:createRotatedImage(originalImage, rotationInDegrees)
-        local image = ImageCreationUtil.getInstance():createImageWH(originalImage:getWidth(), originalImage:getHeight())
-        local rotatedImage = self:rotateImage(originalImage, image, rotationInDegrees)
-        if rotatedImage == nil then
-            error(java_exception("Exception", "Not Mutable"), 0)
-        end
-        return rotatedImage
-end
-
-ImageRotationUtil.instance = ImageRotationUtil.new()
-
-return ImageRotationUtil
 

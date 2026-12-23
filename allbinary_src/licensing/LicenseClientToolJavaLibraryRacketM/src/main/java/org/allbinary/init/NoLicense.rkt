@@ -1,46 +1,43 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.init
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.init
 
-local Globals = require("org.allbinary.globals.Globals")
+(require racket/class racket/lazy-require
+  "../../../allbinary_java.rkt")
+(lazy-require ["../../../org/allbinary/globals/Globals.rkt" (Globals.jm_init_2)])
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define NoLicense%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.init.NoLicense")))
+(define (NoLicense.jclassValue) NoLicense%)
+(JR.registerType "NoLicense" NoLicense%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define (NoLicense.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
+(define (NoLicense.jnew_0)
+  (define this (new NoLicense% [jclass "NoLicense"]))
+  (NoLicense.jinit_0 this)
+  this)
 
-local NoLicense = {}
-NoLicense.__index = NoLicense
-NoLicense.className = "NoLicense"
-
-
-function NoLicense.new()
-    local self = setmetatable({}, NoLicense)
-    return self
-end
+(define (NoLicense.jm_init_2 _classLoader _pathString)
+    (let ()
+      (let/ec jreturn
+        (Globals.jm_init_2 _classLoader _pathString))))
 
 
--- throws Exception
-function NoLicense.init(classLoader, pathString)
-        Globals.init(classLoader, pathString)
-end
-
-return NoLicense
 

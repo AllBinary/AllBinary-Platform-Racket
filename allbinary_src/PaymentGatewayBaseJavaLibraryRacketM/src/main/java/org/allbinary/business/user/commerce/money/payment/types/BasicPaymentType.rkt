@@ -1,156 +1,125 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.business.user.commerce.money.payment.types
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.business.user.commerce.money.payment.types
 
--- local HashMap = require("java.util.HashMap")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
-local PaymentGatewayData = require("org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayData")
-local PaymentGatewayInterfaceFactoryInterface = require("org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayInterfaceFactoryInterface")
-local PaymentGatewayDomNodeFactoryInterface = require("org.allbinary.business.user.commerce.money.payment.gateway.modules.gateway.PaymentGatewayDomNodeFactoryInterface")
-local StdUtil = require("org.allbinary.logic.StdUtil")
-local AbPathData = require("org.allbinary.logic.io.path.AbPathData")
-local Replace = require("org.allbinary.logic.string.regex.replace.Replace")
-local CommonSeps = require("org.allbinary.string.CommonSeps")
+(require racket/class racket/lazy-require
+  "../../../../../../../../allbinary_java.rkt"
+  "../../../../../../../../java/util/HashMap.rkt")
+(lazy-require ["../../../../../../../../org/allbinary/util/BasicArrayListD.rkt" (BasicArrayListD.jnew_0)])
+(lazy-require ["../../../../../../../../org/allbinary/business/user/commerce/money/payment/gateway/PaymentGatewayData.rkt" (PaymentGatewayData.jstatic_NAME PaymentGatewayData.jstatic_VALUE)])
+(lazy-require ["../../../../../../../../org/allbinary/logic/StdUtil.rkt" (StdUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../org/allbinary/logic/io/path/AbPathData.rkt" (AbPathData.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../org/allbinary/logic/string/regex/replace/Replace.rkt" (Replace.jnew_1)])
+(lazy-require ["../../../../../../../../org/allbinary/string/CommonSeps.rkt" (CommonSeps.jm_getInstance_0)])
+(lazy-require ["./BasicPaymentTypeUtil.rkt" (BasicPaymentTypeUtil.jm_getInstance_0)])
+(provide (all-defined-out))
 
--- Java library Throwable. tostring gives the message like Java getMessage.
-local function java_exception(className, message, cause)
-    if cause == nil and type(message) == "table" then
-        cause = message
-        message = tostring(message)
-    end
-    local exception = {className = className, message = message, cause = cause}
-    function exception:getMessage() return self.message end
-    function exception:getCause() return self.cause end
-    function exception:printStackTrace() print(debug.traceback(tostring(self))) end
-    return setmetatable(exception, {__tostring = function(self) if self.message ~= nil then return tostring(self.message) end return self.className end})
-end
+(define BasicPaymentType%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.business.user.commerce.money.payment.types.BasicPaymentType")
+    (field [f_name JR.null])
+    (field [f_value JR.null])
+    (field [f_paymentGatewayInterfaceFactoryInterface JR.null])
+    (field [f_paymentGatewayDomNodeFactoryInterface JR.null])
+    (define/public (jm_init_1 _paymentMethod)
+    (let ([_hashMap JR.null][_UNDERSCORE JR.null][_replace JR.null])
+      (let/ec jreturn
+        (set! _hashMap (JR.send (StdUtil.jm_getInstance_0) jm_createHashMap_0))
+        (set! _UNDERSCORE "_")
+        (JR.send _hashMap jm_put_2 (JR.get-field f_SPACE (CommonSeps.jm_getInstance_0)) _UNDERSCORE)
+        (JR.send _hashMap jm_put_2 (JR.get-field f_EXTENSION_SEP (AbPathData.jm_getInstance_0)) _UNDERSCORE)
+        (JR.send _hashMap jm_put_2 "-" _UNDERSCORE)
+        (set! _replace (Replace.jnew_1 _hashMap))
+        (JR.set-field! f_name this (JR.send _replace jm_all_1 _paymentMethod))
+        (JR.set-field! f_value this _paymentMethod)
+        (JR.send (BasicPaymentTypeUtil.jm_getInstance_0) jm_add_1 this))))
+    (define/public (jm_getName_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_name this)))))
+    (define/public (jm_getValue_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_value this)))))
+    (define/public (jm_getPaymentGatewayInterfaceFactoryInterface_0)
+    (let ()
+      (let/ec jreturn
+        (when (JR.null? (JR.get-field f_paymentGatewayInterfaceFactoryInterface this))
+            (begin
+            (raise (JR.newException "Exception" "PaymentGatewayInterfaceFactoryInterface is Null"))))
+        (jreturn (JR.get-field f_paymentGatewayInterfaceFactoryInterface this)))))
+    (define/public (jm_getPaymentGatewayDomNodeFactoryInterface_0)
+    (let ()
+      (let/ec jreturn
+        (when (JR.null? (JR.get-field f_paymentGatewayDomNodeFactoryInterface this))
+            (begin
+            (raise (JR.newException "Exception" "PaymentGatewayDomNodeFactoryInterface is Null"))))
+        (jreturn (JR.get-field f_paymentGatewayDomNodeFactoryInterface this)))))
+    (define/public (jm_getKey_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.send this jm_getName_0)))))
+    (define/public (jm_toVector_0)
+    (let ([_vector JR.null])
+      (let/ec jreturn
+        (set! _vector (BasicArrayListD.jnew_0))
+        (JR.send _vector jm_add_1 (JR.get-field f_name this))
+        (JR.send _vector jm_add_1 (JR.get-field f_value this))
+        (jreturn _vector))))
+    (define/public (jm_toHashMap_0)
+    (let ([_hashMap JR.null])
+      (let/ec jreturn
+        (set! _hashMap (JR.send (StdUtil.jm_getInstance_0) jm_createHashMap_0))
+        (JR.send _hashMap jm_put_2 (JR.toString (PaymentGatewayData.jstatic_NAME)) (JR.get-field f_name this))
+        (JR.send _hashMap jm_put_2 (JR.toString (PaymentGatewayData.jstatic_VALUE)) (JR.get-field f_value this))
+        (jreturn _hashMap))))
+    (define/override (jm_toString_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_name this)))))))
+(define (BasicPaymentType.jclassValue) BasicPaymentType%)
+(JR.registerType "BasicPaymentType" BasicPaymentType%)
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define (BasicPaymentType.jinit_1 this _paymentMethod)
+    
+    
+    
+    
+    (let ()
+      (let/ec jreturn
+        (JR.send this jm_init_1 _paymentMethod))))
+(define (BasicPaymentType.jnew_1 _paymentMethod)
+  (define this (new BasicPaymentType% [jclass "BasicPaymentType"]))
+  (BasicPaymentType.jinit_1 this _paymentMethod)
+  this)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local BasicPaymentType = {}
-BasicPaymentType.__index = BasicPaymentType
-BasicPaymentType.className = "BasicPaymentType"
-
-function BasicPaymentType:_init_fields()
-    self.name = nil
-    self.value = nil
-    self.paymentGatewayInterfaceFactoryInterface = nil
-    self.paymentGatewayDomNodeFactoryInterface = nil
-end
-
-function BasicPaymentType.new(...)
-    local count = select("#", ...)
-    if count == 1 then return BasicPaymentType._new1(...)
-    elseif count == 3 then return BasicPaymentType._new3(...)
-    end
-end
-
-
-function BasicPaymentType._new1(paymentMethod)
-    local self = setmetatable({}, BasicPaymentType)
-    self:_init_fields()
-        self:init(paymentMethod)
-    return self
-end
-
-
-function BasicPaymentType._new3(paymentMethod, paymentGatewayInterfaceFactoryInterface, paymentGatewayDomNodeFactoryInterface)
-    local self = setmetatable({}, BasicPaymentType)
-    self:_init_fields()
-        self:init(paymentMethod)
-        self.paymentGatewayInterfaceFactoryInterface = paymentGatewayInterfaceFactoryInterface
-        self.paymentGatewayDomNodeFactoryInterface = paymentGatewayDomNodeFactoryInterface
-    return self
-end
-
-
-function BasicPaymentType:init(paymentMethod)
-        local hashMap = StdUtil.getInstance():createHashMap()
-        local UNDERSCORE = "_"
-        hashMap:put(CommonSeps.getInstance().SPACE, UNDERSCORE)
-        hashMap:put(AbPathData.getInstance().EXTENSION_SEP, UNDERSCORE)
-        hashMap:put("-", UNDERSCORE)
-        local replace = Replace.new(hashMap)
-        self.name = replace:all(paymentMethod)
-        self.value = paymentMethod
-        BasicPaymentTypeUtil.getInstance():add(self)
-end
-
-
-function BasicPaymentType:getName()
-        return self.name
-end
-
-
-function BasicPaymentType:getValue()
-        return self.value
-end
-
-
--- throws Exception
-function BasicPaymentType:getPaymentGatewayInterfaceFactoryInterface()
-        if self.paymentGatewayInterfaceFactoryInterface == nil then
-            error(java_exception("Exception", "PaymentGatewayInterfaceFactoryInterface is Null"), 0)
-        end
-        return self.paymentGatewayInterfaceFactoryInterface
-end
-
-
--- throws Exception
-function BasicPaymentType:getPaymentGatewayDomNodeFactoryInterface()
-        if self.paymentGatewayDomNodeFactoryInterface == nil then
-            error(java_exception("Exception", "PaymentGatewayDomNodeFactoryInterface is Null"), 0)
-        end
-        return self.paymentGatewayDomNodeFactoryInterface
-end
+(define (BasicPaymentType.jinit_3 this _paymentMethod _paymentGatewayInterfaceFactoryInterface _paymentGatewayDomNodeFactoryInterface)
+    
+    
+    
+    
+    (let ()
+      (let/ec jreturn
+        (JR.send this jm_init_1 _paymentMethod)
+        (JR.set-field! f_paymentGatewayInterfaceFactoryInterface this _paymentGatewayInterfaceFactoryInterface)
+        (JR.set-field! f_paymentGatewayDomNodeFactoryInterface this _paymentGatewayDomNodeFactoryInterface))))
+(define (BasicPaymentType.jnew_3 _paymentMethod _paymentGatewayInterfaceFactoryInterface _paymentGatewayDomNodeFactoryInterface)
+  (define this (new BasicPaymentType% [jclass "BasicPaymentType"]))
+  (BasicPaymentType.jinit_3 this _paymentMethod _paymentGatewayInterfaceFactoryInterface _paymentGatewayDomNodeFactoryInterface)
+  this)
 
 
-function BasicPaymentType:getKey()
-        return self:getName()
-end
-
-
-function BasicPaymentType:toVector()
-        local vector = BasicArrayListD.new()
-        vector:add(self.name)
-        vector:add(self.value)
-        return vector
-end
-
-
-function BasicPaymentType:toHashMap()
-        local hashMap = StdUtil.getInstance():createHashMap()
-        hashMap:put(tostring(PaymentGatewayData.NAME), self.name)
-        hashMap:put(tostring(PaymentGatewayData.VALUE), self.value)
-        return hashMap
-end
-
-
-function BasicPaymentType:toString()
-        return self.name
-end
-BasicPaymentType.__tostring = function(self) return self:toString() end
-
-return BasicPaymentType
 

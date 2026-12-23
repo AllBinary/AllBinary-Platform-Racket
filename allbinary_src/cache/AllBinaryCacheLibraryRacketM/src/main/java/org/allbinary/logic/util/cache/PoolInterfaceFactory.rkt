@@ -20,8 +20,10 @@
 
 (define PoolInterfaceFactory%
   (class JObject%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.util.cache.PoolInterfaceFactory")))
 (define (PoolInterfaceFactory.jclassValue) PoolInterfaceFactory%)
+(JR.registerType "PoolInterfaceFactory" PoolInterfaceFactory%)
 
 (define (PoolInterfaceFactory.jinit_0 this)
     (let ()
@@ -34,7 +36,7 @@
 (define (PoolInterfaceFactory.jm_getInstance_3 _cacheableInterfaceFactoryInterface _poolType _cachePolicy)
     (let ()
       (let/ec jreturn
-        (raise (JR.newException "Exception" (JR.concat "No Such PoolType: " (send _poolType jm_toString_0)))))))
+        (raise (JR.newException "Exception" (JR.concat "No Such PoolType: " (JR.send _poolType jm_toString_0)))))))
 
 
 

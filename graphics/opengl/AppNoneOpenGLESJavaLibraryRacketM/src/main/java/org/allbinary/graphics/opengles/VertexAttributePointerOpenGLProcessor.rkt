@@ -1,67 +1,54 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2025 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.graphics.opengles
+#lang racket/base
+;; 
+;; AllBinary Open License Version 1 
+;; Copyright (c) 2025 AllBinary 
+;;  
+;; By agreeing to this license you and any business entity you represent are 
+;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;  
+;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;  
+;; Created By: Travis Berthelot 
+;;   
+;; Generated Code Do Not Modify
+;; package org.allbinary.graphics.opengles
 
--- local GL10 = require("javax.microedition.khronos.opengles.GL10")
-local ObjectThreedOpenGLProcessor = require("org.allbinary.graphics.threed.min3d.renderer.processor.ObjectThreedOpenGLProcessor")
+(require racket/class racket/lazy-require
+  "../../../../allbinary_java.rkt"
+  "../../../../org/allbinary/graphics/threed/min3d/renderer/processor/ObjectThreedOpenGLProcessor.rkt")
+(provide (all-defined-out))
+(provide (all-from-out "../../../../org/allbinary/graphics/threed/min3d/renderer/processor/ObjectThreedOpenGLProcessor.rkt"))
 
--- Java library Throwable. tostring gives the message like Java getMessage.
-local function java_exception(className, message, cause)
-    if cause == nil and type(message) == "table" then
-        cause = message
-        message = tostring(message)
-    end
-    local exception = {className = className, message = message, cause = cause}
-    function exception:getMessage() return self.message end
-    function exception:getCause() return self.cause end
-    function exception:printStackTrace() print(debug.traceback(tostring(self))) end
-    return setmetatable(exception, {__tostring = function(self) if self.message ~= nil then return tostring(self.message) end return self.className end})
-end
+(define VertexAttributePointerOpenGLProcessor%
+  (class ObjectThreedOpenGLProcessor%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.opengles.VertexAttributePointerOpenGLProcessor")
+    (define/override (jm_process_2 _gl _anyType)
+    (let ()
+      (let/ec jreturn
+        (raise (JR.newException "RuntimeException")))))))
+(define (VertexAttributePointerOpenGLProcessor.jclassValue) VertexAttributePointerOpenGLProcessor%)
+(JR.registerType "VertexAttributePointerOpenGLProcessor" VertexAttributePointerOpenGLProcessor%)
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define VertexAttributePointerOpenGLProcessor.jcell_instance 'jnone)
+(define (VertexAttributePointerOpenGLProcessor.jstatic_instance)
+  (when (eq? VertexAttributePointerOpenGLProcessor.jcell_instance 'jnone) (set! VertexAttributePointerOpenGLProcessor.jcell_instance (VertexAttributePointerOpenGLProcessor.jnew_0)))
+  VertexAttributePointerOpenGLProcessor.jcell_instance)
+(define (VertexAttributePointerOpenGLProcessor.jsetstatic_instance value) (set! VertexAttributePointerOpenGLProcessor.jcell_instance value))
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define (VertexAttributePointerOpenGLProcessor.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
+(define (VertexAttributePointerOpenGLProcessor.jnew_0)
+  (define this (new VertexAttributePointerOpenGLProcessor% [jclass "VertexAttributePointerOpenGLProcessor"]))
+  (VertexAttributePointerOpenGLProcessor.jinit_0 this)
+  this)
 
-local VertexAttributePointerOpenGLProcessor = {}
-VertexAttributePointerOpenGLProcessor.__index = VertexAttributePointerOpenGLProcessor
-VertexAttributePointerOpenGLProcessor.className = "VertexAttributePointerOpenGLProcessor"
-setmetatable(VertexAttributePointerOpenGLProcessor, {__index = ObjectThreedOpenGLProcessor})
-
-
-function VertexAttributePointerOpenGLProcessor.getInstance()
-        return VertexAttributePointerOpenGLProcessor.instance
-end
-
-
-function VertexAttributePointerOpenGLProcessor.new()
-    local self = setmetatable(ObjectThreedOpenGLProcessor.new(), VertexAttributePointerOpenGLProcessor)
-    return self
-end
+(define (VertexAttributePointerOpenGLProcessor.jm_getInstance_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (VertexAttributePointerOpenGLProcessor.jstatic_instance)))))
 
 
-function VertexAttributePointerOpenGLProcessor:process(gl, anyType)
-        error(java_exception("RuntimeException"), 0)
-end
-
-VertexAttributePointerOpenGLProcessor.instance = VertexAttributePointerOpenGLProcessor.new()
-
-return VertexAttributePointerOpenGLProcessor
 

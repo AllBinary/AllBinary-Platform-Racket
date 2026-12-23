@@ -77,10 +77,10 @@
     (let ()
       (let/ec jreturn (void))))
     (define/public (jm_initCapabilities_1 _gl)
-    (let ([_METHOD_NAME JR.null][_features JR.null][_openGLFeatureFactory JR.null][_openGLImageSpecificFactory JR.null][_stringBuffer JR.null][_GL_SHADING_LANGUAGE_VERSION JR.null][_startIndex JR.null][_commonStrings JR.null][_stringUtil JR.null][_maxTextureSizeArray JR.null])
+    (let ([_METHOD_NAME JR.null][_features JR.null][_openGLFeatureFactory JR.null][_openGLImageSpecificFactory JR.null][_stringBuffer JR.null][_GL_SHADING_LANGUAGE_VERSION JR.null][_fixedES JR.null][_startIndex JR.null][_commonStrings JR.null][_stringUtil JR.null][_maxTextureSizeArray JR.null])
       (let/ec jreturn
         (set! _METHOD_NAME "initGLCapabilities")
-        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (set! _commonStrings (CommonStrings.jm_getInstance_0))
             (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION _commonStrings) this _METHOD_NAME _e)))])
             (set! _features (Features.jm_getInstance_0))
@@ -89,11 +89,12 @@
             (set! _stringBuffer (StringMaker.jnew_0))
             (JR.set-field! f_glVersionString this (JR.send _gl jm_glGetString_1 (GL10.jstatic_GL_VERSION)))
             (set! _GL_SHADING_LANGUAGE_VERSION #x8b8c)
-            (JR.set-field! f_glShaderVersionString this (JR.send _gl jm_glGetString_1 _GL_SHADING_LANGUAGE_VERSION))
+            (set! _fixedES (and (not (JR.null? (JR.get-field f_glVersionString this))) (or (or (JR.startsWith (JR.get-field f_glVersionString this) "OpenGL ES-CM 1.") (JR.startsWith (JR.get-field f_glVersionString this) "OpenGL ES-CL 1.")) (JR.startsWith (JR.get-field f_glVersionString this) "OpenGL ES 1."))))
+            (JR.set-field! f_glShaderVersionString this (if _fixedES JR.null (JR.send _gl jm_glGetString_1 _GL_SHADING_LANGUAGE_VERSION)))
             (when (JR.null? (JR.get-field f_glShaderVersionString this))
                 (begin
                 (JR.set-field! f_glShaderVersionString this (JR.get-field f_EMPTY_STRING (JR.get-field f_stringUtil this)))))
-            (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
                 (set! _commonStrings (CommonStrings.jm_getInstance_0))
                 (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION _commonStrings) this _METHOD_NAME _e)))])
                 (when (and (not (JR.null? (JR.get-field f_glShaderVersionString this))) (>= (JR.indexOf (JR.get-field f_glShaderVersionString this) (char->integer #\.)) 0))
@@ -137,8 +138,20 @@
                 (if (>= (JR.indexOf (JR.get-field f_glVersionString this) " 1.1") 0)
                 (begin
                 (JR.set-field! f_glVersion this (JR.get-field f_VERSION_1_1 this)))
+                (if (JR.startsWith (JR.get-field f_glVersionString this) "OpenGL ES 2.0")
                 (begin
-                (JR.set-field! f_glVersion this (JR.get-field f_VERSION_UNK this))))))
+                (JR.set-field! f_glVersion this (JR.get-field f_VERSION_2_0 this)))
+                (if (JR.startsWith (JR.get-field f_glVersionString this) "OpenGL ES 3.0")
+                (begin
+                (JR.set-field! f_glVersion this (JR.get-field f_VERSION_3_0 this)))
+                (if (JR.startsWith (JR.get-field f_glVersionString this) "OpenGL ES 3.1")
+                (begin
+                (JR.set-field! f_glVersion this (JR.get-field f_VERSION_3_1 this)))
+                (if (JR.startsWith (JR.get-field f_glVersionString this) "OpenGL ES 3.2")
+                (begin
+                (JR.set-field! f_glVersion this (JR.get-field f_VERSION_3_2 this)))
+                (begin
+                (JR.set-field! f_glVersion this (JR.get-field f_VERSION_UNK this))))))))))
             (if (is-a? _gl GL11%)
                 (begin
                 (JR.set-field! f_glInstanceVersion this (JR.get-field f_VERSION_1_1 this)))
@@ -267,7 +280,7 @@
         (JR.send _stringBuffer jm_appendint_1 (JR.get-field f_maxTextureSize this))
         (JR.send _stringBuffer jm_append_1 (JR.get-field f_NEW_LINE _commonSeps))
         (JR.send _stringBuffer jm_append_1 " GL_EXTENSIONS: ")
-        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (set! _commonStrings (CommonStrings.jm_getInstance_0))
             (PreLogUtil.jm_putOE_4 (JR.get-field f_EXCEPTION _commonStrings) this (JR.get-field f_TOSTRING _commonStrings) _e)))])
             (set! _tokenizer (Tokenizer.jnew_1 (JR.get-field f_SPACE _commonSeps)))

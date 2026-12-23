@@ -24,22 +24,24 @@
 (define CharacterFrictionProperties%
   (class FrictionProperties%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.behavior.topview.CharacterFrictionProperties")
     (field [f_WATER_FRICTION_NOMINATOR 0])
     (field [f_AIR_FRICTION_NOMINATOR 0])
     (field [f_COLLISION_FRICTION_NOMINATOR 0])
     (define/public (jm_getWATER_FRICTION_NOMINATOR_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_WATER_FRICTION_NOMINATOR this)))))
+        (jreturn (JR.get-field f_WATER_FRICTION_NOMINATOR this)))))
     (define/public (jm_getAIR_FRICTION_NOMINATOR_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_AIR_FRICTION_NOMINATOR this)))))
+        (jreturn (JR.get-field f_AIR_FRICTION_NOMINATOR this)))))
     (define/public (jm_getCOLLISION_FRICTION_NOMINATOR_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_COLLISION_FRICTION_NOMINATOR this)))))))
+        (jreturn (JR.get-field f_COLLISION_FRICTION_NOMINATOR this)))))))
 (define (CharacterFrictionProperties.jclassValue) CharacterFrictionProperties%)
+(JR.registerType "CharacterFrictionProperties" CharacterFrictionProperties%)
 
 (JR.registerClass! CharacterFrictionProperties% FrictionProperties% #f)
 
@@ -50,9 +52,9 @@
     
     (let ()
       (let/ec jreturn
-        (set-field! f_AIR_FRICTION_NOMINATOR this (JR.i32 (- (FrictionData.jm_getFrictionDenominator_0) _airFriction)))
-        (set-field! f_COLLISION_FRICTION_NOMINATOR this (JR.i32 (- (FrictionData.jm_getFrictionDenominator_0) _collisionFriction)))
-        (set-field! f_WATER_FRICTION_NOMINATOR this (JR.i32 (- (FrictionData.jm_getFrictionDenominator_0) _waterFriction))))))
+        (JR.set-field! f_AIR_FRICTION_NOMINATOR this (JR.i32 (- (FrictionData.jm_getFrictionDenominator_0) _airFriction)))
+        (JR.set-field! f_COLLISION_FRICTION_NOMINATOR this (JR.i32 (- (FrictionData.jm_getFrictionDenominator_0) _collisionFriction)))
+        (JR.set-field! f_WATER_FRICTION_NOMINATOR this (JR.i32 (- (FrictionData.jm_getFrictionDenominator_0) _waterFriction))))))
 (define (CharacterFrictionProperties.jnew_3 _airFriction _waterFriction _collisionFriction)
   (JR.clinitChain FrictionProperties%)
   (define this (new CharacterFrictionProperties% [jclass "CharacterFrictionProperties"]))

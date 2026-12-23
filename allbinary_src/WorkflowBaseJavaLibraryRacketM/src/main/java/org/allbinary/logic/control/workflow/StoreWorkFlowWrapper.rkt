@@ -1,83 +1,63 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.logic.control.workflow
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.control.workflow
 
--- local Method = require("java.lang.reflect.Method")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
-local WorkFlowWrapper = require("org.allbinary.logic.control.workflow.WorkFlowWrapper")
+(require racket/class racket/lazy-require
+  "../../../../../allbinary_java.rkt"
+  "./WorkFlowWrapper.rkt")
+(lazy-require ["../../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.rkt" (LogConfigTypeFactory.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.rkt" (LogConfigTypes.jstatic_LOGGING)])
+(provide (all-defined-out))
+(provide (all-from-out "./WorkFlowWrapper.rkt"))
 
--- Java library Throwable. tostring gives the message like Java getMessage.
-local function java_exception(className, message, cause)
-    if cause == nil and type(message) == "table" then
-        cause = message
-        message = tostring(message)
-    end
-    local exception = {className = className, message = message, cause = cause}
-    function exception:getMessage() return self.message end
-    function exception:getCause() return self.cause end
-    function exception:printStackTrace() print(debug.traceback(tostring(self))) end
-    return setmetatable(exception, {__tostring = function(self) if self.message ~= nil then return tostring(self.message) end return self.className end})
-end
+(define StoreWorkFlowWrapper%
+  (class WorkFlowWrapper%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.control.workflow.StoreWorkFlowWrapper")
+    (define/override (jm_getStoreName_0)
+    (let ([_helperClass JR.null][_method JR.null][_result JR.null][_error JR.null][_commonStrings JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (set! _error "Reflection Exception")
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLTAGSERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (set! _commonStrings (CommonStrings.jm_getInstance_0))
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION _commonStrings) this "getStoreName()" _e)))
+            (raise (JR.newException "Exception" _error))))])
+            (set! _helperClass (JR.javaClass (JR.send this jm_getWorkFlowObject_0)))
+            (set! _method (JR.send _helperClass jm_getMethod_2 "getStoreName" JR.null))
+            (set! _result (JR.send _method jm_invoke_2 (JR.send this jm_getWorkFlowObject_0) JR.null))
+            (jreturn _result)))))))
+(define (StoreWorkFlowWrapper.jclassValue) StoreWorkFlowWrapper%)
+(JR.registerType "StoreWorkFlowWrapper" StoreWorkFlowWrapper%)
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(JR.registerClass! StoreWorkFlowWrapper% WorkFlowWrapper% #f)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local StoreWorkFlowWrapper = {}
-StoreWorkFlowWrapper.__index = StoreWorkFlowWrapper
-StoreWorkFlowWrapper.className = "StoreWorkFlowWrapper"
-setmetatable(StoreWorkFlowWrapper, {__index = WorkFlowWrapper})
-
-function StoreWorkFlowWrapper:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-end
-
-
-function StoreWorkFlowWrapper.new(anyType)
-    local self = setmetatable(WorkFlowWrapper.new(anyType), StoreWorkFlowWrapper)
-    self:_init_fields()
-        -- super(...) made self above
-    return self
-end
+(define (StoreWorkFlowWrapper.jinit_1 this _anyType)
+  (WorkFlowWrapper.jinit_1 this _anyType)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (let ()
+      (let/ec jreturn
+        (void))))
+(define (StoreWorkFlowWrapper.jnew_1 _anyType)
+  (JR.clinitChain WorkFlowWrapper%)
+  (define this (new StoreWorkFlowWrapper% [jclass "StoreWorkFlowWrapper"]))
+  (StoreWorkFlowWrapper.jinit_1 this _anyType)
+  this)
 
 
--- throws Exception
-function StoreWorkFlowWrapper:getStoreName()
-        local try_ok, try_error = pcall(function()
-            local helperClass = getmetatable(self:getWorkFlowObject())
-            local method = helperClass:getMethod("getStoreName", nil)
-            local result = method:invoke(self:getWorkFlowObject(), nil)
-            return result
-        end)
-        if not try_ok then
-            local e = try_error
-            local error = "Reflection Exception"
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLTAGSERROR) then
-                local commonStrings = CommonStrings.getInstance()
-                self.logUtil:put(commonStrings.EXCEPTION, self, "getStoreName()", e)
-            end
-            error(java_exception("Exception", error), 0)
-        end
-end
-
-return StoreWorkFlowWrapper
 

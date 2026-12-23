@@ -1,89 +1,76 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.logic.system.security.licensing.client
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.system.security.licensing.client
 
-local LicenseInitInfo = require("org.allbinary.business.init.LicenseInitInfo")
-local LicenseInitInfoUtil = require("org.allbinary.business.init.LicenseInitInfoUtil")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local XmlRpcAbeClient = require("org.allbinary.logic.communication.xmlrpc.XmlRpcAbeClient")
-local StringValidationUtil = require("org.allbinary.logic.string.StringValidationUtil")
-local AbeClientInformationInterface = require("org.allbinary.logic.system.security.licensing.AbeClientInformationInterface")
-local AbeLicenseInterface = require("org.allbinary.logic.system.security.licensing.AbeLicenseInterface")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
+(require racket/class racket/lazy-require
+  "../../../../../../../allbinary_java.rkt")
+(lazy-require ["../../../../../../../org/allbinary/business/init/LicenseInitInfoUtil.rkt" (LicenseInitInfoUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../../org/allbinary/logic/string/StringValidationUtil.rkt" (StringValidationUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
+(lazy-require ["./XmlRpcAbeLicenseRetrievalClient.rkt" (XmlRpcAbeLicenseRetrievalClient.jnew_1)])
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define AbeLicenseClient%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.system.security.licensing.client.AbeLicenseClient")
+    (field [f_logUtil JR.null])
+    (field [f_commonStrings JR.null])
+    (field [f_MINSERVERS 0])
+    (define/public (jm_get_1 _abeClientInformation)
+    (let ([_xmlRpcAbeLicenseClient JR.null][_abeLicenseInterface JR.null][_licenseId JR.null][_servers JR.null][_isNewLicenseId JR.null][_isBetterServerList JR.null][_stringValidationUtil JR.null][_initInfo JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (raise _e)))])
+            (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.get-field f_START (JR.get-field f_commonStrings this)) this (JR.get-field f_GET (JR.get-field f_commonStrings this)))
+            (set! _xmlRpcAbeLicenseClient (XmlRpcAbeLicenseRetrievalClient.jnew_1 _abeClientInformation))
+            (set! _abeLicenseInterface (JR.send _xmlRpcAbeLicenseClient jm_get_1 JR.null))
+            (set! _licenseId (JR.send _abeLicenseInterface jm_getLicenseId_0))
+            (set! _servers (JR.send _abeLicenseInterface jm_getServers_0))
+            (set! _isNewLicenseId #f)
+            (set! _isBetterServerList #f)
+            (set! _stringValidationUtil (StringValidationUtil.jm_getInstance_0))
+            (when (and (JR.send _stringValidationUtil jm_isEmpty_1 (JR.send _abeClientInformation jm_getLicenseId_0)) (not (JR.send _abeClientInformation jm_isSameId_1 _licenseId)))
+                (begin
+                (set! _isNewLicenseId #t)))
+            (when (and (>= (JR.send _servers jm_size_0) (JR.get-field f_MINSERVERS this)) (JR.send _abeClientInformation jm_isLargerOrDifferentServerList_1 _servers))
+                (begin
+                (set! _isBetterServerList #t)))
+            (when (or _isBetterServerList _isNewLicenseId)
+                (begin
+                (set! _initInfo (JR.send (LicenseInitInfoUtil.jm_getInstance_0) jm_read_0))
+                (JR.send _initInfo jm_setLicenseId_1 _licenseId)
+                (JR.send _initInfo jm_setServerList_1 _servers)
+                (JR.send (LicenseInitInfoUtil.jm_getInstance_0) jm_write_1 _initInfo)
+                (JR.send _abeClientInformation jm_init_0)))
+            (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.get-field f_END (JR.get-field f_commonStrings this)) this (JR.get-field f_GET (JR.get-field f_commonStrings this)))
+            (jreturn _abeLicenseInterface)))))))
+(define (AbeLicenseClient.jclassValue) AbeLicenseClient%)
+(JR.registerType "AbeLicenseClient" AbeLicenseClient%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local AbeLicenseClient = {}
-AbeLicenseClient.__index = AbeLicenseClient
-AbeLicenseClient.className = "AbeLicenseClient"
-
-function AbeLicenseClient:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.commonStrings = CommonStrings.getInstance()
-    self.MINSERVERS = 3
-end
+(define (AbeLicenseClient.jinit_0 this)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    (set-field! f_MINSERVERS this 3)
+    (let ()
+      (let/ec jreturn (void))))
+(define (AbeLicenseClient.jnew_0)
+  (define this (new AbeLicenseClient% [jclass "AbeLicenseClient"]))
+  (AbeLicenseClient.jinit_0 this)
+  this)
 
 
-function AbeLicenseClient.new()
-    local self = setmetatable({}, AbeLicenseClient)
-    self:_init_fields()
-    return self
-end
-
-
--- throws Exception
-function AbeLicenseClient:get(abeClientInformation)
-        local try_ok, try_error = pcall(function()
-            self.logUtil:putF(self.commonStrings.START, self, self.commonStrings.GET)
-            local xmlRpcAbeLicenseClient = XmlRpcAbeLicenseRetrievalClient.new(abeClientInformation)
-            local abeLicenseInterface = xmlRpcAbeLicenseClient:get(nil)
-            local licenseId = abeLicenseInterface:getLicenseId()
-            local servers = abeLicenseInterface:getServers()
-            local isNewLicenseId = false
-            local isBetterServerList = false
-            local stringValidationUtil = StringValidationUtil.getInstance()
-            if stringValidationUtil:isEmpty(abeClientInformation:getLicenseId()) and not abeClientInformation:isSameId(licenseId) then
-                isNewLicenseId = true
-            end
-            if servers:size() >= self.MINSERVERS and abeClientInformation:isLargerOrDifferentServerList(servers) then
-                isBetterServerList = true
-            end
-            if isBetterServerList or isNewLicenseId then
-                local initInfo = LicenseInitInfoUtil.getInstance():read()
-                initInfo:setLicenseId(licenseId)
-                initInfo:setServerList(servers)
-                LicenseInitInfoUtil.getInstance():write(initInfo)
-                abeClientInformation:init()
-            end
-            self.logUtil:putF(self.commonStrings.END, self, self.commonStrings.GET)
-            return abeLicenseInterface
-        end)
-        if not try_ok then
-            local e = try_error
-            error(e, 0)
-        end
-end
-
-return AbeLicenseClient
 

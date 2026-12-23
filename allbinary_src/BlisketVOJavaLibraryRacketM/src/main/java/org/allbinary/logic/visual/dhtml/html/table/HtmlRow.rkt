@@ -1,101 +1,106 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.logic.visual.dhtml.html.table
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.visual.dhtml.html.table
 
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
-local StdUtil = require("org.allbinary.logic.StdUtil")
-local StringUtil = require("org.allbinary.logic.string.StringUtil")
-local HtmlTag = require("org.allbinary.logic.visual.dhtml.html.HtmlTag")
+(require racket/class racket/lazy-require
+  "../../../../../../../allbinary_java.rkt"
+  "../../../../../../../org/allbinary/logic/visual/dhtml/html/HtmlTag.rkt")
+(lazy-require ["../../../../../../../org/allbinary/util/BasicArrayListD.rkt" (BasicArrayListD.jnew_0)])
+(lazy-require ["../../../../../../../org/allbinary/logic/string/StringUtil.rkt" (StringUtil.jm_getInstance_0)])
+(provide (all-defined-out))
+(provide (all-from-out "../../../../../../../org/allbinary/logic/visual/dhtml/html/HtmlTag.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define HtmlRow%
+  (class HtmlTag%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.visual.dhtml.html.table.HtmlRow")
+    (field [f_END JR.null])
+    (field [f_START JR.null])
+    (field [f_ENDTAG JR.null])
+    (field [f_numberOfColumns 0])
+    (field [f_before JR.null])
+    (field [f_after JR.null])
+    (field [f_htmlCellsVector JR.null])
+    (define/public (jm_addCell_1 _htmlCell)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_htmlCellsVector this) jm_add_1 _htmlCell)
+        (JR.update! (JR.get-field f_numberOfColumns this) jold (JR.i32 (+ jold 1))))))
+    (define/public (jm_getNumberOfColumns_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_numberOfColumns this)))))
+    (define/override (jm_toString_0)
+    (let ([_stringUtil JR.null][_result JR.null][_attributeKeys JR.null][_attributeSize JR.null][_cellSize JR.null][_key JR.null][_value JR.null][_i JR.null])
+      (let/ec jreturn
+        (set! _stringUtil (StringUtil.jm_getInstance_0))
+        (set! _result (JR.get-field f_EMPTY_STRING _stringUtil))
+        (set! _attributeKeys (JR.send (JR.send (JR.get-field f_otherAttributes this) jm_keySet_0) jm_toArray_0))
+        (set! _attributeSize (JR.length _attributeKeys))
+        (set! _cellSize (JR.send (JR.get-field f_htmlCellsVector this) jm_size_0))
+        (set! _result (JR.get-field f_before this))
+        (set! _result (JR.concat _result (JR.str (JR.get-field f_START this))))
+        (set! _result (JR.concat _result (JR.str " ")))
+        (begin
+            (set! _i 0)
+            (let/ec jbreak (let jloop () (when (< _i _attributeSize)
+                (let/ec jcontinue
+            (set! _key (vector-ref _attributeKeys _i))
+            (set! _value (JR.send (JR.get-field f_otherAttributes this) jm_get_1 _key))
+            (when (and (not (JR.null? _value)) (not (eq? (JR.compareTo _value (JR.get-field f_EMPTY_STRING _stringUtil)) 0)))
+                (begin
+                (set! _result (JR.concat _result (JR.str _key)))
+                (set! _result (JR.concat _result (JR.str "=\"")))
+                (set! _result (JR.concat _result (JR.str _value)))
+                (set! _result (JR.concat _result (JR.str "\" "))))))
+                (set! _i (JR.i32 (+ _i 1))) (jloop)))))
+        (set! _result (JR.concat _result (JR.str (JR.get-field f_END this))))
+        (begin
+            (set! _i 0)
+            (let/ec jbreak (let jloop () (when (< _i _cellSize)
+                (let/ec jcontinue
+            (set! _result (JR.concat _result (JR.str (JR.toString (JR.send (JR.get-field f_htmlCellsVector this) jm_get_1 _i)))))
+            (set! _result (JR.concat _result (JR.str " "))))
+                (set! _i (JR.i32 (+ _i 1))) (jloop)))))
+        (set! _result (JR.concat _result (JR.str (JR.get-field f_ENDTAG this))))
+        (set! _result (JR.concat _result (JR.str (JR.get-field f_after this))))
+        (jreturn _result))))))
+(define (HtmlRow.jclassValue) HtmlRow%)
+(JR.registerType "HtmlRow" HtmlRow%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! HtmlRow% HtmlTag% #f)
 
-local HtmlRow = {}
-HtmlRow.__index = HtmlRow
-HtmlRow.className = "HtmlRow"
-setmetatable(HtmlRow, {__index = HtmlTag})
-
-function HtmlRow:_init_fields()
-    self.END = ">"
-    self.START = "<tr "
-    self.ENDTAG = "</tr>"
-    self.numberOfColumns = 0
-    self.before = nil
-    self.after = nil
-    self.htmlCellsVector = nil
-end
-
-
-function HtmlRow.new(before, after)
-    local self = setmetatable(HtmlTag.new(), HtmlRow)
-    self:_init_fields()
-        self.before = tostring(before)
-        self.after = tostring(after)
-        self.htmlCellsVector = BasicArrayListD.new()
-    return self
-end
+(define (HtmlRow.jinit_2 this _before _after)
+  (HtmlTag.jinit_0 this)
+    (set-field! f_END this ">")
+    (set-field! f_START this "<tr ")
+    (set-field! f_ENDTAG this "</tr>")
+    (set-field! f_numberOfColumns this 0)
+    
+    
+    
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_before this (JR.copyString _before))
+        (JR.set-field! f_after this (JR.copyString _after))
+        (JR.set-field! f_htmlCellsVector this (BasicArrayListD.jnew_0)))))
+(define (HtmlRow.jnew_2 _before _after)
+  (JR.clinitChain HtmlTag%)
+  (define this (new HtmlRow% [jclass "HtmlRow"]))
+  (HtmlRow.jinit_2 this _before _after)
+  this)
 
 
-function HtmlRow:addCell(htmlCell)
-        self.htmlCellsVector:add(htmlCell)
-        self.numberOfColumns = self.numberOfColumns + 1
-end
-
-
-function HtmlRow:getNumberOfColumns()
-        return self.numberOfColumns
-end
-
-
-function HtmlRow:toString()
-        local stringUtil = StringUtil.getInstance()
-        local result = stringUtil.EMPTY_STRING
-        local attributeKeys = self.otherAttributes:keySet():toArray()
-        local attributeSize = (attributeKeys.n or #attributeKeys)
-        local cellSize = self.htmlCellsVector:size()
-        result = self.before
-        result = result .. tostring(self.START)
-        result = result .. tostring(" ")
-        for i = 0, attributeSize - 1 do
-            local key = attributeKeys[i + 1]
-            local value = self.otherAttributes:get(key)
-            if value ~= nil and ((value < stringUtil.EMPTY_STRING and -1) or (value > stringUtil.EMPTY_STRING and 1) or 0) ~= 0 then
-                result = result .. tostring(key)
-                result = result .. tostring("=\"")
-                result = result .. tostring(value)
-                result = result .. tostring("\" ")
-            end
-        end
-        result = result .. tostring(self.END)
-        for i = 0, cellSize - 1 do
-            result = result .. tostring(tostring(self.htmlCellsVector:get(i)))
-            result = result .. tostring(" ")
-        end
-        result = result .. tostring(self.ENDTAG)
-        result = result .. tostring(self.after)
-        return result
-end
-HtmlRow.__tostring = function(self) return self:toString() end
-
-return HtmlRow
 

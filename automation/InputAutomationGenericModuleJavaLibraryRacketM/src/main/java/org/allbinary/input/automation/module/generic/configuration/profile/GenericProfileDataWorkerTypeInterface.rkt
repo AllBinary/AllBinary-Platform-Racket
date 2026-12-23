@@ -1,58 +1,44 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.input.automation.module.generic.configuration.profile
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.input.automation.module.generic.configuration.profile
 
-local Document = require("org.w3c.dom.Document")
-local Node = require("org.w3c.dom.Node")
+(require racket/class racket/lazy-require
+  "../../../../../../../../allbinary_java.rkt")
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define GenericProfileDataWorkerTypeInterface%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.input.automation.module.generic.configuration.profile.GenericProfileDataWorkerTypeInterface")
+    (define/public (jm_getName_0)
+      (raise (JR.newException "AbstractMethodError" "getName")))
+    (define/public (jm_setName_1 _name)
+      (raise (JR.newException "AbstractMethodError" "setName")))
+    (define/override (jm_toString_0)
+      (raise (JR.newException "AbstractMethodError" "toString")))
+    (define/public (jm_toXmlNode_1 _document)
+      (raise (JR.newException "AbstractMethodError" "toXmlNode")))))
+(define (GenericProfileDataWorkerTypeInterface.jclassValue) GenericProfileDataWorkerTypeInterface%)
+(JR.registerType "GenericProfileDataWorkerTypeInterface" GenericProfileDataWorkerTypeInterface%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
--- Java interface
-local GenericProfileDataWorkerTypeInterface = {}
-GenericProfileDataWorkerTypeInterface.__index = GenericProfileDataWorkerTypeInterface
-GenericProfileDataWorkerTypeInterface.className = "GenericProfileDataWorkerTypeInterface"
-
-
-function GenericProfileDataWorkerTypeInterface:getName()
-    error("abstract method getName")
-end
-
-
-function GenericProfileDataWorkerTypeInterface:setName(name)
-    error("abstract method setName")
-end
+(define (GenericProfileDataWorkerTypeInterface.jinit_0 this)
+  (void))
+(define (GenericProfileDataWorkerTypeInterface.jnew_0)
+  (define this (new GenericProfileDataWorkerTypeInterface% [jclass "GenericProfileDataWorkerTypeInterface"]))
+  (GenericProfileDataWorkerTypeInterface.jinit_0 this)
+  this)
 
 
-function GenericProfileDataWorkerTypeInterface:toString()
-    error("abstract method toString")
-end
-GenericProfileDataWorkerTypeInterface.__tostring = function(self) return self:toString() end
-
-
--- throws Exception
-function GenericProfileDataWorkerTypeInterface:toXmlNode(document)
-    error("abstract method toXmlNode")
-end
-
-return GenericProfileDataWorkerTypeInterface
 

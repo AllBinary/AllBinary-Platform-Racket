@@ -1,129 +1,105 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.input.automation.module.generic.configuration.profile.actions
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.input.automation.module.generic.configuration.profile.actions
 
--- local HashMap = require("java.util.HashMap")
-local DomNodeHelper = require("org.allbinary.data.tree.dom.DomNodeHelper")
-local DomNodeInterface = require("org.allbinary.data.tree.dom.DomNodeInterface")
-local DomSearchHelper = require("org.allbinary.data.tree.dom.DomSearchHelper")
-local ModDomHelper = require("org.allbinary.data.tree.dom.ModDomHelper")
-local GenericProfileActionScript = require("org.allbinary.input.automation.module.generic.configuration.profile.actions.script.GenericProfileActionScript")
-local StdUtil = require("org.allbinary.logic.StdUtil")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local Document = require("org.w3c.dom.Document")
-local Node = require("org.w3c.dom.Node")
+(require racket/class racket/lazy-require
+  "../../../../../../../../../allbinary_java.rkt"
+  "../../../../../../../../../java/util/HashMap.rkt"
+  "../../../../../../../../../org/allbinary/data/tree/dom/DomNodeInterface.rkt")
+(lazy-require ["../../../../../../../../../org/allbinary/data/tree/dom/DomNodeHelper.rkt" (DomNodeHelper.jm_getTextNodeValue_1)])
+(lazy-require ["../../../../../../../../../org/allbinary/data/tree/dom/DomSearchHelper.rkt" (DomSearchHelper.jm_getNode_2)])
+(lazy-require ["../../../../../../../../../org/allbinary/data/tree/dom/ModDomHelper.rkt" (ModDomHelper.jm_createNodeWithValueNodes_3)])
+(lazy-require ["../../../../../../../../../org/allbinary/input/automation/module/generic/configuration/profile/actions/script/GenericProfileActionScript.rkt" (GenericProfileActionScript.jnew_2 GenericProfileActionScript.jnew_1)])
+(lazy-require ["../../../../../../../../../org/allbinary/logic/StdUtil.rkt" (StdUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["./GenericProfileActionData.rkt" (GenericProfileActionData.jstatic_NAME)])
+(provide (all-defined-out))
+(provide (all-from-out "../../../../../../../../../org/allbinary/data/tree/dom/DomNodeInterface.rkt"))
 
--- Java library Throwable. tostring gives the message like Java getMessage.
-local function java_exception(className, message, cause)
-    if cause == nil and type(message) == "table" then
-        cause = message
-        message = tostring(message)
-    end
-    local exception = {className = className, message = message, cause = cause}
-    function exception:getMessage() return self.message end
-    function exception:getCause() return self.cause end
-    function exception:printStackTrace() print(debug.traceback(tostring(self))) end
-    return setmetatable(exception, {__tostring = function(self) if self.message ~= nil then return tostring(self.message) end return self.className end})
-end
+(define GenericProfileAction%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.input.automation.module.generic.configuration.profile.actions.GenericProfileAction")
+    (field [f_logUtil JR.null])
+    (field [f_name JR.null])
+    (field [f_genericProfileActionScript JR.null])
+    (field [f_genericProfileActionJPanel JR.null])
+    (define/public (jm_getName_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_name this)))))
+    (define/public (jm_setName_1 _name)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_name this _name))))
+    (define/public (jm_toHashMap_0)
+    (let ([_hashMap JR.null])
+      (let/ec jreturn
+        (set! _hashMap (JR.send (StdUtil.jm_getInstance_0) jm_createHashMap_0))
+        (JR.send _hashMap jm_put_2 (GenericProfileActionData.jstatic_NAME) (JR.get-field f_name this))
+        (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat "HashMap: " (JR.send _hashMap jm_toString_0)) this "toHashMap()")
+        (jreturn _hashMap))))
+    (define/public (jm_toXmlNode_1 _document)
+    (let ([_node JR.null])
+      (let/ec jreturn
+        (set! _node (ModDomHelper.jm_createNodeWithValueNodes_3 _document (GenericProfileActionData.jstatic_NAME) (JR.send this jm_toHashMap_0)))
+        (JR.send _node jm_appendChild_1 (JR.send (JR.send this jm_getGenericProfileActionScript_0) jm_toXmlNode_1 _document))
+        (jreturn _node))))
+    (define/public (jm_getGenericProfileActionScript_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_genericProfileActionScript this)))))
+    (define/public (jm_setGenericProfileActionScript_1 _genericProfileActionScript)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_genericProfileActionScript this _genericProfileActionScript))))))
+(define (GenericProfileAction.jclassValue) GenericProfileAction%)
+(JR.registerType "GenericProfileAction" GenericProfileAction%)
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define (GenericProfileAction.jinit_2 this _genericProfileActionJPanel _node)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    
+    
+    
+    (let ([_actionNameNode JR.null])
+      (let/ec jreturn
+        (set! _actionNameNode (DomSearchHelper.jm_getNode_2 (GenericProfileActionData.jstatic_NAME) (JR.send _node jm_getChildNodes_0)))
+        (if (not (JR.null? _actionNameNode))
+            (begin
+            (JR.set-field! f_name this (DomNodeHelper.jm_getTextNodeValue_1 _actionNameNode)))
+            (begin
+            (raise (JR.newException "Exception" "Profile Action Name Node Null"))))
+        (JR.send this jm_setGenericProfileActionScript_1 (GenericProfileActionScript.jnew_2 (JR.get-field f_genericProfileActionJPanel this) _node)))))
+(define (GenericProfileAction.jnew_2 _genericProfileActionJPanel _node)
+  (define this (new GenericProfileAction% [jclass "GenericProfileAction"]))
+  (GenericProfileAction.jinit_2 this _genericProfileActionJPanel _node)
+  this)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local GenericProfileAction = {}
-GenericProfileAction.__index = GenericProfileAction
-GenericProfileAction.className = "GenericProfileAction"
-
-function GenericProfileAction:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.name = nil
-    self.genericProfileActionScript = nil
-    self.genericProfileActionJPanel = nil
-end
-
-function GenericProfileAction.new(...)
-    local count = select("#", ...)
-    if count == 2 then return GenericProfileAction._new2(...)
-    elseif count == 1 then return GenericProfileAction._new1(...)
-    end
-end
-
-
-function GenericProfileAction._new2(genericProfileActionJPanel, node)
-    local self = setmetatable({}, GenericProfileAction)
-    self:_init_fields()
-        local actionNameNode = DomSearchHelper.getNode(GenericProfileActionData.NAME, node:getChildNodes())
-        if actionNameNode ~= nil then
-            self.name = DomNodeHelper.getTextNodeValue(actionNameNode)
-        else
-            error(java_exception("Exception", "Profile Action Name Node Null"), 0)
-        end
-        self:setGenericProfileActionScript(GenericProfileActionScript.new(self.genericProfileActionJPanel, node))
-    return self
-end
-
-
-function GenericProfileAction._new1(name)
-    local self = setmetatable({}, GenericProfileAction)
-    self:_init_fields()
-        self.name = name
-        self:setGenericProfileActionScript(GenericProfileActionScript.new(self.genericProfileActionJPanel))
-    return self
-end
-
-
-function GenericProfileAction:getName()
-        return self.name
-end
-
-
-function GenericProfileAction:setName(name)
-        self.name = name
-end
-
-
-function GenericProfileAction:toHashMap()
-        local hashMap = StdUtil.getInstance():createHashMap()
-        hashMap:put(GenericProfileActionData.NAME, self.name)
-        self.logUtil:putF("HashMap: " .. tostring(hashMap), self, "toHashMap()")
-        return hashMap
-end
+(define (GenericProfileAction.jinit_1 this _name)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    
+    
+    
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_name this _name)
+        (JR.send this jm_setGenericProfileActionScript_1 (GenericProfileActionScript.jnew_1 (JR.get-field f_genericProfileActionJPanel this))))))
+(define (GenericProfileAction.jnew_1 _name)
+  (define this (new GenericProfileAction% [jclass "GenericProfileAction"]))
+  (GenericProfileAction.jinit_1 this _name)
+  this)
 
 
--- throws Exception
-function GenericProfileAction:toXmlNode(document)
-        local node = ModDomHelper.createNodeWithValueNodes(document, GenericProfileActionData.NAME, self:toHashMap())
-        node:appendChild(self:getGenericProfileActionScript():toXmlNode(document))
-        return node
-end
-
-
-function GenericProfileAction:getGenericProfileActionScript()
-        return self.genericProfileActionScript
-end
-
-
-function GenericProfileAction:setGenericProfileActionScript(genericProfileActionScript)
-        self.genericProfileActionScript = genericProfileActionScript
-end
-
-return GenericProfileAction
 

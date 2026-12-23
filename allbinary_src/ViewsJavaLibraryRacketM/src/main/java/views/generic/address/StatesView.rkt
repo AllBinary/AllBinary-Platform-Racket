@@ -1,76 +1,68 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package views.generic.address
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package views.generic.address
 
-local StreetAddressData = require("org.allbinary.business.user.address.StreetAddressData")
-local DomNodeInterface = require("org.allbinary.data.tree.dom.DomNodeInterface")
-local ModDomHelper = require("org.allbinary.data.tree.dom.ModDomHelper")
-local FREEBLISKET_PATH_GLOBALS = require("org.allbinary.globals.FREEBLISKET_PATH_GLOBALS")
-local URLGLOBALS = require("org.allbinary.globals.URLGLOBALS")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local LineReader = require("org.allbinary.logic.io.LineReader")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
-local Document = require("org.w3c.dom.Document")
-local Node = require("org.w3c.dom.Node")
+(require racket/class racket/lazy-require
+  "../../../allbinary_java.rkt"
+  "../../../org/allbinary/data/tree/dom/DomNodeInterface.rkt")
+(lazy-require ["../../../org/allbinary/business/user/address/StreetAddressData.rkt" (StreetAddressData.jstatic_STATES StreetAddressData.jstatic_STATE)])
+(lazy-require ["../../../org/allbinary/data/tree/dom/ModDomHelper.rkt" (ModDomHelper.jm_createNameValueNodes_3)])
+(lazy-require ["../../../org/allbinary/globals/FREEBLISKET_PATH_GLOBALS.rkt" (FREEBLISKET_PATH_GLOBALS.jm_getInstance_0)])
+(lazy-require ["../../../org/allbinary/globals/URLGLOBALS.rkt" (URLGLOBALS.jm_getMainPath_0)])
+(lazy-require ["../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../org/allbinary/logic/io/LineReader.rkt" (LineReader.jnew_1)])
+(lazy-require ["../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
+(lazy-require ["../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.rkt" (LogConfigTypeFactory.jm_getInstance_0)])
+(lazy-require ["../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.rkt" (LogConfigTypes.jstatic_LOGGING)])
+(provide (all-defined-out))
+(provide (all-from-out "../../../org/allbinary/data/tree/dom/DomNodeInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define StatesView%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "views.generic.address.StatesView")
+    (field [f_logUtil JR.null])
+    (field [f_commonStrings JR.null])
+    (define/public (jm_toXmlNode_1 _document)
+    (let ([_node JR.null][_statesFile JR.null][_lineReader JR.null][_option JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLLOGGING (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_FAILURE (JR.get-field f_commonStrings this)) this "toXmlNode" _e)))
+            (jreturn JR.null)))])
+            (set! _node (JR.send _document jm_createElement_1 (StreetAddressData.jstatic_STATES)))
+            (set! _statesFile (JR.concat (JR.concat (URLGLOBALS.jm_getMainPath_0) (JR.get-field f_LINEDATAPATH (FREEBLISKET_PATH_GLOBALS.jm_getInstance_0))) "states.txt"))
+            (set! _lineReader (LineReader.jnew_1 _statesFile))
+            (let/ec jbreak (let jloop () (when (JR.send _lineReader jm_hasNext_0)
+                    (let/ec jcontinue
+                (set! _option (JR.send _lineReader jm_next_0))
+                (JR.send _node jm_appendChild_1 (ModDomHelper.jm_createNameValueNodes_3 _document (StreetAddressData.jstatic_STATE) _option))) (jloop))))
+            (jreturn _node)))))))
+(define (StatesView.jclassValue) StatesView%)
+(JR.registerType "StatesView" StatesView%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local StatesView = {}
-StatesView.__index = StatesView
-StatesView.className = "StatesView"
-
-function StatesView:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.commonStrings = CommonStrings.getInstance()
-end
+(define (StatesView.jinit_0 this)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    (let ()
+      (let/ec jreturn (void))))
+(define (StatesView.jnew_0)
+  (define this (new StatesView% [jclass "StatesView"]))
+  (StatesView.jinit_0 this)
+  this)
 
 
-function StatesView.new()
-    local self = setmetatable({}, StatesView)
-    self:_init_fields()
-    return self
-end
-
-
-function StatesView:toXmlNode(document)
-        local try_ok, try_error = pcall(function()
-            local node = document:createElement(StreetAddressData.STATES)
-            local statesFile = tostring(self.URLGLOBALS:getMainPath() + self.FREEBLISKET_PATH_GLOBALS:getInstance().LINEDATAPATH) .. "states.txt"
-            local lineReader = LineReader.new(statesFile)
-            while lineReader:hasNext() do
-                local option = lineReader:next()
-                node:appendChild(ModDomHelper.createNameValueNodes(document, StreetAddressData.STATE, option))
-            end
-            return node
-        end)
-        if not try_ok then
-            local e = try_error
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLLOGGING) then
-                self.logUtil:put(self.commonStrings.FAILURE, self, "toXmlNode", e)
-            end
-            return nil
-        end
-end
-
-return StatesView
 

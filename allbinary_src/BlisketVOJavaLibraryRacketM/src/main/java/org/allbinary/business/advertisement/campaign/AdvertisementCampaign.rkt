@@ -1,75 +1,65 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.business.advertisement.campaign
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.business.advertisement.campaign
 
--- local HashMap = require("java.util.HashMap")
-local DynamicObjectData = require("org.allbinary.business.DynamicObjectData")
-local AdvertisementsInterface = require("org.allbinary.business.advertisement.AdvertisementsInterface")
-local AdvertisementSearchInterface = require("org.allbinary.business.advertisement.search.AdvertisementSearchInterface")
-local AdvertisementCampaignInterface = require("org.allbinary.business.advertisement.campaign.AdvertisementCampaignInterface")
+(require racket/class racket/lazy-require
+  "../../../../../allbinary_java.rkt"
+  "../../../../../java/util/HashMap.rkt"
+  "./AdvertisementCampaignInterface.rkt")
+(lazy-require ["../../../../../org/allbinary/business/DynamicObjectData.rkt" (DynamicObjectData.jstatic_NAME)])
+(lazy-require ["./AdvertisementCampaignData.rkt" (AdvertisementCampaignData.jm_getInstance_0)])
+(provide (all-defined-out))
+(provide (all-from-out "./AdvertisementCampaignInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define AdvertisementCampaign%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.business.advertisement.campaign.AdvertisementCampaign")
+    (field [f_hashMap JR.null])
+    (define/public (jm_getComponent_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn JR.null))))
+    (define/public (jm_getName_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.send (JR.get-field f_hashMap this) jm_get_1 (JR.get-field f_NAME (AdvertisementCampaignData.jm_getInstance_0)))))))
+    (define/public (jm_setComponentName_1 _name)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_hashMap this) jm_put_2 (DynamicObjectData.jstatic_NAME) _name))))
+    (define/public (jm_setName_1 _name)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_hashMap this) jm_put_2 (JR.get-field f_NAME (AdvertisementCampaignData.jm_getInstance_0)) _name))))
+    (define/public (jm_search_1 _advertisementSearchInterface)
+    (let ()
+      (let/ec jreturn
+        (jreturn JR.null))))))
+(define (AdvertisementCampaign.jclassValue) AdvertisementCampaign%)
+(JR.registerType "AdvertisementCampaign" AdvertisementCampaign%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local AdvertisementCampaign = {}
-AdvertisementCampaign.__index = AdvertisementCampaign
-AdvertisementCampaign.className = "AdvertisementCampaign"
-
-function AdvertisementCampaign:_init_fields()
-    self.hashMap = nil
-end
-
-
-function AdvertisementCampaign.new(hashMap)
-    local self = setmetatable({}, AdvertisementCampaign)
-    self:_init_fields()
-        self.hashMap = hashMap
-    return self
-end
-
-
-function AdvertisementCampaign:getComponent()
-        return nil
-end
-
-
-function AdvertisementCampaign:getName()
-        return self.hashMap:get(AdvertisementCampaignData.getInstance().NAME)
-end
-
-
-function AdvertisementCampaign:setComponentName(name)
-        self.hashMap:put(DynamicObjectData.NAME, name)
-end
-
-
-function AdvertisementCampaign:setName(name)
-        self.hashMap:put(AdvertisementCampaignData.getInstance().NAME, name)
-end
+(define (AdvertisementCampaign.jinit_1 this _hashMap)
+    
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_hashMap this _hashMap))))
+(define (AdvertisementCampaign.jnew_1 _hashMap)
+  (define this (new AdvertisementCampaign% [jclass "AdvertisementCampaign"]))
+  (AdvertisementCampaign.jinit_1 this _hashMap)
+  this)
 
 
-function AdvertisementCampaign:search(advertisementSearchInterface)
-        return nil
-end
-
-return AdvertisementCampaign
 

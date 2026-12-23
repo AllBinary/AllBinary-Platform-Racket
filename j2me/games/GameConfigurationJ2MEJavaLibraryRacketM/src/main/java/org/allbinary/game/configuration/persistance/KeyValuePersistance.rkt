@@ -49,7 +49,7 @@
     (let ([_recordStore JR.null][_recordEnum JR.null][_hashtable JR.null][_name JR.null][_value JR.null][_smallIntegerSingletonFactory JR.null][_stringBuffer JR.null][_recordAsBytes JR.null][_byteArrayInputStream JR.null][_inputStream JR.null][_id JR.null][_index JR.null])
       (let/ec jreturn
         (set! _recordStore (NullRecordStore.jstatic_NULL_RECORD_STORE))
-        (dynamic-wind void (lambda () (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+        (dynamic-wind void (lambda () (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (raise _e)))])
             (set! _recordStore (RecordStore.jm_openRecordStore_2 (JR.send this jm_getRecordId_1 _abeClientInformation) #t))
             (set! _recordEnum (JR.send _recordStore jm_enumerateRecords_3 (NullRecordFilter.jstatic_NULL_RECORD_FILTER) (NullRecordComparator.jstatic_NULL_RECORD_COMPARATOR) #t))
@@ -92,7 +92,7 @@
     (let ([_recordStore JR.null][_byteArrayOutputStream JR.null][_outputStream JR.null][_value JR.null][_commonSeps JR.null][_objectArray JR.null][_anyType JR.null][_size JR.null][_index JR.null][_tsUtil JR.null][_savedGameBytes JR.null])
       (let/ec jreturn
         (set! _recordStore (NullRecordStore.jstatic_NULL_RECORD_STORE))
-        (dynamic-wind void (lambda () (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+        (dynamic-wind void (lambda () (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (raise _e)))])
             (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.send (JR.send (JR.send (StringMaker.jnew_0) jm_append_1 (JR.get-field f_SAVING (JR.get-field f_persistanceStrings this))) jm_append_1 (JR.send (StringUtil.jm_getInstance_0) jm_toString_1 _hashtable)) jm_toString_0) this (JR.get-field f_SAVE (JR.get-field f_commonStrings this)))
             (set! _recordStore (RecordStore.jm_openRecordStore_2 (JR.send this jm_getRecordId_1 _abeClientInformation) #t))

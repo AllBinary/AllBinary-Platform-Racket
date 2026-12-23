@@ -1,69 +1,60 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.business.context.configuration
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.business.context.configuration
 
--- local HashMap = require("java.util.HashMap")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
-local TableMappingInterface = require("org.allbinary.data.tables.TableMappingInterface")
-local StdUtil = require("org.allbinary.logic.StdUtil")
+(require racket/class racket/lazy-require
+  "../../../../../allbinary_java.rkt"
+  "../../../../../java/util/HashMap.rkt"
+  "../../../../../org/allbinary/data/tables/TableMappingInterface.rkt")
+(lazy-require ["../../../../../org/allbinary/util/BasicArrayListD.rkt" (BasicArrayListD.jnew_0)])
+(lazy-require ["../../../../../org/allbinary/logic/StdUtil.rkt" (StdUtil.jm_getInstance_0)])
+(lazy-require ["./ContextConfigurationData.rkt" (ContextConfigurationData.jm_getInstance_0)])
+(provide (all-defined-out))
+(provide (all-from-out "../../../../../org/allbinary/data/tables/TableMappingInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define ContextConfigurationTableMapping%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.business.context.configuration.ContextConfigurationTableMapping")
+    (field [f_contextConfigurationInterface JR.null])
+    (define/public (jm_toHashMap_0)
+    (let ([_hashMap JR.null])
+      (let/ec jreturn
+        (set! _hashMap (JR.send (StdUtil.jm_getInstance_0) jm_createHashMap_0))
+        (jreturn _hashMap))))
+    (define/public (jm_getKey_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_NAME (ContextConfigurationData.jm_getInstance_0))))))
+    (define/public (jm_toVector_0)
+    (let ([_vector JR.null])
+      (let/ec jreturn
+        (set! _vector (BasicArrayListD.jnew_0))
+        (jreturn _vector))))))
+(define (ContextConfigurationTableMapping.jclassValue) ContextConfigurationTableMapping%)
+(JR.registerType "ContextConfigurationTableMapping" ContextConfigurationTableMapping%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local ContextConfigurationTableMapping = {}
-ContextConfigurationTableMapping.__index = ContextConfigurationTableMapping
-ContextConfigurationTableMapping.className = "ContextConfigurationTableMapping"
-
-function ContextConfigurationTableMapping:_init_fields()
-    self.contextConfigurationInterface = nil
-end
-
-
-function ContextConfigurationTableMapping.new(contextConfigurationInterface)
-    local self = setmetatable({}, ContextConfigurationTableMapping)
-    self:_init_fields()
-        self.contextConfigurationInterface = contextConfigurationInterface
-    return self
-end
-
-
-function ContextConfigurationTableMapping:toHashMap()
-        local hashMap = StdUtil.getInstance():createHashMap()
-        return hashMap
-end
-
-
--- throws Exception
-function ContextConfigurationTableMapping:getKey()
-        return ContextConfigurationData.getInstance().NAME
-end
+(define (ContextConfigurationTableMapping.jinit_1 this _contextConfigurationInterface)
+    
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_contextConfigurationInterface this _contextConfigurationInterface))))
+(define (ContextConfigurationTableMapping.jnew_1 _contextConfigurationInterface)
+  (define this (new ContextConfigurationTableMapping% [jclass "ContextConfigurationTableMapping"]))
+  (ContextConfigurationTableMapping.jinit_1 this _contextConfigurationInterface)
+  this)
 
 
--- throws Exception
-function ContextConfigurationTableMapping:toVector()
-        local vector = BasicArrayListD.new()
-        return vector
-end
-
-return ContextConfigurationTableMapping
 

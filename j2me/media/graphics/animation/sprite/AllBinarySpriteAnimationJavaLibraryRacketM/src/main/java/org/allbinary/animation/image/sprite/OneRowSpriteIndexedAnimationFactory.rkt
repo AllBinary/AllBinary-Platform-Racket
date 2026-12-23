@@ -39,7 +39,7 @@
     (let ()
       (let/ec jreturn
         (JR.send this jm_init_2 _dx 0)
-        (JR.set-field! f_dx (JR.get-field f_animationFactoryInitializationVisitor this) (JR.i32 (+ (JR.get-field f_dx (JR.get-field f_animationFactoryInitializationVisitor this)) (JR.i32 (- (arithmetic-shift (JR.get-field f_width (JR.get-field f_animationFactoryInitializationVisitor this)) (- (bitwise-and 2 31)))))))))))
+        (JR.update! (JR.get-field f_dx (JR.get-field f_animationFactoryInitializationVisitor this)) jold (JR.i32 (+ jold (JR.i32 (- (arithmetic-shift (JR.get-field f_width (JR.get-field f_animationFactoryInitializationVisitor this)) (- (bitwise-and 2 31)))))))))))
     (define/override (jm_getInstance_1 _instanceId)
     (let ([_sprite JR.null])
       (let/ec jreturn

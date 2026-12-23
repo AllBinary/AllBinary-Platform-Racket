@@ -1,187 +1,149 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.logic.communication.http.file.upload
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.communication.http.file.upload
 
--- local File = require("java.io.File")
--- local IOException = require("java.io.IOException")
--- local InputStream = require("java.io.InputStream")
--- local OutputStream = require("java.io.OutputStream")
--- local UnsupportedEncodingException = require("java.io.UnsupportedEncodingException")
-local ForcedLogUtil = require("org.allbinary.logic.communication.log.ForcedLogUtil")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local AbFile = require("org.allbinary.logic.io.file.AbFile")
-local StringUtil = require("org.allbinary.logic.string.StringUtil")
-local StringValidationUtil = require("org.allbinary.logic.string.StringValidationUtil")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
-local FileItem = require("org.apache.commons.fileupload.FileItem")
-local FileItemHeaders = require("org.apache.commons.fileupload.FileItemHeaders")
-local FileItemUtil = require("org.apache.commons.fileupload.FileItemUtil")
+(require racket/class racket/lazy-require
+  "../../../../../../../allbinary_java.rkt"
+  "../../../../../../../java/io/File.rkt"
+  "../../../../../../../java/io/IOException.rkt"
+  "../../../../../../../java/io/InputStream.rkt"
+  "../../../../../../../java/io/OutputStream.rkt"
+  "../../../../../../../java/io/UnsupportedEncodingException.rkt"
+  "../../../../../../../org/apache/commons/fileupload/FileItem.rkt")
+(lazy-require ["../../../../../../../org/allbinary/logic/communication/log/ForcedLogUtil.rkt" (ForcedLogUtil.jm_log_2)])
+(lazy-require ["../../../../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../../org/allbinary/logic/string/StringUtil.rkt" (StringUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../../org/allbinary/logic/string/StringValidationUtil.rkt" (StringValidationUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
+(lazy-require ["../../../../../../../org/apache/commons/fileupload/FileItemUtil.rkt" (FileItemUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.rkt" (LogConfigTypeFactory.jm_getInstance_0)])
+(lazy-require ["../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.rkt" (LogConfigTypes.jstatic_LOGGING)])
+(provide (all-defined-out))
+(provide (all-from-out "../../../../../../../org/apache/commons/fileupload/FileItem.rkt"))
 
--- Java library Throwable. tostring gives the message like Java getMessage.
-local function java_exception(className, message, cause)
-    if cause == nil and type(message) == "table" then
-        cause = message
-        message = tostring(message)
-    end
-    local exception = {className = className, message = message, cause = cause}
-    function exception:getMessage() return self.message end
-    function exception:getCause() return self.cause end
-    function exception:printStackTrace() print(debug.traceback(tostring(self))) end
-    return setmetatable(exception, {__tostring = function(self) if self.message ~= nil then return tostring(self.message) end return self.className end})
-end
+(define AbFileItem%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.communication.http.file.upload.AbFileItem")
+    (field [f_logUtil JR.null])
+    (field [f_commonStrings JR.null])
+    (field [f_name JR.null])
+    (field [f_fieldName JR.null])
+    (field [f_byteArray JR.null])
+    (define/public (jm_getInputStream_0)
+    (let ()
+      (let/ec jreturn
+        (raise (JR.newException "IOException" (JR.get-field f_NOT_IMPLEMENTED (JR.get-field f_commonStrings this)))))))
+    (define/public (jm_getContentType_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn JR.null))))
+    (define/public (jm_getName_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_name this)))))
+    (define/public (jm_isInMemory_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn #t))))
+    (define/public (jm_getSize_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.length (JR.get-field f_byteArray this))))))
+    (define/public (jm_get_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_byteArray this)))))
+    (define/public (jm_getString_1 _encoding)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.fromChars (JR.get-field f_byteArray this) _encoding)))))
+    (define/public (jm_getString_0)
+    (let ()
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_HTTPERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this "getString" _e)))
+            (jreturn (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))))])
+            (jreturn (JR.send (FileItemUtil.jm_getInstance_0) jm_getString_1 (JR.get-field f_byteArray this)))))))
+    (define/public (jm_write_1 jp1)
+      (cond
+        [(and (JR.namedInstance? jp1 "File"))
+         ((lambda (_file)
+    (let ()
+      (let/ec jreturn
+        (raise (JR.newException "Exception" (JR.get-field f_NOT_IMPLEMENTED (JR.get-field f_commonStrings this))))))) jp1)]
+        [else
+         ((lambda (_file)
+    (let ()
+      (let/ec jreturn
+        (raise (JR.newException "Exception" (JR.get-field f_NOT_IMPLEMENTED (JR.get-field f_commonStrings this))))))) jp1)]))
+    (define/public (jm_delete_0)
+    (let ()
+      (let/ec jreturn
+        (ForcedLogUtil.jm_log_2 (JR.get-field f_NOT_IMPLEMENTED (JR.get-field f_commonStrings this)) "delete()"))))
+    (define/public (jm_getFieldName_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_fieldName this)))))
+    (define/public (jm_setFieldName_1 _name)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_fieldName this _name))))
+    (define/public (jm_isFormField_0)
+    (let ()
+      (let/ec jreturn
+        (if (JR.send (StringValidationUtil.jm_getInstance_0) jm_isEmpty_1 (JR.get-field f_fieldName this))
+            (begin
+            (jreturn #f))
+            (begin
+            (jreturn #t))))))
+    (define/public (jm_setFormField_1 _state)
+    (let ()
+      (let/ec jreturn (void))))
+    (define/public (jm_getOutputStream_0)
+    (let ()
+      (let/ec jreturn
+        (raise (JR.newException "IOException" (JR.get-field f_NOT_IMPLEMENTED (JR.get-field f_commonStrings this)))))))
+    (define/public (jm_getHeaders_0)
+    (let ()
+      (let/ec jreturn
+        (raise (JR.newException "RuntimeException" (JR.get-field f_NOT_IMPLEMENTED (JR.get-field f_commonStrings this)))))))
+    (define/public (jm_setHeaders_1 _fih)
+    (let ()
+      (let/ec jreturn
+        (raise (JR.newException "RuntimeException" (JR.get-field f_NOT_IMPLEMENTED (JR.get-field f_commonStrings this)))))))))
+(define (AbFileItem.jclassValue) AbFileItem%)
+(JR.registerType "AbFileItem" AbFileItem%)
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
-
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local AbFileItem = {}
-AbFileItem.__index = AbFileItem
-AbFileItem.className = "AbFileItem"
-
-function AbFileItem:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.commonStrings = CommonStrings.getInstance()
-    self.name = nil
-    self.fieldName = nil
-    self.byteArray = nil
-end
-
-
-function AbFileItem.new(name, fieldName, byteArray)
-    local self = setmetatable({}, AbFileItem)
-    self:_init_fields()
-        self.name = name
-        self.fieldName = fieldName
-        self.byteArray = byteArray
-    return self
-end
-
-
--- throws IOException
-function AbFileItem:getInputStream()
-        error(java_exception("IOException", self.commonStrings.NOT_IMPLEMENTED), 0)
-end
-
-
-function AbFileItem:getContentType()
-        return nil
-end
-
-
-function AbFileItem:getName()
-        return self.name
-end
-
-
-function AbFileItem:isInMemory()
-        return true
-end
-
-
-function AbFileItem:getSize()
-        return (self.byteArray.n or #self.byteArray)
-end
-
-
-function AbFileItem:get()
-        return self.byteArray
-end
-
-
--- throws UnsupportedEncodingException
-function AbFileItem:getString(encoding)
-        return string.char(table.unpack(self.byteArray, encoding))
-end
-
-
--- Java overloaded method: Lua keeps the last definition
-function AbFileItem:getString()
-        local try_ok, try_error = pcall(function()
-            return FileItemUtil.getInstance():getString(self.byteArray)
-        end)
-        if not try_ok then
-            local e = try_error
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().HTTPERROR) then
-                self.logUtil:put(self.commonStrings.EXCEPTION, self, "getString", e)
-            end
-            return StringUtil.getInstance().EMPTY_STRING
-        end
-end
-
-
--- throws Exception
-function AbFileItem:write(file)
-        error(java_exception("Exception", self.commonStrings.NOT_IMPLEMENTED), 0)
-end
-
-
--- throws Exception
--- Java overloaded method: Lua keeps the last definition
-function AbFileItem:write(file)
-        error(java_exception("Exception", self.commonStrings.NOT_IMPLEMENTED), 0)
-end
-
-
-function AbFileItem:delete()
-        ForcedLogUtil.log(self.commonStrings.NOT_IMPLEMENTED, "delete()")
-end
-
-
-function AbFileItem:getFieldName()
-        return self.fieldName
-end
+(define (AbFileItem.jinit_3 this _name _fieldName _byteArray)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    
+    
+    
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_name this _name)
+        (JR.set-field! f_fieldName this _fieldName)
+        (JR.set-field! f_byteArray this _byteArray))))
+(define (AbFileItem.jnew_3 _name _fieldName _byteArray)
+  (define this (new AbFileItem% [jclass "AbFileItem"]))
+  (AbFileItem.jinit_3 this _name _fieldName _byteArray)
+  this)
 
 
-function AbFileItem:setFieldName(name)
-        self.fieldName = name
-end
-
-
-function AbFileItem:isFormField()
-        if StringValidationUtil.getInstance():isEmpty(self.fieldName) then
-            return false
-        else
-            return true
-        end
-end
-
-
-function AbFileItem:setFormField(state)
-end
-
-
--- throws IOException
-function AbFileItem:getOutputStream()
-        error(java_exception("IOException", self.commonStrings.NOT_IMPLEMENTED), 0)
-end
-
-
-function AbFileItem:getHeaders()
-        error(java_exception("RuntimeException", self.commonStrings.NOT_IMPLEMENTED), 0)
-end
-
-
-function AbFileItem:setHeaders(fih)
-        error(java_exception("RuntimeException", self.commonStrings.NOT_IMPLEMENTED), 0)
-end
-
-return AbFileItem
 

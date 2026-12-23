@@ -23,9 +23,11 @@
 (define CostLayerInterfaceFactoryInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.layer.CostLayerInterfaceFactoryInterface")
     (define/public (jm_getCost_0)
       (raise (JR.newException "AbstractMethodError" "getCost")))))
 (define (CostLayerInterfaceFactoryInterface.jclassValue) CostLayerInterfaceFactoryInterface%)
+(JR.registerType "CostLayerInterfaceFactoryInterface" CostLayerInterfaceFactoryInterface%)
 
 (define (CostLayerInterfaceFactoryInterface.jinit_0 this)
   (void))

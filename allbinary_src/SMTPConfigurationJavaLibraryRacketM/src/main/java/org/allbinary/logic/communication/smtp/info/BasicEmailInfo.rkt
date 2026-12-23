@@ -1,110 +1,88 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.logic.communication.smtp.info
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.communication.smtp.info
 
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local EmailServerConfigurationInterface = require("org.allbinary.logic.communication.smtp.configuration.server.EmailServerConfigurationInterface")
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local CommonSeps = require("org.allbinary.string.CommonSeps")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
+(require racket/class racket/lazy-require
+  "../../../../../../allbinary_java.rkt")
+(lazy-require ["../../../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/logic/string/StringMaker.rkt" (StringMaker.jnew_0)])
+(lazy-require ["../../../../../../org/allbinary/string/CommonSeps.rkt" (CommonSeps.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.rkt" (LogConfigTypeFactory.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.rkt" (LogConfigTypes.jstatic_LOGGING)])
+(provide (all-defined-out))
 
--- Java library Throwable. tostring gives the message like Java getMessage.
-local function java_exception(className, message, cause)
-    if cause == nil and type(message) == "table" then
-        cause = message
-        message = tostring(message)
-    end
-    local exception = {className = className, message = message, cause = cause}
-    function exception:getMessage() return self.message end
-    function exception:getCause() return self.cause end
-    function exception:printStackTrace() print(debug.traceback(tostring(self))) end
-    return setmetatable(exception, {__tostring = function(self) if self.message ~= nil then return tostring(self.message) end return self.className end})
-end
+(define BasicEmailInfo%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.communication.smtp.info.BasicEmailInfo")
+    (field [f_logUtil JR.null])
+    (field [f_subject JR.null])
+    (field [f_textBody JR.null])
+    (field [f_emailServerConfigurationInterface JR.null])
+    (define/public (jm_getSubject_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_subject this)))))
+    (define/public (jm_getTextBody_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_textBody this)))))
+    (define/public (jm_getEmailServerConfigurationInterface_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_emailServerConfigurationInterface this)))))
+    (define/public (jm_setEmailServerConfigurationInterface_1 _emailServerConfigurationInterface)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_emailServerConfigurationInterface this _emailServerConfigurationInterface))))
+    (define/override (jm_toString_0)
+    (let ([_stringBuffer JR.null])
+      (let/ec jreturn
+        (set! _stringBuffer (StringMaker.jnew_0))
+        (JR.send _stringBuffer jm_append_1 (JR.send (JR.send this jm_getEmailServerConfigurationInterface_0) jm_toString_0))
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_NEW_LINE (CommonSeps.jm_getInstance_0)))
+        (JR.send _stringBuffer jm_append_1 "Subject: \n")
+        (JR.send _stringBuffer jm_append_1 (JR.send this jm_getSubject_0))
+        (JR.send _stringBuffer jm_append_1 "\nText Body: \n")
+        (JR.send _stringBuffer jm_append_1 (JR.send this jm_getTextBody_0))
+        (jreturn (JR.send _stringBuffer jm_toString_0)))))
+    (define/public (jm_init_0)
+    (let ()
+      (let/ec jreturn
+        (raise (JR.newException "RuntimeException")))))))
+(define (BasicEmailInfo.jclassValue) BasicEmailInfo%)
+(JR.registerType "BasicEmailInfo" BasicEmailInfo%)
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
-
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local BasicEmailInfo = {}
-BasicEmailInfo.__index = BasicEmailInfo
-BasicEmailInfo.className = "BasicEmailInfo"
-
-function BasicEmailInfo:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.subject = nil
-    self.textBody = nil
-    self.emailServerConfigurationInterface = nil
-end
-
-
-function BasicEmailInfo.new(subject, textBody)
-    local self = setmetatable({}, BasicEmailInfo)
-    self:_init_fields()
-        if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().EMAILLOGGING) then
-            local commonStrings = CommonStrings.getInstance()
-            self.logUtil:putF(commonStrings.START, self, commonStrings.CONSTRUCTOR)
-        end
-        self.subject = subject
-        self.textBody = textBody
-    return self
-end
-
-
-function BasicEmailInfo:getSubject()
-        return self.subject
-end
-
-
-function BasicEmailInfo:getTextBody()
-        return self.textBody
-end
-
-
-function BasicEmailInfo:getEmailServerConfigurationInterface()
-        return self.emailServerConfigurationInterface
-end
-
-
-function BasicEmailInfo:setEmailServerConfigurationInterface(emailServerConfigurationInterface)
-        self.emailServerConfigurationInterface = emailServerConfigurationInterface
-end
+(define (BasicEmailInfo.jinit_2 this _subject _textBody)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    
+    
+    
+    (let ([_commonStrings JR.null])
+      (let/ec jreturn
+        (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_EMAILLOGGING (LogConfigTypeFactory.jm_getInstance_0)))
+            (begin
+            (set! _commonStrings (CommonStrings.jm_getInstance_0))
+            (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.get-field f_START _commonStrings) this (JR.get-field f_CONSTRUCTOR _commonStrings))))
+        (JR.set-field! f_subject this _subject)
+        (JR.set-field! f_textBody this _textBody))))
+(define (BasicEmailInfo.jnew_2 _subject _textBody)
+  (define this (new BasicEmailInfo% [jclass "BasicEmailInfo"]))
+  (BasicEmailInfo.jinit_2 this _subject _textBody)
+  this)
 
 
-function BasicEmailInfo:toString()
-        local stringBuffer = StringMaker.new()
-        stringBuffer:append(tostring(self:getEmailServerConfigurationInterface()))
-        stringBuffer:append(CommonSeps.getInstance().NEW_LINE)
-        stringBuffer:append("Subject: \n")
-        stringBuffer:append(self:getSubject())
-        stringBuffer:append("\nText Body: \n")
-        stringBuffer:append(self:getTextBody())
-        return tostring(stringBuffer)
-end
-BasicEmailInfo.__tostring = function(self) return self:toString() end
-
-
--- throws Exception
-function BasicEmailInfo:init()
-        error(java_exception("RuntimeException"), 0)
-end
-
-return BasicEmailInfo
 

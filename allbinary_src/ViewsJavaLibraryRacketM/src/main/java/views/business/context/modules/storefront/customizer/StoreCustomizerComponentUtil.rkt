@@ -1,95 +1,93 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package views.business.context.modules.storefront.customizer
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package views.business.context.modules.storefront.customizer
 
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local StringUtil = require("org.allbinary.logic.string.StringUtil")
-local AbeClientInformationInterface = require("org.allbinary.logic.system.security.licensing.AbeClientInformationInterface")
-local TransformGeneratorUtil = require("org.allbinary.logic.visual.transform.generator.TransformGeneratorUtil")
-local TransformInfo = require("org.allbinary.logic.visual.transform.info.TransformInfo")
-local TransformInfoInterface = require("org.allbinary.logic.visual.transform.info.TransformInfoInterface")
+(require racket/class racket/lazy-require
+  "../../../../../../allbinary_java.rkt")
+(lazy-require ["../../../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/logic/string/StringUtil.rkt" (StringUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/logic/visual/transform/generator/TransformGeneratorUtil.rkt" (TransformGeneratorUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.rkt" (LogConfigTypeFactory.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.rkt" (LogConfigTypes.jstatic_LOGGING)])
+(lazy-require ["./CustomizerUtil.rkt" (CustomizerUtil.jm_getInstance_0)])
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define StoreCustomizerComponentUtil%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "views.business.context.modules.storefront.customizer.StoreCustomizerComponentUtil")
+    (field [f_logUtil JR.null])
+    (define/public (jm_generate_2 _abeClientInformation _transformInfoInterface)
+    (let ([_customizerUtil JR.null][_allCustomizedViews JR.null][_size JR.null][_nextTransformInfoInterface JR.null][_allViewsToBeModified JR.null][_index JR.null])
+      (let/ec jreturn
+        (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_VIEW (LogConfigTypeFactory.jm_getInstance_0)))
+            (begin
+            (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat "Generating Modified Views For: " (JR.send _transformInfoInterface jm_getName_0)) this "generateModifiedViews()")))
+        (set! _customizerUtil (CustomizerUtil.jm_getInstance_0))
+        (set! _allCustomizedViews (JR.send _customizerUtil jm_getTransformInfoObjectConfigGroupComponentNodes_1 _transformInfoInterface))
+        (set! _size (JR.send _allCustomizedViews jm_size_0))
+        (begin
+            (set! _index 0)
+            (let/ec jbreak (let jloop () (when (< _index _size)
+                (let/ec jcontinue
+            (set! _nextTransformInfoInterface (JR.send _allCustomizedViews jm_get_1 _index))
+            (set! _allViewsToBeModified (JR.send _customizerUtil jm_getTransformInfoObjectConfigComponentNodesToCustomize_2 _transformInfoInterface _nextTransformInfoInterface))
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_VIEW (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat "View or component that was modified by a Customizer: " (JR.send _nextTransformInfoInterface jm_getName_0)) this "generateModifiedViews()")))
+            (JR.send this jm_generate_3 _abeClientInformation _transformInfoInterface _allViewsToBeModified))
+                (set! _index (JR.i32 (+ _index 1))) (jloop)))))
+        (jreturn (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0))))))
+    (define/public (jm_generate_3 _abeClientInformation _transformInfoInterface _allViewsToBeModifiedVector)
+    (let ([_customizerUtil JR.null][_size JR.null][_nextTransformInfoInterface JR.null][_specifiedTransformInfoInterface JR.null][_index JR.null])
+      (let/ec jreturn
+        (set! _customizerUtil (CustomizerUtil.jm_getInstance_0))
+        (set! _size (JR.send _allViewsToBeModifiedVector jm_size_0))
+        (begin
+            (set! _index 0)
+            (let/ec jbreak (let jloop () (when (< _index _size)
+                (let/ec jcontinue
+            (set! _nextTransformInfoInterface (JR.send _allViewsToBeModifiedVector jm_get_1 _index))
+            (set! _specifiedTransformInfoInterface (JR.send _customizerUtil jm_getTransformInfoInterfaceToCustomize_2 _transformInfoInterface _nextTransformInfoInterface))
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_VIEW (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat "Retrieved: " (JR.send _specifiedTransformInfoInterface jm_getName_0)) this "generateModifiedViews()")))
+            (JR.send (TransformGeneratorUtil.jm_getInstance_0) jm_generate_3 _abeClientInformation _nextTransformInfoInterface _specifiedTransformInfoInterface))
+                (set! _index (JR.i32 (+ _index 1))) (jloop))))))))))
+(define (StoreCustomizerComponentUtil.jclassValue) StoreCustomizerComponentUtil%)
+(JR.registerType "StoreCustomizerComponentUtil" StoreCustomizerComponentUtil%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define StoreCustomizerComponentUtil.jcell_instance 'jnone)
+(define (StoreCustomizerComponentUtil.jstatic_instance)
+  (when (eq? StoreCustomizerComponentUtil.jcell_instance 'jnone) (set! StoreCustomizerComponentUtil.jcell_instance (StoreCustomizerComponentUtil.jnew_0)))
+  StoreCustomizerComponentUtil.jcell_instance)
+(define (StoreCustomizerComponentUtil.jsetstatic_instance value) (set! StoreCustomizerComponentUtil.jcell_instance value))
 
-local StoreCustomizerComponentUtil = {}
-StoreCustomizerComponentUtil.__index = StoreCustomizerComponentUtil
-StoreCustomizerComponentUtil.className = "StoreCustomizerComponentUtil"
+(define (StoreCustomizerComponentUtil.jinit_0 this)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (let ()
+      (let/ec jreturn (void))))
+(define (StoreCustomizerComponentUtil.jnew_0)
+  (define this (new StoreCustomizerComponentUtil% [jclass "StoreCustomizerComponentUtil"]))
+  (StoreCustomizerComponentUtil.jinit_0 this)
+  this)
 
-function StoreCustomizerComponentUtil:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-end
-
-
-function StoreCustomizerComponentUtil.getInstance()
-        return StoreCustomizerComponentUtil.instance
-end
-
-
-function StoreCustomizerComponentUtil.new()
-    local self = setmetatable({}, StoreCustomizerComponentUtil)
-    self:_init_fields()
-    return self
-end
+(define (StoreCustomizerComponentUtil.jm_getInstance_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (StoreCustomizerComponentUtil.jstatic_instance)))))
 
 
--- throws Exception
-function StoreCustomizerComponentUtil:generate(abeClientInformation, transformInfoInterface)
-        if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().VIEW) then
-            self.logUtil:putF("Generating Modified Views For: " .. transformInfoInterface:getName(), self, "generateModifiedViews()")
-        end
-        local customizerUtil = CustomizerUtil.getInstance()
-        local allCustomizedViews = customizerUtil:getTransformInfoObjectConfigGroupComponentNodes(transformInfoInterface)
-        local size = allCustomizedViews:size()
-        for index = 0, size - 1 do
-            local nextTransformInfoInterface = allCustomizedViews:get(index)
-            local allViewsToBeModified = customizerUtil:getTransformInfoObjectConfigComponentNodesToCustomize(transformInfoInterface, nextTransformInfoInterface)
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().VIEW) then
-                self.logUtil:putF("View or component that was modified by a Customizer: " .. nextTransformInfoInterface:getName(), self, "generateModifiedViews()")
-            end
-            self:generate(abeClientInformation, transformInfoInterface, allViewsToBeModified)
-        end
-        return StringUtil.getInstance().EMPTY_STRING
-end
-
-
--- throws Exception
--- Java overloaded method: Lua keeps the last definition
-function StoreCustomizerComponentUtil:generate(abeClientInformation, transformInfoInterface, allViewsToBeModifiedVector)
-        local customizerUtil = CustomizerUtil.getInstance()
-        local size = allViewsToBeModifiedVector:size()
-        for index = 0, size - 1 do
-            local nextTransformInfoInterface = allViewsToBeModifiedVector:get(index)
-            local specifiedTransformInfoInterface = customizerUtil:getTransformInfoInterfaceToCustomize(transformInfoInterface, nextTransformInfoInterface)
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().VIEW) then
-                self.logUtil:putF("Retrieved: " .. specifiedTransformInfoInterface:getName(), self, "generateModifiedViews()")
-            end
-            TransformGeneratorUtil.getInstance():generate(abeClientInformation, nextTransformInfoInterface, specifiedTransformInfoInterface)
-        end
-end
-
-StoreCustomizerComponentUtil.instance = StoreCustomizerComponentUtil.new()
-
-return StoreCustomizerComponentUtil
 

@@ -1,125 +1,100 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.osgi.service
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.osgi.service
 
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
-local BundleContext = require("org.osgi.framework.BundleContext")
-local ServiceReference = require("org.osgi.framework.ServiceReference")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local OSGIServiceInterface = require("org.allbinary.osgi.OSGIServiceInterface")
-local OSGIServiceVisitorInterface = require("org.allbinary.osgi.OSGIServiceVisitorInterface")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
+(require racket/class racket/lazy-require
+  "../../../../allbinary_java.rkt")
+(lazy-require ["../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
+(lazy-require ["./OSGIServiceUtil.rkt" (OSGIServiceUtil.jm_getInstance_0)])
+(provide (all-defined-out))
 
--- Java library Throwable. tostring gives the message like Java getMessage.
-local function java_exception(className, message, cause)
-    if cause == nil and type(message) == "table" then
-        cause = message
-        message = tostring(message)
-    end
-    local exception = {className = className, message = message, cause = cause}
-    function exception:getMessage() return self.message end
-    function exception:getCause() return self.cause end
-    function exception:printStackTrace() print(debug.traceback(tostring(self))) end
-    return setmetatable(exception, {__tostring = function(self) if self.message ~= nil then return tostring(self.message) end return self.className end})
-end
+(define InputAutomationServiceConsumer%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.osgi.service.InputAutomationServiceConsumer")
+    (field [f_logUtil JR.null])
+    (field [f_commonStrings JR.null])
+    (field [f_osgiServiceUtil JR.null])
+    (field [f_registryName JR.null])
+    (field [f_bundleContext JR.null])
+    (field [f_osgiServiceVisitorInterface JR.null])
+    (define/public (jm_process_0)
+    (let ([_vector JR.null][_size JR.null][_osgiServiceInterface JR.null][_index JR.null])
+      (let/ec jreturn
+        (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.get-field f_START (JR.get-field f_commonStrings this)) this (JR.get-field f_PROCESS (JR.get-field f_commonStrings this)))
+        (set! _vector (JR.send (JR.get-field f_osgiServiceUtil this) jm_getServicesObjectVector_2 (JR.send this jm_getBundleContext_0) (JR.send this jm_getServiceReferences_0)))
+        (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat (JR.concat "Processing " (JR.str (JR.send _vector jm_size_0))) " Services") this (JR.get-field f_PROCESS (JR.get-field f_commonStrings this)))
+        (set! _size (JR.send _vector jm_size_0))
+        (set! _osgiServiceInterface JR.null)
+        (begin
+            (set! _index 0)
+            (let/ec jbreak (let jloop () (when (< _index _size)
+                (let/ec jcontinue
+            (set! _osgiServiceInterface (JR.send _vector jm_get_1 _index))
+            (when (not (JR.send (JR.send this jm_getOsgiServiceVisitorInterface_0) jm_visit_1 _osgiServiceInterface))
+                (begin
+                (raise (JR.newException "Exception" (JR.concat "Unable to process service: " (JR.str _osgiServiceInterface)))))))
+                (set! _index (JR.i32 (+ _index 1))) (jloop))))))))
+    (define/public (jm_getServiceReferences_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.send (JR.send this jm_getBundleContext_0) jm_getServiceReferences_2 (JR.send this jm_getRegistryName_0) JR.null)))))
+    (define/public (jm_getBundleContext_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_bundleContext this)))))
+    (define/public (jm_setBundleContext_1 _aBundleContext)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_bundleContext this _aBundleContext))))
+    (define/public (jm_getRegistryName_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_registryName this)))))
+    (define/public (jm_setRegistryName_1 _registryName)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_registryName this _registryName))))
+    (define/public (jm_getOsgiServiceVisitorInterface_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_osgiServiceVisitorInterface this)))))
+    (define/public (jm_setOsgiServiceVisitorInterface_1 _osgiServiceVisitorInterface)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_osgiServiceVisitorInterface this _osgiServiceVisitorInterface))))))
+(define (InputAutomationServiceConsumer.jclassValue) InputAutomationServiceConsumer%)
+(JR.registerType "InputAutomationServiceConsumer" InputAutomationServiceConsumer%)
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
-
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local InputAutomationServiceConsumer = {}
-InputAutomationServiceConsumer.__index = InputAutomationServiceConsumer
-InputAutomationServiceConsumer.className = "InputAutomationServiceConsumer"
-
-function InputAutomationServiceConsumer:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.commonStrings = CommonStrings.getInstance()
-    self.osgiServiceUtil = OSGIServiceUtil.getInstance()
-    self.registryName = nil
-    self.bundleContext = nil
-    self.osgiServiceVisitorInterface = nil
-end
-
-
-function InputAutomationServiceConsumer.new(registryName, bundleContext, osgiServiceVisitorInterface)
-    local self = setmetatable({}, InputAutomationServiceConsumer)
-    self:_init_fields()
-        self:setRegistryName(registryName)
-        self:setBundleContext(bundleContext)
-        self:setOsgiServiceVisitorInterface(osgiServiceVisitorInterface)
-    return self
-end
-
-
--- throws Exception
-function InputAutomationServiceConsumer:process()
-        self.logUtil:putF(self.commonStrings.START, self, self.commonStrings.PROCESS)
-        local vector = self.osgiServiceUtil:getServicesObjectVector(self:getBundleContext(), self:getServiceReferences())
-        self.logUtil:putF("Processing " .. tostring(vector:size()) .. " Services", self, self.commonStrings.PROCESS)
-        local size = vector:size()
-        local osgiServiceInterface = nil
-        for index = 0, size - 1 do
-            osgiServiceInterface = vector:get(index)
-            if not self:getOsgiServiceVisitorInterface():visit(osgiServiceInterface) then
-                error(java_exception("Exception", "Unable to process service: " .. tostring(osgiServiceInterface)), 0)
-            end
-        end
-end
-
-
--- throws Exception
-function InputAutomationServiceConsumer:getServiceReferences()
-        return self:getBundleContext():getServiceReferences(self:getRegistryName(), nil)
-end
-
-
-function InputAutomationServiceConsumer:getBundleContext()
-        return self.bundleContext
-end
-
-
-function InputAutomationServiceConsumer:setBundleContext(aBundleContext)
-        self.bundleContext = aBundleContext
-end
+(define (InputAutomationServiceConsumer.jinit_3 this _registryName _bundleContext _osgiServiceVisitorInterface)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    (set-field! f_osgiServiceUtil this (OSGIServiceUtil.jm_getInstance_0))
+    
+    
+    
+    (let ()
+      (let/ec jreturn
+        (JR.send this jm_setRegistryName_1 _registryName)
+        (JR.send this jm_setBundleContext_1 _bundleContext)
+        (JR.send this jm_setOsgiServiceVisitorInterface_1 _osgiServiceVisitorInterface))))
+(define (InputAutomationServiceConsumer.jnew_3 _registryName _bundleContext _osgiServiceVisitorInterface)
+  (define this (new InputAutomationServiceConsumer% [jclass "InputAutomationServiceConsumer"]))
+  (InputAutomationServiceConsumer.jinit_3 this _registryName _bundleContext _osgiServiceVisitorInterface)
+  this)
 
 
-function InputAutomationServiceConsumer:getRegistryName()
-        return self.registryName
-end
-
-
-function InputAutomationServiceConsumer:setRegistryName(registryName)
-        self.registryName = registryName
-end
-
-
-function InputAutomationServiceConsumer:getOsgiServiceVisitorInterface()
-        return self.osgiServiceVisitorInterface
-end
-
-
-function InputAutomationServiceConsumer:setOsgiServiceVisitorInterface(osgiServiceVisitorInterface)
-        self.osgiServiceVisitorInterface = osgiServiceVisitorInterface
-end
-
-return InputAutomationServiceConsumer
 

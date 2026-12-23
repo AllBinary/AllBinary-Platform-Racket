@@ -1,81 +1,71 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.business.context.modules.storefront.statistics
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.business.context.modules.storefront.statistics
 
-local StoreFrontInterface = require("org.allbinary.business.context.modules.storefront.StoreFrontInterface")
-local StoreFrontAdvertisementsStatistics = require("org.allbinary.business.context.modules.storefront.statistics.advertisements.StoreFrontAdvertisementsStatistics")
-local StoreFrontAdvertisementsStatisticsInterface = require("org.allbinary.business.context.modules.storefront.statistics.advertisements.StoreFrontAdvertisementsStatisticsInterface")
-local StoreFrontInventoryStatistics = require("org.allbinary.business.context.modules.storefront.statistics.inventory.StoreFrontInventoryStatistics")
-local StoreFrontInventoryStatisticsInterface = require("org.allbinary.business.context.modules.storefront.statistics.inventory.StoreFrontInventoryStatisticsInterface")
-local StoreFrontOrdersHistoryStatistics = require("org.allbinary.business.context.modules.storefront.statistics.orders.history.StoreFrontOrdersHistoryStatistics")
-local StoreFrontOrdersHistoryStatisticsInterface = require("org.allbinary.business.context.modules.storefront.statistics.orders.history.StoreFrontOrdersHistoryStatisticsInterface")
-local StoreFrontUsersStatistics = require("org.allbinary.business.context.modules.storefront.statistics.users.StoreFrontUsersStatistics")
-local StoreFrontUsersStatisticsInterface = require("org.allbinary.business.context.modules.storefront.statistics.users.StoreFrontUsersStatisticsInterface")
-local StoreFrontStatisticsInterface = require("org.allbinary.business.context.modules.storefront.statistics.StoreFrontStatisticsInterface")
+(require racket/class racket/lazy-require
+  "../../../../../../../allbinary_java.rkt"
+  "./StoreFrontStatisticsInterface.rkt")
+(lazy-require ["../../../../../../../org/allbinary/business/context/modules/storefront/statistics/advertisements/StoreFrontAdvertisementsStatistics.rkt" (StoreFrontAdvertisementsStatistics.jnew_1)])
+(lazy-require ["../../../../../../../org/allbinary/business/context/modules/storefront/statistics/inventory/StoreFrontInventoryStatistics.rkt" (StoreFrontInventoryStatistics.jnew_1)])
+(lazy-require ["../../../../../../../org/allbinary/business/context/modules/storefront/statistics/orders/history/StoreFrontOrdersHistoryStatistics.rkt" (StoreFrontOrdersHistoryStatistics.jnew_1)])
+(lazy-require ["../../../../../../../org/allbinary/business/context/modules/storefront/statistics/users/StoreFrontUsersStatistics.rkt" (StoreFrontUsersStatistics.jnew_1)])
+(provide (all-defined-out))
+(provide (all-from-out "./StoreFrontStatisticsInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define RealTimeStoreFrontStatistics%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.business.context.modules.storefront.statistics.RealTimeStoreFrontStatistics")
+    (field [f_storeFrontAdvertisementsStatisticsInterface JR.null])
+    (field [f_storeFrontUsersStatisticsInterface JR.null])
+    (field [f_storeFrontInventoryStatisticsInterface JR.null])
+    (field [f_storeFrontOrderHistoryStatisticsInterface JR.null])
+    (define/public (jm_getAdvertisements_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_storeFrontAdvertisementsStatisticsInterface this)))))
+    (define/public (jm_getUsers_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_storeFrontUsersStatisticsInterface this)))))
+    (define/public (jm_getInventory_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_storeFrontInventoryStatisticsInterface this)))))
+    (define/public (jm_getOrders_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_storeFrontOrderHistoryStatisticsInterface this)))))))
+(define (RealTimeStoreFrontStatistics.jclassValue) RealTimeStoreFrontStatistics%)
+(JR.registerType "RealTimeStoreFrontStatistics" RealTimeStoreFrontStatistics%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local RealTimeStoreFrontStatistics = {}
-RealTimeStoreFrontStatistics.__index = RealTimeStoreFrontStatistics
-RealTimeStoreFrontStatistics.className = "RealTimeStoreFrontStatistics"
-
-function RealTimeStoreFrontStatistics:_init_fields()
-    self.storeFrontAdvertisementsStatisticsInterface = nil
-    self.storeFrontUsersStatisticsInterface = nil
-    self.storeFrontInventoryStatisticsInterface = nil
-    self.storeFrontOrderHistoryStatisticsInterface = nil
-end
-
-
-function RealTimeStoreFrontStatistics.new(storeFrontInterface)
-    local self = setmetatable({}, RealTimeStoreFrontStatistics)
-    self:_init_fields()
-        self.storeFrontAdvertisementsStatisticsInterface = StoreFrontAdvertisementsStatistics.new(storeFrontInterface)
-        self.storeFrontUsersStatisticsInterface = StoreFrontUsersStatistics.new(storeFrontInterface)
-        self.storeFrontInventoryStatisticsInterface = StoreFrontInventoryStatistics.new(storeFrontInterface)
-        self.storeFrontOrderHistoryStatisticsInterface = StoreFrontOrdersHistoryStatistics.new(storeFrontInterface)
-    return self
-end
-
-
-function RealTimeStoreFrontStatistics:getAdvertisements()
-        return self.storeFrontAdvertisementsStatisticsInterface
-end
-
-
-function RealTimeStoreFrontStatistics:getUsers()
-        return self.storeFrontUsersStatisticsInterface
-end
-
-
-function RealTimeStoreFrontStatistics:getInventory()
-        return self.storeFrontInventoryStatisticsInterface
-end
+(define (RealTimeStoreFrontStatistics.jinit_1 this _storeFrontInterface)
+    
+    
+    
+    
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_storeFrontAdvertisementsStatisticsInterface this (StoreFrontAdvertisementsStatistics.jnew_1 _storeFrontInterface))
+        (JR.set-field! f_storeFrontUsersStatisticsInterface this (StoreFrontUsersStatistics.jnew_1 _storeFrontInterface))
+        (JR.set-field! f_storeFrontInventoryStatisticsInterface this (StoreFrontInventoryStatistics.jnew_1 _storeFrontInterface))
+        (JR.set-field! f_storeFrontOrderHistoryStatisticsInterface this (StoreFrontOrdersHistoryStatistics.jnew_1 _storeFrontInterface)))))
+(define (RealTimeStoreFrontStatistics.jnew_1 _storeFrontInterface)
+  (define this (new RealTimeStoreFrontStatistics% [jclass "RealTimeStoreFrontStatistics"]))
+  (RealTimeStoreFrontStatistics.jinit_1 this _storeFrontInterface)
+  this)
 
 
-function RealTimeStoreFrontStatistics:getOrders()
-        return self.storeFrontOrderHistoryStatisticsInterface
-end
-
-return RealTimeStoreFrontStatistics
 

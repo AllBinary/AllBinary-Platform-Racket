@@ -1,99 +1,74 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.input.automation
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.input.automation
 
--- local awt = require("java.awt")
--- local HelpSet = require("javax.help.HelpSet")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
+(require racket/class racket/lazy-require
+  "../../../../allbinary_java.rkt"
+  "../../../../java/awt/Point.rkt"
+  "../../../../java/awt/Rectangle.rkt"
+  "../../../../java/lang/Integer.rkt")
+(lazy-require ["../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["./PointHelper.rkt" (PointHelper.jm_getCenterPoint_1)])
+(provide (all-defined-out))
 
--- Java library Throwable. tostring gives the message like Java getMessage.
-local function java_exception(className, message, cause)
-    if cause == nil and type(message) == "table" then
-        cause = message
-        message = tostring(message)
-    end
-    local exception = {className = className, message = message, cause = cause}
-    function exception:getMessage() return self.message end
-    function exception:getCause() return self.cause end
-    function exception:printStackTrace() print(debug.traceback(tostring(self))) end
-    return setmetatable(exception, {__tostring = function(self) if self.message ~= nil then return tostring(self.message) end return self.className end})
-end
+(define AbstractInputRobot%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.input.automation.AbstractInputRobot")
+    (field [f_logUtil JR.null])
+    (field [f_helpSet JR.null])
+    (define/public (jm_getHelpSet_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_helpSet this)))))
+    (define/public (jm_mouseMove_1 _point)
+    (let ()
+      (let/ec jreturn
+        (JR.send this jm_mouseMove_2 (JR.get-field f_x _point) (JR.get-field f_y _point))
+        (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat (JR.concat (JR.concat "Moved Mouse To: x: " (JR.str (JR.get-field f_x _point))) " y: ") (JR.str (JR.get-field f_y _point))) this "moveMouse"))))
+    (define/public (jm_mouseMoveToTarget_3 _rectangle _x _y)
+    (let ([_point JR.null])
+      (let/ec jreturn
+        (set! _point (PointHelper.jm_getCenterPoint_1 _rectangle))
+        (JR.send this jm_mouseMove_2 (JR.i32 (+ (JR.get-field f_x _point) _x)) (JR.i32 (+ (JR.get-field f_y _point) _y)))
+        (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat (JR.concat (JR.concat (JR.concat (JR.concat "Moved Mouse To: x: " (JR.str (JR.get-field f_x _point))) " y: ") (JR.str (JR.get-field f_y _point))) " in the middle of: ") (JR.str _rectangle)) this "moveMouseToTarget"))))
+    (define/public (jm_mouseMoveToTarget_1 _rectangle)
+    (let ()
+      (let/ec jreturn
+        (JR.send this jm_mouseMoveToTarget_3 _rectangle 0 0))))
+    (define/public (jm_mouseMove_2 _x _y)
+    (let ()
+      (let/ec jreturn
+        (raise (JR.newException "RuntimeException")))))
+    (define/public (jm_setHelpSet_1 _helpSet)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_helpSet this _helpSet))))))
+(define (AbstractInputRobot.jclassValue) AbstractInputRobot%)
+(JR.registerType "AbstractInputRobot" AbstractInputRobot%)
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
-
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local AbstractInputRobot = {}
-AbstractInputRobot.__index = AbstractInputRobot
-AbstractInputRobot.className = "AbstractInputRobot"
-
-function AbstractInputRobot:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.helpSet = nil
-end
-
-
-function AbstractInputRobot.new(helpSet)
-    local self = setmetatable({}, AbstractInputRobot)
-    self:_init_fields()
-        self:setHelpSet(helpSet)
-    return self
-end
-
-
-function AbstractInputRobot:getHelpSet()
-        return self.helpSet
-end
-
-
-function AbstractInputRobot:mouseMove(point)
-        self:mouseMove(point.x, point.y)
-        self.logUtil:putF("Moved Mouse To: x: " .. tostring(point.x) .. " y: " .. tostring(point.y), self, "moveMouse")
-end
-
-
--- throws Exception
-function AbstractInputRobot:mouseMoveToTarget(rectangle, x, y)
-        local point = PointHelper.getCenterPoint(rectangle)
-        self:mouseMove(point.x + x, point.y + y)
-        self.logUtil:putF("Moved Mouse To: x: " .. tostring(point.x) .. " y: " .. tostring(point.y) .. " in the middle of: " .. tostring(rectangle), self, "moveMouseToTarget")
-end
+(define (AbstractInputRobot.jinit_1 this _helpSet)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    
+    (let ()
+      (let/ec jreturn
+        (JR.send this jm_setHelpSet_1 _helpSet))))
+(define (AbstractInputRobot.jnew_1 _helpSet)
+  (define this (new AbstractInputRobot% [jclass "AbstractInputRobot"]))
+  (AbstractInputRobot.jinit_1 this _helpSet)
+  this)
 
 
--- throws Exception
--- Java overloaded method: Lua keeps the last definition
-function AbstractInputRobot:mouseMoveToTarget(rectangle)
-        self:mouseMoveToTarget(rectangle, 0, 0)
-end
-
-
--- Java overloaded method: Lua keeps the last definition
-function AbstractInputRobot:mouseMove(x, y)
-        error(java_exception("RuntimeException"), 0)
-end
-
-
-function AbstractInputRobot:setHelpSet(helpSet)
-        self.helpSet = helpSet
-end
-
-return AbstractInputRobot
 

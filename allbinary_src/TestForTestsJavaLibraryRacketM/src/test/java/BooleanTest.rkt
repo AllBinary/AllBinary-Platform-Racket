@@ -1,28 +1,23 @@
--- Generated Code Do Not Modify
+#lang racket/base
+;; Generated Code Do Not Modify
 
-local Assertions = require("org.junit.jupiter.api.Assertions")
-local DisplayName = require("org.junit.jupiter.api.DisplayName")
-local Test = require("org.junit.jupiter.api.Test")
+(require racket/class racket/lazy-require
+  "./allbinary_java.rkt")
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define BooleanTest%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "BooleanTest")))
+(define (BooleanTest.jclassValue) BooleanTest%)
+(JR.registerType "BooleanTest" BooleanTest%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define (BooleanTest.jinit_0 this)
+  (void))
+(define (BooleanTest.jnew_0)
+  (define this (new BooleanTest% [jclass "BooleanTest"]))
+  (BooleanTest.jinit_0 this)
+  this)
 
-local BooleanTest = {}
-BooleanTest.__index = BooleanTest
-BooleanTest.className = "BooleanTest"
 
-function BooleanTest.new()
-    local self = setmetatable({}, BooleanTest)
-    return self
-end
-
-return BooleanTest
 

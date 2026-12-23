@@ -1,66 +1,49 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.data.tables.context.module.storefronts
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.data.tables.context.module.storefronts
 
--- local HashMap = require("java.util.HashMap")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
-local StoreFrontInterface = require("org.allbinary.business.context.modules.storefront.StoreFrontInterface")
-local BasicDataTableInterface = require("org.allbinary.data.tables.BasicDataTableInterface")
+(require racket/class racket/lazy-require
+  "../../../../../../../allbinary_java.rkt"
+  "../../../../../../../java/util/HashMap.rkt"
+  "../../../../../../../org/allbinary/data/tables/BasicDataTableInterface.rkt")
+(provide (all-defined-out))
+(provide (all-from-out "../../../../../../../org/allbinary/data/tables/BasicDataTableInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define StoreFrontsEntityInterface%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.data.tables.context.module.storefronts.StoreFrontsEntityInterface")
+    (define/public (jm_getStoreFrontInterface_1 _name)
+      (raise (JR.newException "AbstractMethodError" "getStoreFrontInterface")))
+    (define/public (jm_getStoreFrontNames_0)
+      (raise (JR.newException "AbstractMethodError" "getStoreFrontNames")))
+    (define/public (jm_delete_1 _value)
+      (raise (JR.newException "AbstractMethodError" "delete")))
+    (define/public (jm_insert_1 _values)
+      (raise (JR.newException "AbstractMethodError" "insert")))
+    (define/public (jm_update_1 _updatedValues)
+      (raise (JR.newException "AbstractMethodError" "update")))))
+(define (StoreFrontsEntityInterface.jclassValue) StoreFrontsEntityInterface%)
+(JR.registerType "StoreFrontsEntityInterface" StoreFrontsEntityInterface%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
--- Java interface
-local StoreFrontsEntityInterface = {}
-StoreFrontsEntityInterface.__index = StoreFrontsEntityInterface
-StoreFrontsEntityInterface.className = "StoreFrontsEntityInterface"
-setmetatable(StoreFrontsEntityInterface, {__index = BasicDataTableInterface})
-
-
--- throws Exception
-function StoreFrontsEntityInterface:getStoreFrontInterface(name)
-    error("abstract method getStoreFrontInterface")
-end
-
-
-function StoreFrontsEntityInterface:getStoreFrontNames()
-    error("abstract method getStoreFrontNames")
-end
+(define (StoreFrontsEntityInterface.jinit_0 this)
+  (void))
+(define (StoreFrontsEntityInterface.jnew_0)
+  (define this (new StoreFrontsEntityInterface% [jclass "StoreFrontsEntityInterface"]))
+  (StoreFrontsEntityInterface.jinit_0 this)
+  this)
 
 
-function StoreFrontsEntityInterface:delete(value)
-    error("abstract method delete")
-end
-
-
-function StoreFrontsEntityInterface:insert(values)
-    error("abstract method insert")
-end
-
-
-function StoreFrontsEntityInterface:update(updatedValues)
-    error("abstract method update")
-end
-
-return StoreFrontsEntityInterface
 

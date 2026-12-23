@@ -1,58 +1,55 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.media.image.search
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.media.image.search
 
-local AllBinaryEventObject = require("org.allbinary.logic.util.event.AllBinaryEventObject")
+(require racket/class racket/lazy-require
+  "../../../../../allbinary_java.rkt"
+  "../../../../../org/allbinary/logic/util/event/AllBinaryEventObject.rkt")
+(provide (all-defined-out))
+(provide (all-from-out "../../../../../org/allbinary/logic/util/event/AllBinaryEventObject.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define ImageComparisonSearchResultsEvent%
+  (class AllBinaryEventObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.image.search.ImageComparisonSearchResultsEvent")
+    (field [f_imageComparisonSearch JR.null])
+    (define/public (jm_getImageComparisonSearch_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_imageComparisonSearch this)))))
+    (define/public (jm_setImageComparisonSearch_1 _imageComparisonSearch)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_imageComparisonSearch this _imageComparisonSearch))))))
+(define (ImageComparisonSearchResultsEvent.jclassValue) ImageComparisonSearchResultsEvent%)
+(JR.registerType "ImageComparisonSearchResultsEvent" ImageComparisonSearchResultsEvent%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! ImageComparisonSearchResultsEvent% AllBinaryEventObject% #f)
 
-local ImageComparisonSearchResultsEvent = {}
-ImageComparisonSearchResultsEvent.__index = ImageComparisonSearchResultsEvent
-ImageComparisonSearchResultsEvent.className = "ImageComparisonSearchResultsEvent"
-setmetatable(ImageComparisonSearchResultsEvent, {__index = AllBinaryEventObject})
-
-function ImageComparisonSearchResultsEvent:_init_fields()
-    self.imageComparisonSearch = nil
-end
-
-
-function ImageComparisonSearchResultsEvent.new(anyType, imageComparisonSearch)
-    local self = setmetatable(AllBinaryEventObject.new(anyType), ImageComparisonSearchResultsEvent)
-    self:_init_fields()
-        -- super(...) made self above
-        self:setImageComparisonSearch(imageComparisonSearch)
-    return self
-end
-
-
-function ImageComparisonSearchResultsEvent:getImageComparisonSearch()
-        return self.imageComparisonSearch
-end
+(define (ImageComparisonSearchResultsEvent.jinit_2 this _anyType _imageComparisonSearch)
+  (AllBinaryEventObject.jinit_1 this _anyType)
+    
+    (let ()
+      (let/ec jreturn
+        (void)
+        (JR.send this jm_setImageComparisonSearch_1 _imageComparisonSearch))))
+(define (ImageComparisonSearchResultsEvent.jnew_2 _anyType _imageComparisonSearch)
+  (JR.clinitChain AllBinaryEventObject%)
+  (define this (new ImageComparisonSearchResultsEvent% [jclass "ImageComparisonSearchResultsEvent"]))
+  (ImageComparisonSearchResultsEvent.jinit_2 this _anyType _imageComparisonSearch)
+  this)
 
 
-function ImageComparisonSearchResultsEvent:setImageComparisonSearch(imageComparisonSearch)
-        self.imageComparisonSearch = imageComparisonSearch
-end
-
-return ImageComparisonSearchResultsEvent
 

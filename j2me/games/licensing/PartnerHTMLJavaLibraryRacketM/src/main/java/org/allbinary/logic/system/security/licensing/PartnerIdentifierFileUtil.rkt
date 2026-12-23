@@ -1,70 +1,65 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.logic.system.security.licensing
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.system.security.licensing
 
-local ResourceUtil = require("org.allbinary.data.resource.ResourceUtil")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local StringUtil = require("org.allbinary.logic.string.StringUtil")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
+(require racket/class racket/lazy-require
+  "../../../../../../allbinary_java.rkt")
+(lazy-require ["../../../../../../org/allbinary/data/resource/ResourceUtil.rkt" (ResourceUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/logic/string/StringUtil.rkt" (StringUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define PartnerIdentifierFileUtil%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.system.security.licensing.PartnerIdentifierFileUtil")
+    (field [f_logUtil JR.null])
+    (field [f_FILE_NAME JR.null])
+    (define/public (jm_get_0)
+    (let ([_resourceUtil JR.null][_partnerString JR.null][_commonStrings JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (set! _commonStrings (CommonStrings.jm_getInstance_0))
+            (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION _commonStrings) this (JR.get-field f_GET _commonStrings) _e)
+            (jreturn (JR.get-field f_NULL_STRING (StringUtil.jm_getInstance_0)))))])
+            (set! _resourceUtil (ResourceUtil.jm_getInstance_0))
+            (set! _partnerString (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
+            (jreturn _partnerString)))))))
+(define (PartnerIdentifierFileUtil.jclassValue) PartnerIdentifierFileUtil%)
+(JR.registerType "PartnerIdentifierFileUtil" PartnerIdentifierFileUtil%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define PartnerIdentifierFileUtil.jcell_instance 'jnone)
+(define (PartnerIdentifierFileUtil.jstatic_instance)
+  (when (eq? PartnerIdentifierFileUtil.jcell_instance 'jnone) (set! PartnerIdentifierFileUtil.jcell_instance (PartnerIdentifierFileUtil.jnew_0)))
+  PartnerIdentifierFileUtil.jcell_instance)
+(define (PartnerIdentifierFileUtil.jsetstatic_instance value) (set! PartnerIdentifierFileUtil.jcell_instance value))
 
-local PartnerIdentifierFileUtil = {}
-PartnerIdentifierFileUtil.__index = PartnerIdentifierFileUtil
-PartnerIdentifierFileUtil.className = "PartnerIdentifierFileUtil"
+(define (PartnerIdentifierFileUtil.jinit_0 this)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_FILE_NAME this "partner.txt")
+  (void))
+(define (PartnerIdentifierFileUtil.jnew_0)
+  (define this (new PartnerIdentifierFileUtil% [jclass "PartnerIdentifierFileUtil"]))
+  (PartnerIdentifierFileUtil.jinit_0 this)
+  this)
 
-function PartnerIdentifierFileUtil:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.FILE_NAME = "partner.txt"
-end
-
-function PartnerIdentifierFileUtil.new()
-    local self = setmetatable({}, PartnerIdentifierFileUtil)
-    self:_init_fields()
-    return self
-end
-
-
-function PartnerIdentifierFileUtil.getInstance()
-        return PartnerIdentifierFileUtil.instance
-end
+(define (PartnerIdentifierFileUtil.jm_getInstance_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (PartnerIdentifierFileUtil.jstatic_instance)))))
 
 
-function PartnerIdentifierFileUtil:get()
-        local try_ok, try_error = pcall(function()
-            local resourceUtil = ResourceUtil.getInstance()
-            local partnerString = StringUtil.getInstance().EMPTY_STRING
-            return partnerString
-        end)
-        if not try_ok then
-            local e = try_error
-            local commonStrings = CommonStrings.getInstance()
-            self.logUtil:put(commonStrings.EXCEPTION, self, commonStrings.GET, e)
-            return StringUtil.getInstance().NULL_STRING
-        end
-end
-
-PartnerIdentifierFileUtil.instance = PartnerIdentifierFileUtil.new()
-
-return PartnerIdentifierFileUtil
 

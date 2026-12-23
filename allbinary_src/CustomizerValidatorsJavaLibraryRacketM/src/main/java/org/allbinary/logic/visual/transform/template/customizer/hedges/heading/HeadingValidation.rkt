@@ -1,180 +1,170 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.logic.visual.transform.template.customizer.hedges.heading
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.visual.transform.template.customizer.hedges.heading
 
--- local HashMap = require("java.util.HashMap")
-local DomNodeInterface = require("org.allbinary.data.tree.dom.DomNodeInterface")
-local DomSearchHelper = require("org.allbinary.data.tree.dom.DomSearchHelper")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local Validation = require("org.allbinary.logic.control.validate.Validation")
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local LogoData = require("org.allbinary.logic.visual.transform.template.customizer.widgets.logo.LogoData")
-local LogoValidation = require("org.allbinary.logic.visual.transform.template.customizer.widgets.logo.LogoValidation")
-local TitleData = require("org.allbinary.logic.visual.transform.template.customizer.widgets.title.TitleData")
-local TitleValidation = require("org.allbinary.logic.visual.transform.template.customizer.widgets.title.TitleValidation")
-local Document = require("org.w3c.dom.Document")
-local Node = require("org.w3c.dom.Node")
-local NodeList = require("org.w3c.dom.NodeList")
+(require racket/class racket/lazy-require
+  "../../../../../../../../../allbinary_java.rkt"
+  "../../../../../../../../../java/util/HashMap.rkt"
+  "../../../../../../../../../org/allbinary/data/tree/dom/DomNodeInterface.rkt"
+  "../../../../../../../../../org/allbinary/logic/control/validate/Validation.rkt"
+  "../../../../../../../../../java/lang/Boolean.rkt")
+(lazy-require ["../../../../../../../../../org/allbinary/data/tree/dom/DomSearchHelper.rkt" (DomSearchHelper.jm_getNode_2)])
+(lazy-require ["../../../../../../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../../org/allbinary/logic/string/StringMaker.rkt" (StringMaker.jnew_0)])
+(lazy-require ["../../../../../../../../../org/allbinary/logic/visual/transform/template/customizer/widgets/logo/LogoData.rkt" (LogoData.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../../org/allbinary/logic/visual/transform/template/customizer/widgets/logo/LogoValidation.rkt" (LogoValidation.jnew_0 LogoValidation.jnew_1)])
+(lazy-require ["../../../../../../../../../org/allbinary/logic/visual/transform/template/customizer/widgets/title/TitleData.rkt" (TitleData.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../../org/allbinary/logic/visual/transform/template/customizer/widgets/title/TitleValidation.rkt" (TitleValidation.jnew_0 TitleValidation.jnew_1)])
+(lazy-require ["../../../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.rkt" (LogConfigTypeFactory.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.rkt" (LogConfigTypes.jstatic_LOGGING)])
+(lazy-require ["./HeadingData.rkt" (HeadingData.jstatic_NAME)])
+(provide (all-defined-out))
+(provide (all-from-out "../../../../../../../../../org/allbinary/logic/control/validate/Validation.rkt"))
+(provide (all-from-out "../../../../../../../../../org/allbinary/data/tree/dom/DomNodeInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define HeadingValidation%
+  (class Validation%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.visual.transform.template.customizer.hedges.heading.HeadingValidation")
+    (field [f_logUtil JR.null])
+    (field [f_title JR.null])
+    (field [f_logo JR.null])
+    (define/public (jm_getFormData_1 _hashMap)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_title this (TitleValidation.jnew_1 _hashMap))
+        (JR.set-field! f_logo this (LogoValidation.jnew_1 _hashMap)))))
+    (define/override (jm_isValid_0)
+    (let ([_valid JR.null][_titleValid JR.null][_logoValid JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLTAGSERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 "Failed to validate form" this (JR.get-field f_IS_VALID (JR.get-field f_commonStrings this)) _e)))
+            (jreturn #f)))])
+            (set! _valid #t)
+            (set! _titleValid #t)
+            (set! _logoValid #t)
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_VIEW (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.get-field f_START (JR.get-field f_commonStrings this)) this (JR.get-field f_IS_VALID (JR.get-field f_commonStrings this)))))
+            (when (not (JR.valueCall (JR.send (JR.get-field f_title this) jm_isValid_0) 'jm_booleanValue_0))
+                (begin
+                (set! _titleValid #f)))
+            (if (not (JR.valueCall (JR.send (JR.get-field f_logo this) jm_isValid_0) 'jm_booleanValue_0))
+                (begin
+                (set! _logoValid #f))
+                (begin
+                (JR.send (JR.get-field f_logo this) jm_processLogoFile_0)))
+            (when (and (not _titleValid) (not _logoValid))
+                (begin
+                (set! _valid #f)))
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_VIEW (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat "HeadingValidation: " (JR.str _valid)) this (JR.get-field f_IS_VALID (JR.get-field f_commonStrings this)))))
+            (jreturn _valid)))))
+    (define/override (jm_validationInfo_0)
+    (let ([_valid JR.null][_titleValid JR.null][_logoValid JR.null][_stringBuffer JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLTAGSERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 "Failed to generate validation error info" this "validationInfo()" _e)))
+            (jreturn "Error Validating Form")))])
+            (set! _valid #t)
+            (set! _titleValid #t)
+            (set! _logoValid #t)
+            (set! _stringBuffer (StringMaker.jnew_0))
+            (when (not (JR.valueCall (JR.send (JR.get-field f_title this) jm_isValid_0) 'jm_booleanValue_0))
+                (begin
+                (set! _titleValid #f)))
+            (when (not (JR.valueCall (JR.send (JR.get-field f_logo this) jm_isValid_0) 'jm_booleanValue_0))
+                (begin
+                (set! _logoValid #f)))
+            (when (and (not _titleValid) (not _logoValid))
+                (begin
+                (set! _valid #f)))
+            (when (not _valid)
+                (begin
+                (JR.send _stringBuffer jm_append_1 "Include a title and/or logo for the header.")))
+            (jreturn (JR.send _stringBuffer jm_toString_0))))))
+    (define/override (jm_toValidationInfoDoc_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn JR.null))))
+    (define/override (jm_toValidationInfoNode_1 _document)
+    (let ()
+      (let/ec jreturn
+        (jreturn JR.null))))
+    (define/public (jm_toXmlNode_1 _document)
+    (let ([_node JR.null])
+      (let/ec jreturn
+        (set! _node (JR.send _document jm_createElement_1 (HeadingData.jstatic_NAME)))
+        (JR.send _node jm_appendChild_1 (JR.send (JR.get-field f_logo this) jm_toXmlNode_1 _document))
+        (JR.send _node jm_appendChild_1 (JR.send (JR.get-field f_title this) jm_toXmlNode_1 _document))
+        (jreturn _node))))))
+(define (HeadingValidation.jclassValue) HeadingValidation%)
+(JR.registerType "HeadingValidation" HeadingValidation%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! HeadingValidation% Validation% #f)
 
-local HeadingValidation = {}
-HeadingValidation.__index = HeadingValidation
-HeadingValidation.className = "HeadingValidation"
-setmetatable(HeadingValidation, {__index = Validation})
+(define (HeadingValidation.jinit_0 this)
+  (Validation.jinit_0 this)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    
+    
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_title this (TitleValidation.jnew_0))
+        (JR.set-field! f_logo this (LogoValidation.jnew_0)))))
+(define (HeadingValidation.jnew_0)
+  (JR.clinitChain Validation%)
+  (define this (new HeadingValidation% [jclass "HeadingValidation"]))
+  (HeadingValidation.jinit_0 this)
+  this)
 
-function HeadingValidation:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.title = nil
-    self.logo = nil
-end
+(define (HeadingValidation.jinit_1 this jp1)
+      (cond
+        [(and (JR.namedInstance? jp1 "Document"))
+         ((lambda (_document)
+  (Validation.jinit_0 this)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    
+    
+    (let ([_headingNodeList JR.null][_titleNode JR.null][_logoNode JR.null])
+      (let/ec jreturn
+        (set! _headingNodeList (JR.send _document jm_getElementsByTagName_1 (HeadingData.jstatic_NAME)))
+        (set! _titleNode (DomSearchHelper.jm_getNode_2 (JR.get-field f_NAME (TitleData.jm_getInstance_0)) (JR.send (JR.send _headingNodeList jm_item_1 0) jm_getChildNodes_0)))
+        (set! _logoNode (DomSearchHelper.jm_getNode_2 (JR.get-field f_NAME (LogoData.jm_getInstance_0)) (JR.send (JR.send _headingNodeList jm_item_1 0) jm_getChildNodes_0)))
+        (JR.set-field! f_title this (TitleValidation.jnew_1 _titleNode))
+        (JR.set-field! f_logo this (LogoValidation.jnew_1 _logoNode))))) jp1)]
+        [else
+         ((lambda (_hashMap)
+  (Validation.jinit_0 this)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    
+    
+    (let ()
+      (let/ec jreturn
+        (JR.send this jm_getFormData_1 _hashMap)))) jp1)]))
 
-function HeadingValidation.new(...)
-    local count = select("#", ...)
-    if count == 0 then return HeadingValidation._new0(...)
-    elseif count == 1 then return HeadingValidation._new1(...)
-    elseif count == 1 then return HeadingValidation._new1(...)
-    end
-end
-
-
-function HeadingValidation._new0()
-    local self = setmetatable(Validation.new(), HeadingValidation)
-    self:_init_fields()
-        self.title = TitleValidation.new()
-        self.logo = LogoValidation.new()
-    return self
-end
-
-
-function HeadingValidation._new1(document)
-    local self = setmetatable(Validation.new(), HeadingValidation)
-    self:_init_fields()
-        local headingNodeList = document:getElementsByTagName(HeadingData.NAME)
-        local titleNode = DomSearchHelper.getNode(TitleData.getInstance().NAME, headingNodeList:item(0):getChildNodes())
-        local logoNode = DomSearchHelper.getNode(LogoData.getInstance().NAME, headingNodeList:item(0):getChildNodes())
-        self.title = TitleValidation.new(titleNode)
-        self.logo = LogoValidation.new(logoNode)
-    return self
-end
-
-
-function HeadingValidation._new1(hashMap)
-    local self = setmetatable(Validation.new(), HeadingValidation)
-    self:_init_fields()
-        self:getFormData(hashMap)
-    return self
-end
-
-
--- throws Exception
-function HeadingValidation:getFormData(hashMap)
-        self.title = TitleValidation.new(hashMap)
-        self.logo = LogoValidation.new(hashMap)
-end
-
-
-function HeadingValidation:isValid()
-        local try_ok, try_error = pcall(function()
-            local valid = true
-            local titleValid = true
-            local logoValid = true
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().VIEW) then
-                self.logUtil:putF(self.commonStrings.START, self, self.commonStrings.IS_VALID)
-            end
-            if not self.title:isValid() then
-                titleValid = false
-            end
-            if not self.logo:isValid() then
-                logoValid = false
-            else
-                self.logo:processLogoFile()
-            end
-            if not titleValid and not logoValid then
-                valid = false
-            end
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().VIEW) then
-                self.logUtil:putF("HeadingValidation: " .. tostring(valid), self, self.commonStrings.IS_VALID)
-            end
-            return valid
-        end)
-        if not try_ok then
-            local e = try_error
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLTAGSERROR) then
-                self.logUtil:put("Failed to validate form", self, self.commonStrings.IS_VALID, e)
-            end
-            return false
-        end
-end
-
-
-function HeadingValidation:validationInfo()
-        local try_ok, try_error = pcall(function()
-            local valid = true
-            local titleValid = true
-            local logoValid = true
-            local stringBuffer = StringMaker.new()
-            if not self.title:isValid() then
-                titleValid = false
-            end
-            if not self.logo:isValid() then
-                logoValid = false
-            end
-            if not titleValid and not logoValid then
-                valid = false
-            end
-            if not valid then
-                stringBuffer:append("Include a title and/or logo for the header.")
-            end
-            return tostring(stringBuffer)
-        end)
-        if not try_ok then
-            local e = try_error
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLTAGSERROR) then
-                self.logUtil:put("Failed to generate validation error info", self, "validationInfo()", e)
-            end
-            return "Error Validating Form"
-        end
-end
-
-
-function HeadingValidation:toValidationInfoDoc()
-        return nil
-end
-
-
-function HeadingValidation:toValidationInfoNode(document)
-        return nil
-end
+(define (HeadingValidation.jnew_1 jp1)
+  (JR.clinitChain Validation%)
+  (define this (new HeadingValidation% [jclass "HeadingValidation"]))
+  (HeadingValidation.jinit_1 this jp1)
+  this)
 
 
--- throws Exception
-function HeadingValidation:toXmlNode(document)
-        local node = document:createElement(HeadingData.NAME)
-        node:appendChild(self.logo:toXmlNode(document))
-        node:appendChild(self.title:toXmlNode(document))
-        return node
-end
-
-return HeadingValidation
 

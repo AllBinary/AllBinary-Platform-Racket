@@ -1,52 +1,57 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package admin.taghelpers
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package admin.taghelpers
 
--- local HashMap = require("java.util.HashMap")
--- local PageContext = require("javax.servlet.jsp.PageContext")
-local LicensingException = require("org.allbinary.logic.system.security.licensing.LicensingException")
-local TagHelperFactoryInterface = require("admin.taghelpers.TagHelperFactoryInterface")
+(require racket/class racket/lazy-require
+  "../../allbinary_java.rkt"
+  "../../java/util/HashMap.rkt"
+  "./TagHelperFactoryInterface.rkt")
+(lazy-require ["./HelperFactory.rkt" (HelperFactory.jm_getInstance_4)])
+(provide (all-defined-out))
+(provide (all-from-out "./TagHelperFactoryInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define AdminConfigurationRequestHelperFactory%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "admin.taghelpers.AdminConfigurationRequestHelperFactory")
+    (define/public (jm_getInstance_2 _hashMap _pageContext)
+    (let ()
+      (let/ec jreturn
+        (jreturn (HelperFactory.jm_getInstance_4 (AdminConfigurationRequestHelperFactory.jstatic_FACTORYNAME) (AdminConfigurationRequestHelperFactory.jstatic_CLASSNAME) _hashMap _pageContext)))))))
+(define (AdminConfigurationRequestHelperFactory.jclassValue) AdminConfigurationRequestHelperFactory%)
+(JR.registerType "AdminConfigurationRequestHelperFactory" AdminConfigurationRequestHelperFactory%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define AdminConfigurationRequestHelperFactory.jcell_CLASSNAME 'jnone)
+(define (AdminConfigurationRequestHelperFactory.jstatic_CLASSNAME)
+  (when (eq? AdminConfigurationRequestHelperFactory.jcell_CLASSNAME 'jnone) (set! AdminConfigurationRequestHelperFactory.jcell_CLASSNAME "admin.taghelpers.AdminConfigurationRequestHelper"))
+  AdminConfigurationRequestHelperFactory.jcell_CLASSNAME)
+(define (AdminConfigurationRequestHelperFactory.jsetstatic_CLASSNAME value) (set! AdminConfigurationRequestHelperFactory.jcell_CLASSNAME value))
 
-local AdminConfigurationRequestHelperFactory = {}
-AdminConfigurationRequestHelperFactory.__index = AdminConfigurationRequestHelperFactory
-AdminConfigurationRequestHelperFactory.className = "AdminConfigurationRequestHelperFactory"
+(define AdminConfigurationRequestHelperFactory.jcell_FACTORYNAME 'jnone)
+(define (AdminConfigurationRequestHelperFactory.jstatic_FACTORYNAME)
+  (when (eq? AdminConfigurationRequestHelperFactory.jcell_FACTORYNAME 'jnone) (set! AdminConfigurationRequestHelperFactory.jcell_FACTORYNAME "AdminConfigurationRequestHelperFactory"))
+  AdminConfigurationRequestHelperFactory.jcell_FACTORYNAME)
+(define (AdminConfigurationRequestHelperFactory.jsetstatic_FACTORYNAME value) (set! AdminConfigurationRequestHelperFactory.jcell_FACTORYNAME value))
+
+(define (AdminConfigurationRequestHelperFactory.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
+(define (AdminConfigurationRequestHelperFactory.jnew_0)
+  (define this (new AdminConfigurationRequestHelperFactory% [jclass "AdminConfigurationRequestHelperFactory"]))
+  (AdminConfigurationRequestHelperFactory.jinit_0 this)
+  this)
 
 
-function AdminConfigurationRequestHelperFactory.new()
-    local self = setmetatable({}, AdminConfigurationRequestHelperFactory)
-    return self
-end
-
-
--- throws LicensingException
-function AdminConfigurationRequestHelperFactory:getInstance(hashMap, pageContext)
-        return HelperFactory.getInstance(AdminConfigurationRequestHelperFactory.FACTORYNAME, AdminConfigurationRequestHelperFactory.CLASSNAME, hashMap, pageContext)
-end
-
-AdminConfigurationRequestHelperFactory.CLASSNAME = "admin.taghelpers.AdminConfigurationRequestHelper"
-AdminConfigurationRequestHelperFactory.FACTORYNAME = "AdminConfigurationRequestHelperFactory"
-
-return AdminConfigurationRequestHelperFactory
 

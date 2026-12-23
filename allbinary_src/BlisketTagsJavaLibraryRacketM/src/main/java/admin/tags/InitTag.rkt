@@ -1,44 +1,46 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package admin.tags
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package admin.tags
 
-local InitHelperFactory = require("admin.taghelpers.InitHelperFactory")
-local TableTag = require("admin.tags.TableTag")
+(require racket/class racket/lazy-require
+  "../../allbinary_java.rkt"
+  "./TableTag.rkt")
+(lazy-require ["../../admin/taghelpers/InitHelperFactory.rkt" (InitHelperFactory.jnew_0)])
+(provide (all-defined-out))
+(provide (all-from-out "./TableTag.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define InitTag%
+  (class TableTag%
+    (super-new)
+    (define/override (jm_getClass_0) "admin.tags.InitTag")))
+(define (InitTag.jclassValue) InitTag%)
+(JR.registerType "InitTag" InitTag%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! InitTag% TableTag% #f)
 
-local InitTag = {}
-InitTag.__index = InitTag
-InitTag.className = "InitTag"
-setmetatable(InitTag, {__index = TableTag})
+(define (InitTag.jinit_0 this)
+  (TableTag.jinit_0 this)
+    (let ()
+      (let/ec jreturn
+        (JR.send this jm_setTagHelperFactory_1 (InitHelperFactory.jnew_0))
+        (JR.send this jm_setTagRequestHelperFactory_1 (InitHelperFactory.jnew_0)))))
+(define (InitTag.jnew_0)
+  (JR.clinitChain TableTag%)
+  (define this (new InitTag% [jclass "InitTag"]))
+  (InitTag.jinit_0 this)
+  this)
 
 
-function InitTag.new()
-    local self = setmetatable(TableTag.new(), InitTag)
-        self:setTagHelperFactory(InitHelperFactory.new())
-        self:setTagRequestHelperFactory(InitHelperFactory.new())
-    return self
-end
-
-return InitTag
 

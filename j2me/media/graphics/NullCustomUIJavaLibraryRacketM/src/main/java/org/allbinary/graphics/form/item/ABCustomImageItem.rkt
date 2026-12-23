@@ -12,12 +12,14 @@
 (define ABCustomImageItem%
   (class ABCustomItem%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.form.item.ABCustomImageItem")
     (field [f_yOffset 0])
     (define/public (jm_getImage_0)
     (let ()
       (let/ec jreturn
         (jreturn (NullImage.jstatic_NULL_IMAGE)))))))
 (define (ABCustomImageItem.jclassValue) ABCustomImageItem%)
+(JR.registerType "ABCustomImageItem" ABCustomImageItem%)
 
 (JR.registerClass! ABCustomImageItem% ABCustomItem% #f)
 

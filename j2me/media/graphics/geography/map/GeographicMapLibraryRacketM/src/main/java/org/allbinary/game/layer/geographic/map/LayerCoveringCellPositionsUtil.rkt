@@ -22,26 +22,28 @@
 (define LayerCoveringCellPositionsUtil%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.layer.geographic.map.LayerCoveringCellPositionsUtil")
     (field [f_cellPositionsUtil JR.null])
     (define/public (jm_getAllXY_5 _geographicMapInterface _layerInterface _x _y _reusableList)
     (let ([_topLeftGeographicMapCellPosition JR.null])
       (let/ec jreturn
-        (set! _topLeftGeographicMapCellPosition (send _geographicMapInterface jm_getCellPositionAtXY_2 _x _y))
-        (jreturn (send this jm_getAll_4 _geographicMapInterface _topLeftGeographicMapCellPosition _layerInterface _reusableList)))))
+        (set! _topLeftGeographicMapCellPosition (JR.send _geographicMapInterface jm_getCellPositionAtXY_2 _x _y))
+        (jreturn (JR.send this jm_getAll_4 _geographicMapInterface _topLeftGeographicMapCellPosition _layerInterface _reusableList)))))
     (define/public (jm_getAll_4 _geographicMapInterface _topLeftGeographicMapCellPosition _layerInterface _reusableList)
     (let ([_columns JR.null][_rows JR.null])
       (let/ec jreturn
-        (send _reusableList jm_clear_0)
-        (set! _columns (JR.idiv (send _layerInterface jm_getWidth_0) (JR.className (send _geographicMapInterface jm_getAllBinaryTiledLayer_0))))
-        (set! _rows (JR.idiv (send _layerInterface jm_getHeight_0) (JR.className (send _geographicMapInterface jm_getAllBinaryTiledLayer_0))))
+        (JR.send _reusableList jm_clear_0)
+        (set! _columns (JR.idiv (JR.send _layerInterface jm_getWidth_0) (JR.send (JR.send _geographicMapInterface jm_getAllBinaryTiledLayer_0) jm_getCellWidth_0)))
+        (set! _rows (JR.idiv (JR.send _layerInterface jm_getHeight_0) (JR.send (JR.send _geographicMapInterface jm_getAllBinaryTiledLayer_0) jm_getCellHeight_0)))
         (when (= _columns 0)
             (begin
             (set! _columns 1)))
         (when (= _rows 0)
             (begin
             (set! _rows 1)))
-        (jreturn (send (get-field f_cellPositionsUtil this) jm_getAll_5 _geographicMapInterface _topLeftGeographicMapCellPosition _columns _rows _reusableList)))))))
+        (jreturn (JR.send (JR.get-field f_cellPositionsUtil this) jm_getAll_5 _geographicMapInterface _topLeftGeographicMapCellPosition _columns _rows _reusableList)))))))
 (define (LayerCoveringCellPositionsUtil.jclassValue) LayerCoveringCellPositionsUtil%)
+(JR.registerType "LayerCoveringCellPositionsUtil" LayerCoveringCellPositionsUtil%)
 
 (define LayerCoveringCellPositionsUtil.jcell_instance 'jnone)
 (define (LayerCoveringCellPositionsUtil.jstatic_instance)

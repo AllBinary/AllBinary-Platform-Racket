@@ -21,8 +21,10 @@
 
 (define CapitalEventHandlerFactory%
   (class JObject%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.layer.capital.event.CapitalEventHandlerFactory")))
 (define (CapitalEventHandlerFactory.jclassValue) CapitalEventHandlerFactory%)
+(JR.registerType "CapitalEventHandlerFactory" CapitalEventHandlerFactory%)
 
 (define CapitalEventHandlerFactory.jclinit_done #f)
 (define (CapitalEventHandlerFactory.jclinit)
@@ -52,7 +54,7 @@
   (CapitalEventHandlerFactory.jclinit)
     (let ([_groupId JR.null])
       (let/ec jreturn
-        (set! _groupId (send _groupInterface jm_getGroupId_0))
+        (set! _groupId (JR.castIntegral 'INT (JR.send _groupInterface jm_getGroupId_0)))
         (jreturn (vector-ref (CapitalEventHandlerFactory.jstatic_capitalEventHandlerArray) _groupId)))))
 
 (define (CapitalEventHandlerFactory.jm_removeAll_0)
@@ -63,7 +65,7 @@
             (set! _index (JR.i32 (- (JR.length (CapitalEventHandlerFactory.jstatic_capitalEventHandlerArray)) 1)))
             (let/ec jbreak (let jloop () (when (>= _index 0)
                 (let/ec jcontinue
-            (JR.className (vector-ref (CapitalEventHandlerFactory.jstatic_capitalEventHandlerArray) _index)))
+            (JR.send (vector-ref (CapitalEventHandlerFactory.jstatic_capitalEventHandlerArray) _index) jm_removeAllListeners_0))
                 (set! _index (JR.i32 (- _index 1))) (jloop))))))))
 
 (define (CapitalEventHandlerFactory.jinitializer)

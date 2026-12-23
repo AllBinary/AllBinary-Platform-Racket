@@ -24,12 +24,14 @@
 (define PreGameScrollSelectionForm%
   (class ScrollCurrentSelectionForm%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.displayable.canvas.PreGameScrollSelectionForm")
     (inherit/super jm_init_2)
     (define/public (jm_init_1 _rectangle)
     (let ()
       (let/ec jreturn
-        (super jm_init_2 _rectangle (get-field f_TEMP_HORIZONTAL_FORM (FormTypeFactory.jm_getInstance_0))))))))
+        (super jm_init_2 _rectangle (JR.get-field f_TEMP_HORIZONTAL_FORM (FormTypeFactory.jm_getInstance_0))))))))
 (define (PreGameScrollSelectionForm.jclassValue) PreGameScrollSelectionForm%)
+(JR.registerType "PreGameScrollSelectionForm" PreGameScrollSelectionForm%)
 
 (JR.registerClass! PreGameScrollSelectionForm% ScrollCurrentSelectionForm% #f)
 

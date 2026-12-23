@@ -10,22 +10,24 @@
 (define ABStringComponent%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.form.item.ABStringComponent")
     (define/public (jm_getBackgroundBasicColor_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_WHITE (BasicColorFactory.jm_getInstance_0))))))
+        (jreturn (JR.get-field f_WHITE (BasicColorFactory.jm_getInstance_0))))))
     (define/public (jm_getForegroundBasicColor_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_WHITE (BasicColorFactory.jm_getInstance_0))))))
+        (jreturn (JR.get-field f_WHITE (BasicColorFactory.jm_getInstance_0))))))
     (define/public (jm_setForegroundBasicColor_1 _foregroundBasicColor)
     (let ()
       (let/ec jreturn (void))))))
 (define (ABStringComponent.jclassValue) ABStringComponent%)
+(JR.registerType "ABStringComponent" ABStringComponent%)
 
 (define ABStringComponent.jcell_NULL_STRING_COMPONENT 'jnone)
 (define (ABStringComponent.jstatic_NULL_STRING_COMPONENT)
-  (when (eq? ABStringComponent.jcell_NULL_STRING_COMPONENT 'jnone) (set! ABStringComponent.jcell_NULL_STRING_COMPONENT (ABStringComponent.jnew_2 (get-field f_BLACK (BasicColorFactory.jm_getInstance_0)) (get-field f_WHITE (BasicColorFactory.jm_getInstance_0)))))
+  (when (eq? ABStringComponent.jcell_NULL_STRING_COMPONENT 'jnone) (set! ABStringComponent.jcell_NULL_STRING_COMPONENT (ABStringComponent.jnew_2 (JR.get-field f_BLACK (BasicColorFactory.jm_getInstance_0)) (JR.get-field f_WHITE (BasicColorFactory.jm_getInstance_0)))))
   ABStringComponent.jcell_NULL_STRING_COMPONENT)
 (define (ABStringComponent.jsetstatic_NULL_STRING_COMPONENT value) (set! ABStringComponent.jcell_NULL_STRING_COMPONENT value))
 

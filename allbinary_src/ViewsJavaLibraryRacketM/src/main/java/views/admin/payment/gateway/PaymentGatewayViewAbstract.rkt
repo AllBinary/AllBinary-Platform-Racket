@@ -1,69 +1,63 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package views.admin.payment.gateway
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package views.admin.payment.gateway
 
--- local HttpServletRequest = require("javax.servlet.http.HttpServletRequest")
-local PaymentGatewayData = require("org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayData")
-local PaymentGatewayPrimaryKey = require("org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayPrimaryKey")
-local TransformInfoHttpComposite = require("org.allbinary.logic.visual.transform.info.TransformInfoHttpComposite")
-local TransformInfoInterface = require("org.allbinary.logic.visual.transform.info.TransformInfoInterface")
+(require racket/class racket/lazy-require
+  "../../../../allbinary_java.rkt"
+  "../../../../org/allbinary/logic/visual/transform/info/TransformInfoHttpComposite.rkt")
+(lazy-require ["../../../../org/allbinary/business/user/commerce/money/payment/gateway/PaymentGatewayData.rkt" (PaymentGatewayData.jstatic_NAME)])
+(lazy-require ["../../../../org/allbinary/business/user/commerce/money/payment/gateway/PaymentGatewayPrimaryKey.rkt" (PaymentGatewayPrimaryKey.jnew_2)])
+(provide (all-defined-out))
+(provide (all-from-out "../../../../org/allbinary/logic/visual/transform/info/TransformInfoHttpComposite.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define PaymentGatewayViewAbstract%
+  (class TransformInfoHttpComposite%
+    (super-new)
+    (define/override (jm_getClass_0) "views.admin.payment.gateway.PaymentGatewayViewAbstract")
+    (field [f_paymentGatewayPrimaryKey JR.null])
+    (define/public (jm_getFormData_1 _request)
+    (let ([_storeName JR.null][_gatewayName JR.null])
+      (let/ec jreturn
+        (set! _storeName (JR.send (JR.send this jm_getWeblisketSession_0) jm_getStoreName_0))
+        (set! _gatewayName (JR.send _request jm_getParameter_1 (JR.toString (PaymentGatewayData.jstatic_NAME))))
+        (JR.send this jm_setPaymentGatewayPrimaryKey_1 (PaymentGatewayPrimaryKey.jnew_2 _storeName _gatewayName)))))
+    (define/public (jm_getPaymentGatewayPrimaryKey_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_paymentGatewayPrimaryKey this)))))
+    (define/public (jm_setPaymentGatewayPrimaryKey_1 _paymentGatewayPrimaryKey)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_paymentGatewayPrimaryKey this _paymentGatewayPrimaryKey))))))
+(define (PaymentGatewayViewAbstract.jclassValue) PaymentGatewayViewAbstract%)
+(JR.registerType "PaymentGatewayViewAbstract" PaymentGatewayViewAbstract%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! PaymentGatewayViewAbstract% TransformInfoHttpComposite% #f)
 
-local PaymentGatewayViewAbstract = {}
-PaymentGatewayViewAbstract.__index = PaymentGatewayViewAbstract
-PaymentGatewayViewAbstract.className = "PaymentGatewayViewAbstract"
-setmetatable(PaymentGatewayViewAbstract, {__index = TransformInfoHttpComposite})
-
-function PaymentGatewayViewAbstract:_init_fields()
-    self.paymentGatewayPrimaryKey = nil
-end
-
-
-function PaymentGatewayViewAbstract.new(transformInfoInterface)
-    local self = setmetatable(TransformInfoHttpComposite.new(transformInfoInterface), PaymentGatewayViewAbstract)
-    self:_init_fields()
-        -- super(...) made self above
-        self:getFormData(self:getPageContext():getRequest())
-    return self
-end
-
-
-function PaymentGatewayViewAbstract:getFormData(request)
-        local storeName = self:getWeblisketSession():getStoreName()
-        local gatewayName = request:getParameter(tostring(PaymentGatewayData.NAME))
-        self:setPaymentGatewayPrimaryKey(PaymentGatewayPrimaryKey.new(storeName, gatewayName))
-end
-
-
-function PaymentGatewayViewAbstract:getPaymentGatewayPrimaryKey()
-        return self.paymentGatewayPrimaryKey
-end
+(define (PaymentGatewayViewAbstract.jinit_1 this _transformInfoInterface)
+  (TransformInfoHttpComposite.jinit_1 this _transformInfoInterface)
+    
+    (let ()
+      (let/ec jreturn
+        (void)
+        (JR.send this jm_getFormData_1 (JR.send (JR.send this jm_getPageContext_0) jm_getRequest_0)))))
+(define (PaymentGatewayViewAbstract.jnew_1 _transformInfoInterface)
+  (JR.clinitChain TransformInfoHttpComposite%)
+  (define this (new PaymentGatewayViewAbstract% [jclass "PaymentGatewayViewAbstract"]))
+  (PaymentGatewayViewAbstract.jinit_1 this _transformInfoInterface)
+  this)
 
 
-function PaymentGatewayViewAbstract:setPaymentGatewayPrimaryKey(paymentGatewayPrimaryKey)
-        self.paymentGatewayPrimaryKey = paymentGatewayPrimaryKey
-end
-
-return PaymentGatewayViewAbstract
 

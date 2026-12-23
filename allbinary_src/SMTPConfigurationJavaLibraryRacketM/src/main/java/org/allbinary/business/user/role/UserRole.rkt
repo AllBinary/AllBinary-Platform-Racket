@@ -1,76 +1,64 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.business.user.role
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.business.user.role
 
--- local Serializable = require("java.io.Serializable")
-local UserFactoryInterface = require("org.allbinary.business.user.UserFactoryInterface")
+(require racket/class racket/lazy-require
+  "../../../../../allbinary_java.rkt"
+  "../../../../../java/io/Serializable.rkt")
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define UserRole%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.business.user.role.UserRole")
+    (field [f_basicUserRole JR.null])
+    (field [f_userFactoryInterface JR.null])
+    (define/override (jm_toString_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.send (JR.get-field f_basicUserRole this) jm_toString_0)))))
+    (define/public (jm_getBasicUserRole_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_basicUserRole this)))))
+    (define/public (jm_getUserFactory_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_userFactoryInterface this)))))
+    (define/public (jm_getSessionTimeout_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.send (JR.get-field f_basicUserRole this) jm_getSessionTimeout_0)))))
+    (define/public (jm_getSessionInactivityTimeout_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.send (JR.get-field f_basicUserRole this) jm_getSessionInactivityTimeout_0)))))))
+(define (UserRole.jclassValue) UserRole%)
+(JR.registerType "UserRole" UserRole%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local UserRole = {}
-UserRole.__index = UserRole
-UserRole.className = "UserRole"
-
-function UserRole:_init_fields()
-    self.basicUserRole = nil
-    self.userFactoryInterface = nil
-end
-
-
-function UserRole.new(aBasicUserRole, aUserFactoryInterface)
-    local self = setmetatable({}, UserRole)
-    self:_init_fields()
-        self.basicUserRole = aBasicUserRole
-        self.userFactoryInterface = aUserFactoryInterface
-    return self
-end
-
-
-function UserRole:toString()
-        return tostring(self.basicUserRole)
-end
-UserRole.__tostring = function(self) return self:toString() end
-
-
-function UserRole:getBasicUserRole()
-        return self.basicUserRole
-end
-
-
--- throws Exception
-function UserRole:getUserFactory()
-        return self.userFactoryInterface
-end
+(define (UserRole.jinit_2 this _aBasicUserRole _aUserFactoryInterface)
+    
+    
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_basicUserRole this _aBasicUserRole)
+        (JR.set-field! f_userFactoryInterface this _aUserFactoryInterface))))
+(define (UserRole.jnew_2 _aBasicUserRole _aUserFactoryInterface)
+  (define this (new UserRole% [jclass "UserRole"]))
+  (UserRole.jinit_2 this _aBasicUserRole _aUserFactoryInterface)
+  this)
 
 
-function UserRole:getSessionTimeout()
-        return self.basicUserRole:getSessionTimeout()
-end
-
-
-function UserRole:getSessionInactivityTimeout()
-        return self.basicUserRole:getSessionInactivityTimeout()
-end
-
-return UserRole
 

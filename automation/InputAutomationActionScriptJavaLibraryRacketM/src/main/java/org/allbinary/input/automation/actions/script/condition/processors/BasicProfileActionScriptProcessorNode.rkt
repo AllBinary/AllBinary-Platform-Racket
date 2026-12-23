@@ -1,63 +1,53 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.input.automation.actions.script.condition.processors
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.input.automation.actions.script.condition.processors
 
-local DomSearchHelper = require("org.allbinary.data.tree.dom.DomSearchHelper")
-local Document = require("org.w3c.dom.Document")
-local Node = require("org.w3c.dom.Node")
+(require racket/class racket/lazy-require
+  "../../../../../../../../allbinary_java.rkt")
+(lazy-require ["../../../../../../../../org/allbinary/data/tree/dom/DomSearchHelper.rkt" (DomSearchHelper.jm_getNode_2)])
+(lazy-require ["./GenericProfileActionScriptProcessorData.rkt" (GenericProfileActionScriptProcessorData.jstatic_NAME)])
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define BasicProfileActionScriptProcessorNode%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.input.automation.actions.script.condition.processors.BasicProfileActionScriptProcessorNode")
+    (define/public (jm_toXmlNode_1 _document)
+    (let ([_node JR.null])
+      (let/ec jreturn
+        (set! _node (JR.send _document jm_createElement_1 (GenericProfileActionScriptProcessorData.jstatic_NAME)))
+        (jreturn _node))))))
+(define (BasicProfileActionScriptProcessorNode.jclassValue) BasicProfileActionScriptProcessorNode%)
+(JR.registerType "BasicProfileActionScriptProcessorNode" BasicProfileActionScriptProcessorNode%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define (BasicProfileActionScriptProcessorNode.jinit_1 this _node)
+    (let ([_actionNode JR.null])
+      (let/ec jreturn
+        (set! _actionNode (DomSearchHelper.jm_getNode_2 (GenericProfileActionScriptProcessorData.jstatic_NAME) (JR.send _node jm_getChildNodes_0))))))
+(define (BasicProfileActionScriptProcessorNode.jnew_1 _node)
+  (define this (new BasicProfileActionScriptProcessorNode% [jclass "BasicProfileActionScriptProcessorNode"]))
+  (BasicProfileActionScriptProcessorNode.jinit_1 this _node)
+  this)
 
-local BasicProfileActionScriptProcessorNode = {}
-BasicProfileActionScriptProcessorNode.__index = BasicProfileActionScriptProcessorNode
-BasicProfileActionScriptProcessorNode.className = "BasicProfileActionScriptProcessorNode"
-
-function BasicProfileActionScriptProcessorNode.new(...)
-    local count = select("#", ...)
-    if count == 1 then return BasicProfileActionScriptProcessorNode._new1(...)
-    elseif count == 0 then return BasicProfileActionScriptProcessorNode._new0(...)
-    end
-end
-
-
-function BasicProfileActionScriptProcessorNode._new1(node)
-    local self = setmetatable({}, BasicProfileActionScriptProcessorNode)
-        local actionNode = DomSearchHelper.getNode(GenericProfileActionScriptProcessorData.NAME, node:getChildNodes())
-    return self
-end
-
-
-function BasicProfileActionScriptProcessorNode._new0()
-    local self = setmetatable({}, BasicProfileActionScriptProcessorNode)
-    return self
-end
+(define (BasicProfileActionScriptProcessorNode.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
+(define (BasicProfileActionScriptProcessorNode.jnew_0)
+  (define this (new BasicProfileActionScriptProcessorNode% [jclass "BasicProfileActionScriptProcessorNode"]))
+  (BasicProfileActionScriptProcessorNode.jinit_0 this)
+  this)
 
 
--- throws Exception
-function BasicProfileActionScriptProcessorNode:toXmlNode(document)
-        local node = document:createElement(GenericProfileActionScriptProcessorData.NAME)
-        return node
-end
-
-return BasicProfileActionScriptProcessorNode
 

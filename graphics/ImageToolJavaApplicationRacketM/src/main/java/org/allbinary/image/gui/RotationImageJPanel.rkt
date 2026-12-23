@@ -1,202 +1,190 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.image.gui
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.image.gui
 
--- local awt = require("java.awt")
--- local BufferedImage = require("java.awt.image.BufferedImage")
--- local RenderedImage = require("java.awt.image.RenderedImage")
--- local File = require("java.io.File")
--- local IOException = require("java.io.IOException")
--- local ImageIO = require("javax.imageio.ImageIO")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local ImageArrayRotationUtil = require("org.allbinary.media.image.ImageArrayRotationUtil")
-local ImageProcessedVisitor = require("org.allbinary.media.image.ImageProcessedVisitor")
-local ImageProcessorInput = require("org.allbinary.media.image.ImageProcessorInput")
-local ImageStrings = require("org.allbinary.media.image.ImageStrings")
-local CommonSeps = require("org.allbinary.string.CommonSeps")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
-local JPanel = require("org.allbinary.image.gui.JPanel")
+(require racket/class racket/lazy-require
+  "../../../../allbinary_java.rkt"
+  "../../../../java/awt/Graphics.rkt"
+  "../../../../java/awt/image/BufferedImage.rkt"
+  "../../../../java/awt/image/RenderedImage.rkt"
+  "../../../../java/io/File.rkt"
+  "../../../../java/io/IOException.rkt"
+  "../../../../org/allbinary/media/image/ImageProcessedVisitor.rkt"
+  "../../../../java/awt/event/ActionEvent.rkt"
+  "../../../../java/awt/event/ActionListener.rkt"
+  "../../../../java/lang/Short.rkt"
+  "../../../../java/lang/Thread.rkt")
+(lazy-require ["../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/logic/string/StringMaker.rkt" (StringMaker.jnew_0)])
+(lazy-require ["../../../../org/allbinary/media/image/ImageArrayRotationUtil.rkt" (ImageArrayRotationUtil.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/media/image/ImageStrings.rkt" (ImageStrings.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/string/CommonSeps.rkt" (CommonSeps.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
+(lazy-require ["../../../../org/jdesktop/layout/GroupLayout.rkt" (GroupLayout.jnew_1 GroupLayout.jstatic_BASELINE GroupLayout.jstatic_TRAILING GroupLayout.jstatic_LEADING GroupLayout.jstatic_PREFERRED_SIZE GroupLayout.jstatic_DEFAULT_SIZE)])
+(lazy-require ["../../../../org/jdesktop/layout/LayoutStyle.rkt" (LayoutStyle.jstatic_UNRELATED LayoutStyle.jstatic_RELATED)])
+(provide (all-defined-out))
+(provide (all-from-out "../../../../org/allbinary/media/image/ImageProcessedVisitor.rkt"))
 
-local function java_new_array(default, size, ...)
-    local array = {n = size}
-    for index = 1, size do
-        if select("#", ...) > 0 then array[index] = java_new_array(default, ...) else array[index] = default end
-    end
-    return array
-end
+(define RotationImageJPanel%
+  (class JPanel%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.image.gui.RotationImageJPanel")
+    (field [f_logUtil JR.null])
+    (field [f_commonStrings JR.null])
+    (field [f_imageStrings JR.null])
+    (field [f_imageProcessorInput JR.null])
+    (field [f_result JR.null])
+    (field [f_generateJButton JR.null])
+    (field [f_jLabel1 JR.null])
+    (field [f_jLabel2 JR.null])
+    (field [f_jLabel3 JR.null])
+    (field [f_jPanel1 JR.null])
+    (field [f_jPanel2 JR.null])
+    (field [f_jPanel3 JR.null])
+    (field [f_totalAngleJComboBox JR.null])
+    (field [f_writeOverOriginalJCheckBox JR.null])
+    (define/public (jm_process_0)
+    (let ([_logUtil JR.null][_angleAsString JR.null])
+      (let/ec jreturn
+        (JR.send (let* (
+      [janon_m1 (lambda (janonSelf)
+    (let ([_logUtil JR.null][_angleAsString JR.null])
+      (let/ec jreturn
+                (set! _logUtil (LogUtil.jm_getInstance_0))
+                (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+                    (send _logUtil jm_put_4 (get-field f_EXCEPTION (get-field f_commonStrings this)) janonSelf (get-field f_RUN (get-field f_commonStrings this)) _e)))])
+                    (set! _angleAsString (send (get-field f_totalAngleJComboBox this) jm_getSelectedItem_0))
+                    (send (ImageArrayRotationUtil.jm_getInstance_0) jm_process_3 (send this jm_getImageProcessorInput_0) _angleAsString this)))))]
+      [janon (new (class Thread% (super-new)
+        (define/override (jm_run_0) (janon_m1 this))) [jclass "Thread"])])
+    janon) jm_start_0))))
+    (define/public (jm_initComponents_0)
+    (let ([_jPanel1Layout JR.null][_jPanel2Layout JR.null][_jPanel3Layout JR.null][_layout JR.null])
+      (let/ec jreturn
+        (JR.set-field! f_jPanel1 this (let* (
+      [janon_m1 (lambda (janonSelf _graphics)
+    (let ()
+      (let/ec jreturn
+                (when (not (JR.null? (get-field f_result this)))
+                    (begin
+                    (send _graphics jm_drawImage_6 (get-field f_result this) 0 0 (send (get-field f_result this) jm_getWidth_1 JR.null) (send (get-field f_result this) jm_getHeight_1 JR.null) JR.null))))))]
+      [janon (new (class JPanel% (super-new)
+        (define/public (jm_paint_1 _graphics) (janon_m1 this _graphics))) [jclass "JPanel"])])
+    janon))
+        (JR.set-field! f_jPanel2 this (JPanel.jnew_0))
+        (JR.set-field! f_jLabel1 this (JLabel.jnew_0))
+        (JR.set-field! f_generateJButton this (JButton.jnew_0))
+        (JR.set-field! f_totalAngleJComboBox this (JComboBox.jnew_0))
+        (JR.set-field! f_jLabel3 this (JLabel.jnew_0))
+        (JR.set-field! f_writeOverOriginalJCheckBox this (JCheckBox.jnew_0))
+        (JR.set-field! f_jPanel3 this (JPanel.jnew_0))
+        (JR.set-field! f_jLabel2 this (JLabel.jnew_0))
+        (set! _jPanel1Layout (GroupLayout.jnew_1 (JR.get-field f_jPanel1 this)))
+        (JR.send (JR.get-field f_jPanel1 this) jm_setLayout_1 _jPanel1Layout)
+        (JR.send _jPanel1Layout jm_setHorizontalGroup_1 (JR.send (JR.send _jPanel1Layout jm_createParallelGroup_1 (GroupLayout.jstatic_LEADING)) jm_add_3 0 436 (Short.jstatic_MAX_VALUE)))
+        (JR.send _jPanel1Layout jm_setVerticalGroup_1 (JR.send (JR.send _jPanel1Layout jm_createParallelGroup_1 (GroupLayout.jstatic_LEADING)) jm_add_3 0 227 (Short.jstatic_MAX_VALUE)))
+        (JR.send (JR.get-field f_generateJButton this) jm_setText_1 "Generate")
+        (JR.send (JR.get-field f_generateJButton this) jm_addActionListener_1 (let* (
+      [janon_m1 (lambda (janonSelf _evt)
+    (let ()
+      (let/ec jreturn
+                (send this jm_generateJButtonActionPerformed_1 _evt))))]
+      [janon (new (class ActionListener% (super-new)
+        (define/public (jm_actionPerformed_1 _evt) (janon_m1 this _evt))) [jclass "ActionListener"])])
+    janon))
+        (JR.send (JR.get-field f_totalAngleJComboBox this) jm_setModel_1 (DefaultComboBoxModel.jnew_1 (vector (JR.get-field f_UP (JR.get-field f_commonStrings this)) (JR.get-field f_DOWN (JR.get-field f_commonStrings this)) "-90" "90")))
+        (JR.send (JR.get-field f_totalAngleJComboBox this) jm_addActionListener_1 (let* (
+      [janon_m1 (lambda (janonSelf _evt)
+    (let ()
+      (let/ec jreturn
+                (send this jm_totalAngleJComboBoxActionPerformed_1 _evt))))]
+      [janon (new (class ActionListener% (super-new)
+        (define/public (jm_actionPerformed_1 _evt) (janon_m1 this _evt))) [jclass "ActionListener"])])
+    janon))
+        (JR.send (JR.get-field f_jLabel3 this) jm_setText_1 "Total Angle:")
+        (JR.send (JR.get-field f_writeOverOriginalJCheckBox this) jm_setText_1 "Write Over Original")
+        (set! _jPanel2Layout (GroupLayout.jnew_1 (JR.get-field f_jPanel2 this)))
+        (JR.send (JR.get-field f_jPanel2 this) jm_setLayout_1 _jPanel2Layout)
+        (JR.send _jPanel2Layout jm_setHorizontalGroup_1 (JR.send (JR.send _jPanel2Layout jm_createParallelGroup_1 (GroupLayout.jstatic_LEADING)) jm_add_1 (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send _jPanel2Layout jm_createSequentialGroup_0) jm_add_3 8 8 8) jm_add_1 (JR.get-field f_jLabel1 this)) jm_addPreferredGap_1 (LayoutStyle.jstatic_RELATED)) jm_add_1 (JR.get-field f_jLabel3 this)) jm_addPreferredGap_1 (LayoutStyle.jstatic_RELATED)) jm_add_4 (JR.get-field f_totalAngleJComboBox this) (GroupLayout.jstatic_PREFERRED_SIZE) (GroupLayout.jstatic_DEFAULT_SIZE) (GroupLayout.jstatic_PREFERRED_SIZE)) jm_addPreferredGap_1 (LayoutStyle.jstatic_RELATED)) jm_add_1 (JR.get-field f_writeOverOriginalJCheckBox this)) jm_addPreferredGap_1 (LayoutStyle.jstatic_RELATED)) jm_add_1 (JR.get-field f_generateJButton this)) jm_addContainerGap_2 (GroupLayout.jstatic_DEFAULT_SIZE) (Short.jstatic_MAX_VALUE))))
+        (JR.send _jPanel2Layout jm_setVerticalGroup_1 (JR.send (JR.send _jPanel2Layout jm_createParallelGroup_1 (GroupLayout.jstatic_LEADING)) jm_add_1 (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send _jPanel2Layout jm_createParallelGroup_1 (GroupLayout.jstatic_BASELINE)) jm_add_1 (JR.get-field f_jLabel1 this)) jm_add_1 (JR.get-field f_generateJButton this)) jm_add_4 (JR.get-field f_totalAngleJComboBox this) (GroupLayout.jstatic_PREFERRED_SIZE) (GroupLayout.jstatic_DEFAULT_SIZE) (GroupLayout.jstatic_PREFERRED_SIZE)) jm_add_1 (JR.get-field f_jLabel3 this)) jm_add_1 (JR.get-field f_writeOverOriginalJCheckBox this))))
+        (JR.send (JR.get-field f_jLabel2 this) jm_setText_1 "Results:")
+        (set! _jPanel3Layout (GroupLayout.jnew_1 (JR.get-field f_jPanel3 this)))
+        (JR.send (JR.get-field f_jPanel3 this) jm_setLayout_1 _jPanel3Layout)
+        (JR.send _jPanel3Layout jm_setHorizontalGroup_1 (JR.send (JR.send _jPanel3Layout jm_createParallelGroup_1 (GroupLayout.jstatic_LEADING)) jm_add_1 (JR.send (JR.send (JR.send _jPanel3Layout jm_createSequentialGroup_0) jm_add_1 (JR.get-field f_jLabel2 this)) jm_addContainerGap_2 377 (Short.jstatic_MAX_VALUE))))
+        (JR.send _jPanel3Layout jm_setVerticalGroup_1 (JR.send (JR.send _jPanel3Layout jm_createParallelGroup_1 (GroupLayout.jstatic_LEADING)) jm_add_1 (JR.get-field f_jLabel2 this)))
+        (set! _layout (GroupLayout.jnew_1 this))
+        (JR.send this jm_setLayout_1 _layout)
+        (JR.send _layout jm_setHorizontalGroup_1 (JR.send (JR.send (JR.send (JR.send _layout jm_createParallelGroup_1 (GroupLayout.jstatic_LEADING)) jm_add_5 (GroupLayout.jstatic_TRAILING) (JR.get-field f_jPanel2 this) (GroupLayout.jstatic_DEFAULT_SIZE) (GroupLayout.jstatic_DEFAULT_SIZE) (Short.jstatic_MAX_VALUE)) jm_add_1 (JR.send (JR.send (JR.send (JR.send _layout jm_createSequentialGroup_0) jm_addContainerGap_0) jm_add_4 (JR.get-field f_jPanel3 this) (GroupLayout.jstatic_DEFAULT_SIZE) (GroupLayout.jstatic_DEFAULT_SIZE) (Short.jstatic_MAX_VALUE)) jm_addContainerGap_0)) jm_add_4 (JR.get-field f_jPanel1 this) (GroupLayout.jstatic_DEFAULT_SIZE) (GroupLayout.jstatic_DEFAULT_SIZE) (Short.jstatic_MAX_VALUE)))
+        (JR.send _layout jm_setVerticalGroup_1 (JR.send (JR.send _layout jm_createParallelGroup_1 (GroupLayout.jstatic_LEADING)) jm_add_1 (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send _layout jm_createSequentialGroup_0) jm_add_4 (JR.get-field f_jPanel2 this) (GroupLayout.jstatic_PREFERRED_SIZE) (GroupLayout.jstatic_DEFAULT_SIZE) (GroupLayout.jstatic_PREFERRED_SIZE)) jm_addPreferredGap_1 (LayoutStyle.jstatic_UNRELATED)) jm_add_4 (JR.get-field f_jPanel3 this) (GroupLayout.jstatic_PREFERRED_SIZE) (GroupLayout.jstatic_DEFAULT_SIZE) (GroupLayout.jstatic_PREFERRED_SIZE)) jm_addPreferredGap_1 (LayoutStyle.jstatic_RELATED)) jm_add_4 (JR.get-field f_jPanel1 this) (GroupLayout.jstatic_DEFAULT_SIZE) (GroupLayout.jstatic_DEFAULT_SIZE) (Short.jstatic_MAX_VALUE)))))))
+    (define/public (jm_generateJButtonActionPerformed_1 _evt)
+    (let ()
+      (let/ec jreturn
+        (JR.send this jm_process_0))))
+    (define/public (jm_totalAngleJComboBoxActionPerformed_1 _evt)
+    (let ()
+      (let/ec jreturn (void))))
+    (define/public (jm_getImageProcessorInput_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_imageProcessorInput this)))))
+    (define/public (jm_setImageProcessorInput_1 _imageProcessorInput)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_imageProcessorInput this _imageProcessorInput))))
+    (define/public (jm_visit_3 _generatedBufferedImage _name _index)
+    (let ([_file JR.null][_filePath JR.null][_extensionIndex JR.null][_isWritten JR.null])
+      (let/ec jreturn
+        (JR.set-field! f_result this _generatedBufferedImage)
+        (JR.send (JR.send this jm_getParent_0) jm_repaint_0)
+        (set! _file (vector-ref (JR.send (JR.get-field f_imageProcessorInput this) jm_getFiles_0) _index))
+        (when (not (JR.send (JR.get-field f_writeOverOriginalJCheckBox this) jm_isSelected_0))
+            (begin
+            (set! _filePath (JR.send _file jm_getAbsolutePath_0))
+            (set! _extensionIndex (JR.indexOf _filePath (JR.get-field f_PNG_EXTENSION (JR.get-field f_imageStrings this))))
+            (set! _filePath (JR.send (JR.send (JR.send (JR.send (JR.send (StringMaker.jnew_0) jm_append_1 (JR.substring _filePath 0 _extensionIndex)) jm_append_1 (JR.get-field f_UNDERSCORE (CommonSeps.jm_getInstance_0))) jm_append_1 _name) jm_append_1 (JR.get-field f_PNG_EXTENSION (JR.get-field f_imageStrings this))) jm_toString_0))
+            (set! _file (File.jnew_1 _filePath))))
+        (set! _isWritten (ImageIO.jm_write_3 (JR.get-field f_result this) (JR.get-field f_PNG (JR.get-field f_imageStrings this)) _file))
+        (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat (JR.concat (JR.concat "File: " (JR.str _file)) " Wrote: ") (JR.boolean _isWritten)) this (JR.get-field f_RUN (JR.get-field f_commonStrings this))))))))
+(define (RotationImageJPanel.jclassValue) RotationImageJPanel%)
+(JR.registerType "RotationImageJPanel" RotationImageJPanel%)
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
-
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local RotationImageJPanel = {}
-RotationImageJPanel.__index = RotationImageJPanel
-RotationImageJPanel.className = "RotationImageJPanel"
-setmetatable(RotationImageJPanel, {__index = JPanel})
-
-function RotationImageJPanel:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.commonStrings = CommonStrings.getInstance()
-    self.imageStrings = ImageStrings.getInstance()
-    self.imageProcessorInput = nil
-    self.result = nil
-    self.generateJButton = nil
-    self.jLabel1 = nil
-    self.jLabel2 = nil
-    self.jLabel3 = nil
-    self.jPanel1 = nil
-    self.jPanel2 = nil
-    self.jPanel3 = nil
-    self.totalAngleJComboBox = nil
-    self.writeOverOriginalJCheckBox = nil
-end
-
-
-function RotationImageJPanel.new(imageProcessorInput)
-    local self = setmetatable(JPanel.new(), RotationImageJPanel)
-    self:_init_fields()
-        -- super(...) made self above
-        self:initComponents()
-        self.imageProcessorInput = imageProcessorInput
-    return self
-end
-
-
-function RotationImageJPanel:process()
-        (function()
-            local o = Thread.new and Thread.new() or setmetatable({}, {__index = Thread})
-            
-
-            function o:run()
-                local logUtil = LogUtil.getInstance()
-                local try_ok, try_error = pcall(function()
-                    local angleAsString = self.totalAngleJComboBox:getSelectedItem()
-                    ImageArrayRotationUtil.getInstance():process(self:getImageProcessorInput(), angleAsString, self)
-                end)
-                if not try_ok then
-                    local e = try_error
-                    logUtil:put(self.commonStrings.EXCEPTION, self, self.commonStrings.RUN, e)
-                end
-            end
-            return o
-        end)():start()
-end
-
-
-function RotationImageJPanel:initComponents()
-        self.jPanel1 = (function()
-            local o = JPanel.new and JPanel.new() or setmetatable({}, {__index = JPanel})
-            
-
-            function o:paint(graphics)
-                if self.result ~= nil then
-                    graphics:drawImage(self.result, 0, 0, self.result:getWidth(nil), self.result:getHeight(nil), nil)
-                end
-            end
-            return o
-        end)()
-        self.jPanel2 = JPanel.new()
-        self.jLabel1 = JLabel.new()
-        self.generateJButton = JButton.new()
-        self.totalAngleJComboBox = JComboBox.new()
-        self.jLabel3 = JLabel.new()
-        self.writeOverOriginalJCheckBox = JCheckBox.new()
-        self.jPanel3 = JPanel.new()
-        self.jLabel2 = JLabel.new()
-        local jPanel1Layout = GroupLayout.new(self.jPanel1)
-        self.jPanel1:setLayout(jPanel1Layout)
-        jPanel1Layout:setHorizontalGroup(jPanel1Layout:createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING):add(0, 436, Short.MAX_VALUE))
-        jPanel1Layout:setVerticalGroup(jPanel1Layout:createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING):add(0, 227, Short.MAX_VALUE))
-        self.generateJButton:setText("Generate")
-        self.generateJButton:addActionListener((function()
-            local o = ActionListener.new and ActionListener.new() or setmetatable({}, {__index = ActionListener})
-            
-
-            function o:actionPerformed(evt)
-                self:generateJButtonActionPerformed(evt)
-            end
-            return o
-        end)())
-        self.totalAngleJComboBox:setModel(DefaultComboBoxModel.new({self.commonStrings.UP, self.commonStrings.DOWN, "-90", "90"}))
-        self.totalAngleJComboBox:addActionListener((function()
-            local o = ActionListener.new and ActionListener.new() or setmetatable({}, {__index = ActionListener})
-            
-
-            function o:actionPerformed(evt)
-                self:totalAngleJComboBoxActionPerformed(evt)
-            end
-            return o
-        end)())
-        self.jLabel3:setText("Total Angle:")
-        self.writeOverOriginalJCheckBox:setText("Write Over Original")
-        local jPanel2Layout = GroupLayout.new(self.jPanel2)
-        self.jPanel2:setLayout(jPanel2Layout)
-        jPanel2Layout:setHorizontalGroup(jPanel2Layout:createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING):add(jPanel2Layout:createSequentialGroup():add(8, 8, 8):add(self.jLabel1):addPreferredGap(org.jdesktop.layout.LayoutStyle.RELATED):add(self.jLabel3):addPreferredGap(org.jdesktop.layout.LayoutStyle.RELATED):add(self.totalAngleJComboBox, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE):addPreferredGap(org.jdesktop.layout.LayoutStyle.RELATED):add(self.writeOverOriginalJCheckBox):addPreferredGap(org.jdesktop.layout.LayoutStyle.RELATED):add(self.generateJButton):addContainerGap(org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
-        jPanel2Layout:setVerticalGroup(jPanel2Layout:createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING):add(jPanel2Layout:createParallelGroup(org.jdesktop.layout.GroupLayout.BASELINE):add(self.jLabel1):add(self.generateJButton):add(self.totalAngleJComboBox, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE):add(self.jLabel3):add(self.writeOverOriginalJCheckBox)))
-        self.jLabel2:setText("Results:")
-        local jPanel3Layout = GroupLayout.new(self.jPanel3)
-        self.jPanel3:setLayout(jPanel3Layout)
-        jPanel3Layout:setHorizontalGroup(jPanel3Layout:createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING):add(jPanel3Layout:createSequentialGroup():add(self.jLabel2):addContainerGap(377, Short.MAX_VALUE)))
-        jPanel3Layout:setVerticalGroup(jPanel3Layout:createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING):add(self.jLabel2))
-        local layout = GroupLayout.new(self)
-        self:setLayout(layout)
-        layout:setHorizontalGroup(layout:createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING):add(org.jdesktop.layout.GroupLayout.TRAILING, self.jPanel2, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE):add(layout:createSequentialGroup():addContainerGap():add(self.jPanel3, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE):addContainerGap()):add(self.jPanel1, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-        layout:setVerticalGroup(layout:createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING):add(layout:createSequentialGroup():add(self.jPanel2, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE):addPreferredGap(org.jdesktop.layout.LayoutStyle.UNRELATED):add(self.jPanel3, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE):addPreferredGap(org.jdesktop.layout.LayoutStyle.RELATED):add(self.jPanel1, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
-end
-
-
-function RotationImageJPanel:generateJButtonActionPerformed(evt)
-        self:process()
-end
-
-
-function RotationImageJPanel:totalAngleJComboBoxActionPerformed(evt)
-end
-
-
-function RotationImageJPanel:getImageProcessorInput()
-        return self.imageProcessorInput
-end
-
-
-function RotationImageJPanel:setImageProcessorInput(imageProcessorInput)
-        self.imageProcessorInput = imageProcessorInput
-end
+(define (RotationImageJPanel.jinit_1 this _imageProcessorInput)
+  (JR.superInit this 'jsuper_0)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    (set-field! f_imageStrings this (ImageStrings.jm_getInstance_0))
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    (let ()
+      (let/ec jreturn
+        (void)
+        (JR.send this jm_initComponents_0)
+        (JR.set-field! f_imageProcessorInput this _imageProcessorInput))))
+(define (RotationImageJPanel.jnew_1 _imageProcessorInput)
+  (define this (new RotationImageJPanel% [jclass "RotationImageJPanel"]))
+  (RotationImageJPanel.jinit_1 this _imageProcessorInput)
+  this)
 
 
--- throws IOException
-function RotationImageJPanel:visit(generatedBufferedImage, name, index)
-        self.result = generatedBufferedImage
-        self:getParent():repaint()
-        local file = self.imageProcessorInput:getFiles()[index + 1]
-        if not self.writeOverOriginalJCheckBox:isSelected() then
-            local filePath = file:getAbsolutePath()
-            local extensionIndex = ((string.find(filePath, self.imageStrings.PNG_EXTENSION, 1, true) or 0) - 1)
-            filePath = tostring(StringMaker.new():append(string.sub(filePath, (0) + 1, extensionIndex)):append(CommonSeps.getInstance().UNDERSCORE):append(name):append(self.imageStrings.PNG_EXTENSION))
-            file = File.new(filePath)
-        end
-        local isWritten = ImageIO.write(self.result, self.imageStrings.PNG, file)
-        self.logUtil:putF("File: " .. tostring(file) .. " Wrote: " .. tostring(isWritten), self, self.commonStrings.RUN)
-end
-
-return RotationImageJPanel
 

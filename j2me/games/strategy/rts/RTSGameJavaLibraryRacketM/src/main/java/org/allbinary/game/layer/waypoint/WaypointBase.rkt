@@ -28,25 +28,26 @@
 (define WaypointBase%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.layer.waypoint.WaypointBase")
     (field [f_connectedWaypointList JR.null])
     (field [f_sound JR.null])
     (field [f_allBinaryGameLayerManagerP JR.null])
     (define/public (jm_getSound_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_sound this)))))
+        (jreturn (JR.get-field f_sound this)))))
     (define/public (jm_setAllBinaryGameLayerManager_1 _allBinaryGameLayerManager)
     (let ()
       (let/ec jreturn
-        (set-field! f_allBinaryGameLayerManagerP this _allBinaryGameLayerManager))))
+        (JR.set-field! f_allBinaryGameLayerManagerP this _allBinaryGameLayerManager))))
     (define/public (jm_getConnectedWaypointList_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_connectedWaypointList this)))))
+        (jreturn (JR.get-field f_connectedWaypointList this)))))
     (define/public (jm_onEvent_1 _eventObject)
     (let ()
       (let/ec jreturn
-        (ForcedLogUtil.jm_log_2 (get-field f_PERFORMANCE_MESSAGE (EventStrings.jm_getInstance_0)) this))))
+        (ForcedLogUtil.jm_log_2 (JR.get-field f_PERFORMANCE_MESSAGE (EventStrings.jm_getInstance_0)) this))))
     (define/public (jm_getPathFindingInfo_1 _geographicMapCellPosition)
     (let ()
       (let/ec jreturn
@@ -74,6 +75,7 @@
       (let/ec jreturn
         (jreturn 0))))))
 (define (WaypointBase.jclassValue) WaypointBase%)
+(JR.registerType "WaypointBase" WaypointBase%)
 
 (define WaypointBase.jcell_NULL_WAYPOINT_BASE 'jnone)
 (define (WaypointBase.jstatic_NULL_WAYPOINT_BASE)
@@ -87,7 +89,7 @@
     (set-field! f_allBinaryGameLayerManagerP this (AllBinaryGameLayerManager.jm_getNullInstance_0))
     (let ()
       (let/ec jreturn
-        (set-field! f_sound this _sound))))
+        (JR.set-field! f_sound this _sound))))
 (define (WaypointBase.jnew_1 _sound)
   (define this (new WaypointBase% [jclass "WaypointBase"]))
   (WaypointBase.jinit_1 this _sound)

@@ -22,12 +22,14 @@
 (define WaypointEventHandler%
   (class BasicEventHandler%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.layer.waypoint.event.WaypointEventHandler")
     (define/override (jm_process_2 _eventObject _eventListenerInterface)
     (let ([_waypointEventListenerInterface JR.null])
       (let/ec jreturn
         (set! _waypointEventListenerInterface _eventListenerInterface)
-        (send _waypointEventListenerInterface jm_onWaypointEvent_1 _eventObject))))))
+        (JR.send _waypointEventListenerInterface jm_onWaypointEvent_1 _eventObject))))))
 (define (WaypointEventHandler.jclassValue) WaypointEventHandler%)
+(JR.registerType "WaypointEventHandler" WaypointEventHandler%)
 
 (JR.registerClass! WaypointEventHandler% BasicEventHandler% #f)
 

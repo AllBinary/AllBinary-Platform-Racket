@@ -29,16 +29,18 @@
 (define PathFindingInfoFactory%
   (class BasePathFindingInfoFactory%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.media.graphics.geography.map.racetrack.PathFindingInfoFactory")
     (define/override (jm_getInstancePathFindingInfo_2 _geographicMapInterface _graphArray)
     (let ([_commonStrings JR.null][_pathFindingInfo JR.null])
       (let/ec jreturn
         (set! _commonStrings (CommonStrings.jm_getInstance_0))
-        (PreLogUtil.jm_put_3 (get-field f_START _commonStrings) this (get-field f_GET_INSTANCE _commonStrings))
+        (PreLogUtil.jm_put_3 (JR.get-field f_START _commonStrings) this (JR.get-field f_GET_INSTANCE _commonStrings))
         (set! _pathFindingInfo (PathFindingInfo.jnew_3 (PathFindingNodeCostInfoFactoryBase.jnew_0) (BasicArrayListS.jnew_1 1) (BasicArrayListS.jnew_1 1)))
-        (send (RaceTrackRoadsGeographicMapCellHistoryFactory.jm_getInstance_0) jm_init_0)
-        (send this jm_init_3 _geographicMapInterface _pathFindingInfo _graphArray)
+        (JR.send (RaceTrackRoadsGeographicMapCellHistoryFactory.jm_getInstance_0) jm_init_0)
+        (JR.send this jm_init_3 _geographicMapInterface _pathFindingInfo _graphArray)
         (jreturn _pathFindingInfo))))))
 (define (PathFindingInfoFactory.jclassValue) PathFindingInfoFactory%)
+(JR.registerType "PathFindingInfoFactory" PathFindingInfoFactory%)
 
 (JR.registerClass! PathFindingInfoFactory% BasePathFindingInfoFactory% #f)
 

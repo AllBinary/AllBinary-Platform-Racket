@@ -1,41 +1,40 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.input.media.image.capture
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.input.media.image.capture
 
-local BasicEventListenerInterface = require("org.allbinary.logic.util.event.BasicEventListenerInterface")
+(require racket/class racket/lazy-require
+  "../../../../../../allbinary_java.rkt"
+  "../../../../../../org/allbinary/logic/util/event/BasicEventListenerInterface.rkt")
+(provide (all-defined-out))
+(provide (all-from-out "../../../../../../org/allbinary/logic/util/event/BasicEventListenerInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define CapturedImageWorkerResultsListener%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.input.media.image.capture.CapturedImageWorkerResultsListener")
+    (define/public (jm_onCaptureEvent_1 _capturedimageworkerresultsevent)
+      (raise (JR.newException "AbstractMethodError" "onCaptureEvent")))))
+(define (CapturedImageWorkerResultsListener.jclassValue) CapturedImageWorkerResultsListener%)
+(JR.registerType "CapturedImageWorkerResultsListener" CapturedImageWorkerResultsListener%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
--- Java interface
-local CapturedImageWorkerResultsListener = {}
-CapturedImageWorkerResultsListener.__index = CapturedImageWorkerResultsListener
-CapturedImageWorkerResultsListener.className = "CapturedImageWorkerResultsListener"
-setmetatable(CapturedImageWorkerResultsListener, {__index = BasicEventListenerInterface})
+(define (CapturedImageWorkerResultsListener.jinit_0 this)
+  (void))
+(define (CapturedImageWorkerResultsListener.jnew_0)
+  (define this (new CapturedImageWorkerResultsListener% [jclass "CapturedImageWorkerResultsListener"]))
+  (CapturedImageWorkerResultsListener.jinit_0 this)
+  this)
 
 
-function CapturedImageWorkerResultsListener:onCaptureEvent(capturedimageworkerresultsevent)
-    error("abstract method onCaptureEvent")
-end
-
-return CapturedImageWorkerResultsListener
 

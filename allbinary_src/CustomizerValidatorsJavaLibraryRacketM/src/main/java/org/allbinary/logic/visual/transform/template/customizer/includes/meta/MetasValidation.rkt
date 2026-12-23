@@ -1,160 +1,127 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- II
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.logic.visual.transform.template.customizer.includes.meta
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; II
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.visual.transform.template.customizer.includes.meta
 
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
-local StoreFrontFactory = require("org.allbinary.business.context.modules.storefront.StoreFrontFactory")
-local StoreFrontInterface = require("org.allbinary.business.context.modules.storefront.StoreFrontInterface")
-local DomNodeInterface = require("org.allbinary.data.tree.dom.DomNodeInterface")
-local StdUtil = require("org.allbinary.logic.StdUtil")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local Validation = require("org.allbinary.logic.control.validate.Validation")
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local HtmlMetaAttributeDataFactory = require("org.allbinary.logic.visual.dhtml.html.head.meta.HtmlMetaAttributeDataFactory")
-local HtmlMetaAttributeValuesData = require("org.allbinary.logic.visual.dhtml.html.head.meta.HtmlMetaAttributeValuesData")
-local HtmlMetasData = require("org.allbinary.logic.visual.dhtml.html.head.meta.HtmlMetasData")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
-local Document = require("org.w3c.dom.Document")
-local Node = require("org.w3c.dom.Node")
+(require racket/class racket/lazy-require
+  "../../../../../../../../../allbinary_java.rkt"
+  "../../../../../../../../../org/allbinary/data/tree/dom/DomNodeInterface.rkt"
+  "../../../../../../../../../org/allbinary/logic/control/validate/Validation.rkt"
+  "../../../../../../../../../java/lang/Boolean.rkt")
+(lazy-require ["../../../../../../../../../org/allbinary/util/BasicArrayListD.rkt" (BasicArrayListD.jnew_0)])
+(lazy-require ["../../../../../../../../../org/allbinary/business/context/modules/storefront/StoreFrontFactory.rkt" (StoreFrontFactory.jm_getInstance_1)])
+(lazy-require ["../../../../../../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../../org/allbinary/logic/string/StringMaker.rkt" (StringMaker.jnew_0)])
+(lazy-require ["../../../../../../../../../org/allbinary/logic/visual/dhtml/html/head/meta/HtmlMetaAttributeDataFactory.rkt" (HtmlMetaAttributeDataFactory.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../../org/allbinary/logic/visual/dhtml/html/head/meta/HtmlMetaAttributeValuesData.rkt" (HtmlMetaAttributeValuesData.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../../org/allbinary/logic/visual/dhtml/html/head/meta/HtmlMetasData.rkt" (HtmlMetasData.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.rkt" (LogConfigTypeFactory.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.rkt" (LogConfigTypes.jstatic_LOGGING)])
+(lazy-require ["./MetaValidation.rkt" (MetaValidation.jnew_4)])
+(provide (all-defined-out))
+(provide (all-from-out "../../../../../../../../../org/allbinary/logic/control/validate/Validation.rkt"))
+(provide (all-from-out "../../../../../../../../../org/allbinary/data/tree/dom/DomNodeInterface.rkt"))
 
--- Java library Throwable. tostring gives the message like Java getMessage.
-local function java_exception(className, message, cause)
-    if cause == nil and type(message) == "table" then
-        cause = message
-        message = tostring(message)
-    end
-    local exception = {className = className, message = message, cause = cause}
-    function exception:getMessage() return self.message end
-    function exception:getCause() return self.cause end
-    function exception:printStackTrace() print(debug.traceback(tostring(self))) end
-    return setmetatable(exception, {__tostring = function(self) if self.message ~= nil then return tostring(self.message) end return self.className end})
-end
+(define MetasValidation%
+  (class Validation%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.visual.transform.template.customizer.includes.meta.MetasValidation")
+    (field [f_logUtil JR.null])
+    (field [f_storeFrontInterface JR.null])
+    (field [f_metaValidationVector JR.null])
+    (define/override (jm_isValid_0)
+    (let ([_valid JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLTAGSERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 "Failed to validate form" this (JR.get-field f_IS_VALID (JR.get-field f_commonStrings this)) _e)))
+            (jreturn #f)))])
+            (set! _valid #t)
+            (jreturn _valid)))))
+    (define/override (jm_validationInfo_0)
+    (let ([_stringBuffer JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLTAGSERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 "Failed to generate validation error info" this "validationInfo()" _e)))
+            (jreturn "Error Validating Form")))])
+            (set! _stringBuffer (StringMaker.jnew_0))
+            (jreturn (JR.send _stringBuffer jm_toString_0))))))
+    (define/override (jm_toValidationInfoDoc_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn JR.null))))
+    (define/override (jm_toValidationInfoNode_1 _document)
+    (let ()
+      (let/ec jreturn
+        (jreturn JR.null))))
+    (define/public (jm_toXmlNode_1 _document)
+    (let ([_node JR.null][_metaArray JR.null][_size JR.null][_metaValidation JR.null][_i JR.null])
+      (let/ec jreturn
+        (set! _node (JR.send _document jm_createElement_1 (JR.get-field f_NAME (HtmlMetasData.jm_getInstance_0))))
+        (set! _metaArray (JR.send (JR.get-field f_metaValidationVector this) jm_toArrayType_1 (JR.newArray JR.null (JR.send (JR.get-field f_metaValidationVector this) jm_size_0))))
+        (set! _size (JR.length _metaArray))
+        (begin
+            (set! _i 0)
+            (let/ec jbreak (let jloop () (when (< _i _size)
+                (let/ec jcontinue
+            (set! _metaValidation (vector-ref _metaArray _i))
+            (JR.send _node jm_appendChild_1 (JR.send _metaValidation jm_toXmlNode_1 _document)))
+                (set! _i (JR.i32 (+ _i 1))) (jloop)))))
+        (jreturn _node))))))
+(define (MetasValidation.jclassValue) MetasValidation%)
+(JR.registerType "MetasValidation" MetasValidation%)
 
-local function java_new_array(default, size, ...)
-    local array = {n = size}
-    for index = 1, size do
-        if select("#", ...) > 0 then array[index] = java_new_array(default, ...) else array[index] = default end
-    end
-    return array
-end
+(JR.registerClass! MetasValidation% Validation% #f)
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define (MetasValidation.jinit_1 this jp1)
+      (cond
+        [(and (or (JR.null? jp1) (string? jp1)))
+         ((lambda (_storeName)
+  (Validation.jinit_0 this)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    
+    
+    (let ([_contentValue JR.null][_keywordsMetaValidation JR.null][_abstractMetaValidation JR.null][_descriptionMetaValidation JR.null])
+      (let/ec jreturn
+        (JR.set-field! f_storeFrontInterface this (StoreFrontFactory.jm_getInstance_1 _storeName))
+        (JR.set-field! f_metaValidationVector this (BasicArrayListD.jnew_0))
+        (set! _contentValue (JR.concat (JR.send (JR.get-field f_storeFrontInterface this) jm_getName_0) " E-Commerce Site"))
+        (set! _keywordsMetaValidation (MetaValidation.jnew_4 (JR.get-field f_NAME (HtmlMetaAttributeDataFactory.jm_getInstance_0)) "Keywords" (JR.get-field f_KEYWORDS (HtmlMetaAttributeValuesData.jm_getInstance_0)) _contentValue))
+        (set! _abstractMetaValidation (MetaValidation.jnew_4 (JR.get-field f_NAME (HtmlMetaAttributeDataFactory.jm_getInstance_0)) "Abstract" (JR.get-field f_ABSTRACT (HtmlMetaAttributeValuesData.jm_getInstance_0)) _contentValue))
+        (set! _descriptionMetaValidation (MetaValidation.jnew_4 (JR.get-field f_NAME (HtmlMetaAttributeDataFactory.jm_getInstance_0)) "Description" (JR.get-field f_DESCRIPTION (HtmlMetaAttributeValuesData.jm_getInstance_0)) _contentValue))
+        (JR.send (JR.get-field f_metaValidationVector this) jm_add_1 _keywordsMetaValidation)
+        (JR.send (JR.get-field f_metaValidationVector this) jm_add_1 _abstractMetaValidation)
+        (JR.send (JR.get-field f_metaValidationVector this) jm_add_1 _descriptionMetaValidation)))) jp1)]
+        [else
+         ((lambda (_document)
+  (Validation.jinit_0 this)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    
+    
+    (let ()
+      (let/ec jreturn
+        (raise (JR.newException "Exception" (JR.get-field f_NOT_IMPLEMENTED (CommonStrings.jm_getInstance_0))))))) jp1)]))
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local MetasValidation = {}
-MetasValidation.__index = MetasValidation
-MetasValidation.className = "MetasValidation"
-setmetatable(MetasValidation, {__index = Validation})
-
-function MetasValidation:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.storeFrontInterface = nil
-    self.metaValidationVector = nil
-end
-
-function MetasValidation.new(...)
-    local count = select("#", ...)
-    if count == 1 then return MetasValidation._new1(...)
-    elseif count == 1 then return MetasValidation._new1(...)
-    end
-end
-
-
-function MetasValidation._new1(storeName)
-    local self = setmetatable(Validation.new(), MetasValidation)
-    self:_init_fields()
-        self.storeFrontInterface = StoreFrontFactory.getInstance(storeName)
-        self.metaValidationVector = BasicArrayListD.new()
-        local contentValue = self.storeFrontInterface:getName() .. " E-Commerce Site"
-        local keywordsMetaValidation = MetaValidation.new(HtmlMetaAttributeDataFactory.getInstance().NAME, "Keywords", HtmlMetaAttributeValuesData.getInstance().KEYWORDS, contentValue)
-        local abstractMetaValidation = MetaValidation.new(HtmlMetaAttributeDataFactory.getInstance().NAME, "Abstract", HtmlMetaAttributeValuesData.getInstance().ABSTRACT, contentValue)
-        local descriptionMetaValidation = MetaValidation.new(HtmlMetaAttributeDataFactory.getInstance().NAME, "Description", HtmlMetaAttributeValuesData.getInstance().DESCRIPTION, contentValue)
-        self.metaValidationVector:add(keywordsMetaValidation)
-        self.metaValidationVector:add(abstractMetaValidation)
-        self.metaValidationVector:add(descriptionMetaValidation)
-    return self
-end
-
-
-function MetasValidation._new1(document)
-    local self = setmetatable(Validation.new(), MetasValidation)
-    self:_init_fields()
-        error(java_exception("Exception", CommonStrings.getInstance().NOT_IMPLEMENTED), 0)
-    return self
-end
-
-
-function MetasValidation:isValid()
-        local try_ok, try_error = pcall(function()
-            local valid = true
-            return valid
-        end)
-        if not try_ok then
-            local e = try_error
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLTAGSERROR) then
-                self.logUtil:put("Failed to validate form", self, self.commonStrings.IS_VALID, e)
-            end
-            return false
-        end
-end
-
-
-function MetasValidation:validationInfo()
-        local try_ok, try_error = pcall(function()
-            local stringBuffer = StringMaker.new()
-            return tostring(stringBuffer)
-        end)
-        if not try_ok then
-            local e = try_error
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLTAGSERROR) then
-                self.logUtil:put("Failed to generate validation error info", self, "validationInfo()", e)
-            end
-            return "Error Validating Form"
-        end
-end
+(define (MetasValidation.jnew_1 jp1)
+  (JR.clinitChain Validation%)
+  (define this (new MetasValidation% [jclass "MetasValidation"]))
+  (MetasValidation.jinit_1 this jp1)
+  this)
 
 
-function MetasValidation:toValidationInfoDoc()
-        return nil
-end
-
-
-function MetasValidation:toValidationInfoNode(document)
-        return nil
-end
-
-
--- throws Exception
-function MetasValidation:toXmlNode(document)
-        local node = document:createElement(HtmlMetasData.getInstance().NAME)
-        local metaArray = self.metaValidationVector:toArrayType(java_new_array(nil, self.metaValidationVector:size()))
-        local size = (metaArray.n or #metaArray)
-        for i = 0, size - 1 do
-            local metaValidation = metaArray[i + 1]
-            node:appendChild(metaValidation:toXmlNode(document))
-        end
-        return node
-end
-
-return MetasValidation
 

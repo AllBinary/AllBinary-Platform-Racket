@@ -1,121 +1,114 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package admin.taghelpers
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package admin.taghelpers
 
--- local HashMap = require("java.util.HashMap")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
--- local PageContext = require("javax.servlet.jsp.PageContext")
-local GLOBALS2 = require("org.allbinary.globals.GLOBALS2")
-local RequestMapInterface = require("org.allbinary.logic.communication.http.request.RequestMapInterface")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local StringValidationUtil = require("org.allbinary.logic.string.StringValidationUtil")
-local CommonSeps = require("org.allbinary.string.CommonSeps")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
-local HelperTag = require("tags.HelperTag")
+(require racket/class racket/lazy-require
+  "../../allbinary_java.rkt"
+  "../../java/util/HashMap.rkt")
+(lazy-require ["../../org/allbinary/globals/GLOBALS2.rkt" (GLOBALS2.jstatic_ADMINCOMMAND)])
+(lazy-require ["../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../org/allbinary/logic/string/StringMaker.rkt" (StringMaker.jnew_0)])
+(lazy-require ["../../org/allbinary/logic/string/StringValidationUtil.rkt" (StringValidationUtil.jm_getInstance_0)])
+(lazy-require ["../../org/allbinary/string/CommonSeps.rkt" (CommonSeps.jm_getInstance_0)])
+(lazy-require ["../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
+(lazy-require ["../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.rkt" (LogConfigTypeFactory.jm_getInstance_0)])
+(lazy-require ["../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.rkt" (LogConfigTypes.jstatic_LOGGING)])
+(lazy-require ["./InventoryItemViewParentTagHelper.rkt" (InventoryItemViewParentTagHelper.jm_getInstance_0)])
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define MultipartRequestParamForwardHelper%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "admin.taghelpers.MultipartRequestParamForwardHelper")
+    (field [f_logUtil JR.null])
+    (field [f_pageContext JR.null])
+    (field [f_requestMapInterface JR.null])
+    (field [f_page JR.null])
+    (field [f_command JR.null])
+    (field [f_paramVector JR.null])
+    (define/public (jm_forward_0)
+    (let ([_params JR.null][_stringBuffer JR.null][_commonStrings JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (set! _commonStrings (CommonStrings.jm_getInstance_0))
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLTAGSERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION _commonStrings) this "forward()" _e)))))])
+            (when (JR.send this jm_shouldForward_0)
+                (begin
+                (set! _params (JR.send this jm_getParams_0))
+                (set! _stringBuffer (StringMaker.jnew_0))
+                (JR.send _stringBuffer jm_append_1 (JR.get-field f_page this))
+                (JR.send _stringBuffer jm_append_1 _params)
+                (JR.send (JR.get-field f_pageContext this) jm_forward_1 (JR.send _stringBuffer jm_toString_0))))))))
+    (define/public (jm_getParams_0)
+    (let ([_commonSeps JR.null][_AMP JR.null][_QUESTION JR.null][_EQUALS JR.null][_hashMap JR.null][_stringBuffer JR.null][_size JR.null][_key JR.null][_value JR.null][_index JR.null])
+      (let/ec jreturn
+        (set! _commonSeps (CommonSeps.jm_getInstance_0))
+        (set! _AMP (JR.get-field f_AMPERSAND _commonSeps))
+        (set! _QUESTION (JR.get-field f_QUESTION _commonSeps))
+        (set! _EQUALS (JR.get-field f_EQUALS _commonSeps))
+        (set! _hashMap (JR.send (JR.get-field f_requestMapInterface this) jm_getRequestHashMap_0))
+        (set! _stringBuffer (StringMaker.jnew_0))
+        (set! _size (JR.send (JR.get-field f_paramVector this) jm_size_0))
+        (begin
+            (set! _index 0)
+            (let/ec jbreak (let jloop () (when (< _index _size)
+                (let/ec jcontinue
+            (set! _key (JR.send (JR.get-field f_paramVector this) jm_get_1 _index))
+            (set! _value (JR.send _hashMap jm_get_1 _key))
+            (if (not (= _index 0))
+                (begin
+                (JR.send _stringBuffer jm_append_1 _AMP))
+                (begin
+                (JR.send _stringBuffer jm_append_1 _QUESTION)))
+            (JR.send _stringBuffer jm_append_1 _key)
+            (JR.send _stringBuffer jm_append_1 _EQUALS)
+            (JR.send _stringBuffer jm_append_1 _value))
+                (set! _index (JR.i32 (+ _index 1))) (jloop)))))
+        (jreturn (JR.send _stringBuffer jm_toString_0)))))
+    (define/public (jm_shouldForward_0)
+    (let ([_hashMap JR.null][_requestCommand JR.null])
+      (let/ec jreturn
+        (set! _hashMap (JR.send (JR.get-field f_requestMapInterface this) jm_getRequestHashMap_0))
+        (set! _requestCommand (JR.send _hashMap jm_get_1 (GLOBALS2.jstatic_ADMINCOMMAND)))
+        (when (or (JR.send (StringValidationUtil.jm_getInstance_0) jm_isEmpty_1 (JR.get-field f_command this)) (and (not (JR.send (StringValidationUtil.jm_getInstance_0) jm_isEmpty_1 _requestCommand)) (eq? (JR.compareTo (JR.get-field f_command this) _requestCommand) 0)))
+            (begin
+            (jreturn #t)))
+        (jreturn #f))))))
+(define (MultipartRequestParamForwardHelper.jclassValue) MultipartRequestParamForwardHelper%)
+(JR.registerType "MultipartRequestParamForwardHelper" MultipartRequestParamForwardHelper%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local MultipartRequestParamForwardHelper = {}
-MultipartRequestParamForwardHelper.__index = MultipartRequestParamForwardHelper
-MultipartRequestParamForwardHelper.className = "MultipartRequestParamForwardHelper"
-
-function MultipartRequestParamForwardHelper:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.pageContext = nil
-    self.requestMapInterface = nil
-    self.page = nil
-    self.command = nil
-    self.paramVector = nil
-end
-
-
-function MultipartRequestParamForwardHelper.new(parentHelperTag, page, command, paramVector, pageContext)
-    local self = setmetatable({}, MultipartRequestParamForwardHelper)
-    self:_init_fields()
-        self.pageContext = pageContext
-        self.page = page
-        self.command = command
-        self.paramVector = paramVector
-        self.requestMapInterface = InventoryItemViewParentTagHelper.getInstance():getRequestMapInterface(parentHelperTag)
-    return self
-end
+(define (MultipartRequestParamForwardHelper.jinit_5 this _parentHelperTag _page _command _paramVector _pageContext)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    
+    
+    
+    
+    
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_pageContext this _pageContext)
+        (JR.set-field! f_page this _page)
+        (JR.set-field! f_command this _command)
+        (JR.set-field! f_paramVector this _paramVector)
+        (JR.set-field! f_requestMapInterface this (JR.send (InventoryItemViewParentTagHelper.jm_getInstance_0) jm_getRequestMapInterface_1 _parentHelperTag)))))
+(define (MultipartRequestParamForwardHelper.jnew_5 _parentHelperTag _page _command _paramVector _pageContext)
+  (define this (new MultipartRequestParamForwardHelper% [jclass "MultipartRequestParamForwardHelper"]))
+  (MultipartRequestParamForwardHelper.jinit_5 this _parentHelperTag _page _command _paramVector _pageContext)
+  this)
 
 
--- throws Exception
-function MultipartRequestParamForwardHelper:forward()
-        local try_ok, try_error = pcall(function()
-            if self:shouldForward() then
-                local params = self:getParams()
-                local stringBuffer = StringMaker.new()
-                stringBuffer:append(self.page)
-                stringBuffer:append(params)
-                self.pageContext:forward(tostring(stringBuffer))
-            end
-        end)
-        if not try_ok then
-            local e = try_error
-            local commonStrings = CommonStrings.getInstance()
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLTAGSERROR) then
-                self.logUtil:put(commonStrings.EXCEPTION, self, "forward()", e)
-            end
-        end
-end
-
-
-function MultipartRequestParamForwardHelper:getParams()
-        local commonSeps = CommonSeps.getInstance()
-        local AMP = commonSeps.AMPERSAND
-        local QUESTION = commonSeps.QUESTION
-        local EQUALS = commonSeps.EQUALS
-        local hashMap = self.requestMapInterface:getRequestHashMap()
-        local stringBuffer = StringMaker.new()
-        local size = self.paramVector:size()
-        for index = 0, size - 1 do
-            local key = self.paramVector:get(index)
-            local value = hashMap:get(key)
-            if index ~= 0 then
-                stringBuffer:append(AMP)
-            else
-                stringBuffer:append(QUESTION)
-            end
-            stringBuffer:append(key)
-            stringBuffer:append(EQUALS)
-            stringBuffer:append(value)
-        end
-        return tostring(stringBuffer)
-end
-
-
-function MultipartRequestParamForwardHelper:shouldForward()
-        local hashMap = self.requestMapInterface:getRequestHashMap()
-        local requestCommand = hashMap:get(self.GLOBALS2.ADMINCOMMAND)
-        if StringValidationUtil.getInstance():isEmpty(self.command) or (not StringValidationUtil.getInstance():isEmpty(requestCommand) and ((self.command < requestCommand and -1) or (self.command > requestCommand and 1) or 0) == 0) then
-            return true
-        end
-        return false
-end
-
-return MultipartRequestParamForwardHelper
 

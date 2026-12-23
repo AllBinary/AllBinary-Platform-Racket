@@ -1,74 +1,77 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.logic.java.anyType
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.java.anyType
 
--- local Constructor = require("java.lang.reflect.Constructor")
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local CommonSeps = require("org.allbinary.string.CommonSeps")
+(require racket/class racket/lazy-require
+  "../../../../../allbinary_java.rkt")
+(lazy-require ["../../../../../org/allbinary/logic/string/StringMaker.rkt" (StringMaker.jnew_0)])
+(lazy-require ["../../../../../org/allbinary/string/CommonSeps.rkt" (CommonSeps.jm_getInstance_0)])
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define ConstructorUtil%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.java.anyType.ConstructorUtil")))
+(define (ConstructorUtil.jclassValue) ConstructorUtil%)
+(JR.registerType "ConstructorUtil" ConstructorUtil%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define (ConstructorUtil.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
+(define (ConstructorUtil.jnew_0)
+  (define this (new ConstructorUtil% [jclass "ConstructorUtil"]))
+  (ConstructorUtil.jinit_0 this)
+  this)
 
-local ConstructorUtil = {}
-ConstructorUtil.__index = ConstructorUtil
-ConstructorUtil.className = "ConstructorUtil"
+(define (ConstructorUtil.jm_viewAll_2 _myClass _lineBreak)
+    (let ([_stringBuffer JR.null][_constructor JR.null][_index JR.null])
+      (let/ec jreturn
+        (set! _stringBuffer (StringMaker.jnew_0))
+        (set! _constructor (JR.send _myClass jm_getConstructors_0))
+        (JR.send _stringBuffer jm_append_1 "Constructors: ")
+        (JR.send _stringBuffer jm_append_1 _lineBreak)
+        (begin
+            (set! _index 0)
+            (let/ec jbreak (let jloop () (when (< _index (JR.length _constructor))
+                (let/ec jcontinue
+            (JR.send _stringBuffer jm_append_1 (ConstructorUtil.jm_view_2 (vector-ref _constructor _index) _lineBreak)))
+                (set! _index (JR.i32 (+ _index 1))) (jloop)))))
+        (jreturn (JR.send _stringBuffer jm_toString_0)))))
+
+(define (ConstructorUtil.jm_view_2 _constructor _lineBreak)
+    (let ([_commonSeps JR.null][_stringBuffer JR.null][_classes JR.null][_index JR.null])
+      (let/ec jreturn
+        (if (not (JR.null? _constructor))
+            (begin
+            (set! _commonSeps (CommonSeps.jm_getInstance_0))
+            (set! _stringBuffer (StringMaker.jnew_0))
+            (JR.send _stringBuffer jm_append_1 (JR.send _constructor jm_getName_0))
+            (set! _classes (JR.send _constructor jm_getParameterTypes_0))
+            (begin
+                (set! _index 0)
+                (let/ec jbreak (let jloop () (when (< _index (JR.length _classes))
+                    (let/ec jcontinue
+                (JR.send _stringBuffer jm_append_1 (JR.get-field f_SPACE _commonSeps))
+                (JR.send _stringBuffer jm_append_1 (JR.send (vector-ref _classes _index) jm_getName_0))
+                (JR.send _stringBuffer jm_append_1 (JR.get-field f_COLON _commonSeps))
+                (JR.send _stringBuffer jm_appendint_1 _index))
+                    (set! _index (JR.i32 (+ _index 1))) (jloop)))))
+            (JR.send _stringBuffer jm_append_1 _lineBreak)
+            (jreturn (JR.send _stringBuffer jm_toString_0)))
+            (begin
+            (jreturn "Constructor Null"))))))
 
 
-function ConstructorUtil.new()
-    local self = setmetatable({}, ConstructorUtil)
-    return self
-end
-
-
-function ConstructorUtil.viewAll(myClass, lineBreak)
-        local stringBuffer = StringMaker.new()
-        local constructor = myClass:getConstructors()
-        stringBuffer:append("Constructors: ")
-        stringBuffer:append(lineBreak)
-        for index = 0, (constructor.n or #constructor) - 1 do
-            stringBuffer:append(ConstructorUtil.view(constructor[index + 1], lineBreak))
-        end
-        return tostring(stringBuffer)
-end
-
-
-function ConstructorUtil.view(constructor, lineBreak)
-        if constructor ~= nil then
-            local commonSeps = CommonSeps.getInstance()
-            local stringBuffer = StringMaker.new()
-            stringBuffer:append(constructor:getName())
-            local classes = constructor:getParameterTypes()
-            for index = 0, (classes.n or #classes) - 1 do
-                stringBuffer:append(commonSeps.SPACE)
-                stringBuffer:append(classes[index + 1]:getName())
-                stringBuffer:append(commonSeps.COLON)
-                stringBuffer:appendint(index)
-            end
-            stringBuffer:append(lineBreak)
-            return tostring(stringBuffer)
-        else
-            return "Constructor Null"
-        end
-end
-
-return ConstructorUtil
 

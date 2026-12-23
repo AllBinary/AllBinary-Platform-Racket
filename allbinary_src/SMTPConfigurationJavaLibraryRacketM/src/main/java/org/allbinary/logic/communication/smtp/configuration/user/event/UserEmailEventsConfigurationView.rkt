@@ -1,107 +1,107 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.logic.communication.smtp.configuration.user.event
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.communication.smtp.configuration.user.event
 
--- local HashMap = require("java.util.HashMap")
--- local Set = require("java.util.Set")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
-local DomNodeInterface = require("org.allbinary.data.tree.dom.DomNodeInterface")
-local DomSearchHelper = require("org.allbinary.data.tree.dom.DomSearchHelper")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
-local Document = require("org.w3c.dom.Document")
-local Node = require("org.w3c.dom.Node")
-local NodeList = require("org.w3c.dom.NodeList")
+(require racket/class racket/lazy-require
+  "../../../../../../../../allbinary_java.rkt"
+  "../../../../../../../../java/util/HashMap.rkt"
+  "../../../../../../../../java/util/Set.rkt"
+  "../../../../../../../../org/allbinary/data/tree/dom/DomNodeInterface.rkt")
+(lazy-require ["../../../../../../../../org/allbinary/data/tree/dom/DomSearchHelper.rkt" (DomSearchHelper.jm_getAllNodesNoThrow_2)])
+(lazy-require ["../../../../../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.rkt" (LogConfigTypeFactory.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.rkt" (LogConfigTypes.jstatic_LOGGING)])
+(lazy-require ["./UserEmailEventsConfiguration.rkt" (UserEmailEventsConfiguration.jnew_0)])
+(lazy-require ["./UserEmailEventConfigurationData.rkt" (UserEmailEventConfigurationData.jstatic_NAME)])
+(lazy-require ["./UserEmailEventConfigurationView.rkt" (UserEmailEventConfigurationView.jnew_1)])
+(lazy-require ["./UserEmailEventsConfigurationMapping.rkt" (UserEmailEventsConfigurationMapping.jnew_1)])
+(lazy-require ["./UserEmailEventsConfigurationData.rkt" (UserEmailEventsConfigurationData.jstatic_NAME)])
+(provide (all-defined-out))
+(provide (all-from-out "../../../../../../../../org/allbinary/data/tree/dom/DomNodeInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define UserEmailEventsConfigurationView%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.communication.smtp.configuration.user.event.UserEmailEventsConfigurationView")
+    (field [f_logUtil JR.null])
+    (field [f_commonStrings JR.null])
+    (field [f_userEmailEventsConfigurationInterface JR.null])
+    (define/public (jm_getUserEmailEventsConfigurationInterface_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_userEmailEventsConfigurationInterface this)))))
+    (define/public (jm_toXmlNode_1 _document)
+    (let ([_userEmailConfigurationMapping JR.null][_node JR.null][_emailEventHashMap JR.null][_set JR.null][_eventNameArray JR.null][_size JR.null][_eventName JR.null][_userEmailEventsConfigurationInterface JR.null][_userEmailEventConfigurationView JR.null][_index JR.null])
+      (let/ec jreturn
+        (set! _userEmailConfigurationMapping (UserEmailEventsConfigurationMapping.jnew_1 (JR.get-field f_userEmailEventsConfigurationInterface this)))
+        (set! _node (JR.send _document jm_createElement_1 (UserEmailEventsConfigurationData.jstatic_NAME)))
+        (set! _emailEventHashMap (JR.send (JR.send this jm_getUserEmailEventsConfigurationInterface_0) jm_getEventConfigurationHashMap_0))
+        (set! _set (JR.send _emailEventHashMap jm_keySet_0))
+        (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_EMAILLOGGING (LogConfigTypeFactory.jm_getInstance_0)))
+            (begin
+            (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat "Number Of Email Events Specified in file: " (JR.str (JR.send _set jm_size_0))) this (JR.get-field f_CONSTRUCTOR (JR.get-field f_commonStrings this)))))
+        (set! _eventNameArray (JR.send _set jm_toArray_0))
+        (set! _size (JR.length _eventNameArray))
+        (begin
+            (set! _index 0)
+            (let/ec jbreak (let jloop () (when (< _index _size)
+                (let/ec jcontinue
+            (set! _eventName (vector-ref _eventNameArray _index))
+            (set! _userEmailEventsConfigurationInterface (JR.send _emailEventHashMap jm_get_1 _eventName))
+            (set! _userEmailEventConfigurationView (UserEmailEventConfigurationView.jnew_1 _userEmailEventsConfigurationInterface))
+            (JR.send _node jm_appendChild_1 (JR.send _userEmailEventConfigurationView jm_toXmlNode_1 _document)))
+                (set! _index (JR.i32 (+ _index 1))) (jloop)))))
+        (jreturn _node))))))
+(define (UserEmailEventsConfigurationView.jclassValue) UserEmailEventsConfigurationView%)
+(JR.registerType "UserEmailEventsConfigurationView" UserEmailEventsConfigurationView%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define (UserEmailEventsConfigurationView.jinit_1 this jp1)
+      (cond
+        [(and (JR.namedInstance? jp1 "Node"))
+         ((lambda (_node)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    
+    (let ([_childNodeList JR.null][_emailEventConfigurationNodeVector JR.null][_size JR.null][_userEmailConfigurationNode JR.null][_userEmailEventConfigurationView JR.null][_index JR.null])
+      (let/ec jreturn
+        (JR.set-field! f_userEmailEventsConfigurationInterface this (UserEmailEventsConfiguration.jnew_0))
+        (set! _childNodeList (JR.send _node jm_getChildNodes_0))
+        (set! _emailEventConfigurationNodeVector (DomSearchHelper.jm_getAllNodesNoThrow_2 (UserEmailEventConfigurationData.jstatic_NAME) _childNodeList))
+        (set! _size (JR.send _emailEventConfigurationNodeVector jm_size_0))
+        (begin
+            (set! _index 0)
+            (let/ec jbreak (let jloop () (when (< _index _size)
+                (let/ec jcontinue
+            (set! _userEmailConfigurationNode (JR.send _emailEventConfigurationNodeVector jm_get_1 _index))
+            (set! _userEmailEventConfigurationView (UserEmailEventConfigurationView.jnew_1 _userEmailConfigurationNode))
+            (JR.send (JR.get-field f_userEmailEventsConfigurationInterface this) jm_addUserEmailEventConfiguration_1 (JR.send _userEmailEventConfigurationView jm_getUserEmailEventConfigurationInterface_0)))
+                (set! _index (JR.i32 (+ _index 1))) (jloop)))))))) jp1)]
+        [else
+         ((lambda (_userEmailEventsConfigurationInterface)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_userEmailEventsConfigurationInterface this _userEmailEventsConfigurationInterface)))) jp1)]))
 
-local UserEmailEventsConfigurationView = {}
-UserEmailEventsConfigurationView.__index = UserEmailEventsConfigurationView
-UserEmailEventsConfigurationView.className = "UserEmailEventsConfigurationView"
-
-function UserEmailEventsConfigurationView:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.commonStrings = CommonStrings.getInstance()
-    self.userEmailEventsConfigurationInterface = nil
-end
-
-function UserEmailEventsConfigurationView.new(...)
-    local count = select("#", ...)
-    if count == 1 then return UserEmailEventsConfigurationView._new1(...)
-    elseif count == 1 then return UserEmailEventsConfigurationView._new1(...)
-    end
-end
-
-
-function UserEmailEventsConfigurationView._new1(node)
-    local self = setmetatable({}, UserEmailEventsConfigurationView)
-    self:_init_fields()
-        self.userEmailEventsConfigurationInterface = UserEmailEventsConfiguration.new()
-        local childNodeList = node:getChildNodes()
-        local emailEventConfigurationNodeVector = DomSearchHelper.getAllNodesNoThrow(UserEmailEventConfigurationData.NAME, childNodeList)
-        local size = emailEventConfigurationNodeVector:size()
-        for index = 0, size - 1 do
-            local userEmailConfigurationNode = emailEventConfigurationNodeVector:get(index)
-            local userEmailEventConfigurationView = UserEmailEventConfigurationView.new(userEmailConfigurationNode)
-            self.userEmailEventsConfigurationInterface:addUserEmailEventConfiguration(userEmailEventConfigurationView:getUserEmailEventConfigurationInterface())
-        end
-    return self
-end
+(define (UserEmailEventsConfigurationView.jnew_1 jp1)
+  (define this (new UserEmailEventsConfigurationView% [jclass "UserEmailEventsConfigurationView"]))
+  (UserEmailEventsConfigurationView.jinit_1 this jp1)
+  this)
 
 
-function UserEmailEventsConfigurationView._new1(userEmailEventsConfigurationInterface)
-    local self = setmetatable({}, UserEmailEventsConfigurationView)
-    self:_init_fields()
-        self.userEmailEventsConfigurationInterface = userEmailEventsConfigurationInterface
-    return self
-end
-
-
-function UserEmailEventsConfigurationView:getUserEmailEventsConfigurationInterface()
-        return self.userEmailEventsConfigurationInterface
-end
-
-
--- throws Exception
-function UserEmailEventsConfigurationView:toXmlNode(document)
-        local userEmailConfigurationMapping = UserEmailEventsConfigurationMapping.new(self.userEmailEventsConfigurationInterface)
-        local node = document:createElement(UserEmailEventsConfigurationData.NAME)
-        local emailEventHashMap = self:getUserEmailEventsConfigurationInterface():getEventConfigurationHashMap()
-        local set = emailEventHashMap:keySet()
-        if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().EMAILLOGGING) then
-            self.logUtil:putF("Number Of Email Events Specified in file: " .. tostring(set:size()), self, self.commonStrings.CONSTRUCTOR)
-        end
-        local eventNameArray = set:toArray()
-        local size = (eventNameArray.n or #eventNameArray)
-        for index = 0, size - 1 do
-            local eventName = eventNameArray[index + 1]
-            local userEmailEventsConfigurationInterface = emailEventHashMap:get(eventName)
-            local userEmailEventConfigurationView = UserEmailEventConfigurationView.new(userEmailEventsConfigurationInterface)
-            node:appendChild(userEmailEventConfigurationView:toXmlNode(document))
-        end
-        return node
-end
-
-return UserEmailEventsConfigurationView
 

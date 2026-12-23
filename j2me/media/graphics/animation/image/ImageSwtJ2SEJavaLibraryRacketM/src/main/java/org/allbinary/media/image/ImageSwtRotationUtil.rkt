@@ -83,7 +83,7 @@
             (begin
             (set! _columns _size)))
         (set! _rows (JR.idiv _size _columns))
-        (when (not (= (remainder _size _columns) 0))
+        (when (not (= (JR.irem _size _columns) 0))
             (begin
             (set! _rows (JR.i32 (+ _rows 1)))))
         (set! _firstBufferedImage (vector-ref _bufferedImageArray 0))

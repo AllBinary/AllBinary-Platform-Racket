@@ -24,11 +24,13 @@
 (define RandomPatrolAIFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.ag.ai.scroller.RandomPatrolAIFactory")
     (define/public (jm_getInstance_3 _hashtable _ownerLayerInterface _gameInput)
     (let ()
       (let/ec jreturn
         (jreturn (RandomPatrolAI.jnew_3 _hashtable _ownerLayerInterface _gameInput)))))))
 (define (RandomPatrolAIFactory.jclassValue) RandomPatrolAIFactory%)
+(JR.registerType "RandomPatrolAIFactory" RandomPatrolAIFactory%)
 
 (define (RandomPatrolAIFactory.jinit_0 this)
   (void))

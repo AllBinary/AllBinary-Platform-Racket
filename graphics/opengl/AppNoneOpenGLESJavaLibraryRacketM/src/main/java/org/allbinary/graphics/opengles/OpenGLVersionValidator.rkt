@@ -1,65 +1,60 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2025 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.graphics.opengles
+#lang racket/base
+;; 
+;; AllBinary Open License Version 1 
+;; Copyright (c) 2025 AllBinary 
+;;  
+;; By agreeing to this license you and any business entity you represent are 
+;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;  
+;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;  
+;; Created By: Travis Berthelot 
+;;   
+;; Generated Code Do Not Modify
+;; package org.allbinary.graphics.opengles
 
-local ShaderComposite = require("org.allbinary.graphics.opengles.shader.ShaderComposite")
+(require racket/class racket/lazy-require
+  "../../../../allbinary_java.rkt")
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define OpenGLVersionValidator%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.opengles.OpenGLVersionValidator")
+    (field [f_EGL_CONTEXT_CLIENT_VERSION_VALUE 0])
+    (define/public (jm_isGL31OrHigher_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn #f))))
+    (define/public (jm_isAvailable_1 _glVersionRequired)
+    (let ()
+      (let/ec jreturn
+        (jreturn #f))))
+    (define/public (jm_setShaderComposite_2 _shaderComposite _anyType)
+    (let ()
+      (let/ec jreturn (void))))))
+(define (OpenGLVersionValidator.jclassValue) OpenGLVersionValidator%)
+(JR.registerType "OpenGLVersionValidator" OpenGLVersionValidator%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define OpenGLVersionValidator.jcell_instance 'jnone)
+(define (OpenGLVersionValidator.jstatic_instance)
+  (when (eq? OpenGLVersionValidator.jcell_instance 'jnone) (set! OpenGLVersionValidator.jcell_instance (OpenGLVersionValidator.jnew_0)))
+  OpenGLVersionValidator.jcell_instance)
+(define (OpenGLVersionValidator.jsetstatic_instance value) (set! OpenGLVersionValidator.jcell_instance value))
 
-local OpenGLVersionValidator = {}
-OpenGLVersionValidator.__index = OpenGLVersionValidator
-OpenGLVersionValidator.className = "OpenGLVersionValidator"
+(define (OpenGLVersionValidator.jinit_0 this)
+    (set-field! f_EGL_CONTEXT_CLIENT_VERSION_VALUE this (JR.i32 (- 1)))
+  (void))
+(define (OpenGLVersionValidator.jnew_0)
+  (define this (new OpenGLVersionValidator% [jclass "OpenGLVersionValidator"]))
+  (OpenGLVersionValidator.jinit_0 this)
+  this)
 
-function OpenGLVersionValidator:_init_fields()
-    self.EGL_CONTEXT_CLIENT_VERSION_VALUE = -1
-end
-
-function OpenGLVersionValidator.new()
-    local self = setmetatable({}, OpenGLVersionValidator)
-    self:_init_fields()
-    return self
-end
-
-
-function OpenGLVersionValidator.getInstance()
-        return OpenGLVersionValidator.instance
-end
-
-
-function OpenGLVersionValidator:isGL31OrHigher()
-        return false
-end
-
-
-function OpenGLVersionValidator:isAvailable(glVersionRequired)
-        return false
-end
+(define (OpenGLVersionValidator.jm_getInstance_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (OpenGLVersionValidator.jstatic_instance)))))
 
 
-function OpenGLVersionValidator:setShaderComposite(shaderComposite, anyType)
-end
-
-OpenGLVersionValidator.instance = OpenGLVersionValidator.new()
-
-return OpenGLVersionValidator
 

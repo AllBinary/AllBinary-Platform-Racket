@@ -26,6 +26,7 @@
 (define PreGameSelectorPaintable%
   (class InitUpdatePaintable%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.displayable.canvas.PreGameSelectorPaintable")
     (field [f_title JR.null])
     (field [f_canvasDrawLineString JR.null])
     (field [f_preGameScrollSelectionForm JR.null])
@@ -33,18 +34,19 @@
     (let ([_displayInfo JR.null])
       (let/ec jreturn
         (set! _displayInfo (DisplayInfoSingleton.jm_getInstance_0))
-        (set-field! f_canvasDrawLineString this (CanvasDrawLineString.jnew_2 (send _displayInfo jm_getLastHalfWidth_0) 0)))))
+        (JR.set-field! f_canvasDrawLineString this (CanvasDrawLineString.jnew_2 (JR.send _displayInfo jm_getLastHalfWidth_0) 0)))))
     (define/override (jm_paint_1 _graphics)
     (let ()
       (let/ec jreturn
-        (send _graphics jm_setColor_1 (JR.className (get-field f_WHITE (BasicColorFactory.jm_getInstance_0))))
-        (send (get-field f_canvasDrawLineString this) jm_paint_3 _graphics (get-field f_title this) 0)
-        (send (send this jm_getPreGameSelectionForm_0) jm_paint_1 _graphics))))
+        (JR.send _graphics jm_setColor_1 (JR.valueCall (JR.get-field f_WHITE (BasicColorFactory.jm_getInstance_0)) 'jm_intValue_0))
+        (JR.send (JR.get-field f_canvasDrawLineString this) jm_paint_3 _graphics (JR.get-field f_title this) 0)
+        (JR.send (JR.send this jm_getPreGameSelectionForm_0) jm_paint_1 _graphics))))
     (define/public (jm_getPreGameSelectionForm_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_preGameScrollSelectionForm this)))))))
+        (jreturn (JR.get-field f_preGameScrollSelectionForm this)))))))
 (define (PreGameSelectorPaintable.jclassValue) PreGameSelectorPaintable%)
+(JR.registerType "PreGameSelectorPaintable" PreGameSelectorPaintable%)
 
 (JR.registerClass! PreGameSelectorPaintable% InitUpdatePaintable% #f)
 
@@ -55,10 +57,10 @@
     
     (let ([_displayInfo JR.null])
       (let/ec jreturn
-        (set-field! f_title this _title)
+        (JR.set-field! f_title this _title)
         (set! _displayInfo (DisplayInfoSingleton.jm_getInstance_0))
-        (set-field! f_canvasDrawLineString this (CanvasDrawLineString.jnew_2 (send _displayInfo jm_getLastHalfWidth_0) 0))
-        (set-field! f_preGameScrollSelectionForm this _preGameScrollSelectionForm))))
+        (JR.set-field! f_canvasDrawLineString this (CanvasDrawLineString.jnew_2 (JR.send _displayInfo jm_getLastHalfWidth_0) 0))
+        (JR.set-field! f_preGameScrollSelectionForm this _preGameScrollSelectionForm))))
 (define (PreGameSelectorPaintable.jnew_2 _title _preGameScrollSelectionForm)
   (JR.clinitChain InitUpdatePaintable%)
   (define this (new PreGameSelectorPaintable% [jclass "PreGameSelectorPaintable"]))

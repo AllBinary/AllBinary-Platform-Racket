@@ -1,202 +1,191 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.input.automation.actions.script.condition.processors.input
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.input.automation.actions.script.condition.processors.input
 
--- local awt = require("java.awt")
--- local InputEvent = require("java.awt.event.InputEvent")
--- local HashMap = require("java.util.HashMap")
-local DomNodeHelper = require("org.allbinary.data.tree.dom.DomNodeHelper")
-local DomSearchHelper = require("org.allbinary.data.tree.dom.DomSearchHelper")
-local ModDomHelper = require("org.allbinary.data.tree.dom.ModDomHelper")
-local StdUtil = require("org.allbinary.logic.StdUtil")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local BooleanFactory = require("org.allbinary.logic.java.bool.BooleanFactory")
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local Document = require("org.w3c.dom.Document")
-local Node = require("org.w3c.dom.Node")
-local NodeList = require("org.w3c.dom.NodeList")
-local BasicProfileActionScriptInput = require("org.allbinary.input.automation.actions.script.condition.processors.input.BasicProfileActionScriptInput")
-local MouseActionScriptInputInterface = require("org.allbinary.input.automation.actions.script.condition.processors.input.MouseActionScriptInputInterface")
+(require racket/class racket/lazy-require
+  "../../../../../../../../../allbinary_java.rkt"
+  "../../../../../../../../../java/awt/Point.rkt"
+  "../../../../../../../../../java/awt/event/InputEvent.rkt"
+  "../../../../../../../../../java/util/HashMap.rkt"
+  "../../../../../../../../../java/lang/Integer.rkt"
+  "../../../../../../../../../java/lang/Long.rkt"
+  "./BasicProfileActionScriptInput.rkt"
+  "./MouseActionScriptInputInterface.rkt")
+(lazy-require ["../../../../../../../../../org/allbinary/data/tree/dom/DomNodeHelper.rkt" (DomNodeHelper.jm_getTextNodeValue_1)])
+(lazy-require ["../../../../../../../../../org/allbinary/data/tree/dom/DomSearchHelper.rkt" (DomSearchHelper.jm_getNode_2)])
+(lazy-require ["../../../../../../../../../org/allbinary/data/tree/dom/ModDomHelper.rkt" (ModDomHelper.jm_createNodeWithValueNodes_3)])
+(lazy-require ["../../../../../../../../../org/allbinary/logic/StdUtil.rkt" (StdUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../../org/allbinary/logic/java/bool/BooleanFactory.rkt" (BooleanFactory.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../../org/allbinary/logic/string/StringMaker.rkt" (StringMaker.jnew_0)])
+(lazy-require ["./MouseActionScriptInputJPanel.rkt" (MouseActionScriptInputJPanel.jnew_1)])
+(lazy-require ["./MouseActionScriptInputData.rkt" (MouseActionScriptInputData.jstatic_BUTTONS MouseActionScriptInputData.jstatic_NAME MouseActionScriptInputData.jstatic_MOVE_X MouseActionScriptInputData.jstatic_MOVE_Y MouseActionScriptInputData.jstatic_MOVE)])
+(lazy-require ["./MouseInputAutomationProcessor.rkt" (MouseInputAutomationProcessor.jm_process_1)])
+(provide (all-defined-out))
+(provide (all-from-out "./BasicProfileActionScriptInput.rkt"))
+(provide (all-from-out "./MouseActionScriptInputInterface.rkt"))
 
--- Java library Throwable. tostring gives the message like Java getMessage.
-local function java_exception(className, message, cause)
-    if cause == nil and type(message) == "table" then
-        cause = message
-        message = tostring(message)
-    end
-    local exception = {className = className, message = message, cause = cause}
-    function exception:getMessage() return self.message end
-    function exception:getCause() return self.cause end
-    function exception:printStackTrace() print(debug.traceback(tostring(self))) end
-    return setmetatable(exception, {__tostring = function(self) if self.message ~= nil then return tostring(self.message) end return self.className end})
-end
+(define MouseActionScriptInput%
+  (class BasicProfileActionScriptInput%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.input.automation.actions.script.condition.processors.input.MouseActionScriptInput")
+    (field [f_point JR.null])
+    (field [f_buttons 0])
+    (field [f_mouseActionScriptInputJPanel JR.null])
+    (define/public (jm_setPoint_1 _point)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_point this _point))))
+    (define/public (jm_getPoint_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_point this)))))
+    (define/public (jm_getButtonClicks_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_buttons this)))))
+    (define/public (jm_setButtonClicks_1 _buttons)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_buttons this _buttons))))
+    (define/override (jm_showDialog_0)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.send (JR.get-field f_mouseActionScriptInputJPanel this) jm_getMouseActionJDialog_0) jm_setVisible_1 #t))))
+    (define/public (jm_toHashMap_0)
+    (let ([_hashMap JR.null])
+      (let/ec jreturn
+        (set! _hashMap (JR.send (StdUtil.jm_getInstance_0) jm_createHashMap_0))
+        (JR.send _hashMap jm_put_2 (MouseActionScriptInputData.jstatic_BUTTONS) (JR.str (JR.send this jm_getButtonClicks_0)))
+        (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat "HashMap: " (JR.send _hashMap jm_toString_0)) this "toHashMap()")
+        (jreturn _hashMap))))
+    (define/override (jm_toXmlNode_1 _document)
+    (let ([_node JR.null][_mouseNode JR.null][_hashMap JR.null])
+      (let/ec jreturn
+        (set! _node (super jm_toXmlNode_1 _document))
+        (set! _mouseNode (ModDomHelper.jm_createNodeWithValueNodes_3 _document (MouseActionScriptInputData.jstatic_NAME) (JR.send this jm_toHashMap_0)))
+        (JR.send _node jm_appendChild_1 _mouseNode)
+        (set! _hashMap (JR.send (StdUtil.jm_getInstance_0) jm_createHashMap_0))
+        (JR.send _hashMap jm_put_2 (MouseActionScriptInputData.jstatic_MOVE_X) (JR.str (JR.get-field f_x (JR.send this jm_getPoint_0))))
+        (JR.send _hashMap jm_put_2 (MouseActionScriptInputData.jstatic_MOVE_Y) (JR.str (JR.get-field f_y (JR.send this jm_getPoint_0))))
+        (JR.send _mouseNode jm_appendChild_1 (ModDomHelper.jm_createNodeWithValueNodes_3 _document (MouseActionScriptInputData.jstatic_MOVE) _hashMap))
+        (jreturn _node))))
+    (define/override (jm_process_1 _frame)
+    (let ()
+      (let/ec jreturn
+        (MouseInputAutomationProcessor.jm_process_1 this))))
+    (define/public (jm_log_0)
+    (let ([_buttonStringBuffer JR.null][_booleanFactory JR.null])
+      (let/ec jreturn
+        (set! _buttonStringBuffer (StringMaker.jnew_0))
+        (JR.send _buttonStringBuffer jm_append_1 "1: ")
+        (set! _booleanFactory (BooleanFactory.jm_getInstance_0))
+        (if (not (eq? (bitwise-and (JR.send this jm_getButtonClicks_0) (InputEvent.jstatic_BUTTON1_MASK)) 0))
+            (begin
+            (JR.send _buttonStringBuffer jm_append_1 (JR.get-field f_TRUE_STRING _booleanFactory)))
+            (begin
+            (JR.send _buttonStringBuffer jm_append_1 (JR.get-field f_FALSE_STRING _booleanFactory))))
+        (JR.send _buttonStringBuffer jm_append_1 " 2: ")
+        (if (not (eq? (bitwise-and (JR.send this jm_getButtonClicks_0) (InputEvent.jstatic_BUTTON2_MASK)) 0))
+            (begin
+            (JR.send _buttonStringBuffer jm_append_1 (JR.get-field f_TRUE_STRING _booleanFactory)))
+            (begin
+            (JR.send _buttonStringBuffer jm_append_1 (JR.get-field f_FALSE_STRING _booleanFactory))))
+        (JR.send _buttonStringBuffer jm_append_1 " 3: ")
+        (if (not (eq? (bitwise-and (JR.send this jm_getButtonClicks_0) (InputEvent.jstatic_BUTTON3_MASK)) 0))
+            (begin
+            (JR.send _buttonStringBuffer jm_append_1 (JR.get-field f_TRUE_STRING _booleanFactory)))
+            (begin
+            (JR.send _buttonStringBuffer jm_append_1 (JR.get-field f_FALSE_STRING _booleanFactory))))
+        (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat (JR.concat (JR.concat (JR.concat (JR.concat "Input Type: " (JR.send (JR.send this jm_getInputRobotInterface_0) jm_getName_0)) " Point: ") (JR.str (JR.send this jm_getPoint_0))) " Buttons Clicked: ") (JR.send _buttonStringBuffer jm_toString_0)) this "log"))))))
+(define (MouseActionScriptInput.jclassValue) MouseActionScriptInput%)
+(JR.registerType "MouseActionScriptInput" MouseActionScriptInput%)
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(JR.registerClass! MouseActionScriptInput% BasicProfileActionScriptInput% #f)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define MouseActionScriptInput.jcell_NAME 'jnone)
+(define (MouseActionScriptInput.jstatic_NAME)
+  (when (eq? MouseActionScriptInput.jcell_NAME 'jnone) (set! MouseActionScriptInput.jcell_NAME "Mouse"))
+  MouseActionScriptInput.jcell_NAME)
+(define (MouseActionScriptInput.jsetstatic_NAME value)
+  (JR.clinitChain BasicProfileActionScriptInput%) (set! MouseActionScriptInput.jcell_NAME value))
 
-local MouseActionScriptInput = {}
-MouseActionScriptInput.__index = MouseActionScriptInput
-MouseActionScriptInput.className = "MouseActionScriptInput"
-setmetatable(MouseActionScriptInput, {__index = BasicProfileActionScriptInput})
+(define (MouseActionScriptInput.jinit_1 this _node)
+  (BasicProfileActionScriptInput.jinit_2 this (MouseActionScriptInput.jstatic_NAME) _node)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    
+    
+    
+    (let ([_actionNode JR.null][_nodeList JR.null][_childNode JR.null][_mouseXNode JR.null][_mouseXString JR.null][_mouseXInteger JR.null][_mouseYNode JR.null][_mouseYString JR.null][_mouseYInteger JR.null][_newPoint JR.null][_buttons JR.null][_index JR.null])
+      (let/ec jreturn
+        (void)
+        (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.get-field f_START (JR.get-field f_commonStrings this)) this (JR.get-field f_CONSTRUCTOR (JR.get-field f_commonStrings this)))
+        (JR.set-field! f_point this (Point.jnew_0))
+        (set! _actionNode (DomSearchHelper.jm_getNode_2 (MouseActionScriptInputData.jstatic_NAME) (JR.send _node jm_getChildNodes_0)))
+        (if (not (JR.null? _actionNode))
+            (begin
+            (set! _nodeList (JR.send _actionNode jm_getChildNodes_0))
+            (begin
+                (set! _index 0)
+                (let/ec jbreak (let jloop () (when (< _index (JR.send _nodeList jm_getLength_0))
+                    (let/ec jcontinue
+                (set! _childNode (JR.send _nodeList jm_item_1 _index))
+                (if (eq? (JR.send (JR.send _childNode jm_getNodeName_0) jm_compareTo_1 (MouseActionScriptInputData.jstatic_BUTTONS)) 0)
+                    (begin
+                    (set! _buttons (DomNodeHelper.jm_getTextNodeValue_1 _childNode))
+                    (JR.send this jm_setButtonClicks_1 (JR.valueCall (Integer.jm_valueOf_1 _buttons) 'jm_intValue_0)))
+                    (if (eq? (JR.send (JR.send _childNode jm_getNodeName_0) jm_compareTo_1 (MouseActionScriptInputData.jstatic_MOVE)) 0)
+                    (begin
+                    (set! _mouseXNode (DomSearchHelper.jm_getNode_2 (MouseActionScriptInputData.jstatic_MOVE_X) (JR.send _childNode jm_getChildNodes_0)))
+                    (set! _mouseXString (DomNodeHelper.jm_getTextNodeValue_1 _mouseXNode))
+                    (set! _mouseXInteger (Integer.jm_valueOf_1 _mouseXString))
+                    (set! _mouseYNode (DomSearchHelper.jm_getNode_2 (MouseActionScriptInputData.jstatic_MOVE_Y) (JR.send _childNode jm_getChildNodes_0)))
+                    (set! _mouseYString (DomNodeHelper.jm_getTextNodeValue_1 _mouseYNode))
+                    (set! _mouseYInteger (Integer.jm_valueOf_1 _mouseYString))
+                    (set! _newPoint (Point.jnew_2 (JR.i32 (JR.toIntegral _mouseXInteger)) (JR.i32 (JR.toIntegral _mouseYInteger))))
+                    (JR.send this jm_setPoint_1 _newPoint))
+                    (begin
+                    (raise (JR.newException "Exception" "Action Script Input Unknown Node"))))))
+                    (set! _index (JR.i32 (+ _index 1))) (jloop))))))
+            (begin
+            (raise (JR.newException "Exception" "Action Script Input Node Null"))))
+        (JR.send this jm_setAllowsChildren_1 #f)
+        (JR.set-field! f_mouseActionScriptInputJPanel this (MouseActionScriptInputJPanel.jnew_1 this)))))
+(define (MouseActionScriptInput.jnew_1 _node)
+  (JR.clinitChain BasicProfileActionScriptInput%)
+  (define this (new MouseActionScriptInput% [jclass "MouseActionScriptInput"]))
+  (MouseActionScriptInput.jinit_1 this _node)
+  this)
 
-function MouseActionScriptInput:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.point = nil
-    self.buttons = 0
-    self.mouseActionScriptInputJPanel = nil
-end
-
-function MouseActionScriptInput.new(...)
-    local count = select("#", ...)
-    if count == 1 then return MouseActionScriptInput._new1(...)
-    elseif count == 0 then return MouseActionScriptInput._new0(...)
-    end
-end
-
-
-function MouseActionScriptInput._new1(node)
-    local self = setmetatable(BasicProfileActionScriptInput.new(MouseActionScriptInput.NAME, node), MouseActionScriptInput)
-    self:_init_fields()
-        -- super(...) made self above
-        self.logUtil:putF(self.commonStrings.START, self, self.commonStrings.CONSTRUCTOR)
-        self.point = Point.new()
-        local actionNode = DomSearchHelper.getNode(MouseActionScriptInputData.NAME, node:getChildNodes())
-        if actionNode ~= nil then
-            local nodeList = actionNode:getChildNodes()
-            for index = 0, nodeList:getLength() - 1 do
-                local childNode = nodeList:item(index)
-                if childNode:getNodeName():compareTo(MouseActionScriptInputData.BUTTONS) == 0 then
-                    local buttons = DomNodeHelper.getTextNodeValue(childNode)
-                    self:setButtonClicks(math.tointeger(tostring(buttons) // 1))
-                elseif childNode:getNodeName():compareTo(MouseActionScriptInputData.MOVE) == 0 then
-                    local mouseXNode = DomSearchHelper.getNode(MouseActionScriptInputData.MOVE_X, childNode:getChildNodes())
-                    local mouseXString = DomNodeHelper.getTextNodeValue(mouseXNode)
-                    local mouseXInteger = tostring(mouseXString)
-                    local mouseYNode = DomSearchHelper.getNode(MouseActionScriptInputData.MOVE_Y, childNode:getChildNodes())
-                    local mouseYString = DomNodeHelper.getTextNodeValue(mouseYNode)
-                    local mouseYInteger = tostring(mouseYString)
-                    local newPoint = Point.new(math.tointeger(mouseXInteger // 1), math.tointeger(mouseYInteger // 1))
-                    self:setPoint(newPoint)
-                else
-                    error(java_exception("Exception", "Action Script Input Unknown Node"), 0)
-                end
-            end
-        else
-            error(java_exception("Exception", "Action Script Input Node Null"), 0)
-        end
-        self:setAllowsChildren(false)
-        self.mouseActionScriptInputJPanel = MouseActionScriptInputJPanel.new(self)
-    return self
-end
-
-
-function MouseActionScriptInput._new0()
-    local self = setmetatable(BasicProfileActionScriptInput.new(MouseActionScriptInput.NAME), MouseActionScriptInput)
-    self:_init_fields()
-        -- super(...) made self above
-        self.point = Point.new()
-        self:setAllowsChildren(false)
-        self.mouseActionScriptInputJPanel = MouseActionScriptInputJPanel.new(self)
-    return self
-end
+(define (MouseActionScriptInput.jinit_0 this)
+  (BasicProfileActionScriptInput.jinit_1 this (MouseActionScriptInput.jstatic_NAME))
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    
+    
+    
+    (let ()
+      (let/ec jreturn
+        (void)
+        (JR.set-field! f_point this (Point.jnew_0))
+        (JR.send this jm_setAllowsChildren_1 #f)
+        (JR.set-field! f_mouseActionScriptInputJPanel this (MouseActionScriptInputJPanel.jnew_1 this)))))
+(define (MouseActionScriptInput.jnew_0)
+  (JR.clinitChain BasicProfileActionScriptInput%)
+  (define this (new MouseActionScriptInput% [jclass "MouseActionScriptInput"]))
+  (MouseActionScriptInput.jinit_0 this)
+  this)
 
 
-function MouseActionScriptInput:setPoint(point)
-        self.point = point
-end
-
-
-function MouseActionScriptInput:getPoint()
-        return self.point
-end
-
-
-function MouseActionScriptInput:getButtonClicks()
-        return self.buttons
-end
-
-
-function MouseActionScriptInput:setButtonClicks(buttons)
-        self.buttons = buttons
-end
-
-
-function MouseActionScriptInput:showDialog()
-        self.mouseActionScriptInputJPanel:getMouseActionJDialog():setVisible(true)
-end
-
-
-function MouseActionScriptInput:toHashMap()
-        local hashMap = StdUtil.getInstance():createHashMap()
-        hashMap:put(MouseActionScriptInputData.BUTTONS, tostring(self:getButtonClicks()))
-        self.logUtil:putF("HashMap: " .. tostring(hashMap), self, "toHashMap()")
-        return hashMap
-end
-
-
--- throws Exception
-function MouseActionScriptInput:toXmlNode(document)
-        local node = BasicProfileActionScriptInput.toXmlNode(self, document)
-        local mouseNode = ModDomHelper.createNodeWithValueNodes(document, MouseActionScriptInputData.NAME, self:toHashMap())
-        node:appendChild(mouseNode)
-        local hashMap = StdUtil.getInstance():createHashMap()
-        hashMap:put(MouseActionScriptInputData.MOVE_X, tostring(self:getPoint().x))
-        hashMap:put(MouseActionScriptInputData.MOVE_Y, tostring(self:getPoint().y))
-        mouseNode:appendChild(ModDomHelper.createNodeWithValueNodes(document, MouseActionScriptInputData.MOVE, hashMap))
-        return node
-end
-
-
--- throws Exception
-function MouseActionScriptInput:process(frame)
-        MouseInputAutomationProcessor.process(self)
-end
-
-
-function MouseActionScriptInput:log()
-        local buttonStringBuffer = StringMaker.new()
-        buttonStringBuffer:append("1: ")
-        local booleanFactory = BooleanFactory.getInstance()
-        if (self:getButtonClicks() & InputEvent.BUTTON1_MASK) ~= 0 then
-            buttonStringBuffer:append(booleanFactory.TRUE_STRING)
-        else
-            buttonStringBuffer:append(booleanFactory.FALSE_STRING)
-        end
-        buttonStringBuffer:append(" 2: ")
-        if (self:getButtonClicks() & InputEvent.BUTTON2_MASK) ~= 0 then
-            buttonStringBuffer:append(booleanFactory.TRUE_STRING)
-        else
-            buttonStringBuffer:append(booleanFactory.FALSE_STRING)
-        end
-        buttonStringBuffer:append(" 3: ")
-        if (self:getButtonClicks() & InputEvent.BUTTON3_MASK) ~= 0 then
-            buttonStringBuffer:append(booleanFactory.TRUE_STRING)
-        else
-            buttonStringBuffer:append(booleanFactory.FALSE_STRING)
-        end
-        self.logUtil:putF("Input Type: " .. self:getInputRobotInterface():getName() .. " Point: " .. tostring(self:getPoint()) .. " Buttons Clicked: " .. tostring(buttonStringBuffer), self, "log")
-end
-
-MouseActionScriptInput.NAME = "Mouse"
-
-return MouseActionScriptInput
 

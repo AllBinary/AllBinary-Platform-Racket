@@ -21,14 +21,16 @@
 (define SensorAction%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.layer.SensorAction")
     (field [f_name JR.null])))
 (define (SensorAction.jclassValue) SensorAction%)
+(JR.registerType "SensorAction" SensorAction%)
 
 (define (SensorAction.jinit_1 this _name)
     
     (let ()
       (let/ec jreturn
-        (set-field! f_name this _name))))
+        (JR.set-field! f_name this _name))))
 (define (SensorAction.jnew_1 _name)
   (define this (new SensorAction% [jclass "SensorAction"]))
   (SensorAction.jinit_1 this _name)

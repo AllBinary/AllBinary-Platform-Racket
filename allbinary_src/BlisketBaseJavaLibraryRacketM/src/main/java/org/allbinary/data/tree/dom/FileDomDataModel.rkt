@@ -1,59 +1,51 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.data.tree.dom
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.data.tree.dom
 
--- local HashMap = require("java.util.HashMap")
-local TableMappingInterface = require("org.allbinary.data.tables.TableMappingInterface")
-local AbFile = require("org.allbinary.logic.io.file.AbFile")
-local Document = require("org.w3c.dom.Document")
-local Node = require("org.w3c.dom.Node")
-local DomNodeInterface = require("org.allbinary.data.tree.dom.DomNodeInterface")
+(require racket/class racket/lazy-require
+  "../../../../../allbinary_java.rkt"
+  "../../../../../java/util/HashMap.rkt"
+  "./DomNodeInterface.rkt")
+(lazy-require ["./FileTableMapping.rkt" (FileTableMapping.jnew_1)])
+(lazy-require ["./ModDomHelper.rkt" (ModDomHelper.jm_createNodeWithValueNodes_3)])
+(provide (all-defined-out))
+(provide (all-from-out "./DomNodeInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define FileDomDataModel%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.data.tree.dom.FileDomDataModel")
+    (field [f_file JR.null])
+    (define/public (jm_toXmlNode_1 _document)
+    (let ([_tableMappingInterface JR.null][_hashMap JR.null])
+      (let/ec jreturn
+        (set! _tableMappingInterface (FileTableMapping.jnew_1 (JR.get-field f_file this)))
+        (set! _hashMap (JR.send _tableMappingInterface jm_toHashMap_0))
+        (jreturn (ModDomHelper.jm_createNodeWithValueNodes_3 _document "file" _hashMap)))))))
+(define (FileDomDataModel.jclassValue) FileDomDataModel%)
+(JR.registerType "FileDomDataModel" FileDomDataModel%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local FileDomDataModel = {}
-FileDomDataModel.__index = FileDomDataModel
-FileDomDataModel.className = "FileDomDataModel"
-
-function FileDomDataModel:_init_fields()
-    self.file = nil
-end
-
-
-function FileDomDataModel.new(file)
-    local self = setmetatable({}, FileDomDataModel)
-    self:_init_fields()
-        self.file = file
-    return self
-end
+(define (FileDomDataModel.jinit_1 this _file)
+    
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_file this _file))))
+(define (FileDomDataModel.jnew_1 _file)
+  (define this (new FileDomDataModel% [jclass "FileDomDataModel"]))
+  (FileDomDataModel.jinit_1 this _file)
+  this)
 
 
--- throws Exception
-function FileDomDataModel:toXmlNode(document)
-        local tableMappingInterface = FileTableMapping.new(self.file)
-        local hashMap = tableMappingInterface:toHashMap()
-        return ModDomHelper.createNodeWithValueNodes(document, "file", hashMap)
-end
-
-return FileDomDataModel
 

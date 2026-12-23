@@ -1,101 +1,61 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.graphics.j2me.workarea
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.graphics.j2me.workarea
 
-local Document = require("org.w3c.dom.Document")
-local KeyListener = require("org.allbinary.graphics.j2me.workarea.KeyListener")
+(require racket/class racket/lazy-require
+  "../../../../../allbinary_java.rkt"
+  "../../../../../java/awt/event/KeyListener.rkt")
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define WorkAreaJPanelInterface%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.j2me.workarea.WorkAreaJPanelInterface")
+    (define/public (jm_getName_0)
+      (raise (JR.newException "AbstractMethodError" "getName")))
+    (define/public (jm_deselect_0)
+      (raise (JR.newException "AbstractMethodError" "deselect")))
+    (define/public (jm_select_0)
+      (raise (JR.newException "AbstractMethodError" "select")))
+    (define/public (jm_changeZoom_1 _factor)
+      (raise (JR.newException "AbstractMethodError" "changeZoom")))
+    (define/public (jm_explodeAll_0)
+      (raise (JR.newException "AbstractMethodError" "explodeAll")))
+    (define/public (jm_autoRotate_2 _increments _totalAngle)
+      (raise (JR.newException "AbstractMethodError" "autoRotate")))
+    (define/public (jm_autoExplode_2 _numberOfFrames _explodeType)
+      (raise (JR.newException "AbstractMethodError" "autoExplode")))
+    (define/public (jm_autoMirror_0)
+      (raise (JR.newException "AbstractMethodError" "autoMirror")))
+    (define/public (jm_play_0)
+      (raise (JR.newException "AbstractMethodError" "play")))
+    (define/public (jm_stop_0)
+      (raise (JR.newException "AbstractMethodError" "stop")))
+    (define/public (jm_isPlaying_0)
+      (raise (JR.newException "AbstractMethodError" "isPlaying")))
+    (define/public (jm_toDocument_0)
+      (raise (JR.newException "AbstractMethodError" "toDocument")))))
+(define (WorkAreaJPanelInterface.jclassValue) WorkAreaJPanelInterface%)
+(JR.registerType "WorkAreaJPanelInterface" WorkAreaJPanelInterface%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
--- Java interface
-local WorkAreaJPanelInterface = {}
-WorkAreaJPanelInterface.__index = WorkAreaJPanelInterface
-WorkAreaJPanelInterface.className = "WorkAreaJPanelInterface"
-setmetatable(WorkAreaJPanelInterface, {__index = KeyListener})
-
-
-function WorkAreaJPanelInterface:getName()
-    error("abstract method getName")
-end
-
-
-function WorkAreaJPanelInterface:deselect()
-    error("abstract method deselect")
-end
-
-
-function WorkAreaJPanelInterface:select()
-    error("abstract method select")
-end
-
-
-function WorkAreaJPanelInterface:changeZoom(factor)
-    error("abstract method changeZoom")
-end
-
-
-function WorkAreaJPanelInterface:explodeAll()
-    error("abstract method explodeAll")
-end
-
-
--- throws Exception
-function WorkAreaJPanelInterface:autoRotate(increments, totalAngle)
-    error("abstract method autoRotate")
-end
+(define (WorkAreaJPanelInterface.jinit_0 this)
+  (void))
+(define (WorkAreaJPanelInterface.jnew_0)
+  (define this (new WorkAreaJPanelInterface% [jclass "WorkAreaJPanelInterface"]))
+  (WorkAreaJPanelInterface.jinit_0 this)
+  this)
 
 
--- throws Exception
-function WorkAreaJPanelInterface:autoExplode(numberOfFrames, explodeType)
-    error("abstract method autoExplode")
-end
-
-
--- throws Exception
-function WorkAreaJPanelInterface:autoMirror()
-    error("abstract method autoMirror")
-end
-
-
-function WorkAreaJPanelInterface:play()
-    error("abstract method play")
-end
-
-
-function WorkAreaJPanelInterface:stop()
-    error("abstract method stop")
-end
-
-
-function WorkAreaJPanelInterface:isPlaying()
-    error("abstract method isPlaying")
-end
-
-
--- throws Exception
-function WorkAreaJPanelInterface:toDocument()
-    error("abstract method toDocument")
-end
-
-return WorkAreaJPanelInterface
 

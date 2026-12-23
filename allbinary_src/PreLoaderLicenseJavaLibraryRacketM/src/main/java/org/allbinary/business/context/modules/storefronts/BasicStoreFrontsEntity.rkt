@@ -1,82 +1,70 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.business.context.modules.storefronts
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.business.context.modules.storefronts
 
--- local HashMap = require("java.util.HashMap")
-local StoreFrontData = require("org.allbinary.business.context.modules.storefront.StoreFrontData")
-local InitSql = require("org.allbinary.business.init.InitSql")
-local UserDbInitInfo = require("org.allbinary.business.init.db.UserDbInitInfo")
-local StdUtil = require("org.allbinary.logic.StdUtil")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
+(require racket/class racket/lazy-require
+  "../../../../../../allbinary_java.rkt"
+  "../../../../../../java/util/HashMap.rkt"
+  "../../../../../../org/allbinary/business/init/InitSql.rkt")
+(lazy-require ["../../../../../../org/allbinary/business/context/modules/storefront/StoreFrontData.rkt" (StoreFrontData.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/business/init/db/UserDbInitInfo.rkt" (UserDbInitInfo.jnew_0)])
+(lazy-require ["../../../../../../org/allbinary/logic/StdUtil.rkt" (StdUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.rkt" (LogConfigTypeFactory.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.rkt" (LogConfigTypes.jstatic_LOGGING)])
+(lazy-require ["./BasicStoreFront.rkt" (BasicStoreFront.jnew_1)])
+(provide (all-defined-out))
+(provide (all-from-out "../../../../../../org/allbinary/business/init/InitSql.rkt"))
 
--- Java library Throwable. tostring gives the message like Java getMessage.
-local function java_exception(className, message, cause)
-    if cause == nil and type(message) == "table" then
-        cause = message
-        message = tostring(message)
-    end
-    local exception = {className = className, message = message, cause = cause}
-    function exception:getMessage() return self.message end
-    function exception:getCause() return self.cause end
-    function exception:printStackTrace() print(debug.traceback(tostring(self))) end
-    return setmetatable(exception, {__tostring = function(self) if self.message ~= nil then return tostring(self.message) end return self.className end})
-end
+(define BasicStoreFrontsEntity%
+  (class InitSql%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.business.context.modules.storefronts.BasicStoreFrontsEntity")
+    (inherit/super jm_getRow_1)
+    (field [f_logUtil JR.null])
+    (define/public (jm_getStoreFrontInterface_1 _name)
+    (let ([_keysAndValues JR.null][_storeHashMap JR.null])
+      (let/ec jreturn
+        (set! _keysAndValues (JR.send (StdUtil.jm_getInstance_0) jm_createHashMap_0))
+        (JR.send _keysAndValues jm_put_2 (JR.get-field f_NAME (StoreFrontData.jm_getInstance_0)) _name)
+        (set! _storeHashMap (super jm_getRow_1 _keysAndValues))
+        (when (JR.null? _storeHashMap)
+            (begin
+            (raise (JR.newException "Exception" (JR.concat "No Such Store: " _name)))))
+        (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_FACTORYERROR (LogConfigTypeFactory.jm_getInstance_0)))
+            (begin
+            (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat "StoreFront: " (JR.send _storeHashMap jm_toString_0)) this "getStore()")))
+        (jreturn (BasicStoreFront.jnew_1 _storeHashMap)))))))
+(define (BasicStoreFrontsEntity.jclassValue) BasicStoreFrontsEntity%)
+(JR.registerType "BasicStoreFrontsEntity" BasicStoreFrontsEntity%)
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(JR.registerClass! BasicStoreFrontsEntity% InitSql% #f)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local BasicStoreFrontsEntity = {}
-BasicStoreFrontsEntity.__index = BasicStoreFrontsEntity
-BasicStoreFrontsEntity.className = "BasicStoreFrontsEntity"
-setmetatable(BasicStoreFrontsEntity, {__index = InitSql})
-
-function BasicStoreFrontsEntity:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.tableName = "storefronts"
-end
-
-
-function BasicStoreFrontsEntity.new()
-    local self = setmetatable(InitSql.new(UserDbInitInfo.new()), BasicStoreFrontsEntity)
-    self:_init_fields()
-        -- super(...) made self above
-        self:setTable(self.tableName)
-    return self
-end
+(define (BasicStoreFrontsEntity.jinit_0 this)
+  (InitSql.jinit_1 this (UserDbInitInfo.jnew_0))
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_tableName this "storefronts")
+    (let ()
+      (let/ec jreturn
+        (void)
+        (JR.send this jm_setTable_1 (JR.get-field f_tableName this)))))
+(define (BasicStoreFrontsEntity.jnew_0)
+  (JR.clinitChain InitSql%)
+  (define this (new BasicStoreFrontsEntity% [jclass "BasicStoreFrontsEntity"]))
+  (BasicStoreFrontsEntity.jinit_0 this)
+  this)
 
 
--- throws Exception
-function BasicStoreFrontsEntity:getStoreFrontInterface(name)
-        local keysAndValues = StdUtil.getInstance():createHashMap()
-        keysAndValues:put(StoreFrontData.getInstance().NAME, name)
-        local storeHashMap = InitSql.getRow(self, keysAndValues)
-        if storeHashMap == nil then
-            error(java_exception("Exception", "No Such Store: " .. name), 0)
-        end
-        if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().FACTORYERROR) then
-            self.logUtil:putF("StoreFront: " .. tostring(storeHashMap), self, "getStore()")
-        end
-        return BasicStoreFront.new(storeHashMap)
-end
-
-return BasicStoreFrontsEntity
 

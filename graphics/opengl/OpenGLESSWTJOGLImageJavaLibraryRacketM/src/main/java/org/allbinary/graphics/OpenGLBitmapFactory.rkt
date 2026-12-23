@@ -1,62 +1,63 @@
--- Generated Code Do Not Modify
--- package org.allbinary.graphics
+#lang racket/base
+;; Generated Code Do Not Modify
+;; package org.allbinary.graphics
 
--- local IOException = require("java.io.IOException")
--- local InputStream = require("java.io.InputStream")
--- local Image = require("javax.microedition.lcdui.Image")
-local ImageFactory = require("org.allbinary.image.ImageFactory")
-local PlatformBitmapBaseFactory = require("org.allbinary.platform.graphics.PlatformBitmapBaseFactory")
-local PlatformBitmapBase = require("org.allbinary.platform.graphics.PlatformBitmapBase")
+(require racket/class racket/lazy-require
+  "../../../allbinary_java.rkt"
+  "../../../java/io/InputStream.rkt"
+  "../../../org/allbinary/platform/graphics/PlatformBitmapBaseFactory.rkt")
+(lazy-require ["../../../javax/microedition/lcdui/Image.rkt" (Image.jm_createImage_2)])
+(lazy-require ["../../../org/allbinary/image/ImageFactory.rkt" (ImageFactory.jm_getInstance_0)])
+(lazy-require ["./OpenGLBitmapConfig.rkt" (OpenGLBitmapConfig.jnew_1)])
+(lazy-require ["./OpenGLBitmap.rkt" (OpenGLBitmap.jnew_1)])
+(provide (all-defined-out))
+(provide (all-from-out "../../../org/allbinary/platform/graphics/PlatformBitmapBaseFactory.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define OpenGLBitmapFactory%
+  (class PlatformBitmapBaseFactory%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.OpenGLBitmapFactory")
+    (field [f_ARGB_8888 JR.null])
+    (define/public (jm_createBitmap_3 _width _height _config)
+    (let ()
+      (let/ec jreturn
+        (jreturn (OpenGLBitmap.jnew_1 (Image.jm_createImage_2 _width _height))))))
+    (define/public (jm_decodeStream_1 _inputStream)
+    (let ()
+      (let/ec jreturn
+        (jreturn (OpenGLBitmap.jnew_1 (JR.send (ImageFactory.jm_getInstance_0) jm_createImageFromInputStream_1 _inputStream))))))
+    (define/override (jm_createBitmap_1 _image)
+    (let ()
+      (let/ec jreturn
+        (jreturn (OpenGLBitmap.jnew_1 _image)))))))
+(define (OpenGLBitmapFactory.jclassValue) OpenGLBitmapFactory%)
+(JR.registerType "OpenGLBitmapFactory" OpenGLBitmapFactory%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! OpenGLBitmapFactory% PlatformBitmapBaseFactory% #f)
 
-local OpenGLBitmapFactory = {}
-OpenGLBitmapFactory.__index = OpenGLBitmapFactory
-OpenGLBitmapFactory.className = "OpenGLBitmapFactory"
-setmetatable(OpenGLBitmapFactory, {__index = PlatformBitmapBaseFactory})
+(define OpenGLBitmapFactory.jcell_instance 'jnone)
+(define (OpenGLBitmapFactory.jstatic_instance)
+  (JR.clinitChain PlatformBitmapBaseFactory%)
+  (when (eq? OpenGLBitmapFactory.jcell_instance 'jnone) (set! OpenGLBitmapFactory.jcell_instance (OpenGLBitmapFactory.jnew_0)))
+  OpenGLBitmapFactory.jcell_instance)
+(define (OpenGLBitmapFactory.jsetstatic_instance value)
+  (JR.clinitChain PlatformBitmapBaseFactory%) (set! OpenGLBitmapFactory.jcell_instance value))
 
-function OpenGLBitmapFactory:_init_fields()
-    self.ARGB_8888 = OpenGLBitmapConfig.new(nil)
-end
+(define (OpenGLBitmapFactory.jinit_0 this)
+  (PlatformBitmapBaseFactory.jinit_0 this)
+    (set-field! f_ARGB_8888 this (OpenGLBitmapConfig.jnew_1 JR.null))
+  (void))
+(define (OpenGLBitmapFactory.jnew_0)
+  (JR.clinitChain PlatformBitmapBaseFactory%)
+  (define this (new OpenGLBitmapFactory% [jclass "OpenGLBitmapFactory"]))
+  (OpenGLBitmapFactory.jinit_0 this)
+  this)
 
-function OpenGLBitmapFactory.new()
-    local self = setmetatable(PlatformBitmapBaseFactory.new(), OpenGLBitmapFactory)
-    self:_init_fields()
-    return self
-end
-
-
-function OpenGLBitmapFactory.getInstance()
-        return OpenGLBitmapFactory.instance
-end
-
-
-function OpenGLBitmapFactory:createBitmap(width, height, config)
-        return OpenGLBitmap.new(Image.createImage(width, height))
-end
+(define (OpenGLBitmapFactory.jm_getInstance_0)
+  (JR.clinitChain PlatformBitmapBaseFactory%)
+    (let ()
+      (let/ec jreturn
+        (jreturn (OpenGLBitmapFactory.jstatic_instance)))))
 
 
--- throws Exception
-function OpenGLBitmapFactory:decodeStream(inputStream)
-        return OpenGLBitmap.new(ImageFactory.getInstance():createImageFromInputStream(inputStream))
-end
-
-
--- Java overloaded method: Lua keeps the last definition
-function OpenGLBitmapFactory:createBitmap(image)
-        return OpenGLBitmap.new(image)
-end
-
-OpenGLBitmapFactory.instance = OpenGLBitmapFactory.new()
-
-return OpenGLBitmapFactory
 

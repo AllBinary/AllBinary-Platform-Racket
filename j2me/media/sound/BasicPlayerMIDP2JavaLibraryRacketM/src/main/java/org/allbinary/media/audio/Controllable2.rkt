@@ -21,9 +21,11 @@
 (define Controllable2%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.audio.Controllable2")
     (define/public (jm_setVolume_2 _leftVolume _rightVolume)
       (raise (JR.newException "AbstractMethodError" "setVolume")))))
 (define (Controllable2.jclassValue) Controllable2%)
+(JR.registerType "Controllable2" Controllable2%)
 
 (define (Controllable2.jinit_0 this)
   (void))

@@ -38,7 +38,7 @@
     (define/public (jm_itemStateChanged_1 _item)
     (let ([_itemLabel JR.null][_gameFeatureUtil JR.null][_commonStrings JR.null])
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (set! _commonStrings (CommonStrings.jm_getInstance_0))
             (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION _commonStrings) this "itemStateChanged" _e)))])
             (set! _itemLabel (JR.send _item jm_getLabel_0))

@@ -79,7 +79,7 @@
     (define/public (jm_released_1 _ev)
     (let ([_stringBuffer JR.null])
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (set! _stringBuffer (StringMaker.jnew_0))
             (JR.send _stringBuffer jm_append_1 (JR.get-field f_EXCEPTION_LABEL (JR.get-field f_commonStrings this)))
             (JR.send _stringBuffer jm_append_1 (JR.send (StringUtil.jm_getInstance_0) jm_toString_1 (JR.send _ev jm_getMotionGesture_0)))
@@ -93,7 +93,7 @@
     (define/public (jm_onMotionGestureEvent_1 _ev)
     (let ([_motionGestureInput JR.null][_stringBuffer JR.null])
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (set! _stringBuffer (StringMaker.jnew_0))
             (JR.send _stringBuffer jm_append_1 (JR.get-field f_EXCEPTION_LABEL (JR.get-field f_commonStrings this)))
             (JR.send _stringBuffer jm_append_1 (JR.send (StringUtil.jm_getInstance_0) jm_toString_1 (JR.send _ev jm_getMotionGesture_0)))

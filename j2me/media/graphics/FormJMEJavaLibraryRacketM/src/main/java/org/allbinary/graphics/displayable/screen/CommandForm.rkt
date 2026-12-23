@@ -97,7 +97,7 @@
       (let/ec jreturn
         (void)
         (JR.set-field! f_commandStack this (JR.send (StdUtil.jm_getInstance_0) jm_createStack_0))
-        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this (JR.get-field f_CONSTRUCTOR (JR.get-field f_commonStrings this)) _e)))])
             (JR.send (JR.get-field f_repaintProcessor this) jm_process_0)))))
 (define (CommandForm.jnew_4 _commandListener _formTitle _backgrounBasicColor _foregroundBasicColor)

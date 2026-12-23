@@ -1,47 +1,42 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.input.automation.actions.script
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.input.automation.actions.script
 
--- local MutableTreeNode = require("javax.swing.tree.MutableTreeNode")
-local DomNodeInterface = require("org.allbinary.data.tree.dom.DomNodeInterface")
+(require racket/class racket/lazy-require
+  "../../../../../../allbinary_java.rkt"
+  "../../../../../../org/allbinary/data/tree/dom/DomNodeInterface.rkt")
+(provide (all-defined-out))
+(provide (all-from-out "../../../../../../org/allbinary/data/tree/dom/DomNodeInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define ProfileActionScriptNodeInterface%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.input.automation.actions.script.ProfileActionScriptNodeInterface")
+    (define/public (jm_addCondition_1 _profileActionConditionInterface)
+      (raise (JR.newException "AbstractMethodError" "addCondition")))
+    (define/public (jm_removeCondition_1 _profileActionConditionInterface)
+      (raise (JR.newException "AbstractMethodError" "removeCondition")))))
+(define (ProfileActionScriptNodeInterface.jclassValue) ProfileActionScriptNodeInterface%)
+(JR.registerType "ProfileActionScriptNodeInterface" ProfileActionScriptNodeInterface%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
--- Java interface
-local ProfileActionScriptNodeInterface = {}
-ProfileActionScriptNodeInterface.__index = ProfileActionScriptNodeInterface
-ProfileActionScriptNodeInterface.className = "ProfileActionScriptNodeInterface"
-setmetatable(ProfileActionScriptNodeInterface, {__index = DomNodeInterface})
-
-
-function ProfileActionScriptNodeInterface:addCondition(profileActionConditionInterface)
-    error("abstract method addCondition")
-end
+(define (ProfileActionScriptNodeInterface.jinit_0 this)
+  (void))
+(define (ProfileActionScriptNodeInterface.jnew_0)
+  (define this (new ProfileActionScriptNodeInterface% [jclass "ProfileActionScriptNodeInterface"]))
+  (ProfileActionScriptNodeInterface.jinit_0 this)
+  this)
 
 
-function ProfileActionScriptNodeInterface:removeCondition(profileActionConditionInterface)
-    error("abstract method removeCondition")
-end
-
-return ProfileActionScriptNodeInterface
 

@@ -89,6 +89,9 @@
     (define/public (jm_paintThreed_1 _graphics)
     (let ()
       (let/ec jreturn (void))))
+    (define/public (jm_release_0)
+    (let ()
+      (let/ec jreturn (void))))
     (define/public (jm_getX2_0)
     (let ()
       (let/ec jreturn
@@ -211,7 +214,6 @@
 
 (define AllBinaryLayer.jcell_TYPE 'jnone)
 (define (AllBinaryLayer.jstatic_TYPE)
-  (JR.clinitChain Layer%)
   (when (eq? AllBinaryLayer.jcell_TYPE 'jnone) (set! AllBinaryLayer.jcell_TYPE "Type: "))
   AllBinaryLayer.jcell_TYPE)
 (define (AllBinaryLayer.jsetstatic_TYPE value)

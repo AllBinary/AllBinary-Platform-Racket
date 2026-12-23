@@ -1,40 +1,37 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2026 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.util
+#lang racket/base
+;; 
+;; AllBinary Open License Version 1 
+;; Copyright (c) 2026 AllBinary 
+;;  
+;; By agreeing to this license you and any business entity you represent are 
+;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;  
+;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;  
+;; Created By: Travis Berthelot 
+;;   
+;; Generated Code Do Not Modify
+;; package org.allbinary.util
 
--- local Stack = require("java.util.Stack")
+(require racket/class racket/lazy-require
+  "../../../allbinary_java.rkt"
+  "../../../java/util/Stack.rkt")
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define ABStack%
+  (class Stack%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.util.ABStack")))
+(define (ABStack.jclassValue) ABStack%)
+(JR.registerType "ABStack" ABStack%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define (ABStack.jinit_0 this)
+  (void))
+(define (ABStack.jnew_0)
+  (define this (new ABStack% [jclass "ABStack"]))
+  (ABStack.jinit_0 this)
+  this)
 
-local ABStack = {}
-ABStack.__index = ABStack
-ABStack.className = "ABStack"
-setmetatable(ABStack, {__index = Stack})
 
-function ABStack.new()
-    local self = setmetatable(Stack.new(), ABStack)
-    return self
-end
-
-return ABStack
 

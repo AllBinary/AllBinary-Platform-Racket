@@ -75,7 +75,7 @@
                 (let/ec jbreak (let jloop () (when (or (eq? (JR.charAt _tempPath _beginIndex) (JR.get-field f_SEPARATORCHAR (JR.get-field f_abPathData this))) (eq? (JR.charAt _tempPath _beginIndex) (JR.get-field f_SEPARATORCHAR _filePathData)))
                         (let/ec jcontinue
                     (set! _beginIndex (JR.i32 (+ _beginIndex 1)))
-                    (JR.set-field! f_numberOfSeps this (JR.i32 (+ (JR.get-field f_numberOfSeps this) 1)))
+                    (JR.update! (JR.get-field f_numberOfSeps this) jold (JR.i32 (+ jold 1)))
                     (when (> (JR.get-field f_numberOfSeps this) 2)
                         (begin
                         (raise (JR.newException "Exception" "Should Not Have More Than Two Seps"))))) (jloop))))
@@ -163,7 +163,7 @@
 (define (AbPath.jm_createAbPath_0)
     (let ([_EMPTY_STRING JR.null])
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_ex (JR.caughtThrowable jerror)])
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_ex (JR.caughtThrowable jerror)])
             (raise (JR.newException "RuntimeException"))))])
             (set! _EMPTY_STRING (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
             (jreturn (AbPath.jnew_2 _EMPTY_STRING _EMPTY_STRING))))))

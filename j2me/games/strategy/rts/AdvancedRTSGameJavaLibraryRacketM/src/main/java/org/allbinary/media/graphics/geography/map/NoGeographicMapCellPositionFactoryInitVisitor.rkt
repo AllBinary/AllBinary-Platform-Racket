@@ -23,10 +23,12 @@
 (define NoGeographicMapCellPositionFactoryInitVisitor%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.graphics.geography.map.NoGeographicMapCellPositionFactoryInitVisitor")
     (define/public (jm_visit_2 _tiledLayer _cellPosition)
     (let ()
       (let/ec jreturn (void))))))
 (define (NoGeographicMapCellPositionFactoryInitVisitor.jclassValue) NoGeographicMapCellPositionFactoryInitVisitor%)
+(JR.registerType "NoGeographicMapCellPositionFactoryInitVisitor" NoGeographicMapCellPositionFactoryInitVisitor%)
 
 (define (NoGeographicMapCellPositionFactoryInitVisitor.jinit_0 this)
   (void))

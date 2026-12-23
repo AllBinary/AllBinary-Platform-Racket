@@ -31,6 +31,7 @@
 (define RaceTrackDropCellPositionGenerator%
   (class BaseDropCellPositionGenerator%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.graphics.geography.map.racetrack.drop.RaceTrackDropCellPositionGenerator")
     (field [f_list JR.null])
     (field [f_timeDelayHelper JR.null])
     (field [f_STRAIGHTAWAY 0])
@@ -40,67 +41,68 @@
     (define/public (jm_init_0)
     (let ()
       (let/ec jreturn
-        (send (get-field f_list this) jm_clear_0))))
+        (JR.send (JR.get-field f_list this) jm_clear_0))))
     (define/override (jm_isDropAllowedAt_1 _geographicMapCellPosition)
     (let ([_raceTrackGeographicMapCellType JR.null][_raceTrackGeographicMapCellTypeFactory JR.null])
       (let/ec jreturn
-        (set! _raceTrackGeographicMapCellType (send (get-field f_raceTrackGeographicMap this) jm_getCellTypeAt_1 _geographicMapCellPosition))
-        (set! _raceTrackGeographicMapCellTypeFactory (get-field f_raceTrackGeographicMapCellTypeFactory this))
-        (when (or (eq? _raceTrackGeographicMapCellType (get-field f_HORIZONTAL_STRAIGHT_ROAD_CELL_TYPE _raceTrackGeographicMapCellTypeFactory)) (eq? _raceTrackGeographicMapCellType (get-field f_VERTICAL_STRAIGHT_ROAD_CELL_TYPE _raceTrackGeographicMapCellTypeFactory)))
+        (set! _raceTrackGeographicMapCellType (JR.send (JR.get-field f_raceTrackGeographicMap this) jm_getCellTypeAt_1 _geographicMapCellPosition))
+        (set! _raceTrackGeographicMapCellTypeFactory (JR.get-field f_raceTrackGeographicMapCellTypeFactory this))
+        (when (or (eq? _raceTrackGeographicMapCellType (JR.get-field f_HORIZONTAL_STRAIGHT_ROAD_CELL_TYPE _raceTrackGeographicMapCellTypeFactory)) (eq? _raceTrackGeographicMapCellType (JR.get-field f_VERTICAL_STRAIGHT_ROAD_CELL_TYPE _raceTrackGeographicMapCellTypeFactory)))
             (begin
             (jreturn #t)))
         (jreturn #f))))
     (define/override (jm_update_2 _allBinaryGameLayerManager _geographicMapInterface)
     (let ([_baseRaceTrackGeographicMap JR.null][_roadGeographicMapCellHistory JR.null][_trackedList JR.null][_geographicMapCellPosition JR.null][_lastIndex JR.null][_total JR.null][_ahead JR.null][_index JR.null][_size JR.null])
       (let/ec jreturn
-        (send this jm_init_0)
+        (JR.send this jm_init_0)
         (set! _baseRaceTrackGeographicMap _geographicMapInterface)
-        (set-field! f_raceTrackGeographicMap this _baseRaceTrackGeographicMap)
-        (set-field! f_raceTrackGeographicMapCellTypeFactory this (send _baseRaceTrackGeographicMap jm_getGeographicMapCellTypeFactory_0))
+        (JR.set-field! f_raceTrackGeographicMap this _baseRaceTrackGeographicMap)
+        (JR.set-field! f_raceTrackGeographicMapCellTypeFactory this (JR.send _baseRaceTrackGeographicMap jm_getGeographicMapCellTypeFactory_0))
         (set! _roadGeographicMapCellHistory (RaceTrackRoadsGeographicMapCellHistoryFactory.jm_getInstance_0))
-        (set! _trackedList (send _roadGeographicMapCellHistory jm_getTracked_0))
+        (set! _trackedList (JR.send _roadGeographicMapCellHistory jm_getTracked_0))
         (set! _geographicMapCellPosition JR.null)
-        (set! _lastIndex (JR.i32 (- (send _trackedList jm_size_0) 1)))
+        (set! _lastIndex (JR.i32 (- (JR.send _trackedList jm_size_0) 1)))
         (set! _total 0)
         (set! _ahead 0)
         (begin
             (set! _index _lastIndex)
             (let/ec jbreak (let jloop () (when (> _index 0)
                 (let/ec jcontinue
-            (set! _geographicMapCellPosition (send _trackedList jm_get_1 _index))
+            (set! _geographicMapCellPosition (JR.send _trackedList jm_get_1 _index))
             (set! _total 0)
             (set! _ahead _index)
-            (let/ec jbreak (let jloop () (when (send this jm_isDropAllowedAt_1 (send _trackedList jm_get_1 _ahead))
+            (let/ec jbreak (let jloop () (when (JR.send this jm_isDropAllowedAt_1 (JR.send _trackedList jm_get_1 _ahead))
                     (let/ec jcontinue
                 (set! _total (JR.i32 (+ _total 1)))
-                (when (> _total (get-field f_STRAIGHTAWAY this))
+                (when (> _total (JR.get-field f_STRAIGHTAWAY this))
                     (begin
-                    (send (get-field f_list this) jm_add_1 _geographicMapCellPosition)
+                    (JR.send (JR.get-field f_list this) jm_add_1 _geographicMapCellPosition)
                     (jbreak (void))))
                 (set! _ahead (JR.i32 (+ _ahead 1)))
                 (when (> _ahead _lastIndex)
                     (begin
                     (jbreak (void))))) (jloop)))))
                 (set! _index (JR.i32 (- _index 1))) (jloop)))))
-        (set! _size (send (get-field f_list this) jm_size_0))
+        (set! _size (JR.send (JR.get-field f_list this) jm_size_0))
         (begin
             (set! _index (JR.i32 (- _size 1)))
             (let/ec jbreak (let jloop () (when (>= _index 0)
                 (let/ec jcontinue
-            (send this jm_drop_2 _allBinaryGameLayerManager _index))
+            (JR.send this jm_drop_2 _allBinaryGameLayerManager _index))
                 (set! _index (JR.i32 (- _index 1))) (jloop))))))))
     (define/override (jm_processTick_1 _allBinaryLayerManager)
     (let ([_index JR.null])
       (let/ec jreturn
-        (when (send (get-field f_timeDelayHelper this) jm_isTime_1 (get-field f_startTime (GameTickTimeDelayHelperFactory.jm_getInstance_0)))
+        (when (JR.send (JR.get-field f_timeDelayHelper this) jm_isTime_1 (JR.get-field f_startTime (GameTickTimeDelayHelperFactory.jm_getInstance_0)))
             (begin
-            (set! _index (send (get-field f_basicArrayListUtil this) jm_getRandomIndex_1 (get-field f_list this)))
-            (send this jm_drop_2 _allBinaryLayerManager _index))))))
+            (set! _index (JR.send (JR.get-field f_basicArrayListUtil this) jm_getRandomIndex_1 (JR.get-field f_list this)))
+            (JR.send this jm_drop_2 _allBinaryLayerManager _index))))))
     (define/public (jm_drop_2 _allBinaryLayerManager _index)
     (let ()
       (let/ec jreturn
-        (raise (JR.newException "Exception" (get-field f_NOT_IMPLEMENTED (CommonStrings.jm_getInstance_0)))))))))
+        (raise (JR.newException "Exception" (JR.get-field f_NOT_IMPLEMENTED (CommonStrings.jm_getInstance_0)))))))))
 (define (RaceTrackDropCellPositionGenerator.jclassValue) RaceTrackDropCellPositionGenerator%)
+(JR.registerType "RaceTrackDropCellPositionGenerator" RaceTrackDropCellPositionGenerator%)
 
 (JR.registerClass! RaceTrackDropCellPositionGenerator% BaseDropCellPositionGenerator% #f)
 
@@ -114,7 +116,7 @@
     (set-field! f_basicArrayListUtil this (BasicArrayListUtil.jm_getInstance_0))
     (let ()
       (let/ec jreturn
-        (set-field! f_timeDelayHelper this (TimeDelayHelper.jnew_1 10000)))))
+        (JR.set-field! f_timeDelayHelper this (TimeDelayHelper.jnew_1 10000)))))
 (define (RaceTrackDropCellPositionGenerator.jnew_0)
   (JR.clinitChain BaseDropCellPositionGenerator%)
   (define this (new RaceTrackDropCellPositionGenerator% [jclass "RaceTrackDropCellPositionGenerator"]))

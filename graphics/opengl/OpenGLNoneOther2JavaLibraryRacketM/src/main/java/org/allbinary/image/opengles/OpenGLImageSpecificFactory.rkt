@@ -21,8 +21,10 @@
 (define OpenGLImageSpecificFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.image.opengles.OpenGLImageSpecificFactory")
     (field [f_updating #f])))
 (define (OpenGLImageSpecificFactory.jclassValue) OpenGLImageSpecificFactory%)
+(JR.registerType "OpenGLImageSpecificFactory" OpenGLImageSpecificFactory%)
 
 (define OpenGLImageSpecificFactory.jcell_instance 'jnone)
 (define (OpenGLImageSpecificFactory.jstatic_instance)

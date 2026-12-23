@@ -35,13 +35,13 @@
             (set! _basicDecimal (JR.send (JR.get-field f_velocityInterface this) jm_getVelocityYBasicDecimalP_0))
             (JR.send _basicDecimal jm_setint_1 0)
             (JR.send _basicDecimal jm_addint_1 _y)
-            (JR.set-field! f_index this (JR.i32 (+ (JR.get-field f_index this) 1))))
+            (JR.update! (JR.get-field f_index this) jold (JR.i32 (+ jold 1))))
             (if (< (JR.get-field f_index this) 10)
             (begin
             (set! _basicDecimal (JR.send (JR.get-field f_velocityInterface this) jm_getVelocityYBasicDecimalP_0))
             (JR.send _basicDecimal jm_setint_1 0)
             (JR.send _basicDecimal jm_subtractint_1 _y)
-            (JR.set-field! f_index this (JR.i32 (+ (JR.get-field f_index this) 1))))
+            (JR.update! (JR.get-field f_index this) jold (JR.i32 (+ jold 1))))
             (begin
             (JR.set-field! f_index this 0)
             (JR.send this jm_processAI_1 _allBinaryLayerManager)))))))))

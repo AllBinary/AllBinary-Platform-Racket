@@ -1,41 +1,34 @@
--- Generated Code Do Not Modify
--- package org.allbinary.logic.control.crypt.file
+#lang racket/base
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.control.crypt.file
 
--- local InputStream = require("java.io.InputStream")
-local AbPath = require("org.allbinary.logic.io.path.AbPath")
+(require racket/class racket/lazy-require
+  "../../../../../../allbinary_java.rkt"
+  "../../../../../../java/io/InputStream.rkt")
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define CryptFileReader%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.control.crypt.file.CryptFileReader")
+    (define/public (jm_get_1 _fileAbPath)
+    (let ()
+      (let/ec jreturn
+        (jreturn JR.null))))
+    (define/public (jm_getInputStream_1 _fileAbPath)
+    (let ()
+      (let/ec jreturn
+        (jreturn JR.null))))))
+(define (CryptFileReader.jclassValue) CryptFileReader%)
+(JR.registerType "CryptFileReader" CryptFileReader%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local CryptFileReader = {}
-CryptFileReader.__index = CryptFileReader
-CryptFileReader.className = "CryptFileReader"
-
-
-function CryptFileReader.new(decryptedExtension, encryptedExtension)
-    local self = setmetatable({}, CryptFileReader)
-    return self
-end
-
-
--- throws Exception
-function CryptFileReader:get(fileAbPath)
-        return nil
-end
+(define (CryptFileReader.jinit_2 this _decryptedExtension _encryptedExtension)
+    (let ()
+      (let/ec jreturn (void))))
+(define (CryptFileReader.jnew_2 _decryptedExtension _encryptedExtension)
+  (define this (new CryptFileReader% [jclass "CryptFileReader"]))
+  (CryptFileReader.jinit_2 this _decryptedExtension _encryptedExtension)
+  this)
 
 
--- throws Exception
-function CryptFileReader:getInputStream(fileAbPath)
-        return nil
-end
-
-return CryptFileReader
 

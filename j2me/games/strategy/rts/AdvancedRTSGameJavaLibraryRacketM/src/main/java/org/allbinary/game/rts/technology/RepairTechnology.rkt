@@ -24,6 +24,7 @@
 (define RepairTechnology%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.rts.technology.RepairTechnology")
     (field [f_level 0])
     (field [f_maxLevel 0])
     (define/public (jm_isCompleted_0)
@@ -37,11 +38,11 @@
     (define/public (jm_getLevel_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_level this)))))
+        (jreturn (JR.get-field f_level this)))))
     (define/public (jm_getMaxLevel_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_maxLevel this)))))
+        (jreturn (JR.get-field f_maxLevel this)))))
     (define/public (jm_getCost_0)
     (let ()
       (let/ec jreturn
@@ -60,11 +61,11 @@
     (define/public (jm_getUpgradeCost_0)
     (let ()
       (let/ec jreturn
-        (jreturn (JR.i32 (* (JR.i32 (* (send this jm_getLevel_0) (send this jm_getLevel_0))) 1000))))))
+        (jreturn (JR.i32 (* (JR.i32 (* (JR.send this jm_getLevel_0) (JR.send this jm_getLevel_0))) 1000))))))
     (define/public (jm_isUpgradeable_0)
     (let ()
       (let/ec jreturn
-        (if (< (send this jm_getLevel_0) (send this jm_getMaxLevel_0))
+        (if (< (JR.send this jm_getLevel_0) (JR.send this jm_getMaxLevel_0))
             (begin
             (jreturn #t))
             (begin
@@ -72,21 +73,22 @@
     (define/public (jm_upgrade_0)
     (let ([_unitTechnologySingletonFactory JR.null])
       (let/ec jreturn
-        (set-field! f_level this (JR.i32 (+ (get-field f_level this) 1)))
+        (JR.update! (JR.get-field f_level this) jold (JR.i32 (+ jold 1)))
         (set! _unitTechnologySingletonFactory (UnitTechnologySingletonFactory.jm_getInstance_0))
-        (send _unitTechnologySingletonFactory jm_setRepair_1 (JR.i32 (+ (send _unitTechnologySingletonFactory jm_getRepair_0) (JR.i32 (* (send this jm_getLevel_0) 10))))))))
+        (JR.send _unitTechnologySingletonFactory jm_setRepair_1 (JR.i32 (+ (JR.send _unitTechnologySingletonFactory jm_getRepair_0) (JR.i32 (* (JR.send this jm_getLevel_0) 10))))))))
     (define/public (jm_isSelfUpgradeable_0)
     (let ()
       (let/ec jreturn
         (jreturn #f))))))
 (define (RepairTechnology.jclassValue) RepairTechnology%)
+(JR.registerType "RepairTechnology" RepairTechnology%)
 
 (define (RepairTechnology.jinit_1 this _maxLevel)
     
     
     (let ()
       (let/ec jreturn
-        (set-field! f_maxLevel this _maxLevel))))
+        (JR.set-field! f_maxLevel this _maxLevel))))
 (define (RepairTechnology.jnew_1 _maxLevel)
   (define this (new RepairTechnology% [jclass "RepairTechnology"]))
   (RepairTechnology.jinit_1 this _maxLevel)

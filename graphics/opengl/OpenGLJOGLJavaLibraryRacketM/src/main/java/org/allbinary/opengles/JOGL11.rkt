@@ -1,311 +1,252 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---   
--- Generated Code Do Not Modify
--- package org.allbinary.opengles
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;   
+;; Generated Code Do Not Modify
+;; package org.allbinary.opengles
+
+(require racket/class racket/lazy-require
+  "../../../allbinary_java.rkt"
+  "../../../java/nio/Buffer.rkt"
+  "../../../java/nio/FloatBuffer.rkt"
+  "../../../java/nio/IntBuffer.rkt"
+  "../../../javax/microedition/khronos/opengles/GL11.rkt"
+  "./JOGL10.rkt")
+(provide (all-defined-out))
+(provide (all-from-out "./JOGL10.rkt"))
+
+;JOGLEToKhronosGL11
+(define JOGL11%
+  (class JOGL10%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.opengles.JOGL11")
+    (field [f_gl11 JR.null])
+    (define/public (jm_glBindBuffer_2 _target _buffer)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_gl11 this) jm_glBindBuffer_2 _target _buffer))))
+    (define/public (jm_glBufferData_4 _target _size _data _usage)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_gl11 this) jm_glBufferData_4 _target _size _data _usage))))
+    (define/public (jm_glBufferSubData_4 _target _offset _size _data)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_gl11 this) jm_glBufferSubData_4 _target _offset _size _data))))
+    (define/public (jm_glClipPlanef_3 _plane _equation _offset)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_gl11 this) jm_glClipPlanef_3 _plane _equation _offset))))
+    (define/public (jm_glClipPlanef_2 _plane _equation)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_gl11 this) jm_glClipPlanef_2 _plane _equation))))
+    (define/public (jm_glColor4ub_4 _red _green _blue _alpha)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_gl11 this) jm_glColor4ub_4 _red _green _blue _alpha))))
+    (define/override (jm_glColorPointer_4 _size _type _stride _offset)
+      (if (and (exact-integer? _size) (exact-integer? _type) (exact-integer? _stride) (exact-integer? _offset)) (let () 
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_gl11 this) jm_glColorPointer_4 _size _type _stride _offset)))) (super jm_glColorPointer_4 _size _type _stride _offset)))
+    (define/public (jm_glDeleteBuffers_3 _n _buffers _offset)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_gl11 this) jm_glDeleteBuffers_3 _n _buffers _offset))))
+    (define/public (jm_glDeleteBuffers_2 _n _buffers)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_gl11 this) jm_glDeleteBuffers_2 _n _buffers))))
+    (define/override (jm_glDrawElements_4 _mode _count _type _offset)
+      (if (and (exact-integer? _mode) (exact-integer? _count) (exact-integer? _type) (exact-integer? _offset)) (let () 
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_gl11 this) jm_glDrawElements_4 _mode _count _type _offset)))) (super jm_glDrawElements_4 _mode _count _type _offset)))
+    (define/public (jm_glGenBuffers_3 _n _buffers _offset)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_gl11 this) jm_glGenBuffers_3 _n _buffers _offset))))
+    (define/public (jm_glGenBuffers_2 _n _buffers)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_gl11 this) jm_glGenBuffers_2 _n _buffers))))
+    (define/public (jm_glGetBufferParameteriv_4 _target _pname _params _offset)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_gl11 this) jm_glGetBufferParameteriv_4 _target _pname _params _offset))))
+    (define/public (jm_glGetBufferParameteriv_3 _target _pname _params)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_gl11 this) jm_glGetBufferParameteriv_3 _target _pname _params))))
+    (define/public (jm_glGetClipPlanef_3 _pname _eqn _offset)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_gl11 this) jm_glGetClipPlanef_3 _pname _eqn _offset))))
+    (define/public (jm_glGetClipPlanef_2 _pname _eqn)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_gl11 this) jm_glGetClipPlanef_2 _pname _eqn))))
+    (define/public (jm_glGetFloatv_3 _pname _params _offset)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_gl11 this) jm_glGetFloatv_3 _pname _params _offset))))
+    (define/public (jm_glGetFloatv_2 _pname _params)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_gl11 this) jm_glGetFloatv_2 _pname _params))))
+    (define/public (jm_glGetLightfv_4 _light _pname _params _offset)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_gl11 this) jm_glGetLightfv_4 _light _pname _params _offset))))
+    (define/public (jm_glGetLightfv_3 _light _pname _params)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_gl11 this) jm_glGetLightfv_3 _light _pname _params))))
+    (define/public (jm_glGetMaterialfv_4 _face _pname _params _offset)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_gl11 this) jm_glGetMaterialfv_4 _face _pname _params _offset))))
+    (define/public (jm_glGetMaterialfv_3 _face _pname _params)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_gl11 this) jm_glGetMaterialfv_3 _face _pname _params))))
+    (define/public (jm_glGetTexEnviv_4 _env _pname _params _offset)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_gl11 this) jm_glGetTexEnviv_4 _env _pname _params _offset))))
+    (define/public (jm_glGetTexEnviv_3 _env _pname _params)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_gl11 this) jm_glGetTexEnviv_3 _env _pname _params))))
+    (define/public (jm_glGetTexParameterfv_4 _target _pname _params _offset)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_gl11 this) jm_glGetTexParameterfv_4 _target _pname _params _offset))))
+    (define/public (jm_glGetTexParameterfv_3 _target _pname _params)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_gl11 this) jm_glGetTexParameterfv_3 _target _pname _params))))
+    (define/public (jm_glGetTexParameteriv_4 _target _pname _params _offset)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_gl11 this) jm_glGetTexParameteriv_4 _target _pname _params _offset))))
+    (define/public (jm_glGetTexParameteriv_3 _target _pname _params)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_gl11 this) jm_glGetTexParameteriv_3 _target _pname _params))))
+    (define/public (jm_glIsBuffer_1 _buffer)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.send (JR.get-field f_gl11 this) jm_glIsBuffer_1 _buffer)))))
+    (define/public (jm_glIsEnabled_1 _cap)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.send (JR.get-field f_gl11 this) jm_glIsEnabled_1 _cap)))))
+    (define/public (jm_glIsTexture_1 _texture)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.send (JR.get-field f_gl11 this) jm_glIsTexture_1 _texture)))))
+    (define/override (jm_glNormalPointer_3 _type _stride _offset)
+      (if (and (exact-integer? _type) (exact-integer? _stride) (exact-integer? _offset)) (let () 
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_gl11 this) jm_glNormalPointer_3 _type _stride _offset)))) (super jm_glNormalPointer_3 _type _stride _offset)))
+    (define/public (jm_glPointParameterf_2 _pname _param)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_gl11 this) jm_glPointParameterf_2 _pname _param))))
+    (define/public (jm_glPointParameterfv_3 _pname _params _offset)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_gl11 this) jm_glPointParameterfv_3 _pname _params _offset))))
+    (define/public (jm_glPointParameterfv_2 _pname _params)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_gl11 this) jm_glPointParameterfv_2 _pname _params))))
+    (define/override (jm_glTexCoordPointer_4 _size _type _stride _offset)
+      (if (and (exact-integer? _size) (exact-integer? _type) (exact-integer? _stride) (exact-integer? _offset)) (let () 
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_gl11 this) jm_glTexCoordPointer_4 _size _type _stride _offset)))) (super jm_glTexCoordPointer_4 _size _type _stride _offset)))
+    (define/public (jm_glTexEnvi_3 _target _pname _param)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_gl11 this) jm_glTexEnvi_3 _target _pname _param))))
+    (define/public (jm_glTexEnviv_4 _target _pname _params _offset)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_gl11 this) jm_glTexEnviv_4 _target _pname _params _offset))))
+    (define/public (jm_glTexEnviv_3 _target _pname _params)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_gl11 this) jm_glTexEnviv_3 _target _pname _params))))
+    (define/public (jm_glTexParameterfv_4 _target _pname _params _offset)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_gl11 this) jm_glTexParameterfv_4 _target _pname _params _offset))))
+    (define/public (jm_glTexParameterfv_3 _target _pname _params)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_gl11 this) jm_glTexParameterfv_3 _target _pname _params))))
+    (define/override (jm_glTexParameteri_3 _target _pname _param)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_gl11 this) jm_glTexParameteri_3 _target _pname _param))))
+    (define/public (jm_glTexParameteriv_4 _target _pname _params _offset)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_gl11 this) jm_glTexParameteriv_4 _target _pname _params _offset))))
+    (define/public (jm_glTexParameteriv_3 _target _pname _params)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_gl11 this) jm_glTexParameteriv_3 _target _pname _params))))
+    (define/public (jm_glTexParameterxv_4 _target _pname _params _offset)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_gl11 this) jm_glTexParameteriv_4 _target _pname _params _offset))))
+    (define/override (jm_glVertexPointer_4 _size _type _stride _offset)
+      (if (and (exact-integer? _size) (exact-integer? _type) (exact-integer? _stride) (exact-integer? _offset)) (let () 
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_gl11 this) jm_glVertexPointer_4 _size _type _stride _offset)))) (super jm_glVertexPointer_4 _size _type _stride _offset)))))
+(define (JOGL11.jclassValue) JOGL11%)
+(JR.registerType "JOGL11" JOGL11%)
+
+(JR.registerClass! JOGL11% JOGL10% #f)
+
+(define (JOGL11.jinit_1 this _gl)
+  (JOGL11.jinit_2 this _gl _gl)
+    (let ()
+      (let/ec jreturn
+        (void))))
+(define (JOGL11.jnew_1 _gl)
+  (JR.clinitChain JOGL10%)
+  (define this (new JOGL11% [jclass "JOGL11"]))
+  (JOGL11.jinit_1 this _gl)
+  this)
+
+(define (JOGL11.jinit_2 this _gl _gl2)
+  (JOGL10.jinit_2 this _gl _gl2)
+    
+    (let ()
+      (let/ec jreturn
+        (void)
+        (JR.set-field! f_gl11 this (JR.send this jm_getJOGLGL_0)))))
+(define (JOGL11.jnew_2 _gl _gl2)
+  (JR.clinitChain JOGL10%)
+  (define this (new JOGL11% [jclass "JOGL11"]))
+  (JOGL11.jinit_2 this _gl _gl2)
+  this)
 
-local GL = require("com.jogamp.opengl.GL")
-local GL2 = require("com.jogamp.opengl.GL2")
-local JOGL10 = require("org.allbinary.opengles.JOGL10")
-local GL11 = require("org.allbinary.opengles.GL11")
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
-
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
---JOGLEToKhronosGL11
-local JOGL11 = {}
-JOGL11.__index = JOGL11
-JOGL11.className = "JOGL11"
-setmetatable(JOGL11, {__index = JOGL10})
-
-function JOGL11:_init_fields()
-    self.gl11 = nil
-end
-
-function JOGL11.new(...)
-    local count = select("#", ...)
-    if count == 1 then return JOGL11._new1(...)
-    elseif count == 2 then return JOGL11._new2(...)
-    end
-end
-
-
-function JOGL11._new1(gl)
-    local self = JOGL11._new2(gl, gl)
-        -- this(...) made self above
-    return self
-end
-
-
-function JOGL11._new2(gl, gl2)
-    local self = setmetatable(JOGL10.new(gl, gl2), JOGL11)
-    self:_init_fields()
-        -- super(...) made self above
-        self.gl11 = self:getJOGLGL()
-    return self
-end
-
-
-function JOGL11:glBindBuffer(target, buffer)
-        self.gl11:glBindBuffer(target, buffer)
-end
-
-
-function JOGL11:glBufferData(target, size, data, usage)
-        self.gl11:glBufferData(target, size, data, usage)
-end
-
-
-function JOGL11:glBufferSubData(target, offset, size, data)
-        self.gl11:glBufferSubData(target, offset, size, data)
-end
-
-
-function JOGL11:glClipPlanef(plane, equation, offset)
-        self.gl11:glClipPlanef(plane, equation, offset)
-end
-
-
--- Java overloaded method: Lua keeps the last definition
-function JOGL11:glClipPlanef(plane, equation)
-        self.gl11:glClipPlanef(plane, equation)
-end
-
-
-function JOGL11:glColor4ub(red, green, blue, alpha)
-        self.gl11:glColor4ub(red, green, blue, alpha)
-end
-
-
-function JOGL11:glColorPointer(size, type, stride, offset)
-        self.gl11:glColorPointer(size, type, stride, offset)
-end
-
-
-function JOGL11:glDeleteBuffers(n, buffers, offset)
-        self.gl11:glDeleteBuffers(n, buffers, offset)
-end
-
-
--- Java overloaded method: Lua keeps the last definition
-function JOGL11:glDeleteBuffers(n, buffers)
-        self.gl11:glDeleteBuffers(n, buffers)
-end
-
-
-function JOGL11:glDrawElements(mode, count, type, offset)
-        self.gl11:glDrawElements(mode, count, type, offset)
-end
-
-
-function JOGL11:glGenBuffers(n, buffers, offset)
-        self.gl11:glGenBuffers(n, buffers, offset)
-end
-
-
--- Java overloaded method: Lua keeps the last definition
-function JOGL11:glGenBuffers(n, buffers)
-        self.gl11:glGenBuffers(n, buffers)
-end
-
-
-function JOGL11:glGetBufferParameteriv(target, pname, params, offset)
-        self.gl11:glGetBufferParameteriv(target, pname, params, offset)
-end
-
-
--- Java overloaded method: Lua keeps the last definition
-function JOGL11:glGetBufferParameteriv(target, pname, params)
-        self.gl11:glGetBufferParameteriv(target, pname, params)
-end
-
-
-function JOGL11:glGetClipPlanef(pname, eqn, offset)
-        self.gl11:glGetClipPlanef(pname, eqn, offset)
-end
-
-
--- Java overloaded method: Lua keeps the last definition
-function JOGL11:glGetClipPlanef(pname, eqn)
-        self.gl11:glGetClipPlanef(pname, eqn)
-end
-
-
-function JOGL11:glGetFloatv(pname, params, offset)
-        self.gl11:glGetFloatv(pname, params, offset)
-end
-
-
--- Java overloaded method: Lua keeps the last definition
-function JOGL11:glGetFloatv(pname, params)
-        self.gl11:glGetFloatv(pname, params)
-end
-
-
-function JOGL11:glGetLightfv(light, pname, params, offset)
-        self.gl11:glGetLightfv(light, pname, params, offset)
-end
-
-
--- Java overloaded method: Lua keeps the last definition
-function JOGL11:glGetLightfv(light, pname, params)
-        self.gl11:glGetLightfv(light, pname, params)
-end
-
-
-function JOGL11:glGetMaterialfv(face, pname, params, offset)
-        self.gl11:glGetMaterialfv(face, pname, params, offset)
-end
-
-
--- Java overloaded method: Lua keeps the last definition
-function JOGL11:glGetMaterialfv(face, pname, params)
-        self.gl11:glGetMaterialfv(face, pname, params)
-end
-
-
-function JOGL11:glGetTexEnviv(env, pname, params, offset)
-        self.gl11:glGetTexEnviv(env, pname, params, offset)
-end
-
-
--- Java overloaded method: Lua keeps the last definition
-function JOGL11:glGetTexEnviv(env, pname, params)
-        self.gl11:glGetTexEnviv(env, pname, params)
-end
-
-
-function JOGL11:glGetTexParameterfv(target, pname, params, offset)
-        self.gl11:glGetTexParameterfv(target, pname, params, offset)
-end
-
-
--- Java overloaded method: Lua keeps the last definition
-function JOGL11:glGetTexParameterfv(target, pname, params)
-        self.gl11:glGetTexParameterfv(target, pname, params)
-end
-
-
-function JOGL11:glGetTexParameteriv(target, pname, params, offset)
-        self.gl11:glGetTexParameteriv(target, pname, params, offset)
-end
-
-
--- Java overloaded method: Lua keeps the last definition
-function JOGL11:glGetTexParameteriv(target, pname, params)
-        self.gl11:glGetTexParameteriv(target, pname, params)
-end
-
-
-function JOGL11:glIsBuffer(buffer)
-        return self.gl11:glIsBuffer(buffer)
-end
-
-
-function JOGL11:glIsEnabled(cap)
-        return self.gl11:glIsEnabled(cap)
-end
-
-
-function JOGL11:glIsTexture(texture)
-        return self.gl11:glIsTexture(texture)
-end
-
-
-function JOGL11:glNormalPointer(type, stride, offset)
-        self.gl11:glNormalPointer(type, stride, offset)
-end
-
-
-function JOGL11:glPointParameterf(pname, param)
-        self.gl11:glPointParameterf(pname, param)
-end
-
-
-function JOGL11:glPointParameterfv(pname, params, offset)
-        self.gl11:glPointParameterfv(pname, params, offset)
-end
-
-
--- Java overloaded method: Lua keeps the last definition
-function JOGL11:glPointParameterfv(pname, params)
-        self.gl11:glPointParameterfv(pname, params)
-end
-
-
-function JOGL11:glTexCoordPointer(size, type, stride, offset)
-        self.gl11:glTexCoordPointer(size, type, stride, offset)
-end
-
-
-function JOGL11:glTexEnvi(target, pname, param)
-        self.gl11:glTexEnvi(target, pname, param)
-end
-
-
-function JOGL11:glTexEnviv(target, pname, params, offset)
-        self.gl11:glTexEnviv(target, pname, params, offset)
-end
-
-
--- Java overloaded method: Lua keeps the last definition
-function JOGL11:glTexEnviv(target, pname, params)
-        self.gl11:glTexEnviv(target, pname, params)
-end
-
-
-function JOGL11:glTexParameterfv(target, pname, params, offset)
-        self.gl11:glTexParameterfv(target, pname, params, offset)
-end
-
-
--- Java overloaded method: Lua keeps the last definition
-function JOGL11:glTexParameterfv(target, pname, params)
-        self.gl11:glTexParameterfv(target, pname, params)
-end
-
-
-function JOGL11:glTexParameteri(target, pname, param)
-        self.gl11:glTexParameteri(target, pname, param)
-end
-
-
-function JOGL11:glTexParameteriv(target, pname, params, offset)
-        self.gl11:glTexParameteriv(target, pname, params, offset)
-end
-
-
--- Java overloaded method: Lua keeps the last definition
-function JOGL11:glTexParameteriv(target, pname, params)
-        self.gl11:glTexParameteriv(target, pname, params)
-end
-
-
-function JOGL11:glTexParameterxv(target, pname, params, offset)
-        self.gl11:glTexParameteriv(target, pname, params, offset)
-end
-
-
-function JOGL11:glVertexPointer(size, type, stride, offset)
-        self.gl11:glVertexPointer(size, type, stride, offset)
-end
-
-return JOGL11
 

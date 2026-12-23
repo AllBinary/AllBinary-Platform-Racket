@@ -1,105 +1,104 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.media.image.comparison.motion
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.media.image.comparison.motion
 
--- local Rectangle = require("java.awt.Rectangle")
--- local BufferedImage = require("java.awt.image.BufferedImage")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
-local StdUtil = require("org.allbinary.logic.StdUtil")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local MotionRectangles = require("org.allbinary.media.image.comparison.motion.MotionRectangles")
+(require racket/class racket/lazy-require
+  "../../../../../../allbinary_java.rkt"
+  "../../../../../../java/awt/Rectangle.rkt"
+  "../../../../../../java/awt/image/BufferedImage.rkt"
+  "./MotionRectangles.rkt")
+(lazy-require ["../../../../../../org/allbinary/util/BasicArrayListD.rkt" (BasicArrayListD.jnew_0)])
+(lazy-require ["../../../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(provide (all-defined-out))
+(provide (all-from-out "./MotionRectangles.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define ConstrainedMotionRectangles%
+  (class MotionRectangles%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.image.comparison.motion.ConstrainedMotionRectangles")
+    (field [f_logUtil JR.null])
+    (field [f_motionRectangleConstraintsInterface JR.null])
+    (define/public (jm_applyMotionRectangleConstraints_1 _motionRectangles)
+    (let ([_bufferedImageArray JR.null][_bufferedImage JR.null][_vector JR.null][_vector2 JR.null][_size JR.null][_motionRectangle JR.null][_rectangle JR.null][_isTooSmall JR.null][_isAreaTooSmall JR.null][_isTooBig JR.null][_isValid JR.null][_index JR.null])
+      (let/ec jreturn
+        (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat "Start - Size Before: " (JR.str (JR.send (JR.send _motionRectangles jm_getVector_0) jm_size_0))) this "applyMotionRectangleConstraints")
+        (set! _bufferedImageArray (JR.send (JR.send _motionRectangles jm_getImageComparisonResult_0) jm_getBufferedImages_0))
+        (set! _bufferedImage (vector-ref _bufferedImageArray 1))
+        (set! _vector (BasicArrayListD.jnew_0))
+        (set! _vector2 (JR.send _motionRectangles jm_getVector_0))
+        (set! _size (JR.send _vector2 jm_size_0))
+        (begin
+            (set! _index 0)
+            (let/ec jbreak (let jloop () (when (< _index _size)
+                (let/ec jcontinue
+            (set! _motionRectangle (JR.send _vector2 jm_get_1 _index))
+            (set! _rectangle (JR.send _motionRectangle jm_getRectangle_0))
+            (set! _isTooSmall (JR.send (JR.send this jm_getMotionRectangleConstraintsInterface_0) jm_isTooSmall_1 _rectangle))
+            (when _isTooSmall
+                (begin
+                (jcontinue (void))))
+            (set! _isAreaTooSmall (JR.send (JR.send this jm_getMotionRectangleConstraintsInterface_0) jm_isAreaTooSmall_1 _rectangle))
+            (when _isAreaTooSmall
+                (begin
+                (jcontinue (void))))
+            (set! _isTooBig (JR.send (JR.send this jm_getMotionRectangleConstraintsInterface_0) jm_isTooBig_1 _rectangle))
+            (when _isTooBig
+                (begin
+                (jcontinue (void))))
+            (set! _isValid (JR.send (JR.send this jm_getMotionRectangleConstraintsInterface_0) jm_isValid_3 (JR.send (JR.send this jm_getImageComparisonResult_0) jm_getFrameTwo_0) _bufferedImage (JR.send _motionRectangle jm_getRectangle_0)))
+            (when (not _isValid)
+                (begin
+                (jcontinue (void))))
+            (when (and (and (and (not _isTooSmall) (not _isAreaTooSmall)) (not _isTooBig)) _isValid)
+                (begin
+                (JR.send _vector jm_add_1 _motionRectangle))))
+                (set! _index (JR.i32 (+ _index 1))) (jloop)))))
+        (JR.send this jm_setVector_1 _vector))))
+    (define/public (jm_getMotionRectangleConstraintsInterface_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_motionRectangleConstraintsInterface this)))))
+    (define/public (jm_setMotionRectangleConstraintsInterface_1 _motionRectangleConstraintsInterface)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_motionRectangleConstraintsInterface this _motionRectangleConstraintsInterface))))))
+(define (ConstrainedMotionRectangles.jclassValue) ConstrainedMotionRectangles%)
+(JR.registerType "ConstrainedMotionRectangles" ConstrainedMotionRectangles%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! ConstrainedMotionRectangles% MotionRectangles% #f)
 
-local ConstrainedMotionRectangles = {}
-ConstrainedMotionRectangles.__index = ConstrainedMotionRectangles
-ConstrainedMotionRectangles.className = "ConstrainedMotionRectangles"
-setmetatable(ConstrainedMotionRectangles, {__index = MotionRectangles})
+(define ConstrainedMotionRectangles.jcell_NAME 'jnone)
+(define (ConstrainedMotionRectangles.jstatic_NAME)
+  (when (eq? ConstrainedMotionRectangles.jcell_NAME 'jnone) (set! ConstrainedMotionRectangles.jcell_NAME "constrainedMotionRectangles_"))
+  ConstrainedMotionRectangles.jcell_NAME)
+(define (ConstrainedMotionRectangles.jsetstatic_NAME value)
+  (JR.clinitChain MotionRectangles%) (set! ConstrainedMotionRectangles.jcell_NAME value))
 
-function ConstrainedMotionRectangles:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.motionRectangleConstraintsInterface = nil
-end
-
-
-function ConstrainedMotionRectangles.new(motionRectangleConstraintsInterface, motionRectangles)
-    local self = setmetatable(MotionRectangles.new(ConstrainedMotionRectangles.NAME, motionRectangles:getImageComparisonResult()), ConstrainedMotionRectangles)
-    self:_init_fields()
-        -- super(...) made self above
-        self:setMotionRectangleConstraintsInterface(motionRectangleConstraintsInterface)
-    return self
-end
-
-
--- throws Exception
-function ConstrainedMotionRectangles:applyMotionRectangleConstraints(motionRectangles)
-        self.logUtil:putF("Start - Size Before: " .. tostring(motionRectangles:getVector():size()), self, "applyMotionRectangleConstraints")
-        local bufferedImageArray = motionRectangles:getImageComparisonResult():getBufferedImages()
-        local bufferedImage = bufferedImageArray[2]
-        local vector = BasicArrayListD.new()
-        local vector2 = motionRectangles:getVector()
-        local size = vector2:size()
-        for index = 0, size - 1 do
-            do
-            local motionRectangle = vector2:get(index)
-            local rectangle = motionRectangle:getRectangle()
-            local isTooSmall = self:getMotionRectangleConstraintsInterface():isTooSmall(rectangle)
-            if isTooSmall then
-                goto continue_N66349
-            end
-            local isAreaTooSmall = self:getMotionRectangleConstraintsInterface():isAreaTooSmall(rectangle)
-            if isAreaTooSmall then
-                goto continue_N66349
-            end
-            local isTooBig = self:getMotionRectangleConstraintsInterface():isTooBig(rectangle)
-            if isTooBig then
-                goto continue_N66349
-            end
-            local isValid = self:getMotionRectangleConstraintsInterface():isValid(self:getImageComparisonResult():getFrameTwo(), bufferedImage, motionRectangle:getRectangle())
-            if not isValid then
-                goto continue_N66349
-            end
-            if not isTooSmall and not isAreaTooSmall and not isTooBig and isValid then
-                vector:add(motionRectangle)
-            end
-            end
-            ::continue_N66349::
-        end
-        self:setVector(vector)
-end
+(define (ConstrainedMotionRectangles.jinit_2 this _motionRectangleConstraintsInterface _motionRectangles)
+  (MotionRectangles.jinit_2 this (ConstrainedMotionRectangles.jstatic_NAME) (JR.send _motionRectangles jm_getImageComparisonResult_0))
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    
+    (let ()
+      (let/ec jreturn
+        (void)
+        (JR.send this jm_setMotionRectangleConstraintsInterface_1 _motionRectangleConstraintsInterface))))
+(define (ConstrainedMotionRectangles.jnew_2 _motionRectangleConstraintsInterface _motionRectangles)
+  (JR.clinitChain MotionRectangles%)
+  (define this (new ConstrainedMotionRectangles% [jclass "ConstrainedMotionRectangles"]))
+  (ConstrainedMotionRectangles.jinit_2 this _motionRectangleConstraintsInterface _motionRectangles)
+  this)
 
 
-function ConstrainedMotionRectangles:getMotionRectangleConstraintsInterface()
-        return self.motionRectangleConstraintsInterface
-end
-
-
-function ConstrainedMotionRectangles:setMotionRectangleConstraintsInterface(motionRectangleConstraintsInterface)
-        self.motionRectangleConstraintsInterface = motionRectangleConstraintsInterface
-end
-
-ConstrainedMotionRectangles.NAME = "constrainedMotionRectangles_"
-
-return ConstrainedMotionRectangles
 

@@ -1,37 +1,40 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package admin.taghelpers
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package admin.taghelpers
 
-local BasicTableInterface = require("admin.taghelpers.BasicTableInterface")
-local ModifyTableInterface = require("admin.taghelpers.ModifyTableInterface")
+(require racket/class racket/lazy-require
+  "../../allbinary_java.rkt"
+  "./BasicTableInterface.rkt"
+  "./ModifyTableInterface.rkt")
+(provide (all-defined-out))
+(provide (all-from-out "./BasicTableInterface.rkt"))
+(provide (all-from-out "./ModifyTableInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define TableInterface%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "admin.taghelpers.TableInterface")))
+(define (TableInterface.jclassValue) TableInterface%)
+(JR.registerType "TableInterface" TableInterface%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define (TableInterface.jinit_0 this)
+  (void))
+(define (TableInterface.jnew_0)
+  (define this (new TableInterface% [jclass "TableInterface"]))
+  (TableInterface.jinit_0 this)
+  this)
 
--- Java interface
-local TableInterface = {}
-TableInterface.__index = TableInterface
-TableInterface.className = "TableInterface"
-setmetatable(TableInterface, {__index = BasicTableInterface})
 
-return TableInterface
 

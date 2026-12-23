@@ -1,53 +1,51 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.logic.control.validate
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.control.validate
 
-local Document = require("org.w3c.dom.Document")
-local Node = require("org.w3c.dom.Node")
-local ValidatorBase = require("org.allbinary.logic.control.validate.ValidatorBase")
+(require racket/class racket/lazy-require
+  "../../../../../allbinary_java.rkt"
+  "./ValidatorBase.rkt")
+(provide (all-defined-out))
+(provide (all-from-out "./ValidatorBase.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define GenericValidator%
+  (class ValidatorBase%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.control.validate.GenericValidator")
+    (define/public (jm_toValidationInfoDoc_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn JR.null))))
+    (define/public (jm_toValidationInfoNode_1 _document)
+    (let ()
+      (let/ec jreturn
+        (jreturn JR.null))))))
+(define (GenericValidator.jclassValue) GenericValidator%)
+(JR.registerType "GenericValidator" GenericValidator%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! GenericValidator% ValidatorBase% #f)
 
-local GenericValidator = {}
-GenericValidator.__index = GenericValidator
-GenericValidator.className = "GenericValidator"
-setmetatable(GenericValidator, {__index = ValidatorBase})
-
-
-function GenericValidator.new()
-    local self = setmetatable(ValidatorBase.new(), GenericValidator)
-    return self
-end
+(define (GenericValidator.jinit_0 this)
+  (ValidatorBase.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
+(define (GenericValidator.jnew_0)
+  (JR.clinitChain ValidatorBase%)
+  (define this (new GenericValidator% [jclass "GenericValidator"]))
+  (GenericValidator.jinit_0 this)
+  this)
 
 
-function GenericValidator:toValidationInfoDoc()
-        return nil
-end
-
-
-function GenericValidator:toValidationInfoNode(document)
-        return nil
-end
-
-return GenericValidator
 

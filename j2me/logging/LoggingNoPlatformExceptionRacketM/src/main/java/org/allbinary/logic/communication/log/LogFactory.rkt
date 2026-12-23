@@ -1,66 +1,56 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.logic.communication.log
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.communication.log
 
-local NullUtil = require("org.allbinary.logic.NullUtil")
-local StringUtil = require("org.allbinary.logic.string.StringUtil")
+(require racket/class racket/lazy-require
+  "../../../../../allbinary_java.rkt")
+(lazy-require ["../../../../../org/allbinary/logic/NullUtil.rkt" (NullUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/logic/string/StringUtil.rkt" (StringUtil.jm_getInstance_0)])
+(lazy-require ["./Log.rkt" (Log.jnew_4)])
+(provide (all-defined-out))
 
--- Java library Throwable. tostring gives the message like Java getMessage.
-local function java_exception(className, message, cause)
-    if cause == nil and type(message) == "table" then
-        cause = message
-        message = tostring(message)
-    end
-    local exception = {className = className, message = message, cause = cause}
-    function exception:getMessage() return self.message end
-    function exception:getCause() return self.cause end
-    function exception:printStackTrace() print(debug.traceback(tostring(self))) end
-    return setmetatable(exception, {__tostring = function(self) if self.message ~= nil then return tostring(self.message) end return self.className end})
-end
+;NoPlatform
+(define LogFactory%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.communication.log.LogFactory")))
+(define (LogFactory.jclassValue) LogFactory%)
+(JR.registerType "LogFactory" LogFactory%)
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define LogFactory.jcell_LOG 'jnone)
+(define (LogFactory.jstatic_LOG)
+  (when (eq? LogFactory.jcell_LOG 'jnone) (set! LogFactory.jcell_LOG (Log.jnew_4 (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)) (JR.get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0)) (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)) (JR.get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0)))))
+  LogFactory.jcell_LOG)
+(define (LogFactory.jsetstatic_LOG value) (set! LogFactory.jcell_LOG value))
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define (LogFactory.jinit_0 this)
+  (void))
+(define (LogFactory.jnew_0)
+  (define this (new LogFactory% [jclass "LogFactory"]))
+  (LogFactory.jinit_0 this)
+  this)
 
---NoPlatform
-local LogFactory = {}
-LogFactory.__index = LogFactory
-LogFactory.className = "LogFactory"
+(define (LogFactory.jm_getInstance_4 _specialMessage _anyType _functionName _exception)
+    (let ()
+      (let/ec jreturn
+        (raise (JR.newException "RuntimeException")))))
 
-function LogFactory.new()
-    local self = setmetatable({}, LogFactory)
-    return self
-end
-
-
-function LogFactory.getInstance(specialMessage, anyType, functionName, exception)
-        error(java_exception("RuntimeException"), 0)
-end
+(define (LogFactory.jm_getInstanceF_3 _specialMessage _anyType _functionName)
+    (let ()
+      (let/ec jreturn
+        (raise (JR.newException "RuntimeException")))))
 
 
-function LogFactory.getInstanceF(specialMessage, anyType, functionName)
-        error(java_exception("RuntimeException"), 0)
-end
-
-LogFactory.LOG = Log.new(StringUtil.getInstance().EMPTY_STRING, NullUtil.getInstance().NULL_OBJECT, StringUtil.getInstance().EMPTY_STRING, NullUtil.getInstance().NULL_OBJECT)
-
-return LogFactory
 

@@ -1,127 +1,117 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package admin.taghelpers
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package admin.taghelpers
 
--- local HashMap = require("java.util.HashMap")
--- local HttpServletRequest = require("javax.servlet.http.HttpServletRequest")
--- local PageContext = require("javax.servlet.jsp.PageContext")
-local OrderData = require("org.allbinary.business.user.commerce.inventory.order.OrderData")
-local OrderHistory = require("org.allbinary.business.user.commerce.inventory.order.OrderHistory")
-local OrderHistoryData = require("org.allbinary.business.user.commerce.inventory.order.OrderHistoryData")
-local OrderStatusEmail = require("org.allbinary.business.user.commerce.inventory.order.status.OrderStatusEmail")
-local ShippingMethodData = require("org.allbinary.business.user.commerce.shipping.ShippingMethodData")
-local OrderHistoryEntityFactory = require("org.allbinary.data.tables.user.commerce.inventory.order.OrderHistoryEntityFactory")
-local OrderItemsEntityFactory = require("org.allbinary.data.tables.user.commerce.inventory.order.OrderItemsEntityFactory")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local AbeClientInformationInterface = require("org.allbinary.logic.system.security.licensing.AbeClientInformationInterface")
-local ServiceClientInformationInterfaceFactory = require("org.allbinary.logic.system.security.licensing.ServiceClientInformationInterfaceFactory")
-local CommonPhoneStrings = require("org.allbinary.string.CommonPhoneStrings")
-local TagHelper = require("admin.taghelpers.TagHelper")
+(require racket/class racket/lazy-require
+  "../../allbinary_java.rkt"
+  "../../java/util/HashMap.rkt"
+  "./TagHelper.rkt")
+(lazy-require ["../../org/allbinary/business/user/commerce/inventory/order/OrderData.rkt" (OrderData.jstatic_ID)])
+(lazy-require ["../../org/allbinary/business/user/commerce/inventory/order/OrderHistoryData.rkt" (OrderHistoryData.jstatic_STATUS OrderHistoryData.jstatic_PARTIALLYSHIPPED OrderHistoryData.jstatic_SHIPPED)])
+(lazy-require ["../../org/allbinary/business/user/commerce/inventory/order/status/OrderStatusEmail.rkt" (OrderStatusEmail.jnew_2)])
+(lazy-require ["../../org/allbinary/business/user/commerce/shipping/ShippingMethodData.rkt" (ShippingMethodData.jstatic_GROUP)])
+(lazy-require ["../../org/allbinary/data/tables/user/commerce/inventory/order/OrderHistoryEntityFactory.rkt" (OrderHistoryEntityFactory.jm_getInstance_0)])
+(lazy-require ["../../org/allbinary/data/tables/user/commerce/inventory/order/OrderItemsEntityFactory.rkt" (OrderItemsEntityFactory.jm_getInstance_0)])
+(lazy-require ["../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../org/allbinary/logic/system/security/licensing/ServiceClientInformationInterfaceFactory.rkt" (ServiceClientInformationInterfaceFactory.jm_getInstance_0)])
+(lazy-require ["../../org/allbinary/string/CommonPhoneStrings.rkt" (CommonPhoneStrings.jm_getInstance_0)])
+(lazy-require ["../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.rkt" (LogConfigTypeFactory.jm_getInstance_0)])
+(lazy-require ["../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.rkt" (LogConfigTypes.jstatic_LOGGING)])
+(provide (all-defined-out))
+(provide (all-from-out "./TagHelper.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define OrderHistoryRequestHelper%
+  (class TagHelper%
+    (super-new)
+    (define/override (jm_getClass_0) "admin.taghelpers.OrderHistoryRequestHelper")
+    (field [f_logUtil JR.null])
+    (field [f_abeClientInformation JR.null])
+    (field [f_request JR.null])
+    (field [f_id JR.null])
+    (field [f_groupId JR.null])
+    (field [f_status JR.null])
+    (define/public (jm_getFormData_0)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_id this (JR.send (JR.get-field f_request this) jm_getParameter_1 (OrderData.jstatic_ID)))
+        (JR.set-field! f_groupId this (JR.send (JR.get-field f_request this) jm_getParameter_1 (ShippingMethodData.jstatic_GROUP)))
+        (JR.set-field! f_status this (JR.send (JR.get-field f_request this) jm_getParameter_1 (OrderHistoryData.jstatic_STATUS))))))
+    (define/public (jm_setOrderStatus_0)
+    (let ([_success JR.null][_error JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (set! _error "Failed to set order status")
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLTAGSERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this "setOrderStatus()" _e)))
+            (jreturn _error)))])
+            (when (not (eq? (JR.compareTo (JR.get-field f_groupId this) (JR.get-field f_ZERO (CommonPhoneStrings.jm_getInstance_0))) 0))
+                (begin
+                (if (JR.send (OrderItemsEntityFactory.jm_getInstance_0) jm_isEverythingShipped_1 (JR.get-field f_id this))
+                    (begin
+                    (JR.set-field! f_status this (OrderHistoryData.jstatic_SHIPPED)))
+                    (begin
+                    (JR.set-field! f_status this (OrderHistoryData.jstatic_PARTIALLYSHIPPED))))))
+            (set! _success (JR.concat "Status successfully set to: " (JR.get-field f_status this)))
+            (JR.send (OrderHistoryEntityFactory.jm_getInstance_0) jm_setStatus_2 (JR.get-field f_id this) (JR.get-field f_status this))
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLTAGS (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_putF_3 "Success" this "setOrderStatus()")))
+            (jreturn _success)))))
+    (define/public (jm_setOrderStatus_1 _newStatus)
+    (let ([_success JR.null][_orderHistory JR.null][_error JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (set! _error "Failed to view order table")
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLTAGSERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this "setOrderStatus(newStatus)" _e)))
+            (jreturn _error)))])
+            (when (JR.null? _newStatus)
+                (begin
+                (set! _newStatus (JR.get-field f_status this))))
+            (set! _success (JR.concat "Status successfully set to: " _newStatus))
+            (JR.send (OrderHistoryEntityFactory.jm_getInstance_0) jm_setStatus_2 (JR.get-field f_id this) _newStatus)
+            (set! _orderHistory (JR.send (OrderHistoryEntityFactory.jm_getInstance_0) jm_getOrder_1 (JR.get-field f_id this)))
+            (JR.send (OrderStatusEmail.jnew_2 (JR.get-field f_abeClientInformation this) _orderHistory) jm_process_0)
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLTAGS (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_putF_3 "Success" this "setOrderStatus()")))
+            (jreturn _success)))))))
+(define (OrderHistoryRequestHelper.jclassValue) OrderHistoryRequestHelper%)
+(JR.registerType "OrderHistoryRequestHelper" OrderHistoryRequestHelper%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! OrderHistoryRequestHelper% TagHelper% #f)
 
-local OrderHistoryRequestHelper = {}
-OrderHistoryRequestHelper.__index = OrderHistoryRequestHelper
-OrderHistoryRequestHelper.className = "OrderHistoryRequestHelper"
-setmetatable(OrderHistoryRequestHelper, {__index = TagHelper})
-
-function OrderHistoryRequestHelper:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.abeClientInformation = ServiceClientInformationInterfaceFactory.getInstance()
-    self.request = nil
-    self.id = nil
-    self.groupId = nil
-    self.status = nil
-end
-
-
-function OrderHistoryRequestHelper.new(hashMap, pageContext)
-    local self = setmetatable(TagHelper.new(), OrderHistoryRequestHelper)
-    self:_init_fields()
-        self.request = pageContext:getRequest()
-        self:getFormData()
-    return self
-end
+(define (OrderHistoryRequestHelper.jinit_2 this _hashMap _pageContext)
+  (TagHelper.jinit_0 this)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_abeClientInformation this (ServiceClientInformationInterfaceFactory.jm_getInstance_0))
+    
+    
+    
+    
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_request this (JR.send _pageContext jm_getRequest_0))
+        (JR.send this jm_getFormData_0))))
+(define (OrderHistoryRequestHelper.jnew_2 _hashMap _pageContext)
+  (JR.clinitChain TagHelper%)
+  (define this (new OrderHistoryRequestHelper% [jclass "OrderHistoryRequestHelper"]))
+  (OrderHistoryRequestHelper.jinit_2 this _hashMap _pageContext)
+  this)
 
 
-function OrderHistoryRequestHelper:getFormData()
-        self.id = self.request:getParameter(OrderData.ID)
-        self.groupId = self.request:getParameter(ShippingMethodData.GROUP)
-        self.status = self.request:getParameter(OrderHistoryData.STATUS)
-end
-
-
-function OrderHistoryRequestHelper:setOrderStatus()
-        local try_ok, try_error = pcall(function()
-            if ((self.groupId < CommonPhoneStrings.getInstance().ZERO and -1) or (self.groupId > CommonPhoneStrings.getInstance().ZERO and 1) or 0) ~= 0 then
-                if OrderItemsEntityFactory.getInstance():isEverythingShipped(self.id) then
-                    self.status = OrderHistoryData.SHIPPED
-                else
-                    self.status = OrderHistoryData.PARTIALLYSHIPPED
-                end
-            end
-            local success = "Status successfully set to: " .. self.status
-            OrderHistoryEntityFactory.getInstance():setStatus(self.id, self.status)
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLTAGS) then
-                self.logUtil:putF("Success", self, "setOrderStatus()")
-            end
-            return success
-        end)
-        if not try_ok then
-            local e = try_error
-            local error = "Failed to set order status"
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLTAGSERROR) then
-                self.logUtil:put(self.commonStrings.EXCEPTION, self, "setOrderStatus()", e)
-            end
-            return error
-        end
-end
-
-
--- Java overloaded method: Lua keeps the last definition
-function OrderHistoryRequestHelper:setOrderStatus(newStatus)
-        local try_ok, try_error = pcall(function()
-            if newStatus == nil then
-                newStatus = self.status
-            end
-            local success = "Status successfully set to: " .. newStatus
-            OrderHistoryEntityFactory.getInstance():setStatus(self.id, newStatus)
-            local orderHistory = OrderHistoryEntityFactory.getInstance():getOrder(self.id)
-            OrderStatusEmail.new(self.abeClientInformation, orderHistory):process()
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLTAGS) then
-                self.logUtil:putF("Success", self, "setOrderStatus()")
-            end
-            return success
-        end)
-        if not try_ok then
-            local e = try_error
-            local error = "Failed to view order table"
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLTAGSERROR) then
-                self.logUtil:put(self.commonStrings.EXCEPTION, self, "setOrderStatus(newStatus)", e)
-            end
-            return error
-        end
-end
-
-return OrderHistoryRequestHelper
 

@@ -1,51 +1,46 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.input.automation.module.generic
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.input.automation.module.generic
 
-local InputAutomationActionInterface = require("org.allbinary.input.automation.module.InputAutomationActionInterface")
-local InputRobotInterface = require("org.allbinary.input.automation.robot.InputRobotInterface")
+(require racket/class racket/lazy-require
+  "../../../../../../allbinary_java.rkt"
+  "../../../../../../org/allbinary/input/automation/module/InputAutomationActionInterface.rkt")
+(provide (all-defined-out))
+(provide (all-from-out "../../../../../../org/allbinary/input/automation/module/InputAutomationActionInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define GenericInputAutomationAction%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.input.automation.module.generic.GenericInputAutomationAction")
+    (define/public (jm_test_0)
+    (let ()
+      (let/ec jreturn (void))))
+    (define/public (jm_getInputRobotInterfaceArray_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn JR.null))))))
+(define (GenericInputAutomationAction.jclassValue) GenericInputAutomationAction%)
+(JR.registerType "GenericInputAutomationAction" GenericInputAutomationAction%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local GenericInputAutomationAction = {}
-GenericInputAutomationAction.__index = GenericInputAutomationAction
-GenericInputAutomationAction.className = "GenericInputAutomationAction"
-
-
-function GenericInputAutomationAction.new()
-    local self = setmetatable({}, GenericInputAutomationAction)
-    return self
-end
-
-
--- throws Exception
-function GenericInputAutomationAction:test()
-end
+(define (GenericInputAutomationAction.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
+(define (GenericInputAutomationAction.jnew_0)
+  (define this (new GenericInputAutomationAction% [jclass "GenericInputAutomationAction"]))
+  (GenericInputAutomationAction.jinit_0 this)
+  this)
 
 
-function GenericInputAutomationAction:getInputRobotInterfaceArray()
-        return nil
-end
-
-return GenericInputAutomationAction
 

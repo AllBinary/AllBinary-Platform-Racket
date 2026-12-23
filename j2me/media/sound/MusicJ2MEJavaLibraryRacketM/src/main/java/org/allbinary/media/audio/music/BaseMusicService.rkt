@@ -1,38 +1,36 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2025 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.media.audio.music
+#lang racket/base
+;; 
+;; AllBinary Open License Version 1 
+;; Copyright (c) 2025 AllBinary 
+;;  
+;; By agreeing to this license you and any business entity you represent are 
+;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;  
+;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;  
+;; Created By: Travis Berthelot 
+;;   
+;; Generated Code Do Not Modify
+;; package org.allbinary.media.audio.music
+
+(require racket/class racket/lazy-require
+  "../../../../../allbinary_java.rkt")
+(provide (all-defined-out))
+
+(define BaseMusicService%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.audio.music.BaseMusicService")))
+(define (BaseMusicService.jclassValue) BaseMusicService%)
+(JR.registerType "BaseMusicService" BaseMusicService%)
+
+(define (BaseMusicService.jinit_0 this)
+  (void))
+(define (BaseMusicService.jnew_0)
+  (define this (new BaseMusicService% [jclass "BaseMusicService"]))
+  (BaseMusicService.jinit_0 this)
+  this)
 
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
-
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local BaseMusicService = {}
-BaseMusicService.__index = BaseMusicService
-BaseMusicService.className = "BaseMusicService"
-
-function BaseMusicService.new()
-    local self = setmetatable({}, BaseMusicService)
-    return self
-end
-
-return BaseMusicService
 

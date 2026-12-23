@@ -26,6 +26,7 @@
 (define NullRTSLayer%
   (class NullPathFindingLayer%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.layer.NullRTSLayer")
     (define/override (jm_getName_0)
     (let ()
       (let/ec jreturn
@@ -91,6 +92,7 @@
       (let/ec jreturn
         (raise (JR.newException "RuntimeException")))))))
 (define (NullRTSLayer.jclassValue) NullRTSLayer%)
+(JR.registerType "NullRTSLayer" NullRTSLayer%)
 
 (JR.registerClass! NullRTSLayer% NullPathFindingLayer% #f)
 

@@ -30,14 +30,14 @@
         (set! _scaledImage JR.null)
         (if (and (not (= _scaleWidth 0)) (not (= _scaleHeight 0)))
             (begin
-            (set! _scaleX (/ (JR.toDouble _scaleWidth) (JR.toDouble _width)))
-            (set! _scaleY (/ (JR.toDouble _scaleHeight) (JR.toDouble _height)))
-            (if (or (and (= _scaleX 1.0) (= _scaleY 1.0)) (or (= _scaleX 0.0) (= _scaleY 0.0)))
+            (set! _scaleX (JR.f32 (JR.fdiv (JR.f32 _scaleWidth) (JR.f32 _width))))
+            (set! _scaleY (JR.f32 (JR.fdiv (JR.f32 _scaleHeight) (JR.f32 _height))))
+            (if (or (and (= _scaleX (JR.f32 1.0)) (= _scaleY (JR.f32 1.0))) (or (= _scaleX (JR.f32 0.0)) (= _scaleY (JR.f32 0.0))))
                 (begin
                 (set! _scaledImage _image))
                 (begin
-                (set! _scaledWidth (JR.castIntegral 'INT (* _scaleX (JR.toDouble _width))))
-                (set! _scaledHeight (JR.castIntegral 'INT (* _scaleY (JR.toDouble _height))))
+                (set! _scaledWidth (JR.castIntegral 'INT (JR.f32 (* _scaleX (JR.f32 _width)))))
+                (set! _scaledHeight (JR.castIntegral 'INT (JR.f32 (* _scaleY (JR.f32 _height)))))
                 (set! _scaledImage (JR.send (JR.get-field f_imageScaleUtil this) jm_scale_3 _image _scaledWidth _scaledHeight)))))
             (begin
             (set! _scaledImage _image)))
@@ -49,14 +49,14 @@
         (if (and (not (= (JR.get-field f_scaleWidth _scaleProperties) 0)) (not (= (JR.get-field f_scaleHeight _scaleProperties) 0)))
             (begin
             (set! _animationFactoryInitializationVisitor (JR.send _baseImageAnimationFactory jm_getAnimationFactoryInitializationVisitorP_0))
-            (set! _scaleX (/ (JR.toDouble (JR.get-field f_scaleWidth _scaleProperties)) (JR.toDouble (JR.get-field f_width _animationFactoryInitializationVisitor))))
-            (set! _scaleY (/ (JR.toDouble (JR.get-field f_scaleHeight _scaleProperties)) (JR.toDouble (JR.get-field f_height _animationFactoryInitializationVisitor))))
-            (if (or (and (= _scaleX 1.0) (= _scaleY 1.0)) (or (= _scaleX 0.0) (= _scaleY 0.0)))
+            (set! _scaleX (JR.f32 (JR.fdiv (JR.f32 (JR.get-field f_scaleWidth _scaleProperties)) (JR.f32 (JR.get-field f_width _animationFactoryInitializationVisitor)))))
+            (set! _scaleY (JR.f32 (JR.fdiv (JR.f32 (JR.get-field f_scaleHeight _scaleProperties)) (JR.f32 (JR.get-field f_height _animationFactoryInitializationVisitor)))))
+            (if (or (and (= _scaleX (JR.f32 1.0)) (= _scaleY (JR.f32 1.0))) (or (= _scaleX (JR.f32 0.0)) (= _scaleY (JR.f32 0.0))))
                 (begin
                 (void))
                 (begin
-                (JR.set-field! f_dx _animationFactoryInitializationVisitor (JR.castIntegral 'INT (* (JR.toDouble (JR.get-field f_originalDx _animationFactoryInitializationVisitor)) _scaleX)))
-                (JR.set-field! f_dy _animationFactoryInitializationVisitor (JR.castIntegral 'INT (* (JR.toDouble (JR.get-field f_originalDy _animationFactoryInitializationVisitor)) _scaleY))))))
+                (JR.set-field! f_dx _animationFactoryInitializationVisitor (JR.castIntegral 'INT (JR.f32 (* (JR.f32 (JR.get-field f_originalDx _animationFactoryInitializationVisitor)) _scaleX))))
+                (JR.set-field! f_dy _animationFactoryInitializationVisitor (JR.castIntegral 'INT (JR.f32 (* (JR.f32 (JR.get-field f_originalDy _animationFactoryInitializationVisitor)) _scaleY)))))))
             (begin
             (void))))))))
 (define (AnimationFactoryImageScaleUtil.jclassValue) AnimationFactoryImageScaleUtil%)

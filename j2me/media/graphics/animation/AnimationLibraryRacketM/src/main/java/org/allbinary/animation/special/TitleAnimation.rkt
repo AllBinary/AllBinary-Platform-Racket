@@ -56,7 +56,7 @@
             (JR.set-field! f_lastFrameStartTime this _currentTime)))
         (when (eq? (JR.send (vector-ref (JR.get-field f_animationInterfaceArray this) 0) jm_getFrame_0) 0)
             (begin
-            (JR.set-field! f_loopIndex _indexedAnimationBehavior (JR.i32 (+ (JR.get-field f_loopIndex _indexedAnimationBehavior) 1))))))))
+            (JR.update! (JR.get-field f_loopIndex _indexedAnimationBehavior) jold (JR.i32 (+ jold 1))))))))
     (define/override (jm_isComplete_0)
     (let ([_indexedAnimationBehavior JR.null])
       (let/ec jreturn

@@ -21,9 +21,11 @@
 (define GeographicMapCellPositionFactoryInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.graphics.geography.map.GeographicMapCellPositionFactoryInterface")
     (define/public (jm_getInstance_7 _geographicMapInterface _i_column _i_row _columns _rows _width _height)
       (raise (JR.newException "AbstractMethodError" "getInstance")))))
 (define (GeographicMapCellPositionFactoryInterface.jclassValue) GeographicMapCellPositionFactoryInterface%)
+(JR.registerType "GeographicMapCellPositionFactoryInterface" GeographicMapCellPositionFactoryInterface%)
 
 (define (GeographicMapCellPositionFactoryInterface.jinit_0 this)
   (void))

@@ -1,109 +1,108 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.business.user.commerce.inventory.item.download
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.business.user.commerce.inventory.item.download
 
--- local Calendar = require("java.util.Calendar")
--- local HashMap = require("java.util.HashMap")
--- local Set = require("java.util.Set")
-local DomNodeInterface = require("org.allbinary.data.tree.dom.DomNodeInterface")
-local ModDomHelper = require("org.allbinary.data.tree.dom.ModDomHelper")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local StringUtil = require("org.allbinary.logic.string.StringUtil")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
-local Document = require("org.w3c.dom.Document")
-local Node = require("org.w3c.dom.Node")
+(require racket/class racket/lazy-require
+  "../../../../../../../../allbinary_java.rkt"
+  "../../../../../../../../java/util/Calendar.rkt"
+  "../../../../../../../../java/util/HashMap.rkt"
+  "../../../../../../../../java/util/Set.rkt"
+  "../../../../../../../../org/allbinary/data/tree/dom/DomNodeInterface.rkt"
+  "../../../../../../../../java/lang/Integer.rkt")
+(lazy-require ["../../../../../../../../org/allbinary/data/tree/dom/ModDomHelper.rkt" (ModDomHelper.jm_createNameValueNodes_3)])
+(lazy-require ["../../../../../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../org/allbinary/logic/string/StringUtil.rkt" (StringUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.rkt" (LogConfigTypeFactory.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.rkt" (LogConfigTypes.jstatic_LOGGING)])
+(lazy-require ["./DownloadItemData.rkt" (DownloadItemData.jstatic_VALID_TIME_YEARS DownloadItemData.jstatic_VALID_TIME_MONTHS DownloadItemData.jstatic_VALID_TIME_DAYS DownloadItemData.jstatic_VALID_TIME_HOURS DownloadItemData.jstatic_VALID_TIME_MINUTES DownloadItemData.jstatic_VALID_TIME_SECONDS DownloadItemData.jstatic_NAME)])
+(provide (all-defined-out))
+(provide (all-from-out "../../../../../../../../org/allbinary/data/tree/dom/DomNodeInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define DownloadableItemView%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.business.user.commerce.inventory.item.download.DownloadableItemView")
+    (field [f_logUtil JR.null])
+    (field [f_commonStrings JR.null])
+    (field [f_downloadableItem JR.null])
+    (define/public (jm_toXmlNode_1 _document)
+    (let ([_hashMap JR.null][_totalTime JR.null][_calendar JR.null][_year JR.null][_month JR.null][_day JR.null][_hour JR.null][_minute JR.null][_second JR.null][_yearDelta JR.null][_monthDelta JR.null][_dayDelta JR.null][_hourDelta JR.null][_minuteDelta JR.null][_secondDelta JR.null][_keySet JR.null][_node JR.null][_stringUtil JR.null][_nameArray JR.null][_size JR.null][_name JR.null][_value JR.null][_index JR.null])
+      (let/ec jreturn
+        (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_PRODUCTSEARCHLOGGING (LogConfigTypeFactory.jm_getInstance_0)))
+            (begin
+            (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.get-field f_START (JR.get-field f_commonStrings this)) this "toXmlNode")))
+        (set! _hashMap (JR.send (JR.get-field f_downloadableItem this) jm_toHashMap_0))
+        (set! _totalTime (JR.valueCall (JR.send (JR.get-field f_downloadableItem this) jm_getValidTime_0) 'jm_longValue_0))
+        (set! _calendar (Calendar.jm_getInstance_0))
+        (set! _year (JR.send _calendar jm_get_1 (Calendar.jstatic_YEAR)))
+        (set! _month (JR.send _calendar jm_get_1 (Calendar.jstatic_MONTH)))
+        (set! _day (JR.send _calendar jm_get_1 (Calendar.jstatic_DAY_OF_MONTH)))
+        (set! _hour (JR.send _calendar jm_get_1 (Calendar.jstatic_HOUR)))
+        (set! _minute (JR.send _calendar jm_get_1 (Calendar.jstatic_MINUTE)))
+        (set! _second (JR.send _calendar jm_get_1 (Calendar.jstatic_SECOND)))
+        (JR.send _calendar jm_setTimeInMillis_1 (JR.i64 (+ (JR.send _calendar jm_getTimeInMillis_0) _totalTime)))
+        (set! _yearDelta (JR.send _calendar jm_get_1 (Calendar.jstatic_YEAR)))
+        (set! _monthDelta (JR.send _calendar jm_get_1 (Calendar.jstatic_MONTH)))
+        (set! _dayDelta (JR.send _calendar jm_get_1 (Calendar.jstatic_DAY_OF_MONTH)))
+        (set! _hourDelta (JR.send _calendar jm_get_1 (Calendar.jstatic_HOUR)))
+        (set! _minuteDelta (JR.send _calendar jm_get_1 (Calendar.jstatic_MINUTE)))
+        (set! _secondDelta (JR.send _calendar jm_get_1 (Calendar.jstatic_SECOND)))
+        (JR.send _hashMap jm_put_2 (DownloadItemData.jstatic_VALID_TIME_YEARS) (Integer.jm_valueOf_1 (JR.i32 (- _yearDelta _year))))
+        (JR.send _hashMap jm_put_2 (DownloadItemData.jstatic_VALID_TIME_MONTHS) (Integer.jm_valueOf_1 (JR.i32 (- _monthDelta _month))))
+        (JR.send _hashMap jm_put_2 (DownloadItemData.jstatic_VALID_TIME_DAYS) (Integer.jm_valueOf_1 (JR.i32 (- _dayDelta _day))))
+        (JR.send _hashMap jm_put_2 (DownloadItemData.jstatic_VALID_TIME_HOURS) (Integer.jm_valueOf_1 (JR.i32 (- _hourDelta _hour))))
+        (JR.send _hashMap jm_put_2 (DownloadItemData.jstatic_VALID_TIME_MINUTES) (Integer.jm_valueOf_1 (JR.i32 (- _minuteDelta _minute))))
+        (JR.send _hashMap jm_put_2 (DownloadItemData.jstatic_VALID_TIME_SECONDS) (Integer.jm_valueOf_1 (JR.i32 (- _secondDelta _second))))
+        (set! _keySet (JR.send _hashMap jm_keySet_0))
+        (set! _node (JR.send _document jm_createElement_1 (DownloadItemData.jstatic_NAME)))
+        (set! _stringUtil (StringUtil.jm_getInstance_0))
+        (set! _nameArray (JR.send _keySet jm_toArray_0))
+        (set! _size (JR.length _nameArray))
+        (begin
+            (set! _index 0)
+            (let/ec jbreak (let jloop () (when (< _index _size)
+                (let/ec jcontinue
+            (set! _name (vector-ref _nameArray _index))
+            (set! _value (JR.send _hashMap jm_get_1 _name))
+            (set! _value (JR.send _stringUtil jm_getNonNull_1 _value))
+            (JR.send _node jm_appendChild_1 (ModDomHelper.jm_createNameValueNodes_3 _document _name _value)))
+                (set! _index (JR.i32 (+ _index 1))) (jloop)))))
+        (jreturn _node))))
+    (define/public (jm_toXmlDoc_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn JR.null))))
+    (define/public (jm_view_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn JR.null))))))
+(define (DownloadableItemView.jclassValue) DownloadableItemView%)
+(JR.registerType "DownloadableItemView" DownloadableItemView%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local DownloadableItemView = {}
-DownloadableItemView.__index = DownloadableItemView
-DownloadableItemView.className = "DownloadableItemView"
-
-function DownloadableItemView:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.commonStrings = CommonStrings.getInstance()
-    self.downloadableItem = nil
-end
-
-
-function DownloadableItemView.new(downloadableItem)
-    local self = setmetatable({}, DownloadableItemView)
-    self:_init_fields()
-        self.downloadableItem = downloadableItem
-    return self
-end
-
-
--- throws Exception
-function DownloadableItemView:toXmlNode(document)
-        if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().PRODUCTSEARCHLOGGING) then
-            self.logUtil:putF(self.commonStrings.START, self, "toXmlNode")
-        end
-        local hashMap = self.downloadableItem:toHashMap()
-        local totalTime = math.tointeger(self.downloadableItem:getValidTime() // 1)
-        local calendar = Calendar.getInstance()
-        local year = calendar:get(Calendar.YEAR)
-        local month = calendar:get(Calendar.MONTH)
-        local day = calendar:get(Calendar.DAY_OF_MONTH)
-        local hour = calendar:get(Calendar.HOUR)
-        local minute = calendar:get(Calendar.MINUTE)
-        local second = calendar:get(Calendar.SECOND)
-        calendar:setTimeInMillis(calendar:getTimeInMillis() + totalTime)
-        local yearDelta = calendar:get(Calendar.YEAR)
-        local monthDelta = calendar:get(Calendar.MONTH)
-        local dayDelta = calendar:get(Calendar.DAY_OF_MONTH)
-        local hourDelta = calendar:get(Calendar.HOUR)
-        local minuteDelta = calendar:get(Calendar.MINUTE)
-        local secondDelta = calendar:get(Calendar.SECOND)
-        hashMap:put(DownloadItemData.VALID_TIME_YEARS, tostring(yearDelta - year))
-        hashMap:put(DownloadItemData.VALID_TIME_MONTHS, tostring(monthDelta - month))
-        hashMap:put(DownloadItemData.VALID_TIME_DAYS, tostring(dayDelta - day))
-        hashMap:put(DownloadItemData.VALID_TIME_HOURS, tostring(hourDelta - hour))
-        hashMap:put(DownloadItemData.VALID_TIME_MINUTES, tostring(minuteDelta - minute))
-        hashMap:put(DownloadItemData.VALID_TIME_SECONDS, tostring(secondDelta - second))
-        local keySet = hashMap:keySet()
-        local node = document:createElement(DownloadItemData.NAME)
-        local stringUtil = StringUtil.getInstance()
-        local nameArray = keySet:toArray()
-        local size = (nameArray.n or #nameArray)
-        for index = 0, size - 1 do
-            local name = nameArray[index + 1]
-            local value = hashMap:get(name)
-            value = stringUtil:getNonNull(value)
-            node:appendChild(ModDomHelper.createNameValueNodes(document, name, value))
-        end
-        return node
-end
-
-
-function DownloadableItemView:toXmlDoc()
-        return nil
-end
+(define (DownloadableItemView.jinit_1 this _downloadableItem)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_downloadableItem this _downloadableItem))))
+(define (DownloadableItemView.jnew_1 _downloadableItem)
+  (define this (new DownloadableItemView% [jclass "DownloadableItemView"]))
+  (DownloadableItemView.jinit_1 this _downloadableItem)
+  this)
 
 
-function DownloadableItemView:view()
-        return nil
-end
-
-return DownloadableItemView
 

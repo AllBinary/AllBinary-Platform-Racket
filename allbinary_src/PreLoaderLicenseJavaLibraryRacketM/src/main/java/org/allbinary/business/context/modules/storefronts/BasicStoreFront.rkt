@@ -1,316 +1,324 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.business.context.modules.storefronts
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.business.context.modules.storefronts
+
+(require racket/class racket/lazy-require
+  "../../../../../../allbinary_java.rkt"
+  "../../../../../../java/util/HashMap.rkt"
+  "./BasicStoreFrontInterface.rkt")
+(lazy-require ["../../../../../../org/allbinary/business/context/modules/storefront/StoreFrontData.rkt" (StoreFrontData.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/business/entry/EntryData.rkt" (EntryData.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/business/user/UserData.rkt" (UserData.jstatic_USERNAME)])
+(lazy-require ["../../../../../../org/allbinary/logic/string/tokens/Tokenizer.rkt" (Tokenizer.jnew_1)])
+(lazy-require ["../../../../../../org/allbinary/string/CommonSeps.rkt" (CommonSeps.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/util/BasicArrayListD.rkt" (BasicArrayListD.jnew_0)])
+(lazy-require ["../../../../../../org/allbinary/globals/URLGLOBALS.rkt" (URLGLOBALS.jm_getTestHtmlPath_0 URLGLOBALS.jm_isTestingMode_0)])
+(provide (all-defined-out))
+(provide (all-from-out "./BasicStoreFrontInterface.rkt"))
+
+(define BasicStoreFront%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.business.context.modules.storefronts.BasicStoreFront")
+    (field [f_name JR.null])
+    (field [f_userName JR.null])
+    (field [f_basketName JR.null])
+    (field [f_homeHostName JR.null])
+    (field [f_homeHostNamePath JR.null])
+    (field [f_hostName JR.null])
+    (field [f_hostNamePath JR.null])
+    (field [f_testHomeHostName JR.null])
+    (field [f_testHomeHostNamePath JR.null])
+    (field [f_testHostName JR.null])
+    (field [f_testHostNamePath JR.null])
+    (field [f_imagePath JR.null])
+    (field [f_staticPath JR.null])
+    (field [f_categoryPath JR.null])
+    (field [f_inventoryControl JR.null])
+    (field [f_subStores JR.null])
+    (field [f_tagLocation JR.null])
+    (field [f_packageLocation JR.null])
+    (field [f_ftp JR.null])
+    (field [f_ftpPath JR.null])
+    (field [f_ftpUserName JR.null])
+    (field [f_ftpPassword JR.null])
+    (field [f_testFtp JR.null])
+    (field [f_testFtpPath JR.null])
+    (field [f_testFtpUserName JR.null])
+    (field [f_testFtpPassword JR.null])
+    (field [f_timeCreated JR.null])
+    (field [f_lastModified JR.null])
+    (define/public (jm_getTestHtmlPath_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.concat (JR.str (URLGLOBALS.jm_getTestHtmlPath_0)) (JR.send this jm_getCurrentHostNamePath_0))))))
+    (define/public (jm_getCurrentHostName_0)
+    (let ([_location JR.null])
+      (let/ec jreturn
+        (set! _location JR.null)
+        (if (URLGLOBALS.jm_isTestingMode_0)
+            (begin
+            (set! _location (JR.send this jm_getTestHostName_0)))
+            (begin
+            (set! _location (JR.send this jm_getHostName_0))))
+        (jreturn _location))))
+    (define/public (jm_getCurrentHostNamePath_0)
+    (let ([_location JR.null])
+      (let/ec jreturn
+        (set! _location JR.null)
+        (if (URLGLOBALS.jm_isTestingMode_0)
+            (begin
+            (set! _location (JR.send this jm_getTestHostNamePath_0)))
+            (begin
+            (set! _location (JR.send this jm_getHostNamePath_0))))
+        (jreturn _location))))
+    (define/public (jm_getCurrentHomeHostName_0)
+    (let ([_location JR.null])
+      (let/ec jreturn
+        (set! _location JR.null)
+        (if (URLGLOBALS.jm_isTestingMode_0)
+            (begin
+            (set! _location (JR.send this jm_getTestHomeHostName_0)))
+            (begin
+            (set! _location (JR.send this jm_getHomeHostName_0))))
+        (jreturn _location))))
+    (define/public (jm_getCurrentHomeHostNamePath_0)
+    (let ([_location JR.null])
+      (let/ec jreturn
+        (set! _location JR.null)
+        (if (URLGLOBALS.jm_isTestingMode_0)
+            (begin
+            (set! _location (JR.send this jm_getTestHomeHostNamePath_0)))
+            (begin
+            (set! _location (JR.send this jm_getHomeHostNamePath_0))))
+        (jreturn _location))))
+    (define/public (jm_getName_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_name this)))))
+    (define/public (jm_getUserName_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_userName this)))))
+    (define/public (jm_getBasketName_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_basketName this)))))
+    (define/public (jm_getHomeHostName_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_homeHostName this)))))
+    (define/public (jm_getHomeHostNamePath_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_homeHostNamePath this)))))
+    (define/public (jm_getHostName_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_hostName this)))))
+    (define/public (jm_getHostNamePath_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_hostNamePath this)))))
+    (define/public (jm_getTestHomeHostName_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_testHomeHostName this)))))
+    (define/public (jm_getTestHomeHostNamePath_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_testHomeHostNamePath this)))))
+    (define/public (jm_getTestHostName_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_testHostName this)))))
+    (define/public (jm_getTestHostNamePath_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_testHostNamePath this)))))
+    (define/public (jm_getStaticPath_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_staticPath this)))))
+    (define/public (jm_getCategoryPath_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_categoryPath this)))))
+    (define/public (jm_getInventoryControl_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_inventoryControl this)))))
+    (define/public (jm_getSubStores_0)
+    (let ([_tokenizer JR.null][_subStoreVector JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (raise _e)))])
+            (set! _tokenizer (Tokenizer.jnew_1 (JR.get-field f_SEMICOLON (CommonSeps.jm_getInstance_0))))
+            (set! _subStoreVector (JR.send _tokenizer jm_getTokensFromString_2 (JR.get-field f_subStores this) (BasicArrayListD.jnew_0)))
+            (jreturn _subStoreVector)))))
+    (define/public (jm_getTagLocation_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_tagLocation this)))))
+    (define/public (jm_getPackageLocation_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_packageLocation this)))))
+    (define/public (jm_getFtp_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_ftp this)))))
+    (define/public (jm_getFtpUserName_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_ftpUserName this)))))
+    (define/public (jm_getFtpPassword_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_ftpPassword this)))))
+    (define/public (jm_getTestFtp_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_testFtp this)))))
+    (define/public (jm_getTestFtpUserName_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_testFtpUserName this)))))
+    (define/public (jm_getTestFtpPassword_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_testFtpPassword this)))))
+    (define/public (jm_getFtpPath_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_ftpPath this)))))
+    (define/public (jm_getTestFtpPath_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_testFtpPath this)))))
+    (define/public (jm_getTimeCreated_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_timeCreated this)))))
+    (define/public (jm_getLastModified_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_lastModified this)))))))
+(define (BasicStoreFront.jclassValue) BasicStoreFront%)
+(JR.registerType "BasicStoreFront" BasicStoreFront%)
+
+(define (BasicStoreFront.jinit_0 this)
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    (let ()
+      (let/ec jreturn (void))))
+(define (BasicStoreFront.jnew_0)
+  (define this (new BasicStoreFront% [jclass "BasicStoreFront"]))
+  (BasicStoreFront.jinit_0 this)
+  this)
+
+(define (BasicStoreFront.jinit_1 this _storeHashMap)
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    (let ([_storeFrontData JR.null])
+      (let/ec jreturn
+        (set! _storeFrontData (StoreFrontData.jm_getInstance_0))
+        (JR.set-field! f_name this (JR.send _storeHashMap jm_get_1 (JR.get-field f_NAME _storeFrontData)))
+        (JR.set-field! f_userName this (JR.send _storeHashMap jm_get_1 (UserData.jstatic_USERNAME)))
+        (JR.set-field! f_basketName this (JR.send _storeHashMap jm_get_1 (JR.get-field f_NAME _storeFrontData)))
+        (JR.set-field! f_homeHostName this (JR.send _storeHashMap jm_get_1 (JR.get-field f_HOMEHOSTNAME _storeFrontData)))
+        (JR.set-field! f_homeHostNamePath this (JR.send _storeHashMap jm_get_1 (JR.get-field f_HOMEHOSTNAMEPATH _storeFrontData)))
+        (JR.set-field! f_hostName this (JR.send _storeHashMap jm_get_1 (JR.get-field f_HOSTNAME _storeFrontData)))
+        (JR.set-field! f_hostNamePath this (JR.send _storeHashMap jm_get_1 (JR.get-field f_HOSTNAMEPATH _storeFrontData)))
+        (JR.set-field! f_testHomeHostName this (JR.send _storeHashMap jm_get_1 (JR.get-field f_TESTHOMEHOSTNAME _storeFrontData)))
+        (JR.set-field! f_testHomeHostNamePath this (JR.send _storeHashMap jm_get_1 (JR.get-field f_TESTHOMEHOSTNAMEPATH _storeFrontData)))
+        (JR.set-field! f_testHostName this (JR.send _storeHashMap jm_get_1 (JR.get-field f_TESTHOSTNAME _storeFrontData)))
+        (JR.set-field! f_testHostNamePath this (JR.send _storeHashMap jm_get_1 (JR.get-field f_TESTHOSTNAMEPATH _storeFrontData)))
+        (JR.set-field! f_imagePath this (JR.send _storeHashMap jm_get_1 (JR.get-field f_IMAGEPATH _storeFrontData)))
+        (JR.set-field! f_staticPath this (JR.send _storeHashMap jm_get_1 (JR.get-field f_STATICPATH _storeFrontData)))
+        (JR.set-field! f_categoryPath this (JR.send _storeHashMap jm_get_1 (JR.get-field f_CATEGORYPATH _storeFrontData)))
+        (JR.set-field! f_inventoryControl this (JR.send _storeHashMap jm_get_1 (JR.get-field f_INVENTORYCONTROL _storeFrontData)))
+        (JR.set-field! f_subStores this (JR.send _storeHashMap jm_get_1 (JR.get-field f_SUBSTORES _storeFrontData)))
+        (JR.set-field! f_tagLocation this (JR.send _storeHashMap jm_get_1 (JR.get-field f_TAGLOCATION _storeFrontData)))
+        (JR.set-field! f_packageLocation this (JR.send _storeHashMap jm_get_1 (JR.get-field f_PACKAGELOCATION _storeFrontData)))
+        (JR.set-field! f_ftp this (JR.send _storeHashMap jm_get_1 (JR.get-field f_FTP _storeFrontData)))
+        (JR.set-field! f_ftpPath this (JR.send _storeHashMap jm_get_1 (JR.get-field f_FTPPATH _storeFrontData)))
+        (JR.set-field! f_ftpUserName this (JR.send _storeHashMap jm_get_1 (JR.get-field f_FTPUSERNAME _storeFrontData)))
+        (JR.set-field! f_ftpPassword this (JR.send _storeHashMap jm_get_1 (JR.get-field f_FTPPASSWORD _storeFrontData)))
+        (JR.set-field! f_testFtp this (JR.send _storeHashMap jm_get_1 (JR.get-field f_TESTFTP _storeFrontData)))
+        (JR.set-field! f_testFtpPath this (JR.send _storeHashMap jm_get_1 (JR.get-field f_TESTFTPPATH _storeFrontData)))
+        (JR.set-field! f_testFtpUserName this (JR.send _storeHashMap jm_get_1 (JR.get-field f_TESTFTPUSERNAME _storeFrontData)))
+        (JR.set-field! f_testFtpPassword this (JR.send _storeHashMap jm_get_1 (JR.get-field f_TESTFTPPASSWORD _storeFrontData)))
+        (JR.set-field! f_timeCreated this (JR.send _storeHashMap jm_get_1 (JR.get-field f_TIMECREATED (EntryData.jm_getInstance_0))))
+        (JR.set-field! f_lastModified this (JR.send _storeHashMap jm_get_1 (JR.get-field f_LASTMODIFIED (EntryData.jm_getInstance_0)))))))
+(define (BasicStoreFront.jnew_1 _storeHashMap)
+  (define this (new BasicStoreFront% [jclass "BasicStoreFront"]))
+  (BasicStoreFront.jinit_1 this _storeHashMap)
+  this)
 
--- local HashMap = require("java.util.HashMap")
-local StoreFrontData = require("org.allbinary.business.context.modules.storefront.StoreFrontData")
-local EntryData = require("org.allbinary.business.entry.EntryData")
-local UserData = require("org.allbinary.business.user.UserData")
-local Tokenizer = require("org.allbinary.logic.string.tokens.Tokenizer")
-local CommonSeps = require("org.allbinary.string.CommonSeps")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
-local BasicStoreFrontInterface = require("org.allbinary.business.context.modules.storefronts.BasicStoreFrontInterface")
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
-
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local BasicStoreFront = {}
-BasicStoreFront.__index = BasicStoreFront
-BasicStoreFront.className = "BasicStoreFront"
-
-function BasicStoreFront:_init_fields()
-    self.name = nil
-    self.userName = nil
-    self.basketName = nil
-    self.homeHostName = nil
-    self.homeHostNamePath = nil
-    self.hostName = nil
-    self.hostNamePath = nil
-    self.testHomeHostName = nil
-    self.testHomeHostNamePath = nil
-    self.testHostName = nil
-    self.testHostNamePath = nil
-    self.imagePath = nil
-    self.staticPath = nil
-    self.categoryPath = nil
-    self.inventoryControl = nil
-    self.subStores = nil
-    self.tagLocation = nil
-    self.packageLocation = nil
-    self.ftp = nil
-    self.ftpPath = nil
-    self.ftpUserName = nil
-    self.ftpPassword = nil
-    self.testFtp = nil
-    self.testFtpPath = nil
-    self.testFtpUserName = nil
-    self.testFtpPassword = nil
-    self.timeCreated = nil
-    self.lastModified = nil
-end
-
-function BasicStoreFront.new(...)
-    local count = select("#", ...)
-    if count == 0 then return BasicStoreFront._new0(...)
-    elseif count == 1 then return BasicStoreFront._new1(...)
-    end
-end
-
-
-function BasicStoreFront._new0()
-    local self = setmetatable({}, BasicStoreFront)
-    self:_init_fields()
-    return self
-end
-
-
-function BasicStoreFront._new1(storeHashMap)
-    local self = setmetatable({}, BasicStoreFront)
-    self:_init_fields()
-        local storeFrontData = StoreFrontData.getInstance()
-        self.name = storeHashMap:get(storeFrontData.NAME)
-        self.userName = storeHashMap:get(UserData.USERNAME)
-        self.basketName = storeHashMap:get(storeFrontData.NAME)
-        self.homeHostName = storeHashMap:get(storeFrontData.HOMEHOSTNAME)
-        self.homeHostNamePath = storeHashMap:get(storeFrontData.HOMEHOSTNAMEPATH)
-        self.hostName = storeHashMap:get(storeFrontData.HOSTNAME)
-        self.hostNamePath = storeHashMap:get(storeFrontData.HOSTNAMEPATH)
-        self.testHomeHostName = storeHashMap:get(storeFrontData.TESTHOMEHOSTNAME)
-        self.testHomeHostNamePath = storeHashMap:get(storeFrontData.TESTHOMEHOSTNAMEPATH)
-        self.testHostName = storeHashMap:get(storeFrontData.TESTHOSTNAME)
-        self.testHostNamePath = storeHashMap:get(storeFrontData.TESTHOSTNAMEPATH)
-        self.imagePath = storeHashMap:get(storeFrontData.IMAGEPATH)
-        self.staticPath = storeHashMap:get(storeFrontData.STATICPATH)
-        self.categoryPath = storeHashMap:get(storeFrontData.CATEGORYPATH)
-        self.inventoryControl = storeHashMap:get(storeFrontData.INVENTORYCONTROL)
-        self.subStores = storeHashMap:get(storeFrontData.SUBSTORES)
-        self.tagLocation = storeHashMap:get(storeFrontData.TAGLOCATION)
-        self.packageLocation = storeHashMap:get(storeFrontData.PACKAGELOCATION)
-        self.ftp = storeHashMap:get(storeFrontData.FTP)
-        self.ftpPath = storeHashMap:get(storeFrontData.FTPPATH)
-        self.ftpUserName = storeHashMap:get(storeFrontData.FTPUSERNAME)
-        self.ftpPassword = storeHashMap:get(storeFrontData.FTPPASSWORD)
-        self.testFtp = storeHashMap:get(storeFrontData.TESTFTP)
-        self.testFtpPath = storeHashMap:get(storeFrontData.TESTFTPPATH)
-        self.testFtpUserName = storeHashMap:get(storeFrontData.TESTFTPUSERNAME)
-        self.testFtpPassword = storeHashMap:get(storeFrontData.TESTFTPPASSWORD)
-        self.timeCreated = storeHashMap:get(EntryData.getInstance().TIMECREATED)
-        self.lastModified = storeHashMap:get(EntryData.getInstance().LASTMODIFIED)
-    return self
-end
-
-
-function BasicStoreFront:getTestHtmlPath()
-        return org.allbinary.globals.URLGLOBALS:getTestHtmlPath() + self:getCurrentHostNamePath()
-end
-
-
-function BasicStoreFront:getCurrentHostName()
-        local location = nil
-        if org.allbinary.globals.URLGLOBALS:isTestingMode() then
-            location = self:getTestHostName()
-        else
-            location = self:getHostName()
-        end
-        return location
-end
-
-
-function BasicStoreFront:getCurrentHostNamePath()
-        local location = nil
-        if org.allbinary.globals.URLGLOBALS:isTestingMode() then
-            location = self:getTestHostNamePath()
-        else
-            location = self:getHostNamePath()
-        end
-        return location
-end
-
-
-function BasicStoreFront:getCurrentHomeHostName()
-        local location = nil
-        if org.allbinary.globals.URLGLOBALS:isTestingMode() then
-            location = self:getTestHomeHostName()
-        else
-            location = self:getHomeHostName()
-        end
-        return location
-end
-
-
-function BasicStoreFront:getCurrentHomeHostNamePath()
-        local location = nil
-        if org.allbinary.globals.URLGLOBALS:isTestingMode() then
-            location = self:getTestHomeHostNamePath()
-        else
-            location = self:getHomeHostNamePath()
-        end
-        return location
-end
-
-
-function BasicStoreFront:getName()
-        return self.name
-end
-
-
-function BasicStoreFront:getUserName()
-        return self.userName
-end
-
-
-function BasicStoreFront:getBasketName()
-        return self.basketName
-end
-
-
-function BasicStoreFront:getHomeHostName()
-        return self.homeHostName
-end
-
-
-function BasicStoreFront:getHomeHostNamePath()
-        return self.homeHostNamePath
-end
-
-
-function BasicStoreFront:getHostName()
-        return self.hostName
-end
-
-
-function BasicStoreFront:getHostNamePath()
-        return self.hostNamePath
-end
-
-
-function BasicStoreFront:getTestHomeHostName()
-        return self.testHomeHostName
-end
-
-
-function BasicStoreFront:getTestHomeHostNamePath()
-        return self.testHomeHostNamePath
-end
-
-
-function BasicStoreFront:getTestHostName()
-        return self.testHostName
-end
-
-
-function BasicStoreFront:getTestHostNamePath()
-        return self.testHostNamePath
-end
-
-
-function BasicStoreFront:getStaticPath()
-        return self.staticPath
-end
-
-
-function BasicStoreFront:getCategoryPath()
-        return self.categoryPath
-end
-
-
-function BasicStoreFront:getInventoryControl()
-        return self.inventoryControl
-end
-
-
--- throws Exception
-function BasicStoreFront:getSubStores()
-        local try_ok, try_error = pcall(function()
-            local tokenizer = Tokenizer.new(CommonSeps.getInstance().SEMICOLON)
-            local subStoreVector = tokenizer:getTokensFromString(self.subStores, BasicArrayListD.new())
-            return subStoreVector
-        end)
-        if not try_ok then
-            local e = try_error
-            error(e, 0)
-        end
-end
-
-
-function BasicStoreFront:getTagLocation()
-        return self.tagLocation
-end
-
-
-function BasicStoreFront:getPackageLocation()
-        return self.packageLocation
-end
-
-
-function BasicStoreFront:getFtp()
-        return self.ftp
-end
-
-
-function BasicStoreFront:getFtpUserName()
-        return self.ftpUserName
-end
-
-
-function BasicStoreFront:getFtpPassword()
-        return self.ftpPassword
-end
-
-
-function BasicStoreFront:getTestFtp()
-        return self.testFtp
-end
-
-
-function BasicStoreFront:getTestFtpUserName()
-        return self.testFtpUserName
-end
-
-
-function BasicStoreFront:getTestFtpPassword()
-        return self.testFtpPassword
-end
-
-
-function BasicStoreFront:getFtpPath()
-        return self.ftpPath
-end
-
-
-function BasicStoreFront:getTestFtpPath()
-        return self.testFtpPath
-end
-
-
-function BasicStoreFront:getTimeCreated()
-        return self.timeCreated
-end
-
-
-function BasicStoreFront:getLastModified()
-        return self.lastModified
-end
-
-return BasicStoreFront
 

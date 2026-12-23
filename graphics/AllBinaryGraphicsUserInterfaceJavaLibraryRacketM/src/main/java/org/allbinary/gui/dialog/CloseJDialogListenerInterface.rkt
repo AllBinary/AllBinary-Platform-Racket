@@ -1,39 +1,38 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.gui.dialog
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.gui.dialog
+
+(require racket/class racket/lazy-require
+  "../../../../allbinary_java.rkt")
+(provide (all-defined-out))
+
+(define CloseJDialogListenerInterface%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.gui.dialog.CloseJDialogListenerInterface")
+    (define/public (jm_onClose_0)
+      (raise (JR.newException "AbstractMethodError" "onClose")))))
+(define (CloseJDialogListenerInterface.jclassValue) CloseJDialogListenerInterface%)
+(JR.registerType "CloseJDialogListenerInterface" CloseJDialogListenerInterface%)
+
+(define (CloseJDialogListenerInterface.jinit_0 this)
+  (void))
+(define (CloseJDialogListenerInterface.jnew_0)
+  (define this (new CloseJDialogListenerInterface% [jclass "CloseJDialogListenerInterface"]))
+  (CloseJDialogListenerInterface.jinit_0 this)
+  this)
 
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
-
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
--- Java interface
-local CloseJDialogListenerInterface = {}
-CloseJDialogListenerInterface.__index = CloseJDialogListenerInterface
-CloseJDialogListenerInterface.className = "CloseJDialogListenerInterface"
-
-
-function CloseJDialogListenerInterface:onClose()
-    error("abstract method onClose")
-end
-
-return CloseJDialogListenerInterface
 

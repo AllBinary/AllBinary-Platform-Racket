@@ -72,7 +72,7 @@
     (let ([_recordStore JR.null])
       (let/ec jreturn
         (set! _recordStore (NullRecordStore.jstatic_NULL_RECORD_STORE))
-        (dynamic-wind void (lambda () (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+        (dynamic-wind void (lambda () (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (raise _e)))])
             (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.send (JR.send (JR.send (StringMaker.jnew_0) jm_append_1 "Deleting: ") jm_appendint_1 _deleteId) jm_toString_0) this (JR.get-field f_delete (JR.get-field f_commonStrings this)))
             (set! _recordStore (RecordStore.jm_openRecordStore_2 (JR.send this jm_getRecordId_1 _abeClientInformation) #t))
@@ -90,7 +90,7 @@
     (let ([_recordStore JR.null][_LOADING_ID JR.null][_recordEnum JR.null][_smallIntegerSingletonFactory JR.null][_recordAsBytes JR.null][_byteArrayInputStream JR.null][_inputStream JR.null][_id JR.null])
       (let/ec jreturn
         (set! _recordStore (NullRecordStore.jstatic_NULL_RECORD_STORE))
-        (dynamic-wind void (lambda () (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+        (dynamic-wind void (lambda () (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (JR.send this jm_save_3 _abeClientInformation _gameInfo (JR.get-field f_name this))
             (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.send (JR.send (JR.send (StringMaker.jnew_0) jm_append_1 (JR.get-field f_EXCEPTION_LABEL (JR.get-field f_commonStrings this))) jm_append_1 (JR.send (ExceptionUtil.jm_getInstance_0) jm_getStackTrace_1 _e)) jm_toString_0) this (JR.get-field f_LOAD (JR.get-field f_commonStrings this)))))])
             (when (eq? (JR.get-field f_name this) (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
@@ -114,7 +114,7 @@
                         (JR.set-field! f_name this (JR.send _inputStream jm_readUTF_0))) (jloop))))
                     (JR.send (JR.get-field f_nameBasicArrayList this) jm_add_1 (JR.send _smallIntegerSingletonFactory jm_getAt_1 _id))) (jloop))))))))
             (lambda ()
-            (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (with-handlers ([(lambda (jerror) (JR.catches? jerror "RecordStoreException")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
                 (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this (JR.get-field f_LOAD (JR.get-field f_commonStrings this)) _e)))])
                 (when (not (JR.null? _recordStore))
                     (begin
@@ -125,7 +125,7 @@
     (let ([_recordStore JR.null][_byteArrayOutputStream JR.null][_outputStream JR.null][_savedGameBytes JR.null])
       (let/ec jreturn
         (set! _recordStore (NullRecordStore.jstatic_NULL_RECORD_STORE))
-        (dynamic-wind void (lambda () (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+        (dynamic-wind void (lambda () (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this (JR.get-field f_SAVE (JR.get-field f_commonStrings this)) _e)))])
             (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.send (JR.send (JR.send (StringMaker.jnew_0) jm_append_1 "Saving: ") jm_append_1 _name) jm_toString_0) this (JR.get-field f_SAVE (JR.get-field f_commonStrings this)))
             (set! _recordStore (RecordStore.jm_openRecordStore_2 (JR.send this jm_getRecordId_1 _abeClientInformation) #t))
@@ -136,7 +136,7 @@
             (JR.send _recordStore jm_addRecord_3 _savedGameBytes 0 (JR.length _savedGameBytes))
             (JR.set-field! f_name this _name)))
             (lambda ()
-            (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (with-handlers ([(lambda (jerror) (JR.catches? jerror "RecordStoreException")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
                 (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this (JR.get-field f_SAVE (JR.get-field f_commonStrings this)) _e)))])
                 (when (not (JR.null? _recordStore))
                     (begin

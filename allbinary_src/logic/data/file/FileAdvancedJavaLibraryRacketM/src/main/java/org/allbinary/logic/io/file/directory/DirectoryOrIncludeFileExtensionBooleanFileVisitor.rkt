@@ -1,78 +1,72 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.logic.io.file.directory
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.io.file.directory
 
-local AbFile = require("org.allbinary.logic.io.file.AbFile")
-local IncludeFileExtensionsBooleanFileVisitor = require("org.allbinary.logic.io.file.visitor.IncludeFileExtensionsBooleanFileVisitor")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
+(require racket/class racket/lazy-require
+  "../../../../../../allbinary_java.rkt"
+  "../../../../../../org/allbinary/logic/io/file/visitor/IncludeFileExtensionsBooleanFileVisitor.rkt"
+  "../../../../../../java/lang/Boolean.rkt")
+(provide (all-defined-out))
+(provide (all-from-out "../../../../../../org/allbinary/logic/io/file/visitor/IncludeFileExtensionsBooleanFileVisitor.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define DirectoryOrIncludeFileExtensionBooleanFileVisitor%
+  (class IncludeFileExtensionsBooleanFileVisitor%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.io.file.directory.DirectoryOrIncludeFileExtensionBooleanFileVisitor")
+    (field [f_includesString JR.null])
+    (define/override (jm_visit_1 _file)
+    (let ()
+      (let/ec jreturn
+        (when (JR.send _file jm_isDirectory_0)
+            (begin
+            (jreturn #t)))
+        (if (or (JR.null? (JR.get-field f_includesString this)) (>= (JR.send (JR.send _file jm_getAbsolutePath_0) jm_indexOf_1 (JR.get-field f_includesString this)) 0))
+            (begin
+            (jreturn (super jm_visit_1 _file)))
+            (begin
+            (jreturn #f))))))))
+(define (DirectoryOrIncludeFileExtensionBooleanFileVisitor.jclassValue) DirectoryOrIncludeFileExtensionBooleanFileVisitor%)
+(JR.registerType "DirectoryOrIncludeFileExtensionBooleanFileVisitor" DirectoryOrIncludeFileExtensionBooleanFileVisitor%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! DirectoryOrIncludeFileExtensionBooleanFileVisitor% IncludeFileExtensionsBooleanFileVisitor% #f)
 
-local DirectoryOrIncludeFileExtensionBooleanFileVisitor = {}
-DirectoryOrIncludeFileExtensionBooleanFileVisitor.__index = DirectoryOrIncludeFileExtensionBooleanFileVisitor
-DirectoryOrIncludeFileExtensionBooleanFileVisitor.className = "DirectoryOrIncludeFileExtensionBooleanFileVisitor"
-setmetatable(DirectoryOrIncludeFileExtensionBooleanFileVisitor, {__index = IncludeFileExtensionsBooleanFileVisitor})
+(define (DirectoryOrIncludeFileExtensionBooleanFileVisitor.jinit_1 this _filterStringBasicArrayList)
+  (IncludeFileExtensionsBooleanFileVisitor.jinit_1 this _filterStringBasicArrayList)
+    
+    (let ()
+      (let/ec jreturn
+        (void)
+        (JR.set-field! f_includesString this JR.null))))
+(define (DirectoryOrIncludeFileExtensionBooleanFileVisitor.jnew_1 _filterStringBasicArrayList)
+  (JR.clinitChain IncludeFileExtensionsBooleanFileVisitor%)
+  (define this (new DirectoryOrIncludeFileExtensionBooleanFileVisitor% [jclass "DirectoryOrIncludeFileExtensionBooleanFileVisitor"]))
+  (DirectoryOrIncludeFileExtensionBooleanFileVisitor.jinit_1 this _filterStringBasicArrayList)
+  this)
 
-function DirectoryOrIncludeFileExtensionBooleanFileVisitor:_init_fields()
-    self.includesString = nil
-end
-
-function DirectoryOrIncludeFileExtensionBooleanFileVisitor.new(...)
-    local count = select("#", ...)
-    if count == 1 then return DirectoryOrIncludeFileExtensionBooleanFileVisitor._new1(...)
-    elseif count == 2 then return DirectoryOrIncludeFileExtensionBooleanFileVisitor._new2(...)
-    end
-end
-
-
-function DirectoryOrIncludeFileExtensionBooleanFileVisitor._new1(filterStringBasicArrayList)
-    local self = setmetatable(IncludeFileExtensionsBooleanFileVisitor.new(filterStringBasicArrayList), DirectoryOrIncludeFileExtensionBooleanFileVisitor)
-    self:_init_fields()
-        -- super(...) made self above
-        self.includesString = nil
-    return self
-end
+(define (DirectoryOrIncludeFileExtensionBooleanFileVisitor.jinit_2 this _filterStringBasicArrayList _includesString)
+  (IncludeFileExtensionsBooleanFileVisitor.jinit_1 this _filterStringBasicArrayList)
+    
+    (let ()
+      (let/ec jreturn
+        (void)
+        (JR.set-field! f_includesString this _includesString))))
+(define (DirectoryOrIncludeFileExtensionBooleanFileVisitor.jnew_2 _filterStringBasicArrayList _includesString)
+  (JR.clinitChain IncludeFileExtensionsBooleanFileVisitor%)
+  (define this (new DirectoryOrIncludeFileExtensionBooleanFileVisitor% [jclass "DirectoryOrIncludeFileExtensionBooleanFileVisitor"]))
+  (DirectoryOrIncludeFileExtensionBooleanFileVisitor.jinit_2 this _filterStringBasicArrayList _includesString)
+  this)
 
 
-function DirectoryOrIncludeFileExtensionBooleanFileVisitor._new2(filterStringBasicArrayList, includesString)
-    local self = setmetatable(IncludeFileExtensionsBooleanFileVisitor.new(filterStringBasicArrayList), DirectoryOrIncludeFileExtensionBooleanFileVisitor)
-    self:_init_fields()
-        -- super(...) made self above
-        self.includesString = includesString
-    return self
-end
-
-
-function DirectoryOrIncludeFileExtensionBooleanFileVisitor:visit(file)
-        if file:isDirectory() then
-            return true
-        end
-        if self.includesString == nil or file:getAbsolutePath():indexOf(self.includesString) >= 0 then
-            return IncludeFileExtensionsBooleanFileVisitor.visit(self, file)
-        else
-            return false
-        end
-end
-
-return DirectoryOrIncludeFileExtensionBooleanFileVisitor
 

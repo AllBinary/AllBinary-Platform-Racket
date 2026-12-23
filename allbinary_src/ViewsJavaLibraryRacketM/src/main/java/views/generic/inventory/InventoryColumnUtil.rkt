@@ -1,74 +1,74 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package views.generic.inventory
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package views.generic.inventory
 
--- local HashMap = require("java.util.HashMap")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
-local BasicItemData = require("org.allbinary.business.user.commerce.inventory.item.BasicItemData")
-local InventoryEntity = require("org.allbinary.data.tables.user.commerce.inventory.item.InventoryEntity")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local StringValidationUtil = require("org.allbinary.logic.string.StringValidationUtil")
+(require racket/class racket/lazy-require
+  "../../../allbinary_java.rkt"
+  "../../../java/util/HashMap.rkt")
+(lazy-require ["../../../org/allbinary/util/BasicArrayListD.rkt" (BasicArrayListD.jnew_0)])
+(lazy-require ["../../../org/allbinary/business/user/commerce/inventory/item/BasicItemData.rkt" (BasicItemData.jm_getInstance_0)])
+(lazy-require ["../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../org/allbinary/logic/string/StringValidationUtil.rkt" (StringValidationUtil.jm_getInstance_0)])
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define InventoryColumnUtil%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "views.generic.inventory.InventoryColumnUtil")
+    (field [f_logUtil JR.null])
+    (field [f_basicItemData JR.null])
+    (define/public (jm_getColumnWhereLike_3 _inventoryEntity _category _column)
+    (let ([_keywords JR.null][_vectorOfHashMaps JR.null][_size JR.null][_hashMap JR.null][_categoryName JR.null][_index JR.null])
+      (let/ec jreturn
+        (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat "Start Category: " _category) this "getKeywords")
+        (set! _keywords (BasicArrayListD.jnew_0))
+        (set! _vectorOfHashMaps (JR.send _inventoryEntity jm_getAllRows_0))
+        (set! _size (JR.send _vectorOfHashMaps jm_size_0))
+        (begin
+            (set! _index 0)
+            (let/ec jbreak (let jloop () (when (< _index _size)
+                (let/ec jcontinue
+            (set! _hashMap (JR.send _vectorOfHashMaps jm_get_1 _index))
+            (set! _categoryName (JR.send _hashMap jm_get_1 (JR.get-field f_CATEGORY (JR.get-field f_basicItemData this))))
+            (when (and (not (JR.send (StringValidationUtil.jm_getInstance_0) jm_isEmpty_1 _categoryName)) (JR.startsWith _categoryName _category))
+                (begin
+                (JR.send _keywords jm_add_1 (JR.send _hashMap jm_get_1 _column)))))
+                (set! _index (JR.i32 (+ _index 1))) (jloop)))))
+        (jreturn _keywords))))))
+(define (InventoryColumnUtil.jclassValue) InventoryColumnUtil%)
+(JR.registerType "InventoryColumnUtil" InventoryColumnUtil%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define InventoryColumnUtil.jcell_instance 'jnone)
+(define (InventoryColumnUtil.jstatic_instance)
+  (when (eq? InventoryColumnUtil.jcell_instance 'jnone) (set! InventoryColumnUtil.jcell_instance (InventoryColumnUtil.jnew_0)))
+  InventoryColumnUtil.jcell_instance)
+(define (InventoryColumnUtil.jsetstatic_instance value) (set! InventoryColumnUtil.jcell_instance value))
 
-local InventoryColumnUtil = {}
-InventoryColumnUtil.__index = InventoryColumnUtil
-InventoryColumnUtil.className = "InventoryColumnUtil"
+(define (InventoryColumnUtil.jinit_0 this)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_basicItemData this (BasicItemData.jm_getInstance_0))
+  (void))
+(define (InventoryColumnUtil.jnew_0)
+  (define this (new InventoryColumnUtil% [jclass "InventoryColumnUtil"]))
+  (InventoryColumnUtil.jinit_0 this)
+  this)
 
-function InventoryColumnUtil:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.basicItemData = BasicItemData.getInstance()
-end
-
-function InventoryColumnUtil.new()
-    local self = setmetatable({}, InventoryColumnUtil)
-    self:_init_fields()
-    return self
-end
-
-
-function InventoryColumnUtil.getInstance()
-        return InventoryColumnUtil.instance
-end
+(define (InventoryColumnUtil.jm_getInstance_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (InventoryColumnUtil.jstatic_instance)))))
 
 
-function InventoryColumnUtil:getColumnWhereLike(inventoryEntity, category, column)
-        self.logUtil:putF("Start Category: " .. category, self, "getKeywords")
-        local keywords = BasicArrayListD.new()
-        local vectorOfHashMaps = inventoryEntity:getAllRows()
-        local size = vectorOfHashMaps:size()
-        for index = 0, size - 1 do
-            local hashMap = vectorOfHashMaps:get(index)
-            local categoryName = hashMap:get(self.basicItemData.CATEGORY)
-            if not StringValidationUtil.getInstance():isEmpty(categoryName) and (string.sub(categoryName, 1, #category) == category) then
-                keywords:add(hashMap:get(column))
-            end
-        end
-        return keywords
-end
-
-InventoryColumnUtil.instance = InventoryColumnUtil.new()
-
-return InventoryColumnUtil
 

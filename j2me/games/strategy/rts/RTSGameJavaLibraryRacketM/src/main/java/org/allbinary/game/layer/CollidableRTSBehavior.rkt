@@ -24,19 +24,20 @@
 (define CollidableRTSBehavior%
   (class CollidableDestroyableDamageableBehavior%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.layer.CollidableRTSBehavior")
     (define/override (jm_isCollision_2 _ownerLayer _collidableInterfaceCompositeInterface)
     (let ([_collisionTypeFactory JR.null][_collisionType JR.null])
       (let/ec jreturn
         (set! _collisionTypeFactory (CollisionTypeFactory.jm_getInstance_0))
-        (set! _collisionType (JR.className (send _collidableInterfaceCompositeInterface jm_getCollidableInferface_0)))
-        (if (eq? _collisionType (get-field f_PICKUP _collisionTypeFactory))
+        (set! _collisionType (JR.send (JR.send _collidableInterfaceCompositeInterface jm_getCollidableInferface_0) jm_getCollisionTypeWith_1 _ownerLayer))
+        (if (eq? _collisionType (JR.get-field f_PICKUP _collisionTypeFactory))
             (begin
             (void))
-            (if (eq? _collisionType (get-field f_COLLISION _collisionTypeFactory))
+            (if (eq? _collisionType (JR.get-field f_COLLISION _collisionTypeFactory))
             (begin
             (jreturn (super jm_isCollision_2 _ownerLayer _collidableInterfaceCompositeInterface)))
             (begin
-            (if (or (or (or (<= (send _collidableInterfaceCompositeInterface jm_getX2_0) (send _ownerLayer jm_getXP_0)) (<= (send _collidableInterfaceCompositeInterface jm_getY2_0) (send _ownerLayer jm_getYP_0))) (>= (send _collidableInterfaceCompositeInterface jm_getYP_0) (send _ownerLayer jm_getY2_0))) (>= (send _collidableInterfaceCompositeInterface jm_getXP_0) (send _ownerLayer jm_getX2_0)))
+            (if (or (or (or (<= (JR.send _collidableInterfaceCompositeInterface jm_getX2_0) (JR.send _ownerLayer jm_getXP_0)) (<= (JR.send _collidableInterfaceCompositeInterface jm_getY2_0) (JR.send _ownerLayer jm_getYP_0))) (>= (JR.send _collidableInterfaceCompositeInterface jm_getYP_0) (JR.send _ownerLayer jm_getY2_0))) (>= (JR.send _collidableInterfaceCompositeInterface jm_getXP_0) (JR.send _ownerLayer jm_getX2_0)))
                 (begin
                 (jreturn #f))
                 (begin
@@ -46,19 +47,20 @@
     (let ([_collisionTypeFactory JR.null][_collisionType JR.null])
       (let/ec jreturn
         (set! _collisionTypeFactory (CollisionTypeFactory.jm_getInstance_0))
-        (set! _collisionType (JR.className (send _collidableInterfaceCompositeInterface jm_getCollidableInferface_0)))
-        (if (eq? _collisionType (get-field f_PICKUP _collisionTypeFactory))
+        (set! _collisionType (JR.send (JR.send _collidableInterfaceCompositeInterface jm_getCollidableInferface_0) jm_getCollisionTypeWith_1 _ownerLayer))
+        (if (eq? _collisionType (JR.get-field f_PICKUP _collisionTypeFactory))
             (begin
             (void))
-            (if (eq? _collisionType (get-field f_COLLISION _collisionTypeFactory))
+            (if (eq? _collisionType (JR.get-field f_COLLISION _collisionTypeFactory))
             (begin
             (super jm_collide_2 _ownerLayer _collidableInterfaceCompositeInterface))
             (begin
-            (send this jm_collideNone_2 _ownerLayer _collidableInterfaceCompositeInterface)))))))
+            (JR.send this jm_collideNone_2 _ownerLayer _collidableInterfaceCompositeInterface)))))))
     (define/public (jm_collideNone_2 _ownerLayer _collidableInterface)
     (let ()
       (let/ec jreturn (void))))))
 (define (CollidableRTSBehavior.jclassValue) CollidableRTSBehavior%)
+(JR.registerType "CollidableRTSBehavior" CollidableRTSBehavior%)
 
 (JR.registerClass! CollidableRTSBehavior% CollidableDestroyableDamageableBehavior% #f)
 

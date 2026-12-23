@@ -31,7 +31,7 @@
     (define/override (jm_run_0)
     (let ([_commonStrings JR.null])
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (JR.send this jm_setRunning_1 #f)
             (set! _commonStrings (CommonStrings.jm_getInstance_0))
             (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION _commonStrings) this (JR.get-field f_RUN _commonStrings) _e)))])
@@ -51,7 +51,6 @@
 
 (define DemoGameStartupRunnable.jcell_TYPE 'jnone)
 (define (DemoGameStartupRunnable.jstatic_TYPE)
-  (JR.clinitChain ABRunnable%)
   (when (eq? DemoGameStartupRunnable.jcell_TYPE 'jnone) (set! DemoGameStartupRunnable.jcell_TYPE 4))
   DemoGameStartupRunnable.jcell_TYPE)
 (define (DemoGameStartupRunnable.jsetstatic_TYPE value)

@@ -1,284 +1,265 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package views.admin.inventory.listings
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package views.admin.inventory.listings
 
--- local HashMap = require("java.util.HashMap")
--- local HashSet = require("java.util.HashSet")
--- local Set = require("java.util.Set")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
-local StoreFrontInterface = require("org.allbinary.business.context.modules.storefront.StoreFrontInterface")
-local BasicItemData = require("org.allbinary.business.user.commerce.inventory.item.BasicItemData")
-local StoreFrontsEntity = require("org.allbinary.data.tables.context.module.storefronts.StoreFrontsEntity")
-local StaticPagesEntity = require("org.allbinary.data.tables.staticpages.StaticPagesEntity")
-local InventoryEntity = require("org.allbinary.data.tables.user.commerce.inventory.item.InventoryEntity")
-local GLOBALS2 = require("org.allbinary.globals.GLOBALS2")
-local URLGLOBALS = require("org.allbinary.globals.URLGLOBALS")
-local StdUtil = require("org.allbinary.logic.StdUtil")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local SearchParams = require("org.allbinary.logic.control.search.SearchParams")
-local SearchRequest = require("org.allbinary.logic.control.search.SearchRequest")
-local AbDataOutputStream = require("org.allbinary.logic.io.AbDataOutputStream")
-local DataOutputStreamFactory = require("org.allbinary.logic.io.DataOutputStreamFactory")
-local InputOutputTypeData = require("org.allbinary.logic.io.InputOutputTypeData")
-local StreamUtil = require("org.allbinary.logic.io.StreamUtil")
-local AbFile = require("org.allbinary.logic.io.file.AbFile")
-local Directory = require("org.allbinary.logic.io.file.directory.Directory")
-local AbPath = require("org.allbinary.logic.io.path.AbPath")
-local AbPathData = require("org.allbinary.logic.io.path.AbPathData")
-local SpecialCharacterUtil = require("org.allbinary.logic.string.SpecialCharacterUtil")
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local StringUtil = require("org.allbinary.logic.string.StringUtil")
-local Replace = require("org.allbinary.logic.string.regex.replace.Replace")
-local UniqueTokens = require("org.allbinary.logic.string.tokens.UniqueTokens")
-local AbeClientInformationInterface = require("org.allbinary.logic.system.security.licensing.AbeClientInformationInterface")
-local ServiceClientInformationInterfaceFactory = require("org.allbinary.logic.system.security.licensing.ServiceClientInformationInterfaceFactory")
-local CommonPhoneStrings = require("org.allbinary.string.CommonPhoneStrings")
-local CommonSeps = require("org.allbinary.string.CommonSeps")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local InventoryColumnUtil = require("views.generic.inventory.InventoryColumnUtil")
-local InventorySearchUtil = require("views.generic.inventory.InventorySearchUtil")
-local ProductListingInterface = require("views.admin.inventory.listings.ProductListingInterface")
+(require racket/class racket/lazy-require
+  "../../../../allbinary_java.rkt"
+  "../../../../java/util/HashMap.rkt"
+  "../../../../java/util/HashSet.rkt"
+  "../../../../java/util/Set.rkt"
+  "../../../../java/lang/Integer.rkt"
+  "./ProductListingInterface.rkt")
+(lazy-require ["../../../../org/allbinary/util/BasicArrayListD.rkt" (BasicArrayListD.jnew_0)])
+(lazy-require ["../../../../org/allbinary/business/user/commerce/inventory/item/BasicItemData.rkt" (BasicItemData.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/data/tables/context/module/storefronts/StoreFrontsEntity.rkt" (StoreFrontsEntity.jnew_0)])
+(lazy-require ["../../../../org/allbinary/data/tables/staticpages/StaticPagesEntity.rkt" (StaticPagesEntity.jnew_0)])
+(lazy-require ["../../../../org/allbinary/data/tables/user/commerce/inventory/item/InventoryEntity.rkt" (InventoryEntity.jnew_0)])
+(lazy-require ["../../../../org/allbinary/globals/GLOBALS2.rkt" (GLOBALS2.jstatic_GENERATEALLSTORES)])
+(lazy-require ["../../../../org/allbinary/globals/URLGLOBALS.rkt" (URLGLOBALS.jm_getWebappPath_0)])
+(lazy-require ["../../../../org/allbinary/logic/StdUtil.rkt" (StdUtil.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/logic/io/DataOutputStreamFactory.rkt" (DataOutputStreamFactory.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/logic/io/InputOutputTypeData.rkt" (InputOutputTypeData.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/logic/io/StreamUtil.rkt" (StreamUtil.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/logic/io/file/AbFile.rkt" (AbFile.jm_createAbFile_1)])
+(lazy-require ["../../../../org/allbinary/logic/io/file/directory/Directory.rkt" (Directory.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/logic/io/path/AbPath.rkt" (AbPath.jnew_2)])
+(lazy-require ["../../../../org/allbinary/logic/io/path/AbPathData.rkt" (AbPathData.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/logic/string/SpecialCharacterUtil.rkt" (SpecialCharacterUtil.jm_getHashMap_0)])
+(lazy-require ["../../../../org/allbinary/logic/string/StringMaker.rkt" (StringMaker.jnew_0)])
+(lazy-require ["../../../../org/allbinary/logic/string/StringUtil.rkt" (StringUtil.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/logic/string/regex/replace/Replace.rkt" (Replace.jnew_1)])
+(lazy-require ["../../../../org/allbinary/logic/string/tokens/UniqueTokens.rkt" (UniqueTokens.jnew_0)])
+(lazy-require ["../../../../org/allbinary/logic/system/security/licensing/ServiceClientInformationInterfaceFactory.rkt" (ServiceClientInformationInterfaceFactory.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/string/CommonPhoneStrings.rkt" (CommonPhoneStrings.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/string/CommonSeps.rkt" (CommonSeps.jm_getInstance_0)])
+(lazy-require ["../../../../views/generic/inventory/InventoryColumnUtil.rkt" (InventoryColumnUtil.jm_getInstance_0)])
+(lazy-require ["../../../../views/generic/inventory/InventorySearchUtil.rkt" (InventorySearchUtil.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.rkt" (LogConfigTypeFactory.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.rkt" (LogConfigTypes.jstatic_LOGGING)])
+(provide (all-defined-out))
+(provide (all-from-out "./ProductListingInterface.rkt"))
 
--- Java library Throwable. tostring gives the message like Java getMessage.
-local function java_exception(className, message, cause)
-    if cause == nil and type(message) == "table" then
-        cause = message
-        message = tostring(message)
-    end
-    local exception = {className = className, message = message, cause = cause}
-    function exception:getMessage() return self.message end
-    function exception:getCause() return self.cause end
-    function exception:printStackTrace() print(debug.traceback(tostring(self))) end
-    return setmetatable(exception, {__tostring = function(self) if self.message ~= nil then return tostring(self.message) end return self.className end})
-end
+(define ProductListing%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "views.admin.inventory.listings.ProductListing")
+    (field [f_logUtil JR.null])
+    (field [f_directory JR.null])
+    (field [f_basicItemData JR.null])
+    (field [f_storeFronts JR.null])
+    (field [f_staticPages JR.null])
+    (field [f_inventory JR.null])
+    (field [f_searchRequest JR.null])
+    (field [f_INVENTORY JR.null])
+    (define/public (jm_getHashSet_1 _storeFront)
+    (let ([_inventoryColumnUtil JR.null][_keywords JR.null][_subStoreVector JR.null][_size JR.null][_subStore JR.null][_substoreKeywords JR.null][_index JR.null][_uniqueTokens JR.null][_keywordHashSet JR.null])
+      (let/ec jreturn
+        (set! _inventoryColumnUtil (InventoryColumnUtil.jm_getInstance_0))
+        (set! _keywords (JR.send _inventoryColumnUtil jm_getColumnWhereLike_3 (JR.get-field f_inventory this) (JR.send _storeFront jm_getCategoryPath_0) (JR.get-field f_KEYWORDS (JR.get-field f_basicItemData this))))
+        (set! _subStoreVector (JR.send _storeFront jm_getSubStores_0))
+        (set! _size (JR.send _subStoreVector jm_size_0))
+        (begin
+            (set! _index 0)
+            (let/ec jbreak (let jloop () (when (< _index _size)
+                (let/ec jcontinue
+            (set! _subStore (JR.send _subStoreVector jm_get_1 _index))
+            (set! _substoreKeywords (JR.send _inventoryColumnUtil jm_getColumnWhereLike_3 (JR.get-field f_inventory this) (JR.concat (JR.get-field f_SEPARATOR (AbPathData.jm_getInstance_0)) _subStore) (JR.get-field f_CATEGORY (JR.get-field f_basicItemData this))))
+            (JR.send _keywords jm_addAllList_1 _substoreKeywords))
+                (set! _index (JR.i32 (+ _index 1))) (jloop)))))
+        (set! _uniqueTokens (UniqueTokens.jnew_0))
+        (set! _keywordHashSet (JR.send _uniqueTokens jm_getWhithoutDashesAndSkipNumberOnlyTokens_1 _keywords))
+        (jreturn _keywordHashSet))))
+    (define/public (jm_savePage_2 _file _data)
+    (let ([_newFile JR.null][_idOutData JR.null])
+      (let/ec jreturn
+        (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_STATICPAGEGENERATIONLOGGING (LogConfigTypeFactory.jm_getInstance_0)))
+            (begin
+            (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat "Creating File: " _file) this "generateAll()")))
+        (set! _newFile (AbFile.jm_createAbFile_1 _file))
+        (when (JR.send _newFile jm_exists_0)
+            (begin
+            (JR.send _newFile jm_delete_0)))
+        (JR.send _newFile jm_createNewFile_0)
+        (if (JR.send _newFile jm_exists_0)
+            (begin
+            (set! _idOutData (JR.send (DataOutputStreamFactory.jm_getInstance_0) jm_getInstanceForAbFile_1 _newFile))
+            (JR.send _idOutData jm_writeBytes_1 _data)
+            (JR.send _idOutData jm_flush_0)
+            (JR.send (StreamUtil.jm_getInstance_0) jm_close_1 _idOutData)
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_STATICPAGEGENERATIONLOGGING (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat "Wrote Total Bytes: " (JR.str (JR.valueCall _newFile 'jm_length_0))) this "generateAll()"))))
+            (begin
+            (raise (JR.newException "Exception" (JR.concat "Could Not Create: " _file))))))))
+    (define/public (jm_create_4 _keywordData _keywordFilenameHashMap _vector _staticPath)
+    (let ([_stringBuffer JR.null][_hashMap JR.null][_pageName JR.null][_searchParams JR.null][_abeClientInformation JR.null][_inventorySearchUtil JR.null][_productListingPages JR.null][_indexStr JR.null][_file JR.null][_index JR.null])
+      (let/ec jreturn
+        (set! _stringBuffer (StringMaker.jnew_0))
+        (set! _hashMap (SpecialCharacterUtil.jm_getHashMap_0))
+        (JR.send _hashMap jm_put_2 (JR.get-field f_SPACE (CommonSeps.jm_getInstance_0)) (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
+        (set! _pageName (JR.send (Replace.jnew_1 _hashMap) jm_all_1 _keywordData))
+        (set! _searchParams (JR.send (JR.get-field f_searchRequest this) jm_getParams_0))
+        (JR.send _searchParams jm_add_2 (JR.get-field f_KEYWORDS (JR.get-field f_basicItemData this)) _keywordData)
+        (JR.send _searchParams jm_setStartPage_1 (JR.get-field f_ZERO (CommonPhoneStrings.jm_getInstance_0)))
+        (JR.send (JR.get-field f_searchRequest this) jm_setParams_1 _searchParams)
+        (JR.send (JR.get-field f_searchRequest this) jm_setFileBaseName_1 _pageName)
+        (set! _abeClientInformation (ServiceClientInformationInterfaceFactory.jm_getInstance_0))
+        (set! _inventorySearchUtil (InventorySearchUtil.jm_getInstance_0))
+        (set! _productListingPages (JR.send _inventorySearchUtil jm_search_3 _abeClientInformation (JR.get-field f_searchRequest this) _vector))
+        (begin
+            (set! _index 0)
+            (let/ec jbreak (let jloop () (when (< _index (JR.length _productListingPages))
+                (let/ec jcontinue
+            (when (JR.null? (vector-ref _productListingPages _index))
+                (begin
+                (jbreak (void))))
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_STATICPAGEGENERATIONLOGGING (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat "Saving Listing: " (JR.str _index)) this "generateAll()")))
+            (set! _indexStr (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
+            (when (> _index 0)
+                (begin
+                (set! _indexStr (JR.str _index))))
+            (JR.send _keywordFilenameHashMap jm_put_2 _keywordData (JR.concat _pageName _indexStr))
+            (JR.send _stringBuffer jm_delete_2 0 (JR.valueCall _stringBuffer 'jm_length_0))
+            (JR.send _stringBuffer jm_append_1 (JR.send _staticPath jm_toString_0))
+            (JR.send _stringBuffer jm_append_1 _pageName)
+            (JR.send _stringBuffer jm_append_1 _indexStr)
+            (JR.send _stringBuffer jm_append_1 (JR.get-field f_EXTENSION_SEP (AbPathData.jm_getInstance_0)))
+            (JR.send _stringBuffer jm_append_1 (JR.get-field f_DEFAULT (InputOutputTypeData.jm_getInstance_0)))
+            (set! _file (JR.send _stringBuffer jm_toString_0))
+            (when (not (JR.send (JR.get-field f_directory this) jm_create_1 _staticPath))
+                (begin
+                (raise (JR.newException "Exception" (JR.concat "Could Not Create Directory: " (JR.str _staticPath))))))
+            (JR.send this jm_savePage_2 _file (vector-ref _productListingPages _index)))
+                (set! _index (JR.i32 (+ _index 1))) (jloop))))))))
+    (define/public (jm_addStaticPageInfoToDatabase_2 _storeFront _keywordFilenameHashMap)
+    (let ([_keywordHashSet JR.null][_keywordArray JR.null][_size JR.null][_insertVector JR.null][_keywordData JR.null][_fileName JR.null][_index JR.null])
+      (let/ec jreturn
+        (set! _keywordHashSet (JR.send _keywordFilenameHashMap jm_keySet_0))
+        (set! _keywordArray (JR.send _keywordHashSet jm_toArray_0))
+        (set! _size (JR.length _keywordArray))
+        (begin
+            (set! _index 0)
+            (let/ec jbreak (let jloop () (when (< _index _size)
+                (let/ec jcontinue
+            (set! _insertVector (BasicArrayListD.jnew_0))
+            (set! _keywordData (vector-ref _keywordArray _index))
+            (set! _fileName (JR.send _keywordFilenameHashMap jm_get_1 _keywordData))
+            (JR.send _insertVector jm_add_1 (JR.send _storeFront jm_getName_0))
+            (JR.send _insertVector jm_add_1 _keywordData)
+            (JR.send _insertVector jm_add_1 _fileName)
+            (JR.send (JR.get-field f_staticPages this) jm_insert_1 _insertVector))
+                (set! _index (JR.i32 (+ _index 1))) (jloop))))))))
+    (define/public (jm_generateAll_0)
+    (let ([_storeFront JR.null][_stringBuffer JR.null][_staticPath JR.null][_keywordHashSet JR.null][_keywordArray JR.null][_size JR.null][_keywordFilenameHashMap JR.null][_inventorySearchUtil JR.null][_vector JR.null][_keywordData JR.null][_index JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (raise _e)))])
+            (set! _storeFront (JR.send (JR.get-field f_searchRequest this) jm_getStoreFront_0))
+            (set! _stringBuffer (StringMaker.jnew_0))
+            (JR.send _stringBuffer jm_append_1 (URLGLOBALS.jm_getWebappPath_0))
+            (JR.send _stringBuffer jm_append_1 (JR.send _storeFront jm_getName_0))
+            (JR.send _stringBuffer jm_append_1 (JR.get-field f_SEPARATOR (AbPathData.jm_getInstance_0)))
+            (JR.send _stringBuffer jm_append_1 (JR.send _storeFront jm_getStaticPath_0))
+            (set! _staticPath (AbPath.jnew_2 (JR.send _stringBuffer jm_toString_0) (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0))))
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_STATICPAGEGENERATIONLOGGING (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat "Store Static Pages Path: " (JR.str _staticPath)) this "generateAll()")))
+            (set! _keywordHashSet (JR.send this jm_getHashSet_1 _storeFront))
+            (set! _keywordArray (JR.send _keywordHashSet jm_toArray_0))
+            (set! _size (JR.length _keywordArray))
+            (set! _keywordFilenameHashMap (JR.send (StdUtil.jm_getInstance_0) jm_createHashMap_0))
+            (when (= _size 0)
+                (begin
+                (JR.send _stringBuffer jm_delete_2 0 (JR.valueCall _stringBuffer 'jm_length_0))
+                (JR.send _stringBuffer jm_append_1 "Products For ")
+                (JR.send _stringBuffer jm_append_1 (JR.send _storeFront jm_getName_0))
+                (JR.send _stringBuffer jm_append_1 " Store Not Found")
+                (jreturn (JR.send _stringBuffer jm_toString_0))))
+            (set! _inventorySearchUtil (InventorySearchUtil.jm_getInstance_0))
+            (set! _vector (JR.send _inventorySearchUtil jm_getBasicItemIdColumn_1 (JR.get-field f_searchRequest this)))
+            (begin
+                (set! _index 0)
+                (let/ec jbreak (let jloop () (when (< _index _size)
+                    (let/ec jcontinue
+                (set! _keywordData (vector-ref _keywordArray _index))
+                (when (> (string-length _keywordData) 1)
+                    (begin
+                    (JR.send this jm_create_4 _keywordData _keywordFilenameHashMap _vector _staticPath))))
+                    (set! _index (JR.i32 (+ _index 1))) (jloop)))))
+            (JR.send this jm_addStaticPageInfoToDatabase_2 _storeFront _keywordFilenameHashMap)
+            (JR.send _stringBuffer jm_delete_2 0 (JR.valueCall _stringBuffer 'jm_length_0))
+            (JR.send _stringBuffer jm_append_1 "Static Files Generated Successfully For ")
+            (JR.send _stringBuffer jm_append_1 (JR.send _storeFront jm_getName_0))
+            (JR.send _stringBuffer jm_append_1 " it used packages ")
+            (JR.send _stringBuffer jm_append_1 (JR.send _storeFront jm_getPackageLocation_0))
+            (JR.send _stringBuffer jm_append_1 (JR.get-field f_INVENTORY this))
+            (jreturn (JR.send _stringBuffer jm_toString_0))))))
+    (define/public (jm_generateAll_1 _storeName)
+    (let ([_stringBuffer JR.null][_storeFrontVector JR.null][_size JR.null][_index JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (raise _e)))])
+            (set! _stringBuffer (StringMaker.jnew_0))
+            (if (not (JR.null? _storeName))
+                (begin
+                (if (not (= (JR.compareTo _storeName (GLOBALS2.jstatic_GENERATEALLSTORES)) 0))
+                    (begin
+                    (JR.send (JR.get-field f_searchRequest this) jm_setStoreFront_1 (JR.send (JR.get-field f_storeFronts this) jm_getStoreFrontInterface_1 _storeName))
+                    (JR.send _stringBuffer jm_append_1 (JR.send this jm_generateAll_0))
+                    (JR.send _stringBuffer jm_append_1 "<br />"))
+                    (begin
+                    (set! _storeFrontVector (JR.send (JR.get-field f_storeFronts this) jm_getStoreFrontNames_0))
+                    (set! _size (JR.send _storeFrontVector jm_size_0))
+                    (begin
+                        (set! _index 0)
+                        (let/ec jbreak (let jloop () (when (< _index _size)
+                            (let/ec jcontinue
+                        (set! _storeName (JR.send _storeFrontVector jm_get_1 _index))
+                        (JR.send (JR.get-field f_searchRequest this) jm_setStoreFront_1 (JR.send (JR.get-field f_storeFronts this) jm_getStoreFrontInterface_1 _storeName))
+                        (JR.send _stringBuffer jm_append_1 (JR.send this jm_generateAll_0))
+                        (JR.send _stringBuffer jm_append_1 "<br />"))
+                            (set! _index (JR.i32 (+ _index 1))) (jloop))))))))
+                (begin
+                (jreturn "Generation Failed No Store Specified<br/>")))
+            (JR.send _stringBuffer jm_append_1 "All Static Pages Generated<br/>")
+            (jreturn (JR.send _stringBuffer jm_toString_0))))))))
+(define (ProductListing.jclassValue) ProductListing%)
+(JR.registerType "ProductListing" ProductListing%)
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
-
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local ProductListing = {}
-ProductListing.__index = ProductListing
-ProductListing.className = "ProductListing"
-
-function ProductListing:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.directory = Directory.getInstance()
-    self.basicItemData = BasicItemData.getInstance()
-    self.storeFronts = nil
-    self.staticPages = nil
-    self.inventory = nil
-    self.searchRequest = nil
-    self.INVENTORY = ".InventoryView"
-end
+(define (ProductListing.jinit_1 this _searchRequest)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_directory this (Directory.jm_getInstance_0))
+    (set-field! f_basicItemData this (BasicItemData.jm_getInstance_0))
+    
+    
+    
+    
+    (set-field! f_INVENTORY this ".InventoryView")
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_searchRequest this _searchRequest)
+        (JR.set-field! f_storeFronts this (StoreFrontsEntity.jnew_0))
+        (JR.set-field! f_staticPages this (StaticPagesEntity.jnew_0))
+        (JR.set-field! f_inventory this (InventoryEntity.jnew_0)))))
+(define (ProductListing.jnew_1 _searchRequest)
+  (define this (new ProductListing% [jclass "ProductListing"]))
+  (ProductListing.jinit_1 this _searchRequest)
+  this)
 
 
-function ProductListing.new(searchRequest)
-    local self = setmetatable({}, ProductListing)
-    self:_init_fields()
-        self.searchRequest = searchRequest
-        self.storeFronts = StoreFrontsEntity.new()
-        self.staticPages = StaticPagesEntity.new()
-        self.inventory = InventoryEntity.new()
-    return self
-end
-
-
--- throws Exception
-function ProductListing:getHashSet(storeFront)
-        local inventoryColumnUtil = InventoryColumnUtil.getInstance()
-        local keywords = inventoryColumnUtil:getColumnWhereLike(self.inventory, storeFront:getCategoryPath(), self.basicItemData.KEYWORDS)
-        local subStoreVector = storeFront:getSubStores()
-        local size = subStoreVector:size()
-        for index = 0, size - 1 do
-            local subStore = subStoreVector:get(index)
-            local substoreKeywords = inventoryColumnUtil:getColumnWhereLike(self.inventory, tostring(AbPathData.getInstance().SEPARATOR) .. subStore, self.basicItemData.CATEGORY)
-            keywords:addAllList(substoreKeywords)
-        end
-        local uniqueTokens = UniqueTokens.new()
-        local keywordHashSet = uniqueTokens:getWhithoutDashesAndSkipNumberOnlyTokens(keywords)
-        return keywordHashSet
-end
-
-
--- throws Exception
-function ProductListing:savePage(file, data)
-        if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().STATICPAGEGENERATIONLOGGING) then
-            self.logUtil:putF("Creating File: " .. file, self, "generateAll()")
-        end
-        local newFile = AbFile.createAbFile(file)
-        if newFile:exists() then
-            newFile:delete()
-        end
-        newFile:createNewFile()
-        if newFile:exists() then
-            local idOutData = DataOutputStreamFactory.getInstance():getInstanceForAbFile(newFile)
-            idOutData:writeBytes(data)
-            idOutData:flush()
-            StreamUtil.getInstance():close(idOutData)
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().STATICPAGEGENERATIONLOGGING) then
-                self.logUtil:putF("Wrote Total Bytes: " .. tostring(newFile:length()), self, "generateAll()")
-            end
-        else
-            error(java_exception("Exception", "Could Not Create: " .. file), 0)
-        end
-end
-
-
--- throws Exception
-function ProductListing:create(keywordData, keywordFilenameHashMap, vector, staticPath)
-        local stringBuffer = StringMaker.new()
-        local hashMap = SpecialCharacterUtil.getHashMap()
-        hashMap:put(CommonSeps.getInstance().SPACE, StringUtil.getInstance().EMPTY_STRING)
-        local pageName = Replace.new(hashMap):all(keywordData)
-        local searchParams = self.searchRequest:getParams()
-        searchParams:add(self.basicItemData.KEYWORDS, keywordData)
-        searchParams:setStartPage(CommonPhoneStrings.getInstance().ZERO)
-        self.searchRequest:setParams(searchParams)
-        self.searchRequest:setFileBaseName(pageName)
-        local abeClientInformation = ServiceClientInformationInterfaceFactory.getInstance()
-        local inventorySearchUtil = InventorySearchUtil.getInstance()
-        local productListingPages = inventorySearchUtil:search(abeClientInformation, self.searchRequest, vector)
-        for index = 0, (productListingPages.n or #productListingPages) - 1 do
-            if productListingPages[index + 1] == nil then
-                break
-            end
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().STATICPAGEGENERATIONLOGGING) then
-                self.logUtil:putF("Saving Listing: " .. tostring(index), self, "generateAll()")
-            end
-            local indexStr = StringUtil.getInstance().EMPTY_STRING
-            if index > 0 then
-                indexStr = tostring(index)
-            end
-            keywordFilenameHashMap:put(keywordData, pageName .. indexStr)
-            stringBuffer:delete(0, stringBuffer:length())
-            stringBuffer:append(tostring(staticPath))
-            stringBuffer:append(pageName)
-            stringBuffer:append(indexStr)
-            stringBuffer:append(AbPathData.getInstance().EXTENSION_SEP)
-            stringBuffer:append(InputOutputTypeData.getInstance().DEFAULT)
-            local file = tostring(stringBuffer)
-            if not self.directory:create(staticPath) then
-                error(java_exception("Exception", "Could Not Create Directory: " .. tostring(staticPath)), 0)
-            end
-            self:savePage(file, productListingPages[index + 1])
-        end
-end
-
-
-function ProductListing:addStaticPageInfoToDatabase(storeFront, keywordFilenameHashMap)
-        local keywordHashSet = keywordFilenameHashMap:keySet()
-        local keywordArray = keywordHashSet:toArray()
-        local size = (keywordArray.n or #keywordArray)
-        for index = 0, size - 1 do
-            local insertVector = BasicArrayListD.new()
-            local keywordData = keywordArray[index + 1]
-            local fileName = keywordFilenameHashMap:get(keywordData)
-            insertVector:add(storeFront:getName())
-            insertVector:add(keywordData)
-            insertVector:add(fileName)
-            self.staticPages:insert(insertVector)
-        end
-end
-
-
--- throws Exception
-function ProductListing:generateAll()
-        local try_ok, try_error = pcall(function()
-            local storeFront = self.searchRequest:getStoreFront()
-            local stringBuffer = StringMaker.new()
-            stringBuffer:append(self.URLGLOBALS:getWebappPath())
-            stringBuffer:append(storeFront:getName())
-            stringBuffer:append(AbPathData.getInstance().SEPARATOR)
-            stringBuffer:append(storeFront:getStaticPath())
-            local staticPath = AbPath.new(tostring(stringBuffer), StringUtil.getInstance().EMPTY_STRING)
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().STATICPAGEGENERATIONLOGGING) then
-                self.logUtil:putF("Store Static Pages Path: " .. tostring(staticPath), self, "generateAll()")
-            end
-            local keywordHashSet = self:getHashSet(storeFront)
-            local keywordArray = keywordHashSet:toArray()
-            local size = (keywordArray.n or #keywordArray)
-            local keywordFilenameHashMap = StdUtil.getInstance():createHashMap()
-            if size == 0 then
-                stringBuffer:delete(0, stringBuffer:length())
-                stringBuffer:append("Products For ")
-                stringBuffer:append(storeFront:getName())
-                stringBuffer:append(" Store Not Found")
-                return tostring(stringBuffer)
-            end
-            local inventorySearchUtil = InventorySearchUtil.getInstance()
-            local vector = inventorySearchUtil:getBasicItemIdColumn(self.searchRequest)
-            for index = 0, size - 1 do
-                local keywordData = keywordArray[index + 1]
-                if #keywordData > 1 then
-                    self:create(keywordData, keywordFilenameHashMap, vector, staticPath)
-                end
-            end
-            self:addStaticPageInfoToDatabase(storeFront, keywordFilenameHashMap)
-            stringBuffer:delete(0, stringBuffer:length())
-            stringBuffer:append("Static Files Generated Successfully For ")
-            stringBuffer:append(storeFront:getName())
-            stringBuffer:append(" it used packages ")
-            stringBuffer:append(storeFront:getPackageLocation())
-            stringBuffer:append(self.INVENTORY)
-            return tostring(stringBuffer)
-        end)
-        if not try_ok then
-            local e = try_error
-            error(e, 0)
-        end
-end
-
-
--- throws Exception
--- Java overloaded method: Lua keeps the last definition
-function ProductListing:generateAll(storeName)
-        local try_ok, try_error = pcall(function()
-            local stringBuffer = StringMaker.new()
-            if storeName ~= nil then
-                if ((storeName < self.GLOBALS2.GENERATEALLSTORES and -1) or (storeName > self.GLOBALS2.GENERATEALLSTORES and 1) or 0) ~= 0 then
-                    self.searchRequest:setStoreFront(self.storeFronts:getStoreFrontInterface(storeName))
-                    stringBuffer:append(self:generateAll())
-                    stringBuffer:append("<br />")
-                else
-                    local storeFrontVector = self.storeFronts:getStoreFrontNames()
-                    local size = storeFrontVector:size()
-                    for index = 0, size - 1 do
-                        storeName = storeFrontVector:get(index)
-                        self.searchRequest:setStoreFront(self.storeFronts:getStoreFrontInterface(storeName))
-                        stringBuffer:append(self:generateAll())
-                        stringBuffer:append("<br />")
-                    end
-                end
-            else
-                return "Generation Failed No Store Specified<br/>"
-            end
-            stringBuffer:append("All Static Pages Generated<br/>")
-            return tostring(stringBuffer)
-        end)
-        if not try_ok then
-            local e = try_error
-            error(e, 0)
-        end
-end
-
-return ProductListing
 

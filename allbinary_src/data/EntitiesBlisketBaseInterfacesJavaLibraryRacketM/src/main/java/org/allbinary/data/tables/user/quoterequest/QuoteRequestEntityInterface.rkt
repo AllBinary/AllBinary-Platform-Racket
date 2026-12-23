@@ -1,66 +1,49 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.data.tables.user.quoterequest
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.data.tables.user.quoterequest
 
--- local HashMap = require("java.util.HashMap")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
-local QuoteRequest = require("org.allbinary.business.user.quoterequest.QuoteRequest")
-local BasicDataTableInterface = require("org.allbinary.data.tables.BasicDataTableInterface")
+(require racket/class racket/lazy-require
+  "../../../../../../allbinary_java.rkt"
+  "../../../../../../java/util/HashMap.rkt"
+  "../../../../../../org/allbinary/data/tables/BasicDataTableInterface.rkt")
+(provide (all-defined-out))
+(provide (all-from-out "../../../../../../org/allbinary/data/tables/BasicDataTableInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define QuoteRequestEntityInterface%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.data.tables.user.quoterequest.QuoteRequestEntityInterface")
+    (define/public (jm_get_2 _userName _id)
+      (raise (JR.newException "AbstractMethodError" "get")))
+    (define/public (jm_getIds_1 _userName)
+      (raise (JR.newException "AbstractMethodError" "getIds")))
+    (define/public (jm_deleteWhere_2 _key _value)
+      (raise (JR.newException "AbstractMethodError" "deleteWhere")))
+    (define/public (jm_insert_1 _values)
+      (raise (JR.newException "AbstractMethodError" "insert")))
+    (define/public (jm_update_2 _userName _updatedValues)
+      (raise (JR.newException "AbstractMethodError" "update")))))
+(define (QuoteRequestEntityInterface.jclassValue) QuoteRequestEntityInterface%)
+(JR.registerType "QuoteRequestEntityInterface" QuoteRequestEntityInterface%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
--- Java interface
-local QuoteRequestEntityInterface = {}
-QuoteRequestEntityInterface.__index = QuoteRequestEntityInterface
-QuoteRequestEntityInterface.className = "QuoteRequestEntityInterface"
-setmetatable(QuoteRequestEntityInterface, {__index = BasicDataTableInterface})
-
-
--- throws Exception
-function QuoteRequestEntityInterface:get(userName, id)
-    error("abstract method get")
-end
-
-
-function QuoteRequestEntityInterface:getIds(userName)
-    error("abstract method getIds")
-end
+(define (QuoteRequestEntityInterface.jinit_0 this)
+  (void))
+(define (QuoteRequestEntityInterface.jnew_0)
+  (define this (new QuoteRequestEntityInterface% [jclass "QuoteRequestEntityInterface"]))
+  (QuoteRequestEntityInterface.jinit_0 this)
+  this)
 
 
-function QuoteRequestEntityInterface:deleteWhere(key, value)
-    error("abstract method deleteWhere")
-end
-
-
-function QuoteRequestEntityInterface:insert(values)
-    error("abstract method insert")
-end
-
-
-function QuoteRequestEntityInterface:update(userName, updatedValues)
-    error("abstract method update")
-end
-
-return QuoteRequestEntityInterface
 

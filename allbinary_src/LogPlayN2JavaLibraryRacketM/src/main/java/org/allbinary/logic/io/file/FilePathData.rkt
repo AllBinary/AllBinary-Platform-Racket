@@ -1,53 +1,52 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---   
--- Generated Code Do Not Modify
--- package org.allbinary.logic.io.file
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;   
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.io.file
 
-local JsType = require("jsinterop.annotations.JsType")
+(require racket/class racket/lazy-require
+  "../../../../../allbinary_java.rkt")
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define FilePathData%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.io.file.FilePathData")
+    (field [f_SEPARATORCHAR 0])
+    (field [f_PATH_START JR.null])))
+(define (FilePathData.jclassValue) FilePathData%)
+(JR.registerType "FilePathData" FilePathData%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define FilePathData.jcell_instance 'jnone)
+(define (FilePathData.jstatic_instance)
+  (when (eq? FilePathData.jcell_instance 'jnone) (set! FilePathData.jcell_instance (FilePathData.jnew_0)))
+  FilePathData.jcell_instance)
+(define (FilePathData.jsetstatic_instance value) (set! FilePathData.jcell_instance value))
 
-local FilePathData = {}
-FilePathData.__index = FilePathData
-FilePathData.className = "FilePathData"
+(define (FilePathData.jinit_0 this)
+    (set-field! f_SEPARATORCHAR this 92)
+    (set-field! f_PATH_START this "\\\\")
+    (let ()
+      (let/ec jreturn (void))))
+(define (FilePathData.jnew_0)
+  (define this (new FilePathData% [jclass "FilePathData"]))
+  (FilePathData.jinit_0 this)
+  this)
 
-function FilePathData:_init_fields()
-    self.SEPARATORCHAR = "\\"
-    self.PATH_START = "\\\\"
-end
+(define (FilePathData.jm_getInstance_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (FilePathData.jstatic_instance)))))
 
 
-function FilePathData.getInstance()
-        return FilePathData.instance
-end
-
-
-function FilePathData.new()
-    local self = setmetatable({}, FilePathData)
-    self:_init_fields()
-    return self
-end
-
-FilePathData.instance = FilePathData.new()
-
-return FilePathData
 

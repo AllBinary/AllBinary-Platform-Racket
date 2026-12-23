@@ -22,6 +22,7 @@
 (define LogUtil%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.communication.log.LogUtil")
     (define/public (jm_putP_1 _log)
     (let ()
       (let/ec jreturn (void))))
@@ -35,6 +36,7 @@
     (let ()
       (let/ec jreturn (void))))))
 (define (LogUtil.jclassValue) LogUtil%)
+(JR.registerType "LogUtil" LogUtil%)
 
 (define LogUtil.jcell_instance 'jnone)
 (define (LogUtil.jstatic_instance)

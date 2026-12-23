@@ -1,120 +1,104 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package tags
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package tags
 
--- local JspTagException = require("javax.servlet.jsp.JspTagException")
-local TagHelperFactoryInterface = require("admin.taghelpers.TagHelperFactoryInterface")
-local AbResponseHandler = require("org.allbinary.logic.communication.http.request.AbResponseHandler")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local LicensingException = require("org.allbinary.logic.system.security.licensing.LicensingException")
-local ViewHelperFactory = require("taghelpers.ViewHelperFactory")
-local TransformInfoTag = require("tags.transform.info.TransformInfoTag")
+(require racket/class racket/lazy-require
+  "../allbinary_java.rkt"
+  "../tags/transform/info/TransformInfoTag.rkt")
+(lazy-require ["../org/allbinary/logic/communication/http/request/AbResponseHandler.rkt" (AbResponseHandler.jm_sendJspTagLicensingRedirect_2 AbResponseHandler.jm_sendJspTagRedirect_2)])
+(lazy-require ["../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../org/allbinary/logic/string/StringMaker.rkt" (StringMaker.jnew_0)])
+(lazy-require ["../taghelpers/ViewHelperFactory.rkt" (ViewHelperFactory.jnew_0)])
+(lazy-require ["../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.rkt" (LogConfigTypeFactory.jm_getInstance_0)])
+(lazy-require ["../org/allbinary/logic/communication/log/config/type/LogConfigTypes.rkt" (LogConfigTypes.jstatic_LOGGING)])
+(provide (all-defined-out))
+(provide (all-from-out "../tags/transform/info/TransformInfoTag.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define TransformTag%
+  (class TransformInfoTag%
+    (super-new)
+    (define/override (jm_getClass_0) "tags.TransformTag")
+    (define/public (jm_view_0)
+    (let ([_result JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_JSPTAGERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this "view()" _e)))
+            (raise _e)))])
+            (set! _result (JR.send (JR.send (JR.javaClass (JR.send this jm_getHelper_0)) jm_getMethod_2 "view" JR.null) jm_invoke_2 (JR.send this jm_getHelper_0) JR.null))
+            (jreturn _result)))))
+    (define/override (jm_doStartTag_0)
+    (let ([_stringBuffer JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "LicensingException")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (AbResponseHandler.jm_sendJspTagLicensingRedirect_2 (JR.get-field f_pageContext this) _e)
+            (jreturn (TransformInfoTag.jstatic_SKIP_BODY))))][(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (AbResponseHandler.jm_sendJspTagRedirect_2 (JR.get-field f_pageContext this) _e)
+            (jreturn (TransformInfoTag.jstatic_SKIP_BODY))))])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_JSPTAG (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat "Creating with: \n" (JR.toString (JR.send this jm_getPropertiesHashMap_0))) this (JR.get-field f_DO_START_TAG (JR.get-field f_tagStrings this)))))
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_JSPTAG (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (set! _stringBuffer (StringMaker.jnew_0))
+                (JR.send _stringBuffer jm_append_1 "ViewTag Start For: ")
+                (JR.send _stringBuffer jm_append_1 (JR.send this jm_getName_0))
+                (JR.send _stringBuffer jm_append_1 "\nViewFile: ")
+                (JR.send _stringBuffer jm_append_1 (JR.send this jm_getObjectFile_0))
+                (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.send _stringBuffer jm_toString_0) this (JR.get-field f_DO_START_TAG (JR.get-field f_tagStrings this)))))
+            (JR.send this jm_setHelper_0)
+            (JR.send (JR.send (JR.get-field f_pageContext this) jm_getOut_0) jm_print_1 (JR.send this jm_view_0))
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_JSPTAG (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_putF_3 "Tag End" this (JR.get-field f_DO_START_TAG (JR.get-field f_tagStrings this)))))
+            (jreturn (TransformInfoTag.jstatic_SKIP_BODY))))))))
+(define (TransformTag.jclassValue) TransformTag%)
+(JR.registerType "TransformTag" TransformTag%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! TransformTag% TransformInfoTag% #f)
 
-local TransformTag = {}
-TransformTag.__index = TransformTag
-TransformTag.className = "TransformTag"
-setmetatable(TransformTag, {__index = TransformInfoTag})
+(define (TransformTag.jinit_0 this)
+  (TransformInfoTag.jinit_1 this (ViewHelperFactory.jnew_0))
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (let ()
+      (let/ec jreturn
+        (void)
+        (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_JSPTAG (LogConfigTypeFactory.jm_getInstance_0)))
+            (begin
+            (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.get-field f_START (JR.get-field f_commonStrings this)) this (JR.get-field f_CONSTRUCTOR (JR.get-field f_commonStrings this))))))))
+(define (TransformTag.jnew_0)
+  (JR.clinitChain TransformInfoTag%)
+  (define this (new TransformTag% [jclass "TransformTag"]))
+  (TransformTag.jinit_0 this)
+  this)
 
-function TransformTag:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-end
-
-function TransformTag.new(...)
-    local count = select("#", ...)
-    if count == 0 then return TransformTag._new0(...)
-    elseif count == 1 then return TransformTag._new1(...)
-    end
-end
-
-
-function TransformTag._new0()
-    local self = setmetatable(TransformInfoTag.new(ViewHelperFactory.new()), TransformTag)
-    self:_init_fields()
-        -- super(...) made self above
-        if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().JSPTAG) then
-            self.logUtil:putF(self.commonStrings.START, self, self.commonStrings.CONSTRUCTOR)
-        end
-    return self
-end
-
-
-function TransformTag._new1(tagHelperFactoryInterface)
-    local self = setmetatable(TransformInfoTag.new(tagHelperFactoryInterface), TransformTag)
-    self:_init_fields()
-        -- super(...) made self above
-        if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().JSPTAG) then
-            self.logUtil:putF(self.commonStrings.START, self, self.commonStrings.CONSTRUCTOR)
-        end
-    return self
-end
+(define (TransformTag.jinit_1 this _tagHelperFactoryInterface)
+  (TransformInfoTag.jinit_1 this _tagHelperFactoryInterface)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (let ()
+      (let/ec jreturn
+        (void)
+        (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_JSPTAG (LogConfigTypeFactory.jm_getInstance_0)))
+            (begin
+            (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.get-field f_START (JR.get-field f_commonStrings this)) this (JR.get-field f_CONSTRUCTOR (JR.get-field f_commonStrings this))))))))
+(define (TransformTag.jnew_1 _tagHelperFactoryInterface)
+  (JR.clinitChain TransformInfoTag%)
+  (define this (new TransformTag% [jclass "TransformTag"]))
+  (TransformTag.jinit_1 this _tagHelperFactoryInterface)
+  this)
 
 
--- throws Exception
-function TransformTag:view()
-        local try_ok, try_error = pcall(function()
-            local result = getmetatable(self:getHelper()):getMethod("view", nil):invoke(self:getHelper(), nil)
-            return result
-        end)
-        if not try_ok then
-            local e = try_error
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().JSPTAGERROR) then
-                self.logUtil:put(self.commonStrings.EXCEPTION, self, "view()", e)
-            end
-            error(e, 0)
-        end
-end
-
-
--- throws JspTagException
-function TransformTag:doStartTag()
-        local try_ok, try_error = pcall(function()
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().JSPTAG) then
-                self.logUtil:putF("Creating with: \n" .. tostring(self:getPropertiesHashMap()), self, self.tagStrings.DO_START_TAG)
-            end
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().JSPTAG) then
-                local stringBuffer = StringMaker.new()
-                stringBuffer:append("ViewTag Start For: ")
-                stringBuffer:append(self:getName())
-                stringBuffer:append("\nViewFile: ")
-                stringBuffer:append(self:getObjectFile())
-                self.logUtil:putF(tostring(stringBuffer), self, self.tagStrings.DO_START_TAG)
-            end
-            self:setHelper()
-            self.pageContext:getOut():print(self:view())
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().JSPTAG) then
-                self.logUtil:putF("Tag End", self, self.tagStrings.DO_START_TAG)
-            end
-            return self.SKIP_BODY
-        end)
-        if not try_ok then
-            local e = try_error
-            AbResponseHandler.sendJspTagLicensingRedirect(self.pageContext, e)
-            return self.SKIP_BODY
-        end
-end
-
-return TransformTag
 

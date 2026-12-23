@@ -1,49 +1,46 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.input.automation.configuration
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.input.automation.configuration
 
-local InputAutomationModuleFactoryInterface = require("org.allbinary.input.automation.module.InputAutomationModuleFactoryInterface")
-local InputAutomationModuleConfiguration = require("org.allbinary.input.automation.module.configuration.InputAutomationModuleConfiguration")
+(require racket/class racket/lazy-require
+  "../../../../../allbinary_java.rkt")
+(lazy-require ["../../../../../org/allbinary/input/automation/module/configuration/InputAutomationModuleConfiguration.rkt" (InputAutomationModuleConfiguration.jnew_1)])
+(lazy-require ["./InputAutomationConfigurationModuleChangeEvent.rkt" (InputAutomationConfigurationModuleChangeEvent.jnew_1)])
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define InputAutomationConfigurationUtil%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.input.automation.configuration.InputAutomationConfigurationUtil")))
+(define (InputAutomationConfigurationUtil.jclassValue) InputAutomationConfigurationUtil%)
+(JR.registerType "InputAutomationConfigurationUtil" InputAutomationConfigurationUtil%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define (InputAutomationConfigurationUtil.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
+(define (InputAutomationConfigurationUtil.jnew_0)
+  (define this (new InputAutomationConfigurationUtil% [jclass "InputAutomationConfigurationUtil"]))
+  (InputAutomationConfigurationUtil.jinit_0 this)
+  this)
 
-local InputAutomationConfigurationUtil = {}
-InputAutomationConfigurationUtil.__index = InputAutomationConfigurationUtil
-InputAutomationConfigurationUtil.className = "InputAutomationConfigurationUtil"
+(define (InputAutomationConfigurationUtil.jm_getChangeEvent_1 _inputAutomationModuleInterface)
+    (let ([_inputAutomationModuleConfiguration JR.null][_inputAutomationConfigurationModuleChangeEvent JR.null])
+      (let/ec jreturn
+        (set! _inputAutomationModuleConfiguration (InputAutomationModuleConfiguration.jnew_1 _inputAutomationModuleInterface))
+        (set! _inputAutomationConfigurationModuleChangeEvent (InputAutomationConfigurationModuleChangeEvent.jnew_1 _inputAutomationModuleConfiguration))
+        (jreturn _inputAutomationConfigurationModuleChangeEvent))))
 
 
-function InputAutomationConfigurationUtil.new()
-    local self = setmetatable({}, InputAutomationConfigurationUtil)
-    return self
-end
-
-
--- throws Exception
-function InputAutomationConfigurationUtil.getChangeEvent(inputAutomationModuleInterface)
-        local inputAutomationModuleConfiguration = InputAutomationModuleConfiguration.new(inputAutomationModuleInterface)
-        local inputAutomationConfigurationModuleChangeEvent = InputAutomationConfigurationModuleChangeEvent.new(inputAutomationModuleConfiguration)
-        return inputAutomationConfigurationModuleChangeEvent
-end
-
-return InputAutomationConfigurationUtil
 

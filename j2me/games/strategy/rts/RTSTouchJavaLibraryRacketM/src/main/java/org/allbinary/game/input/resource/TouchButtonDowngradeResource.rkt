@@ -22,8 +22,10 @@
 
 (define TouchButtonDowngradeResource%
   (class TouchButtonResource%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.input.resource.TouchButtonDowngradeResource")))
 (define (TouchButtonDowngradeResource.jclassValue) TouchButtonDowngradeResource%)
+(JR.registerType "TouchButtonDowngradeResource" TouchButtonDowngradeResource%)
 
 (JR.registerClass! TouchButtonDowngradeResource% TouchButtonResource% #f)
 

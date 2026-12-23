@@ -27,6 +27,7 @@
 (define RTSLayerTextAnimation%
   (class Animation%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.layer.item.RTSLayerTextAnimation")
     (field [f_image JR.null])
     (field [f_text JR.null])
     (field [f_myFontProcessor JR.null])
@@ -34,17 +35,18 @@
     (define/public (jm_updateMeasurement_1 _graphics)
     (let ([_font JR.null])
       (let/ec jreturn
-        (set! _font (send _graphics jm_getFont_0))
-        (set-field! f_fontHeight this (send _font jm_getHeight_0))
-        (set-field! f_myFontProcessor this (MyFontProcessor.jm_getInstance_0)))))
+        (set! _font (JR.send _graphics jm_getFont_0))
+        (JR.set-field! f_fontHeight this (JR.send _font jm_getHeight_0))
+        (JR.set-field! f_myFontProcessor this (MyFontProcessor.jm_getInstance_0)))))
     (define/override (jm_paintXY_3 _graphics _x _y)
     (let ([_adjustedCostY JR.null])
       (let/ec jreturn
-        (send (get-field f_myFontProcessor this) jm_process_1 _graphics)
+        (JR.send (JR.get-field f_myFontProcessor this) jm_process_1 _graphics)
         (super jm_paintXY_3 _graphics _x _y)
-        (set! _adjustedCostY (JR.i32 (- (send (get-field f_image this) jm_getHeight_0) (get-field f_fontHeight this))))
-        (send _graphics jm_drawString_4 (get-field f_text this) _x (JR.i32 (+ _y _adjustedCostY)) 0))))))
+        (set! _adjustedCostY (JR.i32 (- (JR.send (JR.get-field f_image this) jm_getHeight_0) (JR.get-field f_fontHeight this))))
+        (JR.send _graphics jm_drawString_4 (JR.get-field f_text this) _x (JR.i32 (+ _y _adjustedCostY)) 0))))))
 (define (RTSLayerTextAnimation.jclassValue) RTSLayerTextAnimation%)
+(JR.registerType "RTSLayerTextAnimation" RTSLayerTextAnimation%)
 
 (JR.registerClass! RTSLayerTextAnimation% Animation% #f)
 
@@ -56,8 +58,8 @@
     (set-field! f_fontHeight this 0)
     (let ()
       (let/ec jreturn
-        (set-field! f_text this _text)
-        (set-field! f_image this _image))))
+        (JR.set-field! f_text this _text)
+        (JR.set-field! f_image this _image))))
 (define (RTSLayerTextAnimation.jnew_2 _text _image)
   (JR.clinitChain Animation%)
   (define this (new RTSLayerTextAnimation% [jclass "RTSLayerTextAnimation"]))

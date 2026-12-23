@@ -1,78 +1,69 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.media.image.comparison.motion
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.media.image.comparison.motion
 
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
-local ImageComparisonResult = require("org.allbinary.media.image.comparison.ImageComparisonResult")
+(require racket/class racket/lazy-require
+  "../../../../../../allbinary_java.rkt")
+(lazy-require ["../../../../../../org/allbinary/util/BasicArrayListD.rkt" (BasicArrayListD.jnew_0)])
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define MotionRectangles%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.image.comparison.motion.MotionRectangles")
+    (field [f_name JR.null])
+    (field [f_rectangleVector JR.null])
+    (field [f_imageComparisonResult JR.null])
+    (field [f_MAX_PIXEL_DISTANCE_THRESHOLD 0])
+    (define/public (jm_getVector_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_rectangleVector this)))))
+    (define/public (jm_setVector_1 _rectangleVector)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_rectangleVector this _rectangleVector))))
+    (define/public (jm_getName_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_name this)))))
+    (define/public (jm_getImageComparisonResult_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_imageComparisonResult this)))))
+    (define/public (jm_setImageComparisonResult_1 _imageComparisonResult)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_imageComparisonResult this _imageComparisonResult))))))
+(define (MotionRectangles.jclassValue) MotionRectangles%)
+(JR.registerType "MotionRectangles" MotionRectangles%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local MotionRectangles = {}
-MotionRectangles.__index = MotionRectangles
-MotionRectangles.className = "MotionRectangles"
-
-function MotionRectangles:_init_fields()
-    self.name = nil
-    self.rectangleVector = nil
-    self.imageComparisonResult = nil
-    self.MAX_PIXEL_DISTANCE_THRESHOLD = 2
-end
-
-
-function MotionRectangles.new(name, imageComparisonResult)
-    local self = setmetatable({}, MotionRectangles)
-    self:_init_fields()
-        self.name = name
-        self:setImageComparisonResult(imageComparisonResult)
-        self:setVector(BasicArrayListD.new())
-    return self
-end
-
-
-function MotionRectangles:getVector()
-        return self.rectangleVector
-end
-
-
-function MotionRectangles:setVector(rectangleVector)
-        self.rectangleVector = rectangleVector
-end
-
-
-function MotionRectangles:getName()
-        return self.name
-end
-
-
-function MotionRectangles:getImageComparisonResult()
-        return self.imageComparisonResult
-end
+(define (MotionRectangles.jinit_2 this _name _imageComparisonResult)
+    
+    
+    
+    (set-field! f_MAX_PIXEL_DISTANCE_THRESHOLD this 2)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_name this _name)
+        (JR.send this jm_setImageComparisonResult_1 _imageComparisonResult)
+        (JR.send this jm_setVector_1 (BasicArrayListD.jnew_0)))))
+(define (MotionRectangles.jnew_2 _name _imageComparisonResult)
+  (define this (new MotionRectangles% [jclass "MotionRectangles"]))
+  (MotionRectangles.jinit_2 this _name _imageComparisonResult)
+  this)
 
 
-function MotionRectangles:setImageComparisonResult(imageComparisonResult)
-        self.imageComparisonResult = imageComparisonResult
-end
-
-return MotionRectangles
 

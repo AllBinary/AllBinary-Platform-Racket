@@ -22,46 +22,48 @@
 (define GeologicalResource%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.layer.geological.resources.GeologicalResource")
     (field [f_total 0])
     (field [f_initTotal 0])
     (define/public (jm_init_0)
     (let ()
       (let/ec jreturn
-        (send this jm_setTotal_1 (get-field f_initTotal this)))))
+        (JR.send this jm_setTotal_1 (JR.get-field f_initTotal this)))))
     (define/public (jm_add_1 _value)
     (let ([_max JR.null])
       (let/ec jreturn
         (set! _max (Integer.jstatic_MAX_VALUE))
-        (if (> (JR.i32 (+ (send this jm_getTotal_0) _value)) _max)
+        (if (> (JR.i32 (+ (JR.send this jm_getTotal_0) _value)) _max)
             (begin
-            (send this jm_setTotal_1 _max))
+            (JR.send this jm_setTotal_1 _max))
             (begin
-            (send this jm_setTotal_1 (JR.i32 (+ (send this jm_getTotal_0) _value))))))))
+            (JR.send this jm_setTotal_1 (JR.i32 (+ (JR.send this jm_getTotal_0) _value))))))))
     (define/public (jm_remove_1 _value)
     (let ()
       (let/ec jreturn
-        (if (< (JR.i32 (- (send this jm_getTotal_0) _value)) 0)
+        (if (< (JR.i32 (- (JR.send this jm_getTotal_0) _value)) 0)
             (begin
-            (send this jm_setTotal_1 0))
+            (JR.send this jm_setTotal_1 0))
             (begin
-            (send this jm_setTotal_1 (JR.i32 (- (send this jm_getTotal_0) _value))))))))
+            (JR.send this jm_setTotal_1 (JR.i32 (- (JR.send this jm_getTotal_0) _value))))))))
     (define/public (jm_getTotal_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_total this)))))
+        (jreturn (JR.get-field f_total this)))))
     (define/public (jm_setTotal_1 _total)
     (let ()
       (let/ec jreturn
-        (set-field! f_total this _total))))))
+        (JR.set-field! f_total this _total))))))
 (define (GeologicalResource.jclassValue) GeologicalResource%)
+(JR.registerType "GeologicalResource" GeologicalResource%)
 
 (define (GeologicalResource.jinit_1 this _initTotal)
     
     
     (let ()
       (let/ec jreturn
-        (set-field! f_initTotal this _initTotal)
-        (send this jm_init_0))))
+        (JR.set-field! f_initTotal this _initTotal)
+        (JR.send this jm_init_0))))
 (define (GeologicalResource.jnew_1 _initTotal)
   (define this (new GeologicalResource% [jclass "GeologicalResource"]))
   (GeologicalResource.jinit_1 this _initTotal)

@@ -52,7 +52,7 @@
     (let ([_commonStrings JR.null][_smallIntegerSingletonFactory JR.null][_keyValuePersistance JR.null][_list JR.null][_hashtable JR.null][_anyType JR.null][_value JR.null])
       (let/ec jreturn
         (set! _commonStrings (CommonStrings.jm_getInstance_0))
-        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION _commonStrings) this (JR.get-field f_LOAD _commonStrings) _e)))])
             (set! _smallIntegerSingletonFactory (SmallIntegerSingletonFactory.jm_getInstance_0))
             (set! _keyValuePersistance (GameConfigurationPersistanceSingleton.jm_getInstance_0))
@@ -64,7 +64,7 @@
                 (set! _hashtable (JR.send _keyValuePersistance jm_get_1 0))
                 (set! _anyType (JR.send (JR.get-field f_SCALE this) jm_getName_0))
                 (set! _value (JR.send _hashtable jm_get_1 _anyType))
-                (JR.send (JR.get-field f_SCALE this) jm_setValue_1 (JR.send _smallIntegerSingletonFactory jm_getAt_1 (JR.valueCall _value 'jm_intValue_0))))
+                (JR.send (JR.get-field f_SCALE this) jm_setValue_1 (JR.send _smallIntegerSingletonFactory jm_getAt_1 (JR.valueCall (Integer.jm_valueOf_1 _value) 'jm_intValue_0))))
                 (begin
                 (JR.send (JR.get-field f_logUtil this) jm_putF_3 "No Game Configuration To Load" this (JR.get-field f_LOAD _commonStrings))))))))
     (define/public (jm_setGameControlFidelity_1 _gameControlFidelity)

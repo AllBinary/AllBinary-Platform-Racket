@@ -1,100 +1,85 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package views.admin.customizers
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package views.admin.customizers
 
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local ValidationComponentInterface = require("org.allbinary.logic.control.validate.ValidationComponentInterface")
-local TransformInfoInterface = require("org.allbinary.logic.visual.transform.info.TransformInfoInterface")
-local Document = require("org.w3c.dom.Document")
-local Node = require("org.w3c.dom.Node")
-local CustomizersView = require("views.admin.customizers.CustomizersView")
+(require racket/class racket/lazy-require
+  "../../../allbinary_java.rkt"
+  "../../../org/allbinary/logic/control/validate/ValidationComponentInterface.rkt"
+  "../../../java/lang/Boolean.rkt"
+  "./CustomizersView.rkt")
+(lazy-require ["../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.rkt" (LogConfigTypeFactory.jm_getInstance_0)])
+(lazy-require ["../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.rkt" (LogConfigTypes.jstatic_LOGGING)])
+(provide (all-defined-out))
+(provide (all-from-out "./CustomizersView.rkt"))
+(provide (all-from-out "../../../org/allbinary/logic/control/validate/ValidationComponentInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define CustomizersValidationView%
+  (class CustomizersView%
+    (super-new)
+    (define/override (jm_getClass_0) "views.admin.customizers.CustomizersValidationView")
+    (define/public (jm_isValid_0)
+    (let ()
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_VIEWERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 "Failed to validate" this (JR.get-field f_IS_VALID (JR.get-field f_commonStrings this)) _e)))
+            (jreturn #f)))])
+            (if (> (JR.send (JR.get-field f_customizersVector this) jm_size_0) 0)
+                (begin
+                (jreturn #t))
+                (begin
+                (jreturn #f)))))))
+    (define/public (jm_validationInfo_0)
+    (let ()
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_VIEWERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 "Failed to generate validation error info" this "validationInfo()" _e)))
+            (jreturn "Error Getting Validation Info")))])
+            (jreturn "No Customizers")))))
+    (define/public (jm_toValidationInfoDoc_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn JR.null))))
+    (define/public (jm_toValidationInfoNode_1 _document)
+    (let ()
+      (let/ec jreturn
+        (jreturn JR.null))))
+    (define/override (jm_getTransformInfoInterface_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (super jm_getTransformInfoInterface_0)))))))
+(define (CustomizersValidationView.jclassValue) CustomizersValidationView%)
+(JR.registerType "CustomizersValidationView" CustomizersValidationView%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! CustomizersValidationView% CustomizersView% #f)
 
-local CustomizersValidationView = {}
-CustomizersValidationView.__index = CustomizersValidationView
-CustomizersValidationView.className = "CustomizersValidationView"
-setmetatable(CustomizersValidationView, {__index = CustomizersView})
-
-function CustomizersValidationView:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-end
-
-
-function CustomizersValidationView.new(transformInfoInterface)
-    local self = setmetatable(CustomizersView.new(transformInfoInterface), CustomizersValidationView)
-    self:_init_fields()
-        -- super(...) made self above
-    return self
-end
-
-
-function CustomizersValidationView:isValid()
-        local try_ok, try_error = pcall(function()
-            if self.customizersVector:size() > 0 then
-                return true
-            else
-                return false
-            end
-        end)
-        if not try_ok then
-            local e = try_error
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().VIEWERROR) then
-                self.logUtil:put("Failed to validate", self, self.commonStrings.IS_VALID, e)
-            end
-            return false
-        end
-end
-
-
-function CustomizersValidationView:validationInfo()
-        local try_ok, try_error = pcall(function()
-            return "No Customizers"
-        end)
-        if not try_ok then
-            local e = try_error
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().VIEWERROR) then
-                self.logUtil:put("Failed to generate validation error info", self, "validationInfo()", e)
-            end
-            return "Error Getting Validation Info"
-        end
-end
-
-
-function CustomizersValidationView:toValidationInfoDoc()
-        return nil
-end
+(define (CustomizersValidationView.jinit_1 this _transformInfoInterface)
+  (CustomizersView.jinit_1 this _transformInfoInterface)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (let ()
+      (let/ec jreturn
+        (void))))
+(define (CustomizersValidationView.jnew_1 _transformInfoInterface)
+  (JR.clinitChain CustomizersView%)
+  (define this (new CustomizersValidationView% [jclass "CustomizersValidationView"]))
+  (CustomizersValidationView.jinit_1 this _transformInfoInterface)
+  this)
 
 
-function CustomizersValidationView:toValidationInfoNode(document)
-        return nil
-end
-
-
--- throws Exception
-function CustomizersValidationView:getTransformInfoInterface()
-        return CustomizersView.getTransformInfoInterface(self)
-end
-
-return CustomizersValidationView
 

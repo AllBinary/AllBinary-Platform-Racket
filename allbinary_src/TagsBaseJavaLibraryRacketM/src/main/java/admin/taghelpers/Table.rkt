@@ -1,100 +1,69 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2025 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package admin.taghelpers
+#lang racket/base
+;; 
+;; AllBinary Open License Version 1 
+;; Copyright (c) 2025 AllBinary 
+;;  
+;; By agreeing to this license you and any business entity you represent are 
+;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;  
+;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;  
+;; Created By: Travis Berthelot 
+;;   
+;; Generated Code Do Not Modify
+;; package admin.taghelpers
 
-local CommonStrings = require("org.allbinary.string.CommonStrings")
-local TableInterface = require("admin.taghelpers.TableInterface")
+(require racket/class racket/lazy-require
+  "../../allbinary_java.rkt"
+  "./TableInterface.rkt")
+(lazy-require ["../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
+(provide (all-defined-out))
+(provide (all-from-out "./TableInterface.rkt"))
 
--- Java library Throwable. tostring gives the message like Java getMessage.
-local function java_exception(className, message, cause)
-    if cause == nil and type(message) == "table" then
-        cause = message
-        message = tostring(message)
-    end
-    local exception = {className = className, message = message, cause = cause}
-    function exception:getMessage() return self.message end
-    function exception:getCause() return self.cause end
-    function exception:printStackTrace() print(debug.traceback(tostring(self))) end
-    return setmetatable(exception, {__tostring = function(self) if self.message ~= nil then return tostring(self.message) end return self.className end})
-end
+(define Table%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "admin.taghelpers.Table")
+    (field [f_commonStrings JR.null])
+    (define/public (jm_drop_0)
+    (let ()
+      (let/ec jreturn
+        (raise (JR.newException "RuntimeException")))))
+    (define/public (jm_create_0)
+    (let ()
+      (let/ec jreturn
+        (raise (JR.newException "RuntimeException")))))
+    (define/public (jm_restore_0)
+    (let ()
+      (let/ec jreturn
+        (raise (JR.newException "RuntimeException")))))
+    (define/public (jm_backup_0)
+    (let ()
+      (let/ec jreturn
+        (raise (JR.newException "RuntimeException")))))
+    (define/public (jm_insert_0)
+    (let ()
+      (let/ec jreturn
+        (raise (JR.newException "RuntimeException")))))
+    (define/public (jm_delete_0)
+    (let ()
+      (let/ec jreturn
+        (raise (JR.newException "RuntimeException")))))
+    (define/public (jm_update_0)
+    (let ()
+      (let/ec jreturn
+        (raise (JR.newException "RuntimeException")))))))
+(define (Table.jclassValue) Table%)
+(JR.registerType "Table" Table%)
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
-
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local Table = {}
-Table.__index = Table
-Table.className = "Table"
-
-function Table:_init_fields()
-    self.commonStrings = CommonStrings.getInstance()
-end
-
-function Table.new()
-    local self = setmetatable({}, Table)
-    self:_init_fields()
-    return self
-end
-
-
--- throws Exception
-function Table:drop()
-        error(java_exception("RuntimeException"), 0)
-end
-
-
--- throws Exception
-function Table:create()
-        error(java_exception("RuntimeException"), 0)
-end
-
-
--- throws Exception
-function Table:restore()
-        error(java_exception("RuntimeException"), 0)
-end
+(define (Table.jinit_0 this)
+    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+  (void))
+(define (Table.jnew_0)
+  (define this (new Table% [jclass "Table"]))
+  (Table.jinit_0 this)
+  this)
 
 
--- throws Exception
-function Table:backup()
-        error(java_exception("RuntimeException"), 0)
-end
-
-
--- throws Exception
-function Table:insert()
-        error(java_exception("RuntimeException"), 0)
-end
-
-
--- throws Exception
-function Table:delete()
-        error(java_exception("RuntimeException"), 0)
-end
-
-
--- throws Exception
-function Table:update()
-        error(java_exception("RuntimeException"), 0)
-end
-
-return Table
 

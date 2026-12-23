@@ -23,11 +23,13 @@
 (define RTSPlayerRightGameInputProcessor%
   (class RTSPlayerGameInputProcessor%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.input.RTSPlayerRightGameInputProcessor")
     (define/override (jm_processEvent_2 _allbinaryLayerManager _gameKeyEvent)
     (let ()
       (let/ec jreturn
-        (JR.className (get-field f_rtsPlayerGameInput this)))))))
+        (JR.send (JR.get-field f_rtsPlayerGameInput this) jm_right_0))))))
 (define (RTSPlayerRightGameInputProcessor.jclassValue) RTSPlayerRightGameInputProcessor%)
+(JR.registerType "RTSPlayerRightGameInputProcessor" RTSPlayerRightGameInputProcessor%)
 
 (JR.registerClass! RTSPlayerRightGameInputProcessor% RTSPlayerGameInputProcessor% #f)
 

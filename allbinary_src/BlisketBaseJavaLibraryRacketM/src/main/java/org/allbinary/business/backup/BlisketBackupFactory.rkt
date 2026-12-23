@@ -1,223 +1,203 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.business.backup
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.business.backup
 
-local StoreFrontInterface = require("org.allbinary.business.context.modules.storefront.StoreFrontInterface")
-local StoreFrontsEntity = require("org.allbinary.data.tables.context.module.storefronts.StoreFrontsEntity")
-local StoreFrontsEntityFactory = require("org.allbinary.data.tables.context.module.storefronts.StoreFrontsEntityFactory")
-local PATH_GLOBALS = require("org.allbinary.globals.PATH_GLOBALS")
-local URLGLOBALS = require("org.allbinary.globals.URLGLOBALS")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local PreLogUtil = require("org.allbinary.logic.communication.log.PreLogUtil")
-local AbFile = require("org.allbinary.logic.io.file.AbFile")
-local Directory = require("org.allbinary.logic.io.file.directory.Directory")
-local ZipFileUtil = require("org.allbinary.logic.io.file.zip.ZipFileUtil")
-local AbPath = require("org.allbinary.logic.io.path.AbPath")
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local StringUtil = require("org.allbinary.logic.string.StringUtil")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
+(require racket/class racket/lazy-require
+  "../../../../allbinary_java.rkt")
+(lazy-require ["../../../../org/allbinary/data/tables/context/module/storefronts/StoreFrontsEntityFactory.rkt" (StoreFrontsEntityFactory.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/globals/PATH_GLOBALS.rkt" (PATH_GLOBALS.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/globals/URLGLOBALS.rkt" (URLGLOBALS.jm_getWebappPath_0)])
+(lazy-require ["../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/logic/communication/log/PreLogUtil.rkt" (PreLogUtil.jm_put_3)])
+(lazy-require ["../../../../org/allbinary/logic/io/file/AbFile.rkt" (AbFile.jm_createAbFileFromAbPath_1)])
+(lazy-require ["../../../../org/allbinary/logic/io/file/directory/Directory.rkt" (Directory.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/logic/io/file/zip/ZipFileUtil.rkt" (ZipFileUtil.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/logic/io/path/AbPath.rkt" (AbPath.jnew_2)])
+(lazy-require ["../../../../org/allbinary/logic/string/StringMaker.rkt" (StringMaker.jnew_0)])
+(lazy-require ["../../../../org/allbinary/logic/string/StringUtil.rkt" (StringUtil.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/util/BasicArrayListD.rkt" (BasicArrayListD.jnew_0)])
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define BlisketBackupFactory%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.business.backup.BlisketBackupFactory")
+    (field [f_logUtil JR.null])
+    (field [f_stringUtil JR.null])
+    (field [f_commonStrings JR.null])
+    (field [f_directory JR.null])
+    (define/public (jm_getFileBasicArrayList_1 _pathString)
+    (let ([_path JR.null][_file JR.null])
+      (let/ec jreturn
+        (set! _path (AbPath.jnew_2 _pathString (JR.get-field f_EMPTY_STRING (JR.get-field f_stringUtil this))))
+        (set! _file (AbFile.jm_createAbFileFromAbPath_1 _path))
+        (jreturn (JR.send (JR.get-field f_directory this) jm_search_2 _file #t)))))
+    (define/public (jm_backup_0)
+    (let ([_stringBuffer JR.null][_backupPath JR.null][_path JR.null][_fileBasicArrayList JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this "backup()" _e)))])
+            (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.get-field f_START (JR.get-field f_commonStrings this)) this "backup()")
+            (set! _stringBuffer (StringMaker.jnew_0))
+            (JR.send _stringBuffer jm_append_1 (URLGLOBALS.jm_getWebappPath_0))
+            (JR.send _stringBuffer jm_append_1 (JR.get-field f_BACKUP_PATH (PATH_GLOBALS.jm_getInstance_0)))
+            (set! _backupPath (JR.send _stringBuffer jm_toString_0))
+            (set! _path (AbPath.jnew_2 _backupPath (JR.get-field f_EMPTY_STRING (JR.get-field f_stringUtil this))))
+            (set! _fileBasicArrayList (JR.send this jm_getFileBasicArrayList_1 _backupPath))
+            (JR.send this jm_backup_2 _fileBasicArrayList (JR.concat (JR.send _path jm_toFileSystemString_0) "backup.zip"))))))
+    (define/public (jm_backupViews_0)
+    (let ([_stringBuffer JR.null][_backupPath JR.null][_path JR.null][_fileBasicArrayList JR.null][_storeFrontsEntity JR.null][_storeFrontNamesBasicArrayList JR.null][_size JR.null][_nextStore JR.null][_viewsPath JR.null][_index JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this "backupViews()" _e)))])
+            (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.get-field f_START (JR.get-field f_commonStrings this)) this "backupViews()")
+            (set! _stringBuffer (StringMaker.jnew_0))
+            (JR.send _stringBuffer jm_append_1 (URLGLOBALS.jm_getWebappPath_0))
+            (JR.send _stringBuffer jm_append_1 (JR.get-field f_BACKUP_PATH (PATH_GLOBALS.jm_getInstance_0)))
+            (set! _backupPath (JR.send _stringBuffer jm_toString_0))
+            (set! _path (AbPath.jnew_2 _backupPath (JR.get-field f_EMPTY_STRING (JR.get-field f_stringUtil this))))
+            (set! _fileBasicArrayList (BasicArrayListD.jnew_0))
+            (set! _storeFrontsEntity (JR.send (StoreFrontsEntityFactory.jm_getInstance_0) jm_getStoreFrontsEntityInstance_0))
+            (set! _storeFrontNamesBasicArrayList (JR.send _storeFrontsEntity jm_getStoreFrontNames_0))
+            (set! _size (JR.send _storeFrontNamesBasicArrayList jm_size_0))
+            (set! _nextStore JR.null)
+            (set! _viewsPath JR.null)
+            (begin
+                (set! _index 0)
+                (let/ec jbreak (let jloop () (when (< _index _size)
+                    (let/ec jcontinue
+                (set! _nextStore (JR.send _storeFrontNamesBasicArrayList jm_get_1 _index))
+                (JR.send _stringBuffer jm_delete_2 0 (JR.valueCall _stringBuffer 'jm_length_0))
+                (JR.send _stringBuffer jm_append_1 (URLGLOBALS.jm_getWebappPath_0))
+                (JR.send _stringBuffer jm_append_1 (JR.get-field f_VIEWS_PATH (PATH_GLOBALS.jm_getInstance_0)))
+                (JR.send _stringBuffer jm_append_1 _nextStore)
+                (set! _viewsPath (JR.send _stringBuffer jm_toString_0))
+                (JR.send _stringBuffer jm_delete_2 0 (JR.valueCall _stringBuffer 'jm_length_0))
+                (JR.send _stringBuffer jm_append_1 "Backup Store Views: ")
+                (JR.send _stringBuffer jm_append_1 _nextStore)
+                (JR.send _stringBuffer jm_append_1 " from: ")
+                (JR.send _stringBuffer jm_append_1 _viewsPath)
+                (PreLogUtil.jm_put_3 (JR.send _stringBuffer jm_toString_0) this "backupViews()")
+                (JR.send _fileBasicArrayList jm_addAllList_1 (JR.send this jm_getFileBasicArrayList_1 _viewsPath)))
+                    (set! _index (JR.i32 (+ _index 1))) (jloop)))))
+            (JR.send this jm_backup_2 _fileBasicArrayList (JR.concat (JR.send _path jm_toFileSystemString_0) "backupViews.zip"))))))
+    (define/public (jm_backupResources_0)
+    (let ([_stringBuffer JR.null][_backupPath JR.null][_path JR.null][_fileBasicArrayList JR.null][_storeFrontsEntity JR.null][_storeFrontNamesBasicArrayList JR.null][_size JR.null][_nextStore JR.null][_storeFrontInterface JR.null][_resourcesPath JR.null][_index JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this "backupResources()" _e)))])
+            (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.get-field f_START (JR.get-field f_commonStrings this)) this "backupResources()")
+            (set! _stringBuffer (StringMaker.jnew_0))
+            (JR.send _stringBuffer jm_append_1 (URLGLOBALS.jm_getWebappPath_0))
+            (JR.send _stringBuffer jm_append_1 (JR.get-field f_BACKUP_PATH (PATH_GLOBALS.jm_getInstance_0)))
+            (set! _backupPath (JR.send _stringBuffer jm_toString_0))
+            (set! _path (AbPath.jnew_2 _backupPath (JR.get-field f_EMPTY_STRING (JR.get-field f_stringUtil this))))
+            (set! _fileBasicArrayList (BasicArrayListD.jnew_0))
+            (set! _storeFrontsEntity (JR.send (StoreFrontsEntityFactory.jm_getInstance_0) jm_getStoreFrontsEntityInstance_0))
+            (set! _storeFrontNamesBasicArrayList (JR.send _storeFrontsEntity jm_getStoreFrontNames_0))
+            (set! _size (JR.send _storeFrontNamesBasicArrayList jm_size_0))
+            (set! _nextStore JR.null)
+            (set! _storeFrontInterface JR.null)
+            (set! _resourcesPath JR.null)
+            (begin
+                (set! _index 0)
+                (let/ec jbreak (let jloop () (when (< _index _size)
+                    (let/ec jcontinue
+                (set! _nextStore (JR.send _storeFrontNamesBasicArrayList jm_get_1 _index))
+                (set! _storeFrontInterface (JR.send _storeFrontsEntity jm_getStoreFrontInterface_1 _nextStore))
+                (JR.send _stringBuffer jm_delete_2 0 (JR.valueCall _stringBuffer 'jm_length_0))
+                (JR.send _stringBuffer jm_append_1 (URLGLOBALS.jm_getWebappPath_0))
+                (JR.send _stringBuffer jm_append_1 (JR.send _storeFrontInterface jm_getCurrentHostNamePath_0))
+                (JR.send _stringBuffer jm_append_1 (JR.send _storeFrontInterface jm_getCategoryPath_0))
+                (set! _resourcesPath (JR.send _stringBuffer jm_toString_0))
+                (JR.send _stringBuffer jm_delete_2 0 (JR.valueCall _stringBuffer 'jm_length_0))
+                (JR.send _stringBuffer jm_append_1 "Backup Store Resrouces: ")
+                (JR.send _stringBuffer jm_append_1 _nextStore)
+                (JR.send _stringBuffer jm_append_1 " from: ")
+                (JR.send _stringBuffer jm_append_1 _resourcesPath)
+                (PreLogUtil.jm_put_3 (JR.send _stringBuffer jm_toString_0) this "backupResources()")
+                (JR.send _fileBasicArrayList jm_addAllList_1 (JR.send this jm_getFileBasicArrayList_1 _resourcesPath)))
+                    (set! _index (JR.i32 (+ _index 1))) (jloop)))))
+            (JR.send this jm_backup_2 _fileBasicArrayList (JR.concat (JR.send _path jm_toFileSystemString_0) "backupResources.zip"))))))
+    (define/public (jm_backupJsps_0)
+    (let ([_stringBuffer JR.null][_backupPath JR.null][_path JR.null][_fileBasicArrayList JR.null][_storeFrontsEntity JR.null][_storeFrontNamesBasicArrayList JR.null][_size JR.null][_nextStore JR.null][_index JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this "backupJsps()" _e)))])
+            (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.get-field f_START (JR.get-field f_commonStrings this)) this "backupJsps()")
+            (set! _stringBuffer (StringMaker.jnew_0))
+            (JR.send _stringBuffer jm_append_1 (URLGLOBALS.jm_getWebappPath_0))
+            (JR.send _stringBuffer jm_append_1 (JR.get-field f_BACKUP_PATH (PATH_GLOBALS.jm_getInstance_0)))
+            (set! _backupPath (JR.send _stringBuffer jm_toString_0))
+            (set! _path (AbPath.jnew_2 _backupPath (JR.get-field f_EMPTY_STRING (JR.get-field f_stringUtil this))))
+            (set! _fileBasicArrayList (BasicArrayListD.jnew_0))
+            (set! _storeFrontsEntity (JR.send (StoreFrontsEntityFactory.jm_getInstance_0) jm_getStoreFrontsEntityInstance_0))
+            (set! _storeFrontNamesBasicArrayList (JR.send _storeFrontsEntity jm_getStoreFrontNames_0))
+            (set! _size (JR.send _storeFrontNamesBasicArrayList jm_size_0))
+            (set! _nextStore JR.null)
+            (begin
+                (set! _index 0)
+                (let/ec jbreak (let jloop () (when (< _index _size)
+                    (let/ec jcontinue
+                (set! _nextStore (JR.send _storeFrontNamesBasicArrayList jm_get_1 _index))
+                (PreLogUtil.jm_put_3 (JR.concat "Backup Store Jsps: " _nextStore) this "backupJsps()")
+                (JR.send _stringBuffer jm_delete_2 0 (JR.valueCall _stringBuffer 'jm_length_0))
+                (JR.send _stringBuffer jm_append_1 (URLGLOBALS.jm_getWebappPath_0))
+                (JR.send _stringBuffer jm_append_1 _nextStore)
+                (JR.send _fileBasicArrayList jm_addAllList_1 (JR.send this jm_getFileBasicArrayList_1 (JR.send _stringBuffer jm_toString_0))))
+                    (set! _index (JR.i32 (+ _index 1))) (jloop)))))
+            (JR.send this jm_backup_2 _fileBasicArrayList (JR.concat (JR.send _path jm_toFileSystemString_0) "backupJsps.zip"))))))
+    (define/public (jm_backup_2 _fileBasicArrayList _zipFile)
+    (let ([_stringBuffer JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this "backup()" _e)))])
+            (set! _stringBuffer (StringMaker.jnew_0))
+            (JR.send _stringBuffer jm_delete_2 0 (JR.valueCall _stringBuffer 'jm_length_0))
+            (JR.send _stringBuffer jm_append_1 "ZipFile: ")
+            (JR.send _stringBuffer jm_append_1 _zipFile)
+            (JR.send _stringBuffer jm_append_1 " BasicArrayList: ")
+            (JR.send _stringBuffer jm_appendint_1 (JR.send _fileBasicArrayList jm_size_0))
+            (PreLogUtil.jm_put_3 (JR.concat "Creating Backup Zip File: " (JR.send _stringBuffer jm_toString_0)) this "backup()")
+            (JR.send (ZipFileUtil.jm_getInstance_0) jm_create_2 _zipFile _fileBasicArrayList)
+            (JR.send (JR.get-field f_logUtil this) jm_putF_3 "Created Backup Zip File" this "backup()")))))))
+(define (BlisketBackupFactory.jclassValue) BlisketBackupFactory%)
+(JR.registerType "BlisketBackupFactory" BlisketBackupFactory%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define BlisketBackupFactory.jcell_instance 'jnone)
+(define (BlisketBackupFactory.jstatic_instance)
+  (when (eq? BlisketBackupFactory.jcell_instance 'jnone) (set! BlisketBackupFactory.jcell_instance (BlisketBackupFactory.jnew_0)))
+  BlisketBackupFactory.jcell_instance)
+(define (BlisketBackupFactory.jsetstatic_instance value) (set! BlisketBackupFactory.jcell_instance value))
 
-local BlisketBackupFactory = {}
-BlisketBackupFactory.__index = BlisketBackupFactory
-BlisketBackupFactory.className = "BlisketBackupFactory"
+(define (BlisketBackupFactory.jinit_0 this)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_stringUtil this (StringUtil.jm_getInstance_0))
+    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    (set-field! f_directory this (Directory.jm_getInstance_0))
+  (void))
+(define (BlisketBackupFactory.jnew_0)
+  (define this (new BlisketBackupFactory% [jclass "BlisketBackupFactory"]))
+  (BlisketBackupFactory.jinit_0 this)
+  this)
 
-function BlisketBackupFactory:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.stringUtil = StringUtil.getInstance()
-    self.commonStrings = CommonStrings.getInstance()
-    self.directory = Directory.getInstance()
-end
-
-function BlisketBackupFactory.new()
-    local self = setmetatable({}, BlisketBackupFactory)
-    self:_init_fields()
-    return self
-end
-
-
-function BlisketBackupFactory.getInstance()
-        return BlisketBackupFactory.instance
-end
+(define (BlisketBackupFactory.jm_getInstance_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (BlisketBackupFactory.jstatic_instance)))))
 
 
--- throws Exception
-function BlisketBackupFactory:getFileBasicArrayList(pathString)
-        local path = AbPath.new(pathString, self.stringUtil.EMPTY_STRING)
-        local file = AbFile.createAbFileFromAbPath(path)
-        return self.directory:search(file, true)
-end
-
-
-function BlisketBackupFactory:backup()
-        local try_ok, try_error = pcall(function()
-            self.logUtil:putF(self.commonStrings.START, self, "backup()")
-            local stringBuffer = StringMaker.new()
-            stringBuffer:append(self.URLGLOBALS:getWebappPath())
-            stringBuffer:append(self.PATH_GLOBALS:getInstance().BACKUP_PATH)
-            local backupPath = tostring(stringBuffer)
-            local path = AbPath.new(backupPath, self.stringUtil.EMPTY_STRING)
-            local fileBasicArrayList = self:getFileBasicArrayList(backupPath)
-            self:backup(fileBasicArrayList, tostring(path:toFileSystemString()) .. "backup.zip")
-        end)
-        if not try_ok then
-            local e = try_error
-            self.logUtil:put(self.commonStrings.EXCEPTION, self, "backup()", e)
-        end
-end
-
-
-function BlisketBackupFactory:backupViews()
-        local try_ok, try_error = pcall(function()
-            self.logUtil:putF(self.commonStrings.START, self, "backupViews()")
-            local stringBuffer = StringMaker.new()
-            stringBuffer:append(self.URLGLOBALS:getWebappPath())
-            stringBuffer:append(self.PATH_GLOBALS:getInstance().BACKUP_PATH)
-            local backupPath = tostring(stringBuffer)
-            local path = AbPath.new(backupPath, self.stringUtil.EMPTY_STRING)
-            local fileBasicArrayList = BasicArrayListD.new()
-            local storeFrontsEntity = StoreFrontsEntityFactory.getInstance():getStoreFrontsEntityInstance()
-            local storeFrontNamesBasicArrayList = storeFrontsEntity:getStoreFrontNames()
-            local size = storeFrontNamesBasicArrayList:size()
-            local nextStore = nil
-            local viewsPath = nil
-            for index = 0, size - 1 do
-                nextStore = storeFrontNamesBasicArrayList:get(index)
-                stringBuffer:delete(0, stringBuffer:length())
-                stringBuffer:append(self.URLGLOBALS:getWebappPath())
-                stringBuffer:append(self.PATH_GLOBALS:getInstance().VIEWS_PATH)
-                stringBuffer:append(nextStore)
-                viewsPath = tostring(stringBuffer)
-                stringBuffer:delete(0, stringBuffer:length())
-                stringBuffer:append("Backup Store Views: ")
-                stringBuffer:append(nextStore)
-                stringBuffer:append(" from: ")
-                stringBuffer:append(viewsPath)
-                PreLogUtil.put(tostring(stringBuffer), self, "backupViews()")
-                fileBasicArrayList:addAllList(self:getFileBasicArrayList(viewsPath))
-            end
-            self:backup(fileBasicArrayList, tostring(path:toFileSystemString()) .. "backupViews.zip")
-        end)
-        if not try_ok then
-            local e = try_error
-            self.logUtil:put(self.commonStrings.EXCEPTION, self, "backupViews()", e)
-        end
-end
-
-
-function BlisketBackupFactory:backupResources()
-        local try_ok, try_error = pcall(function()
-            self.logUtil:putF(self.commonStrings.START, self, "backupResources()")
-            local stringBuffer = StringMaker.new()
-            stringBuffer:append(self.URLGLOBALS:getWebappPath())
-            stringBuffer:append(self.PATH_GLOBALS:getInstance().BACKUP_PATH)
-            local backupPath = tostring(stringBuffer)
-            local path = AbPath.new(backupPath, self.stringUtil.EMPTY_STRING)
-            local fileBasicArrayList = BasicArrayListD.new()
-            local storeFrontsEntity = StoreFrontsEntityFactory.getInstance():getStoreFrontsEntityInstance()
-            local storeFrontNamesBasicArrayList = storeFrontsEntity:getStoreFrontNames()
-            local size = storeFrontNamesBasicArrayList:size()
-            local nextStore = nil
-            local storeFrontInterface = nil
-            local resourcesPath = nil
-            for index = 0, size - 1 do
-                nextStore = storeFrontNamesBasicArrayList:get(index)
-                storeFrontInterface = storeFrontsEntity:getStoreFrontInterface(nextStore)
-                stringBuffer:delete(0, stringBuffer:length())
-                stringBuffer:append(self.URLGLOBALS:getWebappPath())
-                stringBuffer:append(storeFrontInterface:getCurrentHostNamePath())
-                stringBuffer:append(storeFrontInterface:getCategoryPath())
-                resourcesPath = tostring(stringBuffer)
-                stringBuffer:delete(0, stringBuffer:length())
-                stringBuffer:append("Backup Store Resrouces: ")
-                stringBuffer:append(nextStore)
-                stringBuffer:append(" from: ")
-                stringBuffer:append(resourcesPath)
-                PreLogUtil.put(tostring(stringBuffer), self, "backupResources()")
-                fileBasicArrayList:addAllList(self:getFileBasicArrayList(resourcesPath))
-            end
-            self:backup(fileBasicArrayList, tostring(path:toFileSystemString()) .. "backupResources.zip")
-        end)
-        if not try_ok then
-            local e = try_error
-            self.logUtil:put(self.commonStrings.EXCEPTION, self, "backupResources()", e)
-        end
-end
-
-
-function BlisketBackupFactory:backupJsps()
-        local try_ok, try_error = pcall(function()
-            self.logUtil:putF(self.commonStrings.START, self, "backupJsps()")
-            local stringBuffer = StringMaker.new()
-            stringBuffer:append(self.URLGLOBALS:getWebappPath())
-            stringBuffer:append(self.PATH_GLOBALS:getInstance().BACKUP_PATH)
-            local backupPath = tostring(stringBuffer)
-            local path = AbPath.new(backupPath, self.stringUtil.EMPTY_STRING)
-            local fileBasicArrayList = BasicArrayListD.new()
-            local storeFrontsEntity = StoreFrontsEntityFactory.getInstance():getStoreFrontsEntityInstance()
-            local storeFrontNamesBasicArrayList = storeFrontsEntity:getStoreFrontNames()
-            local size = storeFrontNamesBasicArrayList:size()
-            local nextStore = nil
-            for index = 0, size - 1 do
-                nextStore = storeFrontNamesBasicArrayList:get(index)
-                PreLogUtil.put("Backup Store Jsps: " .. nextStore, self, "backupJsps()")
-                stringBuffer:delete(0, stringBuffer:length())
-                stringBuffer:append(self.URLGLOBALS:getWebappPath())
-                stringBuffer:append(nextStore)
-                fileBasicArrayList:addAllList(self:getFileBasicArrayList(tostring(stringBuffer)))
-            end
-            self:backup(fileBasicArrayList, tostring(path:toFileSystemString()) .. "backupJsps.zip")
-        end)
-        if not try_ok then
-            local e = try_error
-            self.logUtil:put(self.commonStrings.EXCEPTION, self, "backupJsps()", e)
-        end
-end
-
-
--- Java overloaded method: Lua keeps the last definition
-function BlisketBackupFactory:backup(fileBasicArrayList, zipFile)
-        local try_ok, try_error = pcall(function()
-            local stringBuffer = StringMaker.new()
-            stringBuffer:delete(0, stringBuffer:length())
-            stringBuffer:append("ZipFile: ")
-            stringBuffer:append(zipFile)
-            stringBuffer:append(" BasicArrayList: ")
-            stringBuffer:appendint(fileBasicArrayList:size())
-            PreLogUtil.put("Creating Backup Zip File: " .. tostring(stringBuffer), self, "backup()")
-            ZipFileUtil.getInstance():create(zipFile, fileBasicArrayList)
-            self.logUtil:putF("Created Backup Zip File", self, "backup()")
-        end)
-        if not try_ok then
-            local e = try_error
-            self.logUtil:put(self.commonStrings.EXCEPTION, self, "backup()", e)
-        end
-end
-
-BlisketBackupFactory.instance = BlisketBackupFactory.new()
-
-return BlisketBackupFactory
 

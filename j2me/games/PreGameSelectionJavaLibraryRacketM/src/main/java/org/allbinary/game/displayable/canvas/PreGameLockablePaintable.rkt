@@ -26,19 +26,21 @@
 (define PreGameLockablePaintable%
   (class LockablePaintable%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.displayable.canvas.PreGameLockablePaintable")
     (field [f_halfWidth 0])
     (field [f_paintableForm JR.null])
     (define/override (jm_paint_4 _graphics _currentIndex _x _y)
     (let ()
       (let/ec jreturn
-        (when (and (send (LockedUtil.jm_getInstance_0) jm_isLocked_0) (>= (send (send this jm_getPaintableForm_0) jm_getSelectedIndex_0) (send this jm_getLockedIndex_0)))
+        (when (and (JR.send (LockedUtil.jm_getInstance_0) jm_isLocked_0) (>= (JR.send (JR.send this jm_getPaintableForm_0) jm_getSelectedIndex_0) (JR.send this jm_getLockedIndex_0)))
             (begin
-            (JR.className (send this jm_getAnimation_0)))))))
+            (JR.send (JR.send this jm_getAnimation_0) jm_paintXY_3 _graphics (JR.i32 (- (JR.send (JR.send this jm_getPaintableForm_0) jm_getDx_0) (JR.get-field f_halfWidth this))) (JR.i32 (+ (JR.send (JR.send this jm_getPaintableForm_0) jm_getDy_0) 34))))))))
     (define/public (jm_getPaintableForm_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_paintableForm this)))))))
+        (jreturn (JR.get-field f_paintableForm this)))))))
 (define (PreGameLockablePaintable.jclassValue) PreGameLockablePaintable%)
+(JR.registerType "PreGameLockablePaintable" PreGameLockablePaintable%)
 
 (JR.registerClass! PreGameLockablePaintable% LockablePaintable% #f)
 
@@ -49,8 +51,8 @@
     (let ()
       (let/ec jreturn
         (void)
-        (set-field! f_paintableForm this _paintableForm)
-        (set-field! f_halfWidth this (JR.idiv (JR.className (send (GameFeatureImageCacheFactory.jm_getInstance_0) jm_getWithKey_1 (get-field f_LOCKED_DEMO_GAME_FEATURE_RESOURCE (LockedResources.jm_getInstance_0)))) 2)))))
+        (JR.set-field! f_paintableForm this _paintableForm)
+        (JR.set-field! f_halfWidth this (JR.idiv (JR.send (JR.send (GameFeatureImageCacheFactory.jm_getInstance_0) jm_getWithKey_1 (JR.get-field f_LOCKED_DEMO_GAME_FEATURE_RESOURCE (LockedResources.jm_getInstance_0))) jm_getWidth_0) 2)))))
 (define (PreGameLockablePaintable.jnew_2 _paintableForm _lockedIndex)
   (JR.clinitChain LockablePaintable%)
   (define this (new PreGameLockablePaintable% [jclass "PreGameLockablePaintable"]))

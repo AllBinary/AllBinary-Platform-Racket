@@ -113,7 +113,7 @@
             (when (not (= (vector-ref _newByteArray _index) (vector-ref _oldByteArray _index)))
                 (begin
                 (jreturn #f)))
-            (vector-set! _stats 1 (JR.i32 (+ (vector-ref _stats 1) 1))))
+            (JR.update! (vector-ref _stats 1) jold (JR.i32 (+ jold 1))))
                 (set! _index (JR.i32 (+ _index 1))) (jloop)))))
         (jreturn #t))))))
 (define (ByteUtil.jclassValue) ByteUtil%)

@@ -1,61 +1,57 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.android.input
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.android.input
 
-local VirtualKeyboardEvent = require("org.allbinary.input.event.VirtualKeyboardEvent")
-local ForcedLogUtil = require("org.allbinary.logic.communication.log.ForcedLogUtil")
-local AllBinaryEventObject = require("org.allbinary.logic.util.event.AllBinaryEventObject")
-local EventStrings = require("org.allbinary.logic.util.event.EventStrings")
+(require racket/class racket/lazy-require
+  "../../../../allbinary_java.rkt")
+(lazy-require ["../../../../org/allbinary/logic/communication/log/ForcedLogUtil.rkt" (ForcedLogUtil.jm_log_2)])
+(lazy-require ["../../../../org/allbinary/logic/util/event/EventStrings.rkt" (EventStrings.jm_getInstance_0)])
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define VirtualKeyboard%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.android.input.VirtualKeyboard")
+    (define/public (jm_onEvent_1 _eventObject)
+    (let ()
+      (let/ec jreturn
+        (ForcedLogUtil.jm_log_2 (JR.get-field f_PERFORMANCE_MESSAGE (EventStrings.jm_getInstance_0)) this))))
+    (define/public (jm_onVirtualKeyboardEvent_1 _virtualKeyboardEvent)
+    (let ()
+      (let/ec jreturn (void))))
+    (define/public (jm_forceHide_0)
+    (let ()
+      (let/ec jreturn (void))))
+    (define/public (jm_hide_0)
+    (let ()
+      (let/ec jreturn (void))))))
+(define (VirtualKeyboard.jclassValue) VirtualKeyboard%)
+(JR.registerType "VirtualKeyboard" VirtualKeyboard%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define VirtualKeyboard.jcell_NULL_VIRTUAL_KEYBOARD 'jnone)
+(define (VirtualKeyboard.jstatic_NULL_VIRTUAL_KEYBOARD)
+  (when (eq? VirtualKeyboard.jcell_NULL_VIRTUAL_KEYBOARD 'jnone) (set! VirtualKeyboard.jcell_NULL_VIRTUAL_KEYBOARD (VirtualKeyboard.jnew_0)))
+  VirtualKeyboard.jcell_NULL_VIRTUAL_KEYBOARD)
+(define (VirtualKeyboard.jsetstatic_NULL_VIRTUAL_KEYBOARD value) (set! VirtualKeyboard.jcell_NULL_VIRTUAL_KEYBOARD value))
 
-local VirtualKeyboard = {}
-VirtualKeyboard.__index = VirtualKeyboard
-VirtualKeyboard.className = "VirtualKeyboard"
-
-function VirtualKeyboard.new()
-    local self = setmetatable({}, VirtualKeyboard)
-    return self
-end
-
-
-function VirtualKeyboard:onEvent(eventObject)
-        ForcedLogUtil.log(EventStrings.getInstance().PERFORMANCE_MESSAGE, self)
-end
+(define (VirtualKeyboard.jinit_0 this)
+  (void))
+(define (VirtualKeyboard.jnew_0)
+  (define this (new VirtualKeyboard% [jclass "VirtualKeyboard"]))
+  (VirtualKeyboard.jinit_0 this)
+  this)
 
 
-function VirtualKeyboard:onVirtualKeyboardEvent(virtualKeyboardEvent)
-end
-
-
-function VirtualKeyboard:forceHide()
-end
-
-
-function VirtualKeyboard:hide()
-end
-
-VirtualKeyboard.NULL_VIRTUAL_KEYBOARD = VirtualKeyboard.new()
-
-return VirtualKeyboard
 

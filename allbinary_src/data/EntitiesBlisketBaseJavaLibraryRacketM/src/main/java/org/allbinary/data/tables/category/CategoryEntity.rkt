@@ -1,149 +1,133 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.data.tables.category
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.data.tables.category
 
--- local HashMap = require("java.util.HashMap")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
-local Category = require("org.allbinary.business.category.Category")
-local CategoryData = require("org.allbinary.business.category.CategoryData")
-local CategoryFactoryInterface = require("org.allbinary.business.category.CategoryFactoryInterface")
-local InventoryDbInitInfo = require("org.allbinary.business.init.db.InventoryDbInitInfo")
-local StdUtil = require("org.allbinary.logic.StdUtil")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local AbSqlBean = require("org.allbinary.logic.communication.sql.AbSqlBean")
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local CategoryEntityInterface = require("org.allbinary.data.tables.category.CategoryEntityInterface")
+(require racket/class racket/lazy-require
+  "../../../../../allbinary_java.rkt"
+  "../../../../../java/util/HashMap.rkt"
+  "../../../../../org/allbinary/logic/communication/sql/AbSqlBean.rkt"
+  "./CategoryEntityInterface.rkt")
+(lazy-require ["../../../../../org/allbinary/util/BasicArrayListD.rkt" (BasicArrayListD.jnew_0)])
+(lazy-require ["../../../../../org/allbinary/business/category/CategoryData.rkt" (CategoryData.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/business/init/db/InventoryDbInitInfo.rkt" (InventoryDbInitInfo.jnew_0)])
+(lazy-require ["../../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/logic/string/StringMaker.rkt" (StringMaker.jnew_0)])
+(lazy-require ["../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.rkt" (LogConfigTypeFactory.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.rkt" (LogConfigTypes.jstatic_LOGGING)])
+(provide (all-defined-out))
+(provide (all-from-out "../../../../../org/allbinary/logic/communication/sql/AbSqlBean.rkt"))
+(provide (all-from-out "./CategoryEntityInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define CategoryEntity%
+  (class AbSqlBean%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.data.tables.category.CategoryEntity")
+    (inherit/super jm_deleteWhere_2 jm_createTable_1 jm_updateWhere_3)
+    (define/override (jm_insert_1 jp1)
+      (cond
+        [(and (JR.namedInstance? jp1 "Category"))
+         ((lambda (_category)
+    (let ([_categoryVector JR.null][_values JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLLOGGING (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_FAILURE (JR.get-field f_commonStrings this)) this (JR.get-field f_INSERT this) _e)))))])
+            (set! _categoryVector (JR.send _category jm_toVector_0))
+            (set! _values (BasicArrayListD.jnew_0))
+            (JR.send _values jm_add_1 (JR.send _categoryVector jm_get_1 0))
+            (JR.send _values jm_add_1 (JR.send _categoryVector jm_get_1 1))
+            (super jm_insert_1 _values)
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLLOGGING (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.get-field f_SUCCESS (JR.get-field f_commonStrings this)) this (JR.get-field f_INSERT this)))))))) jp1)]
+        [else
+         ((lambda (_values)
+    (let ()
+      (let/ec jreturn
+        (super jm_insert_1 _values)))) jp1)]))
+    (define/public (jm_delete_1 _value)
+    (let ()
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLLOGGING (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_FAILURE (JR.get-field f_commonStrings this)) this (JR.get-field f_delete (JR.get-field f_commonStrings this)) _e)))))])
+            (super jm_deleteWhere_2 (JR.get-field f_NAME (CategoryData.jm_getInstance_0)) _value)
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLLOGGING (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.get-field f_SUCCESS (JR.get-field f_commonStrings this)) this (JR.get-field f_delete (JR.get-field f_commonStrings this)))))))))
+    (define/public (jm_createTableStatement_0)
+    (let ([_stringBuffer JR.null])
+      (let/ec jreturn
+        (set! _stringBuffer (StringMaker.jnew_0))
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_CREATE_TABLE (JR.get-field f_sqlStrings this)))
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_tableName this))
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_START (JR.get-field f_sqlStrings this)))
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_NAME (CategoryData.jm_getInstance_0)))
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_MAX_CHAR_COLUMN_NOT_NULL (JR.get-field f_sqlTypeStrings this)))
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_LEVEL (CategoryData.jm_getInstance_0)))
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_MAX_BIG_INT_UNSIGNED_NOT_NULL (JR.get-field f_sqlTypeStrings this)))
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_PRIMARY_KEY (JR.get-field f_sqlStrings this)))
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_NAME (CategoryData.jm_getInstance_0)))
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_END (JR.get-field f_sqlStrings this)))
+        (jreturn (JR.send _stringBuffer jm_toString_0)))))
+    (define/public (jm_createTable_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (super jm_createTable_1 (JR.send this jm_createTableStatement_0))))))
+    (define/public (jm_update_1 _updatedValues)
+    (let ()
+      (let/ec jreturn
+        (super jm_updateWhere_3 (JR.get-field f_NAME (CategoryData.jm_getInstance_0)) (JR.send _updatedValues jm_get_1 (JR.get-field f_NAME (CategoryData.jm_getInstance_0))) _updatedValues))))
+    (define/override (jm_dropTable_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (super jm_dropTable_0)))))))
+(define (CategoryEntity.jclassValue) CategoryEntity%)
+(JR.registerType "CategoryEntity" CategoryEntity%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! CategoryEntity% AbSqlBean% #f)
 
-local CategoryEntity = {}
-CategoryEntity.__index = CategoryEntity
-CategoryEntity.className = "CategoryEntity"
-setmetatable(CategoryEntity, {__index = AbSqlBean})
+(define (CategoryEntity.jinit_1 this _categoryFactoryInterface)
+  (AbSqlBean.jinit_1 this (InventoryDbInitInfo.jnew_0))
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_tableName this "categories")
+    (let ()
+      (let/ec jreturn
+        (void)
+        (JR.send this jm_setTableName_1 (JR.get-field f_tableName this)))))
+(define (CategoryEntity.jnew_1 _categoryFactoryInterface)
+  (JR.clinitChain AbSqlBean%)
+  (define this (new CategoryEntity% [jclass "CategoryEntity"]))
+  (CategoryEntity.jinit_1 this _categoryFactoryInterface)
+  this)
 
-function CategoryEntity:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.tableName = "categories"
-end
-
-function CategoryEntity.new(...)
-    local count = select("#", ...)
-    if count == 1 then return CategoryEntity._new1(...)
-    elseif count == 0 then return CategoryEntity._new0(...)
-    end
-end
-
-
-function CategoryEntity._new1(categoryFactoryInterface)
-    local self = setmetatable(AbSqlBean.new(InventoryDbInitInfo.new()), CategoryEntity)
-    self:_init_fields()
-        -- super(...) made self above
-        self:setTableName(self.tableName)
-    return self
-end
-
-
-function CategoryEntity._new0()
-    local self = setmetatable(AbSqlBean.new(InventoryDbInitInfo.new()), CategoryEntity)
-    self:_init_fields()
-        -- super(...) made self above
-        self:setTableName(self.tableName)
-    return self
-end
-
-
-function CategoryEntity:insert(category)
-        local try_ok, try_error = pcall(function()
-            local categoryVector = category:toVector()
-            local values = BasicArrayListD.new()
-            values:add(categoryVector:get(0))
-            values:add(categoryVector:get(1))
-            AbSqlBean.insert(self, values)
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLLOGGING) then
-                self.logUtil:putF(self.commonStrings.SUCCESS, self, self.INSERT)
-            end
-        end)
-        if not try_ok then
-            local e = try_error
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLLOGGING) then
-                self.logUtil:put(self.commonStrings.FAILURE, self, self.INSERT, e)
-            end
-        end
-end
-
-
-function CategoryEntity:delete(value)
-        local try_ok, try_error = pcall(function()
-            AbSqlBean.deleteWhere(self, CategoryData.getInstance().NAME, value)
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLLOGGING) then
-                self.logUtil:putF(self.commonStrings.SUCCESS, self, self.commonStrings.delete)
-            end
-        end)
-        if not try_ok then
-            local e = try_error
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLLOGGING) then
-                self.logUtil:put(self.commonStrings.FAILURE, self, self.commonStrings.delete, e)
-            end
-        end
-end
-
-
-function CategoryEntity:createTableStatement()
-        local stringBuffer = StringMaker.new()
-        stringBuffer:append(self.sqlStrings.CREATE_TABLE)
-        stringBuffer:append(self.tableName)
-        stringBuffer:append(self.sqlStrings.START)
-        stringBuffer:append(CategoryData.getInstance().NAME)
-        stringBuffer:append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
-        stringBuffer:append(CategoryData.getInstance().LEVEL)
-        stringBuffer:append(self.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL)
-        stringBuffer:append(self.sqlStrings.PRIMARY_KEY)
-        stringBuffer:append(CategoryData.getInstance().NAME)
-        stringBuffer:append(self.sqlStrings.END)
-        return tostring(stringBuffer)
-end
-
-
-function CategoryEntity:createTable()
-        return AbSqlBean.createTable(self, self:createTableStatement())
-end
-
-
-function CategoryEntity:update(updatedValues)
-        AbSqlBean.updateWhere(self, CategoryData.getInstance().NAME, updatedValues:get(CategoryData.getInstance().NAME), updatedValues)
-end
+(define (CategoryEntity.jinit_0 this)
+  (AbSqlBean.jinit_1 this (InventoryDbInitInfo.jnew_0))
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_tableName this "categories")
+    (let ()
+      (let/ec jreturn
+        (void)
+        (JR.send this jm_setTableName_1 (JR.get-field f_tableName this)))))
+(define (CategoryEntity.jnew_0)
+  (JR.clinitChain AbSqlBean%)
+  (define this (new CategoryEntity% [jclass "CategoryEntity"]))
+  (CategoryEntity.jinit_0 this)
+  this)
 
 
-function CategoryEntity:dropTable()
-        return AbSqlBean.dropTable(self)
-end
-
-
--- Java overloaded method: Lua keeps the last definition
-function CategoryEntity:insert(values)
-        AbSqlBean.insert(self, values)
-end
-
-return CategoryEntity
 

@@ -54,7 +54,7 @@
             (begin
             (jreturn _stringList)))
         (set! _byteArray (JR.get-field f_NULL_BYTE_ARRAY (JR.get-field f_nullUtil this)))
-        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (JR.send (JR.get-field f_streamUtil this) jm_close_1 _inputStream)
             (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this (JR.get-field f_ADD (JR.get-field f_commonStrings this)) _e)))])
             (set! _outputStream2 (ByteArrayOutputStream.jnew_1 _max))

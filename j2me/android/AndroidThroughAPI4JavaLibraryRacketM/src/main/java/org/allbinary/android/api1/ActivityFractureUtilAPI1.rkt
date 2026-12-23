@@ -1,59 +1,64 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.android.api1
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.android.api1
 
-local ActivityFractureUtil = require("org.allbinary.android.ActivityFractureUtil")
-local Activity = require("android.app.Activity")
-local WindowManager = require("android.view.WindowManager")
+(require racket/class racket/lazy-require
+  "../../../../allbinary_java.rkt"
+  "../../../../org/allbinary/android/ActivityFractureUtil.rkt")
+(lazy-require ["../../../../android/view/WindowManager.rkt" (WindowManager.jstatic_LayoutParams)])
+(provide (all-defined-out))
+(provide (all-from-out "../../../../org/allbinary/android/ActivityFractureUtil.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define ActivityFractureUtilAPI1%
+  (class ActivityFractureUtil%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.android.api1.ActivityFractureUtilAPI1")
+    (define/override (jm_process_1 _activity)
+    (let ()
+      (let/ec jreturn (void))))
+    (define/override (jm_setFullScreen_1 _activity)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.send _activity jm_getWindow_0) jm_setFlags_2 (JR.get-field f_FLAG_FULLSCREEN (WindowManager.jstatic_LayoutParams)) (JR.get-field f_FLAG_FULLSCREEN (WindowManager.jstatic_LayoutParams))))))))
+(define (ActivityFractureUtilAPI1.jclassValue) ActivityFractureUtilAPI1%)
+(JR.registerType "ActivityFractureUtilAPI1" ActivityFractureUtilAPI1%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! ActivityFractureUtilAPI1% ActivityFractureUtil% #f)
 
-local ActivityFractureUtilAPI1 = {}
-ActivityFractureUtilAPI1.__index = ActivityFractureUtilAPI1
-ActivityFractureUtilAPI1.className = "ActivityFractureUtilAPI1"
-setmetatable(ActivityFractureUtilAPI1, {__index = ActivityFractureUtil})
+(define ActivityFractureUtilAPI1.jcell_instance 'jnone)
+(define (ActivityFractureUtilAPI1.jstatic_instance)
+  (JR.clinitChain ActivityFractureUtil%)
+  (when (eq? ActivityFractureUtilAPI1.jcell_instance 'jnone) (set! ActivityFractureUtilAPI1.jcell_instance (ActivityFractureUtilAPI1.jnew_0)))
+  ActivityFractureUtilAPI1.jcell_instance)
+(define (ActivityFractureUtilAPI1.jsetstatic_instance value)
+  (JR.clinitChain ActivityFractureUtil%) (set! ActivityFractureUtilAPI1.jcell_instance value))
 
-function ActivityFractureUtilAPI1.new()
-    local self = setmetatable(ActivityFractureUtil.new(), ActivityFractureUtilAPI1)
-    return self
-end
+(define (ActivityFractureUtilAPI1.jinit_0 this)
+  (ActivityFractureUtil.jinit_0 this)
+  (void))
+(define (ActivityFractureUtilAPI1.jnew_0)
+  (JR.clinitChain ActivityFractureUtil%)
+  (define this (new ActivityFractureUtilAPI1% [jclass "ActivityFractureUtilAPI1"]))
+  (ActivityFractureUtilAPI1.jinit_0 this)
+  this)
+
+(define (ActivityFractureUtilAPI1.jm_getInstance_0)
+  (JR.clinitChain ActivityFractureUtil%)
+    (let ()
+      (let/ec jreturn
+        (jreturn (ActivityFractureUtilAPI1.jstatic_instance)))))
 
 
-function ActivityFractureUtilAPI1.getInstance()
-        return ActivityFractureUtilAPI1.instance
-end
-
-
--- throws Exception
-function ActivityFractureUtilAPI1:process(activity)
-end
-
-
-function ActivityFractureUtilAPI1:setFullScreen(activity)
-        activity:getWindow():setFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN, WindowManager.LayoutParams.FLAG_FULLSCREEN)
-end
-
-ActivityFractureUtilAPI1.instance = ActivityFractureUtilAPI1.new()
-
-return ActivityFractureUtilAPI1
 

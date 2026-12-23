@@ -1,56 +1,60 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.logic.communication.http.request
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.communication.http.request
+
+(require racket/class racket/lazy-require
+  "../../../../../../allbinary_java.rkt")
+(provide (all-defined-out))
+
+(define AbeHttpRequestInfoData%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.communication.http.request.AbeHttpRequestInfoData")
+    (field [f_HTTP_USER_AGENT JR.null])
+    (field [f_REMOTE_ADDRESS JR.null])
+    (field [f_REMOTE_HOST JR.null])
+    (field [f_REMOTE_HOST_BY_ADDRESS JR.null])
+    (field [f_REMOTE_PORT JR.null])
+    (field [f_REQUEST_FILE_PATH JR.null])))
+(define (AbeHttpRequestInfoData.jclassValue) AbeHttpRequestInfoData%)
+(JR.registerType "AbeHttpRequestInfoData" AbeHttpRequestInfoData%)
+
+(define AbeHttpRequestInfoData.jcell_instance 'jnone)
+(define (AbeHttpRequestInfoData.jstatic_instance)
+  (when (eq? AbeHttpRequestInfoData.jcell_instance 'jnone) (set! AbeHttpRequestInfoData.jcell_instance (AbeHttpRequestInfoData.jnew_0)))
+  AbeHttpRequestInfoData.jcell_instance)
+(define (AbeHttpRequestInfoData.jsetstatic_instance value) (set! AbeHttpRequestInfoData.jcell_instance value))
+
+(define (AbeHttpRequestInfoData.jinit_0 this)
+    (set-field! f_HTTP_USER_AGENT this "HTTP_USER_AGENT")
+    (set-field! f_REMOTE_ADDRESS this "REMOTE_ADDRESS")
+    (set-field! f_REMOTE_HOST this "REMOTE_HOST")
+    (set-field! f_REMOTE_HOST_BY_ADDRESS this "REMOTE_HOST_BY_ADDRESS")
+    (set-field! f_REMOTE_PORT this "REMOTE_PORT")
+    (set-field! f_REQUEST_FILE_PATH this "REQUEST_FILE_PATH")
+    (let ()
+      (let/ec jreturn (void))))
+(define (AbeHttpRequestInfoData.jnew_0)
+  (define this (new AbeHttpRequestInfoData% [jclass "AbeHttpRequestInfoData"]))
+  (AbeHttpRequestInfoData.jinit_0 this)
+  this)
+
+(define (AbeHttpRequestInfoData.jm_getInstance_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (AbeHttpRequestInfoData.jstatic_instance)))))
 
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
-
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local AbeHttpRequestInfoData = {}
-AbeHttpRequestInfoData.__index = AbeHttpRequestInfoData
-AbeHttpRequestInfoData.className = "AbeHttpRequestInfoData"
-
-function AbeHttpRequestInfoData:_init_fields()
-    self.HTTP_USER_AGENT = "HTTP_USER_AGENT"
-    self.REMOTE_ADDRESS = "REMOTE_ADDRESS"
-    self.REMOTE_HOST = "REMOTE_HOST"
-    self.REMOTE_HOST_BY_ADDRESS = "REMOTE_HOST_BY_ADDRESS"
-    self.REMOTE_PORT = "REMOTE_PORT"
-    self.REQUEST_FILE_PATH = "REQUEST_FILE_PATH"
-end
-
-
-function AbeHttpRequestInfoData.getInstance()
-        return AbeHttpRequestInfoData.instance
-end
-
-
-function AbeHttpRequestInfoData.new()
-    local self = setmetatable({}, AbeHttpRequestInfoData)
-    self:_init_fields()
-    return self
-end
-
-AbeHttpRequestInfoData.instance = AbeHttpRequestInfoData.new()
-
-return AbeHttpRequestInfoData
 

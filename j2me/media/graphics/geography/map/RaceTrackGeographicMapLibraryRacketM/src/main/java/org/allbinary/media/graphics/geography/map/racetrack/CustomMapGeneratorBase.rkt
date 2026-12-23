@@ -22,18 +22,20 @@
 (define CustomMapGeneratorBase%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.graphics.geography.map.racetrack.CustomMapGeneratorBase")
     (define/public (jm_copyMapIntoCustomMap_0)
     (let ()
       (let/ec jreturn (void))))
     (define/public (jm_getCustomMapArray_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_NULL_INT_ARRAY_ARRAY (NullUtil.jm_getInstance_0))))))
+        (jreturn (JR.get-field f_NULL_INT_ARRAY_ARRAY (NullUtil.jm_getInstance_0))))))
     (define/public (jm_getCustomType_3 _column _row _currentType)
     (let ()
       (let/ec jreturn
         (jreturn (JR.i32 (- 1))))))))
 (define (CustomMapGeneratorBase.jclassValue) CustomMapGeneratorBase%)
+(JR.registerType "CustomMapGeneratorBase" CustomMapGeneratorBase%)
 
 (define (CustomMapGeneratorBase.jinit_0 this)
   (void))

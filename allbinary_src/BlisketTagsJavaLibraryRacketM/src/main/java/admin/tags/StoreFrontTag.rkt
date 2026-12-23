@@ -1,120 +1,115 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package admin.tags
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package admin.tags
 
--- local Method = require("java.lang.reflect.Method")
--- local HashMap = require("java.util.HashMap")
--- local JspTagException = require("javax.servlet.jsp.JspTagException")
-local StoreFrontHelperFactory = require("admin.taghelpers.StoreFrontHelperFactory")
-local StoreFrontData = require("org.allbinary.business.context.modules.storefront.StoreFrontData")
-local StdUtil = require("org.allbinary.logic.StdUtil")
-local AbResponseHandler = require("org.allbinary.logic.communication.http.request.AbResponseHandler")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local LicensingException = require("org.allbinary.logic.system.security.licensing.LicensingException")
-local CustomTagSupport = require("tags.CustomTagSupport")
+(require racket/class racket/lazy-require
+  "../../allbinary_java.rkt"
+  "../../java/util/HashMap.rkt"
+  "../../tags/CustomTagSupport.rkt")
+(lazy-require ["../../admin/taghelpers/StoreFrontHelperFactory.rkt" (StoreFrontHelperFactory.jnew_0)])
+(lazy-require ["../../org/allbinary/business/context/modules/storefront/StoreFrontData.rkt" (StoreFrontData.jm_getInstance_0)])
+(lazy-require ["../../org/allbinary/logic/StdUtil.rkt" (StdUtil.jm_getInstance_0)])
+(lazy-require ["../../org/allbinary/logic/communication/http/request/AbResponseHandler.rkt" (AbResponseHandler.jm_sendJspTagLicensingRedirect_2 AbResponseHandler.jm_sendJspTagRedirect_2)])
+(lazy-require ["../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../org/allbinary/globals/GLOBALS2.rkt" (GLOBALS2.jstatic_GETCURRENTLOCATION GLOBALS2.jstatic_GETCURRENTHOMELOCATION)])
+(lazy-require ["../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.rkt" (LogConfigTypeFactory.jm_getInstance_0)])
+(lazy-require ["../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.rkt" (LogConfigTypes.jstatic_LOGGING)])
+(provide (all-defined-out))
+(provide (all-from-out "../../tags/CustomTagSupport.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define StoreFrontTag%
+  (class CustomTagSupport%
+    (super-new)
+    (define/override (jm_getClass_0) "admin.tags.StoreFrontTag")
+    (field [f_logUtil JR.null])
+    (field [f_command JR.null])
+    (field [f_storeName JR.null])
+    (field [f_propertiesHashMap JR.null])
+    (define/public (jm_setCommand_1 _command)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_command this _command))))
+    (define/public (jm_setStoreName_1 _value)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_storeName this _value))))
+    (define/public (jm_getCurrentLocation_0)
+    (let ([_anyType JR.null][_method JR.null][_result JR.null][_error JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "LicensingException")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (raise _e)))][(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (set! _error "Failed to retrieve current location")
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLTAGSERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this "getCurrentLocation()" _e)))
+            (jreturn _error)))])
+            (set! _anyType (JR.send (StoreFrontHelperFactory.jnew_0) jm_getInstance_2 (JR.get-field f_propertiesHashMap this) (JR.get-field f_pageContext this)))
+            (set! _method (JR.send (JR.javaClass _anyType) jm_getMethod_2 "getCurrentLocation" JR.null))
+            (set! _result (JR.send _method jm_invoke_2 _anyType JR.null))
+            (jreturn _result)))))
+    (define/public (jm_getCurrentHomeLocation_0)
+    (let ([_anyType JR.null][_method JR.null][_result JR.null][_error JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "LicensingException")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (raise _e)))][(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (set! _error "Failed to retrieve current home location")
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLTAGSERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this "getCurrentHomeLocation()" _e)))
+            (jreturn _error)))])
+            (set! _anyType (JR.send (StoreFrontHelperFactory.jnew_0) jm_getInstance_2 (JR.get-field f_propertiesHashMap this) (JR.get-field f_pageContext this)))
+            (set! _method (JR.send (JR.javaClass _anyType) jm_getMethod_2 "getCurrentHomeLocation" JR.null))
+            (set! _result (JR.send _method jm_invoke_2 _anyType JR.null))
+            (jreturn _result)))))
+    (define/public (jm_doStartTag_0)
+    (let ()
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "LicensingException")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (AbResponseHandler.jm_sendJspTagLicensingRedirect_2 (JR.get-field f_pageContext this) _e)
+            (jreturn (CustomTagSupport.jstatic_SKIP_BODY))))][(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (AbResponseHandler.jm_sendJspTagRedirect_2 (JR.get-field f_pageContext this) _e)
+            (jreturn (CustomTagSupport.jstatic_SKIP_BODY))))])
+            (when (not (JR.null? (JR.get-field f_command this)))
+                (begin
+                (JR.set-field! f_propertiesHashMap this (JR.send (StdUtil.jm_getInstance_0) jm_createHashMap_0))
+                (JR.send (JR.get-field f_propertiesHashMap this) jm_put_2 (JR.get-field f_NAME (StoreFrontData.jm_getInstance_0)) (JR.get-field f_storeName this))
+                (if (eq? (JR.compareTo (JR.get-field f_command this) (GLOBALS2.jstatic_GETCURRENTLOCATION)) 0)
+                    (begin
+                    (JR.send (JR.send (JR.get-field f_pageContext this) jm_getOut_0) jm_print_1 (JR.send this jm_getCurrentLocation_0)))
+                    (when (eq? (JR.compareTo (JR.get-field f_command this) (GLOBALS2.jstatic_GETCURRENTHOMELOCATION)) 0)
+                    (begin
+                    (JR.send (JR.send (JR.get-field f_pageContext this) jm_getOut_0) jm_print_1 (JR.send this jm_getCurrentHomeLocation_0)))))))
+            (jreturn (CustomTagSupport.jstatic_SKIP_BODY))))))))
+(define (StoreFrontTag.jclassValue) StoreFrontTag%)
+(JR.registerType "StoreFrontTag" StoreFrontTag%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! StoreFrontTag% CustomTagSupport% #f)
 
-local StoreFrontTag = {}
-StoreFrontTag.__index = StoreFrontTag
-StoreFrontTag.className = "StoreFrontTag"
-setmetatable(StoreFrontTag, {__index = CustomTagSupport})
-
-function StoreFrontTag:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.command = nil
-    self.storeName = nil
-    self.propertiesHashMap = nil
-end
-
-
-function StoreFrontTag.new()
-    local self = setmetatable(CustomTagSupport.new(), StoreFrontTag)
-    self:_init_fields()
-    return self
-end
+(define (StoreFrontTag.jinit_0 this)
+  (CustomTagSupport.jinit_0 this)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    
+    
+    
+    (let ()
+      (let/ec jreturn (void))))
+(define (StoreFrontTag.jnew_0)
+  (JR.clinitChain CustomTagSupport%)
+  (define this (new StoreFrontTag% [jclass "StoreFrontTag"]))
+  (StoreFrontTag.jinit_0 this)
+  this)
 
 
-function StoreFrontTag:setCommand(command)
-        self.command = command
-end
-
-
-function StoreFrontTag:setStoreName(value)
-        self.storeName = value
-end
-
-
--- throws LicensingException
-function StoreFrontTag:getCurrentLocation()
-        local try_ok, try_error = pcall(function()
-            local anyType = StoreFrontHelperFactory.new():getInstance(self.propertiesHashMap, self.pageContext)
-            local method = getmetatable(anyType):getMethod("getCurrentLocation", nil)
-            local result = method:invoke(anyType, nil)
-            return result
-        end)
-        if not try_ok then
-            local e = try_error
-            error(e, 0)
-        end
-end
-
-
--- throws LicensingException
-function StoreFrontTag:getCurrentHomeLocation()
-        local try_ok, try_error = pcall(function()
-            local anyType = StoreFrontHelperFactory.new():getInstance(self.propertiesHashMap, self.pageContext)
-            local method = getmetatable(anyType):getMethod("getCurrentHomeLocation", nil)
-            local result = method:invoke(anyType, nil)
-            return result
-        end)
-        if not try_ok then
-            local e = try_error
-            error(e, 0)
-        end
-end
-
-
--- throws JspTagException
-function StoreFrontTag:doStartTag()
-        local try_ok, try_error = pcall(function()
-            if self.command ~= nil then
-                self.propertiesHashMap = StdUtil.getInstance():createHashMap()
-                self.propertiesHashMap:put(StoreFrontData.getInstance().NAME, self.storeName)
-                if ((self.command < org.allbinary.globals.GLOBALS2.GETCURRENTLOCATION and -1) or (self.command > org.allbinary.globals.GLOBALS2.GETCURRENTLOCATION and 1) or 0) == 0 then
-                    self.pageContext:getOut():print(self:getCurrentLocation())
-                elseif ((self.command < org.allbinary.globals.GLOBALS2.GETCURRENTHOMELOCATION and -1) or (self.command > org.allbinary.globals.GLOBALS2.GETCURRENTHOMELOCATION and 1) or 0) == 0 then
-                    self.pageContext:getOut():print(self:getCurrentHomeLocation())
-                end
-            end
-            return self.SKIP_BODY
-        end)
-        if not try_ok then
-            local e = try_error
-            AbResponseHandler.sendJspTagLicensingRedirect(self.pageContext, e)
-            return self.SKIP_BODY
-        end
-end
-
-return StoreFrontTag
 

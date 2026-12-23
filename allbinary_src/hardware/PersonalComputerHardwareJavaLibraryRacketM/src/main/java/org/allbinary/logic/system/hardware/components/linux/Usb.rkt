@@ -1,58 +1,52 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.logic.system.hardware.components.linux
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.system.hardware.components.linux
 
-local HardwareComponentInterface = require("org.allbinary.logic.system.hardware.components.interfaces.HardwareComponentInterface")
-local UsbInterface = require("org.allbinary.logic.system.hardware.components.interfaces.UsbInterface")
+(require racket/class racket/lazy-require
+  "../../../../../../../allbinary_java.rkt"
+  "../../../../../../../org/allbinary/logic/system/hardware/components/interfaces/HardwareComponentInterface.rkt"
+  "../../../../../../../org/allbinary/logic/system/hardware/components/interfaces/UsbInterface.rkt")
+(provide (all-defined-out))
+(provide (all-from-out "../../../../../../../org/allbinary/logic/system/hardware/components/interfaces/HardwareComponentInterface.rkt"))
+(provide (all-from-out "../../../../../../../org/allbinary/logic/system/hardware/components/interfaces/UsbInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define Usb%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.system.hardware.components.linux.Usb")
+    (field [f_data JR.null])
+    (define/public (jm_compareTo_1 _componentInterface)
+    (let ()
+      (let/ec jreturn
+        (jreturn #t))))
+    (define/override (jm_toString_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_data this)))))))
+(define (Usb.jclassValue) Usb%)
+(JR.registerType "Usb" Usb%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local Usb = {}
-Usb.__index = Usb
-Usb.className = "Usb"
-
-function Usb:_init_fields()
-    self.data = nil
-end
-
-
-function Usb.new(data)
-    local self = setmetatable({}, Usb)
-    self:_init_fields()
-        self.data = data
-    return self
-end
-
-
-function Usb:compareTo(componentInterface)
-        return true
-end
+(define (Usb.jinit_1 this _data)
+    
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_data this _data))))
+(define (Usb.jnew_1 _data)
+  (define this (new Usb% [jclass "Usb"]))
+  (Usb.jinit_1 this _data)
+  this)
 
 
-function Usb:toString()
-        return self.data
-end
-Usb.__tostring = function(self) return self:toString() end
-
-return Usb
 

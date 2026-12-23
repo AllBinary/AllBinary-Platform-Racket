@@ -1,69 +1,63 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.business.category.store.theme
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.business.category.store.theme
 
-local ValidationInterface = require("org.allbinary.logic.control.validate.ValidationInterface")
-local Document = require("org.w3c.dom.Document")
-local Node = require("org.w3c.dom.Node")
-local StoreThemeCategoryView = require("org.allbinary.business.category.store.theme.StoreThemeCategoryView")
+(require racket/class racket/lazy-require
+  "../../../../../../allbinary_java.rkt"
+  "../../../../../../org/allbinary/logic/control/validate/ValidationInterface.rkt"
+  "../../../../../../java/lang/Boolean.rkt"
+  "./StoreThemeCategoryView.rkt")
+(provide (all-defined-out))
+(provide (all-from-out "./StoreThemeCategoryView.rkt"))
+(provide (all-from-out "../../../../../../org/allbinary/logic/control/validate/ValidationInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define StoreThemeCategoryValidationView%
+  (class StoreThemeCategoryView%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.business.category.store.theme.StoreThemeCategoryValidationView")
+    (define/public (jm_isValid_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn #t))))
+    (define/public (jm_toValidationInfoDoc_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn JR.null))))
+    (define/public (jm_toValidationInfoNode_1 _document)
+    (let ()
+      (let/ec jreturn
+        (jreturn JR.null))))
+    (define/public (jm_validationInfo_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn "Error"))))))
+(define (StoreThemeCategoryValidationView.jclassValue) StoreThemeCategoryValidationView%)
+(JR.registerType "StoreThemeCategoryValidationView" StoreThemeCategoryValidationView%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! StoreThemeCategoryValidationView% StoreThemeCategoryView% #f)
 
-local StoreThemeCategoryValidationView = {}
-StoreThemeCategoryValidationView.__index = StoreThemeCategoryValidationView
-StoreThemeCategoryValidationView.className = "StoreThemeCategoryValidationView"
-setmetatable(StoreThemeCategoryValidationView, {__index = StoreThemeCategoryView})
-
-
-function StoreThemeCategoryValidationView.new(categoryInterface)
-    local self = setmetatable(StoreThemeCategoryView.new(categoryInterface), StoreThemeCategoryValidationView)
-        -- super(...) made self above
-    return self
-end
-
-
--- throws Exception
-function StoreThemeCategoryValidationView:isValid()
-        return true
-end
-
-
--- throws Exception
-function StoreThemeCategoryValidationView:toValidationInfoDoc()
-        return nil
-end
-
-
--- throws Exception
-function StoreThemeCategoryValidationView:toValidationInfoNode(document)
-        return nil
-end
+(define (StoreThemeCategoryValidationView.jinit_1 this _categoryInterface)
+  (StoreThemeCategoryView.jinit_1 this _categoryInterface)
+    (let ()
+      (let/ec jreturn
+        (void))))
+(define (StoreThemeCategoryValidationView.jnew_1 _categoryInterface)
+  (JR.clinitChain StoreThemeCategoryView%)
+  (define this (new StoreThemeCategoryValidationView% [jclass "StoreThemeCategoryValidationView"]))
+  (StoreThemeCategoryValidationView.jinit_1 this _categoryInterface)
+  this)
 
 
--- throws Exception
-function StoreThemeCategoryValidationView:validationInfo()
-        return "Error"
-end
-
-return StoreThemeCategoryValidationView
 

@@ -1,126 +1,94 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.logic.control.workflow
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.control.workflow
 
--- local Method = require("java.lang.reflect.Method")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
-local WorkFlowInterface = require("org.allbinary.logic.control.workflow.WorkFlowInterface")
+(require racket/class racket/lazy-require
+  "../../../../../allbinary_java.rkt"
+  "../../../../../java/lang/Integer.rkt"
+  "./WorkFlowInterface.rkt")
+(lazy-require ["../../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.rkt" (LogConfigTypeFactory.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.rkt" (LogConfigTypes.jstatic_LOGGING)])
+(provide (all-defined-out))
+(provide (all-from-out "./WorkFlowInterface.rkt"))
 
--- Java library Throwable. tostring gives the message like Java getMessage.
-local function java_exception(className, message, cause)
-    if cause == nil and type(message) == "table" then
-        cause = message
-        message = tostring(message)
-    end
-    local exception = {className = className, message = message, cause = cause}
-    function exception:getMessage() return self.message end
-    function exception:getCause() return self.cause end
-    function exception:printStackTrace() print(debug.traceback(tostring(self))) end
-    return setmetatable(exception, {__tostring = function(self) if self.message ~= nil then return tostring(self.message) end return self.className end})
-end
+(define WorkFlowWrapper%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.control.workflow.WorkFlowWrapper")
+    (field [f_logUtil JR.null])
+    (field [f_commonStrings JR.null])
+    (field [f_anyType JR.null])
+    (define/public (jm_getWorkFlowObject_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_anyType this)))))
+    (define/public (jm_getName_0)
+    (let ([_helperClass JR.null][_method JR.null][_result JR.null][_error JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (set! _error "Reflection Exception")
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLTAGSERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this "getName()" _e)))
+            (raise (JR.newException "Exception" _error))))])
+            (set! _helperClass (JR.javaClass (JR.get-field f_anyType this)))
+            (set! _method (JR.send _helperClass jm_getMethod_2 "getName" JR.null))
+            (set! _result (JR.send _method jm_invoke_2 (JR.get-field f_anyType this) JR.null))
+            (jreturn _result)))))
+    (define/public (jm_getStoreName_0)
+    (let ([_helperClass JR.null][_method JR.null][_result JR.null][_error JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (set! _error "Reflection Exception")
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLTAGSERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this "getStoreName()" _e)))
+            (raise (JR.newException "Exception" _error))))])
+            (set! _helperClass (JR.javaClass (JR.get-field f_anyType this)))
+            (set! _method (JR.send _helperClass jm_getMethod_2 "getStoreName" JR.null))
+            (set! _result (JR.send _method jm_invoke_2 (JR.get-field f_anyType this) JR.null))
+            (jreturn _result)))))
+    (define/public (jm_process_0)
+    (let ([_helperClass JR.null][_method JR.null][_result JR.null][_error JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (set! _error "Reflection Exception")
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLTAGSERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this (JR.get-field f_PROCESS (JR.get-field f_commonStrings this)) _e)))
+            (raise (JR.newException "Exception" _error))))])
+            (set! _helperClass (JR.javaClass (JR.get-field f_anyType this)))
+            (set! _method (JR.send _helperClass jm_getMethod_2 (JR.get-field f_PROCESS (JR.get-field f_commonStrings this)) JR.null))
+            (set! _result (JR.send _method jm_invoke_2 (JR.get-field f_anyType this) JR.null))
+            (jreturn _result)))))))
+(define (WorkFlowWrapper.jclassValue) WorkFlowWrapper%)
+(JR.registerType "WorkFlowWrapper" WorkFlowWrapper%)
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
-
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local WorkFlowWrapper = {}
-WorkFlowWrapper.__index = WorkFlowWrapper
-WorkFlowWrapper.className = "WorkFlowWrapper"
-
-function WorkFlowWrapper:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.commonStrings = CommonStrings.getInstance()
-    self.anyType = nil
-end
-
-
-function WorkFlowWrapper.new(anyType)
-    local self = setmetatable({}, WorkFlowWrapper)
-    self:_init_fields()
-        self.anyType = anyType
-    return self
-end
-
-
-function WorkFlowWrapper:getWorkFlowObject()
-        return self.anyType
-end
-
-
--- throws Exception
-function WorkFlowWrapper:getName()
-        local try_ok, try_error = pcall(function()
-            local helperClass = getmetatable(self.anyType)
-            local method = helperClass:getMethod("getName", nil)
-            local result = method:invoke(self.anyType, nil)
-            return result
-        end)
-        if not try_ok then
-            local e = try_error
-            local error = "Reflection Exception"
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLTAGSERROR) then
-                self.logUtil:put(self.commonStrings.EXCEPTION, self, "getName()", e)
-            end
-            error(java_exception("Exception", error), 0)
-        end
-end
-
-
--- throws Exception
-function WorkFlowWrapper:getStoreName()
-        local try_ok, try_error = pcall(function()
-            local helperClass = getmetatable(self.anyType)
-            local method = helperClass:getMethod("getStoreName", nil)
-            local result = method:invoke(self.anyType, nil)
-            return result
-        end)
-        if not try_ok then
-            local e = try_error
-            local error = "Reflection Exception"
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLTAGSERROR) then
-                self.logUtil:put(self.commonStrings.EXCEPTION, self, "getStoreName()", e)
-            end
-            error(java_exception("Exception", error), 0)
-        end
-end
+(define (WorkFlowWrapper.jinit_1 this _anyType)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_anyType this _anyType))))
+(define (WorkFlowWrapper.jnew_1 _anyType)
+  (define this (new WorkFlowWrapper% [jclass "WorkFlowWrapper"]))
+  (WorkFlowWrapper.jinit_1 this _anyType)
+  this)
 
 
--- throws Exception
-function WorkFlowWrapper:process()
-        local try_ok, try_error = pcall(function()
-            local helperClass = getmetatable(self.anyType)
-            local method = helperClass:getMethod(self.commonStrings.PROCESS, nil)
-            local result = method:invoke(self.anyType, nil)
-            return result
-        end)
-        if not try_ok then
-            local e = try_error
-            local error = "Reflection Exception"
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLTAGSERROR) then
-                self.logUtil:put(self.commonStrings.EXCEPTION, self, self.commonStrings.PROCESS, e)
-            end
-            error(java_exception("Exception", error), 0)
-        end
-end
-
-return WorkFlowWrapper
 

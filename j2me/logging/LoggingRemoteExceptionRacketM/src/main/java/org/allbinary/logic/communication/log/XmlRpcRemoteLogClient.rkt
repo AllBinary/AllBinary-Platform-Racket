@@ -1,99 +1,78 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.logic.communication.log
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.communication.log
 
-local StringUtil = require("org.allbinary.logic.string.StringUtil")
--- local IOException = require("java.io.IOException")
-local XmlRpcClient = require("org.apache.xmlrpc.XmlRpcClient")
-local XmlRpcException = require("org.apache.xmlrpc.XmlRpcException")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
-local XmlRpcAbeClient = require("org.allbinary.logic.communication.xmlrpc.XmlRpcAbeClient")
-local NoCrypt = require("org.allbinary.logic.system.security.crypt.jcehelper.NoCrypt")
-local AbeClientInformationInterface = require("org.allbinary.logic.system.security.licensing.AbeClientInformationInterface")
-local CommonLabels = require("org.allbinary.string.CommonLabels")
-local CommonSeps = require("org.allbinary.string.CommonSeps")
-local ABHashtable = require("org.allbinary.util.ABHashtable")
+(require racket/class racket/lazy-require
+  "../../../../../allbinary_java.rkt"
+  "../../../../../java/io/IOException.rkt"
+  "../../../../../org/allbinary/logic/communication/xmlrpc/XmlRpcAbeClient.rkt"
+  "../../../../../java/lang/System.rkt")
+(lazy-require ["../../../../../org/allbinary/logic/string/StringUtil.rkt" (StringUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../org/apache/xmlrpc/XmlRpcClient.rkt" (XmlRpcClient.jnew_1)])
+(lazy-require ["../../../../../org/allbinary/util/BasicArrayListD.rkt" (BasicArrayListD.jnew_0)])
+(lazy-require ["../../../../../org/allbinary/logic/system/security/crypt/jcehelper/NoCrypt.rkt" (NoCrypt.jnew_0)])
+(lazy-require ["../../../../../org/allbinary/string/CommonLabels.rkt" (CommonLabels.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/string/CommonSeps.rkt" (CommonSeps.jm_getInstance_0)])
+(provide (all-defined-out))
+(provide (all-from-out "../../../../../org/allbinary/logic/communication/xmlrpc/XmlRpcAbeClient.rkt"))
 
--- Java library Throwable. tostring gives the message like Java getMessage.
-local function java_exception(className, message, cause)
-    if cause == nil and type(message) == "table" then
-        cause = message
-        message = tostring(message)
-    end
-    local exception = {className = className, message = message, cause = cause}
-    function exception:getMessage() return self.message end
-    function exception:getCause() return self.cause end
-    function exception:printStackTrace() print(debug.traceback(tostring(self))) end
-    return setmetatable(exception, {__tostring = function(self) if self.message ~= nil then return tostring(self.message) end return self.className end})
-end
+(define XmlRpcRemoteLogClient%
+  (class XmlRpcAbeClient%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.communication.log.XmlRpcRemoteLogClient")
+    (field [f_noCrypt JR.null])
+    (define/override (jm_get_1 _anyType)
+    (let ([_param JR.null][_serverUrl JR.null][_index JR.null][_xmlRpcClient JR.null][_hashtable JR.null][_result JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "IOException")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (JR.println "IOException Trying Other Servers")
+            (if (not (JR.send (JR.send _e jm_getMessage_0) jm_startsWith_1 (JR.get-field f_HOST_NOT_RESOLVED this)))
+                (begin
+                (jreturn (JR.send this jm_tryAnother_1 _anyType)))
+                (begin
+                (raise (JR.newException "Exception" (JR.get-field f_HOST_NOT_RESOLVED_MSG this)))))))][(lambda (jerror) (JR.catches? jerror "XmlRpcException")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (jreturn (JR.send this jm_tryAnother_1 _anyType))))][(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (jreturn (JR.send this jm_tryAnother_1 _anyType))))])
+            (set! _param (BasicArrayListD.jnew_0))
+            (set! _serverUrl (JR.send (JR.send this jm_getClientInfo_0) jm_getLicenseServer_1 (JR.send this jm_getServer_0)))
+            (set! _index (JR.lastIndexOf _serverUrl "/"))
+            (set! _serverUrl (JR.concat (JR.substring _serverUrl 0 (JR.i32 (+ _index 1))) "logservssl.php"))
+            (set! _xmlRpcClient (XmlRpcClient.jnew_1 _serverUrl))
+            (JR.send this jm_setClient_1 _xmlRpcClient)
+            (JR.send _xmlRpcClient jm_setBasicAuthentication_2 (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)) (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
+            (set! _hashtable _anyType)
+            (JR.send _param jm_add_1 _hashtable)
+            (set! _result (JR.send _xmlRpcClient jm_executeWithCrypt_3 (JR.send this jm_getRemoteMethod_0) _param (JR.get-field f_noCrypt this)))
+            (JR.println (JR.concat (JR.concat (JR.get-field f_RESULT_ (CommonLabels.jm_getInstance_0)) (JR.get-field f_NEW_LINE (CommonSeps.jm_getInstance_0))) (JR.toString _result)))
+            (jreturn _result)))))))
+(define (XmlRpcRemoteLogClient.jclassValue) XmlRpcRemoteLogClient%)
+(JR.registerType "XmlRpcRemoteLogClient" XmlRpcRemoteLogClient%)
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(JR.registerClass! XmlRpcRemoteLogClient% XmlRpcAbeClient% #f)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local XmlRpcRemoteLogClient = {}
-XmlRpcRemoteLogClient.__index = XmlRpcRemoteLogClient
-XmlRpcRemoteLogClient.className = "XmlRpcRemoteLogClient"
-setmetatable(XmlRpcRemoteLogClient, {__index = XmlRpcAbeClient})
-
-function XmlRpcRemoteLogClient:_init_fields()
-    self.noCrypt = NoCrypt.new()
-end
+(define (XmlRpcRemoteLogClient.jinit_1 this _clientInfo)
+  (XmlRpcAbeClient.jinit_2 this _clientInfo "SSLLogServ.logUtil")
+    (set-field! f_noCrypt this (NoCrypt.jnew_0))
+    (let ()
+      (let/ec jreturn
+        (void))))
+(define (XmlRpcRemoteLogClient.jnew_1 _clientInfo)
+  (JR.clinitChain XmlRpcAbeClient%)
+  (define this (new XmlRpcRemoteLogClient% [jclass "XmlRpcRemoteLogClient"]))
+  (XmlRpcRemoteLogClient.jinit_1 this _clientInfo)
+  this)
 
 
-function XmlRpcRemoteLogClient.new(clientInfo)
-    local self = setmetatable(XmlRpcAbeClient.new(clientInfo, "SSLLogServ.logUtil"), XmlRpcRemoteLogClient)
-    self:_init_fields()
-        -- super(...) made self above
-    return self
-end
-
-
--- throws Exception
-function XmlRpcRemoteLogClient:get(anyType)
-        local try_ok, try_error = pcall(function()
-            local param = BasicArrayListD.new()
-            local serverUrl = self:getClientInfo():getLicenseServer(self:getServer())
-            local index = serverUrl:lastIndexOf("/")
-            serverUrl = string.sub(serverUrl, (0) + 1, index + 1) .. "logservssl.php"
-            local xmlRpcClient = XmlRpcClient.new(serverUrl)
-            self:setClient(xmlRpcClient)
-            xmlRpcClient:setBasicAuthentication(StringUtil.getInstance().EMPTY_STRING, StringUtil.getInstance().EMPTY_STRING)
-            local hashtable = anyType
-            param:add(hashtable)
-            local result = xmlRpcClient:executeWithCrypt(self:getRemoteMethod(), param, self.noCrypt)
-            print(tostring(CommonLabels.getInstance().RESULT_ + CommonSeps.getInstance().NEW_LINE) .. tostring(result))
-            return result
-        end)
-        if not try_ok then
-            local e = try_error
-            print("IOException Trying Other Servers")
-            if not tostring(e):startsWith(self.HOST_NOT_RESOLVED) then
-                return self:tryAnother(anyType)
-            else
-                error(java_exception("Exception", self.HOST_NOT_RESOLVED_MSG), 0)
-            end
-        end
-end
-
-return XmlRpcRemoteLogClient
 

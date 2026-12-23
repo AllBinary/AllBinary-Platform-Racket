@@ -23,17 +23,19 @@
 (define ComparableObject%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.math.permutations.ComparableObject")
     (define/public (jm_compareTo_1 _anyType)
     (let ()
       (let/ec jreturn
-        (if (< (send (TsUtil.jm_getInstance_0) jm_hashCode_1 this) (send (TsUtil.jm_getInstance_0) jm_hashCode_1 _anyType))
+        (if (< (JR.send (TsUtil.jm_getInstance_0) jm_hashCode_1 this) (JR.send (TsUtil.jm_getInstance_0) jm_hashCode_1 _anyType))
             (begin
             (jreturn (JR.i32 (- 1))))
-            (when (> (send (TsUtil.jm_getInstance_0) jm_hashCode_1 this) (send (TsUtil.jm_getInstance_0) jm_hashCode_1 _anyType))
+            (when (> (JR.send (TsUtil.jm_getInstance_0) jm_hashCode_1 this) (JR.send (TsUtil.jm_getInstance_0) jm_hashCode_1 _anyType))
             (begin
             (jreturn 1))))
         (jreturn 0))))))
 (define (ComparableObject.jclassValue) ComparableObject%)
+(JR.registerType "ComparableObject" ComparableObject%)
 
 (define (ComparableObject.jinit_0 this)
   (void))

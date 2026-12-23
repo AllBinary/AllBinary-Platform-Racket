@@ -10,8 +10,10 @@
 
 (define CustomScreen%
   (class CustomDisplayable%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.form.CustomScreen")))
 (define (CustomScreen.jclassValue) CustomScreen%)
+(JR.registerType "CustomScreen" CustomScreen%)
 
 (JR.registerClass! CustomScreen% CustomDisplayable% #f)
 

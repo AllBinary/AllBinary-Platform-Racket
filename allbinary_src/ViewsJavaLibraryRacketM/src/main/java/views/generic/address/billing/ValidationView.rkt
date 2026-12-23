@@ -1,81 +1,76 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package views.generic.address.billing
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package views.generic.address.billing
 
-local BillingAddressesEntity = require("org.allbinary.data.tables.user.address.billing.BillingAddressesEntity")
-local ValidationComponentInterface = require("org.allbinary.logic.control.validate.ValidationComponentInterface")
-local TransformInfoInterface = require("org.allbinary.logic.visual.transform.info.TransformInfoInterface")
-local Document = require("org.w3c.dom.Document")
-local Node = require("org.w3c.dom.Node")
-local BillingAddressesView = require("views.generic.address.billing.BillingAddressesView")
+(require racket/class racket/lazy-require
+  "../../../../allbinary_java.rkt"
+  "../../../../org/allbinary/logic/control/validate/ValidationComponentInterface.rkt"
+  "../../../../java/lang/Boolean.rkt"
+  "./BillingAddressesView.rkt")
+(lazy-require ["../../../../org/allbinary/data/tables/user/address/billing/BillingAddressesEntity.rkt" (BillingAddressesEntity.jnew_1)])
+(provide (all-defined-out))
+(provide (all-from-out "./BillingAddressesView.rkt"))
+(provide (all-from-out "../../../../org/allbinary/logic/control/validate/ValidationComponentInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define ValidationView%
+  (class BillingAddressesView%
+    (super-new)
+    (define/override (jm_getClass_0) "views.generic.address.billing.ValidationView")
+    (define/public (jm_isValid_0)
+    (let ([_billingAddressesEntity JR.null])
+      (let/ec jreturn
+        (set! _billingAddressesEntity (BillingAddressesEntity.jnew_1 (JR.send (JR.send this jm_getWeblisketSession_0) jm_getUserName_0)))
+        (JR.set-field! f_streetAddresses this (JR.send _billingAddressesEntity jm_get_0))
+        (when (JR.null? (JR.get-field f_streetAddresses this))
+            (begin
+            (jreturn #f)))
+        (when (< (JR.send (JR.get-field f_streetAddresses this) jm_size_0) 1)
+            (begin
+            (jreturn #f)))
+        (jreturn #t))))
+    (define/public (jm_validationInfo_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn "No Billing Addresses to display.<br />"))))
+    (define/public (jm_toValidationInfoDoc_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn JR.null))))
+    (define/public (jm_toValidationInfoNode_1 _document)
+    (let ()
+      (let/ec jreturn
+        (jreturn JR.null))))
+    (define/override (jm_getTransformInfoInterface_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (super jm_getTransformInfoInterface_0)))))))
+(define (ValidationView.jclassValue) ValidationView%)
+(JR.registerType "ValidationView" ValidationView%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! ValidationView% BillingAddressesView% #f)
 
-local ValidationView = {}
-ValidationView.__index = ValidationView
-ValidationView.className = "ValidationView"
-setmetatable(ValidationView, {__index = BillingAddressesView})
-
-
-function ValidationView.new(transformInfoInterface)
-    local self = setmetatable(BillingAddressesView.new(transformInfoInterface), ValidationView)
-        -- super(...) made self above
-    return self
-end
-
-
-function ValidationView:isValid()
-        local billingAddressesEntity = BillingAddressesEntity.new(self:getWeblisketSession():getUserName())
-        self.streetAddresses = billingAddressesEntity:get()
-        if self.streetAddresses == nil then
-            return false
-        end
-        if self.streetAddresses:size() < 1 then
-            return false
-        end
-        return true
-end
-
-
-function ValidationView:validationInfo()
-        return "No Billing Addresses to display.<br />"
-end
-
-
-function ValidationView:toValidationInfoDoc()
-        return nil
-end
-
-
-function ValidationView:toValidationInfoNode(document)
-        return nil
-end
+(define (ValidationView.jinit_1 this _transformInfoInterface)
+  (BillingAddressesView.jinit_1 this _transformInfoInterface)
+    (let ()
+      (let/ec jreturn
+        (void))))
+(define (ValidationView.jnew_1 _transformInfoInterface)
+  (JR.clinitChain BillingAddressesView%)
+  (define this (new ValidationView% [jclass "ValidationView"]))
+  (ValidationView.jinit_1 this _transformInfoInterface)
+  this)
 
 
--- throws Exception
-function ValidationView:getTransformInfoInterface()
-        return BillingAddressesView.getTransformInfoInterface(self)
-end
-
-return ValidationView
 

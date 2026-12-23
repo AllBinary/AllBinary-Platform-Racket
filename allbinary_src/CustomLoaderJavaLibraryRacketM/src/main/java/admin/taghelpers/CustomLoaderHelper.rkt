@@ -1,93 +1,74 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package admin.taghelpers
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package admin.taghelpers
 
--- local HashMap = require("java.util.HashMap")
--- local PageContext = require("javax.servlet.jsp.PageContext")
-local AppUrlGlobals = require("org.allbinary.globals.AppUrlGlobals")
-local URLGLOBALS = require("org.allbinary.globals.URLGLOBALS")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
+(require racket/class racket/lazy-require
+  "../../allbinary_java.rkt"
+  "../../java/util/HashMap.rkt")
+(lazy-require ["../../org/allbinary/globals/AppUrlGlobals.rkt" (AppUrlGlobals.jnew_0)])
+(lazy-require ["../../org/allbinary/globals/URLGLOBALS.rkt" (URLGLOBALS.jm_getWebappPath_0 URLGLOBALS.jm_init_1)])
+(lazy-require ["../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
+(lazy-require ["../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.rkt" (LogConfigTypeFactory.jm_getInstance_0)])
+(lazy-require ["../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.rkt" (LogConfigTypes.jstatic_LOGGING)])
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define CustomLoaderHelper%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "admin.taghelpers.CustomLoaderHelper")
+    (field [f_logUtil JR.null])
+    (field [f_commonStrings JR.null])
+    (define/public (jm_getWebappPath_0)
+    (let ()
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (jreturn JR.null)))])
+            (jreturn (URLGLOBALS.jm_getWebappPath_0))))))
+    (define/public (jm_setWebappPath_1 _path)
+    (let ([_urlGlobals JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_TAGHELPERERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this "setWebappPath()" _e)))))])
+            (set! _urlGlobals (AppUrlGlobals.jnew_0))
+            (JR.send _urlGlobals jm_setWebappPath_1 _path)
+            (URLGLOBALS.jm_init_1 _urlGlobals)))))))
+(define (CustomLoaderHelper.jclassValue) CustomLoaderHelper%)
+(JR.registerType "CustomLoaderHelper" CustomLoaderHelper%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define (CustomLoaderHelper.jinit_2 this _hashMap _pageContext)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    (let ()
+      (let/ec jreturn (void))))
+(define (CustomLoaderHelper.jnew_2 _hashMap _pageContext)
+  (define this (new CustomLoaderHelper% [jclass "CustomLoaderHelper"]))
+  (CustomLoaderHelper.jinit_2 this _hashMap _pageContext)
+  this)
 
-local CustomLoaderHelper = {}
-CustomLoaderHelper.__index = CustomLoaderHelper
-CustomLoaderHelper.className = "CustomLoaderHelper"
-
-function CustomLoaderHelper:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.commonStrings = CommonStrings.getInstance()
-end
-
-function CustomLoaderHelper.new(...)
-    local count = select("#", ...)
-    if count == 2 then return CustomLoaderHelper._new2(...)
-    elseif count == 0 then return CustomLoaderHelper._new0(...)
-    end
-end
-
-
-function CustomLoaderHelper._new2(hashMap, pageContext)
-    local self = setmetatable({}, CustomLoaderHelper)
-    self:_init_fields()
-    return self
-end
-
-
-function CustomLoaderHelper._new0()
-    local self = setmetatable({}, CustomLoaderHelper)
-    self:_init_fields()
-    return self
-end
-
-
--- throws Exception
-function CustomLoaderHelper:getWebappPath()
-        local try_ok, try_error = pcall(function()
-            return org.allbinary.globals.URLGLOBALS:getWebappPath()
-        end)
-        if not try_ok then
-            local e = try_error
-            return nil
-        end
-end
+(define (CustomLoaderHelper.jinit_0 this)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    (let ()
+      (let/ec jreturn (void))))
+(define (CustomLoaderHelper.jnew_0)
+  (define this (new CustomLoaderHelper% [jclass "CustomLoaderHelper"]))
+  (CustomLoaderHelper.jinit_0 this)
+  this)
 
 
--- throws Exception
-function CustomLoaderHelper:setWebappPath(path)
-        local try_ok, try_error = pcall(function()
-            local urlGlobals = AppUrlGlobals.new()
-            urlGlobals:setWebappPath(path)
-            self.URLGLOBALS:init(urlGlobals)
-        end)
-        if not try_ok then
-            local e = try_error
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().TAGHELPERERROR) then
-                self.logUtil:put(self.commonStrings.EXCEPTION, self, "setWebappPath()", e)
-            end
-        end
-end
-
-return CustomLoaderHelper
 

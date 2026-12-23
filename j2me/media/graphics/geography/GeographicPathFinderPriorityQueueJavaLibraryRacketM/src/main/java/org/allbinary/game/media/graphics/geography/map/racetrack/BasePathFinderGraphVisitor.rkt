@@ -25,6 +25,7 @@
 (define BasePathFinderGraphVisitor%
   (class PathFinderGraphVisitorBase%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.media.graphics.geography.map.racetrack.BasePathFinderGraphVisitor")
     (field [f_geographicMapInterface JR.null])
     (field [f_edgeMinimum 0])
     (field [f_minPathWeight 0])
@@ -37,12 +38,12 @@
       (let/ec jreturn
         (set! _startPathFindingNode JR.null)
         (begin
-            (set! _index (JR.i32 (- (send _startPathFindingNodeList jm_size_0) 1)))
+            (set! _index (JR.i32 (- (JR.send _startPathFindingNodeList jm_size_0) 1)))
             (let/ec jbreak (let jloop () (when (>= _index 0)
                 (let/ec jcontinue
-            (set! _startPathFindingNode (send _startPathFindingNodeList jm_get_1 _index))
-            (send _pathList jm_remove_1 (get-field f_geographicMapCellPosition _startPathFindingNode))
-            (send _pathList jm_addAt_2 0 (get-field f_geographicMapCellPosition _startPathFindingNode)))
+            (set! _startPathFindingNode (JR.send _startPathFindingNodeList jm_get_1 _index))
+            (JR.send _pathList jm_remove_1 (JR.get-field f_geographicMapCellPosition _startPathFindingNode))
+            (JR.send _pathList jm_addAt_2 0 (JR.get-field f_geographicMapCellPosition _startPathFindingNode)))
                 (set! _index (JR.i32 (- _index 1))) (jloop))))))))
     (define/override (jm_isValid_1 _graphPath)
     (let ()
@@ -51,8 +52,9 @@
     (define/override (jm_getInvalidReason_1 _graphPath)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0))))))))
+        (jreturn (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0))))))))
 (define (BasePathFinderGraphVisitor.jclassValue) BasePathFinderGraphVisitor%)
+(JR.registerType "BasePathFinderGraphVisitor" BasePathFinderGraphVisitor%)
 
 (JR.registerClass! BasePathFinderGraphVisitor% PathFinderGraphVisitorBase% #f)
 
@@ -64,10 +66,10 @@
     
     (let ()
       (let/ec jreturn
-        (set-field! f_geographicMapInterface this _geographicMapInterface)
-        (set-field! f_edgeMinimum this _edgeMinimum)
-        (set-field! f_minPathWeight this _minPathWeight)
-        (set-field! f_maxPathWeight this _maxPathWeight))))
+        (JR.set-field! f_geographicMapInterface this _geographicMapInterface)
+        (JR.set-field! f_edgeMinimum this _edgeMinimum)
+        (JR.set-field! f_minPathWeight this _minPathWeight)
+        (JR.set-field! f_maxPathWeight this _maxPathWeight))))
 (define (BasePathFinderGraphVisitor.jnew_4 _geographicMapInterface _edgeMinimum _minPathWeight _maxPathWeight)
   (JR.clinitChain PathFinderGraphVisitorBase%)
   (define this (new BasePathFinderGraphVisitor% [jclass "BasePathFinderGraphVisitor"]))

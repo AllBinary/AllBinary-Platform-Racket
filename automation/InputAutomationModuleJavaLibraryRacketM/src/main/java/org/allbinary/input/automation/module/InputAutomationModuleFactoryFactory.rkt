@@ -1,100 +1,90 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.input.automation.module
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.input.automation.module
 
--- local Collection = require("java.util.Collection")
--- local HashMap = require("java.util.HashMap")
--- local Iterator = require("java.util.Iterator")
--- local HelpSet = require("javax.help.HelpSet")
--- local HelpSetEvent = require("javax.help.event.HelpSetEvent")
--- local HelpSetListener = require("javax.help.event.HelpSetListener")
--- local ListModel = require("javax.swing.ListModel")
-local InputAutomationModuleConfiguration = require("org.allbinary.input.automation.module.configuration.InputAutomationModuleConfiguration")
-local InputAutomationModuleConfigurations = require("org.allbinary.input.automation.module.configuration.InputAutomationModuleConfigurations")
-local StdUtil = require("org.allbinary.logic.StdUtil")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local JavaHelpSetNotifier = require("org.allbinary.logic.java.help.JavaHelpSetNotifier")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
+(require racket/class racket/lazy-require
+  "../../../../../allbinary_java.rkt"
+  "../../../../../java/util/Collection.rkt"
+  "../../../../../java/util/HashMap.rkt"
+  "../../../../../java/util/Iterator.rkt")
+(lazy-require ["../../../../../org/allbinary/logic/StdUtil.rkt" (StdUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/logic/java/help/JavaHelpSetNotifier.rkt" (JavaHelpSetNotifier.jm_isNotified_1)])
+(lazy-require ["../../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
+(lazy-require ["./DefaultListModelHelper.rkt" (DefaultListModelHelper.jnew_0)])
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define InputAutomationModuleFactoryFactory%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.input.automation.module.InputAutomationModuleFactoryFactory")
+    (field [f_logUtil JR.null])
+    (field [f_hashMap JR.null])
+    (field [f_defaultListModelHelper JR.null])
+    (field [f_helpSetListenerInterface JR.null])
+    (define/public (jm_add_1 _inputAutomationModuleConfiguration)
+    (let ([_inputAutomationModuleInterface JR.null][_helpSet JR.null][_helpSetEvent JR.null])
+      (let/ec jreturn
+        (set! _inputAutomationModuleInterface (JR.send _inputAutomationModuleConfiguration jm_getInputAutomationModuleInterface_0))
+        (JR.send (JR.get-field f_hashMap this) jm_put_2 (JR.send _inputAutomationModuleConfiguration jm_getName_0) _inputAutomationModuleInterface)
+        (JR.send (JR.get-field f_defaultListModelHelper this) jm_add_1 (JR.send _inputAutomationModuleConfiguration jm_getName_0))
+        (set! _helpSet (JR.send _inputAutomationModuleInterface jm_getHelpSet_0))
+        (when (not (JavaHelpSetNotifier.jm_isNotified_1 _helpSet))
+            (begin
+            (set! _helpSetEvent (HelpSetEvent.jnew_3 this _helpSet (HelpSetEvent.jstatic_HELPSET_ADDED)))
+            (JR.send (JR.get-field f_helpSetListenerInterface this) jm_helpSetAdded_1 _helpSetEvent))))))
+    (define/public (jm_getListModel_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.send (JR.get-field f_defaultListModelHelper this) jm_getListModel_0)))))
+    (define/public (jm_getInstance_1 _moduleName)
+    (let ([_commonStrings JR.null][_inputAutomationModuleFactoryInterface JR.null])
+      (let/ec jreturn
+        (set! _commonStrings (CommonStrings.jm_getInstance_0))
+        (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat "Getting Module: " _moduleName) this (JR.get-field f_GET_INSTANCE _commonStrings))
+        (set! _inputAutomationModuleFactoryInterface (JR.send (JR.get-field f_hashMap this) jm_get_1 _moduleName))
+        (when (JR.null? _inputAutomationModuleFactoryInterface)
+            (begin
+            (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat (JR.concat "Module: " _moduleName) " was null") this (JR.get-field f_GET_INSTANCE _commonStrings))))
+        (jreturn _inputAutomationModuleFactoryInterface))))))
+(define (InputAutomationModuleFactoryFactory.jclassValue) InputAutomationModuleFactoryFactory%)
+(JR.registerType "InputAutomationModuleFactoryFactory" InputAutomationModuleFactoryFactory%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local InputAutomationModuleFactoryFactory = {}
-InputAutomationModuleFactoryFactory.__index = InputAutomationModuleFactoryFactory
-InputAutomationModuleFactoryFactory.className = "InputAutomationModuleFactoryFactory"
-
-function InputAutomationModuleFactoryFactory:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.hashMap = nil
-    self.defaultListModelHelper = nil
-    self.helpSetListenerInterface = nil
-end
-
-
-function InputAutomationModuleFactoryFactory.new(inputAutomationModuleConfigurations, helpSetListenerInterface)
-    local self = setmetatable({}, InputAutomationModuleFactoryFactory)
-    self:_init_fields()
-        self.helpSetListenerInterface = helpSetListenerInterface
-        self.defaultListModelHelper = DefaultListModelHelper.new()
-        self.hashMap = StdUtil.getInstance():createHashMap()
-        local collection = inputAutomationModuleConfigurations:getHashMap():values()
-        local iterator = collection:iterator()
-        local inputAutomationModuleConfiguration = nil
-        while iterator:hasNext() do
-            inputAutomationModuleConfiguration = iterator:next()
-            self:add(inputAutomationModuleConfiguration)
-        end
-        self.defaultListModelHelper:initDefaultModelList()
-        self.logUtil:putF("Loaded " .. tostring(self.hashMap:size()) .. "/" .. tostring(self.defaultListModelHelper:getListModel():getSize()) .. " Input Automation Modules", self, "Contructor")
-    return self
-end
+(define (InputAutomationModuleFactoryFactory.jinit_2 this _inputAutomationModuleConfigurations _helpSetListenerInterface)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    
+    
+    
+    (let ([_collection JR.null][_iterator JR.null][_inputAutomationModuleConfiguration JR.null])
+      (let/ec jreturn
+        (JR.set-field! f_helpSetListenerInterface this _helpSetListenerInterface)
+        (JR.set-field! f_defaultListModelHelper this (DefaultListModelHelper.jnew_0))
+        (JR.set-field! f_hashMap this (JR.send (StdUtil.jm_getInstance_0) jm_createHashMap_0))
+        (set! _collection (JR.send (JR.send _inputAutomationModuleConfigurations jm_getHashMap_0) jm_values_0))
+        (set! _iterator (JR.send _collection jm_iterator_0))
+        (set! _inputAutomationModuleConfiguration JR.null)
+        (let/ec jbreak (let jloop () (when (JR.send _iterator jm_hasNext_0)
+                (let/ec jcontinue
+            (set! _inputAutomationModuleConfiguration (JR.send _iterator jm_next_0))
+            (JR.send this jm_add_1 _inputAutomationModuleConfiguration)) (jloop))))
+        (JR.send (JR.get-field f_defaultListModelHelper this) jm_initDefaultModelList_0)
+        (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat (JR.concat (JR.concat (JR.concat "Loaded " (JR.str (JR.send (JR.get-field f_hashMap this) jm_size_0))) "/") (JR.str (JR.send (JR.send (JR.get-field f_defaultListModelHelper this) jm_getListModel_0) jm_getSize_0))) " Input Automation Modules") this "Contructor"))))
+(define (InputAutomationModuleFactoryFactory.jnew_2 _inputAutomationModuleConfigurations _helpSetListenerInterface)
+  (define this (new InputAutomationModuleFactoryFactory% [jclass "InputAutomationModuleFactoryFactory"]))
+  (InputAutomationModuleFactoryFactory.jinit_2 this _inputAutomationModuleConfigurations _helpSetListenerInterface)
+  this)
 
 
-function InputAutomationModuleFactoryFactory:add(inputAutomationModuleConfiguration)
-        local inputAutomationModuleInterface = inputAutomationModuleConfiguration:getInputAutomationModuleInterface()
-        self.hashMap:put(inputAutomationModuleConfiguration:getName(), inputAutomationModuleInterface)
-        self.defaultListModelHelper:add(inputAutomationModuleConfiguration:getName())
-        local helpSet = inputAutomationModuleInterface:getHelpSet()
-        if not JavaHelpSetNotifier.isNotified(helpSet) then
-            local helpSetEvent = HelpSetEvent.new(self, helpSet, HelpSetEvent.HELPSET_ADDED)
-            self.helpSetListenerInterface:helpSetAdded(helpSetEvent)
-        end
-end
-
-
-function InputAutomationModuleFactoryFactory:getListModel()
-        return self.defaultListModelHelper:getListModel()
-end
-
-
-function InputAutomationModuleFactoryFactory:getInstance(moduleName)
-        local commonStrings = CommonStrings.getInstance()
-        self.logUtil:putF("Getting Module: " .. moduleName, self, commonStrings.GET_INSTANCE)
-        local inputAutomationModuleFactoryInterface = self.hashMap:get(moduleName)
-        if inputAutomationModuleFactoryInterface == nil then
-            self.logUtil:putF("Module: " .. moduleName .. " was null", self, commonStrings.GET_INSTANCE)
-        end
-        return inputAutomationModuleFactoryInterface
-end
-
-return InputAutomationModuleFactoryFactory
 

@@ -29,6 +29,7 @@
 (define PathFindingLayerInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.layer.PathFindingLayerInterface")
     (define/public (jm_getEndGeographicMapCellPositionList_0)
       (raise (JR.newException "AbstractMethodError" "getEndGeographicMapCellPositionList")))
     (define/public (jm_shouldHandleStartSameAsEnd_0)
@@ -46,6 +47,7 @@
     (define/public (jm_setTarget_1 _targetGameLayer)
       (raise (JR.newException "AbstractMethodError" "setTarget")))))
 (define (PathFindingLayerInterface.jclassValue) PathFindingLayerInterface%)
+(JR.registerType "PathFindingLayerInterface" PathFindingLayerInterface%)
 
 (define (PathFindingLayerInterface.jinit_0 this)
   (void))

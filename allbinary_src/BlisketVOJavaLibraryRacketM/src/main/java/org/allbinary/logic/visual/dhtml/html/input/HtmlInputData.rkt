@@ -1,58 +1,65 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.logic.visual.dhtml.html.input
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.visual.dhtml.html.input
+
+(require racket/class racket/lazy-require
+  "../../../../../../../allbinary_java.rkt")
+(provide (all-defined-out))
+
+(define HtmlInputData%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.visual.dhtml.html.input.HtmlInputData")
+    (field [f_TEXT JR.null])
+    (field [f_RADIO JR.null])
+    (field [f_CHECKBOX JR.null])
+    (field [f_HIDDEN JR.null])
+    (field [f_IMAGE JR.null])
+    (field [f_PASSWORD JR.null])
+    (field [f_RESET JR.null])
+    (field [f_SUBMIT JR.null])
+    (field [f_TYPES JR.null])))
+(define (HtmlInputData.jclassValue) HtmlInputData%)
+(JR.registerType "HtmlInputData" HtmlInputData%)
+
+(define HtmlInputData.jcell_instance 'jnone)
+(define (HtmlInputData.jstatic_instance)
+  (when (eq? HtmlInputData.jcell_instance 'jnone) (set! HtmlInputData.jcell_instance (HtmlInputData.jnew_0)))
+  HtmlInputData.jcell_instance)
+(define (HtmlInputData.jsetstatic_instance value) (set! HtmlInputData.jcell_instance value))
+
+(define (HtmlInputData.jinit_0 this)
+    (set-field! f_TEXT this "text")
+    (set-field! f_RADIO this "radio")
+    (set-field! f_CHECKBOX this "checkbox")
+    (set-field! f_HIDDEN this "hidden")
+    (set-field! f_IMAGE this "image")
+    (set-field! f_PASSWORD this "password")
+    (set-field! f_RESET this "reset")
+    (set-field! f_SUBMIT this "submit")
+    (set-field! f_TYPES this (vector (JR.get-field f_TEXT this) (JR.get-field f_RADIO this) (JR.get-field f_CHECKBOX this) (JR.get-field f_HIDDEN this) (JR.get-field f_IMAGE this) (JR.get-field f_PASSWORD this) (JR.get-field f_RADIO this) (JR.get-field f_RESET this) (JR.get-field f_SUBMIT this)))
+  (void))
+(define (HtmlInputData.jnew_0)
+  (define this (new HtmlInputData% [jclass "HtmlInputData"]))
+  (HtmlInputData.jinit_0 this)
+  this)
+
+(define (HtmlInputData.jm_getInstance_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (HtmlInputData.jstatic_instance)))))
 
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
-
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local HtmlInputData = {}
-HtmlInputData.__index = HtmlInputData
-HtmlInputData.className = "HtmlInputData"
-
-function HtmlInputData:_init_fields()
-    self.TEXT = "text"
-    self.RADIO = "radio"
-    self.CHECKBOX = "checkbox"
-    self.HIDDEN = "hidden"
-    self.IMAGE = "image"
-    self.PASSWORD = "password"
-    self.RESET = "reset"
-    self.SUBMIT = "submit"
-    self.TYPES = {self.TEXT, self.RADIO, self.CHECKBOX, self.HIDDEN, self.IMAGE, self.PASSWORD, self.RADIO, self.RESET, self.SUBMIT}
-end
-
-function HtmlInputData.new()
-    local self = setmetatable({}, HtmlInputData)
-    self:_init_fields()
-    return self
-end
-
-
-function HtmlInputData.getInstance()
-        return HtmlInputData.instance
-end
-
-HtmlInputData.instance = HtmlInputData.new()
-
-return HtmlInputData
 

@@ -1,236 +1,175 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.dom
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.dom
 
--- local ByteArrayOutputStream = require("java.io.ByteArrayOutputStream")
--- local File = require("java.io.File")
--- local DocumentBuilder = require("javax.xml.parsers.DocumentBuilder")
--- local DocumentBuilderFactory = require("javax.xml.parsers.DocumentBuilderFactory")
--- local Transformer = require("javax.xml.transform.Transformer")
--- local TransformerFactory = require("javax.xml.transform.TransformerFactory")
--- local DOMSource = require("javax.xml.transform.dom.DOMSource")
--- local StreamResult = require("javax.xml.transform.stream.StreamResult")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
-local Document = require("org.w3c.dom.Document")
-local Node = require("org.w3c.dom.Node")
-local NodeList = require("org.w3c.dom.NodeList")
+(require racket/class racket/lazy-require
+  "../../../allbinary_java.rkt"
+  "../../../java/io/ByteArrayOutputStream.rkt"
+  "../../../java/io/File.rkt")
+(lazy-require ["../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../org/allbinary/util/BasicArrayListD.rkt" (BasicArrayListD.jnew_0)])
+(lazy-require ["../../../org/w3c/dom/Node.rkt" (Node.jstatic_TEXT_NODE)])
+(provide (all-defined-out))
 
--- Java library Throwable. tostring gives the message like Java getMessage.
-local function java_exception(className, message, cause)
-    if cause == nil and type(message) == "table" then
-        cause = message
-        message = tostring(message)
-    end
-    local exception = {className = className, message = message, cause = cause}
-    function exception:getMessage() return self.message end
-    function exception:getCause() return self.cause end
-    function exception:printStackTrace() print(debug.traceback(tostring(self))) end
-    return setmetatable(exception, {__tostring = function(self) if self.message ~= nil then return tostring(self.message) end return self.className end})
-end
+(define DomHelper%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.dom.DomHelper")
+    (field [f_logUtil JR.null])
+    (define/public (jm_createDocument_0)
+    (let ([_factory JR.null][_builder JR.null][_document JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (jreturn JR.null)))])
+            (set! _factory (DocumentBuilderFactory.jm_newInstance_0))
+            (set! _builder (JR.send _factory jm_newDocumentBuilder_0))
+            (set! _document (JR.send _builder jm_newDocument_0))
+            (jreturn _document)))))
+    (define/public (jm_createDocument_1 _xmlFile)
+    (let ([_factory JR.null][_builder JR.null][_document JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (raise _e)))])
+            (set! _factory (DocumentBuilderFactory.jm_newInstance_0))
+            (set! _builder (JR.send _factory jm_newDocumentBuilder_0))
+            (set! _document (JR.send _builder jm_parse_1 _xmlFile))
+            (jreturn _document)))))
+    (define/public (jm_toString_1 _document)
+    (let ([_domSource JR.null][_byteArrayOutputStream JR.null][_streamResult JR.null][_copyTransformerFactory JR.null][_copyTransformer JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (raise _e)))])
+            (set! _domSource (DOMSource.jnew_1 _document))
+            (set! _byteArrayOutputStream (ByteArrayOutputStream.jnew_0))
+            (set! _streamResult (StreamResult.jnew_1 _byteArrayOutputStream))
+            (set! _copyTransformerFactory (TransformerFactory.jm_newInstance_0))
+            (set! _copyTransformer (JR.send _copyTransformerFactory jm_newTransformer_0))
+            (JR.send _copyTransformer jm_transform_2 _domSource _streamResult)
+            (jreturn (JR.send _byteArrayOutputStream jm_toString_0))))))
+    (define/public (jm_save_2 _file _document)
+    (let ([_copyTransformerFactory JR.null][_copyTransformer JR.null][_domSource JR.null][_streamResult JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (raise _e)))])
+            (set! _copyTransformerFactory (TransformerFactory.jm_newInstance_0))
+            (set! _copyTransformer (JR.send _copyTransformerFactory jm_newTransformer_0))
+            (set! _domSource (DOMSource.jnew_1 _document))
+            (JR.send _file jm_createNewFile_0)
+            (set! _streamResult (StreamResult.jnew_1 _file))
+            (JR.send _copyTransformer jm_transform_2 _domSource _streamResult)))))
+    (define/public (jm_getChildNodeList_2 _nodeName _nodeList)
+    (let ([_numberOfNodes JR.null][_node JR.null][_index JR.null])
+      (let/ec jreturn
+        (set! _numberOfNodes (JR.send _nodeList jm_getLength_0))
+        (begin
+            (set! _index 0)
+            (let/ec jbreak (let jloop () (when (< _index _numberOfNodes)
+                (let/ec jcontinue
+            (set! _node (JR.send _nodeList jm_item_1 _index))
+            (when (eq? (JR.send (JR.send _node jm_getNodeName_0) jm_compareTo_1 _nodeName) 0)
+                (begin
+                (jreturn (JR.send _node jm_getChildNodes_0)))))
+                (set! _index (JR.i32 (+ _index 1))) (jloop)))))
+        (raise (JR.newException "Exception" (JR.concat _nodeName " Node Not Found"))))))
+    (define/public (jm_getChildrenWithoutTextNodes_2 _nodeName _nodeList)
+    (let ([_list JR.null][_childNodeList JR.null][_numberOfChildren JR.null][_node JR.null][_index JR.null])
+      (let/ec jreturn
+        (set! _list (BasicArrayListD.jnew_0))
+        (set! _childNodeList (JR.send this jm_getChildNodeList_2 _nodeName _nodeList))
+        (set! _numberOfChildren (JR.send _childNodeList jm_getLength_0))
+        (begin
+            (set! _index 0)
+            (let/ec jbreak (let jloop () (when (< _index _numberOfChildren)
+                (let/ec jcontinue
+            (set! _node (JR.send _childNodeList jm_item_1 _index))
+            (when (not (eq? (JR.send _node jm_getNodeType_0) (Node.jstatic_TEXT_NODE)))
+                (begin
+                (JR.send _list jm_add_1 _node))))
+                (set! _index (JR.i32 (+ _index 1))) (jloop)))))
+        (jreturn _list))))
+    (define/public (jm_getWithoutTextNodes_1 _nodeList)
+    (let ([_list JR.null][_numberOfChildren JR.null][_node JR.null][_index JR.null])
+      (let/ec jreturn
+        (set! _list (BasicArrayListD.jnew_0))
+        (set! _numberOfChildren (JR.send _nodeList jm_getLength_0))
+        (begin
+            (set! _index 0)
+            (let/ec jbreak (let jloop () (when (< _index _numberOfChildren)
+                (let/ec jcontinue
+            (set! _node (JR.send _nodeList jm_item_1 _index))
+            (when (not (eq? (JR.send _node jm_getNodeType_0) (Node.jstatic_TEXT_NODE)))
+                (begin
+                (JR.send _list jm_add_1 _node))))
+                (set! _index (JR.i32 (+ _index 1))) (jloop)))))
+        (jreturn _list))))
+    (define/public (jm_searchNodeList_2 jp1 jp2)
+      (cond
+        [(and (or (JR.null? jp1) (string? jp1)) (JR.namedInstance? jp2 "NodeList"))
+         ((lambda (_nodeName _nodeList)
+    (let ([_numberOfNodes JR.null][_node JR.null][_index JR.null])
+      (let/ec jreturn
+        (set! _numberOfNodes (JR.send _nodeList jm_getLength_0))
+        (begin
+            (set! _index 0)
+            (let/ec jbreak (let jloop () (when (< _index _numberOfNodes)
+                (let/ec jcontinue
+            (set! _node (JR.send _nodeList jm_item_1 _index))
+            (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat "NodeName: " (JR.str (JR.send _node jm_getNodeName_0))) this "searchNodeList")
+            (when (eq? (JR.send (JR.send _node jm_getNodeName_0) jm_compareTo_1 _nodeName) 0)
+                (begin
+                (jreturn _node))))
+                (set! _index (JR.i32 (+ _index 1))) (jloop)))))
+        (raise (JR.newException "Exception" (JR.concat _nodeName " Node Not Found in search")))))) jp1 jp2)]
+        [else
+         ((lambda (_nodeName _nodeList)
+    (let ([_numberOfNodes JR.null][_node JR.null][_index JR.null])
+      (let/ec jreturn
+        (set! _numberOfNodes (JR.send _nodeList jm_size_0))
+        (begin
+            (set! _index 0)
+            (let/ec jbreak (let jloop () (when (< _index _numberOfNodes)
+                (let/ec jcontinue
+            (set! _node (JR.send _nodeList jm_get_1 _index))
+            (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat "NodeName: " (JR.str (JR.send _node jm_getNodeName_0))) this "searchNodeList")
+            (when (eq? (JR.send (JR.send _node jm_getNodeName_0) jm_compareTo_1 _nodeName) 0)
+                (begin
+                (jreturn _node))))
+                (set! _index (JR.i32 (+ _index 1))) (jloop)))))
+        (raise (JR.newException "Exception" (JR.concat _nodeName " Node Not Found in search")))))) jp1 jp2)]))))
+(define (DomHelper.jclassValue) DomHelper%)
+(JR.registerType "DomHelper" DomHelper%)
 
--- Java library java.io.ByteArrayOutputStream
-local function java_byte_array_output_stream()
-    local stream = {buffer = {}}
-    function stream:write(value, offset, length)
-        if type(value) == "table" then
-            local first = (offset or 0) + 1
-            local last = first + (length or #value) - 1
-            for index = first, last do self.buffer[#self.buffer + 1] = string.char(value[index] % 256) end
-        elseif type(value) == "number" then
-            self.buffer[#self.buffer + 1] = string.char(value % 256)
-        else
-            self.buffer[#self.buffer + 1] = tostring(value)
-        end
-    end
-    function stream:toString() return table.concat(self.buffer) end
-    function stream:size() return #table.concat(self.buffer) end
-    function stream:reset() self.buffer = {} end
-    function stream:flush() end
-    function stream:close() end
-    return setmetatable(stream, {__tostring = function(self) return table.concat(self.buffer) end})
-end
+(define DomHelper.jcell_instance 'jnone)
+(define (DomHelper.jstatic_instance)
+  (when (eq? DomHelper.jcell_instance 'jnone) (set! DomHelper.jcell_instance (DomHelper.jnew_0)))
+  DomHelper.jcell_instance)
+(define (DomHelper.jsetstatic_instance value) (set! DomHelper.jcell_instance value))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define (DomHelper.jinit_0 this)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (let ()
+      (let/ec jreturn (void))))
+(define (DomHelper.jnew_0)
+  (define this (new DomHelper% [jclass "DomHelper"]))
+  (DomHelper.jinit_0 this)
+  this)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local DomHelper = {}
-DomHelper.__index = DomHelper
-DomHelper.className = "DomHelper"
-
-function DomHelper:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-end
-
-
-function DomHelper.getInstance()
-        return DomHelper.instance
-end
-
-
-function DomHelper.new()
-    local self = setmetatable({}, DomHelper)
-    self:_init_fields()
-    return self
-end
-
-
-function DomHelper:createDocument()
-        local try_ok, try_error = pcall(function()
-            local factory = DocumentBuilderFactory.newInstance()
-            local builder = factory:newDocumentBuilder()
-            local document = builder:newDocument()
-            return document
-        end)
-        if not try_ok then
-            local e = try_error
-            return nil
-        end
-end
-
-
--- throws Exception
--- Java overloaded method: Lua keeps the last definition
-function DomHelper:createDocument(xmlFile)
-        local try_ok, try_error = pcall(function()
-            local factory = DocumentBuilderFactory.newInstance()
-            local builder = factory:newDocumentBuilder()
-            local document = builder:parse(xmlFile)
-            return document
-        end)
-        if not try_ok then
-            local e = try_error
-            error(e, 0)
-        end
-end
-
-
--- throws Exception
-function DomHelper:toString(document)
-        local try_ok, try_error = pcall(function()
-            local domSource = DOMSource.new(document)
-            local byteArrayOutputStream = java_byte_array_output_stream()
-            local streamResult = StreamResult.new(byteArrayOutputStream)
-            local copyTransformerFactory = TransformerFactory.newInstance()
-            local copyTransformer = copyTransformerFactory:newTransformer()
-            copyTransformer:transform(domSource, streamResult)
-            return tostring(byteArrayOutputStream)
-        end)
-        if not try_ok then
-            local e = try_error
-            error(e, 0)
-        end
-end
-
-
--- throws Exception
-function DomHelper:save(file, document)
-        local try_ok, try_error = pcall(function()
-            local copyTransformerFactory = TransformerFactory.newInstance()
-            local copyTransformer = copyTransformerFactory:newTransformer()
-            local domSource = DOMSource.new(document)
-            file:createNewFile()
-            local streamResult = StreamResult.new(file)
-            copyTransformer:transform(domSource, streamResult)
-        end)
-        if not try_ok then
-            local e = try_error
-            error(e, 0)
-        end
-end
-
-
--- throws Exception
-function DomHelper:getChildNodeList(nodeName, nodeList)
-        local numberOfNodes = nodeList:getLength()
-        for index = 0, numberOfNodes - 1 do
-            local node = nodeList:item(index)
-            if node:getNodeName():compareTo(nodeName) == 0 then
-                return node:getChildNodes()
-            end
-        end
-        error(java_exception("Exception", nodeName .. " Node Not Found"), 0)
-end
-
-
--- throws Exception
-function DomHelper:getChildrenWithoutTextNodes(nodeName, nodeList)
-        local list = BasicArrayListD.new()
-        local childNodeList = self:getChildNodeList(nodeName, nodeList)
-        local numberOfChildren = childNodeList:getLength()
-        for index = 0, numberOfChildren - 1 do
-            local node = childNodeList:item(index)
-            if node:getNodeType() ~= Node.TEXT_NODE then
-                list:add(node)
-            end
-        end
-        return list
-end
+(define (DomHelper.jm_getInstance_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (DomHelper.jstatic_instance)))))
 
 
--- throws Exception
-function DomHelper:getWithoutTextNodes(nodeList)
-        local list = BasicArrayListD.new()
-        local numberOfChildren = nodeList:getLength()
-        for index = 0, numberOfChildren - 1 do
-            local node = nodeList:item(index)
-            if node:getNodeType() ~= Node.TEXT_NODE then
-                list:add(node)
-            end
-        end
-        return list
-end
-
-
--- throws Exception
-function DomHelper:searchNodeList(nodeName, nodeList)
-        local numberOfNodes = nodeList:getLength()
-        for index = 0, numberOfNodes - 1 do
-            local node = nodeList:item(index)
-            self.logUtil:putF("NodeName: " .. tostring(node:getNodeName()), self, "searchNodeList")
-            if node:getNodeName():compareTo(nodeName) == 0 then
-                return node
-            end
-        end
-        error(java_exception("Exception", nodeName .. " Node Not Found in search"), 0)
-end
-
-
--- throws Exception
--- Java overloaded method: Lua keeps the last definition
-function DomHelper:searchNodeList(nodeName, nodeList)
-        local numberOfNodes = nodeList:size()
-        for index = 0, numberOfNodes - 1 do
-            local node = nodeList:get(index)
-            self.logUtil:putF("NodeName: " .. tostring(node:getNodeName()), self, "searchNodeList")
-            if node:getNodeName():compareTo(nodeName) == 0 then
-                return node
-            end
-        end
-        error(java_exception("Exception", nodeName .. " Node Not Found in search"), 0)
-end
-
-DomHelper.instance = DomHelper.new()
-
-return DomHelper
 

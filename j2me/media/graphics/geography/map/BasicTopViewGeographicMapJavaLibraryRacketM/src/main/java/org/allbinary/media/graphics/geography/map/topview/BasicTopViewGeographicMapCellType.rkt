@@ -28,6 +28,7 @@
 (define BasicTopViewGeographicMapCellType%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.graphics.geography.map.topview.BasicTopViewGeographicMapCellType")
     (field [f_logUtil JR.null])
     (field [f_name JR.null])
     (field [f_cost 0])
@@ -35,16 +36,16 @@
     (define/public (jm_isType_1 _type)
     (let ()
       (let/ec jreturn
-        (jreturn (send this jm_hasType_1 (send _type jm_getType_0))))))
+        (jreturn (JR.send this jm_hasType_1 (JR.send _type jm_getType_0))))))
     (define/public (jm_hasType_1 _type)
     (let ([_size JR.null][_index JR.null])
       (let/ec jreturn
-        (set! _size (JR.length (get-field f_types this)))
+        (set! _size (JR.length (JR.get-field f_types this)))
         (begin
             (set! _index 0)
             (let/ec jbreak (let jloop () (when (< _index _size)
                 (let/ec jcontinue
-            (when (= (vector-ref (get-field f_types this) _index) _type)
+            (when (= (vector-ref (JR.get-field f_types this) _index) _type)
                 (begin
                 (jreturn #t))))
                 (set! _index (JR.i32 (+ _index 1))) (jloop)))))
@@ -52,20 +53,21 @@
     (define/public (jm_getTypes_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_types this)))))
+        (jreturn (JR.get-field f_types this)))))
     (define/override (jm_toString_0)
     (let ([_stringMaker JR.null][_size JR.null][_index JR.null])
       (let/ec jreturn
         (set! _stringMaker (StringMaker.jnew_0))
-        (set! _size (JR.length (get-field f_types this)))
+        (set! _size (JR.length (JR.get-field f_types this)))
         (begin
             (set! _index 0)
             (let/ec jbreak (let jloop () (when (< _index _size)
                 (let/ec jcontinue
-            (send (send _stringMaker jm_appendint_1 (vector-ref (get-field f_types this) _index)) jm_append_1 (get-field f_COMMA (CommonSeps.jm_getInstance_0))))
+            (JR.send (JR.send _stringMaker jm_appendint_1 (vector-ref (JR.get-field f_types this) _index)) jm_append_1 (JR.get-field f_COMMA (CommonSeps.jm_getInstance_0))))
                 (set! _index (JR.i32 (+ _index 1))) (jloop)))))
-        (jreturn (send _stringMaker jm_toString_0)))))))
+        (jreturn (JR.send _stringMaker jm_toString_0)))))))
 (define (BasicTopViewGeographicMapCellType.jclassValue) BasicTopViewGeographicMapCellType%)
+(JR.registerType "BasicTopViewGeographicMapCellType" BasicTopViewGeographicMapCellType%)
 
 (define (BasicTopViewGeographicMapCellType.jinit_3 this _name _types _cost)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
@@ -74,7 +76,7 @@
     
     (let ([_size JR.null][_typeArray JR.null][_typeAsInteger JR.null][_type JR.null][_index JR.null])
       (let/ec jreturn
-        (set! _size (send _types jm_size_0))
+        (set! _size (JR.send _types jm_size_0))
         (set! _typeArray (JR.newTypedArray #\I 0 _size))
         (set! _typeAsInteger JR.null)
         (set! _type 0)
@@ -82,18 +84,18 @@
             (set! _index 0)
             (let/ec jbreak (let jloop () (when (< _index _size)
                 (let/ec jcontinue
-            (set! _typeAsInteger (send _types jm_get_1 _index))
+            (set! _typeAsInteger (JR.send _types jm_get_1 _index))
             (set! _type (JR.i32 (JR.toIntegral _typeAsInteger)))
-            (if (JR.null? (vector-ref (send (GeographicMapCellTypeFactory.jm_getInstance_0) jm_getGeographicMapCellTypeArray_0) _type))
+            (if (JR.null? (vector-ref (JR.send (GeographicMapCellTypeFactory.jm_getInstance_0) jm_getGeographicMapCellTypeArray_0) _type))
                 (begin
                 (RaceTrackGeographicMapCellType.jnew_4 _name _type _cost 0))
                 (begin
                 (void)))
             (vector-set! _typeArray _index _type))
                 (set! _index (JR.i32 (+ _index 1))) (jloop)))))
-        (set-field! f_name this _name)
-        (set-field! f_cost this _cost)
-        (set-field! f_types this _typeArray))))
+        (JR.set-field! f_name this _name)
+        (JR.set-field! f_cost this _cost)
+        (JR.set-field! f_types this _typeArray))))
 (define (BasicTopViewGeographicMapCellType.jnew_3 _name _types _cost)
   (define this (new BasicTopViewGeographicMapCellType% [jclass "BasicTopViewGeographicMapCellType"]))
   (BasicTopViewGeographicMapCellType.jinit_3 this _name _types _cost)
@@ -103,7 +105,7 @@
     (let ([_types JR.null])
       (let/ec jreturn
         (set! _types (BasicArrayListS.jnew_1 1))
-        (send _types jm_add_1 _type)
+        (JR.send _types jm_add_1 _type)
         (jreturn (BasicTopViewGeographicMapCellType.jnew_3 _name _types _cost)))))
 
 

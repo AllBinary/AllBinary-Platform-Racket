@@ -53,6 +53,7 @@
 (define AdvancedRTSGameLayer%
   (class RTSLayer%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.layer.AdvancedRTSGameLayer")
     (field [f_shakeListener JR.null])
     (field [f_vibration JR.null])
     (field [f_duration 0])
@@ -62,146 +63,146 @@
     (let ()
       (let/ec jreturn
         (super jm_updateWaypointBehavior_1 _geographicMapInterface)
-        (JR.className (send (send this jm_getWaypointBehavior_0) jm_getWaypoint_0)))))
+        (JR.send (JR.send (JR.send this jm_getWaypointBehavior_0) jm_getWaypoint_0) jm_setAllBinaryGameLayerManager_1 (JR.get-field f_allBinaryGameLayerManagerP this)))))
     (define/public (jm_initVisibility_1 _rtsPlayerLayerInterface)
     (let ([_advancedRTSPlayerLayerInterface JR.null])
       (let/ec jreturn
         (set! _advancedRTSPlayerLayerInterface _rtsPlayerLayerInterface)
-        (if (or (send _advancedRTSPlayerLayerInterface jm_isLocalPlayer_0) (eq? (send _advancedRTSPlayerLayerInterface jm_getGameType_0) (get-field f_BOT (GameTypeFactory.jm_getInstance_0))))
+        (if (or (JR.send _advancedRTSPlayerLayerInterface jm_isLocalPlayer_0) (eq? (JR.send _advancedRTSPlayerLayerInterface jm_getGameType_0) (JR.get-field f_BOT (GameTypeFactory.jm_getInstance_0))))
             (begin
-            (send this jm_setVisible_1 #t))
+            (JR.send this jm_setVisible_1 #t))
             (begin
-            (send this jm_setVisible_1 #f))))))
+            (JR.send this jm_setVisible_1 #f))))))
     (define/override (jm_construct_1 _rtsPlayerLayerInterface)
     (let ()
       (let/ec jreturn
         (super jm_construct_1 _rtsPlayerLayerInterface)
-        (send this jm_initVisibility_1 _rtsPlayerLayerInterface)
-        (send (BuildingEventHandler.jm_getInstance_0) jm_addListenerInterface_1 (send (send this jm_getWaypointBehavior_0) jm_getWaypoint_0)))))
+        (JR.send this jm_initVisibility_1 _rtsPlayerLayerInterface)
+        (JR.send (BuildingEventHandler.jm_getInstance_0) jm_addListenerInterface_1 (JR.send (JR.send this jm_getWaypointBehavior_0) jm_getWaypoint_0)))))
     (define/override (jm_setDestroyed_1 _destroyed)
     (let ()
       (let/ec jreturn
         (super jm_setDestroyed_1 _destroyed)
-        (when (send this jm_isDestroyed_0)
+        (when (JR.send this jm_isDestroyed_0)
             (begin
-            (send (BuildingEventHandler.jm_getInstance_0) jm_removeListener_1 (send (send this jm_getWaypointBehavior_0) jm_getWaypoint_0))
-            (send (BuildingEventHandler.jm_getInstance_0) jm_removeListener_1 this)
-            (send (DestroyedEventHandler.jm_getInstance_0) jm_addListener_1 this)
-            (send (RTSLayerUtil.jm_getInstance_0) jm_destroyAndClear_1 (send (send this jm_getWaypointBehavior_0) jm_getOwnedWaypointList_0)))))))
+            (JR.send (BuildingEventHandler.jm_getInstance_0) jm_removeListener_1 (JR.send (JR.send this jm_getWaypointBehavior_0) jm_getWaypoint_0))
+            (JR.send (BuildingEventHandler.jm_getInstance_0) jm_removeListener_1 this)
+            (JR.send (DestroyedEventHandler.jm_getInstance_0) jm_addListener_1 this)
+            (JR.send (RTSLayerUtil.jm_getInstance_0) jm_destroyAndClear_1 (JR.send (JR.send this jm_getWaypointBehavior_0) jm_getOwnedWaypointList_0)))))))
     (define/override (jm_getParentLayer_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_parentLayer this)))))
+        (jreturn (JR.get-field f_parentLayer this)))))
     (define/public (jm_setParentLayer_1 _parentLayer)
     (let ()
       (let/ec jreturn
-        (set-field! f_parentLayer this _parentLayer))))
+        (JR.set-field! f_parentLayer this _parentLayer))))
     (define/override (jm_getWaypointBehavior_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_waypointBehaviorBase this)))))
+        (jreturn (JR.get-field f_waypointBehaviorBase this)))))
     (define/public (jm_setWaypointBehavior_1 _unitWaypointHelper)
     (let ()
       (let/ec jreturn
-        (set-field! f_waypointBehaviorBase this _unitWaypointHelper))))
+        (JR.set-field! f_waypointBehaviorBase this _unitWaypointHelper))))
     (define/override (jm_getWaypointLogHelper_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_waypointLogHelperP this)))))
+        (jreturn (JR.get-field f_waypointLogHelperP this)))))
     (define/override (jm_getWaypoint2LogHelper_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_waypoint2LogHelperP this)))))
+        (jreturn (JR.get-field f_waypoint2LogHelperP this)))))
     (define/override (jm_getWaypointRunnableLogHelper_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_waypointRunnableLogHelperP this)))))
+        (jreturn (JR.get-field f_waypointRunnableLogHelperP this)))))
     (define/override (jm_shouldAddWaypointFromBuilding_0)
     (let ([_parentAdvancedRTSGameLayer JR.null])
       (let/ec jreturn
-        (when (not (eq? (get-field f_parentLayer this) (NullPathFindingLayer.jstatic_NULL_PATH_FINDING_LAYER)))
+        (when (not (eq? (JR.get-field f_parentLayer this) (NullPathFindingLayer.jstatic_NULL_PATH_FINDING_LAYER)))
             (begin
-            (set! _parentAdvancedRTSGameLayer (get-field f_parentLayer this))
-            (when (not (eq? (send _parentAdvancedRTSGameLayer jm_getType_0) 1))
+            (set! _parentAdvancedRTSGameLayer (JR.get-field f_parentLayer this))
+            (when (not (= (JR.send _parentAdvancedRTSGameLayer jm_getType_0) 1))
                 (begin
                 (jreturn #t)))))
         (jreturn #f))))
     (define/override (jm_isWaypointListEmptyOrOnlyTargets_0)
     (let ()
       (let/ec jreturn
-        (when (not (= (send this jm_getType_0) 1))
+        (when (not (= (JR.send this jm_getType_0) 1))
             (begin
             (jreturn #t)))
         (jreturn #f))))
     (define/override (jm_buildingChase_2 _allbinaryLayer _cellPosition)
     (let ([_geographicMapCellPosition JR.null][_buildingDirection JR.null][_angleInfo JR.null][_angle JR.null][_gameKeyEventFactory JR.null])
       (let/ec jreturn
-        (set! _geographicMapCellPosition (send this jm_getCurrentGeographicMapCellPosition_0))
-        (set! _buildingDirection (send (GeographicMapDirectionUtil.jm_getInstance_0) jm_getDirectionFromCellPositionToAdjacentCellPosition_2 _geographicMapCellPosition _cellPosition))
-        (set! _angleInfo (JR.className (send this jm_getRotationAnimationInterface_0)))
-        (set! _angle (send (FrameUtil.jm_getInstance_0) jm_adjustAngleToFrameAngle_1 (JR.i32 (+ (send _angleInfo jm_getAngle_0) 90))))
+        (set! _geographicMapCellPosition (JR.send this jm_getCurrentGeographicMapCellPosition_0))
+        (set! _buildingDirection (JR.send (GeographicMapDirectionUtil.jm_getInstance_0) jm_getDirectionFromCellPositionToAdjacentCellPosition_2 _geographicMapCellPosition _cellPosition))
+        (set! _angleInfo (JR.send (JR.send this jm_getRotationAnimationInterface_0) jm_getAngleInfoP_0))
+        (set! _angle (JR.send (FrameUtil.jm_getInstance_0) jm_adjustAngleToFrameAngle_1 (JR.i32 (+ (JR.send _angleInfo jm_getAngle_0) 90))))
         (set! _gameKeyEventFactory (GameKeyEventFactory.jm_getInstance_0))
-        (if (eq? _buildingDirection (get-field f_UP (DirectionFactory.jm_getInstance_0)))
+        (if (eq? _buildingDirection (JR.get-field f_UP (DirectionFactory.jm_getInstance_0)))
             (begin
-            (JR.className (get-field f_rtsLayer2LogHelper this))
+            (JR.send (JR.get-field f_rtsLayer2LogHelper this) jm_buildingAbove_1 this)
             (if (and (> _angle 180) (< _angle 360))
                 (begin
-                (JR.className (get-field f_rtsLayer2LogHelper this))
-                (JR.className (send this jm_getGameKeyEventList_0))
+                (JR.send (JR.get-field f_rtsLayer2LogHelper this) jm_buildingChaseLeft_2 this _angle)
+                (JR.send (JR.send this jm_getGameKeyEventList_0) jm_add_1 (JR.send _gameKeyEventFactory jm_getInstanceForKey_2 this (Canvas.jstatic_LEFT)))
                 (when (<= _angle 190)
                     (begin
                     (jreturn #t))))
                 (begin
-                (JR.className (get-field f_rtsLayer2LogHelper this))
-                (JR.className (send this jm_getGameKeyEventList_0))
+                (JR.send (JR.get-field f_rtsLayer2LogHelper this) jm_buildingChaseRight_2 this _angle)
+                (JR.send (JR.send this jm_getGameKeyEventList_0) jm_add_1 (JR.send _gameKeyEventFactory jm_getInstanceForKey_2 this (Canvas.jstatic_RIGHT)))
                 (when (>= _angle 170)
                     (begin
                     (jreturn #t))))))
-            (if (eq? _buildingDirection (get-field f_DOWN (DirectionFactory.jm_getInstance_0)))
+            (if (eq? _buildingDirection (JR.get-field f_DOWN (DirectionFactory.jm_getInstance_0)))
             (begin
-            (JR.className (get-field f_rtsLayer2LogHelper this))
+            (JR.send (JR.get-field f_rtsLayer2LogHelper this) jm_buildingDown_1 this)
             (if (and (> _angle 180) (< _angle 360))
                 (begin
-                (JR.className (get-field f_rtsLayer2LogHelper this))
-                (JR.className (send this jm_getGameKeyEventList_0))
+                (JR.send (JR.get-field f_rtsLayer2LogHelper this) jm_buildingChaseLeft_2 this _angle)
+                (JR.send (JR.send this jm_getGameKeyEventList_0) jm_add_1 (JR.send _gameKeyEventFactory jm_getInstanceForKey_2 this (Canvas.jstatic_RIGHT)))
                 (when (> _angle 315)
                     (begin
                     (jreturn #t))))
                 (begin
-                (JR.className (get-field f_rtsLayer2LogHelper this))
-                (JR.className (send this jm_getGameKeyEventList_0))
+                (JR.send (JR.get-field f_rtsLayer2LogHelper this) jm_buildingChaseRight_2 this _angle)
+                (JR.send (JR.send this jm_getGameKeyEventList_0) jm_add_1 (JR.send _gameKeyEventFactory jm_getInstanceForKey_2 this (Canvas.jstatic_LEFT)))
                 (when (< _angle 45)
                     (begin
                     (jreturn #t))))))
-            (if (eq? _buildingDirection (get-field f_LEFT (DirectionFactory.jm_getInstance_0)))
+            (if (eq? _buildingDirection (JR.get-field f_LEFT (DirectionFactory.jm_getInstance_0)))
             (begin
-            (JR.className (get-field f_rtsLayer2LogHelper this))
+            (JR.send (JR.get-field f_rtsLayer2LogHelper this) jm_buildingLeft_0)
             (if (and (> _angle 90) (< _angle 270))
                 (begin
-                (JR.className (get-field f_rtsLayer2LogHelper this))
-                (JR.className (send this jm_getGameKeyEventList_0))
+                (JR.send (JR.get-field f_rtsLayer2LogHelper this) jm_buildingChaseDown_2 this _angle)
+                (JR.send (JR.send this jm_getGameKeyEventList_0) jm_add_1 (JR.send _gameKeyEventFactory jm_getInstanceForKey_2 this (Canvas.jstatic_LEFT)))
                 (when (< _angle 135)
                     (begin
                     (jreturn #t))))
                 (begin
-                (JR.className (get-field f_rtsLayer2LogHelper this))
-                (JR.className (send this jm_getGameKeyEventList_0))
+                (JR.send (JR.get-field f_rtsLayer2LogHelper this) jm_buildingChaseUp_2 this _angle)
+                (JR.send (JR.send this jm_getGameKeyEventList_0) jm_add_1 (JR.send _gameKeyEventFactory jm_getInstanceForKey_2 this (Canvas.jstatic_RIGHT)))
                 (when (> _angle 45)
                     (begin
                     (jreturn #t))))))
-            (if (eq? _buildingDirection (get-field f_RIGHT (DirectionFactory.jm_getInstance_0)))
+            (if (eq? _buildingDirection (JR.get-field f_RIGHT (DirectionFactory.jm_getInstance_0)))
             (begin
-            (JR.className (get-field f_rtsLayer2LogHelper this))
+            (JR.send (JR.get-field f_rtsLayer2LogHelper this) jm_buildingRight_0)
             (if (and (> _angle 90) (< _angle 270))
                 (begin
-                (JR.className (get-field f_rtsLayer2LogHelper this))
-                (JR.className (send this jm_getGameKeyEventList_0))
+                (JR.send (JR.get-field f_rtsLayer2LogHelper this) jm_buildingChaseDown_2 this _angle)
+                (JR.send (JR.send this jm_getGameKeyEventList_0) jm_add_1 (JR.send _gameKeyEventFactory jm_getInstanceForKey_2 this (Canvas.jstatic_RIGHT)))
                 (when (> _angle 225)
                     (begin
                     (jreturn #t))))
                 (begin
-                (JR.className (get-field f_rtsLayer2LogHelper this))
-                (JR.className (send this jm_getGameKeyEventList_0))
+                (JR.send (JR.get-field f_rtsLayer2LogHelper this) jm_buildingChaseUp_2 this _angle)
+                (JR.send (JR.send this jm_getGameKeyEventList_0) jm_add_1 (JR.send _gameKeyEventFactory jm_getInstanceForKey_2 this (Canvas.jstatic_LEFT)))
                 (when (and (< _angle 315) (> _angle 180))
                     (begin
                     (jreturn #t))))))
@@ -211,37 +212,38 @@
     (define/override (jm_getSurroundingGeographicMapCellPositionList_0)
     (let ([_geographicMapCompositeInterface JR.null][_geographicMapInterface JR.null])
       (let/ec jreturn
-        (set! _geographicMapCompositeInterface (get-field f_allBinaryGameLayerManagerP this))
-        (set! _geographicMapInterface (vector-ref (send _geographicMapCompositeInterface jm_getGeographicMapInterface_0) 0))
-        (JR.className (get-field f_geographicMapCellPositionAreaBase this))
-        (jreturn (JR.className (get-field f_geographicMapCellPositionAreaBase this))))))
+        (set! _geographicMapCompositeInterface (JR.get-field f_allBinaryGameLayerManagerP this))
+        (set! _geographicMapInterface (vector-ref (JR.send _geographicMapCompositeInterface jm_getGeographicMapInterface_0) 0))
+        (JR.send (JR.get-field f_geographicMapCellPositionAreaBase this) jm_update_1 _geographicMapInterface)
+        (jreturn (JR.send (JR.get-field f_geographicMapCellPositionAreaBase this) jm_getSurroundingGeographicMapCellPositionList_0)))))
     (define/override (jm_setSelected_1 _selected)
     (let ()
       (let/ec jreturn
         (super jm_setSelected_1 _selected)
-        (when (get-field f_debug this)
+        (when (JR.get-field f_debug this)
             (begin
             (if _selected
                 (begin
-                (set-field! f_waypointLogHelperP this (WaypointSelectedLogHelper.jm_getInstance_0))
-                (set-field! f_waypoint2LogHelperP this (Waypoint2SelectedLogHelper.jm_getInstance_0))
-                (set-field! f_waypointRunnableLogHelperP this (WaypointRunnableSelectedLogHelper.jm_getInstance_0)))
+                (JR.set-field! f_waypointLogHelperP this (WaypointSelectedLogHelper.jm_getInstance_0))
+                (JR.set-field! f_waypoint2LogHelperP this (Waypoint2SelectedLogHelper.jm_getInstance_0))
+                (JR.set-field! f_waypointRunnableLogHelperP this (WaypointRunnableSelectedLogHelper.jm_getInstance_0)))
                 (begin
-                (set-field! f_waypointLogHelperP this (WaypointLogHelper.jm_getInstance_0))
-                (set-field! f_waypoint2LogHelperP this (Waypoint2LogHelper.jm_getInstance_0))
-                (set-field! f_waypointRunnableLogHelperP this (WaypointRunnableLogHelper.jm_getInstance_0)))))))))
+                (JR.set-field! f_waypointLogHelperP this (WaypointLogHelper.jm_getInstance_0))
+                (JR.set-field! f_waypoint2LogHelperP this (Waypoint2LogHelper.jm_getInstance_0))
+                (JR.set-field! f_waypointRunnableLogHelperP this (WaypointRunnableLogHelper.jm_getInstance_0)))))))))
     (define/override (jm_onDestroyed_1 _destroyedEvent)
     (let ([_layerInterface JR.null][_waypoint JR.null])
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (_e)
-            (JR.className (get-field f_logUtil this)))])
-            (set! _layerInterface (send _destroyedEvent jm_getLayerInterface_0))
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this "onDestroyed" _e)))])
+            (set! _layerInterface (JR.send _destroyedEvent jm_getLayerInterface_0))
             (when (eq? _layerInterface this)
                 (begin
-                (send (DestroyedEventHandler.jm_getInstance_0) jm_removeListener_1 this)
-                (set! _waypoint (send (send this jm_getWaypointBehavior_0) jm_getWaypoint_0))
-                (send _waypoint jm_reset_0)))))))))
+                (JR.send (DestroyedEventHandler.jm_getInstance_0) jm_removeListener_1 this)
+                (set! _waypoint (JR.send (JR.send this jm_getWaypointBehavior_0) jm_getWaypoint_0))
+                (JR.send _waypoint jm_reset_0)))))))))
 (define (AdvancedRTSGameLayer.jclassValue) AdvancedRTSGameLayer%)
+(JR.registerType "AdvancedRTSGameLayer" AdvancedRTSGameLayer%)
 
 (JR.registerClass! AdvancedRTSGameLayer% RTSLayer% #f)
 
@@ -255,12 +257,12 @@
     (let ()
       (let/ec jreturn
         (void)
-        (send this jm_setVisible_1 #f)
-        (send this jm_setWaypointBehavior_1 (WaypointBehaviorBase.jnew_0))
-        (set-field! f_shakeListener this (get-field f_shakeListener _advancedRTSProperties))
-        (set-field! f_vibration this (get-field f_vibration _advancedRTSProperties))
-        (set-field! f_duration this (get-field f_duration _advancedRTSProperties))
-        (send this jm_setParentLayer_1 _parentLayer))))
+        (JR.send this jm_setVisible_1 #f)
+        (JR.send this jm_setWaypointBehavior_1 (WaypointBehaviorBase.jnew_0))
+        (JR.set-field! f_shakeListener this (JR.get-field f_shakeListener _advancedRTSProperties))
+        (JR.set-field! f_vibration this (JR.get-field f_vibration _advancedRTSProperties))
+        (JR.set-field! f_duration this (JR.get-field f_duration _advancedRTSProperties))
+        (JR.send this jm_setParentLayer_1 _parentLayer))))
 (define (AdvancedRTSGameLayer.jnew_18 _remoteInfo _parentLayer _advancedRTSProperties _groupInterface _rootName _name _healthInterface _rtsFormInput _animationInterfaceFactoryInterface _emptyAnimationInterfaceFactoryInterface _baseAnimationInterfaceFactoryInterface _buildAnimationInterfaceFactoryInterface _verticleBuildAnimationInterfaceFactoryInterface _proceduralAnimationInterfaceFactoryInterface _rectangle _x _y _viewPosition)
   (JR.clinitChain RTSLayer%)
   (define this (new AdvancedRTSGameLayer% [jclass "AdvancedRTSGameLayer"]))
@@ -273,7 +275,7 @@
       (let/ec jreturn
         (set! _nullAnimationInterfaceFactoryInterface (NullAnimationFactory.jm_getFactoryInstance_0))
         (set! _nullIndexedAnimationInterfaceFactoryInterface (NullIndexedAnimationFactory.jm_getFactoryInstance_0))
-        (jreturn (AdvancedRTSGameLayer.jnew_18 (RemoteInfo.jstatic_REMOTE_INFO) (NullPathFindingLayer.jstatic_NULL_PATH_FINDING_LAYER) (AdvancedRTSProperties.jm_createPropertiesSimulated_0) (get-field f_NULL_GROUP_ARRAY (GroupFactory.jm_getInstance_0)) (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)) (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)) (Health.jstatic_NULL_HEALTH) (NullRTSFormInputFactory.jm_getInstance_0) _nullAnimationInterfaceFactoryInterface _nullIndexedAnimationInterfaceFactoryInterface _nullAnimationInterfaceFactoryInterface _nullAnimationInterfaceFactoryInterface _nullIndexedAnimationInterfaceFactoryInterface (NullIndexedAnimationFactory.jm_getFactoryInstance_0) (RectangleFactory.jstatic_SINGLETON) 0 0 (TileLayerPositionIntoViewPosition.jnew_0))))))
+        (jreturn (AdvancedRTSGameLayer.jnew_18 (RemoteInfo.jstatic_REMOTE_INFO) (NullPathFindingLayer.jstatic_NULL_PATH_FINDING_LAYER) (AdvancedRTSProperties.jm_createPropertiesSimulated_0) (JR.get-field f_NULL_GROUP_ARRAY (GroupFactory.jm_getInstance_0)) (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)) (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)) (Health.jstatic_NULL_HEALTH) (NullRTSFormInputFactory.jm_getInstance_0) _nullAnimationInterfaceFactoryInterface _nullIndexedAnimationInterfaceFactoryInterface _nullAnimationInterfaceFactoryInterface _nullAnimationInterfaceFactoryInterface _nullIndexedAnimationInterfaceFactoryInterface (NullIndexedAnimationFactory.jm_getFactoryInstance_0) (RectangleFactory.jstatic_SINGLETON) 0 0 (TileLayerPositionIntoViewPosition.jnew_0))))))
 
 
 

@@ -1,61 +1,54 @@
--- Generated Code Do Not Modify
--- package org.allbinary.graphics
+#lang racket/base
+;; Generated Code Do Not Modify
+;; package org.allbinary.graphics
 
-local Bitmap = require("android.graphics.Bitmap")
-local PlatformBitmapBase = require("org.allbinary.platform.graphics.PlatformBitmapBase")
+(require racket/class racket/lazy-require
+  "../../../allbinary_java.rkt"
+  "../../../org/allbinary/platform/graphics/PlatformBitmapBase.rkt")
+(provide (all-defined-out))
+(provide (all-from-out "../../../org/allbinary/platform/graphics/PlatformBitmapBase.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define OpenGLBitmap%
+  (class PlatformBitmapBase%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.OpenGLBitmap")
+    (field [f_bitmap JR.null])
+    (define/public (jm_getPixels_7 _pixels _offset _stride _x _y _width _height)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_bitmap this) jm_getPixels_7 _pixels _offset _stride _x _y _width _height))))
+    (define/public (jm_setPixels_7 _pixels _offset _stride _x _y _width _height)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_bitmap this) jm_setPixels_7 _pixels _offset _stride _x _y _width _height))))
+    (define/override (jm_getWidth_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.send (JR.get-field f_bitmap this) jm_getWidth_0)))))
+    (define/override (jm_getHeight_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.send (JR.get-field f_bitmap this) jm_getHeight_0)))))
+    (define/public (jm_recycle_0)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_bitmap this) jm_recycle_0))))))
+(define (OpenGLBitmap.jclassValue) OpenGLBitmap%)
+(JR.registerType "OpenGLBitmap" OpenGLBitmap%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! OpenGLBitmap% PlatformBitmapBase% #f)
 
-local OpenGLBitmap = {}
-OpenGLBitmap.__index = OpenGLBitmap
-OpenGLBitmap.className = "OpenGLBitmap"
-setmetatable(OpenGLBitmap, {__index = PlatformBitmapBase})
-
-function OpenGLBitmap:_init_fields()
-    self.bitmap = nil
-end
-
-
-function OpenGLBitmap.new(bitmap)
-    local self = setmetatable(PlatformBitmapBase.new(), OpenGLBitmap)
-    self:_init_fields()
-        self.bitmap = bitmap
-    return self
-end
-
-
-function OpenGLBitmap:getPixels(pixels, offset, stride, x, y, width, height)
-        self.bitmap:getPixels(pixels, offset, stride, x, y, width, height)
-end
-
-
-function OpenGLBitmap:setPixels(pixels, offset, stride, x, y, width, height)
-        self.bitmap:setPixels(pixels, offset, stride, x, y, width, height)
-end
-
-
-function OpenGLBitmap:getWidth()
-        return self.bitmap:getWidth()
-end
-
-
-function OpenGLBitmap:getHeight()
-        return self.bitmap:getHeight()
-end
+(define (OpenGLBitmap.jinit_1 this _bitmap)
+  (PlatformBitmapBase.jinit_0 this)
+    
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_bitmap this _bitmap))))
+(define (OpenGLBitmap.jnew_1 _bitmap)
+  (JR.clinitChain PlatformBitmapBase%)
+  (define this (new OpenGLBitmap% [jclass "OpenGLBitmap"]))
+  (OpenGLBitmap.jinit_1 this _bitmap)
+  this)
 
 
-function OpenGLBitmap:recycle()
-        self.bitmap:recycle()
-end
-
-return OpenGLBitmap
 

@@ -22,9 +22,11 @@
 (define SensorActionFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.layer.SensorActionFactory")
     (field [f_ATTACK JR.null])
     (field [f_EVADE JR.null])))
 (define (SensorActionFactory.jclassValue) SensorActionFactory%)
+(JR.registerType "SensorActionFactory" SensorActionFactory%)
 
 (define SensorActionFactory.jcell_instance 'jnone)
 (define (SensorActionFactory.jstatic_instance)

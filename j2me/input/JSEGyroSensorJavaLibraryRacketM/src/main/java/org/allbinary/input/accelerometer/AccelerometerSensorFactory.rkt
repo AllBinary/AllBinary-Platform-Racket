@@ -23,8 +23,10 @@
 
 (define AccelerometerSensorFactory%
   (class JObject%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.input.accelerometer.AccelerometerSensorFactory")))
 (define (AccelerometerSensorFactory.jclassValue) AccelerometerSensorFactory%)
+(JR.registerType "AccelerometerSensorFactory" AccelerometerSensorFactory%)
 
 (define AccelerometerSensorFactory.jcell_allBinaryAccelerometerSensor 'jnone)
 (define (AccelerometerSensorFactory.jstatic_allBinaryAccelerometerSensor)
@@ -44,13 +46,13 @@
       (let/ec jreturn
         (set! _features (Features.jm_getInstance_0))
         (set! _sensorFeatureFactory (SensorFeatureFactory.jm_getInstance_0))
-        (if (send _features jm_isFeature_1 (get-field f_ORIENTATION_SENSORS _sensorFeatureFactory))
+        (if (JR.send _features jm_isFeature_1 (JR.get-field f_ORIENTATION_SENSORS _sensorFeatureFactory))
             (begin
             (raise (JR.newException "Exception" "No Orientation Sensors")))
-            (if (send _features jm_isFeature_1 (get-field f_SIMULATED_ORIENTATION_SENSORS _sensorFeatureFactory))
+            (if (JR.send _features jm_isFeature_1 (JR.get-field f_SIMULATED_ORIENTATION_SENSORS _sensorFeatureFactory))
             (begin
             (raise (JR.newException "Exception" "No Simulation Sensors")))
-            (if (send _features jm_isFeature_1 (get-field f_NO_ORIENTATION _sensorFeatureFactory))
+            (if (JR.send _features jm_isFeature_1 (JR.get-field f_NO_ORIENTATION _sensorFeatureFactory))
             (begin
             (set! AccelerometerSensorFactory.jcell_allBinaryAccelerometerSensor (NoAccelerometerSensor.jnew_0)))
             (begin

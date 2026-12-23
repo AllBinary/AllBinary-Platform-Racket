@@ -1,64 +1,63 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.logic.io
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.io
 
-local AbFile = require("org.allbinary.logic.io.file.AbFile")
+(require racket/class racket/lazy-require
+  "../../../../allbinary_java.rkt")
+(lazy-require ["./AbFileOutputStream.rkt" (AbFileOutputStream.jm_createFromAbFile_1)])
+(lazy-require ["./AbDataOutputStream.rkt" (AbDataOutputStream.jnew_1)])
+(lazy-require ["./FileStreamFactory.rkt" (FileStreamFactory.jm_getInstance_0)])
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define DataOutputStreamFactory%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.io.DataOutputStreamFactory")
+    (define/public (jm_getInstanceForAbFile_1 _file)
+    (let ([_idFileOutputStream JR.null][_idOutData JR.null])
+      (let/ec jreturn
+        (set! _idFileOutputStream (AbFileOutputStream.jm_createFromAbFile_1 _file))
+        (set! _idOutData (AbDataOutputStream.jnew_1 _idFileOutputStream))
+        (jreturn _idOutData))))
+    (define/public (jm_getInstance_2 _filePath _fileName)
+    (let ([_fileStreamFactory JR.null][_fileOutputStream JR.null][_idOutData JR.null])
+      (let/ec jreturn
+        (set! _fileStreamFactory (FileStreamFactory.jm_getInstance_0))
+        (set! _fileOutputStream (JR.send _fileStreamFactory jm_getFileOutputStreamInstance_2 _filePath _fileName))
+        (set! _idOutData (AbDataOutputStream.jnew_1 _fileOutputStream))
+        (jreturn _idOutData))))))
+(define (DataOutputStreamFactory.jclassValue) DataOutputStreamFactory%)
+(JR.registerType "DataOutputStreamFactory" DataOutputStreamFactory%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define DataOutputStreamFactory.jcell_instance 'jnone)
+(define (DataOutputStreamFactory.jstatic_instance)
+  (when (eq? DataOutputStreamFactory.jcell_instance 'jnone) (set! DataOutputStreamFactory.jcell_instance (DataOutputStreamFactory.jnew_0)))
+  DataOutputStreamFactory.jcell_instance)
+(define (DataOutputStreamFactory.jsetstatic_instance value) (set! DataOutputStreamFactory.jcell_instance value))
 
-local DataOutputStreamFactory = {}
-DataOutputStreamFactory.__index = DataOutputStreamFactory
-DataOutputStreamFactory.className = "DataOutputStreamFactory"
+(define (DataOutputStreamFactory.jinit_0 this)
+  (void))
+(define (DataOutputStreamFactory.jnew_0)
+  (define this (new DataOutputStreamFactory% [jclass "DataOutputStreamFactory"]))
+  (DataOutputStreamFactory.jinit_0 this)
+  this)
 
-function DataOutputStreamFactory.new()
-    local self = setmetatable({}, DataOutputStreamFactory)
-    return self
-end
-
-
-function DataOutputStreamFactory.getInstance()
-        return DataOutputStreamFactory.instance
-end
-
-
--- throws Exception
-function DataOutputStreamFactory:getInstanceForAbFile(file)
-        local idFileOutputStream = AbFileOutputStream.createFromAbFile(file)
-        local idOutData = AbDataOutputStream.new(idFileOutputStream)
-        return idOutData
-end
+(define (DataOutputStreamFactory.jm_getInstance_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (DataOutputStreamFactory.jstatic_instance)))))
 
 
--- throws Exception
--- Java overloaded method: Lua keeps the last definition
-function DataOutputStreamFactory:getInstance(filePath, fileName)
-        local fileStreamFactory = FileStreamFactory.getInstance()
-        local fileOutputStream = fileStreamFactory:getFileOutputStreamInstance(filePath, fileName)
-        local idOutData = AbDataOutputStream.new(fileOutputStream)
-        return idOutData
-end
-
-DataOutputStreamFactory.instance = DataOutputStreamFactory.new()
-
-return DataOutputStreamFactory
 

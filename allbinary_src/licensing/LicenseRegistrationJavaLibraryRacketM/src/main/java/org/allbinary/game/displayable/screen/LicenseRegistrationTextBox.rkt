@@ -1,119 +1,113 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.game.displayable.screen
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.game.displayable.screen
 
--- local Command = require("javax.microedition.lcdui.Command")
--- local CommandListener = require("javax.microedition.lcdui.CommandListener")
--- local Font = require("javax.microedition.lcdui.Font")
--- local Graphics = require("javax.microedition.lcdui.Graphics")
--- local TextField = require("javax.microedition.lcdui.TextField")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
-local StringUtil = require("org.allbinary.logic.string.StringUtil")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local GameCommandsFactory = require("org.allbinary.game.commands.GameCommandsFactory")
-local BasicColor = require("org.allbinary.graphics.color.BasicColor")
-local BasicColorFactory = require("org.allbinary.graphics.color.BasicColorFactory")
-local CustomTextBox = require("org.allbinary.graphics.form.item.CustomTextBox")
-local NullPaintable = require("org.allbinary.graphics.paint.NullPaintable")
-local Paintable = require("org.allbinary.graphics.paint.Paintable")
-local SimpleTextPaintable = require("org.allbinary.graphics.paint.SimpleTextPaintable")
-local VirtualKeyboardEventHandler = require("org.allbinary.input.event.VirtualKeyboardEventHandler")
+(require racket/class racket/lazy-require
+  "../../../../../allbinary_java.rkt"
+  "../../../../../org/allbinary/graphics/form/item/CustomTextBox.rkt")
+(lazy-require ["../../../../../javax/microedition/lcdui/Command.rkt" (Command.jnew_4 Command.jstatic_SCREEN)])
+(lazy-require ["../../../../../javax/microedition/lcdui/Font.rkt" (Font.jm_getDefaultFont_0)])
+(lazy-require ["../../../../../javax/microedition/lcdui/TextField.rkt" (TextField.jstatic_ANY)])
+(lazy-require ["../../../../../org/allbinary/logic/string/StringUtil.rkt" (StringUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/game/commands/GameCommandsFactory.rkt" (GameCommandsFactory.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/graphics/color/BasicColorFactory.rkt" (BasicColorFactory.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/graphics/paint/NullPaintable.rkt" (NullPaintable.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/graphics/paint/SimpleTextPaintable.rkt" (SimpleTextPaintable.jnew_2)])
+(lazy-require ["../../../../../org/allbinary/input/event/VirtualKeyboardEventHandler.rkt" (VirtualKeyboardEventHandler.jm_getInstance_0)])
+(provide (all-defined-out))
+(provide (all-from-out "../../../../../org/allbinary/graphics/form/item/CustomTextBox.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define LicenseRegistrationTextBox%
+  (class CustomTextBox%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.displayable.screen.LicenseRegistrationTextBox")
+    (field [f_pleaseWaitPaintable JR.null])
+    (field [f_paintable JR.null])
+    (define/override (jm_initCommands_1 _cmdListener)
+    (let ()
+      (let/ec jreturn
+        (JR.send this jm_removeAllCommands_0)
+        (JR.send this jm_addCommand_1 (JR.get-field f_CLOSE_AND_SHOW_GAME_CANVAS (GameCommandsFactory.jm_getInstance_0)))
+        (JR.send this jm_addCommand_1 (JR.get-field f_TOGGLE_KEYBOARD (GameCommandsFactory.jm_getInstance_0)))
+        (JR.send this jm_addCommand_1 (LicenseRegistrationTextBox.jstatic_SUBMIT_COMMAND))
+        (JR.send this jm_setCommandListener_1 _cmdListener))))
+    (define/override (jm_open_0)
+    (let ([_virtualKeyboardEventHandler JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this "open" _e)))])
+            (set! _virtualKeyboardEventHandler (VirtualKeyboardEventHandler.jm_getInstance_0))
+            (JR.send _virtualKeyboardEventHandler jm_fireEvent_1 (JR.get-field f_SHOW_EVENT _virtualKeyboardEventHandler)))
+        (super jm_open_0)
+        (JR.set-field! f_paintable this (NullPaintable.jm_getInstance_0))
+        (JR.send this jm_repaint_0))))
+    (define/override (jm_close_0)
+    (let ([_virtualKeyboardEventHandler JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this "open" _e)))])
+            (set! _virtualKeyboardEventHandler (VirtualKeyboardEventHandler.jm_getInstance_0))
+            (JR.send _virtualKeyboardEventHandler jm_fireEvent_1 (JR.get-field f_HIDE_EVENT _virtualKeyboardEventHandler)))
+        (JR.set-field! f_paintable this (JR.get-field f_pleaseWaitPaintable this))
+        (JR.send this jm_repaint_0)
+        (super jm_close_0))))
+    (define/override (jm_paint_1 _graphics)
+    (let ()
+      (let/ec jreturn
+        (super jm_paint_1 _graphics)
+        (JR.send (JR.get-field f_paintable this) jm_paint_1 _graphics))))
+    (define/override (jm_submit_0)
+    (let ([_commandListener JR.null])
+      (let/ec jreturn
+        (set! _commandListener (JR.send this jm_getCustomCommandListener_0))
+        (JR.send _commandListener jm_commandAction_2 (LicenseRegistrationTextBox.jstatic_SUBMIT_COMMAND) this))))))
+(define (LicenseRegistrationTextBox.jclassValue) LicenseRegistrationTextBox%)
+(JR.registerType "LicenseRegistrationTextBox" LicenseRegistrationTextBox%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! LicenseRegistrationTextBox% CustomTextBox% #f)
 
-local LicenseRegistrationTextBox = {}
-LicenseRegistrationTextBox.__index = LicenseRegistrationTextBox
-LicenseRegistrationTextBox.className = "LicenseRegistrationTextBox"
-setmetatable(LicenseRegistrationTextBox, {__index = CustomTextBox})
+(define LicenseRegistrationTextBox.jcell_DISPLAY_COMMAND 'jnone)
+(define (LicenseRegistrationTextBox.jstatic_DISPLAY_COMMAND)
+  (JR.clinitChain CustomTextBox%)
+  (when (eq? LicenseRegistrationTextBox.jcell_DISPLAY_COMMAND 'jnone) (set! LicenseRegistrationTextBox.jcell_DISPLAY_COMMAND (Command.jnew_4 "Register" (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)) (Command.jstatic_SCREEN) 3)))
+  LicenseRegistrationTextBox.jcell_DISPLAY_COMMAND)
+(define (LicenseRegistrationTextBox.jsetstatic_DISPLAY_COMMAND value)
+  (JR.clinitChain CustomTextBox%) (set! LicenseRegistrationTextBox.jcell_DISPLAY_COMMAND value))
 
-function LicenseRegistrationTextBox:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.pleaseWaitPaintable = SimpleTextPaintable.new(self.commonStrings.PLEASE_WAIT, BasicColorFactory.getInstance().WHITE)
-    self.paintable = NullPaintable.getInstance()
-end
+(define LicenseRegistrationTextBox.jcell_SUBMIT_COMMAND 'jnone)
+(define (LicenseRegistrationTextBox.jstatic_SUBMIT_COMMAND)
+  (JR.clinitChain CustomTextBox%)
+  (when (eq? LicenseRegistrationTextBox.jcell_SUBMIT_COMMAND 'jnone) (set! LicenseRegistrationTextBox.jcell_SUBMIT_COMMAND (Command.jnew_4 "Submit" (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)) (Command.jstatic_SCREEN) 3)))
+  LicenseRegistrationTextBox.jcell_SUBMIT_COMMAND)
+(define (LicenseRegistrationTextBox.jsetstatic_SUBMIT_COMMAND value)
+  (JR.clinitChain CustomTextBox%) (set! LicenseRegistrationTextBox.jcell_SUBMIT_COMMAND value))
 
-
-function LicenseRegistrationTextBox.new(cmdListener, backgrounBasicColor, foregroundBasicColor)
-    local self = setmetatable(CustomTextBox.new(cmdListener, "Enter Registration Code:", StringUtil.getInstance().EMPTY_STRING, 60, TextField.ANY, Font.getDefaultFont(), backgrounBasicColor, foregroundBasicColor), LicenseRegistrationTextBox)
-    self:_init_fields()
-        -- super(...) made self above
-    return self
-end
-
-
-function LicenseRegistrationTextBox:initCommands(cmdListener)
-        self:removeAllCommands()
-        self:addCommand(GameCommandsFactory.getInstance().CLOSE_AND_SHOW_GAME_CANVAS)
-        self:addCommand(GameCommandsFactory.getInstance().TOGGLE_KEYBOARD)
-        self:addCommand(LicenseRegistrationTextBox.SUBMIT_COMMAND)
-        self:setCommandListener(cmdListener)
-end
-
-
-function LicenseRegistrationTextBox:open()
-        local try_ok, try_error = pcall(function()
-            local virtualKeyboardEventHandler = VirtualKeyboardEventHandler.getInstance()
-            virtualKeyboardEventHandler:fireEvent(virtualKeyboardEventHandler.SHOW_EVENT)
-        end)
-        if not try_ok then
-            local e = try_error
-            self.logUtil:put(self.commonStrings.EXCEPTION, self, "open", e)
-        end
-        CustomTextBox.open(self)
-        self.paintable = NullPaintable.getInstance()
-        self:repaint()
-end
+(define (LicenseRegistrationTextBox.jinit_3 this _cmdListener _backgrounBasicColor _foregroundBasicColor)
+  (CustomTextBox.jinit_8 this _cmdListener "Enter Registration Code:" (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)) 60 (TextField.jstatic_ANY) (Font.jm_getDefaultFont_0) _backgrounBasicColor _foregroundBasicColor)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_pleaseWaitPaintable this (SimpleTextPaintable.jnew_2 (JR.get-field f_PLEASE_WAIT (JR.get-field f_commonStrings this)) (JR.get-field f_WHITE (BasicColorFactory.jm_getInstance_0))))
+    (set-field! f_paintable this (NullPaintable.jm_getInstance_0))
+    (let ()
+      (let/ec jreturn
+        (void))))
+(define (LicenseRegistrationTextBox.jnew_3 _cmdListener _backgrounBasicColor _foregroundBasicColor)
+  (JR.clinitChain CustomTextBox%)
+  (define this (new LicenseRegistrationTextBox% [jclass "LicenseRegistrationTextBox"]))
+  (LicenseRegistrationTextBox.jinit_3 this _cmdListener _backgrounBasicColor _foregroundBasicColor)
+  this)
 
 
--- throws Exception
-function LicenseRegistrationTextBox:close()
-        local try_ok, try_error = pcall(function()
-            local virtualKeyboardEventHandler = VirtualKeyboardEventHandler.getInstance()
-            virtualKeyboardEventHandler:fireEvent(virtualKeyboardEventHandler.HIDE_EVENT)
-        end)
-        if not try_ok then
-            local e = try_error
-            self.logUtil:put(self.commonStrings.EXCEPTION, self, "open", e)
-        end
-        self.paintable = self.pleaseWaitPaintable
-        self:repaint()
-        CustomTextBox.close(self)
-end
-
-
-function LicenseRegistrationTextBox:paint(graphics)
-        CustomTextBox.paint(self, graphics)
-        self.paintable:paint(graphics)
-end
-
-
-function LicenseRegistrationTextBox:submit()
-        local commandListener = self:getCustomCommandListener()
-        commandListener:commandAction(LicenseRegistrationTextBox.SUBMIT_COMMAND, self)
-end
-
-LicenseRegistrationTextBox.DISPLAY_COMMAND = Command.new("Register", StringUtil.getInstance().EMPTY_STRING, Command.SCREEN, 3)
-LicenseRegistrationTextBox.SUBMIT_COMMAND = Command.new("Submit", StringUtil.getInstance().EMPTY_STRING, Command.SCREEN, 3)
-
-return LicenseRegistrationTextBox
 

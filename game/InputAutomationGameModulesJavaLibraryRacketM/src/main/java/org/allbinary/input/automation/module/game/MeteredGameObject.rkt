@@ -1,176 +1,166 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.input.automation.module.game
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.input.automation.module.game
 
--- local BufferedImage = require("java.awt.image.BufferedImage")
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local CommonSeps = require("org.allbinary.string.CommonSeps")
-local MeteredGameObjectInterface = require("org.allbinary.input.automation.module.game.MeteredGameObjectInterface")
+(require racket/class racket/lazy-require
+  "../../../../../../allbinary_java.rkt"
+  "../../../../../../java/awt/image/BufferedImage.rkt"
+  "../../../../../../java/lang/Integer.rkt"
+  "../../../../../../java/lang/Double.rkt"
+  "./MeteredGameObjectInterface.rkt")
+(lazy-require ["../../../../../../org/allbinary/logic/string/StringMaker.rkt" (StringMaker.jnew_0)])
+(lazy-require ["../../../../../../org/allbinary/string/CommonSeps.rkt" (CommonSeps.jm_getInstance_0)])
+(lazy-require ["./GraphicsAnalysisUtil.rkt" (GraphicsAnalysisUtil.jm_getNominator_4)])
+(provide (all-defined-out))
+(provide (all-from-out "./MeteredGameObjectInterface.rkt"))
 
-local function java_new_array(default, size, ...)
-    local array = {n = size}
-    for index = 1, size do
-        if select("#", ...) > 0 then array[index] = java_new_array(default, ...) else array[index] = default end
-    end
-    return array
-end
+(define MeteredGameObject%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.input.automation.module.game.MeteredGameObject")
+    (field [f_ratios JR.null])
+    (field [f_good #f])
+    (field [f_dropping #f])
+    (field [f_minX JR.null])
+    (field [f_maxX JR.null])
+    (field [f_y JR.null])
+    (field [f_size JR.null])
+    (field [f_RATIOS_LABEL JR.null])
+    (field [f_IS_GOOD_LABEL JR.null])
+    (field [f_IS_DROPPPING_LABEL JR.null])
+    (define/public (jm_isGood_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_good this)))))
+    (define/public (jm_setGood_1 _good)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_good this _good))))
+    (define/public (jm_isDropping_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_dropping this)))))
+    (define/public (jm_setDropping_1 _dropping)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_dropping this _dropping))))
+    (define/public (jm_getRatios_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_ratios this)))))
+    (define/override (jm_toString_0)
+    (let ([_stringBuffer JR.null][_commonSeps JR.null][_index JR.null])
+      (let/ec jreturn
+        (set! _stringBuffer (StringMaker.jnew_0))
+        (set! _commonSeps (CommonSeps.jm_getInstance_0))
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_NEW_LINE _commonSeps))
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_RATIOS_LABEL this))
+        (begin
+            (set! _index 0)
+            (let/ec jbreak (let jloop () (when (< _index (JR.length (JR.send this jm_getRatios_0)))
+                (let/ec jcontinue
+            (JR.send _stringBuffer jm_append_1 (JR.toString (vector-ref (JR.send this jm_getRatios_0) _index)))
+            (when (< _index (JR.i32 (- (JR.length (JR.send this jm_getRatios_0)) 1)))
+                (begin
+                (JR.send _stringBuffer jm_append_1 (JR.get-field f_COMMA_SEP _commonSeps)))))
+                (set! _index (JR.i32 (+ _index 1))) (jloop)))))
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_NEW_LINE _commonSeps))
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_IS_GOOD_LABEL this))
+        (JR.send _stringBuffer jm_appendboolean_1 (JR.send this jm_isGood_0))
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_NEW_LINE _commonSeps))
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_IS_DROPPPING_LABEL this))
+        (JR.send _stringBuffer jm_appendboolean_1 (JR.send this jm_isDropping_0))
+        (jreturn (JR.send _stringBuffer jm_toString_0)))))
+    (define/public (jm_setRatios_1 _ratios)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_ratios this _ratios))))
+    (define/public (jm_getMinX_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_minX this)))))
+    (define/public (jm_setMinX_1 _minX)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_minX this _minX))))
+    (define/public (jm_getMaxX_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_maxX this)))))
+    (define/public (jm_setMaxX_1 _maxX)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_maxX this _maxX))))
+    (define/public (jm_getY_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_y this)))))
+    (define/public (jm_setY_1 _y)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_y this _y))))
+    (define/public (jm_getSize_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_size this)))))
+    (define/public (jm_setSize_1 _size)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_size this _size))))))
+(define (MeteredGameObject.jclassValue) MeteredGameObject%)
+(JR.registerType "MeteredGameObject" MeteredGameObject%)
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
-
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local MeteredGameObject = {}
-MeteredGameObject.__index = MeteredGameObject
-MeteredGameObject.className = "MeteredGameObject"
-
-function MeteredGameObject:_init_fields()
-    self.ratios = nil
-    self.good = false
-    self.dropping = false
-    self.minX = nil
-    self.maxX = nil
-    self.y = nil
-    self.size = nil
-    self.RATIOS_LABEL = "Ratios: "
-    self.IS_GOOD_LABEL = "isGood: "
-    self.IS_DROPPPING_LABEL = "isDropping: "
-end
-
-
-function MeteredGameObject.new(bufferedImage, minX, maxX, y)
-    local self = setmetatable({}, MeteredGameObject)
-    self:_init_fields()
-        self:setRatios(java_new_array(nil, (bufferedImage.n or #bufferedImage)))
-        self:setMinX(minX)
-        self:setMaxX(maxX)
-        self:setY(y)
-        self:setSize(maxX - minX)
-        for index = 0, (bufferedImage.n or #bufferedImage) - 1 do
-            local nominator = GraphicsAnalysisUtil.getNominator(bufferedImage[index + 1], self:getMinX(), self:getMaxX(), self:getY())
-            self:getRatios()[index + 1] = nominator / self:getSize()
-        end
-        if (self:getRatios()[(bufferedImage.n or #bufferedImage) - 1 + 1] + 0.0) > 0.93 then
-            self:setGood(true)
-        else
-            self:setGood(false)
-        end
-        if (self:getRatios()[(bufferedImage.n or #bufferedImage) - 1 + 1] + 0.0) < (self:getRatios()[1] + 0.0) then
-            self:setDropping(true)
-        else
-            self:setDropping(false)
-        end
-    return self
-end
-
-
-function MeteredGameObject:isGood()
-        return self.good
-end
-
-
-function MeteredGameObject:setGood(good)
-        self.good = good
-end
-
-
-function MeteredGameObject:isDropping()
-        return self.dropping
-end
-
-
-function MeteredGameObject:setDropping(dropping)
-        self.dropping = dropping
-end
-
-
-function MeteredGameObject:getRatios()
-        return self.ratios
-end
-
-
-function MeteredGameObject:toString()
-        local stringBuffer = StringMaker.new()
-        local commonSeps = CommonSeps.getInstance()
-        stringBuffer:append(commonSeps.NEW_LINE)
-        stringBuffer:append(self.RATIOS_LABEL)
-        for index = 0, (self:getRatios().n or #self:getRatios()) - 1 do
-            stringBuffer:append(tostring(self:getRatios()[index + 1]))
-            if index < (self:getRatios().n or #self:getRatios()) - 1 then
-                stringBuffer:append(commonSeps.COMMA_SEP)
-            end
-        end
-        stringBuffer:append(commonSeps.NEW_LINE)
-        stringBuffer:append(self.IS_GOOD_LABEL)
-        stringBuffer:appendboolean(self:isGood())
-        stringBuffer:append(commonSeps.NEW_LINE)
-        stringBuffer:append(self.IS_DROPPPING_LABEL)
-        stringBuffer:appendboolean(self:isDropping())
-        return tostring(stringBuffer)
-end
-MeteredGameObject.__tostring = function(self) return self:toString() end
-
-
-function MeteredGameObject:setRatios(ratios)
-        self.ratios = ratios
-end
-
-
-function MeteredGameObject:getMinX()
-        return self.minX
-end
-
-
-function MeteredGameObject:setMinX(minX)
-        self.minX = minX
-end
-
-
-function MeteredGameObject:getMaxX()
-        return self.maxX
-end
-
-
-function MeteredGameObject:setMaxX(maxX)
-        self.maxX = maxX
-end
-
-
-function MeteredGameObject:getY()
-        return self.y
-end
-
-
-function MeteredGameObject:setY(y)
-        self.y = y
-end
-
-
-function MeteredGameObject:getSize()
-        return self.size
-end
+(define (MeteredGameObject.jinit_4 this _bufferedImage _minX _maxX _y)
+    
+    (set-field! f_good this #f)
+    (set-field! f_dropping this #f)
+    
+    
+    
+    
+    (set-field! f_RATIOS_LABEL this "Ratios: ")
+    (set-field! f_IS_GOOD_LABEL this "isGood: ")
+    (set-field! f_IS_DROPPPING_LABEL this "isDropping: ")
+    (let ([_nominator JR.null][_index JR.null])
+      (let/ec jreturn
+        (JR.send this jm_setRatios_1 (JR.newArray JR.null (JR.length _bufferedImage)))
+        (JR.send this jm_setMinX_1 _minX)
+        (JR.send this jm_setMaxX_1 _maxX)
+        (JR.send this jm_setY_1 _y)
+        (JR.send this jm_setSize_1 (JR.i32 (- _maxX _minX)))
+        (begin
+            (set! _index 0)
+            (let/ec jbreak (let jloop () (when (< _index (JR.length _bufferedImage))
+                (let/ec jcontinue
+            (set! _nominator (GraphicsAnalysisUtil.jm_getNominator_4 (vector-ref _bufferedImage _index) (JR.send this jm_getMinX_0) (JR.send this jm_getMaxX_0) (JR.send this jm_getY_0)))
+            (vector-set! (JR.send this jm_getRatios_0) _index (JR.fdiv _nominator (JR.send this jm_getSize_0))))
+                (set! _index (JR.i32 (+ _index 1))) (jloop)))))
+        (if (> (JR.valueCall (vector-ref (JR.send this jm_getRatios_0) (JR.i32 (- (JR.length _bufferedImage) 1))) 'jm_doubleValue_0) (JR.f32 0.93))
+            (begin
+            (JR.send this jm_setGood_1 #t))
+            (begin
+            (JR.send this jm_setGood_1 #f)))
+        (if (< (JR.valueCall (vector-ref (JR.send this jm_getRatios_0) (JR.i32 (- (JR.length _bufferedImage) 1))) 'jm_doubleValue_0) (JR.valueCall (vector-ref (JR.send this jm_getRatios_0) 0) 'jm_doubleValue_0))
+            (begin
+            (JR.send this jm_setDropping_1 #t))
+            (begin
+            (JR.send this jm_setDropping_1 #f))))))
+(define (MeteredGameObject.jnew_4 _bufferedImage _minX _maxX _y)
+  (define this (new MeteredGameObject% [jclass "MeteredGameObject"]))
+  (MeteredGameObject.jinit_4 this _bufferedImage _minX _maxX _y)
+  this)
 
 
-function MeteredGameObject:setSize(size)
-        self.size = size
-end
-
-return MeteredGameObject
 

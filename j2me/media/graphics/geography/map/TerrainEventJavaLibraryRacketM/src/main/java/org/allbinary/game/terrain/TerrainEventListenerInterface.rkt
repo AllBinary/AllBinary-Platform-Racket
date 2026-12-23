@@ -23,9 +23,11 @@
 (define TerrainEventListenerInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.terrain.TerrainEventListenerInterface")
     (define/public (jm_onTerrainEvent_1 _trackingEvent)
       (raise (JR.newException "AbstractMethodError" "onTerrainEvent")))))
 (define (TerrainEventListenerInterface.jclassValue) TerrainEventListenerInterface%)
+(JR.registerType "TerrainEventListenerInterface" TerrainEventListenerInterface%)
 
 (define (TerrainEventListenerInterface.jinit_0 this)
   (void))

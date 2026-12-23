@@ -1,124 +1,118 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.input.automation.module.game.skill
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.input.automation.module.game.skill
 
--- local HashMap = require("java.util.HashMap")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
-local StdUtil = require("org.allbinary.logic.StdUtil")
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local CommonSeps = require("org.allbinary.string.CommonSeps")
+(require racket/class racket/lazy-require
+  "../../../../../../../allbinary_java.rkt"
+  "../../../../../../../java/util/HashMap.rkt")
+(lazy-require ["../../../../../../../org/allbinary/util/BasicArrayListD.rkt" (BasicArrayListD.jnew_0)])
+(lazy-require ["../../../../../../../org/allbinary/logic/StdUtil.rkt" (StdUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../../org/allbinary/logic/string/StringMaker.rkt" (StringMaker.jnew_0)])
+(lazy-require ["../../../../../../../org/allbinary/string/CommonSeps.rkt" (CommonSeps.jm_getInstance_0)])
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define GameSkill%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.input.automation.module.game.skill.GameSkill")
+    (field [f_gameSkillType JR.null])
+    (field [f_extra JR.null])
+    (field [f_time 0])
+    (field [f_vector JR.null])
+    (field [f_GAME_SKILL_LABEL JR.null])
+    (field [f_EXTRA_LABEL JR.null])
+    (field [f_TIME_LABEL JR.null])
+    (define/public (jm_getGameSkillType_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_gameSkillType this)))))
+    (define/public (jm_setGameSkillType_1 _gameSkillType)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_gameSkillType this _gameSkillType))))
+    (define/public (jm_getExtra_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_extra this)))))
+    (define/public (jm_setExtra_1 _extra)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_extra this _extra))))
+    (define/public (jm_getTime_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_time this)))))
+    (define/public (jm_setTime_1 _time)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_time this _time))))
+    (define/public (jm_addProperty_1 _gameSkillPropertyInterface)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_vector this) jm_add_1 _gameSkillPropertyInterface))))
+    (define/public (jm_getProperties_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_vector this)))))
+    (define/override (jm_toString_0)
+    (let ([_commonSeps JR.null][_stringBuffer JR.null])
+      (let/ec jreturn
+        (set! _commonSeps (CommonSeps.jm_getInstance_0))
+        (set! _stringBuffer (StringMaker.jnew_0))
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_GAME_SKILL_LABEL this))
+        (JR.send _stringBuffer jm_append_1 (JR.send (JR.send this jm_getGameSkillType_0) jm_toString_0))
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_SPACE _commonSeps))
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_EXTRA_LABEL this))
+        (JR.send _stringBuffer jm_append_1 (JR.send this jm_getExtra_0))
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_SPACE _commonSeps))
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_TIME_LABEL this))
+        (JR.send _stringBuffer jm_appendlong_1 (JR.send this jm_getTime_0))
+        (jreturn (JR.send _stringBuffer jm_toString_0)))))))
+(define (GameSkill.jclassValue) GameSkill%)
+(JR.registerType "GameSkill" GameSkill%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define GameSkill.jcell_hashMap 'jnone)
+(define (GameSkill.jstatic_hashMap)
+  (when (eq? GameSkill.jcell_hashMap 'jnone) (set! GameSkill.jcell_hashMap (JR.send (StdUtil.jm_getInstance_0) jm_createHashMap_0)))
+  GameSkill.jcell_hashMap)
+(define (GameSkill.jsetstatic_hashMap value) (set! GameSkill.jcell_hashMap value))
 
-local GameSkill = {}
-GameSkill.__index = GameSkill
-GameSkill.className = "GameSkill"
+(define (GameSkill.jinit_3 this _gameSkillType _extra _time)
+    
+    
+    
+    
+    (set-field! f_GAME_SKILL_LABEL this "GameSkill: ")
+    (set-field! f_EXTRA_LABEL this "Extra: ")
+    (set-field! f_TIME_LABEL this "Time: ")
+    (let ()
+      (let/ec jreturn
+        (JR.send this jm_setGameSkillType_1 _gameSkillType)
+        (JR.send this jm_setExtra_1 _extra)
+        (JR.send this jm_setTime_1 _time)
+        (JR.set-field! f_vector this (BasicArrayListD.jnew_0))
+        (JR.send (GameSkill.jstatic_hashMap) jm_put_2 (JR.send (JR.send (JR.send (JR.send (StringMaker.jnew_0) jm_append_1 (JR.send (JR.send this jm_getGameSkillType_0) jm_getName_0)) jm_append_1 (JR.get-field f_SPACE (CommonSeps.jm_getInstance_0))) jm_append_1 _extra) jm_toString_0) this))))
+(define (GameSkill.jnew_3 _gameSkillType _extra _time)
+  (define this (new GameSkill% [jclass "GameSkill"]))
+  (GameSkill.jinit_3 this _gameSkillType _extra _time)
+  this)
 
-function GameSkill:_init_fields()
-    self.gameSkillType = nil
-    self.extra = nil
-    self.time = 0
-    self.vector = nil
-    self.GAME_SKILL_LABEL = "GameSkill: "
-    self.EXTRA_LABEL = "Extra: "
-    self.TIME_LABEL = "Time: "
-end
-
-
-function GameSkill.new(gameSkillType, extra, time)
-    local self = setmetatable({}, GameSkill)
-    self:_init_fields()
-        self:setGameSkillType(gameSkillType)
-        self:setExtra(extra)
-        self:setTime(time)
-        self.vector = BasicArrayListD.new()
-        GameSkill.hashMap:put(tostring(StringMaker.new():append(self:getGameSkillType():getName()):append(CommonSeps.getInstance().SPACE):append(extra)), self)
-    return self
-end
-
-
-function GameSkill:getGameSkillType()
-        return self.gameSkillType
-end
+(define (GameSkill.jm_getInstance_2 _gameSkillType _extra)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.send (GameSkill.jstatic_hashMap) jm_get_1 (JR.send (JR.send (JR.send (JR.send (StringMaker.jnew_0) jm_append_1 (JR.send _gameSkillType jm_getName_0)) jm_append_1 (JR.get-field f_SPACE (CommonSeps.jm_getInstance_0))) jm_append_1 _extra) jm_toString_0))))))
 
 
-function GameSkill:setGameSkillType(gameSkillType)
-        self.gameSkillType = gameSkillType
-end
-
-
-function GameSkill:getExtra()
-        return self.extra
-end
-
-
-function GameSkill:setExtra(extra)
-        self.extra = extra
-end
-
-
-function GameSkill:getTime()
-        return self.time
-end
-
-
-function GameSkill:setTime(time)
-        self.time = time
-end
-
-
-function GameSkill:addProperty(gameSkillPropertyInterface)
-        self.vector:add(gameSkillPropertyInterface)
-end
-
-
-function GameSkill:getProperties()
-        return self.vector
-end
-
-
-function GameSkill.getInstance(gameSkillType, extra)
-        return GameSkill.hashMap:get(tostring(StringMaker.new():append(gameSkillType:getName()):append(CommonSeps.getInstance().SPACE):append(extra)))
-end
-
-
-function GameSkill:toString()
-        local commonSeps = CommonSeps.getInstance()
-        local stringBuffer = StringMaker.new()
-        stringBuffer:append(self.GAME_SKILL_LABEL)
-        stringBuffer:append(tostring(self:getGameSkillType()))
-        stringBuffer:append(commonSeps.SPACE)
-        stringBuffer:append(self.EXTRA_LABEL)
-        stringBuffer:append(self:getExtra())
-        stringBuffer:append(commonSeps.SPACE)
-        stringBuffer:append(self.TIME_LABEL)
-        stringBuffer:appendlong(self:getTime())
-        return tostring(stringBuffer)
-end
-GameSkill.__tostring = function(self) return self:toString() end
-
-GameSkill.hashMap = StdUtil.getInstance():createHashMap()
-
-return GameSkill
 

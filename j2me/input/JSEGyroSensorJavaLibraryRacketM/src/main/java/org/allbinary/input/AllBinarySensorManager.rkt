@@ -23,6 +23,7 @@
 (define AllBinarySensorManager%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.input.AllBinarySensorManager")
     (field [f_ORIENTATION_SENSOR_INPUT JR.null])
     (field [f_ORIENTATION_TYPE JR.null])
     (field [f_list JR.null])
@@ -32,15 +33,16 @@
     (define/public (jm_getSensorNamesList_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_list this)))))
+        (jreturn (JR.get-field f_list this)))))
     (define/public (jm_shutdown_0)
     (let ()
       (let/ec jreturn (void))))))
 (define (AllBinarySensorManager.jclassValue) AllBinarySensorManager%)
+(JR.registerType "AllBinarySensorManager" AllBinarySensorManager%)
 
 (define AllBinarySensorManager.jcell_instance 'jnone)
 (define (AllBinarySensorManager.jstatic_instance)
-  (when (eq? AllBinarySensorManager.jcell_instance 'jnone) (set! AllBinarySensorManager.jcell_instance (get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0))))
+  (when (eq? AllBinarySensorManager.jcell_instance 'jnone) (set! AllBinarySensorManager.jcell_instance (JR.get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0))))
   AllBinarySensorManager.jcell_instance)
 (define (AllBinarySensorManager.jsetstatic_instance value) (set! AllBinarySensorManager.jcell_instance value))
 
@@ -58,7 +60,7 @@
 (define (AllBinarySensorManager.jm_getInstance_0)
     (let ()
       (let/ec jreturn
-        (when (eq? (AllBinarySensorManager.jstatic_instance) (get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0)))
+        (when (eq? (AllBinarySensorManager.jstatic_instance) (JR.get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0)))
             (begin
             (set! AllBinarySensorManager.jcell_instance (AllBinarySensorManager.jnew_0))))
         (jreturn (AllBinarySensorManager.jstatic_instance)))))

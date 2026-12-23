@@ -24,6 +24,7 @@
 (define PlatformImage%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "javax.microedition.lcdui.PlatformImage")
     (define/public (jm_getImage_1 _graphicsSurface2)
     (let ()
       (let/ec jreturn
@@ -63,8 +64,9 @@
     (define/public (jm_getData_1 _image)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_NULL_INT_ARRAY (NullUtil.jm_getInstance_0))))))))
+        (jreturn (JR.get-field f_NULL_INT_ARRAY (NullUtil.jm_getInstance_0))))))))
 (define (PlatformImage.jclassValue) PlatformImage%)
+(JR.registerType "PlatformImage" PlatformImage%)
 
 (define (PlatformImage.jinit_0 this)
   (void))

@@ -1,148 +1,144 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.input.automation.actions.script.condition
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.input.automation.actions.script.condition
 
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
-local JPanel = require("org.allbinary.input.automation.actions.script.condition.JPanel")
+(require racket/class racket/lazy-require
+  "../../../../../../../allbinary_java.rkt"
+  "../../../../../../../java/awt/Dimension.rkt"
+  "../../../../../../../java/awt/event/ActionEvent.rkt"
+  "../../../../../../../java/awt/event/ActionListener.rkt"
+  "../../../../../../../java/lang/Integer.rkt"
+  "../../../../../../../java/lang/Short.rkt")
+(lazy-require ["../../../../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define TimeIntervalActionScriptConditionJPanel%
+  (class JPanel%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.input.automation.actions.script.condition.TimeIntervalActionScriptConditionJPanel")
+    (field [f_logUtil JR.null])
+    (field [f_commonStrings JR.null])
+    (field [f_timeIntervalActionScriptConditionInterface JR.null])
+    (field [f_jLabel1 JR.null])
+    (field [f_jLabel2 JR.null])
+    (field [f_okJButton JR.null])
+    (field [f_timeIntervalActionJButton JR.null])
+    (field [f_timeIntervalActionJDialog JR.null])
+    (field [f_timeIntervalJTextField JR.null])
+    (field [f_titleJLabel JR.null])
+    (define/public (jm_set_0)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.send this jm_getTimeIntervalJTextField_0) jm_setText_1 (JR.str (JR.get-field f_delay (JR.send (JR.get-field f_timeIntervalActionScriptConditionInterface this) jm_getTimeDelayHelper_0))))
+        (JR.send (JR.get-field f_timeIntervalActionScriptConditionInterface this) jm_log_0))))
+    (define/public (jm_update_0)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_delay (JR.send (JR.get-field f_timeIntervalActionScriptConditionInterface this) jm_getTimeDelayHelper_0) (Integer.jm_valueOf_1 (JR.send (JR.send this jm_getTimeIntervalJTextField_0) jm_getText_0)))
+        (JR.send (JR.get-field f_timeIntervalActionScriptConditionInterface this) jm_log_0))))
+    (define/public (jm_getTimeIntervalJTextField_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_timeIntervalJTextField this)))))
+    (define/public (jm_setTimeIntervalJTextField_1 _timeIntervalJTextField)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_timeIntervalJTextField this _timeIntervalJTextField))))
+    (define/public (jm_getTimeIntervalActionJDialog_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_timeIntervalActionJDialog this)))))
+    (define/public (jm_setTimeIntervalActionJDialog_1 _timeIntervalActionJDialog)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_timeIntervalActionJDialog this _timeIntervalActionJDialog))))
+    (define/public (jm_initComponents_0)
+    (let ([_timeIntervalActionJDialogLayout JR.null][_layout JR.null])
+      (let/ec jreturn
+        (JR.set-field! f_timeIntervalActionJDialog this (JDialog.jnew_0))
+        (JR.set-field! f_titleJLabel this (JLabel.jnew_0))
+        (JR.set-field! f_okJButton this (JButton.jnew_0))
+        (JR.set-field! f_jLabel2 this (JLabel.jnew_0))
+        (JR.set-field! f_timeIntervalJTextField this (JTextField.jnew_0))
+        (JR.set-field! f_timeIntervalActionJButton this (JButton.jnew_0))
+        (JR.set-field! f_jLabel1 this (JLabel.jnew_0))
+        (JR.send (JR.get-field f_timeIntervalActionJDialog this) jm_setMinimumSize_1 (Dimension.jnew_2 250 150))
+        (JR.send (JR.get-field f_titleJLabel this) jm_setText_1 "Time Interval Condition Options")
+        (JR.send (JR.get-field f_okJButton this) jm_setText_1 "OK")
+        (JR.send (JR.get-field f_okJButton this) jm_addActionListener_1 (let* (
+      [janon_m1 (lambda (janonSelf _evt)
+    (let ()
+      (let/ec jreturn
+                (send this jm_okJButtonActionPerformed_1 _evt))))]
+      [janon (new (class ActionListener% (super-new)
+        (define/public (jm_actionPerformed_1 _evt) (janon_m1 this _evt))) [jclass "ActionListener"])])
+    janon))
+        (JR.send (JR.get-field f_jLabel2 this) jm_setText_1 "Time (ms):")
+        (set! _timeIntervalActionJDialogLayout (GroupLayout.jnew_1 (JR.send (JR.get-field f_timeIntervalActionJDialog this) jm_getContentPane_0)))
+        (JR.send (JR.send (JR.get-field f_timeIntervalActionJDialog this) jm_getContentPane_0) jm_setLayout_1 _timeIntervalActionJDialogLayout)
+        (JR.send _timeIntervalActionJDialogLayout jm_setHorizontalGroup_1 (JR.send (JR.send _timeIntervalActionJDialogLayout jm_createParallelGroup_1 (JR.get-field f_LEADING (GroupLayout.jstatic_Alignment))) jm_addGroup_1 (JR.send (JR.send (JR.send _timeIntervalActionJDialogLayout jm_createSequentialGroup_0) jm_addGroup_1 (JR.send (JR.send (JR.send _timeIntervalActionJDialogLayout jm_createParallelGroup_1 (JR.get-field f_TRAILING (GroupLayout.jstatic_Alignment))) jm_addGroup_2 (JR.get-field f_LEADING (GroupLayout.jstatic_Alignment)) (JR.send (JR.send (JR.send _timeIntervalActionJDialogLayout jm_createSequentialGroup_0) jm_addGap_3 82 82 82) jm_addComponent_1 (JR.get-field f_okJButton this))) jm_addGroup_2 (JR.get-field f_LEADING (GroupLayout.jstatic_Alignment)) (JR.send (JR.send (JR.send _timeIntervalActionJDialogLayout jm_createSequentialGroup_0) jm_addGap_3 32 32 32) jm_addGroup_1 (JR.send (JR.send (JR.send _timeIntervalActionJDialogLayout jm_createParallelGroup_1 (JR.get-field f_LEADING (GroupLayout.jstatic_Alignment))) jm_addGroup_1 (JR.send (JR.send (JR.send (JR.send _timeIntervalActionJDialogLayout jm_createSequentialGroup_0) jm_addComponent_1 (JR.get-field f_jLabel2 this)) jm_addGap_3 16 16 16) jm_addComponent_4 (JR.get-field f_timeIntervalJTextField this) (GroupLayout.jstatic_DEFAULT_SIZE) 85 (Short.jstatic_MAX_VALUE))) jm_addComponent_1 (JR.get-field f_titleJLabel this))))) jm_addContainerGap_2 36 (Short.jstatic_MAX_VALUE))))
+        (JR.send _timeIntervalActionJDialogLayout jm_setVerticalGroup_1 (JR.send (JR.send _timeIntervalActionJDialogLayout jm_createParallelGroup_1 (JR.get-field f_LEADING (GroupLayout.jstatic_Alignment))) jm_addGroup_1 (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send _timeIntervalActionJDialogLayout jm_createSequentialGroup_0) jm_addContainerGap_0) jm_addComponent_1 (JR.get-field f_titleJLabel this)) jm_addGap_3 20 20 20) jm_addGroup_1 (JR.send (JR.send (JR.send _timeIntervalActionJDialogLayout jm_createParallelGroup_1 (JR.get-field f_BASELINE (GroupLayout.jstatic_Alignment))) jm_addComponent_1 (JR.get-field f_jLabel2 this)) jm_addComponent_4 (JR.get-field f_timeIntervalJTextField this) (GroupLayout.jstatic_PREFERRED_SIZE) (GroupLayout.jstatic_DEFAULT_SIZE) (GroupLayout.jstatic_PREFERRED_SIZE))) jm_addGap_3 15 15 15) jm_addComponent_1 (JR.get-field f_okJButton this)) jm_addContainerGap_0)))
+        (JR.send this jm_setMinimumSize_1 (Dimension.jnew_2 100 0))
+        (JR.send (JR.get-field f_timeIntervalActionJButton this) jm_setText_1 "Edit")
+        (JR.send (JR.get-field f_timeIntervalActionJButton this) jm_addActionListener_1 (let* (
+      [janon_m1 (lambda (janonSelf _evt)
+    (let ()
+      (let/ec jreturn
+                (send this jm_timeIntervalActionJButtonActionPerformed_1 _evt))))]
+      [janon (new (class ActionListener% (super-new)
+        (define/public (jm_actionPerformed_1 _evt) (janon_m1 this _evt))) [jclass "ActionListener"])])
+    janon))
+        (JR.send (JR.get-field f_jLabel1 this) jm_setText_1 "Time Interval:")
+        (set! _layout (GroupLayout.jnew_1 this))
+        (JR.send this jm_setLayout_1 _layout)
+        (JR.send _layout jm_setHorizontalGroup_1 (JR.send (JR.send _layout jm_createParallelGroup_1 (JR.get-field f_LEADING (GroupLayout.jstatic_Alignment))) jm_addGroup_1 (JR.send (JR.send (JR.send (JR.send _layout jm_createSequentialGroup_0) jm_addComponent_1 (JR.get-field f_jLabel1 this)) jm_addPreferredGap_3 (JR.get-field f_RELATED (LayoutStyle.jstatic_ComponentPlacement)) (GroupLayout.jstatic_DEFAULT_SIZE) (Short.jstatic_MAX_VALUE)) jm_addComponent_1 (JR.get-field f_timeIntervalActionJButton this))))
+        (JR.send _layout jm_setVerticalGroup_1 (JR.send (JR.send _layout jm_createParallelGroup_1 (JR.get-field f_LEADING (GroupLayout.jstatic_Alignment))) jm_addGroup_1 (JR.send (JR.send (JR.send _layout jm_createParallelGroup_1 (JR.get-field f_BASELINE (GroupLayout.jstatic_Alignment))) jm_addComponent_1 (JR.get-field f_jLabel1 this)) jm_addComponent_1 (JR.get-field f_timeIntervalActionJButton this)))))))
+    (define/public (jm_okJButtonActionPerformed_1 _evt)
+    (let ()
+      (let/ec jreturn
+        (JR.send this jm_update_0)
+        (JR.send (JR.send this jm_getTimeIntervalActionJDialog_0) jm_setVisible_1 #f))))
+    (define/public (jm_timeIntervalActionJButtonActionPerformed_1 _evt)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.send this jm_getTimeIntervalActionJDialog_0) jm_setVisible_1 #t))))))
+(define (TimeIntervalActionScriptConditionJPanel.jclassValue) TimeIntervalActionScriptConditionJPanel%)
+(JR.registerType "TimeIntervalActionScriptConditionJPanel" TimeIntervalActionScriptConditionJPanel%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local TimeIntervalActionScriptConditionJPanel = {}
-TimeIntervalActionScriptConditionJPanel.__index = TimeIntervalActionScriptConditionJPanel
-TimeIntervalActionScriptConditionJPanel.className = "TimeIntervalActionScriptConditionJPanel"
-setmetatable(TimeIntervalActionScriptConditionJPanel, {__index = JPanel})
-
-function TimeIntervalActionScriptConditionJPanel:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.commonStrings = CommonStrings.getInstance()
-    self.timeIntervalActionScriptConditionInterface = nil
-    self.jLabel1 = nil
-    self.jLabel2 = nil
-    self.okJButton = nil
-    self.timeIntervalActionJButton = nil
-    self.timeIntervalActionJDialog = nil
-    self.timeIntervalJTextField = nil
-    self.titleJLabel = nil
-end
-
-
-function TimeIntervalActionScriptConditionJPanel.new(timeIntervalActionScriptConditionInterface)
-    local self = setmetatable(JPanel.new(), TimeIntervalActionScriptConditionJPanel)
-    self:_init_fields()
-        self.logUtil:putF(self.commonStrings.START, self, self.commonStrings.CONSTRUCTOR)
-        self:initComponents()
-        self.timeIntervalActionScriptConditionInterface = timeIntervalActionScriptConditionInterface
-        self:set()
-    return self
-end
-
-
-function TimeIntervalActionScriptConditionJPanel:set()
-        self:getTimeIntervalJTextField():setText(tostring(self.timeIntervalActionScriptConditionInterface:getTimeDelayHelper().delay))
-        self.timeIntervalActionScriptConditionInterface:log()
-end
-
-
-function TimeIntervalActionScriptConditionJPanel:update()
-        self.timeIntervalActionScriptConditionInterface:getTimeDelayHelper().delay = tostring(self:getTimeIntervalJTextField():getText())
-        self.timeIntervalActionScriptConditionInterface:log()
-end
-
-
-function TimeIntervalActionScriptConditionJPanel:getTimeIntervalJTextField()
-        return self.timeIntervalJTextField
-end
-
-
-function TimeIntervalActionScriptConditionJPanel:setTimeIntervalJTextField(timeIntervalJTextField)
-        self.timeIntervalJTextField = timeIntervalJTextField
-end
-
-
-function TimeIntervalActionScriptConditionJPanel:getTimeIntervalActionJDialog()
-        return self.timeIntervalActionJDialog
-end
-
-
-function TimeIntervalActionScriptConditionJPanel:setTimeIntervalActionJDialog(timeIntervalActionJDialog)
-        self.timeIntervalActionJDialog = timeIntervalActionJDialog
-end
-
-
-function TimeIntervalActionScriptConditionJPanel:initComponents()
-        self.timeIntervalActionJDialog = JDialog.new()
-        self.titleJLabel = JLabel.new()
-        self.okJButton = JButton.new()
-        self.jLabel2 = JLabel.new()
-        self.timeIntervalJTextField = JTextField.new()
-        self.timeIntervalActionJButton = JButton.new()
-        self.jLabel1 = JLabel.new()
-        self.timeIntervalActionJDialog:setMinimumSize(Dimension.new(250, 150))
-        self.titleJLabel:setText("Time Interval Condition Options")
-        self.okJButton:setText("OK")
-        self.okJButton:addActionListener((function()
-            local o = ActionListener.new and ActionListener.new() or setmetatable({}, {__index = ActionListener})
-            
-
-            function o:actionPerformed(evt)
-                self:okJButtonActionPerformed(evt)
-            end
-            return o
-        end)())
-        self.jLabel2:setText("Time (ms):")
-        local timeIntervalActionJDialogLayout = GroupLayout.new(self.timeIntervalActionJDialog:getContentPane())
-        self.timeIntervalActionJDialog:getContentPane():setLayout(timeIntervalActionJDialogLayout)
-        timeIntervalActionJDialogLayout:setHorizontalGroup(timeIntervalActionJDialogLayout:createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING):addGroup(timeIntervalActionJDialogLayout:createSequentialGroup():addGroup(timeIntervalActionJDialogLayout:createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING):addGroup(javax.swing.GroupLayout.Alignment.LEADING, timeIntervalActionJDialogLayout:createSequentialGroup():addGap(82, 82, 82):addComponent(self.okJButton)):addGroup(javax.swing.GroupLayout.Alignment.LEADING, timeIntervalActionJDialogLayout:createSequentialGroup():addGap(32, 32, 32):addGroup(timeIntervalActionJDialogLayout:createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING):addGroup(timeIntervalActionJDialogLayout:createSequentialGroup():addComponent(self.jLabel2):addGap(16, 16, 16):addComponent(self.timeIntervalJTextField, javax.swing.GroupLayout.DEFAULT_SIZE, 85, Short.MAX_VALUE)):addComponent(self.titleJLabel)))):addContainerGap(36, Short.MAX_VALUE)))
-        timeIntervalActionJDialogLayout:setVerticalGroup(timeIntervalActionJDialogLayout:createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING):addGroup(timeIntervalActionJDialogLayout:createSequentialGroup():addContainerGap():addComponent(self.titleJLabel):addGap(20, 20, 20):addGroup(timeIntervalActionJDialogLayout:createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE):addComponent(self.jLabel2):addComponent(self.timeIntervalJTextField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)):addGap(15, 15, 15):addComponent(self.okJButton):addContainerGap()))
-        self:setMinimumSize(Dimension.new(100, 0))
-        self.timeIntervalActionJButton:setText("Edit")
-        self.timeIntervalActionJButton:addActionListener((function()
-            local o = ActionListener.new and ActionListener.new() or setmetatable({}, {__index = ActionListener})
-            
-
-            function o:actionPerformed(evt)
-                self:timeIntervalActionJButtonActionPerformed(evt)
-            end
-            return o
-        end)())
-        self.jLabel1:setText("Time Interval:")
-        local layout = GroupLayout.new(self)
-        self:setLayout(layout)
-        layout:setHorizontalGroup(layout:createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING):addGroup(layout:createSequentialGroup():addComponent(self.jLabel1):addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE):addComponent(self.timeIntervalActionJButton)))
-        layout:setVerticalGroup(layout:createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING):addGroup(layout:createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE):addComponent(self.jLabel1):addComponent(self.timeIntervalActionJButton)))
-end
-
-
-function TimeIntervalActionScriptConditionJPanel:okJButtonActionPerformed(evt)
-        self:update()
-        self:getTimeIntervalActionJDialog():setVisible(false)
-end
+(define (TimeIntervalActionScriptConditionJPanel.jinit_1 this _timeIntervalActionScriptConditionInterface)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    
+    
+    
+    
+    
+    
+    
+    
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.get-field f_START (JR.get-field f_commonStrings this)) this (JR.get-field f_CONSTRUCTOR (JR.get-field f_commonStrings this)))
+        (JR.send this jm_initComponents_0)
+        (JR.set-field! f_timeIntervalActionScriptConditionInterface this _timeIntervalActionScriptConditionInterface)
+        (JR.send this jm_set_0))))
+(define (TimeIntervalActionScriptConditionJPanel.jnew_1 _timeIntervalActionScriptConditionInterface)
+  (define this (new TimeIntervalActionScriptConditionJPanel% [jclass "TimeIntervalActionScriptConditionJPanel"]))
+  (TimeIntervalActionScriptConditionJPanel.jinit_1 this _timeIntervalActionScriptConditionInterface)
+  this)
 
 
-function TimeIntervalActionScriptConditionJPanel:timeIntervalActionJButtonActionPerformed(evt)
-        self:getTimeIntervalActionJDialog():setVisible(true)
-end
-
-return TimeIntervalActionScriptConditionJPanel
 

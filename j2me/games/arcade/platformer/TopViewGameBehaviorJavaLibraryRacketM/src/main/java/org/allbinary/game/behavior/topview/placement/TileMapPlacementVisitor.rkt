@@ -21,10 +21,12 @@
 (define TileMapPlacementVisitor%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.behavior.topview.placement.TileMapPlacementVisitor")
     (define/public (jm_visit_2 _lastMap _mapData)
     (let ()
       (let/ec jreturn (void))))))
 (define (TileMapPlacementVisitor.jclassValue) TileMapPlacementVisitor%)
+(JR.registerType "TileMapPlacementVisitor" TileMapPlacementVisitor%)
 
 (define (TileMapPlacementVisitor.jinit_0 this)
   (void))

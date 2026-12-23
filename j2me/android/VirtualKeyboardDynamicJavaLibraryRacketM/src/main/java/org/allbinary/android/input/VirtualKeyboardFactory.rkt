@@ -1,59 +1,61 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.android.input
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.android.input
 
-local AndroidInfoFactory = require("org.allbinary.android.AndroidInfoFactory")
-local VirtualKeyboardAPI1 = require("org.allbinary.android.input.api1.VirtualKeyboardAPI1")
-local VirtualKeyboardAPI3 = require("org.allbinary.android.input.api3.VirtualKeyboardAPI3")
-local Activity = require("android.app.Activity")
+(require racket/class racket/lazy-require
+  "../../../../allbinary_java.rkt")
+(lazy-require ["../../../../org/allbinary/android/AndroidInfoFactory.rkt" (AndroidInfoFactory.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/android/input/api1/VirtualKeyboardAPI1.rkt" (VirtualKeyboardAPI1.jnew_1)])
+(lazy-require ["../../../../org/allbinary/android/input/api3/VirtualKeyboardAPI3.rkt" (VirtualKeyboardAPI3.jnew_1)])
+(lazy-require ["./VirtualKeyboard.rkt" (VirtualKeyboard.jstatic_NULL_VIRTUAL_KEYBOARD)])
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define VirtualKeyboardFactory%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.android.input.VirtualKeyboardFactory")))
+(define (VirtualKeyboardFactory.jclassValue) VirtualKeyboardFactory%)
+(JR.registerType "VirtualKeyboardFactory" VirtualKeyboardFactory%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define VirtualKeyboardFactory.jcell_virtualKeyboard 'jnone)
+(define (VirtualKeyboardFactory.jstatic_virtualKeyboard)
+  (when (eq? VirtualKeyboardFactory.jcell_virtualKeyboard 'jnone) (set! VirtualKeyboardFactory.jcell_virtualKeyboard (VirtualKeyboard.jstatic_NULL_VIRTUAL_KEYBOARD)))
+  VirtualKeyboardFactory.jcell_virtualKeyboard)
+(define (VirtualKeyboardFactory.jsetstatic_virtualKeyboard value) (set! VirtualKeyboardFactory.jcell_virtualKeyboard value))
 
-local VirtualKeyboardFactory = {}
-VirtualKeyboardFactory.__index = VirtualKeyboardFactory
-VirtualKeyboardFactory.className = "VirtualKeyboardFactory"
+(define (VirtualKeyboardFactory.jinit_0 this)
+  (void))
+(define (VirtualKeyboardFactory.jnew_0)
+  (define this (new VirtualKeyboardFactory% [jclass "VirtualKeyboardFactory"]))
+  (VirtualKeyboardFactory.jinit_0 this)
+  this)
 
-function VirtualKeyboardFactory.new()
-    local self = setmetatable({}, VirtualKeyboardFactory)
-    return self
-end
+(define (VirtualKeyboardFactory.jm_init_1 _activity)
+    (let ([_SDK_VERSION JR.null])
+      (let/ec jreturn
+        (set! _SDK_VERSION (JR.send (AndroidInfoFactory.jm_getInstance_0) jm_getVersion_0))
+        (if (<= _SDK_VERSION 2)
+            (begin
+            (set! VirtualKeyboardFactory.jcell_virtualKeyboard (VirtualKeyboardAPI1.jnew_1 _activity)))
+            (begin
+            (set! VirtualKeyboardFactory.jcell_virtualKeyboard (VirtualKeyboardAPI3.jnew_1 _activity)))))))
+
+(define (VirtualKeyboardFactory.jm_getInstance_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (VirtualKeyboardFactory.jstatic_virtualKeyboard)))))
 
 
-function VirtualKeyboardFactory.init(activity)
-        local SDK_VERSION = AndroidInfoFactory.getInstance():getVersion()
-        if SDK_VERSION <= 2 then
-            VirtualKeyboardFactory.virtualKeyboard = VirtualKeyboardAPI1.new(activity)
-        else
-            VirtualKeyboardFactory.virtualKeyboard = VirtualKeyboardAPI3.new(activity)
-        end
-end
-
-
-function VirtualKeyboardFactory.getInstance()
-        return VirtualKeyboardFactory.virtualKeyboard
-end
-
-VirtualKeyboardFactory.virtualKeyboard = VirtualKeyboard.NULL_VIRTUAL_KEYBOARD
-
-return VirtualKeyboardFactory
 

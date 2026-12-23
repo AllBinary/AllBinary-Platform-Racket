@@ -23,10 +23,11 @@
 (define BaseDropCellPositionGenerator%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.graphics.geography.map.drop.BaseDropCellPositionGenerator")
     (define/public (jm_getName_0)
     (let ()
       (let/ec jreturn
-        (jreturn (JR.className this)))))
+        (jreturn (JR.javaClass this)))))
     (define/public (jm_update_2 _allBinaryGameLayerManager _geographicMapInterface)
     (let ()
       (let/ec jreturn (void))))
@@ -38,6 +39,7 @@
     (let ()
       (let/ec jreturn (void))))))
 (define (BaseDropCellPositionGenerator.jclassValue) BaseDropCellPositionGenerator%)
+(JR.registerType "BaseDropCellPositionGenerator" BaseDropCellPositionGenerator%)
 
 (define (BaseDropCellPositionGenerator.jinit_0 this)
   (void))

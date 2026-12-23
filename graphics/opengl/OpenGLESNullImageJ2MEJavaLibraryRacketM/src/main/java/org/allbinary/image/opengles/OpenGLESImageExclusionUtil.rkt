@@ -22,12 +22,14 @@
 (define OpenGLESImageExclusionUtil%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.image.opengles.OpenGLESImageExclusionUtil")
     (field [f_list JR.null])
     (define/public (jm_isCustomScaling_1 _image)
     (let ()
       (let/ec jreturn
         (jreturn #f))))))
 (define (OpenGLESImageExclusionUtil.jclassValue) OpenGLESImageExclusionUtil%)
+(JR.registerType "OpenGLESImageExclusionUtil" OpenGLESImageExclusionUtil%)
 
 (define OpenGLESImageExclusionUtil.jcell_instance 'jnone)
 (define (OpenGLESImageExclusionUtil.jstatic_instance)

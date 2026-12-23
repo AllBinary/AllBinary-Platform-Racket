@@ -21,6 +21,7 @@
 (define RTSGameStrings%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.layer.RTSGameStrings")
     (field [f_DRAG_TO_SPOT JR.null])
     (field [f_NOT_YOURS JR.null])
     (field [f_NEW_UNIT JR.null])
@@ -38,6 +39,7 @@
     (field [f_BUILD_ON_PATH JR.null])
     (field [f_DRAGGABLE JR.null])))
 (define (RTSGameStrings.jclassValue) RTSGameStrings%)
+(JR.registerType "RTSGameStrings" RTSGameStrings%)
 
 (define RTSGameStrings.jcell_instance 'jnone)
 (define (RTSGameStrings.jstatic_instance)

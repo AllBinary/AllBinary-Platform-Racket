@@ -1,291 +1,142 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.business.user
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.business.user
+
+(require racket/class racket/lazy-require
+  "../../../../allbinary_java.rkt"
+  "../../../../java/util/HashMap.rkt"
+  "../../../../org/allbinary/data/tables/TableMappingInterface.rkt"
+  "../../../../org/allbinary/logic/control/validate/ValidationInterface.rkt"
+  "../../../../java/lang/Boolean.rkt")
+(provide (all-defined-out))
+(provide (all-from-out "../../../../org/allbinary/data/tables/TableMappingInterface.rkt"))
+(provide (all-from-out "../../../../org/allbinary/logic/control/validate/ValidationInterface.rkt"))
+
+(define UserInterface%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.business.user.UserInterface")
+    (define/public (jm_setUserName_1 _value)
+      (raise (JR.newException "AbstractMethodError" "setUserName")))
+    (define/public (jm_setPrefixName_1 _value)
+      (raise (JR.newException "AbstractMethodError" "setPrefixName")))
+    (define/public (jm_setFirstName_1 _value)
+      (raise (JR.newException "AbstractMethodError" "setFirstName")))
+    (define/public (jm_setLastName_1 _value)
+      (raise (JR.newException "AbstractMethodError" "setLastName")))
+    (define/public (jm_setMiddleName_1 _value)
+      (raise (JR.newException "AbstractMethodError" "setMiddleName")))
+    (define/public (jm_setSuffixName_1 _value)
+      (raise (JR.newException "AbstractMethodError" "setSuffixName")))
+    (define/public (jm_setCompany_1 _value)
+      (raise (JR.newException "AbstractMethodError" "setCompany")))
+    (define/public (jm_setPositionAtCompany_1 _value)
+      (raise (JR.newException "AbstractMethodError" "setPositionAtCompany")))
+    (define/public (jm_setMainEmail_1 _value)
+      (raise (JR.newException "AbstractMethodError" "setMainEmail")))
+    (define/public (jm_setSecondaryEmail_1 _value)
+      (raise (JR.newException "AbstractMethodError" "setSecondaryEmail")))
+    (define/public (jm_setHomePhone_1 _value)
+      (raise (JR.newException "AbstractMethodError" "setHomePhone")))
+    (define/public (jm_setCellPhone_1 _value)
+      (raise (JR.newException "AbstractMethodError" "setCellPhone")))
+    (define/public (jm_setWorkPhone_1 _value)
+      (raise (JR.newException "AbstractMethodError" "setWorkPhone")))
+    (define/public (jm_setOtherContact_1 _value)
+      (raise (JR.newException "AbstractMethodError" "setOtherContact")))
+    (define/public (jm_setElectronicContact_1 _value)
+      (raise (JR.newException "AbstractMethodError" "setElectronicContact")))
+    (define/public (jm_setFax_1 _value)
+      (raise (JR.newException "AbstractMethodError" "setFax")))
+    (define/public (jm_setRole_1 _aRole)
+      (raise (JR.newException "AbstractMethodError" "setRole")))
+    (define/public (jm_setEncryption_1 _value)
+      (raise (JR.newException "AbstractMethodError" "setEncryption")))
+    (define/public (jm_setSecret_1 _value)
+      (raise (JR.newException "AbstractMethodError" "setSecret")))
+    (define/public (jm_setPassword_1 _value)
+      (raise (JR.newException "AbstractMethodError" "setPassword")))
+    (define/public (jm_setPermissions_1 _value)
+      (raise (JR.newException "AbstractMethodError" "setPermissions")))
+    (define/public (jm_enable_0)
+      (raise (JR.newException "AbstractMethodError" "enable")))
+    (define/public (jm_setEnable_1 _enable)
+      (raise (JR.newException "AbstractMethodError" "setEnable")))
+    (define/public (jm_getUserName_0)
+      (raise (JR.newException "AbstractMethodError" "getUserName")))
+    (define/public (jm_getPrefixName_0)
+      (raise (JR.newException "AbstractMethodError" "getPrefixName")))
+    (define/public (jm_getFirstName_0)
+      (raise (JR.newException "AbstractMethodError" "getFirstName")))
+    (define/public (jm_getLastName_0)
+      (raise (JR.newException "AbstractMethodError" "getLastName")))
+    (define/public (jm_getMiddleName_0)
+      (raise (JR.newException "AbstractMethodError" "getMiddleName")))
+    (define/public (jm_getSuffixName_0)
+      (raise (JR.newException "AbstractMethodError" "getSuffixName")))
+    (define/public (jm_getCompany_0)
+      (raise (JR.newException "AbstractMethodError" "getCompany")))
+    (define/public (jm_getPositionAtCompany_0)
+      (raise (JR.newException "AbstractMethodError" "getPositionAtCompany")))
+    (define/public (jm_getMainEmail_0)
+      (raise (JR.newException "AbstractMethodError" "getMainEmail")))
+    (define/public (jm_getSecondaryEmail_0)
+      (raise (JR.newException "AbstractMethodError" "getSecondaryEmail")))
+    (define/public (jm_getHomePhone_0)
+      (raise (JR.newException "AbstractMethodError" "getHomePhone")))
+    (define/public (jm_getCellPhone_0)
+      (raise (JR.newException "AbstractMethodError" "getCellPhone")))
+    (define/public (jm_getWorkPhone_0)
+      (raise (JR.newException "AbstractMethodError" "getWorkPhone")))
+    (define/public (jm_getOtherContact_0)
+      (raise (JR.newException "AbstractMethodError" "getOtherContact")))
+    (define/public (jm_getElectronicContact_0)
+      (raise (JR.newException "AbstractMethodError" "getElectronicContact")))
+    (define/public (jm_getFax_0)
+      (raise (JR.newException "AbstractMethodError" "getFax")))
+    (define/public (jm_getRole_0)
+      (raise (JR.newException "AbstractMethodError" "getRole")))
+    (define/public (jm_getEncryption_0)
+      (raise (JR.newException "AbstractMethodError" "getEncryption")))
+    (define/public (jm_getSecret_0)
+      (raise (JR.newException "AbstractMethodError" "getSecret")))
+    (define/public (jm_getPassword_0)
+      (raise (JR.newException "AbstractMethodError" "getPassword")))
+    (define/public (jm_getPermissions_0)
+      (raise (JR.newException "AbstractMethodError" "getPermissions")))
+    (define/public (jm_getUserConfigurationInterface_0)
+      (raise (JR.newException "AbstractMethodError" "getUserConfigurationInterface")))
+    (define/public (jm_setUserConfigurationInterface_1 _userConfigurationInterface)
+      (raise (JR.newException "AbstractMethodError" "setUserConfigurationInterface")))
+    (define/public (jm_toPasswordHashMap_0)
+      (raise (JR.newException "AbstractMethodError" "toPasswordHashMap")))
+    (define/public (jm_validateSession_1 _weblisketSession)
+      (raise (JR.newException "AbstractMethodError" "validateSession")))
+    (define/public (jm_updateSession_1 _weblisketSession)
+      (raise (JR.newException "AbstractMethodError" "updateSession")))
+    (define/public (jm_isSessionValid_0)
+      (raise (JR.newException "AbstractMethodError" "isSessionValid")))))
+(define (UserInterface.jclassValue) UserInterface%)
+(JR.registerType "UserInterface" UserInterface%)
+
+(define (UserInterface.jinit_0 this)
+  (void))
+(define (UserInterface.jnew_0)
+  (define this (new UserInterface% [jclass "UserInterface"]))
+  (UserInterface.jinit_0 this)
+  this)
 
--- local HashMap = require("java.util.HashMap")
-local UserConfigurationInterface = require("org.allbinary.business.user.modules.configuration.UserConfigurationInterface")
-local UserRole = require("org.allbinary.business.user.role.UserRole")
-local TableMappingInterface = require("org.allbinary.data.tables.TableMappingInterface")
-local WeblisketSessionInterface = require("org.allbinary.logic.communication.http.request.session.WeblisketSessionInterface")
-local ValidationInterface = require("org.allbinary.logic.control.validate.ValidationInterface")
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
-
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
--- Java interface
-local UserInterface = {}
-UserInterface.__index = UserInterface
-UserInterface.className = "UserInterface"
-setmetatable(UserInterface, {__index = TableMappingInterface})
-
-
-function UserInterface:setUserName(value)
-    error("abstract method setUserName")
-end
-
-
-function UserInterface:setPrefixName(value)
-    error("abstract method setPrefixName")
-end
-
-
-function UserInterface:setFirstName(value)
-    error("abstract method setFirstName")
-end
-
-
-function UserInterface:setLastName(value)
-    error("abstract method setLastName")
-end
-
-
-function UserInterface:setMiddleName(value)
-    error("abstract method setMiddleName")
-end
-
-
-function UserInterface:setSuffixName(value)
-    error("abstract method setSuffixName")
-end
-
-
-function UserInterface:setCompany(value)
-    error("abstract method setCompany")
-end
-
-
-function UserInterface:setPositionAtCompany(value)
-    error("abstract method setPositionAtCompany")
-end
-
-
-function UserInterface:setMainEmail(value)
-    error("abstract method setMainEmail")
-end
-
-
-function UserInterface:setSecondaryEmail(value)
-    error("abstract method setSecondaryEmail")
-end
-
-
-function UserInterface:setHomePhone(value)
-    error("abstract method setHomePhone")
-end
-
-
-function UserInterface:setCellPhone(value)
-    error("abstract method setCellPhone")
-end
-
-
-function UserInterface:setWorkPhone(value)
-    error("abstract method setWorkPhone")
-end
-
-
-function UserInterface:setOtherContact(value)
-    error("abstract method setOtherContact")
-end
-
-
-function UserInterface:setElectronicContact(value)
-    error("abstract method setElectronicContact")
-end
-
-
-function UserInterface:setFax(value)
-    error("abstract method setFax")
-end
-
-
-function UserInterface:setRole(aRole)
-    error("abstract method setRole")
-end
-
-
-function UserInterface:setEncryption(value)
-    error("abstract method setEncryption")
-end
-
-
-function UserInterface:setSecret(value)
-    error("abstract method setSecret")
-end
-
-
-function UserInterface:setPassword(value)
-    error("abstract method setPassword")
-end
-
-
-function UserInterface:setPermissions(value)
-    error("abstract method setPermissions")
-end
-
-
-function UserInterface:enable()
-    error("abstract method enable")
-end
-
-
-function UserInterface:setEnable(enable)
-    error("abstract method setEnable")
-end
-
-
-function UserInterface:getUserName()
-    error("abstract method getUserName")
-end
-
-
-function UserInterface:getPrefixName()
-    error("abstract method getPrefixName")
-end
-
-
-function UserInterface:getFirstName()
-    error("abstract method getFirstName")
-end
-
-
-function UserInterface:getLastName()
-    error("abstract method getLastName")
-end
-
-
-function UserInterface:getMiddleName()
-    error("abstract method getMiddleName")
-end
-
-
-function UserInterface:getSuffixName()
-    error("abstract method getSuffixName")
-end
-
-
-function UserInterface:getCompany()
-    error("abstract method getCompany")
-end
-
-
-function UserInterface:getPositionAtCompany()
-    error("abstract method getPositionAtCompany")
-end
-
-
-function UserInterface:getMainEmail()
-    error("abstract method getMainEmail")
-end
-
-
-function UserInterface:getSecondaryEmail()
-    error("abstract method getSecondaryEmail")
-end
-
-
-function UserInterface:getHomePhone()
-    error("abstract method getHomePhone")
-end
-
-
-function UserInterface:getCellPhone()
-    error("abstract method getCellPhone")
-end
-
-
-function UserInterface:getWorkPhone()
-    error("abstract method getWorkPhone")
-end
-
-
-function UserInterface:getOtherContact()
-    error("abstract method getOtherContact")
-end
-
-
-function UserInterface:getElectronicContact()
-    error("abstract method getElectronicContact")
-end
-
-
-function UserInterface:getFax()
-    error("abstract method getFax")
-end
-
-
-function UserInterface:getRole()
-    error("abstract method getRole")
-end
-
-
-function UserInterface:getEncryption()
-    error("abstract method getEncryption")
-end
-
-
-function UserInterface:getSecret()
-    error("abstract method getSecret")
-end
-
-
-function UserInterface:getPassword()
-    error("abstract method getPassword")
-end
-
-
-function UserInterface:getPermissions()
-    error("abstract method getPermissions")
-end
-
-
-function UserInterface:getUserConfigurationInterface()
-    error("abstract method getUserConfigurationInterface")
-end
-
-
-function UserInterface:setUserConfigurationInterface(userConfigurationInterface)
-    error("abstract method setUserConfigurationInterface")
-end
-
-
-function UserInterface:toPasswordHashMap()
-    error("abstract method toPasswordHashMap")
-end
-
-
-function UserInterface:validateSession(weblisketSession)
-    error("abstract method validateSession")
-end
-
-
-function UserInterface:updateSession(weblisketSession)
-    error("abstract method updateSession")
-end
-
-
-function UserInterface:isSessionValid()
-    error("abstract method isSessionValid")
-end
-
-return UserInterface
 

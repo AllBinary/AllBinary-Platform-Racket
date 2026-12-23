@@ -64,7 +64,7 @@
             (JR.send this jm_accelerate_0)
             (JR.send this jm_drop_0)))
         (set! _index (JR.send (JR.get-field f_circularIndexUtil this) jm_getIndex_0))
-        (when (and (= (remainder _index (JR.get-field f_currentSpeedDivisor this)) 0) (= (remainder _index 2) 0))
+        (when (and (= (JR.irem _index (JR.get-field f_currentSpeedDivisor this)) 0) (= (remainder _index 2) 0))
             (begin
             (super jm_processKeyAI_1 (Canvas.jstatic_UP))
             (JR.send (JR.get-field f_velocityInterface this) jm_limitMaxXYVelocity_1 (JR.idiv (JR.send (JR.get-field f_velocityInterface this) jm_getMaxForwardVelocity_0) (JR.get-field f_currentSpeedDivisor this)))))
@@ -96,7 +96,7 @@
       (let/ec jreturn
         (when (> (JR.get-field f_currentSpeedDivisor this) 1)
             (begin
-            (JR.set-field! f_currentSpeedDivisor this (JR.i32 (- (JR.get-field f_currentSpeedDivisor this) 1))))))))
+            (JR.update! (JR.get-field f_currentSpeedDivisor this) jold (JR.i32 (- jold 1))))))))
     (define/public (jm_drop_0)
     (let ([_displayInfo JR.null][_ownerLayerInterface JR.null][_y JR.null])
       (let/ec jreturn

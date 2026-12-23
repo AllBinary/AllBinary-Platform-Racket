@@ -21,6 +21,7 @@
 (define RTSLayerLogHelper%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.layer.RTSLayerLogHelper")
     (define/public (jm_setClosestGeographicMapCellHistory_2 _associatedAdvancedRTSGameLayer _pathsList)
     (let ()
       (let/ec jreturn (void))))
@@ -70,6 +71,7 @@
     (let ()
       (let/ec jreturn (void))))))
 (define (RTSLayerLogHelper.jclassValue) RTSLayerLogHelper%)
+(JR.registerType "RTSLayerLogHelper" RTSLayerLogHelper%)
 
 (define RTSLayerLogHelper.jcell_instance 'jnone)
 (define (RTSLayerLogHelper.jstatic_instance)

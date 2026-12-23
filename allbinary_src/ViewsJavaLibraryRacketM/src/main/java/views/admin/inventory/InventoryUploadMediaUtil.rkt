@@ -1,213 +1,204 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package views.admin.inventory
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package views.admin.inventory
 
--- local ByteArrayInputStream = require("java.io.ByteArrayInputStream")
-local StoreFrontInterface = require("org.allbinary.business.context.modules.storefront.StoreFrontInterface")
-local ItemInterface = require("org.allbinary.business.user.commerce.inventory.item.ItemInterface")
-local URLGLOBALS = require("org.allbinary.globals.URLGLOBALS")
-local UploadMediaSingleton = require("org.allbinary.logic.communication.http.file.upload.media.UploadMediaSingleton")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local AbFile = require("org.allbinary.logic.io.file.AbFile")
-local FileUtil = require("org.allbinary.logic.io.file.FileUtil")
-local AbPathData = require("org.allbinary.logic.io.path.AbPathData")
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local StringValidationUtil = require("org.allbinary.logic.string.StringValidationUtil")
-local MediaData = require("org.allbinary.logic.visual.media.MediaData")
-local MediaTypeData = require("org.allbinary.logic.visual.media.MediaTypeData")
-local MediaUtil = require("org.allbinary.logic.visual.media.MediaUtil")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
+(require racket/class racket/lazy-require
+  "../../../allbinary_java.rkt"
+  "../../../java/io/ByteArrayInputStream.rkt")
+(lazy-require ["../../../org/allbinary/globals/URLGLOBALS.rkt" (URLGLOBALS.jm_getWebappPath_0)])
+(lazy-require ["../../../org/allbinary/logic/communication/http/file/upload/media/UploadMediaSingleton.rkt" (UploadMediaSingleton.jm_getInstance_0)])
+(lazy-require ["../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../org/allbinary/logic/io/file/AbFile.rkt" (AbFile.jm_createAbFile_1)])
+(lazy-require ["../../../org/allbinary/logic/io/file/FileUtil.rkt" (FileUtil.jm_getInstance_0)])
+(lazy-require ["../../../org/allbinary/logic/io/path/AbPathData.rkt" (AbPathData.jm_getInstance_0)])
+(lazy-require ["../../../org/allbinary/logic/string/StringMaker.rkt" (StringMaker.jnew_0)])
+(lazy-require ["../../../org/allbinary/logic/string/StringValidationUtil.rkt" (StringValidationUtil.jm_getInstance_0)])
+(lazy-require ["../../../org/allbinary/logic/visual/media/MediaData.rkt" (MediaData.jm_getDefault_0)])
+(lazy-require ["../../../org/allbinary/logic/visual/media/MediaTypeData.rkt" (MediaTypeData.jm_getInstance_0)])
+(lazy-require ["../../../org/allbinary/logic/visual/media/MediaUtil.rkt" (MediaUtil.jm_getInstance_0)])
+(lazy-require ["../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
+(lazy-require ["../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.rkt" (LogConfigTypeFactory.jm_getInstance_0)])
+(lazy-require ["../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.rkt" (LogConfigTypes.jstatic_LOGGING)])
+(provide (all-defined-out))
 
--- Java library Throwable. tostring gives the message like Java getMessage.
-local function java_exception(className, message, cause)
-    if cause == nil and type(message) == "table" then
-        cause = message
-        message = tostring(message)
-    end
-    local exception = {className = className, message = message, cause = cause}
-    function exception:getMessage() return self.message end
-    function exception:getCause() return self.cause end
-    function exception:printStackTrace() print(debug.traceback(tostring(self))) end
-    return setmetatable(exception, {__tostring = function(self) if self.message ~= nil then return tostring(self.message) end return self.className end})
-end
+(define InventoryUploadMediaUtil%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "views.admin.inventory.InventoryUploadMediaUtil")
+    (field [f_logUtil JR.null])
+    (field [f_mediaUtil JR.null])
+    (field [f_LARGEWIDTH 0])
+    (field [f_LARGEHEIGHT 0])
+    (field [f_MEDIUMWIDTH 0])
+    (field [f_MEDIUMHEIGHT 0])
+    (field [f_SMALLWIDTH 0])
+    (field [f_SMALLHEIGHT 0])
+    (field [f_SMALL JR.null])
+    (field [f_MEDIUM JR.null])
+    (field [f_LARGE JR.null])
+    (field [f_storeFrontInterface JR.null])
+    (field [f_itemInterface JR.null])
+    (define/public (jm_saveFiles_3 _byteArray _fileName _mediaData)
+    (let ([_fileUtil JR.null][_stringBuffer JR.null][_fullPath JR.null][_imageDirectoryFile JR.null][_originalImageFile JR.null][_uploadMedia JR.null][_isMediaSupported JR.null][_defaultMediaData JR.null][_isMediaResizable JR.null][_isConvertable JR.null][_smallImageFile JR.null][_mediumImageFile JR.null][_largeImageFile JR.null][_commonStrings JR.null])
+      (let/ec jreturn
+        (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_CATEGORY (LogConfigTypeFactory.jm_getInstance_0)))
+            (begin
+            (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat "Start FileName: " _fileName) this "saveFiles()")))
+        (when (JR.send (StringValidationUtil.jm_getInstance_0) jm_isEmpty_1 _fileName)
+            (begin
+            (raise (JR.newException "Exception" "Image File Name Was Null"))))
+        (set! _fileUtil (FileUtil.jm_getInstance_0))
+        (set! _stringBuffer (StringMaker.jnew_0))
+        (JR.send _stringBuffer jm_append_1 (URLGLOBALS.jm_getWebappPath_0))
+        (JR.send _stringBuffer jm_append_1 (JR.send (JR.get-field f_storeFrontInterface this) jm_getCurrentHostNamePath_0))
+        (JR.send _stringBuffer jm_append_1 (JR.send (JR.get-field f_itemInterface this) jm_getCategory_0))
+        (set! _fullPath (JR.send _stringBuffer jm_toString_0))
+        (set! _imageDirectoryFile (AbFile.jm_createAbFile_1 _fullPath))
+        (when (not (JR.send _imageDirectoryFile jm_isDirectory_0))
+            (begin
+            (raise (JR.newException "Exception" "Unable to save file to non existant directory"))))
+        (JR.send _stringBuffer jm_delete_2 0 (JR.valueCall _stringBuffer 'jm_length_0))
+        (JR.send _stringBuffer jm_append_1 _fullPath)
+        (JR.send _stringBuffer jm_append_1 _fileName)
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_EXTENSION_SEP (AbPathData.jm_getInstance_0)))
+        (JR.send _stringBuffer jm_append_1 (JR.send _mediaData jm_getName_0))
+        (set! _originalImageFile (AbFile.jm_createAbFile_1 (JR.send _stringBuffer jm_toString_0)))
+        (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_CATEGORY (LogConfigTypeFactory.jm_getInstance_0)))
+            (begin
+            (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat "Saving Original Image: " (JR.str _originalImageFile)) this "saveFiles()")))
+        (JR.send _originalImageFile jm_createNewFile_0)
+        (JR.send _fileUtil jm_write_2 (ByteArrayInputStream.jnew_1 _byteArray) _originalImageFile)
+        (set! _uploadMedia (UploadMediaSingleton.jm_getInstance_0))
+        (set! _isMediaSupported (or (JR.send _uploadMedia jm_isWriterSupported_1 (JR.send _mediaData jm_getName_0)) (JR.send _uploadMedia jm_isReaderSupported_1 (JR.send _mediaData jm_getName_0))))
+        (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_CATEGORY (LogConfigTypeFactory.jm_getInstance_0)))
+            (begin
+            (JR.send _stringBuffer jm_delete_2 0 (JR.valueCall _stringBuffer 'jm_length_0))
+            (JR.send _stringBuffer jm_append_1 "Is Image Type: ")
+            (JR.send _stringBuffer jm_append_1 (JR.send _mediaData jm_getName_0))
+            (JR.send _stringBuffer jm_append_1 " supported: ")
+            (JR.send _stringBuffer jm_appendboolean_1 _isMediaSupported)
+            (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.send _stringBuffer jm_toString_0) this "saveFiles()")))
+        (set! _defaultMediaData (MediaData.jm_getDefault_0))
+        (JR.send this jm_setFileNames_1 _fileName)
+        (when _isMediaSupported
+            (begin
+            (set! _isMediaResizable (JR.send _uploadMedia jm_isWriterMedia_2 (JR.send _mediaData jm_getName_0) (JR.get-field f_RESIZABLE_MEDIA (MediaTypeData.jm_getInstance_0))))
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_CATEGORY (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send _stringBuffer jm_delete_2 0 (JR.valueCall _stringBuffer 'jm_length_0))
+                (JR.send _stringBuffer jm_append_1 "Is ")
+                (JR.send _stringBuffer jm_append_1 (JR.send _mediaData jm_toString_0))
+                (JR.send _stringBuffer jm_append_1 " Image Resize Supported:")
+                (JR.send _stringBuffer jm_appendboolean_1 (JR.send _uploadMedia jm_isSupported_1 (JR.send _mediaData jm_getName_0)))
+                (JR.send _stringBuffer jm_append_1 " WriterMedia: ")
+                (JR.send _stringBuffer jm_appendboolean_1 _isMediaResizable)
+                (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.send _stringBuffer jm_toString_0) this "saveFiles()")))
+            (if _isMediaResizable
+                (begin
+                (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_CATEGORY (LogConfigTypeFactory.jm_getInstance_0)))
+                    (begin
+                    (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat "Saving Small Image: " (JR.send (JR.get-field f_itemInterface this) jm_getSmallImage_0)) this "saveFiles()")))
+                (JR.send (JR.get-field f_mediaUtil this) jm_saveImageFile_6 _originalImageFile (JR.send (JR.get-field f_itemInterface this) jm_getSmallImage_0) _fullPath _mediaData (JR.get-field f_SMALLWIDTH this) (JR.get-field f_SMALLHEIGHT this))
+                (JR.send (JR.get-field f_mediaUtil this) jm_saveImageFile_6 _originalImageFile (JR.send (JR.get-field f_itemInterface this) jm_getMediumImage_0) _fullPath _mediaData (JR.get-field f_MEDIUMWIDTH this) (JR.get-field f_MEDIUMHEIGHT this))
+                (JR.send (JR.get-field f_mediaUtil this) jm_saveImageFile_6 _originalImageFile (JR.send (JR.get-field f_itemInterface this) jm_getLargeImage_0) _fullPath _mediaData (JR.get-field f_LARGEWIDTH this) (JR.get-field f_LARGEHEIGHT this)))
+                (begin
+                (set! _isConvertable (JR.send _mediaData jm_isConvertableTo_1 _defaultMediaData))
+                (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_CATEGORY (LogConfigTypeFactory.jm_getInstance_0)))
+                    (begin
+                    (JR.send _stringBuffer jm_delete_2 0 (JR.valueCall _stringBuffer 'jm_length_0))
+                    (JR.send _stringBuffer jm_append_1 "Converting: ")
+                    (JR.send _stringBuffer jm_append_1 (JR.send _defaultMediaData jm_getName_0))
+                    (JR.send _stringBuffer jm_append_1 " into ")
+                    (JR.send _stringBuffer jm_append_1 (JR.send _mediaData jm_getName_0))
+                    (JR.send _stringBuffer jm_append_1 " if Convertable is it: ")
+                    (JR.send _stringBuffer jm_appendboolean_1 _isConvertable)
+                    (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.send _stringBuffer jm_toString_0) this "saveFiles()")))
+                (if _isConvertable
+                    (begin
+                    (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_CATEGORY (LogConfigTypeFactory.jm_getInstance_0)))
+                        (begin
+                        (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat "Saving Small Image: " (JR.send (JR.get-field f_itemInterface this) jm_getSmallImage_0)) this "saveFiles()")))
+                    (JR.send (JR.get-field f_mediaUtil this) jm_saveImageFile_6 _originalImageFile (JR.send (JR.get-field f_itemInterface this) jm_getSmallImage_0) _fullPath _defaultMediaData (JR.get-field f_SMALLWIDTH this) (JR.get-field f_SMALLHEIGHT this))
+                    (JR.send (JR.get-field f_mediaUtil this) jm_saveImageFile_6 _originalImageFile (JR.send (JR.get-field f_itemInterface this) jm_getMediumImage_0) _fullPath _defaultMediaData (JR.get-field f_MEDIUMWIDTH this) (JR.get-field f_MEDIUMHEIGHT this))
+                    (JR.send (JR.get-field f_mediaUtil this) jm_saveImageFile_6 _originalImageFile (JR.send (JR.get-field f_itemInterface this) jm_getLargeImage_0) _fullPath _defaultMediaData (JR.get-field f_LARGEWIDTH this) (JR.get-field f_LARGEHEIGHT this)))
+                    (begin
+                    (set! _smallImageFile (AbFile.jm_createAbFile_1 (JR.send (JR.get-field f_itemInterface this) jm_getSmallImage_0)))
+                    (JR.send _smallImageFile jm_createNewFile_0)
+                    (JR.send _fileUtil jm_write_2 (ByteArrayInputStream.jnew_1 _byteArray) _smallImageFile)
+                    (set! _mediumImageFile (AbFile.jm_createAbFile_1 (JR.send (JR.get-field f_itemInterface this) jm_getMediumImage_0)))
+                    (JR.send _smallImageFile jm_createNewFile_0)
+                    (JR.send _fileUtil jm_write_2 (ByteArrayInputStream.jnew_1 _byteArray) _mediumImageFile)
+                    (set! _largeImageFile (AbFile.jm_createAbFile_1 (JR.send (JR.get-field f_itemInterface this) jm_getSmallImage_0)))
+                    (JR.send _largeImageFile jm_createNewFile_0)
+                    (JR.send _fileUtil jm_write_2 (ByteArrayInputStream.jnew_1 _byteArray) _largeImageFile)))))))
+        (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_CATEGORY (LogConfigTypeFactory.jm_getInstance_0)))
+            (begin
+            (set! _commonStrings (CommonStrings.jm_getInstance_0))
+            (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.get-field f_END _commonStrings) this "saveFiles()")))
+        (jreturn (JR.get-field f_itemInterface this)))))
+    (define/public (jm_setFileNames_1 _fileName)
+    (let ([_stringBuffer JR.null][_END JR.null][_newImageFileName JR.null])
+      (let/ec jreturn
+        (set! _stringBuffer (StringMaker.jnew_0))
+        (JR.send _stringBuffer jm_append_1 (JR.send (JR.get-field f_itemInterface this) jm_getId_0))
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_EXTENSION_SEP (AbPathData.jm_getInstance_0)))
+        (JR.send _stringBuffer jm_append_1 (JR.send (MediaData.jm_getDefault_0) jm_getName_0))
+        (set! _END (JR.send _stringBuffer jm_toString_0))
+        (JR.send _stringBuffer jm_delete_2 0 (JR.valueCall _stringBuffer 'jm_length_0))
+        (JR.send _stringBuffer jm_append_1 _fileName)
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_SMALL this))
+        (JR.send _stringBuffer jm_append_1 _END)
+        (set! _newImageFileName (JR.send _stringBuffer jm_toString_0))
+        (JR.send (JR.get-field f_itemInterface this) jm_setSmallImage_1 _newImageFileName)
+        (JR.send _stringBuffer jm_delete_2 0 (JR.valueCall _stringBuffer 'jm_length_0))
+        (JR.send _stringBuffer jm_append_1 _fileName)
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_MEDIUM this))
+        (JR.send _stringBuffer jm_append_1 _END)
+        (set! _newImageFileName (JR.send _stringBuffer jm_toString_0))
+        (JR.send (JR.get-field f_itemInterface this) jm_setMediumImage_1 _newImageFileName)
+        (JR.send _stringBuffer jm_delete_2 0 (JR.valueCall _stringBuffer 'jm_length_0))
+        (JR.send _stringBuffer jm_append_1 _fileName)
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_LARGE this))
+        (JR.send _stringBuffer jm_append_1 _END)
+        (set! _newImageFileName (JR.send _stringBuffer jm_toString_0))
+        (JR.send (JR.get-field f_itemInterface this) jm_setLargeImage_1 _newImageFileName))))))
+(define (InventoryUploadMediaUtil.jclassValue) InventoryUploadMediaUtil%)
+(JR.registerType "InventoryUploadMediaUtil" InventoryUploadMediaUtil%)
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
-
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local InventoryUploadMediaUtil = {}
-InventoryUploadMediaUtil.__index = InventoryUploadMediaUtil
-InventoryUploadMediaUtil.className = "InventoryUploadMediaUtil"
-
-function InventoryUploadMediaUtil:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.mediaUtil = MediaUtil.getInstance()
-    self.LARGEWIDTH = 1024
-    self.LARGEHEIGHT = 1024
-    self.MEDIUMWIDTH = 256
-    self.MEDIUMHEIGHT = 256
-    self.SMALLWIDTH = 128
-    self.SMALLHEIGHT = 128
-    self.SMALL = "Small"
-    self.MEDIUM = "Medium"
-    self.LARGE = "Large"
-    self.storeFrontInterface = nil
-    self.itemInterface = nil
-end
+(define (InventoryUploadMediaUtil.jinit_2 this _storeFrontInterface _itemInterface)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_mediaUtil this (MediaUtil.jm_getInstance_0))
+    (set-field! f_LARGEWIDTH this 1024)
+    (set-field! f_LARGEHEIGHT this 1024)
+    (set-field! f_MEDIUMWIDTH this 256)
+    (set-field! f_MEDIUMHEIGHT this 256)
+    (set-field! f_SMALLWIDTH this 128)
+    (set-field! f_SMALLHEIGHT this 128)
+    (set-field! f_SMALL this "Small")
+    (set-field! f_MEDIUM this "Medium")
+    (set-field! f_LARGE this "Large")
+    
+    
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_storeFrontInterface this _storeFrontInterface)
+        (JR.set-field! f_itemInterface this _itemInterface))))
+(define (InventoryUploadMediaUtil.jnew_2 _storeFrontInterface _itemInterface)
+  (define this (new InventoryUploadMediaUtil% [jclass "InventoryUploadMediaUtil"]))
+  (InventoryUploadMediaUtil.jinit_2 this _storeFrontInterface _itemInterface)
+  this)
 
 
-function InventoryUploadMediaUtil.new(storeFrontInterface, itemInterface)
-    local self = setmetatable({}, InventoryUploadMediaUtil)
-    self:_init_fields()
-        self.storeFrontInterface = storeFrontInterface
-        self.itemInterface = itemInterface
-    return self
-end
-
-
--- throws Exception
-function InventoryUploadMediaUtil:saveFiles(byteArray, fileName, mediaData)
-        if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().CATEGORY) then
-            self.logUtil:putF("Start FileName: " .. fileName, self, "saveFiles()")
-        end
-        if StringValidationUtil.getInstance():isEmpty(fileName) then
-            error(java_exception("Exception", "Image File Name Was Null"), 0)
-        end
-        local fileUtil = FileUtil.getInstance()
-        local stringBuffer = StringMaker.new()
-        stringBuffer:append(self.URLGLOBALS:getWebappPath())
-        stringBuffer:append(self.storeFrontInterface:getCurrentHostNamePath())
-        stringBuffer:append(self.itemInterface:getCategory())
-        local fullPath = tostring(stringBuffer)
-        local imageDirectoryFile = AbFile.createAbFile(fullPath)
-        if not imageDirectoryFile:isDirectory() then
-            error(java_exception("Exception", "Unable to save file to non existant directory"), 0)
-        end
-        stringBuffer:delete(0, stringBuffer:length())
-        stringBuffer:append(fullPath)
-        stringBuffer:append(fileName)
-        stringBuffer:append(AbPathData.getInstance().EXTENSION_SEP)
-        stringBuffer:append(mediaData:getName())
-        local originalImageFile = AbFile.createAbFile(tostring(stringBuffer))
-        if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().CATEGORY) then
-            self.logUtil:putF("Saving Original Image: " .. tostring(originalImageFile), self, "saveFiles()")
-        end
-        originalImageFile:createNewFile()
-        fileUtil:write(ByteArrayInputStream.new(byteArray), originalImageFile)
-        local uploadMedia = UploadMediaSingleton.getInstance()
-        local isMediaSupported = uploadMedia:isWriterSupported(mediaData:getName()) or uploadMedia:isReaderSupported(mediaData:getName())
-        if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().CATEGORY) then
-            stringBuffer:delete(0, stringBuffer:length())
-            stringBuffer:append("Is Image Type: ")
-            stringBuffer:append(mediaData:getName())
-            stringBuffer:append(" supported: ")
-            stringBuffer:appendboolean(isMediaSupported)
-            self.logUtil:putF(tostring(stringBuffer), self, "saveFiles()")
-        end
-        local defaultMediaData = MediaData.getDefault()
-        self:setFileNames(fileName)
-        if isMediaSupported then
-            local isMediaResizable = uploadMedia:isWriterMedia(mediaData:getName(), MediaTypeData.getInstance().RESIZABLE_MEDIA)
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().CATEGORY) then
-                stringBuffer:delete(0, stringBuffer:length())
-                stringBuffer:append("Is ")
-                stringBuffer:append(tostring(mediaData))
-                stringBuffer:append(" Image Resize Supported:")
-                stringBuffer:appendboolean(uploadMedia:isSupported(mediaData:getName()))
-                stringBuffer:append(" WriterMedia: ")
-                stringBuffer:appendboolean(isMediaResizable)
-                self.logUtil:putF(tostring(stringBuffer), self, "saveFiles()")
-            end
-            if isMediaResizable then
-                if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().CATEGORY) then
-                    self.logUtil:putF("Saving Small Image: " .. tostring(self.itemInterface:getSmallImage()), self, "saveFiles()")
-                end
-                self.mediaUtil:saveImageFile(originalImageFile, self.itemInterface:getSmallImage(), fullPath, mediaData, self.SMALLWIDTH, self.SMALLHEIGHT)
-                self.mediaUtil:saveImageFile(originalImageFile, self.itemInterface:getMediumImage(), fullPath, mediaData, self.MEDIUMWIDTH, self.MEDIUMHEIGHT)
-                self.mediaUtil:saveImageFile(originalImageFile, self.itemInterface:getLargeImage(), fullPath, mediaData, self.LARGEWIDTH, self.LARGEHEIGHT)
-            else
-                local isConvertable = mediaData:isConvertableTo(defaultMediaData)
-                if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().CATEGORY) then
-                    stringBuffer:delete(0, stringBuffer:length())
-                    stringBuffer:append("Converting: ")
-                    stringBuffer:append(defaultMediaData:getName())
-                    stringBuffer:append(" into ")
-                    stringBuffer:append(mediaData:getName())
-                    stringBuffer:append(" if Convertable is it: ")
-                    stringBuffer:appendboolean(isConvertable)
-                    self.logUtil:putF(tostring(stringBuffer), self, "saveFiles()")
-                end
-                if isConvertable then
-                    if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().CATEGORY) then
-                        self.logUtil:putF("Saving Small Image: " .. tostring(self.itemInterface:getSmallImage()), self, "saveFiles()")
-                    end
-                    self.mediaUtil:saveImageFile(originalImageFile, self.itemInterface:getSmallImage(), fullPath, defaultMediaData, self.SMALLWIDTH, self.SMALLHEIGHT)
-                    self.mediaUtil:saveImageFile(originalImageFile, self.itemInterface:getMediumImage(), fullPath, defaultMediaData, self.MEDIUMWIDTH, self.MEDIUMHEIGHT)
-                    self.mediaUtil:saveImageFile(originalImageFile, self.itemInterface:getLargeImage(), fullPath, defaultMediaData, self.LARGEWIDTH, self.LARGEHEIGHT)
-                else
-                    local smallImageFile = AbFile.createAbFile(self.itemInterface:getSmallImage())
-                    smallImageFile:createNewFile()
-                    fileUtil:write(ByteArrayInputStream.new(byteArray), smallImageFile)
-                    local mediumImageFile = AbFile.createAbFile(self.itemInterface:getMediumImage())
-                    smallImageFile:createNewFile()
-                    fileUtil:write(ByteArrayInputStream.new(byteArray), mediumImageFile)
-                    local largeImageFile = AbFile.createAbFile(self.itemInterface:getSmallImage())
-                    largeImageFile:createNewFile()
-                    fileUtil:write(ByteArrayInputStream.new(byteArray), largeImageFile)
-                end
-            end
-        end
-        if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().CATEGORY) then
-            local commonStrings = CommonStrings.getInstance()
-            self.logUtil:putF(commonStrings.END, self, "saveFiles()")
-        end
-        return self.itemInterface
-end
-
-
-function InventoryUploadMediaUtil:setFileNames(fileName)
-        local stringBuffer = StringMaker.new()
-        stringBuffer:append(self.itemInterface:getId())
-        stringBuffer:append(AbPathData.getInstance().EXTENSION_SEP)
-        stringBuffer:append(MediaData.getDefault():getName())
-        local END = tostring(stringBuffer)
-        stringBuffer:delete(0, stringBuffer:length())
-        stringBuffer:append(fileName)
-        stringBuffer:append(self.SMALL)
-        stringBuffer:append(END)
-        local newImageFileName = tostring(stringBuffer)
-        self.itemInterface:setSmallImage(newImageFileName)
-        stringBuffer:delete(0, stringBuffer:length())
-        stringBuffer:append(fileName)
-        stringBuffer:append(self.MEDIUM)
-        stringBuffer:append(END)
-        newImageFileName = tostring(stringBuffer)
-        self.itemInterface:setMediumImage(newImageFileName)
-        stringBuffer:delete(0, stringBuffer:length())
-        stringBuffer:append(fileName)
-        stringBuffer:append(self.LARGE)
-        stringBuffer:append(END)
-        newImageFileName = tostring(stringBuffer)
-        self.itemInterface:setLargeImage(newImageFileName)
-end
-
-return InventoryUploadMediaUtil
 

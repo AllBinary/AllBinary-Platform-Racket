@@ -114,7 +114,7 @@
     (let ([_closeable JR.null][_fileInputStreamFactory JR.null][_fileOutputStream JR.null][_dataOutputStream JR.null])
       (let/ec jreturn
         (set! _closeable (NullCloseable.jstatic_NULL_CLOSEABLE))
-        (dynamic-wind void (lambda () (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+        (dynamic-wind void (lambda () (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (raise _e)))])
             (PreLogUtil.jm_put_3 (JR.concat "Write Configuration: " (JR.send this jm_toString_0)) this "write")
             (set! _fileInputStreamFactory (FileStreamFactory.jm_getInstance_0))
@@ -305,7 +305,7 @@
     (set-field! f_versionSelector this (JR.get-field f_OPENGL_AUTO_SELECT (OpenGLFeatureFactory.jm_getInstance_0)))
     (let ()
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this (JR.get-field f_CONSTRUCTOR (JR.get-field f_commonStrings this)) _e)))])
             (if (JR.send (FileFactory.jm_getInstance_0) jm_isFile_1 (JR.get-field f_FILE this))
                 (begin

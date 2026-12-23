@@ -63,7 +63,7 @@
             (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.send (JR.send (JR.send (JR.send (StringMaker.jnew_0) jm_append_1 "Added DeviceId: ") jm_appendint_1 _deviceId) jm_append_1 " beyond fast Id list") jm_toString_0) this "getPlayerForDevice")))
         (vector-set! (JR.get-field f_playerIdToDeviceId this) _index _deviceId)
         (JR.send (AnalogLocationInputFactory.jm_getInstance_0) jm_addPlayer_1 (JR.get-field f_totalDevicesMapped this))
-        (JR.set-field! f_totalDevicesMapped this (JR.i32 (+ (JR.get-field f_totalDevicesMapped this) 1)))
+        (JR.update! (JR.get-field f_totalDevicesMapped this) jold (JR.i32 (+ jold 1)))
         (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (StringMaker.jnew_0) jm_append_1 "Added DeviceId: ") jm_appendint_1 _deviceId) jm_append_1 " at: ") jm_appendint_1 _index) jm_append_1 " Total: ") jm_appendint_1 (JR.get-field f_totalDevicesMapped this)) jm_toString_0) this "getPlayerForDevice")
         (jreturn _index))))
     (define/public (jm_getTotalDevicesInPlay_0)

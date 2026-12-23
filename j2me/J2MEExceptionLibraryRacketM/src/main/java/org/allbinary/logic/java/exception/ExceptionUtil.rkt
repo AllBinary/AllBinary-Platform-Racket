@@ -29,10 +29,13 @@
     (define/public (jm_getStackTrace_1 _e)
     (let ([_bs JR.null][_output JR.null])
       (let/ec jreturn
-        (set! _bs (ByteArrayOutputStream.jnew_0))
-        (JR.send _e jm_printStackTrace_0)
-        (set! _output (JR.send _bs jm_toString_0))
-        (jreturn (JR.copyString _output)))))))
+        (when (not (JR.null? _e))
+            (begin
+            (set! _bs (ByteArrayOutputStream.jnew_0))
+            (JR.send _e jm_printStackTrace_0)
+            (set! _output (JR.send _bs jm_toString_0))
+            (jreturn (JR.copyString _output))))
+        (jreturn (JR.get-field f_NONE this)))))))
 (define (ExceptionUtil.jclassValue) ExceptionUtil%)
 (JR.registerType "ExceptionUtil" ExceptionUtil%)
 

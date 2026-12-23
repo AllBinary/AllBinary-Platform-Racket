@@ -1,40 +1,39 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.gui.dialog
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.gui.dialog
 
--- local File = require("java.io.File")
+(require racket/class racket/lazy-require
+  "../../../../allbinary_java.rkt"
+  "../../../../java/io/File.rkt")
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define FileJDialogListenerInterface%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.gui.dialog.FileJDialogListenerInterface")
+    (define/public (jm_onFiles_1 _files)
+      (raise (JR.newException "AbstractMethodError" "onFiles")))))
+(define (FileJDialogListenerInterface.jclassValue) FileJDialogListenerInterface%)
+(JR.registerType "FileJDialogListenerInterface" FileJDialogListenerInterface%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
--- Java interface
-local FileJDialogListenerInterface = {}
-FileJDialogListenerInterface.__index = FileJDialogListenerInterface
-FileJDialogListenerInterface.className = "FileJDialogListenerInterface"
+(define (FileJDialogListenerInterface.jinit_0 this)
+  (void))
+(define (FileJDialogListenerInterface.jnew_0)
+  (define this (new FileJDialogListenerInterface% [jclass "FileJDialogListenerInterface"]))
+  (FileJDialogListenerInterface.jinit_0 this)
+  this)
 
 
-function FileJDialogListenerInterface:onFiles(files)
-    error("abstract method onFiles")
-end
-
-return FileJDialogListenerInterface
 

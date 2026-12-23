@@ -24,12 +24,14 @@
 (define SteeringVisitor%
   (class Visitor%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.layer.SteeringVisitor")
     (field [f_list JR.null])
     (define/public (jm_getList_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_list this)))))))
+        (jreturn (JR.get-field f_list this)))))))
 (define (SteeringVisitor.jclassValue) SteeringVisitor%)
+(JR.registerType "SteeringVisitor" SteeringVisitor%)
 
 (JR.registerClass! SteeringVisitor% Visitor% #f)
 

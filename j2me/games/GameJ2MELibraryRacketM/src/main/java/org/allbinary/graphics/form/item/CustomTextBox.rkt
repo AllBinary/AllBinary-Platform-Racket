@@ -59,7 +59,7 @@
     (define/override (jm_keyPressedByDevice_2 _keyCode _deviceId)
     (let ([_platformKeyFactory JR.null][_input JR.null])
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this (JR.get-field f_KEY_PRESSED (JR.get-field f_gameInputStrings this)) _e)))])
             (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.send (JR.send (JR.send (StringMaker.jnew_0) jm_append_1 (JR.get-field f_SPACE (CommonSeps.jm_getInstance_0))) jm_appendint_1 _keyCode) jm_toString_0) this (JR.get-field f_KEY_PRESSED (JR.get-field f_gameInputStrings this)))
             (set! _platformKeyFactory (PlatformKeyFactory.jm_getInstance_0))

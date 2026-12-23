@@ -1,57 +1,53 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.graphics.canvas.transition.progress
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.graphics.canvas.transition.progress
 
-local Activity = require("android.app.Activity")
-local MidletActivityBase = require("org.allbinary.android.activity.MidletActivityBase")
-local SimpleProgressActivityInterface = require("org.allbinary.android.activity.SimpleProgressActivityInterface")
-local ARunnable = require("org.allbinary.thread.ARunnable")
+(require racket/class racket/lazy-require
+  "../../../../../../allbinary_java.rkt"
+  "../../../../../../org/allbinary/thread/ARunnable.rkt")
+(provide (all-defined-out))
+(provide (all-from-out "../../../../../../org/allbinary/thread/ARunnable.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define ProgressRunnable%
+  (class ARunnable%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.canvas.transition.progress.ProgressRunnable")
+    (field [f_midletActivity JR.null])
+    (field [f_progressCanvas JR.null])
+    (define/override (jm_run_0)
+    (let ()
+      (let/ec jreturn (void))))))
+(define (ProgressRunnable.jclassValue) ProgressRunnable%)
+(JR.registerType "ProgressRunnable" ProgressRunnable%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! ProgressRunnable% ARunnable% #f)
 
-local ProgressRunnable = {}
-ProgressRunnable.__index = ProgressRunnable
-ProgressRunnable.className = "ProgressRunnable"
-setmetatable(ProgressRunnable, {__index = ARunnable})
-
-function ProgressRunnable:_init_fields()
-    self.midletActivity = nil
-    self.progressCanvas = nil
-end
-
-
-function ProgressRunnable.new(midletActivity, progressCanvas)
-    local self = setmetatable(ARunnable.new(), ProgressRunnable)
-    self:_init_fields()
-        local midletActivity2 = midletActivity
-        self.midletActivity = midletActivity2
-        self.progressCanvas = progressCanvas
-    return self
-end
+(define (ProgressRunnable.jinit_2 this _midletActivity _progressCanvas)
+  (ARunnable.jinit_0 this)
+    
+    
+    (let ([_midletActivity2 JR.null])
+      (let/ec jreturn
+        (set! _midletActivity2 _midletActivity)
+        (JR.set-field! f_midletActivity this _midletActivity2)
+        (JR.set-field! f_progressCanvas this _progressCanvas))))
+(define (ProgressRunnable.jnew_2 _midletActivity _progressCanvas)
+  (JR.clinitChain ARunnable%)
+  (define this (new ProgressRunnable% [jclass "ProgressRunnable"]))
+  (ProgressRunnable.jinit_2 this _midletActivity _progressCanvas)
+  this)
 
 
-function ProgressRunnable:run()
-end
-
-return ProgressRunnable
 

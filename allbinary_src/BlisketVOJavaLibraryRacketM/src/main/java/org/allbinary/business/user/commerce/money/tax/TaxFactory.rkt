@@ -1,115 +1,112 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.business.user.commerce.money.tax
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.business.user.commerce.money.tax
 
-local DynamicObjectData = require("org.allbinary.business.DynamicObjectData")
-local StoreFrontInterface = require("org.allbinary.business.context.modules.storefront.StoreFrontInterface")
-local TaxData = require("org.allbinary.business.user.commerce.money.tax.components.TaxData")
-local SimpleStateTaxModule = require("org.allbinary.business.user.commerce.money.tax.modules.SimpleStateTaxModule")
-local TaxModuleInterface = require("org.allbinary.business.user.commerce.money.tax.modules.TaxModuleInterface")
-local DomNodeHelper = require("org.allbinary.data.tree.dom.DomNodeHelper")
-local DomSearchHelper = require("org.allbinary.data.tree.dom.DomSearchHelper")
-local DomDocumentHelper = require("org.allbinary.data.tree.dom.document.DomDocumentHelper")
-local FREEBLISKET_PATH_GLOBALS = require("org.allbinary.globals.FREEBLISKET_PATH_GLOBALS")
-local URLGLOBALS = require("org.allbinary.globals.URLGLOBALS")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local CryptFileReader = require("org.allbinary.logic.control.crypt.file.CryptFileReader")
-local AbPath = require("org.allbinary.logic.io.path.AbPath")
-local AbPathData = require("org.allbinary.logic.io.path.AbPathData")
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local AbeFactory = require("org.allbinary.logic.system.loader.AbeFactory")
-local AbeClientInformationInterface = require("org.allbinary.logic.system.security.licensing.AbeClientInformationInterface")
-local TransformInfoObjectConfigData = require("org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigData")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
-local Document = require("org.w3c.dom.Document")
-local Node = require("org.w3c.dom.Node")
-local NodeList = require("org.w3c.dom.NodeList")
+(require racket/class racket/lazy-require
+  "../../../../../../../allbinary_java.rkt")
+(lazy-require ["../../../../../../../org/allbinary/business/DynamicObjectData.rkt" (DynamicObjectData.jstatic_NAME)])
+(lazy-require ["../../../../../../../org/allbinary/business/user/commerce/money/tax/components/TaxData.rkt" (TaxData.jstatic_NAME)])
+(lazy-require ["../../../../../../../org/allbinary/business/user/commerce/money/tax/modules/SimpleStateTaxModule.rkt" (SimpleStateTaxModule.jnew_0)])
+(lazy-require ["../../../../../../../org/allbinary/data/tree/dom/DomNodeHelper.rkt" (DomNodeHelper.jm_getTextNodeValue_1)])
+(lazy-require ["../../../../../../../org/allbinary/data/tree/dom/DomSearchHelper.rkt" (DomSearchHelper.jm_getNode_2)])
+(lazy-require ["../../../../../../../org/allbinary/data/tree/dom/document/DomDocumentHelper.rkt" (DomDocumentHelper.jm_create_1)])
+(lazy-require ["../../../../../../../org/allbinary/globals/FREEBLISKET_PATH_GLOBALS.rkt" (FREEBLISKET_PATH_GLOBALS.jm_getInstance_0)])
+(lazy-require ["../../../../../../../org/allbinary/globals/URLGLOBALS.rkt" (URLGLOBALS.jm_getMainPath_0)])
+(lazy-require ["../../../../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../../org/allbinary/logic/control/crypt/file/CryptFileReader.rkt" (CryptFileReader.jnew_2)])
+(lazy-require ["../../../../../../../org/allbinary/logic/io/path/AbPath.rkt" (AbPath.jnew_2)])
+(lazy-require ["../../../../../../../org/allbinary/logic/io/path/AbPathData.rkt" (AbPathData.jm_getInstance_0)])
+(lazy-require ["../../../../../../../org/allbinary/logic/string/StringMaker.rkt" (StringMaker.jnew_0)])
+(lazy-require ["../../../../../../../org/allbinary/logic/system/loader/AbeFactory.rkt" (AbeFactory.jm_getInstance_0)])
+(lazy-require ["../../../../../../../org/allbinary/logic/visual/transform/info/objectConfig/TransformInfoObjectConfigData.rkt" (TransformInfoObjectConfigData.jm_getInstance_0)])
+(lazy-require ["../../../../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
+(lazy-require ["../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.rkt" (LogConfigTypeFactory.jm_getInstance_0)])
+(lazy-require ["../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.rkt" (LogConfigTypes.jstatic_LOGGING)])
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define TaxFactory%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.business.user.commerce.money.tax.TaxFactory")
+    (field [f_logUtil JR.null])
+    (field [f_commonStrings JR.null])
+    (field [f_TAXATIONFILENAME JR.null])
+    (define/public (jm_getInstance_2 _abeClientInformation _storeFrontInterface)
+    (let ([_stringBuffer JR.null][_abPath JR.null][_transformInfoObjectConfigData JR.null][_data JR.null][_document JR.null][_taxNameNodeList JR.null][_node JR.null][_nodeList JR.null][_classNameNode JR.null][_className JR.null][_index JR.null])
+      (let/ec jreturn
+        (set! _stringBuffer (StringMaker.jnew_0))
+        (JR.send _stringBuffer jm_append_1 (URLGLOBALS.jm_getMainPath_0))
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_XSLPATH (FREEBLISKET_PATH_GLOBALS.jm_getInstance_0)))
+        (JR.send _stringBuffer jm_append_1 (JR.send _storeFrontInterface jm_getName_0))
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_SEPARATOR (AbPathData.jm_getInstance_0)))
+        (JR.send _stringBuffer jm_append_1 "generic")
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_SEPARATOR (AbPathData.jm_getInstance_0)))
+        (JR.send _stringBuffer jm_append_1 "taxes")
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_SEPARATOR (AbPathData.jm_getInstance_0)))
+        (set! _abPath (AbPath.jnew_2 (JR.send _stringBuffer jm_toString_0) (JR.get-field f_TAXATIONFILENAME this)))
+        (set! _transformInfoObjectConfigData (TransformInfoObjectConfigData.jm_getInstance_0))
+        (set! _data (JR.send (CryptFileReader.jnew_2 (JR.get-field f_UNCRYPTED_EXTENSION _transformInfoObjectConfigData) (JR.get-field f_ENCRYPTED_EXTENSION _transformInfoObjectConfigData)) jm_get_1 _abPath))
+        (set! _document (DomDocumentHelper.jm_create_1 _data))
+        (set! _taxNameNodeList (JR.send _document jm_getElementsByTagName_1 (TaxData.jstatic_NAME)))
+        (begin
+            (set! _index 0)
+            (let/ec jbreak (let jloop () (when (< _index (JR.send _taxNameNodeList jm_getLength_0))
+                (let/ec jcontinue
+            (set! _node (JR.send _taxNameNodeList jm_item_1 _index))
+            (set! _nodeList (JR.send _node jm_getChildNodes_0))
+            (if (not (JR.null? _nodeList))
+                (begin
+                (set! _classNameNode (DomSearchHelper.jm_getNode_2 (DynamicObjectData.jstatic_NAME) _nodeList))
+                (if (not (JR.null? _classNameNode))
+                    (begin
+                    (set! _className (DomNodeHelper.jm_getTextNodeValue_1 _classNameNode))
+                    (jreturn (JR.send (AbeFactory.jm_getInstance_0) jm_getInstance_2 _abeClientInformation _className)))
+                    (begin
+                    (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_TAX (LogConfigTypeFactory.jm_getInstance_0)))
+                        (begin
+                        (JR.send (JR.get-field f_logUtil this) jm_putF_3 "Class Node Null" this (JR.get-field f_GET_INSTANCE (JR.get-field f_commonStrings this))))))))
+                (begin
+                (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_TAX (LogConfigTypeFactory.jm_getInstance_0)))
+                    (begin
+                    (JR.send (JR.get-field f_logUtil this) jm_putF_3 "Tax Name Node Node Children" this (JR.get-field f_GET_INSTANCE (JR.get-field f_commonStrings this))))))))
+                (set! _index (JR.i32 (+ _index 1))) (jloop)))))
+        (jreturn (SimpleStateTaxModule.jnew_0)))))))
+(define (TaxFactory.jclassValue) TaxFactory%)
+(JR.registerType "TaxFactory" TaxFactory%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define TaxFactory.jcell_instance 'jnone)
+(define (TaxFactory.jstatic_instance)
+  (when (eq? TaxFactory.jcell_instance 'jnone) (set! TaxFactory.jcell_instance (TaxFactory.jnew_0)))
+  TaxFactory.jcell_instance)
+(define (TaxFactory.jsetstatic_instance value) (set! TaxFactory.jcell_instance value))
 
-local TaxFactory = {}
-TaxFactory.__index = TaxFactory
-TaxFactory.className = "TaxFactory"
+(define (TaxFactory.jinit_0 this)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    (set-field! f_TAXATIONFILENAME this "taxationMethod.xml")
+    (let ()
+      (let/ec jreturn (void))))
+(define (TaxFactory.jnew_0)
+  (define this (new TaxFactory% [jclass "TaxFactory"]))
+  (TaxFactory.jinit_0 this)
+  this)
 
-function TaxFactory:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.commonStrings = CommonStrings.getInstance()
-    self.TAXATIONFILENAME = "taxationMethod.xml"
-end
-
-
-function TaxFactory.getInstance()
-        return TaxFactory.instance
-end
-
-
-function TaxFactory.new()
-    local self = setmetatable({}, TaxFactory)
-    self:_init_fields()
-    return self
-end
+(define (TaxFactory.jm_getInstance_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (TaxFactory.jstatic_instance)))))
 
 
--- throws Exception
--- Java overloaded method: Lua keeps the last definition
-function TaxFactory:getInstance(abeClientInformation, storeFrontInterface)
-        local stringBuffer = StringMaker.new()
-        stringBuffer:append(self.URLGLOBALS:getMainPath())
-        stringBuffer:append(self.FREEBLISKET_PATH_GLOBALS:getInstance().XSLPATH)
-        stringBuffer:append(storeFrontInterface:getName())
-        stringBuffer:append(AbPathData.getInstance().SEPARATOR)
-        stringBuffer:append("generic")
-        stringBuffer:append(AbPathData.getInstance().SEPARATOR)
-        stringBuffer:append("taxes")
-        stringBuffer:append(AbPathData.getInstance().SEPARATOR)
-        local abPath = AbPath.new(tostring(stringBuffer), self.TAXATIONFILENAME)
-        local transformInfoObjectConfigData = TransformInfoObjectConfigData.getInstance()
-        local data = CryptFileReader.new(transformInfoObjectConfigData.UNCRYPTED_EXTENSION, transformInfoObjectConfigData.ENCRYPTED_EXTENSION):get(abPath)
-        local document = DomDocumentHelper.create(data)
-        local taxNameNodeList = document:getElementsByTagName(TaxData.NAME)
-        for index = 0, taxNameNodeList:getLength() - 1 do
-            local node = taxNameNodeList:item(index)
-            local nodeList = node:getChildNodes()
-            if nodeList ~= nil then
-                local classNameNode = DomSearchHelper.getNode(DynamicObjectData.NAME, nodeList)
-                if classNameNode ~= nil then
-                    local className = DomNodeHelper.getTextNodeValue(classNameNode)
-                    return AbeFactory.getInstance():getInstance(abeClientInformation, className)
-                else
-                    if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().TAX) then
-                        self.logUtil:putF("Class Node Null", self, self.commonStrings.GET_INSTANCE)
-                    end
-                end
-            else
-                if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().TAX) then
-                    self.logUtil:putF("Tax Name Node Node Children", self, self.commonStrings.GET_INSTANCE)
-                end
-            end
-        end
-        return SimpleStateTaxModule.new()
-end
-
-TaxFactory.instance = TaxFactory.new()
-
-return TaxFactory
 

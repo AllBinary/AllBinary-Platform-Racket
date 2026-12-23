@@ -1,61 +1,60 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.input.automation.module.game
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.input.automation.module.game
 
--- local BufferedImage = require("java.awt.image.BufferedImage")
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local CommonSeps = require("org.allbinary.string.CommonSeps")
-local MeteredGameObject = require("org.allbinary.input.automation.module.game.MeteredGameObject")
-local MagicGameObjectInterface = require("org.allbinary.input.automation.module.game.MagicGameObjectInterface")
+(require racket/class racket/lazy-require
+  "../../../../../../allbinary_java.rkt"
+  "../../../../../../java/awt/image/BufferedImage.rkt"
+  "../../../../../../java/lang/Integer.rkt"
+  "./MeteredGameObject.rkt"
+  "./MagicGameObjectInterface.rkt")
+(lazy-require ["../../../../../../org/allbinary/logic/string/StringMaker.rkt" (StringMaker.jnew_0)])
+(lazy-require ["../../../../../../org/allbinary/string/CommonSeps.rkt" (CommonSeps.jm_getInstance_0)])
+(provide (all-defined-out))
+(provide (all-from-out "./MeteredGameObject.rkt"))
+(provide (all-from-out "./MagicGameObjectInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define MagicGameObject%
+  (class MeteredGameObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.input.automation.module.game.MagicGameObject")
+    (field [f_MP_LABEL JR.null])
+    (define/override (jm_toString_0)
+    (let ([_stringBuffer JR.null])
+      (let/ec jreturn
+        (set! _stringBuffer (StringMaker.jnew_0))
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_NEW_LINE (CommonSeps.jm_getInstance_0)))
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_MP_LABEL this))
+        (JR.send _stringBuffer jm_append_1 (super jm_toString_0))
+        (jreturn (JR.send _stringBuffer jm_toString_0)))))))
+(define (MagicGameObject.jclassValue) MagicGameObject%)
+(JR.registerType "MagicGameObject" MagicGameObject%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! MagicGameObject% MeteredGameObject% #f)
 
-local MagicGameObject = {}
-MagicGameObject.__index = MagicGameObject
-MagicGameObject.className = "MagicGameObject"
-setmetatable(MagicGameObject, {__index = MeteredGameObject})
-
-function MagicGameObject:_init_fields()
-    self.MP_LABEL = "MP:"
-end
-
-
-function MagicGameObject.new(bufferedImage, minX, maxX, y)
-    local self = setmetatable(MeteredGameObject.new(bufferedImage, minX, maxX, y), MagicGameObject)
-    self:_init_fields()
-        -- super(...) made self above
-    return self
-end
+(define (MagicGameObject.jinit_4 this _bufferedImage _minX _maxX _y)
+  (MeteredGameObject.jinit_4 this _bufferedImage _minX _maxX _y)
+    (set-field! f_MP_LABEL this "MP:")
+    (let ()
+      (let/ec jreturn
+        (void))))
+(define (MagicGameObject.jnew_4 _bufferedImage _minX _maxX _y)
+  (JR.clinitChain MeteredGameObject%)
+  (define this (new MagicGameObject% [jclass "MagicGameObject"]))
+  (MagicGameObject.jinit_4 this _bufferedImage _minX _maxX _y)
+  this)
 
 
-function MagicGameObject:toString()
-        local stringBuffer = StringMaker.new()
-        stringBuffer:append(CommonSeps.getInstance().NEW_LINE)
-        stringBuffer:append(self.MP_LABEL)
-        stringBuffer:append(tostring(MeteredGameObject))
-        return tostring(stringBuffer)
-end
-MagicGameObject.__tostring = function(self) return self:toString() end
-
-return MagicGameObject
 

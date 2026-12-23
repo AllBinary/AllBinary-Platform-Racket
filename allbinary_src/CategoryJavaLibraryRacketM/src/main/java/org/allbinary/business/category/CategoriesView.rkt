@@ -1,62 +1,58 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.business.category
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.business.category
 
-local DomNodeInterface = require("org.allbinary.data.tree.dom.DomNodeInterface")
-local Document = require("org.w3c.dom.Document")
-local Node = require("org.w3c.dom.Node")
+(require racket/class racket/lazy-require
+  "../../../../allbinary_java.rkt"
+  "../../../../org/allbinary/data/tree/dom/DomNodeInterface.rkt")
+(lazy-require ["./CategoryView.rkt" (CategoryView.jnew_1)])
+(provide (all-defined-out))
+(provide (all-from-out "../../../../org/allbinary/data/tree/dom/DomNodeInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define CategoriesView%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.business.category.CategoriesView")
+    (field [f_categoryInterface JR.null])
+    (define/public (jm_toXmlNode_1 _document)
+    (let ([_node JR.null][_childArray JR.null][_size JR.null][_childCategoryInterface JR.null][_childCategoryNode JR.null][_i JR.null])
+      (let/ec jreturn
+        (set! _node (JR.send (CategoryView.jnew_1 (JR.get-field f_categoryInterface this)) jm_toXmlNode_1 _document))
+        (set! _childArray (JR.send (JR.send (JR.get-field f_categoryInterface this) jm_getChildNodes_0) jm_toArray_0))
+        (set! _size (JR.length _childArray))
+        (begin
+            (set! _i 0)
+            (let/ec jbreak (let jloop () (when (< _i _size)
+                (let/ec jcontinue
+            (set! _childCategoryInterface (vector-ref _childArray _i))
+            (set! _childCategoryNode (JR.send (CategoriesView.jnew_1 _childCategoryInterface) jm_toXmlNode_1 _document))
+            (JR.send _node jm_appendChild_1 _childCategoryNode))
+                (set! _i (JR.i32 (+ _i 1))) (jloop)))))
+        (jreturn _node))))))
+(define (CategoriesView.jclassValue) CategoriesView%)
+(JR.registerType "CategoriesView" CategoriesView%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local CategoriesView = {}
-CategoriesView.__index = CategoriesView
-CategoriesView.className = "CategoriesView"
-
-function CategoriesView:_init_fields()
-    self.categoryInterface = nil
-end
+(define (CategoriesView.jinit_1 this _categoryInterface)
+    
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_categoryInterface this _categoryInterface))))
+(define (CategoriesView.jnew_1 _categoryInterface)
+  (define this (new CategoriesView% [jclass "CategoriesView"]))
+  (CategoriesView.jinit_1 this _categoryInterface)
+  this)
 
 
-function CategoriesView.new(categoryInterface)
-    local self = setmetatable({}, CategoriesView)
-    self:_init_fields()
-        self.categoryInterface = categoryInterface
-    return self
-end
-
-
--- throws Exception
-function CategoriesView:toXmlNode(document)
-        local node = CategoryView.new(self.categoryInterface):toXmlNode(document)
-        local childArray = self.categoryInterface:getChildNodes():toArray()
-        local size = (childArray.n or #childArray)
-        for i = 0, size - 1 do
-            local childCategoryInterface = childArray[i + 1]
-            local childCategoryNode = CategoriesView.new(childCategoryInterface):toXmlNode(document)
-            node:appendChild(childCategoryNode)
-        end
-        return node
-end
-
-return CategoriesView
 

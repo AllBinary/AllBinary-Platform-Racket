@@ -1,144 +1,150 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.score.remote
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;   
+;; Generated Code Do Not Modify
+;; package org.allbinary.game.score.remote
 
--- local Enumeration = require("java.util.Enumeration")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local GameInfo = require("org.allbinary.game.GameInfo")
-local HighScore = require("org.allbinary.game.score.HighScore")
-local HighScores = require("org.allbinary.game.score.HighScores")
-local RemoteErrorHighScoresSingletonFactory = require("org.allbinary.game.score.RemoteErrorHighScoresSingletonFactory")
-local StdUtil = require("org.allbinary.logic.StdUtil")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local SoftwareInformation = require("org.allbinary.logic.system.SoftwareInformation")
-local AbeClientInformationInterface = require("org.allbinary.logic.system.security.licensing.AbeClientInformationInterface")
-local CommonLabels = require("org.allbinary.string.CommonLabels")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
-local ABHashtable = require("org.allbinary.util.ABHashtable")
-local EnumerationUtil = require("org.allbinary.util.EnumerationUtil")
+(require racket/class racket/lazy-require
+  "../../../../../allbinary_java.rkt"
+  "../../../../../java/util/Enumeration.rkt"
+  "../../../../../org/allbinary/game/score/HighScores.rkt"
+  "../../../../../java/lang/Long.rkt"
+  "../../../../../java/lang/Boolean.rkt")
+(lazy-require ["../../../../../org/allbinary/game/score/HighScore.rkt" (HighScore.jnew_4)])
+(lazy-require ["../../../../../org/allbinary/game/score/RemoteErrorHighScoresSingletonFactory.rkt" (RemoteErrorHighScoresSingletonFactory.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/logic/StdUtil.rkt" (StdUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/logic/string/StringMaker.rkt" (StringMaker.jnew_0)])
+(lazy-require ["../../../../../org/allbinary/string/CommonLabels.rkt" (CommonLabels.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/util/EnumerationUtil.rkt" (EnumerationUtil.jm_getInstance_0)])
+(lazy-require ["./RemoteHighScoresProcessorFactory.rkt" (RemoteHighScoresProcessorFactory.jm_getInstance_0)])
+(lazy-require ["./RemoteHighScoresSubmissionProcessorFactory.rkt" (RemoteHighScoresSubmissionProcessorFactory.jm_getInstance_0)])
+(lazy-require ["./RemoteHighScoresData.rkt" (RemoteHighScoresData.jm_getInstance_0)])
+(provide (all-defined-out))
+(provide (all-from-out "../../../../../org/allbinary/game/score/HighScores.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define RemoteHighScores%
+  (class HighScores%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.score.remote.RemoteHighScores")
+    (field [f_logUtil JR.null])
+    (field [f_enumerationUtil JR.null])
+    (field [f_abeClientInformation JR.null])
+    (field [f_softwareInformation JR.null])
+    (field [f_ascending JR.null])
+    (field [f_ASCENDING JR.null])
+    (define/override (jm_addHighScore_1 _newHighScore)
+    (let ()
+      (let/ec jreturn
+        (JR.send (RemoteHighScoresSubmissionProcessorFactory.jm_getInstance_0) jm_process_3 this (JR.get-field f_abeClientInformation this) _newHighScore))))
+    (define/public (jm_update_1 _hashtable)
+    (let ([_vector JR.null][_NEXT_ELEMENT JR.null][_commonStrings JR.null][_enumeration JR.null][_nextElement JR.null][_size JR.null][_highScoreVector JR.null][_displayName JR.null][_score JR.null][_longScore JR.null][_highScore JR.null][_index JR.null])
+      (let/ec jreturn
+        (JR.send (JR.send this jm_getList_0) jm_clear_0)
+        (set! _vector (JR.send _hashtable jm_get_1 (JR.get-field f_HIGH_SCORES (RemoteHighScoresData.jm_getInstance_0))))
+        (if (not (JR.null? _vector))
+            (begin
+            (set! _size (JR.send _vector jm_size_0))
+            (begin
+                (set! _index 0)
+                (let/ec jbreak (let jloop () (when (< _index _size)
+                    (let/ec jcontinue
+                (set! _highScoreVector (JR.send _vector jm_get_1 _index))
+                (set! _displayName (JR.send _highScoreVector jm_get_1 0))
+                (set! _score (JR.send _highScoreVector jm_get_1 1))
+                (set! _longScore (Long.jm_parseLong_1 _score))
+                (set! _highScore (HighScore.jnew_4 (JR.i32 (- 1)) _displayName JR.null _longScore))
+                (JR.send (JR.send this jm_getList_0) jm_add_1 _highScore))
+                    (set! _index (JR.i32 (+ _index 1))) (jloop))))))
+            (begin
+            (set! _NEXT_ELEMENT (JR.send (JR.send (JR.send (StringMaker.jnew_0) jm_append_1 (JR.get-field f_NEXT (CommonLabels.jm_getInstance_0))) jm_append_1 "Element: ") jm_toString_0))
+            (set! _commonStrings (CommonStrings.jm_getInstance_0))
+            (set! _enumeration (JR.send _hashtable jm_elements_0))
+            (set! _nextElement JR.null)
+            (let/ec jbreak (let jloop () (when (JR.send (JR.get-field f_enumerationUtil this) jm_hasMoreElements_1 _enumeration)
+                    (let/ec jcontinue
+                (set! _nextElement (JR.send (JR.get-field f_enumerationUtil this) jm_nextElement_1 _enumeration))
+                (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat _NEXT_ELEMENT (JR.str _nextElement)) this (JR.get-field f_PROCESS _commonStrings))) (jloop)))))))))
+    (define/public (jm_setAscending_1 _ascending)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_ascending this _ascending))))
+    (define/public (jm_getAscending_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_ascending this)))))
+    (define/public (jm_getSoftwareInformation_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_softwareInformation this)))))))
+(define (RemoteHighScores.jclassValue) RemoteHighScores%)
+(JR.registerType "RemoteHighScores" RemoteHighScores%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! RemoteHighScores% HighScores% #f)
 
-local RemoteHighScores = {}
-RemoteHighScores.__index = RemoteHighScores
-RemoteHighScores.className = "RemoteHighScores"
-setmetatable(RemoteHighScores, {__index = HighScores})
+(define RemoteHighScores.jcell_hashTable 'jnone)
+(define (RemoteHighScores.jstatic_hashTable)
+  (JR.clinitChain HighScores%)
+  (when (eq? RemoteHighScores.jcell_hashTable 'jnone) (set! RemoteHighScores.jcell_hashTable (JR.send (StdUtil.jm_getInstance_0) jm_createHashtable_0)))
+  RemoteHighScores.jcell_hashTable)
+(define (RemoteHighScores.jsetstatic_hashTable value)
+  (JR.clinitChain HighScores%) (set! RemoteHighScores.jcell_hashTable value))
 
-function RemoteHighScores:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.enumerationUtil = EnumerationUtil.getInstance()
-    self.abeClientInformation = nil
-    self.softwareInformation = nil
-    self.ascending = nil
-    self.ASCENDING = "ASCENDING"
-end
+(define (RemoteHighScores.jinit_7 this _abeClientInformation _softwareInformation _gameInfo _heading _columnTwoHeading _ascending _preload)
+  (HighScores.jinit_3 this (JR.send _gameInfo jm_toString_0) _heading _columnTwoHeading)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_enumerationUtil this (EnumerationUtil.jm_getInstance_0))
+    
+    
+    
+    (set-field! f_ASCENDING this "ASCENDING")
+    (let ()
+      (let/ec jreturn
+        (void)
+        (JR.set-field! f_abeClientInformation this _abeClientInformation)
+        (JR.set-field! f_softwareInformation this _softwareInformation)
+        (JR.send this jm_setAscending_1 _ascending)
+        (when _preload
+            (begin
+            (JR.send (RemoteHighScoresProcessorFactory.jm_getInstance_0) jm_process_3 this (JR.get-field f_abeClientInformation this) _gameInfo))))))
+(define (RemoteHighScores.jnew_7 _abeClientInformation _softwareInformation _gameInfo _heading _columnTwoHeading _ascending _preload)
+  (JR.clinitChain HighScores%)
+  (define this (new RemoteHighScores% [jclass "RemoteHighScores"]))
+  (RemoteHighScores.jinit_7 this _abeClientInformation _softwareInformation _gameInfo _heading _columnTwoHeading _ascending _preload)
+  this)
 
+(define (RemoteHighScores.jm_getInstance_6 _abeClientInformation _softwareInformation _gameInfo _heading _columnTwoHeading _isAscending)
+  (JR.clinitChain HighScores%)
+    (let ()
+      (let/ec jreturn
+        (jreturn (RemoteHighScores.jm_getInstancePreload_7 _abeClientInformation _softwareInformation _gameInfo _heading _columnTwoHeading _isAscending #t)))))
 
-function RemoteHighScores.new(abeClientInformation, softwareInformation, gameInfo, heading, columnTwoHeading, ascending, preload)
-    local self = setmetatable(HighScores.new(tostring(gameInfo), heading, columnTwoHeading), RemoteHighScores)
-    self:_init_fields()
-        -- super(...) made self above
-        self.abeClientInformation = abeClientInformation
-        self.softwareInformation = softwareInformation
-        self:setAscending(ascending)
-        if preload then
-            RemoteHighScoresProcessorFactory.getInstance():process(self, self.abeClientInformation, gameInfo)
-        end
-    return self
-end
-
-
-function RemoteHighScores.getInstance(abeClientInformation, softwareInformation, gameInfo, heading, columnTwoHeading, isAscending)
-        return RemoteHighScores.getInstancePreload(abeClientInformation, softwareInformation, gameInfo, heading, columnTwoHeading, isAscending, true)
-end
-
-
-function RemoteHighScores.getInstancePreload(abeClientInformation, softwareInformation, gameInfo, heading, columnTwoHeading, isAscending, preload)
-        local logUtil = LogUtil.getInstance()
-        local try_ok, try_error = pcall(function()
-            local highScores = RemoteHighScores.hashTable:get(gameInfo)
-            if highScores == nil then
-                highScores = RemoteHighScores.new(abeClientInformation, softwareInformation, gameInfo, heading, columnTwoHeading, isAscending, preload)
-                RemoteHighScores.hashTable:put(gameInfo, highScores)
-            end
-            return highScores
-        end)
-        if not try_ok then
-            local e = try_error
-            local commonStrings = CommonStrings.getInstance()
-            logUtil:put(commonStrings.EXCEPTION, RemoteErrorHighScoresSingletonFactory.getInstance(), commonStrings.GET_INSTANCE, e)
-            return RemoteErrorHighScoresSingletonFactory.getInstance()
-        end
-end
+(define (RemoteHighScores.jm_getInstancePreload_7 _abeClientInformation _softwareInformation _gameInfo _heading _columnTwoHeading _isAscending _preload)
+  (JR.clinitChain HighScores%)
+    (let ([_logUtil JR.null][_highScores JR.null][_commonStrings JR.null])
+      (let/ec jreturn
+        (set! _logUtil (LogUtil.jm_getInstance_0))
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (set! _commonStrings (CommonStrings.jm_getInstance_0))
+            (JR.send _logUtil jm_put_4 (JR.get-field f_EXCEPTION _commonStrings) (RemoteErrorHighScoresSingletonFactory.jm_getInstance_0) (JR.get-field f_GET_INSTANCE _commonStrings) _e)
+            (jreturn (RemoteErrorHighScoresSingletonFactory.jm_getInstance_0))))])
+            (set! _highScores (JR.send (RemoteHighScores.jstatic_hashTable) jm_get_1 _gameInfo))
+            (when (JR.null? _highScores)
+                (begin
+                (set! _highScores (RemoteHighScores.jnew_7 _abeClientInformation _softwareInformation _gameInfo _heading _columnTwoHeading _isAscending _preload))
+                (JR.send (RemoteHighScores.jstatic_hashTable) jm_put_2 _gameInfo _highScores)))
+            (jreturn _highScores)))))
 
 
-function RemoteHighScores:addHighScore(newHighScore)
-        RemoteHighScoresSubmissionProcessorFactory.getInstance():process(self, self.abeClientInformation, newHighScore)
-end
-
-
-function RemoteHighScores:update(hashtable)
-        self:getList():clear()
-        local vector = hashtable:get(RemoteHighScoresData.getInstance().HIGH_SCORES)
-        if vector ~= nil then
-            local size = vector:size()
-            for index = 0, size - 1 do
-                local highScoreVector = vector:get(index)
-                local displayName = highScoreVector:get(0)
-                local score = highScoreVector:get(1)
-                local longScore = math.tointeger(tonumber(score))
-                local highScore = HighScore.new(-1, displayName, nil, longScore)
-                self:getList():add(highScore)
-            end
-        else
-            local NEXT_ELEMENT = tostring(StringMaker.new():append(CommonLabels.getInstance().NEXT):append("Element: "))
-            local commonStrings = CommonStrings.getInstance()
-            local enumeration = hashtable:elements()
-            local nextElement = nil
-            while self.enumerationUtil:hasMoreElements(enumeration) do
-                nextElement = self.enumerationUtil:nextElement(enumeration)
-                self.logUtil:putF(NEXT_ELEMENT .. tostring(nextElement), self, commonStrings.PROCESS)
-            end
-        end
-end
-
-
-function RemoteHighScores:setAscending(ascending)
-        self.ascending = ascending
-end
-
-
-function RemoteHighScores:getAscending()
-        return self.ascending
-end
-
-
-function RemoteHighScores:getSoftwareInformation()
-        return self.softwareInformation
-end
-
-RemoteHighScores.hashTable = StdUtil.getInstance():createHashtable()
-
-return RemoteHighScores
 

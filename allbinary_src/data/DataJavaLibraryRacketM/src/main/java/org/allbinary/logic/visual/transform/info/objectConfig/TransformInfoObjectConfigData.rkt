@@ -1,55 +1,57 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---   
--- Generated Code Do Not Modify
--- package org.allbinary.logic.visual.transform.info.objectConfig
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;   
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.visual.transform.info.objectConfig
 
-local CommonDataFileStrings = require("org.allbinary.logic.io.file.CommonDataFileStrings")
+(require racket/class racket/lazy-require
+  "../../../../../../../allbinary_java.rkt")
+(lazy-require ["../../../../../../../org/allbinary/logic/io/file/CommonDataFileStrings.rkt" (CommonDataFileStrings.jm_getInstance_0)])
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define TransformInfoObjectConfigData%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigData")
+    (field [f_NAME JR.null])
+    (field [f_VARKEY JR.null])
+    (field [f_UNCRYPTED_EXTENSION JR.null])
+    (field [f_ENCRYPTED_EXTENSION JR.null])))
+(define (TransformInfoObjectConfigData.jclassValue) TransformInfoObjectConfigData%)
+(JR.registerType "TransformInfoObjectConfigData" TransformInfoObjectConfigData%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define TransformInfoObjectConfigData.jcell_instance 'jnone)
+(define (TransformInfoObjectConfigData.jstatic_instance)
+  (when (eq? TransformInfoObjectConfigData.jcell_instance 'jnone) (set! TransformInfoObjectConfigData.jcell_instance (TransformInfoObjectConfigData.jnew_0)))
+  TransformInfoObjectConfigData.jcell_instance)
+(define (TransformInfoObjectConfigData.jsetstatic_instance value) (set! TransformInfoObjectConfigData.jcell_instance value))
 
-local TransformInfoObjectConfigData = {}
-TransformInfoObjectConfigData.__index = TransformInfoObjectConfigData
-TransformInfoObjectConfigData.className = "TransformInfoObjectConfigData"
+(define (TransformInfoObjectConfigData.jinit_0 this)
+    (set-field! f_NAME this "OBJECTCONFIG_NAME")
+    (set-field! f_VARKEY this "$")
+    (set-field! f_UNCRYPTED_EXTENSION this (JR.get-field f_UNCRYPTED_EXTENSION (CommonDataFileStrings.jm_getInstance_0)))
+    (set-field! f_ENCRYPTED_EXTENSION this (JR.get-field f_ENCRYPTED_EXTENSION (CommonDataFileStrings.jm_getInstance_0)))
+    (let ()
+      (let/ec jreturn (void))))
+(define (TransformInfoObjectConfigData.jnew_0)
+  (define this (new TransformInfoObjectConfigData% [jclass "TransformInfoObjectConfigData"]))
+  (TransformInfoObjectConfigData.jinit_0 this)
+  this)
 
-function TransformInfoObjectConfigData:_init_fields()
-    self.NAME = "OBJECTCONFIG_NAME"
-    self.VARKEY = "$"
-    self.UNCRYPTED_EXTENSION = CommonDataFileStrings.getInstance().UNCRYPTED_EXTENSION
-    self.ENCRYPTED_EXTENSION = CommonDataFileStrings.getInstance().ENCRYPTED_EXTENSION
-end
+(define (TransformInfoObjectConfigData.jm_getInstance_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (TransformInfoObjectConfigData.jstatic_instance)))))
 
 
-function TransformInfoObjectConfigData.getInstance()
-        return TransformInfoObjectConfigData.instance
-end
-
-
-function TransformInfoObjectConfigData.new()
-    local self = setmetatable({}, TransformInfoObjectConfigData)
-    self:_init_fields()
-    return self
-end
-
-TransformInfoObjectConfigData.instance = TransformInfoObjectConfigData.new()
-
-return TransformInfoObjectConfigData
 

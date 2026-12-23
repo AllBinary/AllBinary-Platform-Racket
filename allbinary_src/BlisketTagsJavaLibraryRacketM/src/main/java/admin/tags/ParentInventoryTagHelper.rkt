@@ -1,86 +1,64 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package admin.tags
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package admin.tags
 
--- local Tag = require("javax.servlet.jsp.tagext.Tag")
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
+(require racket/class racket/lazy-require
+  "../../allbinary_java.rkt")
+(lazy-require ["../../org/allbinary/logic/string/StringMaker.rkt" (StringMaker.jnew_0)])
+(lazy-require ["../../tags/HelperTag.rkt" (HelperTag.jclassValue)])
+(provide (all-defined-out))
 
--- Java library Throwable. tostring gives the message like Java getMessage.
-local function java_exception(className, message, cause)
-    if cause == nil and type(message) == "table" then
-        cause = message
-        message = tostring(message)
-    end
-    local exception = {className = className, message = message, cause = cause}
-    function exception:getMessage() return self.message end
-    function exception:getCause() return self.cause end
-    function exception:printStackTrace() print(debug.traceback(tostring(self))) end
-    return setmetatable(exception, {__tostring = function(self) if self.message ~= nil then return tostring(self.message) end return self.className end})
-end
+(define ParentInventoryTagHelper%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "admin.tags.ParentInventoryTagHelper")
+    (define/public (jm_isValid_2 _tagClass _parentTag)
+    (let ([_stringBuffer JR.null])
+      (let/ec jreturn
+        (if (JR.null? _parentTag)
+            (begin
+            (raise (JR.newException "Exception" "Must have parent tag.")))
+            (when (not (is-a? _parentTag (HelperTag.jclassValue)))
+            (begin
+            (set! _stringBuffer (StringMaker.jnew_0))
+            (JR.send _stringBuffer jm_append_1 "Must have at least a ")
+            (JR.send _stringBuffer jm_append_1 "tags.HelperTag")
+            (JR.send _stringBuffer jm_append_1 " as parent")
+            (JR.send _stringBuffer jm_append_1 "and not: ")
+            (JR.send _stringBuffer jm_append_1 (JR.javaClass _parentTag))
+            (raise (JR.newException "Exception" (JR.send _stringBuffer jm_toString_0)))))))))))
+(define (ParentInventoryTagHelper.jclassValue) ParentInventoryTagHelper%)
+(JR.registerType "ParentInventoryTagHelper" ParentInventoryTagHelper%)
 
-local function java_instanceof(object, class)
-    local metatable = getmetatable(object)
-    while metatable do
-        if metatable == class then return true end
-        local parent = getmetatable(metatable)
-        metatable = parent and parent.__index
-    end
-    return false
-end
+(define ParentInventoryTagHelper.jcell_instance 'jnone)
+(define (ParentInventoryTagHelper.jstatic_instance)
+  (when (eq? ParentInventoryTagHelper.jcell_instance 'jnone) (set! ParentInventoryTagHelper.jcell_instance (ParentInventoryTagHelper.jnew_0)))
+  ParentInventoryTagHelper.jcell_instance)
+(define (ParentInventoryTagHelper.jsetstatic_instance value) (set! ParentInventoryTagHelper.jcell_instance value))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define (ParentInventoryTagHelper.jinit_0 this)
+  (void))
+(define (ParentInventoryTagHelper.jnew_0)
+  (define this (new ParentInventoryTagHelper% [jclass "ParentInventoryTagHelper"]))
+  (ParentInventoryTagHelper.jinit_0 this)
+  this)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local ParentInventoryTagHelper = {}
-ParentInventoryTagHelper.__index = ParentInventoryTagHelper
-ParentInventoryTagHelper.className = "ParentInventoryTagHelper"
-
-function ParentInventoryTagHelper.new()
-    local self = setmetatable({}, ParentInventoryTagHelper)
-    return self
-end
-
-
-function ParentInventoryTagHelper.getInstance()
-        return ParentInventoryTagHelper.instance
-end
+(define (ParentInventoryTagHelper.jm_getInstance_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (ParentInventoryTagHelper.jstatic_instance)))))
 
 
--- throws Exception
-function ParentInventoryTagHelper:isValid(tagClass, parentTag)
-        if parentTag == nil then
-            error(java_exception("Exception", "Must have parent tag."), 0)
-        elseif not (java_instanceof(parentTag, HelperTag)) then
-            local stringBuffer = StringMaker.new()
-            stringBuffer:append("Must have at least a ")
-            stringBuffer:append("tags.HelperTag")
-            stringBuffer:append(" as parent")
-            stringBuffer:append("and not: ")
-            stringBuffer:append(getmetatable(parentTag).className)
-            error(java_exception("Exception", tostring(stringBuffer)), 0)
-        end
-end
-
-ParentInventoryTagHelper.instance = ParentInventoryTagHelper.new()
-
-return ParentInventoryTagHelper
 

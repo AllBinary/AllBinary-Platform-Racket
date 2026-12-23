@@ -22,9 +22,11 @@
 (define WaypointEventListenerInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.layer.waypoint.event.WaypointEventListenerInterface")
     (define/public (jm_onWaypointEvent_1 _event)
       (raise (JR.newException "AbstractMethodError" "onWaypointEvent")))))
 (define (WaypointEventListenerInterface.jclassValue) WaypointEventListenerInterface%)
+(JR.registerType "WaypointEventListenerInterface" WaypointEventListenerInterface%)
 
 (define (WaypointEventListenerInterface.jinit_0 this)
   (void))

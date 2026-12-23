@@ -26,6 +26,7 @@
 (define MIDPUtil%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.MIDPUtil")
     (define/public (jm_createImageWH_2 _width _height)
     (let ()
       (let/ec jreturn
@@ -45,8 +46,9 @@
     (define/public (jm_appendItem_2 _form _item)
     (let ()
       (let/ec jreturn
-        (jreturn (send _form jm_append_1 _item)))))))
+        (jreturn (JR.send _form jm_append_1 _item)))))))
 (define (MIDPUtil.jclassValue) MIDPUtil%)
+(JR.registerType "MIDPUtil" MIDPUtil%)
 
 (define MIDPUtil.jcell_instance 'jnone)
 (define (MIDPUtil.jstatic_instance)

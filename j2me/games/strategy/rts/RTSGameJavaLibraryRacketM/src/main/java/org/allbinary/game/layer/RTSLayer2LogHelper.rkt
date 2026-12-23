@@ -21,6 +21,7 @@
 (define RTSLayer2LogHelper%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.layer.RTSLayer2LogHelper")
     (define/public (jm_steeringUp_1 _pathFindingLayerInterface)
     (let ()
       (let/ec jreturn (void))))
@@ -52,6 +53,7 @@
     (let ()
       (let/ec jreturn (void))))))
 (define (RTSLayer2LogHelper.jclassValue) RTSLayer2LogHelper%)
+(JR.registerType "RTSLayer2LogHelper" RTSLayer2LogHelper%)
 
 (define RTSLayer2LogHelper.jcell_instance 'jnone)
 (define (RTSLayer2LogHelper.jstatic_instance)

@@ -1,63 +1,59 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.logic.communication.log
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.communication.log
 
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
-local StdUtil = require("org.allbinary.logic.StdUtil")
+(require racket/class racket/lazy-require
+  "../../../../../allbinary_java.rkt")
+(lazy-require ["../../../../../org/allbinary/util/BasicArrayListD.rkt" (BasicArrayListD.jnew_0)])
+(lazy-require ["./LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define LogBuffer%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.communication.log.LogBuffer")
+    (field [f_logUtil JR.null])
+    (field [f_logEntryVector JR.null])
+    (define/public (jm_add_1 _log)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_logEntryVector this) jm_add_1 _log))))
+    (define/public (jm_logAll_0)
+    (let ([_size JR.null][_log JR.null][_index JR.null])
+      (let/ec jreturn
+        (set! _size (JR.send (JR.get-field f_logEntryVector this) jm_size_0))
+        (begin
+            (set! _index 0)
+            (let/ec jbreak (let jloop () (when (< _index _size)
+                (let/ec jcontinue
+            (set! _log (JR.send (JR.get-field f_logEntryVector this) jm_get_1 _index))
+            (JR.send (JR.get-field f_logUtil this) jm_putL_1 _log))
+                (set! _index (JR.i32 (+ _index 1))) (jloop))))))))))
+(define (LogBuffer.jclassValue) LogBuffer%)
+(JR.registerType "LogBuffer" LogBuffer%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local LogBuffer = {}
-LogBuffer.__index = LogBuffer
-LogBuffer.className = "LogBuffer"
-
-function LogBuffer:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.logEntryVector = nil
-end
+(define (LogBuffer.jinit_0 this)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_logEntryVector this (BasicArrayListD.jnew_0)))))
+(define (LogBuffer.jnew_0)
+  (define this (new LogBuffer% [jclass "LogBuffer"]))
+  (LogBuffer.jinit_0 this)
+  this)
 
 
-function LogBuffer.new()
-    local self = setmetatable({}, LogBuffer)
-    self:_init_fields()
-        self.logEntryVector = BasicArrayListD.new()
-    return self
-end
-
-
-function LogBuffer:add(log)
-        self.logEntryVector:add(log)
-end
-
-
-function LogBuffer:logAll()
-        local size = self.logEntryVector:size()
-        for index = 0, size - 1 do
-            local log = self.logEntryVector:get(index)
-            self.logUtil:putL(log)
-        end
-end
-
-return LogBuffer
 

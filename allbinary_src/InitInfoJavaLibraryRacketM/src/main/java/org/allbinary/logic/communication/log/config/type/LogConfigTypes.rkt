@@ -1,106 +1,113 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.logic.communication.log.config.type
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.communication.log.config.type
 
-local DomNodeHelper = require("org.allbinary.data.tree.dom.DomNodeHelper")
-local DomSearchHelper = require("org.allbinary.data.tree.dom.DomSearchHelper")
-local PreLogUtil = require("org.allbinary.logic.communication.log.PreLogUtil")
-local LoggingInitInfo = require("org.allbinary.logic.communication.log.config.LoggingInitInfo")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
-local Node = require("org.w3c.dom.Node")
+(require racket/class racket/lazy-require
+  "../../../../../../../allbinary_java.rkt")
+(lazy-require ["../../../../../../../org/allbinary/data/tree/dom/DomNodeHelper.rkt" (DomNodeHelper.jm_getTextNodeValue_1)])
+(lazy-require ["../../../../../../../org/allbinary/data/tree/dom/DomSearchHelper.rkt" (DomSearchHelper.jm_getNode_2 DomSearchHelper.jm_getNodeNoThrow_2)])
+(lazy-require ["../../../../../../../org/allbinary/logic/communication/log/PreLogUtil.rkt" (PreLogUtil.jm_put_3 PreLogUtil.jm_putSE_4)])
+(lazy-require ["../../../../../../../org/allbinary/logic/communication/log/config/LoggingInitInfo.rkt" (LoggingInitInfo.jnew_0)])
+(lazy-require ["../../../../../../../org/allbinary/util/BasicArrayListD.rkt" (BasicArrayListD.jnew_0)])
+(lazy-require ["./LogConfigTypeFactory.rkt" (LogConfigTypeFactory.jm_getInstance_0)])
+(lazy-require ["./LogConfigTypeData.rkt" (LogConfigTypeData.jm_getInstance_0)])
+(lazy-require ["./LogConfigType.rkt" (LogConfigType.jstatic_availableLogConfigTypes)])
+(provide (all-defined-out))
 
--- Java library Throwable. tostring gives the message like Java getMessage.
-local function java_exception(className, message, cause)
-    if cause == nil and type(message) == "table" then
-        cause = message
-        message = tostring(message)
-    end
-    local exception = {className = className, message = message, cause = cause}
-    function exception:getMessage() return self.message end
-    function exception:getCause() return self.cause end
-    function exception:printStackTrace() print(debug.traceback(tostring(self))) end
-    return setmetatable(exception, {__tostring = function(self) if self.message ~= nil then return tostring(self.message) end return self.className end})
-end
+(define LogConfigTypes%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.communication.log.config.type.LogConfigTypes")))
+(define (LogConfigTypes.jclassValue) LogConfigTypes%)
+(JR.registerType "LogConfigTypes" LogConfigTypes%)
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define LogConfigTypes.jclinit_done #f)
+(define (LogConfigTypes.jclinit)
+  (unless LogConfigTypes.jclinit_done
+    (set! LogConfigTypes.jclinit_done #t)
+    (LogConfigTypes.jinitializer)))
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! LogConfigTypes% #f LogConfigTypes.jclinit)
 
-local LogConfigTypes = {}
-LogConfigTypes.__index = LogConfigTypes
-LogConfigTypes.className = "LogConfigTypes"
+(define LogConfigTypes.jcell_JSP_ERROR_NO_FUNCTION 'jnone)
+(define (LogConfigTypes.jstatic_JSP_ERROR_NO_FUNCTION)
+  (when (eq? LogConfigTypes.jcell_JSP_ERROR_NO_FUNCTION 'jnone) (set! LogConfigTypes.jcell_JSP_ERROR_NO_FUNCTION "in JSP Not In Function"))
+  LogConfigTypes.jcell_JSP_ERROR_NO_FUNCTION)
+(define (LogConfigTypes.jsetstatic_JSP_ERROR_NO_FUNCTION value)
+  (LogConfigTypes.jclinit) (set! LogConfigTypes.jcell_JSP_ERROR_NO_FUNCTION value))
+
+(define LogConfigTypes.jcell_LOGGING 'jnone)
+(define (LogConfigTypes.jstatic_LOGGING)
+  (LogConfigTypes.jclinit)
+  (when (eq? LogConfigTypes.jcell_LOGGING 'jnone) (set! LogConfigTypes.jcell_LOGGING (BasicArrayListD.jnew_0)))
+  LogConfigTypes.jcell_LOGGING)
+(define (LogConfigTypes.jsetstatic_LOGGING value)
+  (LogConfigTypes.jclinit) (set! LogConfigTypes.jcell_LOGGING value))
+
+(define (LogConfigTypes.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
+(define (LogConfigTypes.jnew_0)
+  (LogConfigTypes.jclinit)
+  (define this (new LogConfigTypes% [jclass "LogConfigTypes"]))
+  (LogConfigTypes.jinit_0 this)
+  this)
+
+(define (LogConfigTypes.jm_init_0)
+  (LogConfigTypes.jclinit)
+    (let ([_loggingInitInfo JR.null][_logConfigTypeVector JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (PreLogUtil.jm_putSE_4 "Unable to initialize LogConfigTypes" "LogConfigTypes" "init()" _e)))])
+            (PreLogUtil.jm_put_3 "Initialize LogconfigTypes" "LogConfigTypes" "init()")
+            (LogConfigTypeFactory.jm_getInstance_0)
+            (set! _loggingInitInfo (LoggingInitInfo.jnew_0))
+            (set! _logConfigTypeVector (JR.send _loggingInitInfo jm_getTypeList_0))
+            (PreLogUtil.jm_put_3 (JR.concat "Number Of Log Configs: " (JR.str (JR.send _loggingInitInfo jm_getNumberOfLogConfigs_0))) "LogConfigTypes" "init()")
+            (PreLogUtil.jm_put_3 (JR.concat "Number Of Log Config Type Names: " (JR.str (JR.send _logConfigTypeVector jm_size_0))) "LogConfigTypes" "init()")
+            (JR.send (LogConfigTypes.jstatic_LOGGING) jm_addAllList_1 _logConfigTypeVector)
+            (JR.send (LogConfigTypes.jstatic_LOGGING) jm_add_1 (JR.get-field f_NETBEANS_MODULE (LogConfigTypeFactory.jm_getInstance_0)))))))
+
+(define (LogConfigTypes.jm_getInstance_1 _node)
+  (LogConfigTypes.jclinit)
+    (let ([_nameValueNode JR.null][_name JR.null][_descriptionValueNode JR.null][_description JR.null][_availableLogConfigTypes JR.null][_size JR.null][_logConfigType JR.null][_index JR.null])
+      (let/ec jreturn
+        (set! _nameValueNode (DomSearchHelper.jm_getNode_2 (JR.get-field f_NAME (LogConfigTypeData.jm_getInstance_0)) (JR.send _node jm_getChildNodes_0)))
+        (set! _name (DomNodeHelper.jm_getTextNodeValue_1 _nameValueNode))
+        (set! _descriptionValueNode (DomSearchHelper.jm_getNodeNoThrow_2 (JR.get-field f_DESCRIPTION (LogConfigTypeData.jm_getInstance_0)) (JR.send _node jm_getChildNodes_0)))
+        (when (not (JR.null? _descriptionValueNode))
+            (begin
+            (set! _description (DomNodeHelper.jm_getTextNodeValue_1 _descriptionValueNode))))
+        (set! _availableLogConfigTypes (LogConfigType.jstatic_availableLogConfigTypes))
+        (set! _size (JR.send _availableLogConfigTypes jm_size_0))
+        (set! _logConfigType JR.null)
+        (begin
+            (set! _index 0)
+            (let/ec jbreak (let jloop () (when (< _index _size)
+                (let/ec jcontinue
+            (set! _logConfigType (JR.send _availableLogConfigTypes jm_get_1 _index))
+            (when (eq? (JR.send (JR.send _logConfigType jm_getName_0) jm_compareTo_1 _name) 0)
+                (begin
+                (jreturn _logConfigType))))
+                (set! _index (JR.i32 (+ _index 1))) (jloop)))))
+        (raise (JR.newException "Exception" (JR.concat "No Such LogConfigType: " _name))))))
+
+(define (LogConfigTypes.jinitializer)
+    (let ()
+      (let/ec jreturn
+        (LogConfigTypes.jm_init_0))))
 
 
-function LogConfigTypes.new()
-    local self = setmetatable({}, LogConfigTypes)
-    return self
-end
-
-
-function LogConfigTypes.init()
-        local try_ok, try_error = pcall(function()
-            PreLogUtil.put("Initialize LogconfigTypes", "LogConfigTypes", "init()")
-            LogConfigTypeFactory.getInstance()
-            local loggingInitInfo = LoggingInitInfo.new()
-            local logConfigTypeVector = loggingInitInfo:getTypeList()
-            PreLogUtil.put("Number Of Log Configs: " .. tostring(loggingInitInfo:getNumberOfLogConfigs()), "LogConfigTypes", "init()")
-            PreLogUtil.put("Number Of Log Config Type Names: " .. tostring(logConfigTypeVector:size()), "LogConfigTypes", "init()")
-            LogConfigTypes.LOGGING:addAllList(logConfigTypeVector)
-            LogConfigTypes.LOGGING:add(LogConfigTypeFactory.getInstance().NETBEANS_MODULE)
-        end)
-        if not try_ok then
-            local e = try_error
-            PreLogUtil.putSE("Unable to initialize LogConfigTypes", "LogConfigTypes", "init()", e)
-        end
-end
-
-
--- throws Exception
-function LogConfigTypes.getInstance(node)
-        local nameValueNode = DomSearchHelper.getNode(LogConfigTypeData.getInstance().NAME, node:getChildNodes())
-        local name = DomNodeHelper.getTextNodeValue(nameValueNode)
-        local descriptionValueNode = DomSearchHelper.getNodeNoThrow(LogConfigTypeData.getInstance().DESCRIPTION, node:getChildNodes())
-        if descriptionValueNode ~= nil then
-            local description = DomNodeHelper.getTextNodeValue(descriptionValueNode)
-        end
-        local availableLogConfigTypes = LogConfigType.availableLogConfigTypes
-        local size = availableLogConfigTypes:size()
-        local logConfigType = nil
-        for index = 0, size - 1 do
-            logConfigType = availableLogConfigTypes:get(index)
-            if logConfigType:getName():compareTo(name) == 0 then
-                return logConfigType
-            end
-        end
-        error(java_exception("Exception", "No Such LogConfigType: " .. name), 0)
-end
-
-LogConfigTypes.JSP_ERROR_NO_FUNCTION = "in JSP Not In Function"
-LogConfigTypes.LOGGING = BasicArrayListD.new()
-
-
-do -- Java static initializer
-        LogConfigTypes.init()
-end
-
-return LogConfigTypes
 

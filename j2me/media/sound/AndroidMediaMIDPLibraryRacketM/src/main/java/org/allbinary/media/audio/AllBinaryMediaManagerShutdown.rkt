@@ -1,48 +1,49 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.media.audio
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.media.audio
 
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
+(require racket/class racket/lazy-require
+  "../../../../allbinary_java.rkt")
+(lazy-require ["../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define AllBinaryMediaManagerShutdown%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.audio.AllBinaryMediaManagerShutdown")))
+(define (AllBinaryMediaManagerShutdown.jclassValue) AllBinaryMediaManagerShutdown%)
+(JR.registerType "AllBinaryMediaManagerShutdown" AllBinaryMediaManagerShutdown%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define AllBinaryMediaManagerShutdown.jcell_instance 'jnone)
+(define (AllBinaryMediaManagerShutdown.jstatic_instance)
+  (when (eq? AllBinaryMediaManagerShutdown.jcell_instance 'jnone) (set! AllBinaryMediaManagerShutdown.jcell_instance (AllBinaryMediaManagerShutdown.jnew_0)))
+  AllBinaryMediaManagerShutdown.jcell_instance)
+(define (AllBinaryMediaManagerShutdown.jsetstatic_instance value) (set! AllBinaryMediaManagerShutdown.jcell_instance value))
 
-local AllBinaryMediaManagerShutdown = {}
-AllBinaryMediaManagerShutdown.__index = AllBinaryMediaManagerShutdown
-AllBinaryMediaManagerShutdown.className = "AllBinaryMediaManagerShutdown"
+(define (AllBinaryMediaManagerShutdown.jinit_0 this)
+  (void))
+(define (AllBinaryMediaManagerShutdown.jnew_0)
+  (define this (new AllBinaryMediaManagerShutdown% [jclass "AllBinaryMediaManagerShutdown"]))
+  (AllBinaryMediaManagerShutdown.jinit_0 this)
+  this)
 
-function AllBinaryMediaManagerShutdown.new()
-    local self = setmetatable({}, AllBinaryMediaManagerShutdown)
-    return self
-end
+(define (AllBinaryMediaManagerShutdown.jm_shutdown_1 _soundsFactoryInterface)
+    (let ([_logUtil JR.null])
+      (let/ec jreturn
+        (set! _logUtil (LogUtil.jm_getInstance_0))
+        (JR.send _logUtil jm_putF_3 "No Media Shutdown for Android Process" (AllBinaryMediaManagerShutdown.jstatic_instance) "shutdown"))))
 
 
--- throws Exception
-function AllBinaryMediaManagerShutdown.shutdown(soundsFactoryInterface)
-        local logUtil = LogUtil.getInstance()
-        logUtil:putF("No Media Shutdown for Android Process", AllBinaryMediaManagerShutdown.instance, "shutdown")
-end
-
-AllBinaryMediaManagerShutdown.instance = AllBinaryMediaManagerShutdown.new()
-
-return AllBinaryMediaManagerShutdown
 

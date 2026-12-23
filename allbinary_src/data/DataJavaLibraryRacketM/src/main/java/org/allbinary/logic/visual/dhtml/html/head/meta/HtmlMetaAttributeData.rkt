@@ -1,63 +1,55 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.logic.visual.dhtml.html.head.meta
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.visual.dhtml.html.head.meta
+
+(require racket/class racket/lazy-require
+  "../../../../../../../../allbinary_java.rkt")
+(provide (all-defined-out))
+
+(define HtmlMetaAttributeData%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.visual.dhtml.html.head.meta.HtmlMetaAttributeData")
+    (field [f_id 0])
+    (field [f_name JR.null])
+    (define/override (jm_equals_1 _htmlMetaAttributeData)
+    (let ()
+      (let/ec jreturn
+        (if (= (JR.get-field f_id _htmlMetaAttributeData) (JR.get-field f_id this))
+            (begin
+            (jreturn #t))
+            (begin
+            (jreturn #f))))))
+    (define/override (jm_toString_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_name this)))))))
+(define (HtmlMetaAttributeData.jclassValue) HtmlMetaAttributeData%)
+(JR.registerType "HtmlMetaAttributeData" HtmlMetaAttributeData%)
+
+(define (HtmlMetaAttributeData.jinit_2 this _id _value)
+    
+    
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_name this _value)
+        (JR.set-field! f_id this _id))))
+(define (HtmlMetaAttributeData.jnew_2 _id _value)
+  (define this (new HtmlMetaAttributeData% [jclass "HtmlMetaAttributeData"]))
+  (HtmlMetaAttributeData.jinit_2 this _id _value)
+  this)
 
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
-
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local HtmlMetaAttributeData = {}
-HtmlMetaAttributeData.__index = HtmlMetaAttributeData
-HtmlMetaAttributeData.className = "HtmlMetaAttributeData"
-
-function HtmlMetaAttributeData:_init_fields()
-    self.id = nil
-    self.name = nil
-end
-
-
-function HtmlMetaAttributeData.new(id, value)
-    local self = setmetatable({}, HtmlMetaAttributeData)
-    self:_init_fields()
-        self.name = value
-        self.id = id
-    return self
-end
-
-
-function HtmlMetaAttributeData:equals(htmlMetaAttributeData)
-        if htmlMetaAttributeData.id == self.id then
-            return true
-        else
-            return false
-        end
-end
-HtmlMetaAttributeData.__eq = function(self, other) return self:equals(other) end
-
-
-function HtmlMetaAttributeData:toString()
-        return self.name
-end
-HtmlMetaAttributeData.__tostring = function(self) return self:toString() end
-
-return HtmlMetaAttributeData
 

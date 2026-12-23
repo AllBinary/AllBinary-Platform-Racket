@@ -21,11 +21,13 @@
 (define LinePathAnimation%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.layer.LinePathAnimation")
     (define/public (jm_paint_4 _graphics _point _nextPoint _tiledLayer)
     (let ()
       (let/ec jreturn
-        (send _graphics jm_drawLine_4 (send _nextPoint jm_getX_0) (send _nextPoint jm_getY_0) (send _point jm_getX_0) (send _point jm_getY_0)))))))
+        (JR.send _graphics jm_drawLine_4 (JR.send _nextPoint jm_getX_0) (JR.send _nextPoint jm_getY_0) (JR.send _point jm_getX_0) (JR.send _point jm_getY_0)))))))
 (define (LinePathAnimation.jclassValue) LinePathAnimation%)
+(JR.registerType "LinePathAnimation" LinePathAnimation%)
 
 (define LinePathAnimation.jcell_instance 'jnone)
 (define (LinePathAnimation.jstatic_instance)

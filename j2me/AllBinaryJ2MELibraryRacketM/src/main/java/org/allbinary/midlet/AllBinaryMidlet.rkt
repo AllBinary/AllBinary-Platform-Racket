@@ -52,6 +52,9 @@
         (when (not (eq? _newDisplay (NullCanvas.jstatic_NULL_CANVAS)))
             (begin
             (set! _title (JR.send _newDisplay jm_getTitle_0))
+            (when (JR.null? _title)
+                (begin
+                (set! _title (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))))
             (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.send (JR.send (JR.send (JR.send (JR.send (StringMaker.jnew_0) jm_append_1 (JR.get-field f_SETTING_ this)) jm_append_1 _title) jm_append_1 (JR.get-field f__DISPLAY_ this)) jm_append_1 (JR.send (StringUtil.jm_getInstance_0) jm_toString_1 _newDisplay)) jm_toString_0) this (JR.get-field f_SET_DISPLAY this))))
         (set! _display (JR.send this jm_getDisplay_0))
         (JR.send _display jm_setCurrent_1 _newDisplay))))
@@ -86,7 +89,7 @@
     (let ([_METHOD_NAME JR.null])
       (let/ec jreturn
         (set! _METHOD_NAME "AllBinaryMidlet::destroyApp")
-        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this _METHOD_NAME _e)))])
             (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.get-field f_START (JR.get-field f_commonStrings this)) this _METHOD_NAME)
             (PreLogUtil.jm_put_3 (Memory.jm_getInfo_0) this _METHOD_NAME)

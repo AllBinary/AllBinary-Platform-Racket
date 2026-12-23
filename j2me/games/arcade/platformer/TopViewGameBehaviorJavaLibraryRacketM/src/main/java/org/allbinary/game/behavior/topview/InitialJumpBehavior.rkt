@@ -21,10 +21,12 @@
 (define InitialJumpBehavior%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.behavior.topview.InitialJumpBehavior")
     (define/public (jm_process_0)
     (let ()
       (let/ec jreturn (void))))))
 (define (InitialJumpBehavior.jclassValue) InitialJumpBehavior%)
+(JR.registerType "InitialJumpBehavior" InitialJumpBehavior%)
 
 (define (InitialJumpBehavior.jinit_0 this)
   (void))

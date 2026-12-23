@@ -27,6 +27,7 @@
 (define TsUtil%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.TsUtil")
     (define/public (jm_longBitsToDouble_1 _bits)
     (let ()
       (let/ec jreturn
@@ -38,21 +39,21 @@
     (define/public (jm_hashCode_1 _anyType)
     (let ()
       (let/ec jreturn
-        (jreturn (JR.className _anyType)))))
+        (jreturn (JR.valueCall _anyType 'jm_hashCode_0)))))
     (define/public (jm_waitFor_2 _any _timeoutMillis)
     (let ([_anyType JR.null])
       (let/ec jreturn
         (set! _anyType _any)
-        (JR.className _anyType))))
+        (JR.send _anyType jm_wait_1 _timeoutMillis))))
     (define/public (jm_getRecord_2 _anyType _recordId)
     (let ([_recordStore JR.null][_data JR.null])
       (let/ec jreturn
         (set! _recordStore _anyType)
         (set! _data JR.null)
-        (begin
-            (set! _data (JR.newTypedArray #\B 0 (send _recordStore jm_getRecordSize_1 _recordId)))
-            (send _recordStore jm_getRecord_3 _recordId _data 0))
-        (jreturn (if (< (JR.length _data) 1) (get-field f_NULL_BYTE_ARRAY (NullUtil.jm_getInstance_0)) _data)))))
+        (JR.synchronized this (lambda () (void)
+            (set! _data (JR.newTypedArray #\B 0 (JR.send _recordStore jm_getRecordSize_1 _recordId)))
+            (JR.send _recordStore jm_getRecord_3 _recordId _data 0)))
+        (jreturn (if (< (JR.length _data) 1) (JR.get-field f_NULL_BYTE_ARRAY (NullUtil.jm_getInstance_0)) _data)))))
     (define/public (jm_compareTo_2 _a _b)
     (let ()
       (let/ec jreturn
@@ -64,15 +65,15 @@
     (define/public (jm_equalsNotstring_2 _anyType _object2)
     (let ()
       (let/ec jreturn
-        (jreturn (eq? _anyType _object2)))))
+        (jreturn (JR.equals _anyType _object2)))))
     (define/public (jm_getClassClassLoader_1 _anyType)
     (let ()
       (let/ec jreturn
-        (jreturn (JR.className (JR.className _anyType))))))
+        (jreturn (JR.classCall (JR.javaClass _anyType) 'jm_getClassLoader_0)))))
     (define/public (jm_toNumberFromChar_1 _value)
     (let ()
       (let/ec jreturn
-        (jreturn _value))))
+        (jreturn (JR.castIntegral 'INT _value)))))
     (define/public (jm_toNumber_1 _value)
     (let ()
       (let/ec jreturn
@@ -94,6 +95,7 @@
       (let/ec jreturn
         (System.jm_gc_0))))))
 (define (TsUtil.jclassValue) TsUtil%)
+(JR.registerType "TsUtil" TsUtil%)
 
 (define TsUtil.jcell_instance 'jnone)
 (define (TsUtil.jstatic_instance)

@@ -1,364 +1,165 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.business.context.modules.storefront
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.business.context.modules.storefront
+
+(require racket/class racket/lazy-require
+  "../../../../../../allbinary_java.rkt"
+  "../../../../../../org/allbinary/data/tables/TableMappingInterface.rkt"
+  "../../../../../../java/lang/Boolean.rkt")
+(provide (all-defined-out))
+(provide (all-from-out "../../../../../../org/allbinary/data/tables/TableMappingInterface.rkt"))
+
+(define StoreFrontInterface%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.business.context.modules.storefront.StoreFrontInterface")
+    (define/public (jm_isNameValid_0)
+      (raise (JR.newException "AbstractMethodError" "isNameValid")))
+    (define/public (jm_isValid_0)
+      (raise (JR.newException "AbstractMethodError" "isValid")))
+    (define/public (jm_nameValidationInfo_0)
+      (raise (JR.newException "AbstractMethodError" "nameValidationInfo")))
+    (define/public (jm_validationInfo_0)
+      (raise (JR.newException "AbstractMethodError" "validationInfo")))
+    (define/public (jm_getTestHtmlPath_0)
+      (raise (JR.newException "AbstractMethodError" "getTestHtmlPath")))
+    (define/public (jm_getCurrentHostName_0)
+      (raise (JR.newException "AbstractMethodError" "getCurrentHostName")))
+    (define/public (jm_getCurrentHostNamePath_0)
+      (raise (JR.newException "AbstractMethodError" "getCurrentHostNamePath")))
+    (define/public (jm_getCurrentHomeHostName_0)
+      (raise (JR.newException "AbstractMethodError" "getCurrentHomeHostName")))
+    (define/public (jm_getCurrentHomeHostNamePath_0)
+      (raise (JR.newException "AbstractMethodError" "getCurrentHomeHostNamePath")))
+    (define/public (jm_getName_0)
+      (raise (JR.newException "AbstractMethodError" "getName")))
+    (define/public (jm_getBasketName_0)
+      (raise (JR.newException "AbstractMethodError" "getBasketName")))
+    (define/public (jm_getHomeHostName_0)
+      (raise (JR.newException "AbstractMethodError" "getHomeHostName")))
+    (define/public (jm_getHomeHostNamePath_0)
+      (raise (JR.newException "AbstractMethodError" "getHomeHostNamePath")))
+    (define/public (jm_getHostName_0)
+      (raise (JR.newException "AbstractMethodError" "getHostName")))
+    (define/public (jm_getHostNamePath_0)
+      (raise (JR.newException "AbstractMethodError" "getHostNamePath")))
+    (define/public (jm_getTestHomeHostName_0)
+      (raise (JR.newException "AbstractMethodError" "getTestHomeHostName")))
+    (define/public (jm_getTestHomeHostNamePath_0)
+      (raise (JR.newException "AbstractMethodError" "getTestHomeHostNamePath")))
+    (define/public (jm_getTestHostName_0)
+      (raise (JR.newException "AbstractMethodError" "getTestHostName")))
+    (define/public (jm_getTestHostNamePath_0)
+      (raise (JR.newException "AbstractMethodError" "getTestHostNamePath")))
+    (define/public (jm_getStaticPath_0)
+      (raise (JR.newException "AbstractMethodError" "getStaticPath")))
+    (define/public (jm_getCategoryPath_0)
+      (raise (JR.newException "AbstractMethodError" "getCategoryPath")))
+    (define/public (jm_getSubStores_0)
+      (raise (JR.newException "AbstractMethodError" "getSubStores")))
+    (define/public (jm_getTagLocation_0)
+      (raise (JR.newException "AbstractMethodError" "getTagLocation")))
+    (define/public (jm_getPackageLocation_0)
+      (raise (JR.newException "AbstractMethodError" "getPackageLocation")))
+    (define/public (jm_getInventoryControl_0)
+      (raise (JR.newException "AbstractMethodError" "getInventoryControl")))
+    (define/public (jm_getContextConfigurationInterface_0)
+      (raise (JR.newException "AbstractMethodError" "getContextConfigurationInterface")))
+    (define/public (jm_setContextConfigurationInterface_1 _contextConfigurationInterface)
+      (raise (JR.newException "AbstractMethodError" "setContextConfigurationInterface")))
+    (define/public (jm_getFtp_0)
+      (raise (JR.newException "AbstractMethodError" "getFtp")))
+    (define/public (jm_getFtpPath_0)
+      (raise (JR.newException "AbstractMethodError" "getFtpPath")))
+    (define/public (jm_getFtpUserName_0)
+      (raise (JR.newException "AbstractMethodError" "getFtpUserName")))
+    (define/public (jm_getFtpPassword_0)
+      (raise (JR.newException "AbstractMethodError" "getFtpPassword")))
+    (define/public (jm_getTestFtp_0)
+      (raise (JR.newException "AbstractMethodError" "getTestFtp")))
+    (define/public (jm_getTestFtpPath_0)
+      (raise (JR.newException "AbstractMethodError" "getTestFtpPath")))
+    (define/public (jm_getTestFtpUserName_0)
+      (raise (JR.newException "AbstractMethodError" "getTestFtpUserName")))
+    (define/public (jm_getTestFtpPassword_0)
+      (raise (JR.newException "AbstractMethodError" "getTestFtpPassword")))
+    (define/public (jm_getTimeCreated_0)
+      (raise (JR.newException "AbstractMethodError" "getTimeCreated")))
+    (define/public (jm_getLastModified_0)
+      (raise (JR.newException "AbstractMethodError" "getLastModified")))
+    (define/public (jm_setName_1 _value)
+      (raise (JR.newException "AbstractMethodError" "setName")))
+    (define/public (jm_setBasketName_1 _value)
+      (raise (JR.newException "AbstractMethodError" "setBasketName")))
+    (define/public (jm_setHomeHostName_1 _value)
+      (raise (JR.newException "AbstractMethodError" "setHomeHostName")))
+    (define/public (jm_setHomeHostNamePath_1 _value)
+      (raise (JR.newException "AbstractMethodError" "setHomeHostNamePath")))
+    (define/public (jm_setHostName_1 _value)
+      (raise (JR.newException "AbstractMethodError" "setHostName")))
+    (define/public (jm_setHostNamePath_1 _value)
+      (raise (JR.newException "AbstractMethodError" "setHostNamePath")))
+    (define/public (jm_setTestHomeHostName_1 _value)
+      (raise (JR.newException "AbstractMethodError" "setTestHomeHostName")))
+    (define/public (jm_setTestHomeHostNamePath_1 _value)
+      (raise (JR.newException "AbstractMethodError" "setTestHomeHostNamePath")))
+    (define/public (jm_setTestHostName_1 _value)
+      (raise (JR.newException "AbstractMethodError" "setTestHostName")))
+    (define/public (jm_setTestHostNamePath_1 _value)
+      (raise (JR.newException "AbstractMethodError" "setTestHostNamePath")))
+    (define/public (jm_setImagePath_1 _value)
+      (raise (JR.newException "AbstractMethodError" "setImagePath")))
+    (define/public (jm_setStaticPath_1 _value)
+      (raise (JR.newException "AbstractMethodError" "setStaticPath")))
+    (define/public (jm_setCategoryPath_1 _value)
+      (raise (JR.newException "AbstractMethodError" "setCategoryPath")))
+    (define/public (jm_setPackageLocation_1 _value)
+      (raise (JR.newException "AbstractMethodError" "setPackageLocation")))
+    (define/public (jm_setInventoryControl_1 _value)
+      (raise (JR.newException "AbstractMethodError" "setInventoryControl")))
+    (define/public (jm_setFtp_1 _value)
+      (raise (JR.newException "AbstractMethodError" "setFtp")))
+    (define/public (jm_setFtpPath_1 _value)
+      (raise (JR.newException "AbstractMethodError" "setFtpPath")))
+    (define/public (jm_setFtpUserName_1 _value)
+      (raise (JR.newException "AbstractMethodError" "setFtpUserName")))
+    (define/public (jm_setFtpPassword_1 _value)
+      (raise (JR.newException "AbstractMethodError" "setFtpPassword")))
+    (define/public (jm_setTestFtp_1 _value)
+      (raise (JR.newException "AbstractMethodError" "setTestFtp")))
+    (define/public (jm_setTestFtpPath_1 _value)
+      (raise (JR.newException "AbstractMethodError" "setTestFtpPath")))
+    (define/public (jm_setTestFtpUserName_1 _value)
+      (raise (JR.newException "AbstractMethodError" "setTestFtpUserName")))
+    (define/public (jm_setTestFtpPassword_1 _value)
+      (raise (JR.newException "AbstractMethodError" "setTestFtpPassword")))
+    (define/public (jm_setTimeCreated_1 _value)
+      (raise (JR.newException "AbstractMethodError" "setTimeCreated")))
+    (define/public (jm_setLastModified_1 _value)
+      (raise (JR.newException "AbstractMethodError" "setLastModified")))
+    (define/public (jm_install_2 _current _total)
+      (raise (JR.newException "AbstractMethodError" "install")))))
+(define (StoreFrontInterface.jclassValue) StoreFrontInterface%)
+(JR.registerType "StoreFrontInterface" StoreFrontInterface%)
+
+(define (StoreFrontInterface.jinit_0 this)
+  (void))
+(define (StoreFrontInterface.jnew_0)
+  (define this (new StoreFrontInterface% [jclass "StoreFrontInterface"]))
+  (StoreFrontInterface.jinit_0 this)
+  this)
 
-local ContextConfigurationInterface = require("org.allbinary.business.context.configuration.ContextConfigurationInterface")
-local TableMappingInterface = require("org.allbinary.data.tables.TableMappingInterface")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
-
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
--- Java interface
-local StoreFrontInterface = {}
-StoreFrontInterface.__index = StoreFrontInterface
-StoreFrontInterface.className = "StoreFrontInterface"
-setmetatable(StoreFrontInterface, {__index = TableMappingInterface})
-
-
-function StoreFrontInterface:isNameValid()
-    error("abstract method isNameValid")
-end
-
-
-function StoreFrontInterface:isValid()
-    error("abstract method isValid")
-end
-
-
-function StoreFrontInterface:nameValidationInfo()
-    error("abstract method nameValidationInfo")
-end
-
-
-function StoreFrontInterface:validationInfo()
-    error("abstract method validationInfo")
-end
-
-
-function StoreFrontInterface:getTestHtmlPath()
-    error("abstract method getTestHtmlPath")
-end
-
-
-function StoreFrontInterface:getCurrentHostName()
-    error("abstract method getCurrentHostName")
-end
-
-
-function StoreFrontInterface:getCurrentHostNamePath()
-    error("abstract method getCurrentHostNamePath")
-end
-
-
-function StoreFrontInterface:getCurrentHomeHostName()
-    error("abstract method getCurrentHomeHostName")
-end
-
-
-function StoreFrontInterface:getCurrentHomeHostNamePath()
-    error("abstract method getCurrentHomeHostNamePath")
-end
-
-
-function StoreFrontInterface:getName()
-    error("abstract method getName")
-end
-
-
-function StoreFrontInterface:getBasketName()
-    error("abstract method getBasketName")
-end
-
-
-function StoreFrontInterface:getHomeHostName()
-    error("abstract method getHomeHostName")
-end
-
-
-function StoreFrontInterface:getHomeHostNamePath()
-    error("abstract method getHomeHostNamePath")
-end
-
-
-function StoreFrontInterface:getHostName()
-    error("abstract method getHostName")
-end
-
-
-function StoreFrontInterface:getHostNamePath()
-    error("abstract method getHostNamePath")
-end
-
-
-function StoreFrontInterface:getTestHomeHostName()
-    error("abstract method getTestHomeHostName")
-end
-
-
-function StoreFrontInterface:getTestHomeHostNamePath()
-    error("abstract method getTestHomeHostNamePath")
-end
-
-
-function StoreFrontInterface:getTestHostName()
-    error("abstract method getTestHostName")
-end
-
-
-function StoreFrontInterface:getTestHostNamePath()
-    error("abstract method getTestHostNamePath")
-end
-
-
-function StoreFrontInterface:getStaticPath()
-    error("abstract method getStaticPath")
-end
-
-
-function StoreFrontInterface:getCategoryPath()
-    error("abstract method getCategoryPath")
-end
-
-
--- throws Exception
-function StoreFrontInterface:getSubStores()
-    error("abstract method getSubStores")
-end
-
-
-function StoreFrontInterface:getTagLocation()
-    error("abstract method getTagLocation")
-end
-
-
-function StoreFrontInterface:getPackageLocation()
-    error("abstract method getPackageLocation")
-end
-
-
-function StoreFrontInterface:getInventoryControl()
-    error("abstract method getInventoryControl")
-end
-
-
-function StoreFrontInterface:getContextConfigurationInterface()
-    error("abstract method getContextConfigurationInterface")
-end
-
-
-function StoreFrontInterface:setContextConfigurationInterface(contextConfigurationInterface)
-    error("abstract method setContextConfigurationInterface")
-end
-
-
-function StoreFrontInterface:getFtp()
-    error("abstract method getFtp")
-end
-
-
-function StoreFrontInterface:getFtpPath()
-    error("abstract method getFtpPath")
-end
-
-
-function StoreFrontInterface:getFtpUserName()
-    error("abstract method getFtpUserName")
-end
-
-
-function StoreFrontInterface:getFtpPassword()
-    error("abstract method getFtpPassword")
-end
-
-
-function StoreFrontInterface:getTestFtp()
-    error("abstract method getTestFtp")
-end
-
-
-function StoreFrontInterface:getTestFtpPath()
-    error("abstract method getTestFtpPath")
-end
-
-
-function StoreFrontInterface:getTestFtpUserName()
-    error("abstract method getTestFtpUserName")
-end
-
-
-function StoreFrontInterface:getTestFtpPassword()
-    error("abstract method getTestFtpPassword")
-end
-
-
-function StoreFrontInterface:getTimeCreated()
-    error("abstract method getTimeCreated")
-end
-
-
-function StoreFrontInterface:getLastModified()
-    error("abstract method getLastModified")
-end
-
-
-function StoreFrontInterface:setName(value)
-    error("abstract method setName")
-end
-
-
-function StoreFrontInterface:setBasketName(value)
-    error("abstract method setBasketName")
-end
-
-
-function StoreFrontInterface:setHomeHostName(value)
-    error("abstract method setHomeHostName")
-end
-
-
--- throws Exception
-function StoreFrontInterface:setHomeHostNamePath(value)
-    error("abstract method setHomeHostNamePath")
-end
-
-
-function StoreFrontInterface:setHostName(value)
-    error("abstract method setHostName")
-end
-
-
--- throws Exception
-function StoreFrontInterface:setHostNamePath(value)
-    error("abstract method setHostNamePath")
-end
-
-
-function StoreFrontInterface:setTestHomeHostName(value)
-    error("abstract method setTestHomeHostName")
-end
-
-
--- throws Exception
-function StoreFrontInterface:setTestHomeHostNamePath(value)
-    error("abstract method setTestHomeHostNamePath")
-end
-
-
-function StoreFrontInterface:setTestHostName(value)
-    error("abstract method setTestHostName")
-end
-
-
--- throws Exception
-function StoreFrontInterface:setTestHostNamePath(value)
-    error("abstract method setTestHostNamePath")
-end
-
-
--- throws Exception
-function StoreFrontInterface:setImagePath(value)
-    error("abstract method setImagePath")
-end
-
-
--- throws Exception
-function StoreFrontInterface:setStaticPath(value)
-    error("abstract method setStaticPath")
-end
-
-
--- throws Exception
-function StoreFrontInterface:setCategoryPath(value)
-    error("abstract method setCategoryPath")
-end
-
-
-function StoreFrontInterface:setPackageLocation(value)
-    error("abstract method setPackageLocation")
-end
-
-
-function StoreFrontInterface:setInventoryControl(value)
-    error("abstract method setInventoryControl")
-end
-
-
-function StoreFrontInterface:setFtp(value)
-    error("abstract method setFtp")
-end
-
-
--- throws Exception
-function StoreFrontInterface:setFtpPath(value)
-    error("abstract method setFtpPath")
-end
-
-
-function StoreFrontInterface:setFtpUserName(value)
-    error("abstract method setFtpUserName")
-end
-
-
-function StoreFrontInterface:setFtpPassword(value)
-    error("abstract method setFtpPassword")
-end
-
-
-function StoreFrontInterface:setTestFtp(value)
-    error("abstract method setTestFtp")
-end
-
-
--- throws Exception
-function StoreFrontInterface:setTestFtpPath(value)
-    error("abstract method setTestFtpPath")
-end
-
-
-function StoreFrontInterface:setTestFtpUserName(value)
-    error("abstract method setTestFtpUserName")
-end
-
-
-function StoreFrontInterface:setTestFtpPassword(value)
-    error("abstract method setTestFtpPassword")
-end
-
-
-function StoreFrontInterface:setTimeCreated(value)
-    error("abstract method setTimeCreated")
-end
-
-
-function StoreFrontInterface:setLastModified(value)
-    error("abstract method setLastModified")
-end
-
-
--- throws Exception
-function StoreFrontInterface:install(current, total)
-    error("abstract method install")
-end
-
-return StoreFrontInterface
 

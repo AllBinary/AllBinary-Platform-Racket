@@ -1,58 +1,62 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.business.init.db
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.business.init.db
 
-local DbInitInfo = require("org.allbinary.business.init.db.DbInitInfo")
+(require racket/class racket/lazy-require
+  "../../../../../allbinary_java.rkt"
+  "./DbInitInfo.rkt")
+(provide (all-defined-out))
+(provide (all-from-out "./DbInitInfo.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define HistoryDbInitInfo%
+  (class DbInitInfo%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.business.init.db.HistoryDbInitInfo")))
+(define (HistoryDbInitInfo.jclassValue) HistoryDbInitInfo%)
+(JR.registerType "HistoryDbInitInfo" HistoryDbInitInfo%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! HistoryDbInitInfo% DbInitInfo% #f)
 
-local HistoryDbInitInfo = {}
-HistoryDbInitInfo.__index = HistoryDbInitInfo
-HistoryDbInitInfo.className = "HistoryDbInitInfo"
-setmetatable(HistoryDbInitInfo, {__index = DbInitInfo})
+(define HistoryDbInitInfo.jcell_INITFILE 'jnone)
+(define (HistoryDbInitInfo.jstatic_INITFILE)
+  (when (eq? HistoryDbInitInfo.jcell_INITFILE 'jnone) (set! HistoryDbInitInfo.jcell_INITFILE "historydbinitdata.dat"))
+  HistoryDbInitInfo.jcell_INITFILE)
+(define (HistoryDbInitInfo.jsetstatic_INITFILE value)
+  (JR.clinitChain DbInitInfo%) (set! HistoryDbInitInfo.jcell_INITFILE value))
 
-function HistoryDbInitInfo.new(...)
-    local count = select("#", ...)
-    if count == 0 then return HistoryDbInitInfo._new0(...)
-    elseif count == 1 then return HistoryDbInitInfo._new1(...)
-    end
-end
+(define (HistoryDbInitInfo.jinit_0 this)
+  (DbInitInfo.jinit_2 this (HistoryDbInitInfo.jstatic_INITFILE) #t)
+    (let ()
+      (let/ec jreturn
+        (void))))
+(define (HistoryDbInitInfo.jnew_0)
+  (JR.clinitChain DbInitInfo%)
+  (define this (new HistoryDbInitInfo% [jclass "HistoryDbInitInfo"]))
+  (HistoryDbInitInfo.jinit_0 this)
+  this)
+
+(define (HistoryDbInitInfo.jinit_1 this _read)
+  (DbInitInfo.jinit_2 this (HistoryDbInitInfo.jstatic_INITFILE) _read)
+    (let ()
+      (let/ec jreturn
+        (void))))
+(define (HistoryDbInitInfo.jnew_1 _read)
+  (JR.clinitChain DbInitInfo%)
+  (define this (new HistoryDbInitInfo% [jclass "HistoryDbInitInfo"]))
+  (HistoryDbInitInfo.jinit_1 this _read)
+  this)
 
 
-function HistoryDbInitInfo._new0()
-    local self = setmetatable(DbInitInfo.new(HistoryDbInitInfo.INITFILE, true), HistoryDbInitInfo)
-        -- super(...) made self above
-    return self
-end
-
-
-function HistoryDbInitInfo._new1(read)
-    local self = setmetatable(DbInitInfo.new(HistoryDbInitInfo.INITFILE, read), HistoryDbInitInfo)
-        -- super(...) made self above
-    return self
-end
-
-HistoryDbInitInfo.INITFILE = "historydbinitdata.dat"
-
-return HistoryDbInitInfo
 

@@ -1,79 +1,71 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2011 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.input.media.image.capture
+#lang racket/base
+;; 
+;; AllBinary Open License Version 1 
+;; Copyright (c) 2011 AllBinary 
+;;  
+;; By agreeing to this license you and any business entity you represent are 
+;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;  
+;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;  
+;; Created By: Travis Berthelot 
+;;   
+;; Generated Code Do Not Modify
+;; package org.allbinary.input.media.image.capture
 
--- local BufferedImage = require("java.awt.image.BufferedImage")
-local ImageOutputData = require("org.allbinary.input.automation.ImageOutputData")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local LongUtil = require("org.allbinary.logic.java.number.LongUtil")
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local AutomaticCacheInterface = require("org.allbinary.logic.util.cache.AutomaticCacheInterface")
-local MediaDataFactory = require("org.allbinary.logic.visual.media.MediaDataFactory")
-local ImagePersistanceUtil = require("org.allbinary.media.image.ImagePersistanceUtil")
-local ImageUtil = require("org.allbinary.media.image.ImageUtil")
-local BufferedImageFrameCacheable = require("org.allbinary.media.image.cache.BufferedImageFrameCacheable")
-local ImageIOInterface = require("org.allbinary.media.image.io.ImageIOInterface")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
+(require racket/class racket/lazy-require
+  "../../../../../../allbinary_java.rkt"
+  "../../../../../../java/awt/image/BufferedImage.rkt"
+  "../../../../../../org/allbinary/media/image/io/ImageIOInterface.rkt"
+  "../../../../../../java/lang/Long.rkt")
+(lazy-require ["../../../../../../org/allbinary/input/automation/ImageOutputData.rkt" (ImageOutputData.jstatic_SAVE_PATH)])
+(lazy-require ["../../../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/logic/java/number/LongUtil.rkt" (LongUtil.jm_fillIn_1)])
+(lazy-require ["../../../../../../org/allbinary/logic/string/StringMaker.rkt" (StringMaker.jnew_0)])
+(lazy-require ["../../../../../../org/allbinary/logic/visual/media/MediaDataFactory.rkt" (MediaDataFactory.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/media/image/ImagePersistanceUtil.rkt" (ImagePersistanceUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/media/image/ImageUtil.rkt" (ImageUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
+(lazy-require ["./CapturedBufferedImagesCacheSingleton.rkt" (CapturedBufferedImagesCacheSingleton.jm_getInstance_0)])
+(provide (all-defined-out))
+(provide (all-from-out "../../../../../../org/allbinary/media/image/io/ImageIOInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define CapturedImageInputOutput%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.input.media.image.capture.CapturedImageInputOutput")
+    (field [f_logUtil JR.null])
+    (define/public (jm_save_1 _frame)
+    (let ([_commonStrings JR.null][_capturedBufferedImageCacheable JR.null])
+      (let/ec jreturn
+        (set! _commonStrings (CommonStrings.jm_getInstance_0))
+        (set! _capturedBufferedImageCacheable (JR.send (CapturedBufferedImagesCacheSingleton.jm_getInstance_0) jm_get_1 _frame))
+        (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat "Saving: " (JR.send _capturedBufferedImageCacheable jm_toString_0)) this (JR.get-field f_SAVE _commonStrings))
+        (JR.send this jm_save_2 (JR.send _capturedBufferedImageCacheable jm_getBufferedImage_0) _frame))))
+    (define/public (jm_save_2 _bufferedImage _frame)
+    (let ([_commonStrings JR.null][_imageUtil JR.null][_filePathStringBuffer JR.null][_filePath JR.null][_imagePersistanceUtil JR.null])
+      (let/ec jreturn
+        (set! _commonStrings (CommonStrings.jm_getInstance_0))
+        (set! _imageUtil (ImageUtil.jm_getInstance_0))
+        (set! _filePathStringBuffer (StringMaker.jnew_0))
+        (JR.send _filePathStringBuffer jm_append_1 (ImageOutputData.jstatic_SAVE_PATH))
+        (JR.send _filePathStringBuffer jm_append_1 (LongUtil.jm_fillIn_1 (JR.str _frame)))
+        (JR.send _filePathStringBuffer jm_append_1 (JR.send (JR.get-field f_JPG (MediaDataFactory.jm_getInstance_0)) jm_getExtension_0))
+        (set! _filePath (JR.send _filePathStringBuffer jm_toString_0))
+        (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat (JR.concat "Image File Path: " _filePath) (JR.send _imageUtil jm_toString_1 _bufferedImage)) this (JR.get-field f_SAVE _commonStrings))
+        (set! _imagePersistanceUtil (ImagePersistanceUtil.jm_getInstance_0))
+        (JR.send _imagePersistanceUtil jm_saveWithImageIO_2 _filePath _bufferedImage))))))
+(define (CapturedImageInputOutput.jclassValue) CapturedImageInputOutput%)
+(JR.registerType "CapturedImageInputOutput" CapturedImageInputOutput%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local CapturedImageInputOutput = {}
-CapturedImageInputOutput.__index = CapturedImageInputOutput
-CapturedImageInputOutput.className = "CapturedImageInputOutput"
-
-function CapturedImageInputOutput:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-end
-
-function CapturedImageInputOutput.new()
-    local self = setmetatable({}, CapturedImageInputOutput)
-    self:_init_fields()
-    return self
-end
+(define (CapturedImageInputOutput.jinit_0 this)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+  (void))
+(define (CapturedImageInputOutput.jnew_0)
+  (define this (new CapturedImageInputOutput% [jclass "CapturedImageInputOutput"]))
+  (CapturedImageInputOutput.jinit_0 this)
+  this)
 
 
--- throws Exception
-function CapturedImageInputOutput:save(frame)
-        local commonStrings = CommonStrings.getInstance()
-        local capturedBufferedImageCacheable = ((CapturedBufferedImagesCacheSingleton.getInstance()):get(frame))
-        self.logUtil:putF(("Saving: " .. tostring(capturedBufferedImageCacheable)), self, commonStrings.SAVE)
-        self:save(capturedBufferedImageCacheable:getBufferedImage(), frame)
-end
-
-
--- Java overloaded method: Lua keeps the last definition
-function CapturedImageInputOutput:save(bufferedImage, frame)
-        local commonStrings = CommonStrings.getInstance()
-        local imageUtil = ImageUtil.getInstance()
-        local filePathStringBuffer = StringMaker.new()
-        filePathStringBuffer:append(ImageOutputData.SAVE_PATH)
-        filePathStringBuffer:append(LongUtil.fillIn(tostring(frame)))
-        filePathStringBuffer:append(MediaDataFactory.getInstance().JPG:getExtension())
-        local filePath = tostring(filePathStringBuffer)
-        self.logUtil:putF(("Image File Path: " .. filePath .. imageUtil:toString(bufferedImage)), self, commonStrings.SAVE)
-        local imagePersistanceUtil = ImagePersistanceUtil.getInstance()
-        imagePersistanceUtil:saveWithImageIO(filePath, bufferedImage)
-end
-
-return CapturedImageInputOutput
 

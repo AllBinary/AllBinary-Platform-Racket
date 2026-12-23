@@ -21,8 +21,10 @@
 (define LayerCaptionResources%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.layer.LayerCaptionResources")
     (field [f_RESOURCE JR.null])))
 (define (LayerCaptionResources.jclassValue) LayerCaptionResources%)
+(JR.registerType "LayerCaptionResources" LayerCaptionResources%)
 
 (define LayerCaptionResources.jcell_instance 'jnone)
 (define (LayerCaptionResources.jstatic_instance)

@@ -21,8 +21,10 @@
 (define PathData%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.graphics.geography.map.PathData")
     (field [f_OFFSET 0])))
 (define (PathData.jclassValue) PathData%)
+(JR.registerType "PathData" PathData%)
 
 (define PathData.jcell_instance 'jnone)
 (define (PathData.jstatic_instance)

@@ -1,82 +1,68 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.business.time.created
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.business.time.created
 
-local EntryData = require("org.allbinary.business.entry.EntryData")
-local DomNodeHelper = require("org.allbinary.data.tree.dom.DomNodeHelper")
-local DomNodeInterface = require("org.allbinary.data.tree.dom.DomNodeInterface")
-local ModDomHelper = require("org.allbinary.data.tree.dom.ModDomHelper")
-local Document = require("org.w3c.dom.Document")
-local Node = require("org.w3c.dom.Node")
+(require racket/class racket/lazy-require
+  "../../../../../allbinary_java.rkt"
+  "../../../../../org/allbinary/data/tree/dom/DomNodeInterface.rkt")
+(lazy-require ["../../../../../org/allbinary/business/entry/EntryData.rkt" (EntryData.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/data/tree/dom/DomNodeHelper.rkt" (DomNodeHelper.jm_getTextNodeValue_1)])
+(lazy-require ["../../../../../org/allbinary/data/tree/dom/ModDomHelper.rkt" (ModDomHelper.jm_createTextNode_3)])
+(lazy-require ["./TimeCreated.rkt" (TimeCreated.jnew_1)])
+(provide (all-defined-out))
+(provide (all-from-out "../../../../../org/allbinary/data/tree/dom/DomNodeInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define TimeCreatedView%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.business.time.created.TimeCreatedView")
+    (field [f_timeCreated JR.null])
+    (define/public (jm_toXmlNode_1 _document)
+    (let ()
+      (let/ec jreturn
+        (jreturn (ModDomHelper.jm_createTextNode_3 _document (JR.get-field f_TIMECREATED (EntryData.jm_getInstance_0)) (JR.send (JR.send this jm_getTimeCreated_0) jm_toString_0))))))
+    (define/public (jm_getTimeCreated_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_timeCreated this)))))
+    (define/public (jm_setTimeCreated_1 _timeCreated)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_timeCreated this _timeCreated))))))
+(define (TimeCreatedView.jclassValue) TimeCreatedView%)
+(JR.registerType "TimeCreatedView" TimeCreatedView%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define (TimeCreatedView.jinit_1 this jp1)
+      (cond
+        [(and (JR.namedInstance? jp1 "TimeCreated"))
+         ((lambda (_timeCreated)
+    
+    (let ()
+      (let/ec jreturn
+        (JR.send this jm_setTimeCreated_1 _timeCreated)))) jp1)]
+        [else
+         ((lambda (_node)
+    
+    (let ()
+      (let/ec jreturn
+        (JR.send this jm_setTimeCreated_1 (TimeCreated.jnew_1 (DomNodeHelper.jm_getTextNodeValue_1 _node)))))) jp1)]))
 
-local TimeCreatedView = {}
-TimeCreatedView.__index = TimeCreatedView
-TimeCreatedView.className = "TimeCreatedView"
-
-function TimeCreatedView:_init_fields()
-    self.timeCreated = nil
-end
-
-function TimeCreatedView.new(...)
-    local count = select("#", ...)
-    if count == 1 then return TimeCreatedView._new1(...)
-    elseif count == 1 then return TimeCreatedView._new1(...)
-    end
-end
-
-
-function TimeCreatedView._new1(timeCreated)
-    local self = setmetatable({}, TimeCreatedView)
-    self:_init_fields()
-        self:setTimeCreated(timeCreated)
-    return self
-end
-
-
-function TimeCreatedView._new1(node)
-    local self = setmetatable({}, TimeCreatedView)
-    self:_init_fields()
-        self:setTimeCreated(TimeCreated.new(DomNodeHelper.getTextNodeValue(node)))
-    return self
-end
-
-
--- throws Exception
-function TimeCreatedView:toXmlNode(document)
-        return ModDomHelper.createTextNode(document, EntryData.getInstance().TIMECREATED, tostring(self:getTimeCreated()))
-end
+(define (TimeCreatedView.jnew_1 jp1)
+  (define this (new TimeCreatedView% [jclass "TimeCreatedView"]))
+  (TimeCreatedView.jinit_1 this jp1)
+  this)
 
 
-function TimeCreatedView:getTimeCreated()
-        return self.timeCreated
-end
-
-
-function TimeCreatedView:setTimeCreated(timeCreated)
-        self.timeCreated = timeCreated
-end
-
-return TimeCreatedView
 

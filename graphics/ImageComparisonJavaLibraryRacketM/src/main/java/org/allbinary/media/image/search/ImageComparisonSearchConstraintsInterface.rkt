@@ -1,41 +1,38 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.media.image.search
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.media.image.search
 
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
+(require racket/class racket/lazy-require
+  "../../../../../allbinary_java.rkt")
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define ImageComparisonSearchConstraintsInterface%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.image.search.ImageComparisonSearchConstraintsInterface")
+    (define/public (jm_getStatisticalMatchConstraintsVector_0)
+      (raise (JR.newException "AbstractMethodError" "getStatisticalMatchConstraintsVector")))))
+(define (ImageComparisonSearchConstraintsInterface.jclassValue) ImageComparisonSearchConstraintsInterface%)
+(JR.registerType "ImageComparisonSearchConstraintsInterface" ImageComparisonSearchConstraintsInterface%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
--- Java interface
-local ImageComparisonSearchConstraintsInterface = {}
-ImageComparisonSearchConstraintsInterface.__index = ImageComparisonSearchConstraintsInterface
-ImageComparisonSearchConstraintsInterface.className = "ImageComparisonSearchConstraintsInterface"
+(define (ImageComparisonSearchConstraintsInterface.jinit_0 this)
+  (void))
+(define (ImageComparisonSearchConstraintsInterface.jnew_0)
+  (define this (new ImageComparisonSearchConstraintsInterface% [jclass "ImageComparisonSearchConstraintsInterface"]))
+  (ImageComparisonSearchConstraintsInterface.jinit_0 this)
+  this)
 
 
-function ImageComparisonSearchConstraintsInterface:getStatisticalMatchConstraintsVector()
-    error("abstract method getStatisticalMatchConstraintsVector")
-end
-
-return ImageComparisonSearchConstraintsInterface
 

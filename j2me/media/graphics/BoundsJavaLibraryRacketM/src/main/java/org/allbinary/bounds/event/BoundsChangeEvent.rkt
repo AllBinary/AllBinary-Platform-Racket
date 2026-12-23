@@ -23,11 +23,13 @@
 (define BoundsChangeEvent%
   (class AllBinaryEventObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.bounds.event.BoundsChangeEvent")
     (define/public (jm_getRectangle_0)
     (let ()
       (let/ec jreturn
-        (jreturn (send this jm_getSource_0)))))))
+        (jreturn (JR.send this jm_getSource_0)))))))
 (define (BoundsChangeEvent.jclassValue) BoundsChangeEvent%)
+(JR.registerType "BoundsChangeEvent" BoundsChangeEvent%)
 
 (JR.registerClass! BoundsChangeEvent% AllBinaryEventObject% #f)
 

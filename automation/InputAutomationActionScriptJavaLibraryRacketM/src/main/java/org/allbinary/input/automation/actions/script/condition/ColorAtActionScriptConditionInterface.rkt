@@ -1,61 +1,47 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.input.automation.actions.script.condition
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.input.automation.actions.script.condition
 
--- local awt = require("java.awt")
-local ColorRangeInterface = require("org.allbinary.media.image.analysis.ColorRangeInterface")
+(require racket/class racket/lazy-require
+  "../../../../../../../allbinary_java.rkt"
+  "../../../../../../../java/awt/Point.rkt")
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define ColorAtActionScriptConditionInterface%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.input.automation.actions.script.condition.ColorAtActionScriptConditionInterface")
+    (define/public (jm_getPoint_0)
+      (raise (JR.newException "AbstractMethodError" "getPoint")))
+    (define/public (jm_setPoint_1 _point)
+      (raise (JR.newException "AbstractMethodError" "setPoint")))
+    (define/public (jm_getColorRangeInterface_0)
+      (raise (JR.newException "AbstractMethodError" "getColorRangeInterface")))
+    (define/public (jm_setColorRangeInterface_1 _colorRangeInterface)
+      (raise (JR.newException "AbstractMethodError" "setColorRangeInterface")))
+    (define/public (jm_log_0)
+      (raise (JR.newException "AbstractMethodError" "log")))))
+(define (ColorAtActionScriptConditionInterface.jclassValue) ColorAtActionScriptConditionInterface%)
+(JR.registerType "ColorAtActionScriptConditionInterface" ColorAtActionScriptConditionInterface%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
--- Java interface
-local ColorAtActionScriptConditionInterface = {}
-ColorAtActionScriptConditionInterface.__index = ColorAtActionScriptConditionInterface
-ColorAtActionScriptConditionInterface.className = "ColorAtActionScriptConditionInterface"
-
-
-function ColorAtActionScriptConditionInterface:getPoint()
-    error("abstract method getPoint")
-end
-
-
-function ColorAtActionScriptConditionInterface:setPoint(point)
-    error("abstract method setPoint")
-end
-
-
-function ColorAtActionScriptConditionInterface:getColorRangeInterface()
-    error("abstract method getColorRangeInterface")
-end
+(define (ColorAtActionScriptConditionInterface.jinit_0 this)
+  (void))
+(define (ColorAtActionScriptConditionInterface.jnew_0)
+  (define this (new ColorAtActionScriptConditionInterface% [jclass "ColorAtActionScriptConditionInterface"]))
+  (ColorAtActionScriptConditionInterface.jinit_0 this)
+  this)
 
 
-function ColorAtActionScriptConditionInterface:setColorRangeInterface(colorRangeInterface)
-    error("abstract method setColorRangeInterface")
-end
-
-
-function ColorAtActionScriptConditionInterface:log()
-    error("abstract method log")
-end
-
-return ColorAtActionScriptConditionInterface
 

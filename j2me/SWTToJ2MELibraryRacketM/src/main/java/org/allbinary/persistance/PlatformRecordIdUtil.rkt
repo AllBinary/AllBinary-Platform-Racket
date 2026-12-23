@@ -23,12 +23,14 @@
 (define PlatformRecordIdUtil%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.persistance.PlatformRecordIdUtil")
     (field [f_PLATFORM_SHORT_NAME JR.null])
     (define/public (jm_getRecordId_2 _abeClientInformation _baseRecordId)
     (let ()
       (let/ec jreturn
-        (jreturn (send (send (send (send (send (StringMaker.jnew_0) jm_append_1 (send _abeClientInformation jm_toShortString_0)) jm_append_1 (get-field f_UNDERSCORE (CommonSeps.jm_getInstance_0))) jm_append_1 (get-field f_PLATFORM_SHORT_NAME this)) jm_append_1 _baseRecordId) jm_toString_0)))))))
+        (jreturn (JR.send (JR.send (JR.send (JR.send (JR.send (StringMaker.jnew_0) jm_append_1 (JR.send _abeClientInformation jm_toShortString_0)) jm_append_1 (JR.get-field f_UNDERSCORE (CommonSeps.jm_getInstance_0))) jm_append_1 (JR.get-field f_PLATFORM_SHORT_NAME this)) jm_append_1 _baseRecordId) jm_toString_0)))))))
 (define (PlatformRecordIdUtil.jclassValue) PlatformRecordIdUtil%)
+(JR.registerType "PlatformRecordIdUtil" PlatformRecordIdUtil%)
 
 (define PlatformRecordIdUtil.jcell_instance 'jnone)
 (define (PlatformRecordIdUtil.jstatic_instance)

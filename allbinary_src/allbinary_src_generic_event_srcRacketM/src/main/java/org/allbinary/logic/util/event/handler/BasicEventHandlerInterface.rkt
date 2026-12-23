@@ -21,6 +21,7 @@
 (define BasicEventHandlerInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.util.event.handler.BasicEventHandlerInterface")
     (define/public (jm_addListenerInterface_1 _eventListenerInterface)
       (raise (JR.newException "AbstractMethodError" "addListenerInterface")))
     (define/public (jm_fireEvent_1 _eventObject)
@@ -30,6 +31,7 @@
     (define/public (jm_removeListener_1 _eventListenerInterface)
       (raise (JR.newException "AbstractMethodError" "removeListener")))))
 (define (BasicEventHandlerInterface.jclassValue) BasicEventHandlerInterface%)
+(JR.registerType "BasicEventHandlerInterface" BasicEventHandlerInterface%)
 
 (define (BasicEventHandlerInterface.jinit_0 this)
   (void))

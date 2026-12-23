@@ -23,8 +23,10 @@
 
 (define NormalRaceTrackGeographicMapCellTypeFactory%
   (class RaceTrackGeographicMapCellTypeFactory%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.graphics.geography.map.racetrack.NormalRaceTrackGeographicMapCellTypeFactory")))
 (define (NormalRaceTrackGeographicMapCellTypeFactory.jclassValue) NormalRaceTrackGeographicMapCellTypeFactory%)
+(JR.registerType "NormalRaceTrackGeographicMapCellTypeFactory" NormalRaceTrackGeographicMapCellTypeFactory%)
 
 (JR.registerClass! NormalRaceTrackGeographicMapCellTypeFactory% RaceTrackGeographicMapCellTypeFactory% #f)
 
@@ -40,9 +42,9 @@
   (RaceTrackGeographicMapCellTypeFactory.jinit_0 this)
     (let ()
       (let/ec jreturn
-        (set-field! f_EMPTY_CELL_TYPE this (get-field f_EMPTY_CELL_TYPE (EmptyRaceRaceTrackGeographicMapCellTypeFactory.jm_getInstance_0)))
-        (set-field! f_EASY_CELL_TYPE this (get-field f_EMPTY_CELL_TYPE this))
-        (set-field! f_FINISH_LINE_ROAD_CELL_TYPE this (get-field f_DEFAULT_FINISH_LINE_ROAD_CELL_TYPE this)))))
+        (JR.set-field! f_EMPTY_CELL_TYPE this (JR.get-field f_EMPTY_CELL_TYPE (EmptyRaceRaceTrackGeographicMapCellTypeFactory.jm_getInstance_0)))
+        (JR.set-field! f_EASY_CELL_TYPE this (JR.get-field f_EMPTY_CELL_TYPE this))
+        (JR.set-field! f_FINISH_LINE_ROAD_CELL_TYPE this (JR.get-field f_DEFAULT_FINISH_LINE_ROAD_CELL_TYPE this)))))
 (define (NormalRaceTrackGeographicMapCellTypeFactory.jnew_0)
   (JR.clinitChain RaceTrackGeographicMapCellTypeFactory%)
   (define this (new NormalRaceTrackGeographicMapCellTypeFactory% [jclass "NormalRaceTrackGeographicMapCellTypeFactory"]))

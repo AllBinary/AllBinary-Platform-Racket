@@ -1,91 +1,80 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---   
--- Generated Code Do Not Modify
--- package org.allbinary.media.image
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;   
+;; Generated Code Do Not Modify
+;; package org.allbinary.media.image
 
--- local Image = require("javax.microedition.lcdui.Image")
-local PreLogUtil = require("org.allbinary.logic.communication.log.PreLogUtil")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
-local TimeDelayHelper = require("org.allbinary.time.TimeDelayHelper")
-local PlaynImage = require("org.microemu.device.playn.PlaynImage")
+(require racket/class racket/lazy-require
+  "../../../../allbinary_java.rkt")
+(lazy-require ["../../../../org/allbinary/logic/communication/log/PreLogUtil.rkt" (PreLogUtil.jm_put_3)])
+(lazy-require ["../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define ImageCompleteUtil%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.image.ImageCompleteUtil")
+    (field [f_ISREADY JR.null])
+    (field [f_COMPLETE JR.null])
+    (define/public (jm_waitForImage_2 _image _name)
+    (let ()
+      (let/ec jreturn (void))))
+    (define/public (jm_isReady_3 _image _name _timeDelayHelper)
+    (let ([_playnImage JR.null][_playnCoreImage JR.null][_commonStrings JR.null])
+      (let/ec jreturn
+        (set! _playnImage _image)
+        (set! _playnCoreImage (JR.send _playnImage jm_getImage_0))
+        (when (or (not (JR.send _playnCoreImage jm_isReady_0)) (<= (JR.i32 (+ (JR.send _playnCoreImage jm_width_0) (JR.send _playnCoreImage jm_height_0))) 0))
+            (begin
+            (JR.send this jm_handleTimeout_1 _name)
+            (jreturn #f)))
+        (when (not (JR.send _image jm_isReady_0))
+            (begin
+            (JR.send _image jm_init_1 (JR.send _image jm_getImage_0))
+            (when (not (JR.send _image jm_isReady_0))
+                (begin
+                (PreLogUtil.jm_put_3 (JR.concat "Waiting for Not Ready Image: " (JR.send _image jm_getName_0)) this (JR.get-field f_ISREADY this))))))
+        (set! _commonStrings (CommonStrings.jm_getInstance_0))
+        (PreLogUtil.jm_put_3 (JR.concat (JR.get-field f_COMPLETE this) (JR.send _image jm_getName_0)) this (JR.get-field f_SUCCESS _commonStrings))
+        (jreturn #t))))
+    (define/public (jm_handleTimeout_1 _name)
+    (let ()
+      (let/ec jreturn (void))))
+    (define/public (jm_waitForAll_0)
+    (let ()
+      (let/ec jreturn (void))))))
+(define (ImageCompleteUtil.jclassValue) ImageCompleteUtil%)
+(JR.registerType "ImageCompleteUtil" ImageCompleteUtil%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define ImageCompleteUtil.jcell_instance 'jnone)
+(define (ImageCompleteUtil.jstatic_instance)
+  (when (eq? ImageCompleteUtil.jcell_instance 'jnone) (set! ImageCompleteUtil.jcell_instance (ImageCompleteUtil.jnew_0)))
+  ImageCompleteUtil.jcell_instance)
+(define (ImageCompleteUtil.jsetstatic_instance value) (set! ImageCompleteUtil.jcell_instance value))
 
-local ImageCompleteUtil = {}
-ImageCompleteUtil.__index = ImageCompleteUtil
-ImageCompleteUtil.className = "ImageCompleteUtil"
+(define (ImageCompleteUtil.jinit_0 this)
+    (set-field! f_ISREADY this "isReady")
+    (set-field! f_COMPLETE this "Image loading complete for: ")
+  (void))
+(define (ImageCompleteUtil.jnew_0)
+  (define this (new ImageCompleteUtil% [jclass "ImageCompleteUtil"]))
+  (ImageCompleteUtil.jinit_0 this)
+  this)
 
-function ImageCompleteUtil:_init_fields()
-    self.ISREADY = "isReady"
-    self.COMPLETE = "Image loading complete for: "
-end
-
-function ImageCompleteUtil.new()
-    local self = setmetatable({}, ImageCompleteUtil)
-    self:_init_fields()
-    return self
-end
-
-
-function ImageCompleteUtil.getInstance()
-        return ImageCompleteUtil.instance
-end
-
-
--- throws Exception
-function ImageCompleteUtil:waitForImage(image, name)
-end
-
-
--- throws Exception
-function ImageCompleteUtil:isReady(image, name, timeDelayHelper)
-        local playnImage = image
-        local playnCoreImage = playnImage:getImage()
-        if not playnCoreImage:isReady() or playnCoreImage:width() + playnCoreImage:height() <= 0 then
-            self:handleTimeout(name)
-            return false
-        end
-        if not image:isReady() then
-            image:init(image:getImage())
-            if not image:isReady() then
-                PreLogUtil.put("Waiting for Not Ready Image: " .. image:getName(), self, self.ISREADY)
-            end
-        end
-        local commonStrings = CommonStrings.getInstance()
-        PreLogUtil.put(self.COMPLETE .. image:getName(), self, commonStrings.SUCCESS)
-        return true
-end
-
-
--- throws Exception
-function ImageCompleteUtil:handleTimeout(name)
-end
+(define (ImageCompleteUtil.jm_getInstance_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (ImageCompleteUtil.jstatic_instance)))))
 
 
--- throws Exception
-function ImageCompleteUtil:waitForAll()
-end
-
-ImageCompleteUtil.instance = ImageCompleteUtil.new()
-
-return ImageCompleteUtil
 

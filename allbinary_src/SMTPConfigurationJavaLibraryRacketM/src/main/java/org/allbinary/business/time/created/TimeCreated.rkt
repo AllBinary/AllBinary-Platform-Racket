@@ -1,56 +1,55 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.business.time.created
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.business.time.created
 
-local Time = require("org.allbinary.business.time.Time")
+(require racket/class racket/lazy-require
+  "../../../../../allbinary_java.rkt"
+  "../../../../../org/allbinary/business/time/Time.rkt"
+  "../../../../../java/lang/Long.rkt")
+(provide (all-defined-out))
+(provide (all-from-out "../../../../../org/allbinary/business/time/Time.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define TimeCreated%
+  (class Time%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.business.time.created.TimeCreated")))
+(define (TimeCreated.jclassValue) TimeCreated%)
+(JR.registerType "TimeCreated" TimeCreated%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! TimeCreated% Time% #f)
 
-local TimeCreated = {}
-TimeCreated.__index = TimeCreated
-TimeCreated.className = "TimeCreated"
-setmetatable(TimeCreated, {__index = Time})
+(define (TimeCreated.jinit_1 this jp1)
+      (cond
+        [(and (or (JR.null? jp1) (string? jp1)))
+         ((lambda (_time)
+  (Time.jinit_1 this (Long.jm_parseLong_1 _time))
+    (let ()
+      (let/ec jreturn
+        (void)))) jp1)]
+        [else
+         ((lambda (_time)
+  (Time.jinit_1 this _time)
+    (let ()
+      (let/ec jreturn
+        (void)))) jp1)]))
 
-function TimeCreated.new(...)
-    local count = select("#", ...)
-    if count == 1 then return TimeCreated._new1(...)
-    elseif count == 1 then return TimeCreated._new1(...)
-    end
-end
+(define (TimeCreated.jnew_1 jp1)
+  (JR.clinitChain Time%)
+  (define this (new TimeCreated% [jclass "TimeCreated"]))
+  (TimeCreated.jinit_1 this jp1)
+  this)
 
 
-function TimeCreated._new1(time)
-    local self = setmetatable(Time.new(time), TimeCreated)
-        -- super(...) made self above
-    return self
-end
-
-
-function TimeCreated._new1(time)
-    local self = setmetatable(Time.new(time), TimeCreated)
-        -- super(...) made self above
-    return self
-end
-
-return TimeCreated
 

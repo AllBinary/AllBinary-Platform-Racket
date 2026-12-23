@@ -1,49 +1,59 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2009 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.android.input.motion.api5
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2009 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.android.input.motion.api5
 
-local GameInputMotionInfo = require("org.allbinary.android.input.motion.GameInputMotionInfo")
+(require racket/class racket/lazy-require
+  "../../../../../../allbinary_java.rkt"
+  "../../../../../../org/allbinary/android/input/motion/GameInputMotionInfo.rkt"
+  "../../../../../../java/lang/Integer.rkt")
+(provide (all-defined-out))
+(provide (all-from-out "../../../../../../org/allbinary/android/input/motion/GameInputMotionInfo.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define GameInputMotionInfoAPI5%
+  (class GameInputMotionInfo%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.android.input.motion.api5.GameInputMotionInfoAPI5")))
+(define (GameInputMotionInfoAPI5.jclassValue) GameInputMotionInfoAPI5%)
+(JR.registerType "GameInputMotionInfoAPI5" GameInputMotionInfoAPI5%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! GameInputMotionInfoAPI5% GameInputMotionInfo% #f)
 
-local GameInputMotionInfoAPI5 = {}
-GameInputMotionInfoAPI5.__index = GameInputMotionInfoAPI5
-GameInputMotionInfoAPI5.className = "GameInputMotionInfoAPI5"
-setmetatable(GameInputMotionInfoAPI5, {__index = GameInputMotionInfo})
+(define GameInputMotionInfoAPI5.jcell_instance 'jnone)
+(define (GameInputMotionInfoAPI5.jstatic_instance)
+  (JR.clinitChain GameInputMotionInfo%)
+  (when (eq? GameInputMotionInfoAPI5.jcell_instance 'jnone) (set! GameInputMotionInfoAPI5.jcell_instance (GameInputMotionInfoAPI5.jnew_0)))
+  GameInputMotionInfoAPI5.jcell_instance)
+(define (GameInputMotionInfoAPI5.jsetstatic_instance value)
+  (JR.clinitChain GameInputMotionInfo%) (set! GameInputMotionInfoAPI5.jcell_instance value))
+
+(define (GameInputMotionInfoAPI5.jinit_0 this)
+  (GameInputMotionInfo.jinit_2 this (Integer.jstatic_MAX_VALUE) 10)
+    (let ()
+      (let/ec jreturn
+        (void))))
+(define (GameInputMotionInfoAPI5.jnew_0)
+  (JR.clinitChain GameInputMotionInfo%)
+  (define this (new GameInputMotionInfoAPI5% [jclass "GameInputMotionInfoAPI5"]))
+  (GameInputMotionInfoAPI5.jinit_0 this)
+  this)
+
+(define (GameInputMotionInfoAPI5.jm_getInstance_0)
+  (JR.clinitChain GameInputMotionInfo%)
+    (let ()
+      (let/ec jreturn
+        (jreturn (GameInputMotionInfoAPI5.jstatic_instance)))))
 
 
-function GameInputMotionInfoAPI5.getInstance()
-        return GameInputMotionInfoAPI5.instance
-end
-
-
-function GameInputMotionInfoAPI5.new()
-    local self = setmetatable(GameInputMotionInfo.new(Integer.MAX_VALUE, 10), GameInputMotionInfoAPI5)
-        -- super(...) made self above
-    return self
-end
-
-GameInputMotionInfoAPI5.instance = GameInputMotionInfoAPI5.new()
-
-return GameInputMotionInfoAPI5
 

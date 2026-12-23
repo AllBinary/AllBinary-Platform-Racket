@@ -21,11 +21,13 @@
 (define BasicCompositeEventHandlerInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.util.event.handler.BasicCompositeEventHandlerInterface")
     (define/public (jm_getEventHandler_0)
       (raise (JR.newException "AbstractMethodError" "getEventHandler")))
     (define/public (jm_setEventHandler_1 _basicEventHandlerInterface)
       (raise (JR.newException "AbstractMethodError" "setEventHandler")))))
 (define (BasicCompositeEventHandlerInterface.jclassValue) BasicCompositeEventHandlerInterface%)
+(JR.registerType "BasicCompositeEventHandlerInterface" BasicCompositeEventHandlerInterface%)
 
 (define (BasicCompositeEventHandlerInterface.jinit_0 this)
   (void))

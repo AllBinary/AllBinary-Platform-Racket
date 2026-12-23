@@ -22,8 +22,10 @@
 (define FullScreenPaintableFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.displayable.screen.FullScreenPaintableFactory")
     (field [f_paintable JR.null])))
 (define (FullScreenPaintableFactory.jclassValue) FullScreenPaintableFactory%)
+(JR.registerType "FullScreenPaintableFactory" FullScreenPaintableFactory%)
 
 (define FullScreenPaintableFactory.jcell_instance 'jnone)
 (define (FullScreenPaintableFactory.jstatic_instance)

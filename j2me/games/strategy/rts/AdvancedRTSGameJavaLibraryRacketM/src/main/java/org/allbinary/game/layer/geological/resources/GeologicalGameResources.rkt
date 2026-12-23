@@ -27,6 +27,7 @@
 (define GeologicalGameResources%
   (class BasicGameResources%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.layer.geological.resources.GeologicalGameResources")
     (define/override (jm_append_2 _ROOT _sizeString)
     (let ()
       (let/ec jreturn
@@ -36,17 +37,18 @@
       (let/ec jreturn
         (if (AndroidUtil.jm_isAndroid_0)
             (begin
-            (jreturn (send (GameGraphicsResourceUtil.jm_getInstance_0) jm_getStringForFeature_1 (get-field f_SPRITE_QUARTER_ROTATION_GRAPHICS (GraphicsFeatureFactory.jm_getInstance_0)))))
+            (jreturn (JR.send (GameGraphicsResourceUtil.jm_getInstance_0) jm_getStringForFeature_1 (JR.get-field f_SPRITE_QUARTER_ROTATION_GRAPHICS (GraphicsFeatureFactory.jm_getInstance_0)))))
             (begin
             (jreturn (super jm_getString_0)))))))))
 (define (GeologicalGameResources.jclassValue) GeologicalGameResources%)
+(JR.registerType "GeologicalGameResources" GeologicalGameResources%)
 
 (JR.registerClass! GeologicalGameResources% BasicGameResources% #f)
 
 (define GeologicalGameResources.jcell_instance 'jnone)
 (define (GeologicalGameResources.jstatic_instance)
   (JR.clinitChain BasicGameResources%)
-  (when (eq? GeologicalGameResources.jcell_instance 'jnone) (set! GeologicalGameResources.jcell_instance (get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0))))
+  (when (eq? GeologicalGameResources.jcell_instance 'jnone) (set! GeologicalGameResources.jcell_instance (JR.get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0))))
   GeologicalGameResources.jcell_instance)
 (define (GeologicalGameResources.jsetstatic_instance value)
   (JR.clinitChain BasicGameResources%) (set! GeologicalGameResources.jcell_instance value))
@@ -73,7 +75,7 @@
   (JR.clinitChain BasicGameResources%)
     (let ()
       (let/ec jreturn
-        (when (eq? (GeologicalGameResources.jstatic_instance) (get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0)))
+        (when (eq? (GeologicalGameResources.jstatic_instance) (JR.get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0)))
             (begin
             (set! GeologicalGameResources.jcell_instance (GeologicalGameResources.jnew_0))))
         (jreturn (GeologicalGameResources.jstatic_instance)))))

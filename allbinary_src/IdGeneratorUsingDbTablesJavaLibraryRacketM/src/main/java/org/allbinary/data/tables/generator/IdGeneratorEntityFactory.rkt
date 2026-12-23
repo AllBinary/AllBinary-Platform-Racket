@@ -1,55 +1,50 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2002 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.data.tables.generator
+#lang racket/base
+;; 
+;; AllBinary Open License Version 1 
+;; Copyright (c) 2002 AllBinary 
+;;  
+;; By agreeing to this license you and any business entity you represent are 
+;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;  
+;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;  
+;; Created By: Travis Berthelot 
+;;   
+;; Generated Code Do Not Modify
+;; package org.allbinary.data.tables.generator
 
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
+(require racket/class racket/lazy-require
+  "../../../../../allbinary_java.rkt")
+(lazy-require ["../../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
+(lazy-require ["./IdGeneratorEntity.rkt" (IdGeneratorEntity.jnew_0)])
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define IdGeneratorEntityFactory%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.data.tables.generator.IdGeneratorEntityFactory")))
+(define (IdGeneratorEntityFactory.jclassValue) IdGeneratorEntityFactory%)
+(JR.registerType "IdGeneratorEntityFactory" IdGeneratorEntityFactory%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define (IdGeneratorEntityFactory.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
+(define (IdGeneratorEntityFactory.jnew_0)
+  (define this (new IdGeneratorEntityFactory% [jclass "IdGeneratorEntityFactory"]))
+  (IdGeneratorEntityFactory.jinit_0 this)
+  this)
 
-local IdGeneratorEntityFactory = {}
-IdGeneratorEntityFactory.__index = IdGeneratorEntityFactory
-IdGeneratorEntityFactory.className = "IdGeneratorEntityFactory"
+(define (IdGeneratorEntityFactory.jm_getInstance_0)
+    (let ([_logUtil JR.null][_commonStrings JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (set! _logUtil (LogUtil.jm_getInstance_0))
+            (set! _commonStrings (CommonStrings.jm_getInstance_0))
+            (JR.send _logUtil jm_put_4 (JR.get-field f_EXCEPTION _commonStrings) "ServerLicenseRequestEntityFactory" (JR.get-field f_GET_INSTANCE _commonStrings) _e)
+            (jreturn JR.null)))])
+            (jreturn (IdGeneratorEntity.jnew_0))))))
 
 
-function IdGeneratorEntityFactory.new()
-    local self = setmetatable({}, IdGeneratorEntityFactory)
-    return self
-end
-
-
-function IdGeneratorEntityFactory.getInstance()
-        local try_ok, try_error = pcall(function()
-            return IdGeneratorEntity.new()
-        end)
-        if not try_ok then
-            local e = try_error
-            local logUtil = LogUtil.getInstance()
-            local commonStrings = CommonStrings.getInstance()
-            logUtil:put(commonStrings.EXCEPTION, "ServerLicenseRequestEntityFactory", commonStrings.GET_INSTANCE, e)
-            return nil
-        end
-end
-
-return IdGeneratorEntityFactory
 

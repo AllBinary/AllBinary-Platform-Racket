@@ -24,15 +24,17 @@
 (define ImageArrayRotationAnimationPool%
   (class BasicArrayListResetablePool%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.animation.image.ImageArrayRotationAnimationPool")
     (define/override (jm_remove_1 _key)
     (let ([_cacheableInterface JR.null][_allBinaryImageRotationAnimationInfo JR.null][_imageArrayRotationAnimationCacheable JR.null])
       (let/ec jreturn
         (set! _cacheableInterface (super jm_remove_1 _key))
         (set! _allBinaryImageRotationAnimationInfo _key)
         (set! _imageArrayRotationAnimationCacheable _cacheableInterface)
-        (send _imageArrayRotationAnimationCacheable jm_setImageArray_1 (send _allBinaryImageRotationAnimationInfo jm_getImageArray_0))
+        (JR.send _imageArrayRotationAnimationCacheable jm_setImageArray_1 (JR.send _allBinaryImageRotationAnimationInfo jm_getImageArray_0))
         (jreturn _cacheableInterface))))))
 (define (ImageArrayRotationAnimationPool.jclassValue) ImageArrayRotationAnimationPool%)
+(JR.registerType "ImageArrayRotationAnimationPool" ImageArrayRotationAnimationPool%)
 
 (JR.registerClass! ImageArrayRotationAnimationPool% BasicArrayListResetablePool% #f)
 

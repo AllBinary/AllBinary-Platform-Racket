@@ -1,145 +1,114 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package views.generic.inventory
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package views.generic.inventory
 
--- local HashMap = require("java.util.HashMap")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
-local StoreFrontInterface = require("org.allbinary.business.context.modules.storefront.StoreFrontInterface")
-local BasicItemData = require("org.allbinary.business.user.commerce.inventory.item.BasicItemData")
-local StaticPagesEntity = require("org.allbinary.data.tables.staticpages.StaticPagesEntity")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local SearchParams = require("org.allbinary.logic.control.search.SearchParams")
-local SearchRequest = require("org.allbinary.logic.control.search.SearchRequest")
-local InputOutputTypeData = require("org.allbinary.logic.io.InputOutputTypeData")
-local AbPathData = require("org.allbinary.logic.io.path.AbPathData")
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local StringValidationUtil = require("org.allbinary.logic.string.StringValidationUtil")
-local Replace = require("org.allbinary.logic.string.regex.replace.Replace")
-local AbeClientInformationInterface = require("org.allbinary.logic.system.security.licensing.AbeClientInformationInterface")
-local ServiceClientInformationInterfaceFactory = require("org.allbinary.logic.system.security.licensing.ServiceClientInformationInterfaceFactory")
-local CommonSeps = require("org.allbinary.string.CommonSeps")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
-local InventoryViewSearchInterface = require("views.admin.inventory.listings.InventoryViewSearchInterface")
+(require racket/class racket/lazy-require
+  "../../../allbinary_java.rkt"
+  "../../../java/util/HashMap.rkt"
+  "../../../views/admin/inventory/listings/InventoryViewSearchInterface.rkt")
+(lazy-require ["../../../org/allbinary/business/user/commerce/inventory/item/BasicItemData.rkt" (BasicItemData.jm_getInstance_0)])
+(lazy-require ["../../../org/allbinary/data/tables/staticpages/StaticPagesEntity.rkt" (StaticPagesEntity.jnew_0)])
+(lazy-require ["../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../org/allbinary/logic/io/InputOutputTypeData.rkt" (InputOutputTypeData.jm_getInstance_0)])
+(lazy-require ["../../../org/allbinary/logic/io/path/AbPathData.rkt" (AbPathData.jm_getInstance_0)])
+(lazy-require ["../../../org/allbinary/logic/string/StringMaker.rkt" (StringMaker.jnew_0)])
+(lazy-require ["../../../org/allbinary/logic/string/StringValidationUtil.rkt" (StringValidationUtil.jm_getInstance_0)])
+(lazy-require ["../../../org/allbinary/logic/string/regex/replace/Replace.rkt" (Replace.jnew_2)])
+(lazy-require ["../../../org/allbinary/logic/system/security/licensing/ServiceClientInformationInterfaceFactory.rkt" (ServiceClientInformationInterfaceFactory.jm_getInstance_0)])
+(lazy-require ["../../../org/allbinary/string/CommonSeps.rkt" (CommonSeps.jm_getInstance_0)])
+(lazy-require ["../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
+(lazy-require ["../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.rkt" (LogConfigTypeFactory.jm_getInstance_0)])
+(lazy-require ["../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.rkt" (LogConfigTypes.jstatic_LOGGING)])
+(lazy-require ["./InventorySearchUtil.rkt" (InventorySearchUtil.jm_getInstance_0)])
+(lazy-require ["./InventorySearchProductUtil.rkt" (InventorySearchProductUtil.jm_getInstance_0)])
+(provide (all-defined-out))
+(provide (all-from-out "../../../views/admin/inventory/listings/InventoryViewSearchInterface.rkt"))
 
--- Java library Throwable. tostring gives the message like Java getMessage.
-local function java_exception(className, message, cause)
-    if cause == nil and type(message) == "table" then
-        cause = message
-        message = tostring(message)
-    end
-    local exception = {className = className, message = message, cause = cause}
-    function exception:getMessage() return self.message end
-    function exception:getCause() return self.cause end
-    function exception:printStackTrace() print(debug.traceback(tostring(self))) end
-    return setmetatable(exception, {__tostring = function(self) if self.message ~= nil then return tostring(self.message) end return self.className end})
-end
+(define InventorySearch%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "views.generic.inventory.InventorySearch")
+    (field [f_logUtil JR.null])
+    (field [f_commonStrings JR.null])
+    (field [f_basicItemData JR.null])
+    (field [f_searchRequest JR.null])
+    (define/public (jm_searchSingleStaticPage_0)
+    (let ([_storeFront JR.null][_searchParams JR.null][_columnValueHashMap JR.null][_file JR.null][_stringBuffer JR.null][_filePath JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_PRODUCTSEARCHLOGGING (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_FAILURE (JR.get-field f_commonStrings this)) this "searchSingleStaticPage" _e)))
+            (raise (JR.newException "Exception" "Failed retrieve Single Product Page Static"))))])
+            (set! _storeFront (JR.send (JR.get-field f_searchRequest this) jm_getStoreFront_0))
+            (set! _searchParams (JR.send (JR.get-field f_searchRequest this) jm_getParams_0))
+            (set! _columnValueHashMap (JR.send _searchParams jm_get_0))
+            (set! _file (JR.send (StaticPagesEntity.jnew_0) jm_getFile_2 (JR.send _storeFront jm_getName_0) (JR.send (Replace.jnew_2 "-" (JR.get-field f_SPACE (CommonSeps.jm_getInstance_0))) jm_all_1 (JR.send _columnValueHashMap jm_get_1 (JR.get-field f_KEYWORDS (JR.get-field f_basicItemData this))))))
+            (if (JR.send (StringValidationUtil.jm_getInstance_0) jm_isEmpty_1 _file)
+                (begin
+                (jreturn JR.null))
+                (begin
+                (set! _stringBuffer (StringMaker.jnew_0))
+                (JR.send _stringBuffer jm_append_1 (JR.send _storeFront jm_getCurrentHostName_0))
+                (JR.send _stringBuffer jm_append_1 (JR.send _storeFront jm_getCurrentHostNamePath_0))
+                (JR.send _stringBuffer jm_append_1 (JR.send _storeFront jm_getStaticPath_0))
+                (JR.send _stringBuffer jm_append_1 _file)
+                (JR.send _stringBuffer jm_append_1 (JR.send (JR.send (JR.get-field f_searchRequest this) jm_getParams_0) jm_getEndPage_0))
+                (JR.send _stringBuffer jm_append_1 (JR.get-field f_EXTENSION_SEP (AbPathData.jm_getInstance_0)))
+                (JR.send _stringBuffer jm_append_1 (JR.get-field f_DEFAULT (InputOutputTypeData.jm_getInstance_0)))
+                (set! _filePath (JR.send (Replace.jnew_2 (JR.get-field f_SPACE (CommonSeps.jm_getInstance_0)) "%20") jm_all_1 (JR.send _stringBuffer jm_toString_0)))
+                (jreturn _filePath)))))))
+    (define/public (jm_searchSingleDynamicPage_0)
+    (let ([_str JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_PRODUCTSEARCHLOGGINGERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_FAILURE (JR.get-field f_commonStrings this)) this "searchSingleDynamicPage" _e)))
+            (raise (JR.newException "Exception" "Failed retrieve Single Product Page Dynamically"))))])
+            (set! _str (JR.send this jm_search_0))
+            (jreturn (vector-ref _str (JR.valueCall (JR.send (JR.send (JR.get-field f_searchRequest this) jm_getParams_0) jm_getStartPageInt_0) 'jm_intValue_0)))))))
+    (define/public (jm_search_0)
+    (let ([_abeClientInformation JR.null][_inventorySearchUtil JR.null][_vector JR.null])
+      (let/ec jreturn
+        (set! _abeClientInformation (ServiceClientInformationInterfaceFactory.jm_getInstance_0))
+        (set! _inventorySearchUtil (InventorySearchUtil.jm_getInstance_0))
+        (set! _vector (JR.send _inventorySearchUtil jm_getBasicItemIdColumn_1 (JR.get-field f_searchRequest this)))
+        (jreturn (JR.send _inventorySearchUtil jm_search_3 _abeClientInformation (JR.get-field f_searchRequest this) _vector)))))
+    (define/public (jm_getProduct_1 _product)
+    (let ([_abeClientInformation JR.null])
+      (let/ec jreturn
+        (set! _abeClientInformation (ServiceClientInformationInterfaceFactory.jm_getInstance_0))
+        (jreturn (JR.send (InventorySearchProductUtil.jm_getInstance_0) jm_getProduct_3 _abeClientInformation (JR.get-field f_searchRequest this) _product)))))))
+(define (InventorySearch.jclassValue) InventorySearch%)
+(JR.registerType "InventorySearch" InventorySearch%)
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
-
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local InventorySearch = {}
-InventorySearch.__index = InventorySearch
-InventorySearch.className = "InventorySearch"
-
-function InventorySearch:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.commonStrings = CommonStrings.getInstance()
-    self.basicItemData = BasicItemData.getInstance()
-    self.searchRequest = nil
-end
-
-
-function InventorySearch.new(searchRequest)
-    local self = setmetatable({}, InventorySearch)
-    self:_init_fields()
-        -- super(...) made self above
-        self.searchRequest = searchRequest
-    return self
-end
-
-
--- throws Exception
-function InventorySearch:searchSingleStaticPage()
-        local try_ok, try_error = pcall(function()
-            local storeFront = self.searchRequest:getStoreFront()
-            local searchParams = self.searchRequest:getParams()
-            local columnValueHashMap = searchParams:get()
-            local file = StaticPagesEntity.new():getFile(storeFront:getName(), Replace.new("-", CommonSeps.getInstance().SPACE):all(columnValueHashMap:get(self.basicItemData.KEYWORDS)))
-            if StringValidationUtil.getInstance():isEmpty(file) then
-                return nil
-            else
-                local stringBuffer = StringMaker.new()
-                stringBuffer:append(storeFront:getCurrentHostName())
-                stringBuffer:append(storeFront:getCurrentHostNamePath())
-                stringBuffer:append(storeFront:getStaticPath())
-                stringBuffer:append(file)
-                stringBuffer:append(self.searchRequest:getParams():getEndPage())
-                stringBuffer:append(AbPathData.getInstance().EXTENSION_SEP)
-                stringBuffer:append(InputOutputTypeData.getInstance().DEFAULT)
-                local filePath = Replace.new(CommonSeps.getInstance().SPACE, "%20"):all(tostring(stringBuffer))
-                return filePath
-            end
-        end)
-        if not try_ok then
-            local e = try_error
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().PRODUCTSEARCHLOGGING) then
-                self.logUtil:put(self.commonStrings.FAILURE, self, "searchSingleStaticPage", e)
-            end
-            error(java_exception("Exception", "Failed retrieve Single Product Page Static"), 0)
-        end
-end
-
-
--- throws Exception
-function InventorySearch:searchSingleDynamicPage()
-        local try_ok, try_error = pcall(function()
-            local str = self:search()
-            return str[math.tointeger(self.searchRequest:getParams():getStartPageInt() // 1) + 1]
-        end)
-        if not try_ok then
-            local e = try_error
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().PRODUCTSEARCHLOGGINGERROR) then
-                self.logUtil:put(self.commonStrings.FAILURE, self, "searchSingleDynamicPage", e)
-            end
-            error(java_exception("Exception", "Failed retrieve Single Product Page Dynamically"), 0)
-        end
-end
+(define (InventorySearch.jinit_1 this _searchRequest)
+  (void)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    (set-field! f_basicItemData this (BasicItemData.jm_getInstance_0))
+    
+    (let ()
+      (let/ec jreturn
+        (void)
+        (JR.set-field! f_searchRequest this _searchRequest))))
+(define (InventorySearch.jnew_1 _searchRequest)
+  (define this (new InventorySearch% [jclass "InventorySearch"]))
+  (InventorySearch.jinit_1 this _searchRequest)
+  this)
 
 
--- throws Exception
-function InventorySearch:search()
-        local abeClientInformation = ServiceClientInformationInterfaceFactory.getInstance()
-        local inventorySearchUtil = InventorySearchUtil.getInstance()
-        local vector = inventorySearchUtil:getBasicItemIdColumn(self.searchRequest)
-        return inventorySearchUtil:search(abeClientInformation, self.searchRequest, vector)
-end
-
-
--- throws Exception
-function InventorySearch:getProduct(product)
-        local abeClientInformation = ServiceClientInformationInterfaceFactory.getInstance()
-        return InventorySearchProductUtil.getInstance():getProduct(abeClientInformation, self.searchRequest, product)
-end
-
-return InventorySearch
 

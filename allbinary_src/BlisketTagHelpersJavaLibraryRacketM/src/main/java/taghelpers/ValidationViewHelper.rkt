@@ -1,117 +1,97 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package taghelpers
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package taghelpers
 
--- local HashMap = require("java.util.HashMap")
--- local PageContext = require("javax.servlet.jsp.PageContext")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local ValidationComponentInterface = require("org.allbinary.logic.control.validate.ValidationComponentInterface")
-local Document = require("org.w3c.dom.Document")
-local Node = require("org.w3c.dom.Node")
-local ViewHelper = require("taghelpers.ViewHelper")
+(require racket/class racket/lazy-require
+  "../allbinary_java.rkt"
+  "../java/util/HashMap.rkt"
+  "../org/allbinary/logic/control/validate/ValidationComponentInterface.rkt"
+  "../java/lang/Boolean.rkt"
+  "./ViewHelper.rkt")
+(lazy-require ["../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.rkt" (LogConfigTypeFactory.jm_getInstance_0)])
+(lazy-require ["../org/allbinary/logic/communication/log/config/type/LogConfigTypes.rkt" (LogConfigTypes.jstatic_LOGGING)])
+(provide (all-defined-out))
+(provide (all-from-out "./ViewHelper.rkt"))
+(provide (all-from-out "../org/allbinary/logic/control/validate/ValidationComponentInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define ValidationViewHelper%
+  (class ViewHelper%
+    (super-new)
+    (define/override (jm_getClass_0) "taghelpers.ValidationViewHelper")
+    (field [f_viewInterface JR.null])
+    (define/public (jm_isValid_0)
+    (let ()
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLTAGSERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this (JR.get-field f_IS_VALID (JR.get-field f_commonStrings this)) _e)))
+            (jreturn #f)))])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_TAGHELPER (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_putF_3 "Started" this (JR.get-field f_IS_VALID (JR.get-field f_commonStrings this)))))
+            (jreturn (JR.send (JR.get-field f_viewInterface this) jm_isValid_0))))))
+    (define/public (jm_validationInfo_0)
+    (let ()
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLTAGSERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this "validationInfo()" _e)))
+            (jreturn "Unknown Validation Error")))])
+            (jreturn (JR.send (JR.get-field f_viewInterface this) jm_validationInfo_0))))))
+    (define/public (jm_toValidationInfoDoc_0)
+    (let ()
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLTAGSERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this "toValidationInfoDoc()" _e)))
+            (jreturn JR.null)))])
+            (jreturn (JR.send (JR.get-field f_viewInterface this) jm_toValidationInfoDoc_0))))))
+    (define/public (jm_toValidationInfoNode_1 _document)
+    (let ()
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLTAGSERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this "toValidationInfoNode()" _e)))
+            (jreturn JR.null)))])
+            (jreturn (JR.send (JR.get-field f_viewInterface this) jm_toValidationInfoNode_1 _document))))))))
+(define (ValidationViewHelper.jclassValue) ValidationViewHelper%)
+(JR.registerType "ValidationViewHelper" ValidationViewHelper%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! ValidationViewHelper% ViewHelper% #f)
 
-local ValidationViewHelper = {}
-ValidationViewHelper.__index = ValidationViewHelper
-ValidationViewHelper.className = "ValidationViewHelper"
-setmetatable(ValidationViewHelper, {__index = ViewHelper})
-
-function ValidationViewHelper:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.viewInterface = nil
-end
-
-
-function ValidationViewHelper.new(hashMap, pageContext)
-    local self = setmetatable(ViewHelper.new(hashMap, pageContext), ValidationViewHelper)
-    self:_init_fields()
-        -- super(...) made self above
-        self.viewInterface = self:getViewObject()
-        if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().TAGHELPER) then
-            self.logUtil:putF(self.commonStrings.START, self, self.commonStrings.CONSTRUCTOR)
-        end
-    return self
-end
-
-
-function ValidationViewHelper:isValid()
-        local try_ok, try_error = pcall(function()
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().TAGHELPER) then
-                self.logUtil:putF("Started", self, self.commonStrings.IS_VALID)
-            end
-            return self.viewInterface:isValid()
-        end)
-        if not try_ok then
-            local e = try_error
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLTAGSERROR) then
-                self.logUtil:put(self.commonStrings.EXCEPTION, self, self.commonStrings.IS_VALID, e)
-            end
-            return false
-        end
-end
-
-
-function ValidationViewHelper:validationInfo()
-        local try_ok, try_error = pcall(function()
-            return self.viewInterface:validationInfo()
-        end)
-        if not try_ok then
-            local e = try_error
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLTAGSERROR) then
-                self.logUtil:put(self.commonStrings.EXCEPTION, self, "validationInfo()", e)
-            end
-            return "Unknown Validation Error"
-        end
-end
-
-
-function ValidationViewHelper:toValidationInfoDoc()
-        local try_ok, try_error = pcall(function()
-            return self.viewInterface:toValidationInfoDoc()
-        end)
-        if not try_ok then
-            local e = try_error
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLTAGSERROR) then
-                self.logUtil:put(self.commonStrings.EXCEPTION, self, "toValidationInfoDoc()", e)
-            end
-            return nil
-        end
-end
+(define (ValidationViewHelper.jinit_2 this _hashMap _pageContext)
+  (ViewHelper.jinit_2 this _hashMap _pageContext)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    
+    (let ()
+      (let/ec jreturn
+        (void)
+        (JR.set-field! f_viewInterface this (JR.send this jm_getViewObject_0))
+        (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_TAGHELPER (LogConfigTypeFactory.jm_getInstance_0)))
+            (begin
+            (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.get-field f_START (JR.get-field f_commonStrings this)) this (JR.get-field f_CONSTRUCTOR (JR.get-field f_commonStrings this))))))))
+(define (ValidationViewHelper.jnew_2 _hashMap _pageContext)
+  (JR.clinitChain ViewHelper%)
+  (define this (new ValidationViewHelper% [jclass "ValidationViewHelper"]))
+  (ValidationViewHelper.jinit_2 this _hashMap _pageContext)
+  this)
 
 
-function ValidationViewHelper:toValidationInfoNode(document)
-        local try_ok, try_error = pcall(function()
-            return self.viewInterface:toValidationInfoNode(document)
-        end)
-        if not try_ok then
-            local e = try_error
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLTAGSERROR) then
-                self.logUtil:put(self.commonStrings.EXCEPTION, self, "toValidationInfoNode()", e)
-            end
-            return nil
-        end
-end
-
-return ValidationViewHelper
 

@@ -1,98 +1,89 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.business.user.commerce.shipping.modules
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.business.user.commerce.shipping.modules
 
-local ShippingMethodData = require("org.allbinary.business.user.commerce.shipping.ShippingMethodData")
-local DomNodeInterface = require("org.allbinary.data.tree.dom.DomNodeInterface")
-local ModDomHelper = require("org.allbinary.data.tree.dom.ModDomHelper")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local Node = require("org.w3c.dom.Node")
-local NoShippingModule = require("org.allbinary.business.user.commerce.shipping.modules.NoShippingModule")
+(require racket/class racket/lazy-require
+  "../../../../../../../allbinary_java.rkt"
+  "../../../../../../../org/allbinary/data/tree/dom/DomNodeInterface.rkt"
+  "../../../../../../../java/lang/Boolean.rkt"
+  "./NoShippingModule.rkt")
+(lazy-require ["../../../../../../../org/allbinary/business/user/commerce/shipping/ShippingMethodData.rkt" (ShippingMethodData.jstatic_NAME ShippingMethodData.jstatic_DESCRIPTION)])
+(lazy-require ["../../../../../../../org/allbinary/data/tree/dom/ModDomHelper.rkt" (ModDomHelper.jm_createNameValueNodes_3)])
+(lazy-require ["../../../../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.rkt" (LogConfigTypeFactory.jm_getInstance_0)])
+(lazy-require ["../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.rkt" (LogConfigTypes.jstatic_LOGGING)])
+(provide (all-defined-out))
+(provide (all-from-out "./NoShippingModule.rkt"))
+(provide (all-from-out "../../../../../../../org/allbinary/data/tree/dom/DomNodeInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define NoShippingModuleView%
+  (class NoShippingModule%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.business.user.commerce.shipping.modules.NoShippingModuleView")
+    (field [f_logUtil JR.null])
+    (define/public (jm_isValid_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn JR.null))))
+    (define/public (jm_toValidationInfoDoc_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn JR.null))))
+    (define/public (jm_toValidationInfoNode_1 _document)
+    (let ()
+      (let/ec jreturn
+        (jreturn JR.null))))
+    (define/public (jm_toXmlDoc_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn JR.null))))
+    (define/public (jm_toXmlNode_1 _document)
+    (let ([_shippingMethodNode JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLLOGGING (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this "toXmlNode" _e)))
+            (jreturn JR.null)))])
+            (set! _shippingMethodNode (JR.send _document jm_createElement_1 (ShippingMethodData.jstatic_NAME)))
+            (JR.send _shippingMethodNode jm_appendChild_1 (ModDomHelper.jm_createNameValueNodes_3 _document (ShippingMethodData.jstatic_NAME) (JR.send this jm_getName_0)))
+            (JR.send _shippingMethodNode jm_appendChild_1 (ModDomHelper.jm_createNameValueNodes_3 _document (ShippingMethodData.jstatic_DESCRIPTION) (JR.send this jm_getDescription_0)))
+            (jreturn _shippingMethodNode)))))
+    (define/public (jm_validationInfo_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn JR.null))))
+    (define/public (jm_view_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn JR.null))))))
+(define (NoShippingModuleView.jclassValue) NoShippingModuleView%)
+(JR.registerType "NoShippingModuleView" NoShippingModuleView%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! NoShippingModuleView% NoShippingModule% #f)
 
-local NoShippingModuleView = {}
-NoShippingModuleView.__index = NoShippingModuleView
-NoShippingModuleView.className = "NoShippingModuleView"
-setmetatable(NoShippingModuleView, {__index = NoShippingModule})
-
-function NoShippingModuleView:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-end
-
-
-function NoShippingModuleView.new()
-    local self = setmetatable(NoShippingModule.new(), NoShippingModuleView)
-    self:_init_fields()
-    return self
-end
-
-
-function NoShippingModuleView:isValid()
-        return nil
-end
-
-
-function NoShippingModuleView:toValidationInfoDoc()
-        return nil
-end
-
-
-function NoShippingModuleView:toValidationInfoNode(document)
-        return nil
-end
-
-
-function NoShippingModuleView:toXmlDoc()
-        return nil
-end
-
-
-function NoShippingModuleView:toXmlNode(document)
-        local try_ok, try_error = pcall(function()
-            local shippingMethodNode = document:createElement(ShippingMethodData.NAME)
-            shippingMethodNode:appendChild(ModDomHelper.createNameValueNodes(document, ShippingMethodData.NAME, self:getName()))
-            shippingMethodNode:appendChild(ModDomHelper.createNameValueNodes(document, ShippingMethodData.DESCRIPTION, self:getDescription()))
-            return shippingMethodNode
-        end)
-        if not try_ok then
-            local e = try_error
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLLOGGING) then
-                self.logUtil:put(self.commonStrings.EXCEPTION, self, "toXmlNode", e)
-            end
-            return nil
-        end
-end
-
-
-function NoShippingModuleView:validationInfo()
-        return nil
-end
+(define (NoShippingModuleView.jinit_0 this)
+  (NoShippingModule.jinit_0 this)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (let ()
+      (let/ec jreturn (void))))
+(define (NoShippingModuleView.jnew_0)
+  (JR.clinitChain NoShippingModule%)
+  (define this (new NoShippingModuleView% [jclass "NoShippingModuleView"]))
+  (NoShippingModuleView.jinit_0 this)
+  this)
 
 
-function NoShippingModuleView:view()
-        return nil
-end
-
-return NoShippingModuleView
 

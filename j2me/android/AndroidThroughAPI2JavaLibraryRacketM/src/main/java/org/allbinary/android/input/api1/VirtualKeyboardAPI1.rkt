@@ -1,58 +1,69 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.android.input.api1
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.android.input.api1
 
-local VirtualKeyboard = require("org.allbinary.android.input.VirtualKeyboard")
-local VirtualKeyboardEventListenerInterface = require("org.allbinary.input.event.VirtualKeyboardEventListenerInterface")
-local Activity = require("android.app.Activity")
-local VirtualKeyboardEvent = require("org.allbinary.input.event.VirtualKeyboardEvent")
-local AllBinaryEventObject = require("org.allbinary.logic.util.event.AllBinaryEventObject")
+(require racket/class racket/lazy-require
+  "../../../../../allbinary_java.rkt"
+  "../../../../../org/allbinary/android/input/VirtualKeyboard.rkt"
+  "../../../../../org/allbinary/input/event/VirtualKeyboardEventListenerInterface.rkt")
+(provide (all-defined-out))
+(provide (all-from-out "../../../../../org/allbinary/android/input/VirtualKeyboard.rkt"))
+(provide (all-from-out "../../../../../org/allbinary/input/event/VirtualKeyboardEventListenerInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define VirtualKeyboardAPI1%
+  (class VirtualKeyboard%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.android.input.api1.VirtualKeyboardAPI1")
+    (define/override (jm_onVirtualKeyboardEvent_1 _virtualKeyboardEvent)
+    (let ()
+      (let/ec jreturn
+        (super jm_onVirtualKeyboardEvent_1 _virtualKeyboardEvent))))
+    (define/override (jm_onEvent_1 _eventObject)
+    (let ()
+      (let/ec jreturn
+        (super jm_onEvent_1 _eventObject))))))
+(define (VirtualKeyboardAPI1.jclassValue) VirtualKeyboardAPI1%)
+(JR.registerType "VirtualKeyboardAPI1" VirtualKeyboardAPI1%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! VirtualKeyboardAPI1% VirtualKeyboard% #f)
 
-local VirtualKeyboardAPI1 = {}
-VirtualKeyboardAPI1.__index = VirtualKeyboardAPI1
-VirtualKeyboardAPI1.className = "VirtualKeyboardAPI1"
-setmetatable(VirtualKeyboardAPI1, {__index = VirtualKeyboard})
+(define VirtualKeyboardAPI1.jcell_MIN_API 'jnone)
+(define (VirtualKeyboardAPI1.jstatic_MIN_API)
+  (JR.clinitChain VirtualKeyboard%)
+  (when (eq? VirtualKeyboardAPI1.jcell_MIN_API 'jnone) (set! VirtualKeyboardAPI1.jcell_MIN_API 1))
+  VirtualKeyboardAPI1.jcell_MIN_API)
+(define (VirtualKeyboardAPI1.jsetstatic_MIN_API value)
+  (JR.clinitChain VirtualKeyboard%) (set! VirtualKeyboardAPI1.jcell_MIN_API value))
+
+(define VirtualKeyboardAPI1.jcell_MAX_API 'jnone)
+(define (VirtualKeyboardAPI1.jstatic_MAX_API)
+  (JR.clinitChain VirtualKeyboard%)
+  (when (eq? VirtualKeyboardAPI1.jcell_MAX_API 'jnone) (set! VirtualKeyboardAPI1.jcell_MAX_API 2))
+  VirtualKeyboardAPI1.jcell_MAX_API)
+(define (VirtualKeyboardAPI1.jsetstatic_MAX_API value)
+  (JR.clinitChain VirtualKeyboard%) (set! VirtualKeyboardAPI1.jcell_MAX_API value))
+
+(define (VirtualKeyboardAPI1.jinit_1 this _activity)
+  (VirtualKeyboard.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
+(define (VirtualKeyboardAPI1.jnew_1 _activity)
+  (JR.clinitChain VirtualKeyboard%)
+  (define this (new VirtualKeyboardAPI1% [jclass "VirtualKeyboardAPI1"]))
+  (VirtualKeyboardAPI1.jinit_1 this _activity)
+  this)
 
 
-function VirtualKeyboardAPI1.new(activity)
-    local self = setmetatable(VirtualKeyboard.new(), VirtualKeyboardAPI1)
-    return self
-end
-
-
-function VirtualKeyboardAPI1:onVirtualKeyboardEvent(virtualKeyboardEvent)
-        VirtualKeyboard.onVirtualKeyboardEvent(self, virtualKeyboardEvent)
-end
-
-
-function VirtualKeyboardAPI1:onEvent(eventObject)
-        VirtualKeyboard.onEvent(self, eventObject)
-end
-
-VirtualKeyboardAPI1.MIN_API = 1
-VirtualKeyboardAPI1.MAX_API = 2
-
-return VirtualKeyboardAPI1
 

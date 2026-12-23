@@ -1,87 +1,69 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.logic.visual.transform.info
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.visual.transform.info
 
--- local HashMap = require("java.util.HashMap")
--- local PageContext = require("javax.servlet.jsp.PageContext")
-local StoreFrontFactory = require("org.allbinary.business.context.modules.storefront.StoreFrontFactory")
-local StoreFrontInterface = require("org.allbinary.business.context.modules.storefront.StoreFrontInterface")
-local WeblisketSession = require("org.allbinary.logic.communication.http.request.session.WeblisketSession")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local StringValidationUtil = require("org.allbinary.logic.string.StringValidationUtil")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
+(require racket/class racket/lazy-require
+  "../../../../../../allbinary_java.rkt"
+  "../../../../../../java/util/HashMap.rkt")
+(lazy-require ["../../../../../../org/allbinary/business/context/modules/storefront/StoreFrontFactory.rkt" (StoreFrontFactory.jm_getInstance_1)])
+(lazy-require ["../../../../../../org/allbinary/logic/communication/http/request/session/WeblisketSession.rkt" (WeblisketSession.jnew_2)])
+(lazy-require ["../../../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/logic/string/StringValidationUtil.rkt" (StringValidationUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.rkt" (LogConfigTypeFactory.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.rkt" (LogConfigTypes.jstatic_LOGGING)])
+(lazy-require ["./TransformInfoHttpContext.rkt" (TransformInfoHttpContext.jnew_2)])
+(lazy-require ["./TransformInfoHttpStore.rkt" (TransformInfoHttpStore.jnew_3)])
+(provide (all-defined-out))
 
--- Java library Throwable. tostring gives the message like Java getMessage.
-local function java_exception(className, message, cause)
-    if cause == nil and type(message) == "table" then
-        cause = message
-        message = tostring(message)
-    end
-    local exception = {className = className, message = message, cause = cause}
-    function exception:getMessage() return self.message end
-    function exception:getCause() return self.cause end
-    function exception:printStackTrace() print(debug.traceback(tostring(self))) end
-    return setmetatable(exception, {__tostring = function(self) if self.message ~= nil then return tostring(self.message) end return self.className end})
-end
+(define TransformInfoHttpFactory%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.visual.transform.info.TransformInfoHttpFactory")))
+(define (TransformInfoHttpFactory.jclassValue) TransformInfoHttpFactory%)
+(JR.registerType "TransformInfoHttpFactory" TransformInfoHttpFactory%)
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define (TransformInfoHttpFactory.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
+(define (TransformInfoHttpFactory.jnew_0)
+  (define this (new TransformInfoHttpFactory% [jclass "TransformInfoHttpFactory"]))
+  (TransformInfoHttpFactory.jinit_0 this)
+  this)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define (TransformInfoHttpFactory.jm_getInstance_2 _propertiesHashMap _pageContext)
+    (let ([_logUtil JR.null][_weblisketSession JR.null][_storeFrontInterface JR.null][_commonStrings JR.null])
+      (let/ec jreturn
+        (set! _logUtil (LogUtil.jm_getInstance_0))
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_TAGHELPERFACTORYERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (set! _commonStrings (CommonStrings.jm_getInstance_0))
+                (JR.send _logUtil jm_put_4 (JR.get-field f_EXCEPTION _commonStrings) "TransformInfoFactory" (JR.get-field f_GET_INSTANCE _commonStrings) _e)))
+            (raise _e)))])
+            (set! _weblisketSession (WeblisketSession.jnew_2 _propertiesHashMap _pageContext))
+            (if (not (JR.send (StringValidationUtil.jm_getInstance_0) jm_isEmpty_1 (JR.send _weblisketSession jm_getStoreName_0)))
+                (begin
+                (set! _storeFrontInterface (StoreFrontFactory.jm_getInstance_1 (JR.send _weblisketSession jm_getStoreName_0)))
+                (if (not (JR.null? _storeFrontInterface))
+                    (begin
+                    (jreturn (TransformInfoHttpStore.jnew_3 _storeFrontInterface _propertiesHashMap _pageContext)))
+                    (begin
+                    (raise (JR.newException "Exception" (JR.concat "No StoreFront with: " (JR.send _weblisketSession jm_getStoreName_0)))))))
+                (begin
+                (jreturn (TransformInfoHttpContext.jnew_2 _propertiesHashMap _pageContext))))))))
 
-local TransformInfoHttpFactory = {}
-TransformInfoHttpFactory.__index = TransformInfoHttpFactory
-TransformInfoHttpFactory.className = "TransformInfoHttpFactory"
 
-
-function TransformInfoHttpFactory.new()
-    local self = setmetatable({}, TransformInfoHttpFactory)
-    return self
-end
-
-
--- throws Exception
-function TransformInfoHttpFactory.getInstance(propertiesHashMap, pageContext)
-        local logUtil = LogUtil.getInstance()
-        local try_ok, try_error = pcall(function()
-            local weblisketSession = WeblisketSession.new(propertiesHashMap, pageContext)
-            if not StringValidationUtil.getInstance():isEmpty(weblisketSession:getStoreName()) then
-                local storeFrontInterface = StoreFrontFactory.getInstance(weblisketSession:getStoreName())
-                if storeFrontInterface ~= nil then
-                    return TransformInfoHttpStore.new(storeFrontInterface, propertiesHashMap, pageContext)
-                else
-                    error(java_exception("Exception", "No StoreFront with: " .. tostring(weblisketSession:getStoreName())), 0)
-                end
-            else
-                return TransformInfoHttpContext.new(propertiesHashMap, pageContext)
-            end
-        end)
-        if not try_ok then
-            local e = try_error
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().TAGHELPERFACTORYERROR) then
-                local commonStrings = CommonStrings.getInstance()
-                logUtil:put(commonStrings.EXCEPTION, "TransformInfoFactory", commonStrings.GET_INSTANCE, e)
-            end
-            error(e, 0)
-        end
-end
-
-return TransformInfoHttpFactory
 

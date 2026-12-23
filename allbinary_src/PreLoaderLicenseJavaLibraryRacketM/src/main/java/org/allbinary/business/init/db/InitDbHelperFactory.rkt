@@ -1,71 +1,60 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.business.init.db
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.business.init.db
 
-local AbeFactory = require("org.allbinary.logic.system.loader.AbeFactory")
-local AbeClientInformationInterface = require("org.allbinary.logic.system.security.licensing.AbeClientInformationInterface")
-local LicensingException = require("org.allbinary.logic.system.security.licensing.LicensingException")
+(require racket/class racket/lazy-require
+  "../../../../../allbinary_java.rkt")
+(lazy-require ["../../../../../org/allbinary/logic/system/loader/AbeFactory.rkt" (AbeFactory.jm_getInstance_0)])
+(provide (all-defined-out))
 
-local function java_new_array(default, size, ...)
-    local array = {n = size}
-    for index = 1, size do
-        if select("#", ...) > 0 then array[index] = java_new_array(default, ...) else array[index] = default end
-    end
-    return array
-end
+(define InitDbHelperFactory%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.business.init.db.InitDbHelperFactory")))
+(define (InitDbHelperFactory.jclassValue) InitDbHelperFactory%)
+(JR.registerType "InitDbHelperFactory" InitDbHelperFactory%)
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define InitDbHelperFactory.jcell_CLASSNAME 'jnone)
+(define (InitDbHelperFactory.jstatic_CLASSNAME)
+  (when (eq? InitDbHelperFactory.jcell_CLASSNAME 'jnone) (set! InitDbHelperFactory.jcell_CLASSNAME "org.allbinary.business.installer.InitDbCrypted"))
+  InitDbHelperFactory.jcell_CLASSNAME)
+(define (InitDbHelperFactory.jsetstatic_CLASSNAME value) (set! InitDbHelperFactory.jcell_CLASSNAME value))
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define (InitDbHelperFactory.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
+(define (InitDbHelperFactory.jnew_0)
+  (define this (new InitDbHelperFactory% [jclass "InitDbHelperFactory"]))
+  (InitDbHelperFactory.jinit_0 this)
+  this)
 
-local InitDbHelperFactory = {}
-InitDbHelperFactory.__index = InitDbHelperFactory
-InitDbHelperFactory.className = "InitDbHelperFactory"
+(define (InitDbHelperFactory.jm_getInstance_2 _abeClientInformation _databaseConnectionInfoInterface)
+    (let ([_params JR.null][_classes JR.null][_anyType JR.null])
+      (let/ec jreturn
+        (set! _params (JR.newArray JR.null 1))
+        (set! _classes (JR.newArray JR.null 1))
+        (vector-set! _classes 0 "DatabaseConnectionInfoInterface")
+        (vector-set! _params 0 _databaseConnectionInfoInterface)
+        (set! _anyType (JR.send (AbeFactory.jm_getInstance_0) jm_getInstance_4 _abeClientInformation (InitDbHelperFactory.jstatic_CLASSNAME) _classes _params))
+        (jreturn _anyType))))
 
-
-function InitDbHelperFactory.new()
-    local self = setmetatable({}, InitDbHelperFactory)
-    return self
-end
-
-
--- throws LicensingException
-function InitDbHelperFactory.getInstance(abeClientInformation, databaseConnectionInfoInterface)
-        local params = java_new_array(nil, 1)
-        local classes = java_new_array(nil, 1)
-        classes[1] = DatabaseConnectionInfoInterface
-        params[1] = databaseConnectionInfoInterface
-        local anyType = AbeFactory.getInstance():getInstance(abeClientInformation, InitDbHelperFactory.CLASSNAME, classes, params)
-        return anyType
-end
+(define (InitDbHelperFactory.jm_getInstance_1 _abeClientInformation)
+    (let ([_anyType JR.null])
+      (let/ec jreturn
+        (set! _anyType (JR.send (AbeFactory.jm_getInstance_0) jm_getInstance_4 _abeClientInformation (InitDbHelperFactory.jstatic_CLASSNAME) JR.null JR.null))
+        (jreturn _anyType))))
 
 
--- throws LicensingException
--- Java overloaded method: Lua keeps the last definition
-function InitDbHelperFactory.getInstance(abeClientInformation)
-        local anyType = AbeFactory.getInstance():getInstance(abeClientInformation, InitDbHelperFactory.CLASSNAME, nil, nil)
-        return anyType
-end
-
-InitDbHelperFactory.CLASSNAME = "org.allbinary.business.installer.InitDbCrypted"
-
-return InitDbHelperFactory
 

@@ -1,105 +1,103 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.logic.visual.dhtml.html
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.visual.dhtml.html
 
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
-local StdUtil = require("org.allbinary.logic.StdUtil")
-local StringUtil = require("org.allbinary.logic.string.StringUtil")
-local HtmlInput = require("org.allbinary.logic.visual.dhtml.html.input.HtmlInput")
-local HtmlTable = require("org.allbinary.logic.visual.dhtml.html.table.HtmlTable")
+(require racket/class racket/lazy-require
+  "../../../../../../allbinary_java.rkt")
+(lazy-require ["../../../../../../org/allbinary/util/BasicArrayListD.rkt" (BasicArrayListD.jnew_0)])
+(lazy-require ["../../../../../../org/allbinary/logic/string/StringUtil.rkt" (StringUtil.jm_getInstance_0)])
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define HtmlForm%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.visual.dhtml.html.HtmlForm")
+    (field [f_FORMBEGIN JR.null])
+    (field [f_END JR.null])
+    (field [f_FORMEND JR.null])
+    (field [f_ACTION JR.null])
+    (field [f_GET JR.null])
+    (field [f_POST JR.null])
+    (field [f_METHODS JR.null])
+    (field [f_METHOD JR.null])
+    (field [f_method JR.null])
+    (field [f_action JR.null])
+    (field [f_inputs JR.null])
+    (define/public (jm_setPost_0)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_method this (JR.get-field f_POST this)))))
+    (define/public (jm_setGet_0)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_method this (JR.get-field f_GET this)))))
+    (define/public (jm_addInput_1 _htmlInput)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_inputs this) jm_add_1 _htmlInput))))
+    (define/public (jm_addTable_1 _htmlTable)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_inputs this) jm_add_1 _htmlTable))))
+    (define/override (jm_toString_0)
+    (let ([_stringUtil JR.null][_result JR.null][_inputArray JR.null][_inputSize JR.null][_i JR.null])
+      (let/ec jreturn
+        (set! _stringUtil (StringUtil.jm_getInstance_0))
+        (set! _result (JR.get-field f_EMPTY_STRING _stringUtil))
+        (set! _inputArray (JR.send (JR.get-field f_inputs this) jm_toArray_0))
+        (set! _inputSize (JR.length _inputArray))
+        (set! _result (JR.get-field f_FORMBEGIN this))
+        (set! _result (JR.concat _result (JR.str (JR.get-field f_METHOD this))))
+        (set! _result (JR.concat _result (JR.str (JR.get-field f_method this))))
+        (set! _result (JR.concat _result (JR.str "\" ")))
+        (set! _result (JR.concat _result (JR.str (JR.get-field f_ACTION this))))
+        (set! _result (JR.concat _result (JR.str (JR.get-field f_action this))))
+        (set! _result (JR.concat _result (JR.str "\" ")))
+        (set! _result (JR.concat _result (JR.str (JR.get-field f_END this))))
+        (begin
+            (set! _i 0)
+            (let/ec jbreak (let jloop () (when (< _i _inputSize)
+                (let/ec jcontinue
+            (set! _result (JR.concat _result (JR.str (JR.toString (vector-ref _inputArray _i)))))
+            (set! _result (JR.concat _result (JR.str " "))))
+                (set! _i (JR.i32 (+ _i 1))) (jloop)))))
+        (set! _result (JR.concat _result (JR.str (JR.get-field f_FORMEND this))))
+        (jreturn _result))))))
+(define (HtmlForm.jclassValue) HtmlForm%)
+(JR.registerType "HtmlForm" HtmlForm%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local HtmlForm = {}
-HtmlForm.__index = HtmlForm
-HtmlForm.className = "HtmlForm"
-
-function HtmlForm:_init_fields()
-    self.FORMBEGIN = "<form "
-    self.END = ">"
-    self.FORMEND = "</form>"
-    self.ACTION = "ACTION=\""
-    self.GET = "GET\""
-    self.POST = "POST\""
-    self.METHODS = {self.GET, self.POST}
-    self.METHOD = "METHOD=\""
-    self.method = nil
-    self.action = nil
-    self.inputs = nil
-end
+(define (HtmlForm.jinit_1 this _action)
+    (set-field! f_FORMBEGIN this "<form ")
+    (set-field! f_END this ">")
+    (set-field! f_FORMEND this "</form>")
+    (set-field! f_ACTION this "ACTION=\"")
+    (set-field! f_GET this "GET\"")
+    (set-field! f_POST this "POST\"")
+    (set-field! f_METHODS this (vector (JR.get-field f_GET this) (JR.get-field f_POST this)))
+    (set-field! f_METHOD this "METHOD=\"")
+    
+    
+    
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_action this _action)
+        (JR.set-field! f_inputs this (BasicArrayListD.jnew_0)))))
+(define (HtmlForm.jnew_1 _action)
+  (define this (new HtmlForm% [jclass "HtmlForm"]))
+  (HtmlForm.jinit_1 this _action)
+  this)
 
 
-function HtmlForm.new(action)
-    local self = setmetatable({}, HtmlForm)
-    self:_init_fields()
-        self.action = action
-        self.inputs = BasicArrayListD.new()
-    return self
-end
-
-
-function HtmlForm:setPost()
-        self.method = self.POST
-end
-
-
-function HtmlForm:setGet()
-        self.method = self.GET
-end
-
-
-function HtmlForm:addInput(htmlInput)
-        self.inputs:add(htmlInput)
-end
-
-
-function HtmlForm:addTable(htmlTable)
-        self.inputs:add(htmlTable)
-end
-
-
-function HtmlForm:toString()
-        local stringUtil = StringUtil.getInstance()
-        local result = stringUtil.EMPTY_STRING
-        local inputArray = self.inputs:toArray()
-        local inputSize = (inputArray.n or #inputArray)
-        result = self.FORMBEGIN
-        result = result .. tostring(self.METHOD)
-        result = result .. tostring(self.method)
-        result = result .. tostring("\" ")
-        result = result .. tostring(self.ACTION)
-        result = result .. tostring(self.action)
-        result = result .. tostring("\" ")
-        result = result .. tostring(self.END)
-        for i = 0, inputSize - 1 do
-            result = result .. tostring(tostring(inputArray[i + 1]))
-            result = result .. tostring(" ")
-        end
-        result = result .. tostring(self.FORMEND)
-        return result
-end
-HtmlForm.__tostring = function(self) return self:toString() end
-
-return HtmlForm
 

@@ -42,7 +42,7 @@
     (let ([_commonStrings JR.null][_motionGestureConfiguration JR.null][_touchMotionGestureFactory JR.null][_list JR.null])
       (let/ec jreturn
         (set! _commonStrings (CommonStrings.jm_getInstance_0))
-        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION _commonStrings) this (JR.get-field f_INIT _commonStrings) _e)))])
             (PreLogUtil.jm_put_3 "Compound Motion Gestures" this (JR.get-field f_INIT _commonStrings))
             (set! _motionGestureConfiguration (MotionGestureConfigurationFactory.jm_getInstance_0))

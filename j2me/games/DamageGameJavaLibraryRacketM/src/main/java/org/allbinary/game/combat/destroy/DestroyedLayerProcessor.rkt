@@ -46,7 +46,8 @@
                 (set! _layerInterface _layerInterfaceCanBeNull)
                 (JR.send _allBinaryLayerManager jm_remove_1 _layerInterface)
                 (set! _destroyedEvent (JR.send _destroyEventCircularStaticPool jm_getInstanceForLayer_1 _layerInterface))
-                (JR.send _destroyedEventHandler jm_fireEvent_1 _destroyedEvent))
+                (JR.send _destroyedEventHandler jm_fireEvent_1 _destroyedEvent)
+                (JR.send _layerInterface jm_release_0))
                 (begin
                 (set! _commonStrings (CommonStrings.jm_getInstance_0)))))
                 (set! _index (JR.i32 (+ _index 1))) (jloop)))))

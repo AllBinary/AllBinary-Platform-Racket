@@ -33,7 +33,7 @@
       (let/ec jreturn
         (vector-set! (JR.get-field f_BASIC_COLOR_ARRAY this) (JR.get-field f_colorIndex this) _basicDefaultColor)
         (vector-set! (JR.get-field f_INDEX_TO_COLOR this) (JR.get-field f_colorIndex this) (JR.valueCall _basicDefaultColor 'jm_intValue_0))
-        (JR.set-field! f_colorIndex this (JR.i32 (+ (JR.get-field f_colorIndex this) 1))))))
+        (JR.update! (JR.get-field f_colorIndex this) jold (JR.i32 (+ jold 1))))))
     (define/public (jm_getAndOrCreate_1 _colorAsInt)
     (let ([_basicColor JR.null][_index JR.null][_ALPHA_MASK JR.null])
       (let/ec jreturn

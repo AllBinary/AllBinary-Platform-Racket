@@ -23,42 +23,44 @@
 (define BasicArrayListPool%
   (class AbstractArrayListPool%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.util.cache.BasicArrayListPool")
     (define/override (jm_clear_0)
     (let ()
       (let/ec jreturn
-        (JR.className (get-field f_buffers this)))))
+        (JR.send (JR.get-field f_buffers this) jm_clear_0))))
     (define/override (jm_remove_1 _key)
     (let ([_size JR.null])
       (let/ec jreturn
-        (set! _size (JR.className (get-field f_buffers this)))
+        (set! _size (JR.send (JR.get-field f_buffers this) jm_size_0))
         (if (> _size 0)
             (begin
-            (jreturn (JR.className (get-field f_buffers this))))
+            (jreturn (JR.send (JR.get-field f_buffers this) jm_removeAt_1 (JR.i32 (- _size 1)))))
             (begin
-            (jreturn (JR.className (get-field f_cacheableInterfaceFactoryInterface this))))))))
+            (jreturn (JR.send (JR.get-field f_cacheableInterfaceFactoryInterface this) jm_getInstance_1 _key)))))))
     (define/public (jm_addAll_1 _usedList)
     (let ([_anyType JR.null][_index JR.null])
       (let/ec jreturn
         (begin
-            (set! _index (send _usedList jm_size_0))
+            (set! _index (JR.send _usedList jm_size_0))
             (let/ec jbreak (let jloop () (when (>= (let ([jvalue (JR.i32 (- _index 1))]) (set! _index jvalue) jvalue) 0)
                 (let/ec jcontinue
-            (set! _anyType (vector-ref (get-field f_objectArray _usedList) _index))
-            (send this jm_add_1 _anyType)) (jloop)))))
-        (send _usedList jm_clear_0))))
+            (set! _anyType (vector-ref (JR.get-field f_objectArray _usedList) _index))
+            (JR.send this jm_add_1 _anyType)) (jloop)))))
+        (JR.send _usedList jm_clear_0))))
     (define/public (jm_releaseUsedBackToPool_1 _usedList)
     (let ([_list JR.null][_index JR.null])
       (let/ec jreturn
         (begin
-            (set! _index (send _usedList jm_size_0))
+            (set! _index (JR.send _usedList jm_size_0))
             (let/ec jbreak (let jloop () (when (>= (let ([jvalue (JR.i32 (- _index 1))]) (set! _index jvalue) jvalue) 0)
                 (let/ec jcontinue
-            (set! _list (vector-ref (get-field f_objectArray _usedList) _index))
-            (when (= (send _list jm_size_0) 0)
+            (set! _list (vector-ref (JR.get-field f_objectArray _usedList) _index))
+            (when (= (JR.send _list jm_size_0) 0)
                 (begin
-                (send _usedList jm_removeAt_1 _index)
-                (send this jm_add_1 _list)))) (jloop))))))))))
+                (JR.send _usedList jm_removeAt_1 _index)
+                (JR.send this jm_add_1 _list)))) (jloop))))))))))
 (define (BasicArrayListPool.jclassValue) BasicArrayListPool%)
+(JR.registerType "BasicArrayListPool" BasicArrayListPool%)
 
 (JR.registerClass! BasicArrayListPool% AbstractArrayListPool% #f)
 

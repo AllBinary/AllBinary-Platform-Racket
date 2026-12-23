@@ -1,73 +1,68 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package views.generic.address.billing
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package views.generic.address.billing
 
-local MESSAGES = require("org.allbinary.globals.MESSAGES")
-local ValidationComponentInterface = require("org.allbinary.logic.control.validate.ValidationComponentInterface")
-local TransformInfoInterface = require("org.allbinary.logic.visual.transform.info.TransformInfoInterface")
-local Document = require("org.w3c.dom.Document")
-local Node = require("org.w3c.dom.Node")
-local BillingAddressView = require("views.generic.address.billing.BillingAddressView")
+(require racket/class racket/lazy-require
+  "../../../../allbinary_java.rkt"
+  "../../../../org/allbinary/logic/control/validate/ValidationComponentInterface.rkt"
+  "../../../../java/lang/Boolean.rkt"
+  "./BillingAddressView.rkt")
+(lazy-require ["../../../../org/allbinary/globals/MESSAGES.rkt" (MESSAGES.jstatic_CONTACTADMIN)])
+(provide (all-defined-out))
+(provide (all-from-out "./BillingAddressView.rkt"))
+(provide (all-from-out "../../../../org/allbinary/logic/control/validate/ValidationComponentInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define SelectValidationView%
+  (class BillingAddressView%
+    (super-new)
+    (define/override (jm_getClass_0) "views.generic.address.billing.SelectValidationView")
+    (define/public (jm_isValid_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn #t))))
+    (define/public (jm_validationInfo_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (MESSAGES.jstatic_CONTACTADMIN)))))
+    (define/public (jm_toValidationInfoDoc_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn JR.null))))
+    (define/public (jm_toValidationInfoNode_1 _document)
+    (let ()
+      (let/ec jreturn
+        (jreturn JR.null))))
+    (define/override (jm_getTransformInfoInterface_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (super jm_getTransformInfoInterface_0)))))))
+(define (SelectValidationView.jclassValue) SelectValidationView%)
+(JR.registerType "SelectValidationView" SelectValidationView%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! SelectValidationView% BillingAddressView% #f)
 
-local SelectValidationView = {}
-SelectValidationView.__index = SelectValidationView
-SelectValidationView.className = "SelectValidationView"
-setmetatable(SelectValidationView, {__index = BillingAddressView})
-
-
-function SelectValidationView.new(transformInfoInterface)
-    local self = setmetatable(BillingAddressView.new(transformInfoInterface), SelectValidationView)
-        -- super(...) made self above
-    return self
-end
-
-
-function SelectValidationView:isValid()
-        return true
-end
-
-
-function SelectValidationView:validationInfo()
-        return self.MESSAGES.CONTACTADMIN
-end
-
-
-function SelectValidationView:toValidationInfoDoc()
-        return nil
-end
-
-
-function SelectValidationView:toValidationInfoNode(document)
-        return nil
-end
+(define (SelectValidationView.jinit_1 this _transformInfoInterface)
+  (BillingAddressView.jinit_1 this _transformInfoInterface)
+    (let ()
+      (let/ec jreturn
+        (void))))
+(define (SelectValidationView.jnew_1 _transformInfoInterface)
+  (JR.clinitChain BillingAddressView%)
+  (define this (new SelectValidationView% [jclass "SelectValidationView"]))
+  (SelectValidationView.jinit_1 this _transformInfoInterface)
+  this)
 
 
--- throws Exception
-function SelectValidationView:getTransformInfoInterface()
-        return BillingAddressView.getTransformInfoInterface(self)
-end
-
-return SelectValidationView
 

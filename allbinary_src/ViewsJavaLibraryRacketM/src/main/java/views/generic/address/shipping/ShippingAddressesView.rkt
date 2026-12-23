@@ -1,112 +1,97 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package views.generic.address.shipping
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package views.generic.address.shipping
 
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
--- local HttpServletRequest = require("javax.servlet.http.HttpServletRequest")
-local ShippingAddressData = require("org.allbinary.business.user.address.ShippingAddressData")
-local StreetAddress = require("org.allbinary.business.user.address.StreetAddress")
-local StreetAddressData = require("org.allbinary.business.user.address.StreetAddressData")
-local DomNodeInterface = require("org.allbinary.data.tree.dom.DomNodeInterface")
-local ModDomHelper = require("org.allbinary.data.tree.dom.ModDomHelper")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local TransformInfoHttpInterface = require("org.allbinary.logic.visual.transform.info.TransformInfoHttpInterface")
-local TransformInfoInterface = require("org.allbinary.logic.visual.transform.info.TransformInfoInterface")
-local Document = require("org.w3c.dom.Document")
-local Node = require("org.w3c.dom.Node")
-local HttpStoreComponentView = require("views.business.context.modules.storefront.HttpStoreComponentView")
+(require racket/class racket/lazy-require
+  "../../../../allbinary_java.rkt"
+  "../../../../org/allbinary/data/tree/dom/DomNodeInterface.rkt"
+  "../../../../views/business/context/modules/storefront/HttpStoreComponentView.rkt"
+  "../../../../java/lang/Integer.rkt")
+(lazy-require ["../../../../org/allbinary/business/user/address/ShippingAddressData.rkt" (ShippingAddressData.jstatic_MULTIPLE)])
+(lazy-require ["../../../../org/allbinary/business/user/address/StreetAddressData.rkt" (StreetAddressData.jstatic_NUMBEROFADDRESSES)])
+(lazy-require ["../../../../org/allbinary/data/tree/dom/ModDomHelper.rkt" (ModDomHelper.jm_createNameValueNodes_3)])
+(lazy-require ["../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.rkt" (LogConfigTypeFactory.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.rkt" (LogConfigTypes.jstatic_LOGGING)])
+(provide (all-defined-out))
+(provide (all-from-out "../../../../views/business/context/modules/storefront/HttpStoreComponentView.rkt"))
+(provide (all-from-out "../../../../org/allbinary/data/tree/dom/DomNodeInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define ShippingAddressesView%
+  (class HttpStoreComponentView%
+    (super-new)
+    (define/override (jm_getClass_0) "views.generic.address.shipping.ShippingAddressesView")
+    (field [f_request JR.null])
+    (field [f_streetAddressList JR.null])
+    (define/public (jm_getRequest_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_request this)))))
+    (define/public (jm_toXmlNode_1 _document)
+    (let ([_billingAddressesNode JR.null][_size JR.null][_streetAddress JR.null][_index JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_XSLLOGGINGERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_FAILURE (JR.get-field f_commonStrings this)) this "toXmlNode" _e)))
+            (raise _e)))])
+            (set! _billingAddressesNode (JR.send _document jm_createElement_1 (ShippingAddressData.jstatic_MULTIPLE)))
+            (set! _size (JR.send (JR.get-field f_streetAddressList this) jm_size_0))
+            (begin
+                (set! _index 0)
+                (let/ec jbreak (let jloop () (when (< _index _size)
+                    (let/ec jcontinue
+                (set! _streetAddress (JR.send (JR.get-field f_streetAddressList this) jm_get_1 _index))
+                (JR.send _billingAddressesNode jm_appendChild_1 (JR.send _streetAddress jm_toXmlNode_1 _document)))
+                    (set! _index (JR.i32 (+ _index 1))) (jloop)))))
+            (JR.send _billingAddressesNode jm_appendChild_1 (ModDomHelper.jm_createNameValueNodes_3 _document (StreetAddressData.jstatic_NUMBEROFADDRESSES) (JR.str (JR.send (JR.get-field f_streetAddressList this) jm_size_0))))
+            (jreturn _billingAddressesNode)))))
+    (define/public (jm_addDomNodeInterfaces_0)
+    (let ()
+      (let/ec jreturn
+        (JR.send this jm_addDomNodeInterface_1 this))))
+    (define/override (jm_view_0)
+    (let ()
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_TAGHELPERERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this "view()" _e)))
+            (raise _e)))])
+            (JR.send this jm_addDomNodeInterfaces_0)
+            (jreturn (super jm_view_0))))))))
+(define (ShippingAddressesView.jclassValue) ShippingAddressesView%)
+(JR.registerType "ShippingAddressesView" ShippingAddressesView%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! ShippingAddressesView% HttpStoreComponentView% #f)
 
-local ShippingAddressesView = {}
-ShippingAddressesView.__index = ShippingAddressesView
-ShippingAddressesView.className = "ShippingAddressesView"
-setmetatable(ShippingAddressesView, {__index = HttpStoreComponentView})
-
-function ShippingAddressesView:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.request = nil
-    self.streetAddressList = nil
-end
-
-
-function ShippingAddressesView.new(transformInfoInterface)
-    local self = setmetatable(HttpStoreComponentView.new(transformInfoInterface), ShippingAddressesView)
-    self:_init_fields()
-        -- super(...) made self above
-        local httpTransformInfoInterface = self:getTransformInfoInterface()
-        self.request = httpTransformInfoInterface:getPageContext():getRequest()
-    return self
-end
+(define (ShippingAddressesView.jinit_1 this _transformInfoInterface)
+  (HttpStoreComponentView.jinit_1 this _transformInfoInterface)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    
+    
+    (let ([_httpTransformInfoInterface JR.null])
+      (let/ec jreturn
+        (void)
+        (set! _httpTransformInfoInterface (JR.send this jm_getTransformInfoInterface_0))
+        (JR.set-field! f_request this (JR.send (JR.send _httpTransformInfoInterface jm_getPageContext_0) jm_getRequest_0)))))
+(define (ShippingAddressesView.jnew_1 _transformInfoInterface)
+  (JR.clinitChain HttpStoreComponentView%)
+  (define this (new ShippingAddressesView% [jclass "ShippingAddressesView"]))
+  (ShippingAddressesView.jinit_1 this _transformInfoInterface)
+  this)
 
 
-function ShippingAddressesView:getRequest()
-        return self.request
-end
-
-
--- throws Exception
-function ShippingAddressesView:toXmlNode(document)
-        local try_ok, try_error = pcall(function()
-            local billingAddressesNode = document:createElement(ShippingAddressData.MULTIPLE)
-            local size = self.streetAddressList:size()
-            for index = 0, size - 1 do
-                local streetAddress = self.streetAddressList:get(index)
-                billingAddressesNode:appendChild(streetAddress:toXmlNode(document))
-            end
-            billingAddressesNode:appendChild(ModDomHelper.createNameValueNodes(document, StreetAddressData.NUMBEROFADDRESSES, tostring(self.streetAddressList:size())))
-            return billingAddressesNode
-        end)
-        if not try_ok then
-            local e = try_error
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().XSLLOGGINGERROR) then
-                self.logUtil:put(self.commonStrings.FAILURE, self, "toXmlNode", e)
-            end
-            error(e, 0)
-        end
-end
-
-
-function ShippingAddressesView:addDomNodeInterfaces()
-        self:addDomNodeInterface(self)
-end
-
-
--- throws Exception
-function ShippingAddressesView:view()
-        local try_ok, try_error = pcall(function()
-            self:addDomNodeInterfaces()
-            return HttpStoreComponentView.view(self)
-        end)
-        if not try_ok then
-            local e = try_error
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().TAGHELPERERROR) then
-                self.logUtil:put(self.commonStrings.EXCEPTION, self, "view()", e)
-            end
-            error(e, 0)
-        end
-end
-
-return ShippingAddressesView
 

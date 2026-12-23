@@ -60,8 +60,8 @@
             (begin
             (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_NO_COPY this) this (JR.get-field f_CONSTRUCTOR (JR.get-field f_commonStrings this)) (JR.newException "Exception"))
             (jreturn _originalImage)))
-        (set! _newWidth (JR.castIntegral 'INT (* (JR.toDouble (JR.send _originalImage jm_getWidth_0)) _canvasScale)))
-        (set! _newHeight (JR.castIntegral 'INT (* (JR.toDouble (JR.send _originalImage jm_getHeight_0)) _canvasScale)))
+        (set! _newWidth (JR.castIntegral 'INT (JR.f32 (* (JR.f32 (JR.send _originalImage jm_getWidth_0)) _canvasScale))))
+        (set! _newHeight (JR.castIntegral 'INT (JR.f32 (* (JR.f32 (JR.send _originalImage jm_getHeight_0)) _canvasScale))))
         (when _resize
             (begin
             (when (< _newWidth _newHeight)

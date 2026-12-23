@@ -22,12 +22,14 @@
 (define CapitalEventHandler%
   (class BasicEventHandler%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.layer.capital.event.CapitalEventHandler")
     (define/override (jm_process_2 _eventObject _eventListenerInterface)
     (let ([_capitalEventListenerInterface JR.null])
       (let/ec jreturn
         (set! _capitalEventListenerInterface _eventListenerInterface)
-        (send _capitalEventListenerInterface jm_onCapitalChangeEvent_1 _eventObject))))))
+        (JR.send _capitalEventListenerInterface jm_onCapitalChangeEvent_1 _eventObject))))))
 (define (CapitalEventHandler.jclassValue) CapitalEventHandler%)
+(JR.registerType "CapitalEventHandler" CapitalEventHandler%)
 
 (JR.registerClass! CapitalEventHandler% BasicEventHandler% #f)
 

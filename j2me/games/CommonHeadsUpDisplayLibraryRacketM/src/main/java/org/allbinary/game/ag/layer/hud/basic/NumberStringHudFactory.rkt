@@ -33,7 +33,7 @@
     (define/public (jm_createHud_0)
     (let ([_logUtil JR.null][_commonStrings JR.null])
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (set! _logUtil (LogUtil.jm_getInstance_0))
             (set! _commonStrings (CommonStrings.jm_getInstance_0))
             (JR.send _logUtil jm_put_4 (JR.get-field f_EXCEPTION _commonStrings) this (JR.get-field f_CONSTRUCTOR _commonStrings) _e)

@@ -64,11 +64,11 @@
     (define/public (jm_reduce_1 _value)
     (let ()
       (let/ec jreturn
-        (JR.set-field! f_modifier this (JR.i64 (- (JR.get-field f_modifier this) _value))))))
+        (JR.update! (JR.get-field f_modifier this) jold (JR.i64 (- jold _value))))))
     (define/public (jm_add_1 _value)
     (let ()
       (let/ec jreturn
-        (JR.set-field! f_modifier this (JR.i64 (+ (JR.get-field f_modifier this) _value))))))
+        (JR.update! (JR.get-field f_modifier this) jold (JR.i64 (+ jold _value))))))
     (define/public (jm_getTimeChars_0)
     (let ()
       (let/ec jreturn

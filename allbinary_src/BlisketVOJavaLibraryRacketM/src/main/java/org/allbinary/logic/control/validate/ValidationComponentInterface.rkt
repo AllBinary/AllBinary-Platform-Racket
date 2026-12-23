@@ -1,37 +1,40 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.logic.control.validate
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.control.validate
 
-local TransformInterface = require("org.allbinary.logic.visual.transform.TransformInterface")
-local ValidationInterface = require("org.allbinary.logic.control.validate.ValidationInterface")
+(require racket/class racket/lazy-require
+  "../../../../../allbinary_java.rkt"
+  "../../../../../org/allbinary/logic/visual/transform/TransformInterface.rkt"
+  "./ValidationInterface.rkt")
+(provide (all-defined-out))
+(provide (all-from-out "../../../../../org/allbinary/logic/visual/transform/TransformInterface.rkt"))
+(provide (all-from-out "./ValidationInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define ValidationComponentInterface%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.control.validate.ValidationComponentInterface")))
+(define (ValidationComponentInterface.jclassValue) ValidationComponentInterface%)
+(JR.registerType "ValidationComponentInterface" ValidationComponentInterface%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define (ValidationComponentInterface.jinit_0 this)
+  (void))
+(define (ValidationComponentInterface.jnew_0)
+  (define this (new ValidationComponentInterface% [jclass "ValidationComponentInterface"]))
+  (ValidationComponentInterface.jinit_0 this)
+  this)
 
--- Java interface
-local ValidationComponentInterface = {}
-ValidationComponentInterface.__index = ValidationComponentInterface
-ValidationComponentInterface.className = "ValidationComponentInterface"
-setmetatable(ValidationComponentInterface, {__index = TransformInterface})
 
-return ValidationComponentInterface
 

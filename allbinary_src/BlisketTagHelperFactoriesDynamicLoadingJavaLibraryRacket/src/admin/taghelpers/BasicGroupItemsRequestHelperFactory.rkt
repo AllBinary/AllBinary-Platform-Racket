@@ -1,52 +1,57 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package admin.taghelpers
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package admin.taghelpers
 
--- local HashMap = require("java.util.HashMap")
--- local PageContext = require("javax.servlet.jsp.PageContext")
-local LicensingException = require("org.allbinary.logic.system.security.licensing.LicensingException")
-local TagHelperFactoryInterface = require("admin.taghelpers.TagHelperFactoryInterface")
+(require racket/class racket/lazy-require
+  "../../allbinary_java.rkt"
+  "../../java/util/HashMap.rkt"
+  "./TagHelperFactoryInterface.rkt")
+(lazy-require ["./HelperFactory.rkt" (HelperFactory.jm_getInstance_4)])
+(provide (all-defined-out))
+(provide (all-from-out "./TagHelperFactoryInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define BasicGroupItemsRequestHelperFactory%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "admin.taghelpers.BasicGroupItemsRequestHelperFactory")
+    (define/public (jm_getInstance_2 _hashMap _pageContext)
+    (let ()
+      (let/ec jreturn
+        (jreturn (HelperFactory.jm_getInstance_4 (BasicGroupItemsRequestHelperFactory.jstatic_FACTORYNAME) (BasicGroupItemsRequestHelperFactory.jstatic_CLASSNAME) _hashMap _pageContext)))))))
+(define (BasicGroupItemsRequestHelperFactory.jclassValue) BasicGroupItemsRequestHelperFactory%)
+(JR.registerType "BasicGroupItemsRequestHelperFactory" BasicGroupItemsRequestHelperFactory%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define BasicGroupItemsRequestHelperFactory.jcell_CLASSNAME 'jnone)
+(define (BasicGroupItemsRequestHelperFactory.jstatic_CLASSNAME)
+  (when (eq? BasicGroupItemsRequestHelperFactory.jcell_CLASSNAME 'jnone) (set! BasicGroupItemsRequestHelperFactory.jcell_CLASSNAME "admin.taghelpers.BasicGroupItemsRequestHelper"))
+  BasicGroupItemsRequestHelperFactory.jcell_CLASSNAME)
+(define (BasicGroupItemsRequestHelperFactory.jsetstatic_CLASSNAME value) (set! BasicGroupItemsRequestHelperFactory.jcell_CLASSNAME value))
 
-local BasicGroupItemsRequestHelperFactory = {}
-BasicGroupItemsRequestHelperFactory.__index = BasicGroupItemsRequestHelperFactory
-BasicGroupItemsRequestHelperFactory.className = "BasicGroupItemsRequestHelperFactory"
+(define BasicGroupItemsRequestHelperFactory.jcell_FACTORYNAME 'jnone)
+(define (BasicGroupItemsRequestHelperFactory.jstatic_FACTORYNAME)
+  (when (eq? BasicGroupItemsRequestHelperFactory.jcell_FACTORYNAME 'jnone) (set! BasicGroupItemsRequestHelperFactory.jcell_FACTORYNAME "BasicGroupItemsRequestHelperFactory"))
+  BasicGroupItemsRequestHelperFactory.jcell_FACTORYNAME)
+(define (BasicGroupItemsRequestHelperFactory.jsetstatic_FACTORYNAME value) (set! BasicGroupItemsRequestHelperFactory.jcell_FACTORYNAME value))
+
+(define (BasicGroupItemsRequestHelperFactory.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
+(define (BasicGroupItemsRequestHelperFactory.jnew_0)
+  (define this (new BasicGroupItemsRequestHelperFactory% [jclass "BasicGroupItemsRequestHelperFactory"]))
+  (BasicGroupItemsRequestHelperFactory.jinit_0 this)
+  this)
 
 
-function BasicGroupItemsRequestHelperFactory.new()
-    local self = setmetatable({}, BasicGroupItemsRequestHelperFactory)
-    return self
-end
-
-
--- throws LicensingException
-function BasicGroupItemsRequestHelperFactory:getInstance(hashMap, pageContext)
-        return HelperFactory.getInstance(BasicGroupItemsRequestHelperFactory.FACTORYNAME, BasicGroupItemsRequestHelperFactory.CLASSNAME, hashMap, pageContext)
-end
-
-BasicGroupItemsRequestHelperFactory.CLASSNAME = "admin.taghelpers.BasicGroupItemsRequestHelper"
-BasicGroupItemsRequestHelperFactory.FACTORYNAME = "BasicGroupItemsRequestHelperFactory"
-
-return BasicGroupItemsRequestHelperFactory
 

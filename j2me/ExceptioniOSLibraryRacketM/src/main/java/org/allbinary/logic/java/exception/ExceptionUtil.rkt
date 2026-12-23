@@ -1,100 +1,66 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2011 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.logic.java.exception
+#lang racket/base
+;; 
+;; AllBinary Open License Version 1 
+;; Copyright (c) 2011 AllBinary 
+;;  
+;; By agreeing to this license you and any business entity you represent are 
+;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;  
+;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;  
+;; Created By: Travis Berthelot 
+;;   
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.java.exception
 
--- local ByteArrayOutputStream = require("java.io.ByteArrayOutputStream")
+(require racket/class racket/lazy-require
+  "../../../../../allbinary_java.rkt"
+  "../../../../../java/io/ByteArrayOutputStream.rkt")
+(provide (all-defined-out))
 
--- Java library Throwable. tostring gives the message like Java getMessage.
-local function java_exception(className, message, cause)
-    if cause == nil and type(message) == "table" then
-        cause = message
-        message = tostring(message)
-    end
-    local exception = {className = className, message = message, cause = cause}
-    function exception:getMessage() return self.message end
-    function exception:getCause() return self.cause end
-    function exception:printStackTrace() print(debug.traceback(tostring(self))) end
-    return setmetatable(exception, {__tostring = function(self) if self.message ~= nil then return tostring(self.message) end return self.className end})
-end
+;ActualPlatform
+(define ExceptionUtil%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.java.exception.ExceptionUtil")
+    (field [f_PRETEND_EXCEPTION JR.null])
+    (field [f_NONE JR.null])
+    (define/public (jm_getStackTrace_1 _e)
+    (let ([_bs JR.null][_output JR.null])
+      (let/ec jreturn
+        (when (not (JR.null? _e))
+            (begin
+            (set! _bs (ByteArrayOutputStream.jnew_0))
+            (JR.send _e jm_printStackTrace_0)
+            (set! _output (JR.send _bs jm_toString_0))
+            (when (not (JR.null? _output))
+                (begin
+                (jreturn (JR.copyString _output))))))
+        (jreturn (JR.get-field f_NONE this)))))))
+(define (ExceptionUtil.jclassValue) ExceptionUtil%)
+(JR.registerType "ExceptionUtil" ExceptionUtil%)
 
--- Java library java.io.ByteArrayOutputStream
-local function java_byte_array_output_stream()
-    local stream = {buffer = {}}
-    function stream:write(value, offset, length)
-        if type(value) == "table" then
-            local first = (offset or 0) + 1
-            local last = first + (length or #value) - 1
-            for index = first, last do self.buffer[#self.buffer + 1] = string.char(value[index] % 256) end
-        elseif type(value) == "number" then
-            self.buffer[#self.buffer + 1] = string.char(value % 256)
-        else
-            self.buffer[#self.buffer + 1] = tostring(value)
-        end
-    end
-    function stream:toString() return table.concat(self.buffer) end
-    function stream:size() return #table.concat(self.buffer) end
-    function stream:reset() self.buffer = {} end
-    function stream:flush() end
-    function stream:close() end
-    return setmetatable(stream, {__tostring = function(self) return table.concat(self.buffer) end})
-end
+(define ExceptionUtil.jcell_instance 'jnone)
+(define (ExceptionUtil.jstatic_instance)
+  (when (eq? ExceptionUtil.jcell_instance 'jnone) (set! ExceptionUtil.jcell_instance (ExceptionUtil.jnew_0)))
+  ExceptionUtil.jcell_instance)
+(define (ExceptionUtil.jsetstatic_instance value) (set! ExceptionUtil.jcell_instance value))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define (ExceptionUtil.jinit_0 this)
+    (set-field! f_PRETEND_EXCEPTION this (JR.newException "Exception" "Not Really An Exception"))
+    (set-field! f_NONE this "No Stack Trace")
+    (let ()
+      (let/ec jreturn (void))))
+(define (ExceptionUtil.jnew_0)
+  (define this (new ExceptionUtil% [jclass "ExceptionUtil"]))
+  (ExceptionUtil.jinit_0 this)
+  this)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
---ActualPlatform
-local ExceptionUtil = {}
-ExceptionUtil.__index = ExceptionUtil
-ExceptionUtil.className = "ExceptionUtil"
-
-function ExceptionUtil:_init_fields()
-    self.PRETEND_EXCEPTION = java_exception("Exception", "Not Really An Exception")
-    self.NONE = "No Stack Trace"
-end
+(define (ExceptionUtil.jm_getInstance_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (ExceptionUtil.jstatic_instance)))))
 
 
-function ExceptionUtil.getInstance()
-        return ExceptionUtil.instance
-end
-
-
-function ExceptionUtil.new()
-    local self = setmetatable({}, ExceptionUtil)
-    self:_init_fields()
-    return self
-end
-
-
-function ExceptionUtil:getStackTrace(e)
-        local bs = java_byte_array_output_stream()
-        print(debug.traceback(tostring(e)))
-        local output = tostring(bs)
-        if output ~= nil then
-            return tostring(output)
-        end
-        return self.NONE
-end
-
-ExceptionUtil.instance = ExceptionUtil.new()
-
-return ExceptionUtil
 

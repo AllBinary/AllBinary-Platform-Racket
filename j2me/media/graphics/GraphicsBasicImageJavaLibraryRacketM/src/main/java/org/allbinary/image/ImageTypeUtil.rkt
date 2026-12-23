@@ -22,6 +22,7 @@
 (define ImageTypeUtil%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.image.ImageTypeUtil")
     (field [f_PNG JR.null])
     (field [f_JPG JR.null])
     (field [f_GIF JR.null])
@@ -31,16 +32,17 @@
       (let/ec jreturn
         (set! _mediaFileType (JR.toLowerCase _mediaFileType))
         (begin
-            (set! _index (JR.i32 (- (send (get-field f_list this) jm_size_0) 1)))
+            (set! _index (JR.i32 (- (JR.send (JR.get-field f_list this) jm_size_0) 1)))
             (let/ec jbreak (let jloop () (when (>= _index 0)
                 (let/ec jcontinue
-            (set! _name (send (get-field f_list this) jm_get_1 _index))
+            (set! _name (JR.send (JR.get-field f_list this) jm_get_1 _index))
             (when (eq? (JR.compareTo _mediaFileType _name) 0)
                 (begin
                 (jreturn #t))))
                 (set! _index (JR.i32 (- _index 1))) (jloop)))))
         (jreturn #f))))))
 (define (ImageTypeUtil.jclassValue) ImageTypeUtil%)
+(JR.registerType "ImageTypeUtil" ImageTypeUtil%)
 
 (define ImageTypeUtil.jcell_SINGLETON 'jnone)
 (define (ImageTypeUtil.jstatic_SINGLETON)
@@ -55,9 +57,9 @@
     (set-field! f_list this (BasicArrayListD.jnew_0))
     (let ()
       (let/ec jreturn
-        (send (get-field f_list this) jm_add_1 (get-field f_JPG this))
-        (send (get-field f_list this) jm_add_1 (get-field f_GIF this))
-        (send (get-field f_list this) jm_add_1 (get-field f_PNG this)))))
+        (JR.send (JR.get-field f_list this) jm_add_1 (JR.get-field f_JPG this))
+        (JR.send (JR.get-field f_list this) jm_add_1 (JR.get-field f_GIF this))
+        (JR.send (JR.get-field f_list this) jm_add_1 (JR.get-field f_PNG this)))))
 (define (ImageTypeUtil.jnew_0)
   (define this (new ImageTypeUtil% [jclass "ImageTypeUtil"]))
   (ImageTypeUtil.jinit_0 this)

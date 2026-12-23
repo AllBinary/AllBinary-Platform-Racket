@@ -1,101 +1,92 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.graphics.j2me.workarea.canvas
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.graphics.j2me.workarea.canvas
 
-local GPoint = require("org.allbinary.graphics.GPoint")
+(require racket/class racket/lazy-require
+  "../../../../../../allbinary_java.rkt")
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define Grid%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.j2me.workarea.canvas.Grid")
+    (field [f_grid JR.null])
+    (field [f_isGridOn #f])
+    (field [f_isGridPossible #f])
+    (field [f_zoom 0])
+    (field [f_isChanged #f])
+    (define/public (jm_isGridOn_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_isGridOn this)))))
+    (define/public (jm_isGridPossible_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_isGridPossible this)))))
+    (define/public (jm_getGrid_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_grid this)))))
+    (define/public (jm_getZoom_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_zoom this)))))
+    (define/public (jm_showGrid_1 _value)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_isGridOn this _value))))
+    (define/public (jm_setZoom_1 _zoom)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_zoom this _zoom)
+        (when (< (JR.get-field f_zoom this) 1)
+            (begin
+            (set! _zoom 1)))
+        (JR.set-field! f_isChanged this #t))))))
+(define (Grid.jclassValue) Grid%)
+(JR.registerType "Grid" Grid%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define (Grid.jinit_0 this)
+    
+    (set-field! f_isGridOn this #t)
+    (set-field! f_isGridPossible this #f)
+    (set-field! f_zoom this 3)
+    (set-field! f_isChanged this #t)
+    (let ()
+      (let/ec jreturn (void))))
+(define (Grid.jnew_0)
+  (define this (new Grid% [jclass "Grid"]))
+  (Grid.jinit_0 this)
+  this)
 
-local Grid = {}
-Grid.__index = Grid
-Grid.className = "Grid"
-
-function Grid:_init_fields()
-    self.grid = nil
-    self.isGridOn = true
-    self.isGridPossible = false
-    self.zoom = 3
-    self.isChanged = true
-end
-
-function Grid.new(...)
-    local count = select("#", ...)
-    if count == 0 then return Grid._new0(...)
-    elseif count == 1 then return Grid._new1(...)
-    end
-end
-
-
-function Grid._new0()
-    local self = setmetatable({}, Grid)
-    self:_init_fields()
-    return self
-end
-
-
-function Grid._new1(grid)
-    local self = setmetatable({}, Grid)
-    self:_init_fields()
-        self.grid = grid.grid
-        self:showGrid(grid.isGridOn)
-        self.isGridPossible = grid.isGridPossible
-        self:setZoom(grid:getZoom())
-    return self
-end
-
-
-function Grid:isGridOn()
-        return self.isGridOn
-end
-
-
-function Grid:isGridPossible()
-        return self.isGridPossible
-end
-
-
-function Grid:getGrid()
-        return self.grid
-end
-
-
-function Grid:getZoom()
-        return self.zoom
-end
-
-
-function Grid:showGrid(value)
-        self.isGridOn = value
-end
+(define (Grid.jinit_1 this _grid)
+    
+    (set-field! f_isGridOn this #t)
+    (set-field! f_isGridPossible this #f)
+    (set-field! f_zoom this 3)
+    (set-field! f_isChanged this #t)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_grid this (JR.get-field f_grid _grid))
+        (JR.send this jm_showGrid_1 (JR.get-field f_isGridOn _grid))
+        (JR.set-field! f_isGridPossible this (JR.get-field f_isGridPossible _grid))
+        (JR.send this jm_setZoom_1 (JR.send _grid jm_getZoom_0)))))
+(define (Grid.jnew_1 _grid)
+  (define this (new Grid% [jclass "Grid"]))
+  (Grid.jinit_1 this _grid)
+  this)
 
 
-function Grid:setZoom(zoom)
-        self.zoom = zoom
-        if self.zoom < 1 then
-            zoom = 1
-        end
-        self.isChanged = true
-end
-
-return Grid
 

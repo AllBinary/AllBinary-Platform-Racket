@@ -25,15 +25,16 @@
 (define SensorGameUpdateProcessor%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.input.gyro.SensorGameUpdateProcessor")
     (field [f_inputSensor JR.null])
     (define/public (jm_setInputSensor_1 _inputSensor)
     (let ()
       (let/ec jreturn
-        (set-field! f_inputSensor this _inputSensor))))
+        (JR.set-field! f_inputSensor this _inputSensor))))
     (define/public (jm_getInputSensor_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_inputSensor this)))))
+        (jreturn (JR.get-field f_inputSensor this)))))
     (define/public (jm_process_1 _anyType)
     (let ()
       (let/ec jreturn (void))))
@@ -43,7 +44,7 @@
     (define/public (jm_isAnySensor_0)
     (let ()
       (let/ec jreturn
-        (if (eq? (get-field f_inputSensor this) (NoAllBinarySensor.jm_getInstance_0))
+        (if (eq? (JR.get-field f_inputSensor this) (NoAllBinarySensor.jm_getInstance_0))
             (begin
             (jreturn #f))
             (begin
@@ -51,10 +52,11 @@
     (define/public (jm_setNoSensors_0)
     (let ()
       (let/ec jreturn
-        (send (GyroSensorFactory.jm_getInstance_0) jm_setCompleteMotionGestureInputEventListener_1 (NoCompleteMotionGestureInputEventListener.jm_getInstance_0))
-        (send (AccelerometerSensorFactory.jm_getInstance_0) jm_setCompleteMotionGestureInputEventListener_1 (NoCompleteMotionGestureInputEventListener.jm_getInstance_0))
-        (send this jm_setInputSensor_1 (NoAllBinarySensor.jm_getInstance_0)))))))
+        (JR.send (GyroSensorFactory.jm_getInstance_0) jm_setCompleteMotionGestureInputEventListener_1 (NoCompleteMotionGestureInputEventListener.jm_getInstance_0))
+        (JR.send (AccelerometerSensorFactory.jm_getInstance_0) jm_setCompleteMotionGestureInputEventListener_1 (NoCompleteMotionGestureInputEventListener.jm_getInstance_0))
+        (JR.send this jm_setInputSensor_1 (NoAllBinarySensor.jm_getInstance_0)))))))
 (define (SensorGameUpdateProcessor.jclassValue) SensorGameUpdateProcessor%)
+(JR.registerType "SensorGameUpdateProcessor" SensorGameUpdateProcessor%)
 
 (define (SensorGameUpdateProcessor.jinit_0 this)
     

@@ -1,63 +1,57 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.business.advertisement.image
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.business.advertisement.image
 
-local TwoDimensionalConstraintInterface = require("org.allbinary.logic.control.contraints.size.TwoDimensionalConstraintInterface")
-local AdvertisementImageInterface = require("org.allbinary.business.advertisement.image.AdvertisementImageInterface")
+(require racket/class racket/lazy-require
+  "../../../../../allbinary_java.rkt"
+  "./AdvertisementImageInterface.rkt")
+(provide (all-defined-out))
+(provide (all-from-out "./AdvertisementImageInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define AdvertisementImage%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.business.advertisement.image.AdvertisementImage")
+    (field [f_imageFileName JR.null])
+    (field [f_imageUrl JR.null])
+    (field [f_constraint JR.null])
+    (define/public (jm_getFileName_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_imageFileName this)))))
+    (define/public (jm_getUrl_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_imageUrl this)))))
+    (define/public (jm_getTwoDimensionalConstraint_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_constraint this)))))))
+(define (AdvertisementImage.jclassValue) AdvertisementImage%)
+(JR.registerType "AdvertisementImage" AdvertisementImage%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local AdvertisementImage = {}
-AdvertisementImage.__index = AdvertisementImage
-AdvertisementImage.className = "AdvertisementImage"
-
-function AdvertisementImage:_init_fields()
-    self.imageFileName = nil
-    self.imageUrl = nil
-    self.constraint = nil
-end
-
-
-function AdvertisementImage.new()
-    local self = setmetatable({}, AdvertisementImage)
-    self:_init_fields()
-    return self
-end
-
-
-function AdvertisementImage:getFileName()
-        return self.imageFileName
-end
-
-
-function AdvertisementImage:getUrl()
-        return self.imageUrl
-end
+(define (AdvertisementImage.jinit_0 this)
+    
+    
+    
+    (let ()
+      (let/ec jreturn (void))))
+(define (AdvertisementImage.jnew_0)
+  (define this (new AdvertisementImage% [jclass "AdvertisementImage"]))
+  (AdvertisementImage.jinit_0 this)
+  this)
 
 
-function AdvertisementImage:getTwoDimensionalConstraint()
-        return self.constraint
-end
-
-return AdvertisementImage
 

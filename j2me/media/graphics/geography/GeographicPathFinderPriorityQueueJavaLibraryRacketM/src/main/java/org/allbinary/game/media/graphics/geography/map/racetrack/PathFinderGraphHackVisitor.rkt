@@ -24,12 +24,13 @@
 (define PathFinderGraphHackVisitor%
   (class BasePathFinderGraphVisitor%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.media.graphics.geography.map.racetrack.PathFinderGraphHackVisitor")
     (define/override (jm_visit_3 _graph _startPathFindingNodeList _endPathFindingNodeList)
     (let ()
       (let/ec jreturn
-        (send this jm_fixStart_2 _graph _startPathFindingNodeList)
-        (send this jm_fixEnd_2 _graph _endPathFindingNodeList)
-        (send this jm_fixOverPassEdges_1 _graph))))
+        (JR.send this jm_fixStart_2 _graph _startPathFindingNodeList)
+        (JR.send this jm_fixEnd_2 _graph _endPathFindingNodeList)
+        (JR.send this jm_fixOverPassEdges_1 _graph))))
     (define/public (jm_fixStart_2 _graph _startPathFindingNodeList)
     (let ()
       (let/ec jreturn (void))))
@@ -50,6 +51,7 @@
       (let/ec jreturn
         (jreturn #f))))))
 (define (PathFinderGraphHackVisitor.jclassValue) PathFinderGraphHackVisitor%)
+(JR.registerType "PathFinderGraphHackVisitor" PathFinderGraphHackVisitor%)
 
 (JR.registerClass! PathFinderGraphHackVisitor% BasePathFinderGraphVisitor% #f)
 

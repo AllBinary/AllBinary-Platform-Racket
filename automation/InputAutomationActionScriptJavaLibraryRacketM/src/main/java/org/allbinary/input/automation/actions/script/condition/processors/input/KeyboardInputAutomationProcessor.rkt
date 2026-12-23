@@ -1,88 +1,90 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.input.automation.actions.script.condition.processors.input
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.input.automation.actions.script.condition.processors.input
 
-local InputRobotInterface = require("org.allbinary.input.automation.robot.InputRobotInterface")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local CommonLabels = require("org.allbinary.string.CommonLabels")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
-local TimeDelayHelper = require("org.allbinary.time.TimeDelayHelper")
+(require racket/class racket/lazy-require
+  "../../../../../../../../../allbinary_java.rkt"
+  "../../../../../../../../../java/lang/Integer.rkt"
+  "../../../../../../../../../java/lang/Thread.rkt")
+(lazy-require ["../../../../../../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../../org/allbinary/string/CommonLabels.rkt" (CommonLabels.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../../org/allbinary/time/TimeDelayHelper.rkt" (TimeDelayHelper.jnew_1)])
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define KeyboardInputAutomationProcessor%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.input.automation.actions.script.condition.processors.input.KeyboardInputAutomationProcessor")))
+(define (KeyboardInputAutomationProcessor.jclassValue) KeyboardInputAutomationProcessor%)
+(JR.registerType "KeyboardInputAutomationProcessor" KeyboardInputAutomationProcessor%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define (KeyboardInputAutomationProcessor.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
+(define (KeyboardInputAutomationProcessor.jnew_0)
+  (define this (new KeyboardInputAutomationProcessor% [jclass "KeyboardInputAutomationProcessor"]))
+  (KeyboardInputAutomationProcessor.jinit_0 this)
+  this)
 
-local function java_sleep(milliseconds)
-    local finish = os.clock() + milliseconds / 1000
-    while os.clock() < finish do end
-end
+(define (KeyboardInputAutomationProcessor.jm_process_1 _keyActionScriptInputInterface)
+    (let ([_logUtil JR.null][_commonStrings JR.null][_inputRobotInterface JR.null][_integer JR.null][_timeHelper JR.null][_toLong JR.null][_index JR.null])
+      (let/ec jreturn
+        (set! _logUtil (LogUtil.jm_getInstance_0))
+        (set! _commonStrings (CommonStrings.jm_getInstance_0))
+        (JR.send _logUtil jm_putF_3 (JR.concat (JR.get-field f_START (CommonLabels.jm_getInstance_0)) (JR.send _keyActionScriptInputInterface jm_toString_0)) "KeyInputAutomationProcessor" (JR.get-field f_PROCESS _commonStrings))
+        (set! _inputRobotInterface (JR.send _keyActionScriptInputInterface jm_getInputRobotInterface_0))
+        (set! _integer (JR.send _keyActionScriptInputInterface jm_getKeyArray_0))
+        (if (= (JR.send _keyActionScriptInputInterface jm_getDelayBetweenKeys_0) 0)
+            (begin
+            (begin
+                (set! _index 0)
+                (let/ec jbreak (let jloop () (when (< _index (JR.length (JR.send _keyActionScriptInputInterface jm_getKeyArray_0)))
+                    (let/ec jcontinue
+                (when (JR.send _keyActionScriptInputInterface jm_isPress_0)
+                    (begin
+                    (JR.send _inputRobotInterface jm_keyPress_1 (vector-ref _integer _index)))))
+                    (set! _index (JR.i32 (+ _index 1))) (jloop)))))
+            (Thread.jm_sleep_1 (JR.send _keyActionScriptInputInterface jm_getTime_0))
+            (begin
+                (set! _index (JR.i32 (- (JR.length (JR.send _keyActionScriptInputInterface jm_getKeyArray_0)) 1)))
+                (let/ec jbreak (let jloop () (when (>= _index 0)
+                    (let/ec jcontinue
+                (when (JR.send _keyActionScriptInputInterface jm_isRelease_0)
+                    (begin
+                    (JR.send _inputRobotInterface jm_keyRelease_1 (vector-ref _integer _index)))))
+                    (set! _index (JR.i32 (- _index 1))) (jloop))))))
+            (begin
+            (begin
+                (set! _index 0)
+                (let/ec jbreak (let jloop () (when (< _index (JR.length (JR.send _keyActionScriptInputInterface jm_getKeyArray_0)))
+                    (let/ec jcontinue
+                (when (JR.send _keyActionScriptInputInterface jm_isPress_0)
+                    (begin
+                    (JR.send _inputRobotInterface jm_keyPress_1 (vector-ref _integer _index))))
+                (Thread.jm_sleep_1 (JR.send _keyActionScriptInputInterface jm_getTime_0))
+                (when (JR.send _keyActionScriptInputInterface jm_isRelease_0)
+                    (begin
+                    (JR.send _inputRobotInterface jm_keyRelease_1 (vector-ref _integer _index))))
+                (set! _timeHelper (TimeDelayHelper.jnew_1 (JR.send _keyActionScriptInputInterface jm_getDelayBetweenKeys_0)))
+                (set! _toLong 0)
+                (let/ec jbreak (let jloop () (when (or (not (JR.send _timeHelper jm_isTimeTNT_0)) (> _toLong 6000))
+                        (let/ec jcontinue
+                    (set! _toLong (JR.i32 (+ _toLong 1)))
+                    (Thread.jm_sleep_1 50)) (jloop)))))
+                    (set! _index (JR.i32 (+ _index 1))) (jloop))))))))))
 
-local KeyboardInputAutomationProcessor = {}
-KeyboardInputAutomationProcessor.__index = KeyboardInputAutomationProcessor
-KeyboardInputAutomationProcessor.className = "KeyboardInputAutomationProcessor"
 
-
-function KeyboardInputAutomationProcessor.new()
-    local self = setmetatable({}, KeyboardInputAutomationProcessor)
-    return self
-end
-
-
--- throws Exception
-function KeyboardInputAutomationProcessor.process(keyActionScriptInputInterface)
-        local logUtil = LogUtil.getInstance()
-        local commonStrings = CommonStrings.getInstance()
-        logUtil:putF(tostring(CommonLabels.getInstance().START) .. tostring(keyActionScriptInputInterface), "KeyInputAutomationProcessor", commonStrings.PROCESS)
-        local inputRobotInterface = keyActionScriptInputInterface:getInputRobotInterface()
-        local integer = keyActionScriptInputInterface:getKeyArray()
-        if keyActionScriptInputInterface:getDelayBetweenKeys() == 0 then
-            for index = 0, (keyActionScriptInputInterface:getKeyArray().n or #keyActionScriptInputInterface:getKeyArray()) - 1 do
-                if keyActionScriptInputInterface:isPress() then
-                    inputRobotInterface:keyPress(integer[index + 1])
-                end
-            end
-            java_sleep(keyActionScriptInputInterface:getTime())
-            for index = (keyActionScriptInputInterface:getKeyArray().n or #keyActionScriptInputInterface:getKeyArray()) - 1, 0, -1 do
-                if keyActionScriptInputInterface:isRelease() then
-                    inputRobotInterface:keyRelease(integer[index + 1])
-                end
-            end
-        else
-            for index = 0, (keyActionScriptInputInterface:getKeyArray().n or #keyActionScriptInputInterface:getKeyArray()) - 1 do
-                if keyActionScriptInputInterface:isPress() then
-                    inputRobotInterface:keyPress(integer[index + 1])
-                end
-                java_sleep(keyActionScriptInputInterface:getTime())
-                if keyActionScriptInputInterface:isRelease() then
-                    inputRobotInterface:keyRelease(integer[index + 1])
-                end
-                local timeHelper = TimeDelayHelper.new(keyActionScriptInputInterface:getDelayBetweenKeys())
-                local toLong = 0
-                while not timeHelper:isTimeTNT() or toLong > 6000 do
-                    toLong = toLong + 1
-                    java_sleep(50)
-                end
-            end
-        end
-end
-
-return KeyboardInputAutomationProcessor
 

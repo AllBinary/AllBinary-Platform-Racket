@@ -1,69 +1,64 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.business.category
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.business.category
 
-local DomNodeHelper = require("org.allbinary.data.tree.dom.DomNodeHelper")
-local DomSearchHelper = require("org.allbinary.data.tree.dom.DomSearchHelper")
-local AbPath = require("org.allbinary.logic.io.path.AbPath")
-local AbPathData = require("org.allbinary.logic.io.path.AbPathData")
-local StringUtil = require("org.allbinary.logic.string.StringUtil")
-local StringUtils = require("org.apache.commons.lang3.StringUtils")
-local Attr = require("org.w3c.dom.Attr")
-local NamedNodeMap = require("org.w3c.dom.NamedNodeMap")
-local Node = require("org.w3c.dom.Node")
+(require racket/class racket/lazy-require
+  "../../../../allbinary_java.rkt")
+(lazy-require ["../../../../org/allbinary/data/tree/dom/DomNodeHelper.rkt" (DomNodeHelper.jm_getTextNodeValue_1)])
+(lazy-require ["../../../../org/allbinary/data/tree/dom/DomSearchHelper.rkt" (DomSearchHelper.jm_getNodeNoThrow_2)])
+(lazy-require ["../../../../org/allbinary/logic/io/path/AbPathData.rkt" (AbPathData.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/logic/string/StringUtil.rkt" (StringUtil.jm_getInstance_0)])
+(lazy-require ["../../../../org/apache/commons/lang3/StringUtils.rkt" (StringUtils.jm_countMatches_2)])
+(lazy-require ["./CategoryData.rkt" (CategoryData.jm_getInstance_0)])
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define CategoryUtil%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.business.category.CategoryUtil")))
+(define (CategoryUtil.jclassValue) CategoryUtil%)
+(JR.registerType "CategoryUtil" CategoryUtil%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define (CategoryUtil.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
+(define (CategoryUtil.jnew_0)
+  (define this (new CategoryUtil% [jclass "CategoryUtil"]))
+  (CategoryUtil.jinit_0 this)
+  this)
 
-local CategoryUtil = {}
-CategoryUtil.__index = CategoryUtil
-CategoryUtil.className = "CategoryUtil"
+(define (CategoryUtil.jm_getPathLevel_1 _categoryPath)
+    (let ([_count JR.null])
+      (let/ec jreturn
+        (set! _count (StringUtils.jm_countMatches_2 (JR.send _categoryPath jm_toString_0) (JR.get-field f_SEPARATOR (AbPathData.jm_getInstance_0))))
+        (jreturn _count))))
+
+(define (CategoryUtil.jm_getNameFromNode_1 _node)
+    (let ([_attributes JR.null][_attrNode JR.null][_labelNode JR.null])
+      (let/ec jreturn
+        (set! _attributes (JR.send _node jm_getAttributes_0))
+        (set! _attrNode (JR.send _attributes jm_getNamedItem_1 (JR.get-field f_LABEL (CategoryData.jm_getInstance_0))))
+        (if (not (JR.null? _attrNode))
+            (begin
+            (jreturn (JR.send _attrNode jm_getValue_0)))
+            (begin
+            (set! _labelNode (DomSearchHelper.jm_getNodeNoThrow_2 (JR.get-field f_LABEL (CategoryData.jm_getInstance_0)) (JR.send _node jm_getChildNodes_0)))
+            (when (not (JR.null? _labelNode))
+                (begin
+                (jreturn (DomNodeHelper.jm_getTextNodeValue_1 _labelNode))))))
+        (jreturn (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0))))))
 
 
-function CategoryUtil.new()
-    local self = setmetatable({}, CategoryUtil)
-    return self
-end
-
-
-function CategoryUtil.getPathLevel(categoryPath)
-        local count = StringUtils.countMatches(tostring(categoryPath), AbPathData.getInstance().SEPARATOR)
-        return count
-end
-
-
-function CategoryUtil.getNameFromNode(node)
-        local attributes = node:getAttributes()
-        local attrNode = attributes:getNamedItem(CategoryData.getInstance().LABEL)
-        if attrNode ~= nil then
-            return attrNode:getValue()
-        else
-            local labelNode = DomSearchHelper.getNodeNoThrow(CategoryData.getInstance().LABEL, node:getChildNodes())
-            if labelNode ~= nil then
-                return DomNodeHelper.getTextNodeValue(labelNode)
-            end
-        end
-        return StringUtil.getInstance().EMPTY_STRING
-end
-
-return CategoryUtil
 

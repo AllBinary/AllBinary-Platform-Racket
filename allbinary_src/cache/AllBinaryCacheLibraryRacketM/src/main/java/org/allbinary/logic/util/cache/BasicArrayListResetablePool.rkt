@@ -23,19 +23,21 @@
 (define BasicArrayListResetablePool%
   (class AbstractArrayListPool%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.util.cache.BasicArrayListResetablePool")
     (define/override (jm_clear_0)
     (let ()
       (let/ec jreturn (void))))
     (define/override (jm_remove_1 _key)
     (let ([_size JR.null])
       (let/ec jreturn
-        (set! _size (JR.className (get-field f_buffers this)))
+        (set! _size (JR.send (JR.get-field f_buffers this) jm_size_0))
         (if (> _size 0)
             (begin
-            (jreturn (JR.className (get-field f_buffers this))))
+            (jreturn (JR.send (JR.get-field f_buffers this) jm_removeAt_1 (JR.i32 (- _size 1)))))
             (begin
-            (jreturn (JR.className (get-field f_cacheableInterfaceFactoryInterface this))))))))))
+            (jreturn (JR.send (JR.get-field f_cacheableInterfaceFactoryInterface this) jm_getInstance_1 _key)))))))))
 (define (BasicArrayListResetablePool.jclassValue) BasicArrayListResetablePool%)
+(JR.registerType "BasicArrayListResetablePool" BasicArrayListResetablePool%)
 
 (JR.registerClass! BasicArrayListResetablePool% AbstractArrayListPool% #f)
 

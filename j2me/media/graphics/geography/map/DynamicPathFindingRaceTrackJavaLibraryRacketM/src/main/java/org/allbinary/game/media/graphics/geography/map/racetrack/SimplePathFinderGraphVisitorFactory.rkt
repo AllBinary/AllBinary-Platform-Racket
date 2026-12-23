@@ -24,14 +24,16 @@
 (define SimplePathFinderGraphVisitorFactory%
   (class PathFinderGraphVisitorFactoryBase%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.media.graphics.geography.map.racetrack.SimplePathFinderGraphVisitorFactory")
     (field [f_edgeMinimum 0])
     (field [f_minPathWeight 0])
     (field [f_maxPathWeight 0])
     (define/override (jm_getInstance_1 _geographicMapInterface)
     (let ()
       (let/ec jreturn
-        (jreturn (BasePathFinderGraphVisitor.jnew_4 _geographicMapInterface (get-field f_edgeMinimum this) (get-field f_minPathWeight this) (get-field f_maxPathWeight this))))))))
+        (jreturn (BasePathFinderGraphVisitor.jnew_4 _geographicMapInterface (JR.get-field f_edgeMinimum this) (JR.get-field f_minPathWeight this) (JR.get-field f_maxPathWeight this))))))))
 (define (SimplePathFinderGraphVisitorFactory.jclassValue) SimplePathFinderGraphVisitorFactory%)
+(JR.registerType "SimplePathFinderGraphVisitorFactory" SimplePathFinderGraphVisitorFactory%)
 
 (JR.registerClass! SimplePathFinderGraphVisitorFactory% PathFinderGraphVisitorFactoryBase% #f)
 
@@ -42,9 +44,9 @@
     
     (let ()
       (let/ec jreturn
-        (set-field! f_edgeMinimum this _edgeMinimum)
-        (set-field! f_minPathWeight this _minPathWeight)
-        (set-field! f_maxPathWeight this _maxPathWeight))))
+        (JR.set-field! f_edgeMinimum this _edgeMinimum)
+        (JR.set-field! f_minPathWeight this _minPathWeight)
+        (JR.set-field! f_maxPathWeight this _maxPathWeight))))
 (define (SimplePathFinderGraphVisitorFactory.jnew_3 _edgeMinimum _minPathWeight _maxPathWeight)
   (JR.clinitChain PathFinderGraphVisitorFactoryBase%)
   (define this (new SimplePathFinderGraphVisitorFactory% [jclass "SimplePathFinderGraphVisitorFactory"]))

@@ -33,7 +33,7 @@
     (define/public (jm_get_0)
     (let ([_resourceUtil JR.null][_inputStream JR.null][_inputStreamReader JR.null][_chars JR.null][_size JR.null][_partnerString JR.null][_commonStrings JR.null])
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (set! _commonStrings (CommonStrings.jm_getInstance_0))
             (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION _commonStrings) this (JR.get-field f_GET _commonStrings) _e)
             (jreturn (JR.get-field f_NULL_STRING (StringUtil.jm_getInstance_0)))))])

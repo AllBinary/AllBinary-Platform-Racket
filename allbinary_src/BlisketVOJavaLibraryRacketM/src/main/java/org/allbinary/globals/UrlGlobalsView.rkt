@@ -1,54 +1,51 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.globals
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.globals
 
--- local HashMap = require("java.util.HashMap")
-local DomNodeInterface = require("org.allbinary.data.tree.dom.DomNodeInterface")
-local ModDomHelper = require("org.allbinary.data.tree.dom.ModDomHelper")
-local StdUtil = require("org.allbinary.logic.StdUtil")
-local Document = require("org.w3c.dom.Document")
-local Node = require("org.w3c.dom.Node")
+(require racket/class racket/lazy-require
+  "../../../allbinary_java.rkt"
+  "../../../java/util/HashMap.rkt"
+  "../../../org/allbinary/data/tree/dom/DomNodeInterface.rkt")
+(lazy-require ["../../../org/allbinary/data/tree/dom/ModDomHelper.rkt" (ModDomHelper.jm_createNameValueNodes_3)])
+(lazy-require ["../../../org/allbinary/logic/StdUtil.rkt" (StdUtil.jm_getInstance_0)])
+(lazy-require ["./UrlGlobalsData.rkt" (UrlGlobalsData.jstatic_WEBAPPPATH UrlGlobalsData.jstatic_NAME)])
+(lazy-require ["./URLGLOBALS.rkt" (URLGLOBALS.jm_getWebappPath_0)])
+(provide (all-defined-out))
+(provide (all-from-out "../../../org/allbinary/data/tree/dom/DomNodeInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define UrlGlobalsView%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.globals.UrlGlobalsView")
+    (define/public (jm_toXmlNode_1 _document)
+    (let ([_hashMap JR.null][_node JR.null])
+      (let/ec jreturn
+        (set! _hashMap (JR.send (StdUtil.jm_getInstance_0) jm_createHashMap_0))
+        (JR.send _hashMap jm_put_2 (UrlGlobalsData.jstatic_WEBAPPPATH) (URLGLOBALS.jm_getWebappPath_0))
+        (set! _node (ModDomHelper.jm_createNameValueNodes_3 _document (UrlGlobalsData.jstatic_NAME) _hashMap))
+        (jreturn _node))))))
+(define (UrlGlobalsView.jclassValue) UrlGlobalsView%)
+(JR.registerType "UrlGlobalsView" UrlGlobalsView%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local UrlGlobalsView = {}
-UrlGlobalsView.__index = UrlGlobalsView
-UrlGlobalsView.className = "UrlGlobalsView"
-
-
-function UrlGlobalsView.new()
-    local self = setmetatable({}, UrlGlobalsView)
-    return self
-end
+(define (UrlGlobalsView.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
+(define (UrlGlobalsView.jnew_0)
+  (define this (new UrlGlobalsView% [jclass "UrlGlobalsView"]))
+  (UrlGlobalsView.jinit_0 this)
+  this)
 
 
--- throws Exception
-function UrlGlobalsView:toXmlNode(document)
-        local hashMap = StdUtil.getInstance():createHashMap()
-        hashMap:put(UrlGlobalsData.WEBAPPPATH, org.allbinary.globals.URLGLOBALS:getWebappPath())
-        local node = ModDomHelper.createNameValueNodes(document, UrlGlobalsData.NAME, hashMap)
-        return node
-end
-
-return UrlGlobalsView
 

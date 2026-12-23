@@ -14,6 +14,7 @@
 (define ABTextItem%
   (class CustomCustomItem%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.form.item.ABTextItem")
     (define/public (jm_keyPressed_1 _keyCode)
     (let ()
       (let/ec jreturn (void))))
@@ -41,6 +42,7 @@
       (let/ec jreturn
         (super jm_paintXY_3 _graphics _x _y))))))
 (define (ABTextItem.jclassValue) ABTextItem%)
+(JR.registerType "ABTextItem" ABTextItem%)
 
 (JR.registerClass! ABTextItem% CustomCustomItem% #f)
 

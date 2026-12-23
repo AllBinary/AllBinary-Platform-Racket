@@ -1,65 +1,59 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.logic.math.vector
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.math.vector
 
-local BasicDecimal = require("org.allbinary.logic.math.BasicDecimal")
-local MathVectorInterface = require("org.allbinary.logic.math.vector.MathVectorInterface")
+(require racket/class racket/lazy-require
+  "../../../../../allbinary_java.rkt"
+  "./MathVectorInterface.rkt")
+(provide (all-defined-out))
+(provide (all-from-out "./MathVectorInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define MathVector%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.math.vector.MathVector")
+    (field [f_magnitudeBasicDecimal JR.null])
+    (field [f_direction 0])
+    (field [f_resultBasicDecimal JR.null])
+    (define/public (jm_getMagnitude_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_magnitudeBasicDecimal this)))))
+    (define/public (jm_getDirection_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_direction this)))))
+    (define/public (jm_getResult_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_resultBasicDecimal this)))))))
+(define (MathVector.jclassValue) MathVector%)
+(JR.registerType "MathVector" MathVector%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local MathVector = {}
-MathVector.__index = MathVector
-MathVector.className = "MathVector"
-
-function MathVector:_init_fields()
-    self.magnitudeBasicDecimal = nil
-    self.direction = nil
-    self.resultBasicDecimal = nil
-end
-
-
-function MathVector.new(magnitudeBasicDecimal, direction)
-    local self = setmetatable({}, MathVector)
-    self:_init_fields()
-        self.magnitudeBasicDecimal = magnitudeBasicDecimal
-        self.direction = direction
-    return self
-end
-
-
-function MathVector:getMagnitude()
-        return self.magnitudeBasicDecimal
-end
-
-
-function MathVector:getDirection()
-        return self.direction
-end
+(define (MathVector.jinit_2 this _magnitudeBasicDecimal _direction)
+    
+    
+    
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_magnitudeBasicDecimal this _magnitudeBasicDecimal)
+        (JR.set-field! f_direction this _direction))))
+(define (MathVector.jnew_2 _magnitudeBasicDecimal _direction)
+  (define this (new MathVector% [jclass "MathVector"]))
+  (MathVector.jinit_2 this _magnitudeBasicDecimal _direction)
+  this)
 
 
-function MathVector:getResult()
-        return self.resultBasicDecimal
-end
-
-return MathVector
 

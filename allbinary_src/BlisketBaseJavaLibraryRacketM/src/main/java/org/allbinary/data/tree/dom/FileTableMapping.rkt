@@ -1,93 +1,82 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.data.tree.dom
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.data.tree.dom
 
--- local HashMap = require("java.util.HashMap")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
-local TableMappingInterface = require("org.allbinary.data.tables.TableMappingInterface")
-local StdUtil = require("org.allbinary.logic.StdUtil")
-local AbFile = require("org.allbinary.logic.io.file.AbFile")
-local FileData = require("org.allbinary.logic.io.file.FileData")
-local AbPathData = require("org.allbinary.logic.io.path.AbPathData")
-local PathUtil = require("org.allbinary.logic.io.path.PathUtil")
+(require racket/class racket/lazy-require
+  "../../../../../allbinary_java.rkt"
+  "../../../../../java/util/HashMap.rkt"
+  "../../../../../org/allbinary/data/tables/TableMappingInterface.rkt"
+  "../../../../../java/lang/Boolean.rkt")
+(lazy-require ["../../../../../org/allbinary/util/BasicArrayListD.rkt" (BasicArrayListD.jnew_0)])
+(lazy-require ["../../../../../org/allbinary/logic/StdUtil.rkt" (StdUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/logic/io/file/FileData.rkt" (FileData.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/logic/io/path/AbPathData.rkt" (AbPathData.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/logic/io/path/PathUtil.rkt" (PathUtil.jm_getInstance_0)])
+(provide (all-defined-out))
+(provide (all-from-out "../../../../../org/allbinary/data/tables/TableMappingInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define FileTableMapping%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.data.tree.dom.FileTableMapping")
+    (field [f_file JR.null])
+    (define/public (jm_getKey_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.send (JR.get-field f_file this) jm_getPath_0)))))
+    (define/public (jm_toVector_0)
+    (let ([_filePropertyVector JR.null])
+      (let/ec jreturn
+        (set! _filePropertyVector (BasicArrayListD.jnew_0))
+        (JR.send _filePropertyVector jm_add_1 (JR.send (JR.get-field f_file this) jm_getAbsolutePath_0))
+        (JR.send _filePropertyVector jm_add_1 (JR.send (JR.get-field f_file this) jm_getCanonicalPath_0))
+        (JR.send _filePropertyVector jm_add_1 (JR.send (JR.get-field f_file this) jm_getName_0))
+        (JR.send _filePropertyVector jm_add_1 (JR.send (JR.get-field f_file this) jm_getParent_0))
+        (JR.send _filePropertyVector jm_add_1 (JR.send (JR.get-field f_file this) jm_getPath_0))
+        (jreturn _filePropertyVector))))
+    (define/public (jm_toHashMap_0)
+    (let ([_filePropertyHashMap JR.null][_pathData JR.null][_pathUtil JR.null][_rootFileName JR.null][_fileData JR.null])
+      (let/ec jreturn
+        (set! _filePropertyHashMap (JR.send (StdUtil.jm_getInstance_0) jm_createHashMap_0))
+        (set! _pathData (AbPathData.jm_getInstance_0))
+        (set! _pathUtil (PathUtil.jm_getInstance_0))
+        (set! _rootFileName (JR.send _pathData jm_getNameFromPath_1 (JR.send _pathUtil jm_getWithoutExtension_1 (JR.send (JR.get-field f_file this) jm_getPath_0))))
+        (set! _fileData (FileData.jm_getInstance_0))
+        (JR.send _filePropertyHashMap jm_put_2 (JR.get-field f_ROOT_NAME _fileData) _rootFileName)
+        (JR.send _filePropertyHashMap jm_put_2 (JR.get-field f_ISFILE _fileData) (JR.toString (Boolean.jm_valueOf_1 (JR.send (JR.get-field f_file this) jm_isFile_0))))
+        (JR.send _filePropertyHashMap jm_put_2 (JR.get-field f_ISDIRECTORY _fileData) (JR.toString (Boolean.jm_valueOf_1 (JR.send (JR.get-field f_file this) jm_isDirectory_0))))
+        (JR.send _filePropertyHashMap jm_put_2 (JR.get-field f_ISHIDDEN _fileData) (JR.toString (Boolean.jm_valueOf_1 (JR.send (JR.get-field f_file this) jm_isHidden_0))))
+        (JR.send _filePropertyHashMap jm_put_2 (JR.get-field f_ISABSOLUTE _fileData) (JR.toString (Boolean.jm_valueOf_1 (JR.send (JR.get-field f_file this) jm_isAbsolute_0))))
+        (JR.send _filePropertyHashMap jm_put_2 (JR.get-field f_ABSOLUTE_PATH _fileData) (JR.send (JR.get-field f_file this) jm_getAbsolutePath_0))
+        (JR.send _filePropertyHashMap jm_put_2 (JR.get-field f_CANONICAL_PATH _fileData) (JR.send (JR.get-field f_file this) jm_getCanonicalPath_0))
+        (JR.send _filePropertyHashMap jm_put_2 (JR.get-field f_NAME _fileData) (JR.send (JR.get-field f_file this) jm_getName_0))
+        (JR.send _filePropertyHashMap jm_put_2 (JR.get-field f_PARENT _fileData) (JR.send (JR.get-field f_file this) jm_getParent_0))
+        (JR.send _filePropertyHashMap jm_put_2 (JR.get-field f_PATH _fileData) (JR.send (JR.get-field f_file this) jm_getPath_0))
+        (jreturn _filePropertyHashMap))))))
+(define (FileTableMapping.jclassValue) FileTableMapping%)
+(JR.registerType "FileTableMapping" FileTableMapping%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local FileTableMapping = {}
-FileTableMapping.__index = FileTableMapping
-FileTableMapping.className = "FileTableMapping"
-
-function FileTableMapping:_init_fields()
-    self.file = nil
-end
+(define (FileTableMapping.jinit_1 this _file)
+    
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_file this _file))))
+(define (FileTableMapping.jnew_1 _file)
+  (define this (new FileTableMapping% [jclass "FileTableMapping"]))
+  (FileTableMapping.jinit_1 this _file)
+  this)
 
 
-function FileTableMapping.new(file)
-    local self = setmetatable({}, FileTableMapping)
-    self:_init_fields()
-        self.file = file
-    return self
-end
-
-
--- throws Exception
-function FileTableMapping:getKey()
-        return self.file:getPath()
-end
-
-
--- throws Exception
-function FileTableMapping:toVector()
-        local filePropertyVector = BasicArrayListD.new()
-        filePropertyVector:add(self.file:getAbsolutePath())
-        filePropertyVector:add(self.file:getCanonicalPath())
-        filePropertyVector:add(self.file:getName())
-        filePropertyVector:add(self.file:getParent())
-        filePropertyVector:add(self.file:getPath())
-        return filePropertyVector
-end
-
-
--- throws Exception
-function FileTableMapping:toHashMap()
-        local filePropertyHashMap = StdUtil.getInstance():createHashMap()
-        local pathData = AbPathData.getInstance()
-        local pathUtil = PathUtil.getInstance()
-        local rootFileName = pathData:getNameFromPath(pathUtil:getWithoutExtension(self.file:getPath()))
-        local fileData = FileData.getInstance()
-        filePropertyHashMap:put(fileData.ROOT_NAME, rootFileName)
-        filePropertyHashMap:put(fileData.ISFILE, tostring(tostring(self.file:isFile())))
-        filePropertyHashMap:put(fileData.ISDIRECTORY, tostring(tostring(self.file:isDirectory())))
-        filePropertyHashMap:put(fileData.ISHIDDEN, tostring(tostring(self.file:isHidden())))
-        filePropertyHashMap:put(fileData.ISABSOLUTE, tostring(tostring(self.file:isAbsolute())))
-        filePropertyHashMap:put(fileData.ABSOLUTE_PATH, self.file:getAbsolutePath())
-        filePropertyHashMap:put(fileData.CANONICAL_PATH, self.file:getCanonicalPath())
-        filePropertyHashMap:put(fileData.NAME, self.file:getName())
-        filePropertyHashMap:put(fileData.PARENT, self.file:getParent())
-        filePropertyHashMap:put(fileData.PATH, self.file:getPath())
-        return filePropertyHashMap
-end
-
-return FileTableMapping
 

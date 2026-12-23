@@ -21,8 +21,10 @@
 
 (define RaceTrackRoadsGeographicMapCellHistoryFactory%
   (class JObject%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.graphics.geography.map.racetrack.RaceTrackRoadsGeographicMapCellHistoryFactory")))
 (define (RaceTrackRoadsGeographicMapCellHistoryFactory.jclassValue) RaceTrackRoadsGeographicMapCellHistoryFactory%)
+(JR.registerType "RaceTrackRoadsGeographicMapCellHistoryFactory" RaceTrackRoadsGeographicMapCellHistoryFactory%)
 
 (define RaceTrackRoadsGeographicMapCellHistoryFactory.jcell_geographicMapCellHistory 'jnone)
 (define (RaceTrackRoadsGeographicMapCellHistoryFactory.jstatic_geographicMapCellHistory)

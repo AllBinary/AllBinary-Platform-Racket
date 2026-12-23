@@ -1,94 +1,93 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.logic.visual.transform.info
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.visual.transform.info
 
-local DomNodeInterface = require("org.allbinary.data.tree.dom.DomNodeInterface")
-local Attr = require("org.w3c.dom.Attr")
-local Document = require("org.w3c.dom.Document")
-local NamedNodeMap = require("org.w3c.dom.NamedNodeMap")
-local Node = require("org.w3c.dom.Node")
-local TransformInfoDomNode = require("org.allbinary.logic.visual.transform.info.TransformInfoDomNode")
+(require racket/class racket/lazy-require
+  "../../../../../../allbinary_java.rkt"
+  "../../../../../../org/allbinary/data/tree/dom/DomNodeInterface.rkt"
+  "./TransformInfoDomNode.rkt")
+(lazy-require ["./TransformInfoData.rkt" (TransformInfoData.jm_getInstance_0)])
+(provide (all-defined-out))
+(provide (all-from-out "./TransformInfoDomNode.rkt"))
+(provide (all-from-out "../../../../../../org/allbinary/data/tree/dom/DomNodeInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define TransformInfoDomNodeView%
+  (class TransformInfoDomNode%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.visual.transform.info.TransformInfoDomNodeView")
+    (define/public (jm_toXmlNode_1 _document)
+    (let ([_transformInfoData JR.null][_subViewNode JR.null][_viewNameAttr JR.null][_componentNodeAttributes JR.null][_mappedNameAttr JR.null])
+      (let/ec jreturn
+        (set! _transformInfoData (TransformInfoData.jm_getInstance_0))
+        (set! _subViewNode (JR.send _document jm_createElement_1 (JR.get-field f_NAME _transformInfoData)))
+        (set! _viewNameAttr (JR.send _document jm_createAttribute_1 (JR.get-field f_NAME _transformInfoData)))
+        (JR.send _viewNameAttr jm_setValue_1 (JR.send (JR.send this jm_getTransformInfoInterface_0) jm_getName_0))
+        (set! _componentNodeAttributes (JR.send _subViewNode jm_getAttributes_0))
+        (JR.send _componentNodeAttributes jm_setNamedItem_1 _viewNameAttr)
+        (when (not (JR.null? (JR.send this jm_getMappedName_0)))
+            (begin
+            (set! _mappedNameAttr (JR.send _document jm_createAttribute_1 (JR.get-field f_MAPPED _transformInfoData)))
+            (JR.send _mappedNameAttr jm_setValue_1 (JR.send this jm_getMappedName_0))
+            (JR.send _componentNodeAttributes jm_setNamedItem_1 _mappedNameAttr)))
+        (jreturn _subViewNode))))))
+(define (TransformInfoDomNodeView.jclassValue) TransformInfoDomNodeView%)
+(JR.registerType "TransformInfoDomNodeView" TransformInfoDomNodeView%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! TransformInfoDomNodeView% TransformInfoDomNode% #f)
 
-local TransformInfoDomNodeView = {}
-TransformInfoDomNodeView.__index = TransformInfoDomNodeView
-TransformInfoDomNodeView.className = "TransformInfoDomNodeView"
-setmetatable(TransformInfoDomNodeView, {__index = TransformInfoDomNode})
+(define (TransformInfoDomNodeView.jinit_2 this jp1 jp2)
+      (cond
+        [(and (or (JR.null? jp1) (string? jp1)) (or (JR.null? jp2) (string? jp2)))
+         ((lambda (_name _mappedName)
+  (TransformInfoDomNode.jinit_2 this _name _mappedName)
+    (let ()
+      (let/ec jreturn
+        (void)))) jp1 jp2)]
+        [else
+         ((lambda (_transformInfoInterface _mapping)
+  (TransformInfoDomNode.jinit_2 this _transformInfoInterface _mapping)
+    (let ()
+      (let/ec jreturn
+        (void)))) jp1 jp2)]))
 
-function TransformInfoDomNodeView.new(...)
-    local count = select("#", ...)
-    if count == 2 then return TransformInfoDomNodeView._new2(...)
-    elseif count == 1 then return TransformInfoDomNodeView._new1(...)
-    elseif count == 2 then return TransformInfoDomNodeView._new2(...)
-    elseif count == 1 then return TransformInfoDomNodeView._new1(...)
-    end
-end
+(define (TransformInfoDomNodeView.jnew_2 jp1 jp2)
+  (JR.clinitChain TransformInfoDomNode%)
+  (define this (new TransformInfoDomNodeView% [jclass "TransformInfoDomNodeView"]))
+  (TransformInfoDomNodeView.jinit_2 this jp1 jp2)
+  this)
 
+(define (TransformInfoDomNodeView.jinit_1 this jp1)
+      (cond
+        [(and (or (JR.null? jp1) (string? jp1)))
+         ((lambda (_name)
+  (TransformInfoDomNode.jinit_2 this _name JR.null)
+    (let ()
+      (let/ec jreturn
+        (void)))) jp1)]
+        [else
+         ((lambda (_transformInfoInterface)
+  (TransformInfoDomNode.jinit_1 this _transformInfoInterface)
+    (let ()
+      (let/ec jreturn
+        (void)))) jp1)]))
 
-function TransformInfoDomNodeView._new2(transformInfoInterface, mapping)
-    local self = setmetatable(TransformInfoDomNode.new(transformInfoInterface, mapping), TransformInfoDomNodeView)
-        -- super(...) made self above
-    return self
-end
-
-
-function TransformInfoDomNodeView._new1(transformInfoInterface)
-    local self = setmetatable(TransformInfoDomNode.new(transformInfoInterface), TransformInfoDomNodeView)
-        -- super(...) made self above
-    return self
-end
-
-
-function TransformInfoDomNodeView._new2(name, mappedName)
-    local self = setmetatable(TransformInfoDomNode.new(name, mappedName), TransformInfoDomNodeView)
-        -- super(...) made self above
-    return self
-end
-
-
-function TransformInfoDomNodeView._new1(name)
-    local self = setmetatable(TransformInfoDomNode.new(name, nil), TransformInfoDomNodeView)
-        -- super(...) made self above
-    return self
-end
+(define (TransformInfoDomNodeView.jnew_1 jp1)
+  (JR.clinitChain TransformInfoDomNode%)
+  (define this (new TransformInfoDomNodeView% [jclass "TransformInfoDomNodeView"]))
+  (TransformInfoDomNodeView.jinit_1 this jp1)
+  this)
 
 
--- throws Exception
-function TransformInfoDomNodeView:toXmlNode(document)
-        local transformInfoData = TransformInfoData.getInstance()
-        local subViewNode = document:createElement(transformInfoData.NAME)
-        local viewNameAttr = document:createAttribute(transformInfoData.NAME)
-        viewNameAttr:setValue(self:getTransformInfoInterface():getName())
-        local componentNodeAttributes = subViewNode:getAttributes()
-        componentNodeAttributes:setNamedItem(viewNameAttr)
-        if self:getMappedName() ~= nil then
-            local mappedNameAttr = document:createAttribute(transformInfoData.MAPPED)
-            mappedNameAttr:setValue(self:getMappedName())
-            componentNodeAttributes:setNamedItem(mappedNameAttr)
-        end
-        return subViewNode
-end
-
-return TransformInfoDomNodeView
 

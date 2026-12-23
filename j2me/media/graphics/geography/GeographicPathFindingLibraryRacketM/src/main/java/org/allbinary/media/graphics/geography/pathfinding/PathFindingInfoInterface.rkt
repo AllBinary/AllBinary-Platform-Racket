@@ -21,6 +21,7 @@
 (define PathFindingInfoInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.graphics.geography.pathfinding.PathFindingInfoInterface")
     (define/public (jm_getStartPathFindingNodeList_0)
       (raise (JR.newException "AbstractMethodError" "getStartPathFindingNodeList")))
     (define/public (jm_getEndPathFindingNodeList_0)
@@ -28,6 +29,7 @@
     (define/public (jm_getPathFinder_0)
       (raise (JR.newException "AbstractMethodError" "getPathFinder")))))
 (define (PathFindingInfoInterface.jclassValue) PathFindingInfoInterface%)
+(JR.registerType "PathFindingInfoInterface" PathFindingInfoInterface%)
 
 (define (PathFindingInfoInterface.jinit_0 this)
   (void))

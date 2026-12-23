@@ -24,11 +24,13 @@
 (define MotionJ2MEGameInputMapping%
   (class J2MEGameInputMapping%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.input.MotionJ2MEGameInputMapping")
     (define/override (jm_getDefault_0)
     (let ()
       (let/ec jreturn
-        (jreturn (send (MotionJ2MEDefaultGameInputMapping.jnew_0) jm_getInputMapping_0)))))))
+        (jreturn (JR.send (MotionJ2MEDefaultGameInputMapping.jnew_0) jm_getInputMapping_0)))))))
 (define (MotionJ2MEGameInputMapping.jclassValue) MotionJ2MEGameInputMapping%)
+(JR.registerType "MotionJ2MEGameInputMapping" MotionJ2MEGameInputMapping%)
 
 (JR.registerClass! MotionJ2MEGameInputMapping% J2MEGameInputMapping% #f)
 

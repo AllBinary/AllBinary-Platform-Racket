@@ -26,28 +26,30 @@
 (define WaypointPathRunnable%
   (class WaypointPathRunnableBase%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.layer.WaypointPathRunnable")
     (field [f_logUtil JR.null])
     (define/override (jm_run_0)
     (let ([_waypointBehavior JR.null][_geographicMapCellPosition JR.null][_commonStrings JR.null])
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (_e)
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (set! _commonStrings (CommonStrings.jm_getInstance_0))
-            (send (get-field f_logUtil this) jm_put_4 (get-field f_EXCEPTION _commonStrings) this (get-field f_RUN _commonStrings) _e)
-            (send this jm_setRunning_1 #f))])
-            (JR.className (JR.className (get-field f_pathFindingLayer this)))
-            (set! _waypointBehavior (JR.className (get-field f_pathFindingLayer this)))
-            (set! _geographicMapCellPosition (JR.className (get-field f_pathFindingLayer this)))
+            (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION _commonStrings) this (JR.get-field f_RUN _commonStrings) _e)
+            (JR.send this jm_setRunning_1 #f)))])
+            (JR.send (JR.send (JR.get-field f_pathFindingLayer this) jm_getWaypointRunnableLogHelper_0) jm_start_1 (JR.get-field f_pathFindingLayer this))
+            (set! _waypointBehavior (JR.send (JR.get-field f_pathFindingLayer this) jm_getWaypointBehavior_0))
+            (set! _geographicMapCellPosition (JR.send (JR.get-field f_pathFindingLayer this) jm_getCurrentGeographicMapCellPosition_0))
             (when (JR.null? _geographicMapCellPosition)
                 (begin
                 (raise (JR.newException "Exception" "Should never be running here"))))
-            (send _waypointBehavior jm_setWaypointPathsList_1 (JR.className (JR.className (JR.className (get-field f_targetPathFindingLayer this)))))
-            (JR.className (JR.className (get-field f_pathFindingLayer this)))
-            (Thread.jm_sleep_1 (JR.i64 (+ 15 (JR.i32 (* (get-field f_priorityP this) 2)))))))))
+            (JR.send _waypointBehavior jm_setWaypointPathsList_1 (JR.send (JR.send (JR.send (JR.get-field f_targetPathFindingLayer this) jm_getWaypointBehavior_0) jm_getWaypoint_0) jm_getPathsListRunnable_1 _geographicMapCellPosition))
+            (JR.send (JR.send (JR.get-field f_pathFindingLayer this) jm_getWaypointRunnableLogHelper_0) jm_end_1 (JR.get-field f_pathFindingLayer this))
+            (Thread.jm_sleep_1 (JR.i64 (+ (JR.castIntegral 'LONG 15) (JR.i32 (* (JR.get-field f_priorityP this) 2)))))))))
     (define/override (jm_isDone_0)
     (let ()
       (let/ec jreturn
         (jreturn #t))))))
 (define (WaypointPathRunnable.jclassValue) WaypointPathRunnable%)
+(JR.registerType "WaypointPathRunnable" WaypointPathRunnable%)
 
 (JR.registerClass! WaypointPathRunnable% WaypointPathRunnableBase% #f)
 

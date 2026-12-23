@@ -1,104 +1,63 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.business.advertisement.search
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.business.advertisement.search
 
--- local HashMap = require("java.util.HashMap")
-local AdvertisementCategoryInterface = require("org.allbinary.business.advertisement.search.category.AdvertisementCategoryInterface")
-local AdvertisementWebsiteInterface = require("org.allbinary.business.advertisement.search.website.AdvertisementWebsiteInterface")
-local PriceConstraintInterface = require("org.allbinary.logic.control.contraints.price.PriceConstraintInterface")
-local TwoDimensionalConstraintInterface = require("org.allbinary.logic.control.contraints.size.TwoDimensionalConstraintInterface")
+(require racket/class racket/lazy-require
+  "../../../../../allbinary_java.rkt"
+  "../../../../../java/util/HashMap.rkt")
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define AdvertisementSearchInterface%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.business.advertisement.search.AdvertisementSearchInterface")
+    (define/public (jm_getWebSite_0)
+      (raise (JR.newException "AbstractMethodError" "getWebSite")))
+    (define/public (jm_getCategory_0)
+      (raise (JR.newException "AbstractMethodError" "getCategory")))
+    (define/public (jm_getSizeConstraints_0)
+      (raise (JR.newException "AbstractMethodError" "getSizeConstraints")))
+    (define/public (jm_getPricingConstraints_0)
+      (raise (JR.newException "AbstractMethodError" "getPricingConstraints")))
+    (define/public (jm_getPageNumber_0)
+      (raise (JR.newException "AbstractMethodError" "getPageNumber")))
+    (define/public (jm_getProductsPerPage_0)
+      (raise (JR.newException "AbstractMethodError" "getProductsPerPage")))
+    (define/public (jm_getSearchParams_0)
+      (raise (JR.newException "AbstractMethodError" "getSearchParams")))
+    (define/public (jm_setCategory_1 _advertisementCategoryInterface)
+      (raise (JR.newException "AbstractMethodError" "setCategory")))
+    (define/public (jm_setSizeConstraints_1 _twoDimensionConstraintsInterface)
+      (raise (JR.newException "AbstractMethodError" "setSizeConstraints")))
+    (define/public (jm_setPricingConstraints_1 _priceConstraintInterface)
+      (raise (JR.newException "AbstractMethodError" "setPricingConstraints")))
+    (define/public (jm_setPageNumber_1 _pageNumber)
+      (raise (JR.newException "AbstractMethodError" "setPageNumber")))
+    (define/public (jm_setProductsPerPage_1 _productsPerPage)
+      (raise (JR.newException "AbstractMethodError" "setProductsPerPage")))
+    (define/public (jm_setSearchParams_1 _columnAndKeywordHashMap)
+      (raise (JR.newException "AbstractMethodError" "setSearchParams")))))
+(define (AdvertisementSearchInterface.jclassValue) AdvertisementSearchInterface%)
+(JR.registerType "AdvertisementSearchInterface" AdvertisementSearchInterface%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
--- Java interface
-local AdvertisementSearchInterface = {}
-AdvertisementSearchInterface.__index = AdvertisementSearchInterface
-AdvertisementSearchInterface.className = "AdvertisementSearchInterface"
-
-
-function AdvertisementSearchInterface:getWebSite()
-    error("abstract method getWebSite")
-end
-
-
-function AdvertisementSearchInterface:getCategory()
-    error("abstract method getCategory")
-end
-
-
-function AdvertisementSearchInterface:getSizeConstraints()
-    error("abstract method getSizeConstraints")
-end
-
-
-function AdvertisementSearchInterface:getPricingConstraints()
-    error("abstract method getPricingConstraints")
-end
-
-
-function AdvertisementSearchInterface:getPageNumber()
-    error("abstract method getPageNumber")
-end
-
-
-function AdvertisementSearchInterface:getProductsPerPage()
-    error("abstract method getProductsPerPage")
-end
+(define (AdvertisementSearchInterface.jinit_0 this)
+  (void))
+(define (AdvertisementSearchInterface.jnew_0)
+  (define this (new AdvertisementSearchInterface% [jclass "AdvertisementSearchInterface"]))
+  (AdvertisementSearchInterface.jinit_0 this)
+  this)
 
 
-function AdvertisementSearchInterface:getSearchParams()
-    error("abstract method getSearchParams")
-end
-
-
-function AdvertisementSearchInterface:setCategory(advertisementCategoryInterface)
-    error("abstract method setCategory")
-end
-
-
-function AdvertisementSearchInterface:setSizeConstraints(twoDimensionConstraintsInterface)
-    error("abstract method setSizeConstraints")
-end
-
-
-function AdvertisementSearchInterface:setPricingConstraints(priceConstraintInterface)
-    error("abstract method setPricingConstraints")
-end
-
-
-function AdvertisementSearchInterface:setPageNumber(pageNumber)
-    error("abstract method setPageNumber")
-end
-
-
-function AdvertisementSearchInterface:setProductsPerPage(productsPerPage)
-    error("abstract method setProductsPerPage")
-end
-
-
-function AdvertisementSearchInterface:setSearchParams(columnAndKeywordHashMap)
-    error("abstract method setSearchParams")
-end
-
-return AdvertisementSearchInterface
 

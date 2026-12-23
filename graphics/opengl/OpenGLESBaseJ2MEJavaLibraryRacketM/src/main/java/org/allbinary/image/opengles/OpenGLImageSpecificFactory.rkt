@@ -25,18 +25,20 @@
 (define OpenGLImageSpecificFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.image.opengles.OpenGLImageSpecificFactory")
     (field [f_imageFactory JR.null])
     (field [f_updating #f])
     (define/public (jm_setImageFactory_1 _imageFactory)
     (let ()
       (let/ec jreturn
-        (set-field! f_imageFactory this _imageFactory)
-        (PreLogUtil.jm_put_3 (send (send (send (StringMaker.jnew_0) jm_append_1 "Selected Image Factory: ") jm_append_1 (send (StringUtil.jm_getInstance_0) jm_toString_1 (get-field f_imageFactory this))) jm_toString_0) this "setImageFactory"))))
+        (JR.set-field! f_imageFactory this _imageFactory)
+        (PreLogUtil.jm_put_3 (JR.send (JR.send (JR.send (StringMaker.jnew_0) jm_append_1 "Selected Image Factory: ") jm_append_1 (JR.send (StringUtil.jm_getInstance_0) jm_toString_1 (JR.get-field f_imageFactory this))) jm_toString_0) this "setImageFactory"))))
     (define/public (jm_getImageFactory_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_imageFactory this)))))))
+        (jreturn (JR.get-field f_imageFactory this)))))))
 (define (OpenGLImageSpecificFactory.jclassValue) OpenGLImageSpecificFactory%)
+(JR.registerType "OpenGLImageSpecificFactory" OpenGLImageSpecificFactory%)
 
 (define OpenGLImageSpecificFactory.jcell_instance 'jnone)
 (define (OpenGLImageSpecificFactory.jstatic_instance)

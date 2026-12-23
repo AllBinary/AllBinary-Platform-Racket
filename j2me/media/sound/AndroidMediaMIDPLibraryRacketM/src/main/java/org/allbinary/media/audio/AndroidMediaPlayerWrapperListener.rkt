@@ -1,221 +1,286 @@
--- Generated Code Do Not Modify
--- package org.allbinary.media.audio
+#lang racket/base
+;; Generated Code Do Not Modify
+;; package org.allbinary.media.audio
 
--- local PlayerListener = require("javax.microedition.media.PlayerListener")
-local MediaPlayer = require("android.media.MediaPlayer")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local CommonLabels = require("org.allbinary.string.CommonLabels")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
+(require racket/class racket/lazy-require
+  "../../../../allbinary_java.rkt"
+  "./MediaPlayer_OnBufferingUpdateListener.rkt"
+  "./MediaPlayer_OnPreparedListener.rkt"
+  "./MediaPlayer_OnErrorListener.rkt"
+  "./MediaPlayer_OnCompletionListener.rkt")
+(lazy-require ["../../../../javax/microedition/media/PlayerListener.rkt" (PlayerListener.jstatic_DEVICE_UNAVAILABLE PlayerListener.jstatic_DEVICE_AVAILABLE PlayerListener.jstatic_ERROR PlayerListener.jstatic_END_OF_MEDIA)])
+(lazy-require ["../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/logic/string/StringMaker.rkt" (StringMaker.jnew_0)])
+(lazy-require ["../../../../org/allbinary/string/CommonLabels.rkt" (CommonLabels.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
+(lazy-require ["./AndroidMediaPlayerWrapper.rkt" (AndroidMediaPlayerWrapper.jstatic_NULL_ANDROID_MEDIA_PLAYER_WRAPPER)])
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define AndroidMediaPlayerWrapperListener%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.audio.AndroidMediaPlayerWrapperListener")
+    (field [f_logUtil JR.null])
+    (field [f_commonStrings JR.null])
+    (field [f_androidMediaPlayerWrapper JR.null])
+    (field [f_mOnBufferingUpdateListener JR.null])
+    (field [f_mOnPreparedListener JR.null])
+    (field [f_mOnErrorListener JR.null])
+    (field [f_mOnCompletionListener JR.null])))
+(define (AndroidMediaPlayerWrapperListener.jclassValue) AndroidMediaPlayerWrapperListener%)
+(JR.registerType "AndroidMediaPlayerWrapperListener" AndroidMediaPlayerWrapperListener%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define (AndroidMediaPlayerWrapperListener.jinit_1 this _androidMediaPlayerWrapper)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    (set-field! f_androidMediaPlayerWrapper this (AndroidMediaPlayerWrapper.jstatic_NULL_ANDROID_MEDIA_PLAYER_WRAPPER))
+    (set-field! f_mOnBufferingUpdateListener this (AndroidMediaPlayerWrapperListener_AndroidMediaPlayerOnBufferingUpdateListener.jnew_2 this this))
+    (set-field! f_mOnPreparedListener this (AndroidMediaPlayerWrapperListener_AndroidMediaPlayerOnPreparedListener.jnew_2 this this))
+    (set-field! f_mOnErrorListener this (AndroidMediaPlayerWrapperListener_AndroidMediaPlayerOnErrorListener.jnew_2 this this))
+    (set-field! f_mOnCompletionListener this (AndroidMediaPlayerWrapperListener_AndroidMediaPlayerOnCompletionListener.jnew_2 this this))
+    (let ([_mediaPlayer JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this (JR.get-field f_CONSTRUCTOR (JR.get-field f_commonStrings this)) _e)))])
+            (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.get-field f_START (JR.get-field f_commonStrings this)) this (JR.get-field f_CONSTRUCTOR (JR.get-field f_commonStrings this)))
+            (JR.set-field! f_androidMediaPlayerWrapper this _androidMediaPlayerWrapper)
+            (set! _mediaPlayer (JR.send _androidMediaPlayerWrapper jm_getMediaPlayer_0))
+            (JR.send _mediaPlayer jm_setOnCompletionListener_1 (JR.get-field f_mOnCompletionListener this))
+            (JR.send _mediaPlayer jm_setOnBufferingUpdateListener_1 (JR.get-field f_mOnBufferingUpdateListener this))
+            (JR.send _mediaPlayer jm_setOnPreparedListener_1 (JR.get-field f_mOnPreparedListener this))
+            (JR.send _mediaPlayer jm_setOnErrorListener_1 (JR.get-field f_mOnErrorListener this))))))
+(define (AndroidMediaPlayerWrapperListener.jnew_1 _androidMediaPlayerWrapper)
+  (define this (new AndroidMediaPlayerWrapperListener% [jclass "AndroidMediaPlayerWrapperListener"]))
+  (AndroidMediaPlayerWrapperListener.jinit_1 this _androidMediaPlayerWrapper)
+  this)
 
-local AndroidMediaPlayerWrapperListener = {}
-AndroidMediaPlayerWrapperListener.__index = AndroidMediaPlayerWrapperListener
-AndroidMediaPlayerWrapperListener.className = "AndroidMediaPlayerWrapperListener"
-local MediaPlayerOnBufferingUpdateListener = {}
-    MediaPlayerOnBufferingUpdateListener.__index = MediaPlayerOnBufferingUpdateListener
-    MediaPlayerOnBufferingUpdateListener.className = "MediaPlayerOnBufferingUpdateListener"
-    AndroidMediaPlayerWrapperListener.MediaPlayerOnBufferingUpdateListener = MediaPlayerOnBufferingUpdateListener
+(define AndroidMediaPlayerWrapperListener_MediaPlayerOnBufferingUpdateListener%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.audio.AndroidMediaPlayerWrapperListener_MediaPlayerOnBufferingUpdateListener")
+    (field [f_jouter JR.null])
+    (define/public (jm_onBufferingUpdate_2 _mediaPlayer _i)
+    (let ()
+      (let/ec jreturn (void))))))
+(define (AndroidMediaPlayerWrapperListener_MediaPlayerOnBufferingUpdateListener.jclassValue) AndroidMediaPlayerWrapperListener_MediaPlayerOnBufferingUpdateListener%)
+(JR.registerType "AndroidMediaPlayerWrapperListener_MediaPlayerOnBufferingUpdateListener" AndroidMediaPlayerWrapperListener_MediaPlayerOnBufferingUpdateListener%)
 
-    function MediaPlayerOnBufferingUpdateListener.new()
-        local self = setmetatable({}, MediaPlayerOnBufferingUpdateListener)
-        return self
-    end
-    
-
-    function AndroidMediaPlayerWrapperListener:onBufferingUpdate(mediaPlayer, i)
-    end
-
-local MediaPlayerOnPreparedListener = {}
-    MediaPlayerOnPreparedListener.__index = MediaPlayerOnPreparedListener
-    MediaPlayerOnPreparedListener.className = "MediaPlayerOnPreparedListener"
-    AndroidMediaPlayerWrapperListener.MediaPlayerOnPreparedListener = MediaPlayerOnPreparedListener
-
-    function MediaPlayerOnPreparedListener.new()
-        local self = setmetatable({}, MediaPlayerOnPreparedListener)
-        return self
-    end
-    
-
-    function AndroidMediaPlayerWrapperListener:onPrepared(mp)
-    end
-
-local MediaPlayerOnErrorListener = {}
-    MediaPlayerOnErrorListener.__index = MediaPlayerOnErrorListener
-    MediaPlayerOnErrorListener.className = "MediaPlayerOnErrorListener"
-    AndroidMediaPlayerWrapperListener.MediaPlayerOnErrorListener = MediaPlayerOnErrorListener
-
-    function MediaPlayerOnErrorListener.new()
-        local self = setmetatable({}, MediaPlayerOnErrorListener)
-        return self
-    end
-    
-
-    function AndroidMediaPlayerWrapperListener:onError(mp, what, extra)
-            return false
-    end
-
-local MediaPlayerOnCompletionListener = {}
-    MediaPlayerOnCompletionListener.__index = MediaPlayerOnCompletionListener
-    MediaPlayerOnCompletionListener.className = "MediaPlayerOnCompletionListener"
-    AndroidMediaPlayerWrapperListener.MediaPlayerOnCompletionListener = MediaPlayerOnCompletionListener
-
-    function MediaPlayerOnCompletionListener.new()
-        local self = setmetatable({}, MediaPlayerOnCompletionListener)
-        return self
-    end
-    
-
-    function AndroidMediaPlayerWrapperListener:onCompletion(mp)
-    end
-
-local AndroidMediaPlayerOnBufferingUpdateListener = {}
-    AndroidMediaPlayerOnBufferingUpdateListener.__index = AndroidMediaPlayerOnBufferingUpdateListener
-    AndroidMediaPlayerOnBufferingUpdateListener.className = "AndroidMediaPlayerOnBufferingUpdateListener"
-    setmetatable(AndroidMediaPlayerOnBufferingUpdateListener, {__index = MediaPlayerOnBufferingUpdateListener})
-    AndroidMediaPlayerWrapperListener.AndroidMediaPlayerOnBufferingUpdateListener = AndroidMediaPlayerOnBufferingUpdateListener
-
-    function AndroidMediaPlayerOnBufferingUpdateListener:_init_fields()
-        self.ON_BUFFERING_UPDATE = "onBufferingUpdate()"
-        self.androidMediaPlayerWrapperListener = nil
-    end
-    
-
-    function AndroidMediaPlayerWrapperListener.new(androidMediaPlayerWrapperListener)
-        local self = setmetatable(MediaPlayerOnBufferingUpdateListener.new(), AndroidMediaPlayerWrapperListener)
-        self:_init_fields()
-            self.androidMediaPlayerWrapperListener = androidMediaPlayerWrapperListener
-        return self
-    end
-    
-
-    function AndroidMediaPlayerWrapperListener:onBufferingUpdate(mediaPlayer, i)
-            local logUtil = LogUtil.getInstance()
-            logUtil:putF(tostring(StringMaker.new():append("Update buffer: "):appendint(i):append("%")), self, self.ON_BUFFERING_UPDATE)
-            self.androidMediaPlayerWrapperListener.androidMediaPlayerWrapper:update(PlayerListener.DEVICE_UNAVAILABLE)
-    end
-
-local AndroidMediaPlayerOnPreparedListener = {}
-    AndroidMediaPlayerOnPreparedListener.__index = AndroidMediaPlayerOnPreparedListener
-    AndroidMediaPlayerOnPreparedListener.className = "AndroidMediaPlayerOnPreparedListener"
-    setmetatable(AndroidMediaPlayerOnPreparedListener, {__index = MediaPlayerOnPreparedListener})
-    AndroidMediaPlayerWrapperListener.AndroidMediaPlayerOnPreparedListener = AndroidMediaPlayerOnPreparedListener
-
-    function AndroidMediaPlayerOnPreparedListener:_init_fields()
-        self.ON_PREPARE = "onPrepare()"
-        self.androidMediaPlayerWrapperListener = nil
-    end
-    
-
-    function AndroidMediaPlayerWrapperListener.new(androidMediaPlayerWrapperListener)
-        local self = setmetatable(MediaPlayerOnPreparedListener.new(), AndroidMediaPlayerWrapperListener)
-        self:_init_fields()
-            self.androidMediaPlayerWrapperListener = androidMediaPlayerWrapperListener
-        return self
-    end
-    
-
-    function AndroidMediaPlayerWrapperListener:onPrepared(mp)
-            local logUtil = LogUtil.getInstance()
-            local commonStrings = CommonStrings.getInstance()
-            logUtil:putF(commonStrings.START, self, self.ON_PREPARE)
-            self.androidMediaPlayerWrapperListener.androidMediaPlayerWrapper:update(PlayerListener.DEVICE_AVAILABLE)
-    end
-
-local AndroidMediaPlayerOnErrorListener = {}
-    AndroidMediaPlayerOnErrorListener.__index = AndroidMediaPlayerOnErrorListener
-    AndroidMediaPlayerOnErrorListener.className = "AndroidMediaPlayerOnErrorListener"
-    setmetatable(AndroidMediaPlayerOnErrorListener, {__index = MediaPlayerOnErrorListener})
-    AndroidMediaPlayerWrapperListener.AndroidMediaPlayerOnErrorListener = AndroidMediaPlayerOnErrorListener
-
-    function AndroidMediaPlayerOnErrorListener:_init_fields()
-        self.ON_ERROR = "onError()"
-        self.androidMediaPlayerWrapperListener = nil
-    end
-    
-
-    function AndroidMediaPlayerWrapperListener.new(androidMediaPlayerWrapperListener)
-        local self = setmetatable(MediaPlayerOnErrorListener.new(), AndroidMediaPlayerWrapperListener)
-        self:_init_fields()
-            self.androidMediaPlayerWrapperListener = androidMediaPlayerWrapperListener
-        return self
-    end
-    
-
-    function AndroidMediaPlayerWrapperListener:onError(mp, what, extra)
-            local logUtil = LogUtil.getInstance()
-            logUtil:putF(tostring(StringMaker.new():append(CommonLabels.getInstance().START_LABEL):append("What: "):appendint(what):append(" Extra: "):appendint(extra)), self, self.ON_ERROR)
-            self.androidMediaPlayerWrapperListener.androidMediaPlayerWrapper:update(PlayerListener.ERROR)
-            return true
-    end
-
-local AndroidMediaPlayerOnCompletionListener = {}
-    AndroidMediaPlayerOnCompletionListener.__index = AndroidMediaPlayerOnCompletionListener
-    AndroidMediaPlayerOnCompletionListener.className = "AndroidMediaPlayerOnCompletionListener"
-    setmetatable(AndroidMediaPlayerOnCompletionListener, {__index = MediaPlayerOnCompletionListener})
-    AndroidMediaPlayerWrapperListener.AndroidMediaPlayerOnCompletionListener = AndroidMediaPlayerOnCompletionListener
-
-    function AndroidMediaPlayerOnCompletionListener:_init_fields()
-        self.ON_COMPLETE = "onComplete()"
-        self.androidMediaPlayerWrapperListener = nil
-    end
-    
-
-    function AndroidMediaPlayerWrapperListener.new(androidMediaPlayerWrapperListener)
-        local self = setmetatable(MediaPlayerOnCompletionListener.new(), AndroidMediaPlayerWrapperListener)
-        self:_init_fields()
-            self.androidMediaPlayerWrapperListener = androidMediaPlayerWrapperListener
-        return self
-    end
-    
-
-    function AndroidMediaPlayerWrapperListener:onCompletion(mp)
-            local logUtil = LogUtil.getInstance()
-            local commonStrings = CommonStrings.getInstance()
-            logUtil:putF(commonStrings.START, self, self.ON_COMPLETE)
-            self.androidMediaPlayerWrapperListener.androidMediaPlayerWrapper:update(PlayerListener.END_OF_MEDIA)
-    end
+(define (AndroidMediaPlayerWrapperListener_MediaPlayerOnBufferingUpdateListener.jinit_1 this _jouter)
+        
+    (let ()
+      (let/ec jreturn
+            (JR.set-field! f_jouter this _jouter))))
+(define (AndroidMediaPlayerWrapperListener_MediaPlayerOnBufferingUpdateListener.jnew_1 _jouter)
+  (define this (new AndroidMediaPlayerWrapperListener_MediaPlayerOnBufferingUpdateListener% [jclass "AndroidMediaPlayerWrapperListener_MediaPlayerOnBufferingUpdateListener"]))
+  (AndroidMediaPlayerWrapperListener_MediaPlayerOnBufferingUpdateListener.jinit_1 this _jouter)
+  this)
 
 
-function AndroidMediaPlayerWrapperListener:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.commonStrings = CommonStrings.getInstance()
-    self.androidMediaPlayerWrapper = AndroidMediaPlayerWrapper.NULL_ANDROID_MEDIA_PLAYER_WRAPPER
-    self.mOnBufferingUpdateListener = AndroidMediaPlayerOnBufferingUpdateListener.new(self)
-    self.mOnPreparedListener = AndroidMediaPlayerOnPreparedListener.new(self)
-    self.mOnErrorListener = AndroidMediaPlayerOnErrorListener.new(self)
-    self.mOnCompletionListener = AndroidMediaPlayerOnCompletionListener.new(self)
-end
+(define AndroidMediaPlayerWrapperListener_MediaPlayerOnPreparedListener%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.audio.AndroidMediaPlayerWrapperListener_MediaPlayerOnPreparedListener")
+    (field [f_jouter JR.null])
+    (define/public (jm_onPrepared_1 _mp)
+    (let ()
+      (let/ec jreturn (void))))))
+(define (AndroidMediaPlayerWrapperListener_MediaPlayerOnPreparedListener.jclassValue) AndroidMediaPlayerWrapperListener_MediaPlayerOnPreparedListener%)
+(JR.registerType "AndroidMediaPlayerWrapperListener_MediaPlayerOnPreparedListener" AndroidMediaPlayerWrapperListener_MediaPlayerOnPreparedListener%)
+
+(define (AndroidMediaPlayerWrapperListener_MediaPlayerOnPreparedListener.jinit_1 this _jouter)
+        
+    (let ()
+      (let/ec jreturn
+            (JR.set-field! f_jouter this _jouter))))
+(define (AndroidMediaPlayerWrapperListener_MediaPlayerOnPreparedListener.jnew_1 _jouter)
+  (define this (new AndroidMediaPlayerWrapperListener_MediaPlayerOnPreparedListener% [jclass "AndroidMediaPlayerWrapperListener_MediaPlayerOnPreparedListener"]))
+  (AndroidMediaPlayerWrapperListener_MediaPlayerOnPreparedListener.jinit_1 this _jouter)
+  this)
 
 
-function AndroidMediaPlayerWrapperListener.new(androidMediaPlayerWrapper)
-    local self = setmetatable({}, AndroidMediaPlayerWrapperListener)
-    self:_init_fields()
-        local try_ok, try_error = pcall(function()
-            self.logUtil:putF(self.commonStrings.START, self, self.commonStrings.CONSTRUCTOR)
-            self.androidMediaPlayerWrapper = androidMediaPlayerWrapper
-            local mediaPlayer = androidMediaPlayerWrapper:getMediaPlayer()
-            mediaPlayer:setOnCompletionListener(self.mOnCompletionListener)
-            mediaPlayer:setOnBufferingUpdateListener(self.mOnBufferingUpdateListener)
-            mediaPlayer:setOnPreparedListener(self.mOnPreparedListener)
-            mediaPlayer:setOnErrorListener(self.mOnErrorListener)
-        end)
-        if not try_ok then
-            local e = try_error
-            self.logUtil:put(self.commonStrings.EXCEPTION, self, self.commonStrings.CONSTRUCTOR, e)
-        end
-    return self
-end
+(define AndroidMediaPlayerWrapperListener_MediaPlayerOnErrorListener%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.audio.AndroidMediaPlayerWrapperListener_MediaPlayerOnErrorListener")
+    (field [f_jouter JR.null])
+    (define/public (jm_onError_3 _mp _what _extra)
+    (let ()
+      (let/ec jreturn
+            (jreturn #f))))))
+(define (AndroidMediaPlayerWrapperListener_MediaPlayerOnErrorListener.jclassValue) AndroidMediaPlayerWrapperListener_MediaPlayerOnErrorListener%)
+(JR.registerType "AndroidMediaPlayerWrapperListener_MediaPlayerOnErrorListener" AndroidMediaPlayerWrapperListener_MediaPlayerOnErrorListener%)
 
-return AndroidMediaPlayerWrapperListener
+(define (AndroidMediaPlayerWrapperListener_MediaPlayerOnErrorListener.jinit_1 this _jouter)
+        
+    (let ()
+      (let/ec jreturn
+            (JR.set-field! f_jouter this _jouter))))
+(define (AndroidMediaPlayerWrapperListener_MediaPlayerOnErrorListener.jnew_1 _jouter)
+  (define this (new AndroidMediaPlayerWrapperListener_MediaPlayerOnErrorListener% [jclass "AndroidMediaPlayerWrapperListener_MediaPlayerOnErrorListener"]))
+  (AndroidMediaPlayerWrapperListener_MediaPlayerOnErrorListener.jinit_1 this _jouter)
+  this)
+
+
+(define AndroidMediaPlayerWrapperListener_MediaPlayerOnCompletionListener%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.audio.AndroidMediaPlayerWrapperListener_MediaPlayerOnCompletionListener")
+    (field [f_jouter JR.null])
+    (define/public (jm_onCompletion_1 _mp)
+    (let ()
+      (let/ec jreturn (void))))))
+(define (AndroidMediaPlayerWrapperListener_MediaPlayerOnCompletionListener.jclassValue) AndroidMediaPlayerWrapperListener_MediaPlayerOnCompletionListener%)
+(JR.registerType "AndroidMediaPlayerWrapperListener_MediaPlayerOnCompletionListener" AndroidMediaPlayerWrapperListener_MediaPlayerOnCompletionListener%)
+
+(define (AndroidMediaPlayerWrapperListener_MediaPlayerOnCompletionListener.jinit_1 this _jouter)
+        
+    (let ()
+      (let/ec jreturn
+            (JR.set-field! f_jouter this _jouter))))
+(define (AndroidMediaPlayerWrapperListener_MediaPlayerOnCompletionListener.jnew_1 _jouter)
+  (define this (new AndroidMediaPlayerWrapperListener_MediaPlayerOnCompletionListener% [jclass "AndroidMediaPlayerWrapperListener_MediaPlayerOnCompletionListener"]))
+  (AndroidMediaPlayerWrapperListener_MediaPlayerOnCompletionListener.jinit_1 this _jouter)
+  this)
+
+
+(define AndroidMediaPlayerWrapperListener_AndroidMediaPlayerOnBufferingUpdateListener%
+  (class AndroidMediaPlayerWrapperListener_MediaPlayerOnBufferingUpdateListener%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.audio.AndroidMediaPlayerWrapperListener_AndroidMediaPlayerOnBufferingUpdateListener")
+    (field [f_ON_BUFFERING_UPDATE JR.null])
+    (field [f_androidMediaPlayerWrapperListener JR.null])
+    (define/override (jm_onBufferingUpdate_2 _mediaPlayer _i)
+    (let ([_logUtil JR.null])
+      (let/ec jreturn
+            (set! _logUtil (LogUtil.jm_getInstance_0))
+            (JR.send _logUtil jm_putF_3 (JR.send (JR.send (JR.send (JR.send (StringMaker.jnew_0) jm_append_1 "Update buffer: ") jm_appendint_1 _i) jm_append_1 "%") jm_toString_0) this (JR.get-field f_ON_BUFFERING_UPDATE this))
+            (JR.send (JR.get-field f_androidMediaPlayerWrapper (JR.get-field f_androidMediaPlayerWrapperListener this)) jm_update_1 (PlayerListener.jstatic_DEVICE_UNAVAILABLE)))))))
+(define (AndroidMediaPlayerWrapperListener_AndroidMediaPlayerOnBufferingUpdateListener.jclassValue) AndroidMediaPlayerWrapperListener_AndroidMediaPlayerOnBufferingUpdateListener%)
+(JR.registerType "AndroidMediaPlayerWrapperListener_AndroidMediaPlayerOnBufferingUpdateListener" AndroidMediaPlayerWrapperListener_AndroidMediaPlayerOnBufferingUpdateListener%)
+
+(JR.registerClass! AndroidMediaPlayerWrapperListener_AndroidMediaPlayerOnBufferingUpdateListener% AndroidMediaPlayerWrapperListener_MediaPlayerOnBufferingUpdateListener% #f)
+
+(define (AndroidMediaPlayerWrapperListener_AndroidMediaPlayerOnBufferingUpdateListener.jinit_2 this _jouter _androidMediaPlayerWrapperListener)
+  (AndroidMediaPlayerWrapperListener_MediaPlayerOnBufferingUpdateListener.jinit_1 this _jouter)
+        
+        (set-field! f_ON_BUFFERING_UPDATE this "onBufferingUpdate()")
+        
+    (let ()
+      (let/ec jreturn
+            (void)
+            (JR.set-field! f_jouter this _jouter)
+            (JR.set-field! f_androidMediaPlayerWrapperListener this _androidMediaPlayerWrapperListener))))
+(define (AndroidMediaPlayerWrapperListener_AndroidMediaPlayerOnBufferingUpdateListener.jnew_2 _jouter _androidMediaPlayerWrapperListener)
+  (JR.clinitChain AndroidMediaPlayerWrapperListener_MediaPlayerOnBufferingUpdateListener%)
+  (define this (new AndroidMediaPlayerWrapperListener_AndroidMediaPlayerOnBufferingUpdateListener% [jclass "AndroidMediaPlayerWrapperListener_AndroidMediaPlayerOnBufferingUpdateListener"]))
+  (AndroidMediaPlayerWrapperListener_AndroidMediaPlayerOnBufferingUpdateListener.jinit_2 this _jouter _androidMediaPlayerWrapperListener)
+  this)
+
+
+(define AndroidMediaPlayerWrapperListener_AndroidMediaPlayerOnPreparedListener%
+  (class AndroidMediaPlayerWrapperListener_MediaPlayerOnPreparedListener%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.audio.AndroidMediaPlayerWrapperListener_AndroidMediaPlayerOnPreparedListener")
+    (field [f_ON_PREPARE JR.null])
+    (field [f_androidMediaPlayerWrapperListener JR.null])
+    (define/override (jm_onPrepared_1 _mp)
+    (let ([_logUtil JR.null][_commonStrings JR.null])
+      (let/ec jreturn
+            (set! _logUtil (LogUtil.jm_getInstance_0))
+            (set! _commonStrings (CommonStrings.jm_getInstance_0))
+            (JR.send _logUtil jm_putF_3 (JR.get-field f_START _commonStrings) this (JR.get-field f_ON_PREPARE this))
+            (JR.send (JR.get-field f_androidMediaPlayerWrapper (JR.get-field f_androidMediaPlayerWrapperListener this)) jm_update_1 (PlayerListener.jstatic_DEVICE_AVAILABLE)))))))
+(define (AndroidMediaPlayerWrapperListener_AndroidMediaPlayerOnPreparedListener.jclassValue) AndroidMediaPlayerWrapperListener_AndroidMediaPlayerOnPreparedListener%)
+(JR.registerType "AndroidMediaPlayerWrapperListener_AndroidMediaPlayerOnPreparedListener" AndroidMediaPlayerWrapperListener_AndroidMediaPlayerOnPreparedListener%)
+
+(JR.registerClass! AndroidMediaPlayerWrapperListener_AndroidMediaPlayerOnPreparedListener% AndroidMediaPlayerWrapperListener_MediaPlayerOnPreparedListener% #f)
+
+(define (AndroidMediaPlayerWrapperListener_AndroidMediaPlayerOnPreparedListener.jinit_2 this _jouter _androidMediaPlayerWrapperListener)
+  (AndroidMediaPlayerWrapperListener_MediaPlayerOnPreparedListener.jinit_1 this _jouter)
+        
+        (set-field! f_ON_PREPARE this "onPrepare()")
+        
+    (let ()
+      (let/ec jreturn
+            (void)
+            (JR.set-field! f_jouter this _jouter)
+            (JR.set-field! f_androidMediaPlayerWrapperListener this _androidMediaPlayerWrapperListener))))
+(define (AndroidMediaPlayerWrapperListener_AndroidMediaPlayerOnPreparedListener.jnew_2 _jouter _androidMediaPlayerWrapperListener)
+  (JR.clinitChain AndroidMediaPlayerWrapperListener_MediaPlayerOnPreparedListener%)
+  (define this (new AndroidMediaPlayerWrapperListener_AndroidMediaPlayerOnPreparedListener% [jclass "AndroidMediaPlayerWrapperListener_AndroidMediaPlayerOnPreparedListener"]))
+  (AndroidMediaPlayerWrapperListener_AndroidMediaPlayerOnPreparedListener.jinit_2 this _jouter _androidMediaPlayerWrapperListener)
+  this)
+
+
+(define AndroidMediaPlayerWrapperListener_AndroidMediaPlayerOnErrorListener%
+  (class AndroidMediaPlayerWrapperListener_MediaPlayerOnErrorListener%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.audio.AndroidMediaPlayerWrapperListener_AndroidMediaPlayerOnErrorListener")
+    (field [f_ON_ERROR JR.null])
+    (field [f_androidMediaPlayerWrapperListener JR.null])
+    (define/override (jm_onError_3 _mp _what _extra)
+    (let ([_logUtil JR.null])
+      (let/ec jreturn
+            (set! _logUtil (LogUtil.jm_getInstance_0))
+            (JR.send _logUtil jm_putF_3 (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (StringMaker.jnew_0) jm_append_1 (JR.get-field f_START_LABEL (CommonLabels.jm_getInstance_0))) jm_append_1 "What: ") jm_appendint_1 _what) jm_append_1 " Extra: ") jm_appendint_1 _extra) jm_toString_0) this (JR.get-field f_ON_ERROR this))
+            (JR.send (JR.get-field f_androidMediaPlayerWrapper (JR.get-field f_androidMediaPlayerWrapperListener this)) jm_update_1 (PlayerListener.jstatic_ERROR))
+            (jreturn #t))))))
+(define (AndroidMediaPlayerWrapperListener_AndroidMediaPlayerOnErrorListener.jclassValue) AndroidMediaPlayerWrapperListener_AndroidMediaPlayerOnErrorListener%)
+(JR.registerType "AndroidMediaPlayerWrapperListener_AndroidMediaPlayerOnErrorListener" AndroidMediaPlayerWrapperListener_AndroidMediaPlayerOnErrorListener%)
+
+(JR.registerClass! AndroidMediaPlayerWrapperListener_AndroidMediaPlayerOnErrorListener% AndroidMediaPlayerWrapperListener_MediaPlayerOnErrorListener% #f)
+
+(define (AndroidMediaPlayerWrapperListener_AndroidMediaPlayerOnErrorListener.jinit_2 this _jouter _androidMediaPlayerWrapperListener)
+  (AndroidMediaPlayerWrapperListener_MediaPlayerOnErrorListener.jinit_1 this _jouter)
+        
+        (set-field! f_ON_ERROR this "onError()")
+        
+    (let ()
+      (let/ec jreturn
+            (void)
+            (JR.set-field! f_jouter this _jouter)
+            (JR.set-field! f_androidMediaPlayerWrapperListener this _androidMediaPlayerWrapperListener))))
+(define (AndroidMediaPlayerWrapperListener_AndroidMediaPlayerOnErrorListener.jnew_2 _jouter _androidMediaPlayerWrapperListener)
+  (JR.clinitChain AndroidMediaPlayerWrapperListener_MediaPlayerOnErrorListener%)
+  (define this (new AndroidMediaPlayerWrapperListener_AndroidMediaPlayerOnErrorListener% [jclass "AndroidMediaPlayerWrapperListener_AndroidMediaPlayerOnErrorListener"]))
+  (AndroidMediaPlayerWrapperListener_AndroidMediaPlayerOnErrorListener.jinit_2 this _jouter _androidMediaPlayerWrapperListener)
+  this)
+
+
+(define AndroidMediaPlayerWrapperListener_AndroidMediaPlayerOnCompletionListener%
+  (class AndroidMediaPlayerWrapperListener_MediaPlayerOnCompletionListener%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.audio.AndroidMediaPlayerWrapperListener_AndroidMediaPlayerOnCompletionListener")
+    (field [f_ON_COMPLETE JR.null])
+    (field [f_androidMediaPlayerWrapperListener JR.null])
+    (define/override (jm_onCompletion_1 _mp)
+    (let ([_logUtil JR.null][_commonStrings JR.null])
+      (let/ec jreturn
+            (set! _logUtil (LogUtil.jm_getInstance_0))
+            (set! _commonStrings (CommonStrings.jm_getInstance_0))
+            (JR.send _logUtil jm_putF_3 (JR.get-field f_START _commonStrings) this (JR.get-field f_ON_COMPLETE this))
+            (JR.send (JR.get-field f_androidMediaPlayerWrapper (JR.get-field f_androidMediaPlayerWrapperListener this)) jm_update_1 (PlayerListener.jstatic_END_OF_MEDIA)))))))
+(define (AndroidMediaPlayerWrapperListener_AndroidMediaPlayerOnCompletionListener.jclassValue) AndroidMediaPlayerWrapperListener_AndroidMediaPlayerOnCompletionListener%)
+(JR.registerType "AndroidMediaPlayerWrapperListener_AndroidMediaPlayerOnCompletionListener" AndroidMediaPlayerWrapperListener_AndroidMediaPlayerOnCompletionListener%)
+
+(JR.registerClass! AndroidMediaPlayerWrapperListener_AndroidMediaPlayerOnCompletionListener% AndroidMediaPlayerWrapperListener_MediaPlayerOnCompletionListener% #f)
+
+(define (AndroidMediaPlayerWrapperListener_AndroidMediaPlayerOnCompletionListener.jinit_2 this _jouter _androidMediaPlayerWrapperListener)
+  (AndroidMediaPlayerWrapperListener_MediaPlayerOnCompletionListener.jinit_1 this _jouter)
+        
+        (set-field! f_ON_COMPLETE this "onComplete()")
+        
+    (let ()
+      (let/ec jreturn
+            (void)
+            (JR.set-field! f_jouter this _jouter)
+            (JR.set-field! f_androidMediaPlayerWrapperListener this _androidMediaPlayerWrapperListener))))
+(define (AndroidMediaPlayerWrapperListener_AndroidMediaPlayerOnCompletionListener.jnew_2 _jouter _androidMediaPlayerWrapperListener)
+  (JR.clinitChain AndroidMediaPlayerWrapperListener_MediaPlayerOnCompletionListener%)
+  (define this (new AndroidMediaPlayerWrapperListener_AndroidMediaPlayerOnCompletionListener% [jclass "AndroidMediaPlayerWrapperListener_AndroidMediaPlayerOnCompletionListener"]))
+  (AndroidMediaPlayerWrapperListener_AndroidMediaPlayerOnCompletionListener.jinit_2 this _jouter _androidMediaPlayerWrapperListener)
+  this)
+
+
+
 

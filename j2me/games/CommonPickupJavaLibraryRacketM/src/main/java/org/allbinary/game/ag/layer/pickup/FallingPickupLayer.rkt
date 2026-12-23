@@ -46,7 +46,6 @@
 
 (define FallingPickupLayer.jcell_NAME 'jnone)
 (define (FallingPickupLayer.jstatic_NAME)
-  (JR.clinitChain PickupLayer%)
   (when (eq? FallingPickupLayer.jcell_NAME 'jnone) (set! FallingPickupLayer.jcell_NAME "FallingPickupLayer"))
   FallingPickupLayer.jcell_NAME)
 (define (FallingPickupLayer.jsetstatic_NAME value)

@@ -62,7 +62,7 @@
         (let/ec jbreak (let jloop () (when (JR.send _byteBuffer jm_hasRemaining_0)
                 (let/ec jcontinue
             (set! _unsigned (bitwise-and (JR.castIntegral 'INT (JR.send _byteBuffer jm_get_0)) #xFF))
-            (set! _v (/ (JR.toDouble _unsigned) 255.0))
+            (set! _v (JR.f32 (JR.fdiv (JR.f32 _unsigned) (JR.f32 255.0))))
             (JR.send _buffer jm_put_1 _v)) (jloop))))
         (JR.send this jm_position_2 _buffer 0)
         (jreturn _buffer))))
@@ -82,10 +82,10 @@
                 (let/ec jcontinue
             (set! _u (vector-ref _uvs _i))
             (set! _v (vector-ref _uvs (JR.i32 (+ _i 1))))
-            (set! _du (- _u _pivotU))
-            (set! _dv (- _v _pivotV))
-            (set! _ru (+ (JR.toDouble (- (* _du _cosA) (* _dv _sinA))) _pivotU))
-            (set! _rv (+ (JR.toDouble (+ (* _du _sinA) (* _dv _cosA))) _pivotV))
+            (set! _du (JR.f32 (- _u _pivotU)))
+            (set! _dv (JR.f32 (- _v _pivotV)))
+            (set! _ru (JR.f32 (+ (JR.f32 (- (* _du _cosA) (* _dv _sinA))) _pivotU)))
+            (set! _rv (JR.f32 (+ (JR.f32 (+ (* _du _sinA) (* _dv _cosA))) _pivotV)))
             (vector-set! _uvs _i _ru)
             (vector-set! _uvs (JR.i32 (+ _i 1)) _rv))
                 (set! _i (JR.i32 (+ _i 2))) (jloop))))))))))

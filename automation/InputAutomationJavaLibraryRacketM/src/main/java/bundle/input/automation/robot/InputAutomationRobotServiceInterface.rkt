@@ -1,42 +1,40 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package bundle.input.automation.robot
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package bundle.input.automation.robot
 
-local InputRobotInterface = require("org.allbinary.input.automation.robot.InputRobotInterface")
-local OSGIServiceInterface = require("org.allbinary.osgi.OSGIServiceInterface")
+(require racket/class racket/lazy-require
+  "../../../../allbinary_java.rkt"
+  "../../../../org/allbinary/osgi/OSGIServiceInterface.rkt")
+(provide (all-defined-out))
+(provide (all-from-out "../../../../org/allbinary/osgi/OSGIServiceInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define InputAutomationRobotServiceInterface%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "bundle.input.automation.robot.InputAutomationRobotServiceInterface")
+    (define/public (jm_getInputRobotInterfaceArray_0)
+      (raise (JR.newException "AbstractMethodError" "getInputRobotInterfaceArray")))))
+(define (InputAutomationRobotServiceInterface.jclassValue) InputAutomationRobotServiceInterface%)
+(JR.registerType "InputAutomationRobotServiceInterface" InputAutomationRobotServiceInterface%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
--- Java interface
-local InputAutomationRobotServiceInterface = {}
-InputAutomationRobotServiceInterface.__index = InputAutomationRobotServiceInterface
-InputAutomationRobotServiceInterface.className = "InputAutomationRobotServiceInterface"
-setmetatable(InputAutomationRobotServiceInterface, {__index = OSGIServiceInterface})
+(define (InputAutomationRobotServiceInterface.jinit_0 this)
+  (void))
+(define (InputAutomationRobotServiceInterface.jnew_0)
+  (define this (new InputAutomationRobotServiceInterface% [jclass "InputAutomationRobotServiceInterface"]))
+  (InputAutomationRobotServiceInterface.jinit_0 this)
+  this)
 
 
-function InputAutomationRobotServiceInterface:getInputRobotInterfaceArray()
-    error("abstract method getInputRobotInterfaceArray")
-end
-
-return InputAutomationRobotServiceInterface
 

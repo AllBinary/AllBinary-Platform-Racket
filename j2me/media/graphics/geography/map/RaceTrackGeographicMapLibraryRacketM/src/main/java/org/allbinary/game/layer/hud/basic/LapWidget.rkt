@@ -25,6 +25,7 @@
 (define LapWidget%
   (class BasicHud%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.layer.hud.basic.LapWidget")
     (inherit/super jm_paintString_2)
     (field [f_LAP_STR JR.null])
     (field [f_OF_STR JR.null])
@@ -33,17 +34,18 @@
     (let ([_stringBuffer JR.null])
       (let/ec jreturn
         (set! _stringBuffer (StringMaker.jnew_0))
-        (send _stringBuffer jm_delete_2 0 (send _stringBuffer jm_length_0))
-        (send _stringBuffer jm_append_1 (get-field f_LAP_STR this))
-        (send _stringBuffer jm_appendint_1 (send _lapInfo jm_getCurrentLap_0))
-        (send _stringBuffer jm_append_1 (get-field f_OF_STR this))
-        (send _stringBuffer jm_appendint_1 (send _lapInfo jm_getTotalLaps_0))
-        (set-field! f_string this (send _stringBuffer jm_toString_0)))))
+        (JR.send _stringBuffer jm_delete_2 0 (JR.valueCall _stringBuffer 'jm_length_0))
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_LAP_STR this))
+        (JR.send _stringBuffer jm_appendint_1 (JR.send _lapInfo jm_getCurrentLap_0))
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_OF_STR this))
+        (JR.send _stringBuffer jm_appendint_1 (JR.send _lapInfo jm_getTotalLaps_0))
+        (JR.set-field! f_string this (JR.send _stringBuffer jm_toString_0)))))
     (define/public (jm_paint_1 _graphics)
     (let ()
       (let/ec jreturn
-        (super jm_paintString_2 _graphics (get-field f_string this)))))))
+        (super jm_paintString_2 _graphics (JR.get-field f_string this)))))))
 (define (LapWidget.jclassValue) LapWidget%)
+(JR.registerType "LapWidget" LapWidget%)
 
 (JR.registerClass! LapWidget% BasicHud% #f)
 
@@ -51,12 +53,12 @@
   (BasicHud.jinit_4 this _location _direction 2 _basicColor)
     (set-field! f_LAP_STR this "Lap ")
     (set-field! f_OF_STR this " of ")
-    (set-field! f_string this (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
+    (set-field! f_string this (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
     (let ()
       (let/ec jreturn
         (void)
-        (set-field! f_updateMaxHeight this 15)
-        (set-field! f_updateMaxWidth this 40))))
+        (JR.set-field! f_updateMaxHeight this 15)
+        (JR.set-field! f_updateMaxWidth this 40))))
 (define (LapWidget.jnew_3 _location _direction _basicColor)
   (JR.clinitChain BasicHud%)
   (define this (new LapWidget% [jclass "LapWidget"]))

@@ -246,7 +246,8 @@
         (when (eq? (JR.send this jm_getOwnerLayerInterface_0) (JR.send _destroyedEvent jm_getLayerInterface_0))
             (begin
             (JR.send (TrackingEventHandler.jm_getInstance_0) jm_removeListener_1 this)
-            (JR.send (DestroyedEventHandler.jm_getInstance_0) jm_removeListener_1 this))))))
+            (JR.send (DestroyedEventHandler.jm_getInstance_0) jm_removeListener_1 this)
+            (JR.send (JR.get-field f_list this) jm_clear_0))))))
     (define/public (jm_setLastDirection_1 _lastDirection)
     (let ([_value JR.null])
       (let/ec jreturn

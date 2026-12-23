@@ -1,101 +1,80 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2023 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---   
--- Generated Code Do Not Modify
--- package org.allbinary.media.image
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2023 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;   
+;; Generated Code Do Not Modify
+;; package org.allbinary.media.image
 
--- local Image = require("javax.microedition.lcdui.Image")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local PlaynImmutableImage = require("org.microemu.device.playn.PlaynImmutableImage")
-local PlaynMutableImage = require("org.microemu.device.playn.PlaynMutableImage")
-local Canvas = require("playn.core.Canvas")
-local CoreImage = require("playn.core.CoreImage")
-local ImageImpl = require("playn.core.ImageImpl")
-local PlayN = require("playn.core.PlayN")
-local HtmlGraphics = require("playn.html.HtmlGraphics")
-local HtmlImage = require("playn.html.HtmlImage")
+(require racket/class racket/lazy-require
+  "../../../../allbinary_java.rkt")
+(lazy-require ["../../../../javax/microedition/lcdui/Image.rkt" (Image.jm_createImageWH_2)])
+(lazy-require ["../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../../playn/core/PlayN.rkt" (PlayN.jm_getInstance_0)])
+(provide (all-defined-out))
 
-local function java_new_array(default, size, ...)
-    local array = {n = size}
-    for index = 1, size do
-        if select("#", ...) > 0 then array[index] = java_new_array(default, ...) else array[index] = default end
-    end
-    return array
-end
+(define ImageJ2MEScaleUtil%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.image.ImageJ2MEScaleUtil")
+    (field [f_logUtil JR.null])
+    (define/public (jm_scaleArray_3 _images _width _height)
+    (let ([_scaledImages JR.null][_index JR.null])
+      (let/ec jreturn
+        (set! _scaledImages (JR.newArray JR.null (JR.length _images)))
+        (begin
+            (set! _index (JR.length _images))
+            (let/ec jbreak (let jloop () (when (>= (let ([jvalue (JR.i32 (- _index 1))]) (set! _index jvalue) jvalue) 0)
+                (let/ec jcontinue
+            (vector-set! _scaledImages _index (JR.send this jm_scale_3 (vector-ref _images _index) _width _height))) (jloop)))))
+        (jreturn _scaledImages))))
+    (define/public (jm_scale_3 _image _width _height)
+    (let ([_originalPlayNImage JR.null][_originalHTMLImage JR.null][_scaledImage JR.null][_htmlImage JR.null][_scaledPlayNImage JR.null][_canvas JR.null])
+      (let/ec jreturn
+        (set! _originalPlayNImage JR.null)
+        (if (JR.send _image jm_isMutable_0)
+            (begin
+            (set! _originalHTMLImage _image)
+            (set! _originalPlayNImage (JR.send _originalHTMLImage jm_getImage_0)))
+            (begin
+            (set! _originalHTMLImage _image)
+            (set! _originalPlayNImage (JR.send _originalHTMLImage jm_getImage_0))))
+        (set! _scaledImage (Image.jm_createImageWH_2 _width _height))
+        (set! _htmlImage _scaledImage)
+        (set! _scaledPlayNImage (JR.send _htmlImage jm_getImage_0))
+        (set! _canvas (JR.send (JR.send (PlayN.jm_getInstance_0) jm_graphics_0) jm_get_1 _scaledPlayNImage))
+        (JR.send _canvas jm_drawScale_9 _originalPlayNImage 0 0 (JR.send _scaledImage jm_getWidth_0) (JR.send _scaledImage jm_getHeight_0) 0 0 (JR.send _image jm_getWidth_0) (JR.send _image jm_getHeight_0))
+        (jreturn _scaledImage))))))
+(define (ImageJ2MEScaleUtil.jclassValue) ImageJ2MEScaleUtil%)
+(JR.registerType "ImageJ2MEScaleUtil" ImageJ2MEScaleUtil%)
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define ImageJ2MEScaleUtil.jcell_instance 'jnone)
+(define (ImageJ2MEScaleUtil.jstatic_instance)
+  (when (eq? ImageJ2MEScaleUtil.jcell_instance 'jnone) (set! ImageJ2MEScaleUtil.jcell_instance (ImageJ2MEScaleUtil.jnew_0)))
+  ImageJ2MEScaleUtil.jcell_instance)
+(define (ImageJ2MEScaleUtil.jsetstatic_instance value) (set! ImageJ2MEScaleUtil.jcell_instance value))
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define (ImageJ2MEScaleUtil.jinit_0 this)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (let ()
+      (let/ec jreturn (void))))
+(define (ImageJ2MEScaleUtil.jnew_0)
+  (define this (new ImageJ2MEScaleUtil% [jclass "ImageJ2MEScaleUtil"]))
+  (ImageJ2MEScaleUtil.jinit_0 this)
+  this)
 
-local ImageJ2MEScaleUtil = {}
-ImageJ2MEScaleUtil.__index = ImageJ2MEScaleUtil
-ImageJ2MEScaleUtil.className = "ImageJ2MEScaleUtil"
-
-function ImageJ2MEScaleUtil:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-end
-
-
-function ImageJ2MEScaleUtil.getInstance()
-        return ImageJ2MEScaleUtil.instance
-end
+(define (ImageJ2MEScaleUtil.jm_getInstance_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (ImageJ2MEScaleUtil.jstatic_instance)))))
 
 
-function ImageJ2MEScaleUtil.new()
-    local self = setmetatable({}, ImageJ2MEScaleUtil)
-    self:_init_fields()
-    return self
-end
-
-
--- throws Exception
-function ImageJ2MEScaleUtil:scaleArray(images, width, height)
-        local scaledImages = java_new_array(nil, (images.n or #images))
-        do
-            local index = (images.n or #images)
-            while (function() index = index - 1 return index end)() >= 0 do
-            scaledImages[index + 1] = self:scale(images[index + 1], width, height)
-            end
-        end
-        return scaledImages
-end
-
-
--- throws Exception
-function ImageJ2MEScaleUtil:scale(image, width, height)
-        local originalPlayNImage = nil
-        if image:isMutable() then
-            local originalHTMLImage = image
-            originalPlayNImage = originalHTMLImage:getImage()
-        else
-            local originalHTMLImage = image
-            originalPlayNImage = originalHTMLImage:getImage()
-        end
-        local scaledImage = Image.createImageWH(width, height)
-        local htmlImage = scaledImage
-        local scaledPlayNImage = htmlImage:getImage()
-        local canvas = (PlayN.getInstance():graphics()):get(scaledPlayNImage)
-        canvas:drawScale(originalPlayNImage, 0, 0, scaledImage:getWidth(), scaledImage:getHeight(), 0, 0, image:getWidth(), image:getHeight())
-        return scaledImage
-end
-
-ImageJ2MEScaleUtil.instance = ImageJ2MEScaleUtil.new()
-
-return ImageJ2MEScaleUtil
 

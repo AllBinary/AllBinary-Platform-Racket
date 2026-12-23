@@ -1,119 +1,114 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.logic.communication.log
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.communication.log
 
--- local awt = require("java.awt")
--- local swing = require("javax.swing")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
+(require racket/class racket/lazy-require
+  "../../../../../allbinary_java.rkt"
+  "../../../../../java/awt/GridLayout.rkt"
+  "../../../../../java/lang/System.rkt")
+(lazy-require ["../../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
+(lazy-require ["./LogFormatUtil.rkt" (LogFormatUtil.jm_getInstance_0)])
+(lazy-require ["./PreLogUtil.rkt" (PreLogUtil.jm_putOE_4)])
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define GuiLog%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.communication.log.GuiLog")
+    (field [f_logFormatUtil JR.null])
+    (field [f_commonStrings JR.null])
+    (define/public (jm_showDialog_1 _msg)
+    (let ([_error JR.null][_size JR.null][_x JR.null][_y JR.null])
+      (let/ec jreturn
+        (set! _error (JDialog.jnew_0))
+        (set! _size (JR.i32 (* (string-length _msg) 9)))
+        (set! _x _size)
+        (when (> _x 550)
+            (begin
+            (set! _x 550)))
+        (JR.send (JR.send _error jm_getContentPane_0) jm_setLayout_1 (GridLayout.jnew_2 1 1))
+        (if (> _size 255)
+            (begin
+            (set! _y 550)
+            (JR.send _error jm_setSize_2 _x _y)
+            (JR.send (JR.send _error jm_getContentPane_0) jm_add_1 (JScrollPane.jnew_1 (JTextArea.jnew_1 _msg))))
+            (when (> _size 0)
+            (begin
+            (set! _y 50)
+            (JR.send _error jm_setSize_2 _x _y)
+            (JR.send (JR.send _error jm_getContentPane_0) jm_add_1 (JScrollPane.jnew_1 (JLabel.jnew_1 _msg))))))
+        (JR.send _error jm_show_0))))
+    (define/public (jm_put_3 jp1 jp2 jp3)
+      (cond
+        [(and (or (JR.null? jp1) (string? jp1)) (or (JR.null? jp2) (string? jp2)) (or (JR.null? jp3) (string? jp3)))
+         ((lambda (_specialMessage _className _functionName)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.send this jm_put_4 _specialMessage _className _functionName JR.null))))) jp1 jp2 jp3)]
+        [else
+         ((lambda (_specialMessage _anyType _functionName)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.send this jm_put_4 _specialMessage _anyType _functionName JR.null))))) jp1 jp2 jp3)]))
+    (define/public (jm_put_4 jp1 jp2 jp3 jp4)
+      (cond
+        [(and (or (JR.null? jp1) (string? jp1)) (or (JR.null? jp2) (string? jp2)) (or (JR.null? jp3) (string? jp3)) (JR.namedInstance? jp4 "Exception"))
+         ((lambda (_specialMessage _className _functionName _exception)
+    (let ([_data JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (PreLogUtil.jm_putOE_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this "put" _e)
+            (jreturn "Logging Error")))])
+            (set! _data (JR.send (JR.get-field f_logFormatUtil this) jm_get_4 _specialMessage _className _functionName _exception))
+            (JR.send this jm_showDialog_1 _data)
+            (JR.println _data)
+            (jreturn _data))))) jp1 jp2 jp3 jp4)]
+        [else
+         ((lambda (_specialMessage _anyType _functionName _exception)
+    (let ([_data JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (PreLogUtil.jm_putOE_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this "put" _e)
+            (jreturn "Logging Error")))])
+            (set! _data (JR.send (JR.get-field f_logFormatUtil this) jm_get_4 _specialMessage (JR.javaClass _anyType) _functionName _exception))
+            (JR.send this jm_showDialog_1 _data)
+            (JR.println _data)
+            (jreturn _data))))) jp1 jp2 jp3 jp4)]))))
+(define (GuiLog.jclassValue) GuiLog%)
+(JR.registerType "GuiLog" GuiLog%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define GuiLog.jcell_instance 'jnone)
+(define (GuiLog.jstatic_instance)
+  (when (eq? GuiLog.jcell_instance 'jnone) (set! GuiLog.jcell_instance (GuiLog.jnew_0)))
+  GuiLog.jcell_instance)
+(define (GuiLog.jsetstatic_instance value) (set! GuiLog.jcell_instance value))
 
-local GuiLog = {}
-GuiLog.__index = GuiLog
-GuiLog.className = "GuiLog"
+(define (GuiLog.jinit_0 this)
+    (set-field! f_logFormatUtil this (LogFormatUtil.jm_getInstance_0))
+    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    (let ()
+      (let/ec jreturn (void))))
+(define (GuiLog.jnew_0)
+  (define this (new GuiLog% [jclass "GuiLog"]))
+  (GuiLog.jinit_0 this)
+  this)
 
-function GuiLog:_init_fields()
-    self.logFormatUtil = LogFormatUtil.getInstance()
-    self.commonStrings = CommonStrings.getInstance()
-end
-
-
-function GuiLog.getInstance()
-        return GuiLog.instance
-end
-
-
-function GuiLog.new()
-    local self = setmetatable({}, GuiLog)
-    self:_init_fields()
-    return self
-end
+(define (GuiLog.jm_getInstance_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (GuiLog.jstatic_instance)))))
 
 
-function GuiLog:showDialog(msg)
-        local error = JDialog.new()
-        local size = #msg * 9
-        local x = size
-        if x > 550 then
-            x = 550
-        end
-        error:getContentPane():setLayout(GridLayout.new(1, 1))
-        if size > 255 then
-            local y = 550
-            error:setSize(x, y)
-            error:getContentPane():add(JScrollPane.new(JTextArea.new(msg)))
-        elseif size > 0 then
-            local y = 50
-            error:setSize(x, y)
-            error:getContentPane():add(JScrollPane.new(JLabel.new(msg)))
-        end
-        error:show()
-end
-
-
-function GuiLog:put(specialMessage, anyType, functionName)
-        return self:put(specialMessage, anyType, functionName, nil)
-end
-
-
--- Java overloaded method: Lua keeps the last definition
-function GuiLog:put(specialMessage, anyType, functionName, exception)
-        local try_ok, try_error = pcall(function()
-            local data = self.logFormatUtil:get(specialMessage, getmetatable(anyType).className, functionName, exception)
-            self:showDialog(data)
-            print(data)
-            return data
-        end)
-        if not try_ok then
-            local e = try_error
-            PreLogUtil.putOE(self.commonStrings.EXCEPTION, self, "put", e)
-            return "Logging Error"
-        end
-end
-
-
--- Java overloaded method: Lua keeps the last definition
-function GuiLog:put(specialMessage, className, functionName)
-        return self:put(specialMessage, className, functionName, nil)
-end
-
-
--- Java overloaded method: Lua keeps the last definition
-function GuiLog:put(specialMessage, className, functionName, exception)
-        local try_ok, try_error = pcall(function()
-            local data = self.logFormatUtil:get(specialMessage, className, functionName, exception)
-            self:showDialog(data)
-            print(data)
-            return data
-        end)
-        if not try_ok then
-            local e = try_error
-            PreLogUtil.putOE(self.commonStrings.EXCEPTION, self, "put", e)
-            return "Logging Error"
-        end
-end
-
-GuiLog.instance = GuiLog.new()
-
-return GuiLog
 

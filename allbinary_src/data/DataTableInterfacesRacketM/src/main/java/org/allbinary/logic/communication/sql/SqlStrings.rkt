@@ -1,73 +1,106 @@
--- Generated Code Do Not Modify
--- package org.allbinary.logic.communication.sql
+#lang racket/base
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.communication.sql
 
-local CommonSeps = require("org.allbinary.string.CommonSeps")
+(require racket/class racket/lazy-require
+  "../../../../../allbinary_java.rkt")
+(lazy-require ["../../../../../org/allbinary/string/CommonSeps.rkt" (CommonSeps.jm_getInstance_0)])
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define SqlStrings%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.communication.sql.SqlStrings")
+    (field [f_CREATE_DATABASE JR.null])
+    (field [f_DROP_TABLE JR.null])
+    (field [f_CREATE_TABLE JR.null])
+    (field [f_START JR.null])
+    (field [f_SELECT JR.null])
+    (field [f_FROM JR.null])
+    (field [f_SELECT_ALL JR.null])
+    (field [f_WHERE JR.null])
+    (field [f_AND JR.null])
+    (field [f_UPDATE JR.null])
+    (field [f_SET JR.null])
+    (field [f_SELECT_ALL_FROM JR.null])
+    (field [f_DELETE JR.null])
+    (field [f_LIKE_QUOTE JR.null])
+    (field [f_INSERT_INTO JR.null])
+    (field [f_VALUES JR.null])
+    (field [f_ORDER_BY JR.null])
+    (field [f_COUNT JR.null])
+    (field [f_ASC JR.null])
+    (field [f_DESC JR.null])
+    (field [f_PRIMARY_KEY JR.null])
+    (field [f_END JR.null])
+    (field [f_EQUAL_QUOTE JR.null])
+    (field [f_CLOSE_QUOTE JR.null])
+    (field [f_EQUAL_QUOTE_NO_SPACE JR.null])
+    (field [f_ESCAPE JR.null])
+    (field [f_DOUBLE_ESCAPE JR.null])
+    (field [f_MORE_THAN_QUOTE JR.null])
+    (field [f_LESS_THAN_QUOTE JR.null])
+    (field [f_SINGLE_QUOTE_COMMA_SEP JR.null])
+    (field [f_ID JR.null])
+    (field [f_SQL_STATEMENT_LABEL JR.null])
+    (field [f_COLUMN_VALUE JR.null])
+    (field [f_CREATE_RETURN JR.null])
+    (field [f_FIELD_VALUE JR.null])))
+(define (SqlStrings.jclassValue) SqlStrings%)
+(JR.registerType "SqlStrings" SqlStrings%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define SqlStrings.jcell_instance 'jnone)
+(define (SqlStrings.jstatic_instance)
+  (when (eq? SqlStrings.jcell_instance 'jnone) (set! SqlStrings.jcell_instance (SqlStrings.jnew_0)))
+  SqlStrings.jcell_instance)
+(define (SqlStrings.jsetstatic_instance value) (set! SqlStrings.jcell_instance value))
 
-local SqlStrings = {}
-SqlStrings.__index = SqlStrings
-SqlStrings.className = "SqlStrings"
+(define (SqlStrings.jinit_0 this)
+    (set-field! f_CREATE_DATABASE this "CREATE DATABASE ")
+    (set-field! f_DROP_TABLE this "DROP TABLE ")
+    (set-field! f_CREATE_TABLE this "CREATE TABLE ")
+    (set-field! f_START this " (")
+    (set-field! f_SELECT this "SELECT ")
+    (set-field! f_FROM this " FROM ")
+    (set-field! f_SELECT_ALL this "SELECT *")
+    (set-field! f_WHERE this " WHERE ")
+    (set-field! f_AND this " AND ")
+    (set-field! f_UPDATE this "UPDATE ")
+    (set-field! f_SET this " SET ")
+    (set-field! f_SELECT_ALL_FROM this (JR.concat (JR.get-field f_SELECT_ALL this) (JR.get-field f_FROM this)))
+    (set-field! f_DELETE this "DELETE")
+    (set-field! f_LIKE_QUOTE this " LIKE \"")
+    (set-field! f_INSERT_INTO this "INSERT INTO ")
+    (set-field! f_VALUES this " VALUES ('")
+    (set-field! f_ORDER_BY this "ORDER BY")
+    (set-field! f_COUNT this "COUNT(")
+    (set-field! f_ASC this "ASC")
+    (set-field! f_DESC this "DESC")
+    (set-field! f_PRIMARY_KEY this "PRIMARY KEY(")
+    (set-field! f_END this ") )")
+    (set-field! f_EQUAL_QUOTE this " = \"")
+    (set-field! f_CLOSE_QUOTE this (JR.get-field f_QUOTE (CommonSeps.jm_getInstance_0)))
+    (set-field! f_EQUAL_QUOTE_NO_SPACE this "=\"")
+    (set-field! f_ESCAPE this "\\")
+    (set-field! f_DOUBLE_ESCAPE this "\\\\")
+    (set-field! f_MORE_THAN_QUOTE this " > \"")
+    (set-field! f_LESS_THAN_QUOTE this " < \"")
+    (set-field! f_SINGLE_QUOTE_COMMA_SEP this "','")
+    (set-field! f_ID this "ID")
+    (set-field! f_SQL_STATEMENT_LABEL this "SQL Statement: ")
+    (set-field! f_COLUMN_VALUE this "\nColumn Value: ")
+    (set-field! f_CREATE_RETURN this " Created Successfully")
+    (set-field! f_FIELD_VALUE this "\nField Value: ")
+  (void))
+(define (SqlStrings.jnew_0)
+  (define this (new SqlStrings% [jclass "SqlStrings"]))
+  (SqlStrings.jinit_0 this)
+  this)
 
-function SqlStrings:_init_fields()
-    self.CREATE_DATABASE = "CREATE DATABASE "
-    self.DROP_TABLE = "DROP TABLE "
-    self.CREATE_TABLE = "CREATE TABLE "
-    self.START = " ("
-    self.SELECT = "SELECT "
-    self.FROM = " FROM "
-    self.SELECT_ALL = "SELECT *"
-    self.WHERE = " WHERE "
-    self.AND = " AND "
-    self.UPDATE = "UPDATE "
-    self.SET = " SET "
-    self.SELECT_ALL_FROM = self.SELECT_ALL .. self.FROM
-    self.DELETE = "DELETE"
-    self.LIKE_QUOTE = " LIKE \""
-    self.INSERT_INTO = "INSERT INTO "
-    self.VALUES = " VALUES ('"
-    self.ORDER_BY = "ORDER BY"
-    self.COUNT = "COUNT("
-    self.ASC = "ASC"
-    self.DESC = "DESC"
-    self.PRIMARY_KEY = "PRIMARY KEY("
-    self.END = ") )"
-    self.EQUAL_QUOTE = " = \""
-    self.CLOSE_QUOTE = CommonSeps.getInstance().QUOTE
-    self.EQUAL_QUOTE_NO_SPACE = "=\""
-    self.ESCAPE = "\\"
-    self.DOUBLE_ESCAPE = "\\\\"
-    self.MORE_THAN_QUOTE = " > \""
-    self.LESS_THAN_QUOTE = " < \""
-    self.SINGLE_QUOTE_COMMA_SEP = "','"
-    self.ID = "ID"
-    self.SQL_STATEMENT_LABEL = "SQL Statement: "
-    self.COLUMN_VALUE = "\nColumn Value: "
-    self.CREATE_RETURN = " Created Successfully"
-    self.FIELD_VALUE = "\nField Value: "
-end
-
-function SqlStrings.new()
-    local self = setmetatable({}, SqlStrings)
-    self:_init_fields()
-    return self
-end
+(define (SqlStrings.jm_getInstance_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (SqlStrings.jstatic_instance)))))
 
 
-function SqlStrings.getInstance()
-        return SqlStrings.instance
-end
-
-SqlStrings.instance = SqlStrings.new()
-
-return SqlStrings
 

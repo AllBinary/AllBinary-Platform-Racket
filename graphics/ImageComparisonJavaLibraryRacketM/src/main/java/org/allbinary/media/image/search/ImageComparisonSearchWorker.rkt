@@ -1,108 +1,97 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.media.image.search
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.media.image.search
 
--- local BufferedImage = require("java.awt.image.BufferedImage")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
-local StdUtil = require("org.allbinary.logic.StdUtil")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local AllBinaryEventObject = require("org.allbinary.logic.util.event.AllBinaryEventObject")
-local BasicEventHandler = require("org.allbinary.logic.util.event.handler.BasicEventHandler")
-local ImageComparisonResult = require("org.allbinary.media.image.comparison.ImageComparisonResult")
-local ImageComparisonResultsEvent = require("org.allbinary.media.image.comparison.ImageComparisonResultsEvent")
-local ImageComparisonResultsListener = require("org.allbinary.media.image.comparison.ImageComparisonResultsListener")
-local CommonLabels = require("org.allbinary.string.CommonLabels")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
-local TimeDelayHelper = require("org.allbinary.time.TimeDelayHelper")
+(require racket/class racket/lazy-require
+  "../../../../../allbinary_java.rkt"
+  "../../../../../java/awt/image/BufferedImage.rkt"
+  "../../../../../org/allbinary/logic/util/event/handler/BasicEventHandler.rkt"
+  "../../../../../org/allbinary/media/image/comparison/ImageComparisonResultsListener.rkt")
+(lazy-require ["../../../../../org/allbinary/util/BasicArrayListD.rkt" (BasicArrayListD.jnew_0)])
+(lazy-require ["../../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/string/CommonLabels.rkt" (CommonLabels.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/time/TimeDelayHelper.rkt" (TimeDelayHelper.jnew_1)])
+(provide (all-defined-out))
+(provide (all-from-out "../../../../../org/allbinary/logic/util/event/handler/BasicEventHandler.rkt"))
+(provide (all-from-out "../../../../../org/allbinary/media/image/comparison/ImageComparisonResultsListener.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define ImageComparisonSearchWorker%
+  (class BasicEventHandler%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.image.search.ImageComparisonSearchWorker")
+    (field [f_imageComparisonInfoVector JR.null])
+    (field [f_index 0])
+    (field [f_running #f])
+    (field [f_imageSearchConstraintsInterface JR.null])
+    (define/public (jm_onImageComparisonResultsEvent_1 _imageComparisonResultsEvent)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_imageComparisonInfoVector this) jm_add_1 (JR.send _imageComparisonResultsEvent jm_getImageComparisonResult_0))
+        (JR.send this jm_run_0))))
+    (define/public (jm_onEvent_1 _allBinaryEventObject)
+    (let ()
+      (let/ec jreturn
+        (JR.send this jm_onImageComparisonResultsEvent_1 _allBinaryEventObject))))
+    (define/public (jm_isRunning_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_running this)))))
+    (define/public (jm_setRunning_1 _running)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_running this _running))))
+    (define/public (jm_run_0)
+    (let ([_timeHelper JR.null][_imageComparisonInfo JR.null][_latestBufferedImage JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this (JR.get-field f_RUN (JR.get-field f_commonStrings this)) _e)))])
+            (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.get-field f_START (JR.get-field f_commonStrings this)) this (JR.get-field f_RUN (JR.get-field f_commonStrings this)))
+            (JR.send this jm_setRunning_1 #t)
+            (set! _timeHelper (TimeDelayHelper.jnew_1 1000))
+            (JR.send _timeHelper jm_setStartTimeTNT_0)
+            (set! _imageComparisonInfo (JR.send (JR.get-field f_imageComparisonInfoVector this) jm_get_1 0))
+            (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.send _imageComparisonInfo jm_toString_0) this (JR.get-field f_RUN (JR.get-field f_commonStrings this)))
+            (set! _latestBufferedImage (vector-ref (JR.send _imageComparisonInfo jm_getBufferedImages_0) 1))
+            (JR.send (JR.get-field f_imageComparisonInfoVector this) jm_remove_1 _imageComparisonInfo)
+            (JR.update! (JR.get-field f_index this) jold (JR.i64 (+ jold 1)))
+            (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat (JR.get-field f_ELAPSED (CommonLabels.jm_getInstance_0)) (JR.str (JR.send _timeHelper jm_getElapsedTNT_0))) this (JR.get-field f_RUN (JR.get-field f_commonStrings this)))
+            (JR.send this jm_setRunning_1 #f)
+            (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.get-field f_END (JR.get-field f_commonStrings this)) this (JR.get-field f_RUN (JR.get-field f_commonStrings this)))))))))
+(define (ImageComparisonSearchWorker.jclassValue) ImageComparisonSearchWorker%)
+(JR.registerType "ImageComparisonSearchWorker" ImageComparisonSearchWorker%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! ImageComparisonSearchWorker% BasicEventHandler% #f)
 
-local ImageComparisonSearchWorker = {}
-ImageComparisonSearchWorker.__index = ImageComparisonSearchWorker
-ImageComparisonSearchWorker.className = "ImageComparisonSearchWorker"
-setmetatable(ImageComparisonSearchWorker, {__index = BasicEventHandler})
-
-function ImageComparisonSearchWorker:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.commonStrings = CommonStrings.getInstance()
-    self.imageComparisonInfoVector = nil
-    self.index = 0
-    self.running = false
-    self.imageSearchConstraintsInterface = nil
-end
-
-
-function ImageComparisonSearchWorker.new(imageSearchConstraintsInterface)
-    local self = setmetatable(BasicEventHandler.new(), ImageComparisonSearchWorker)
-    self:_init_fields()
-        self.imageComparisonInfoVector = BasicArrayListD.new()
-        self.imageSearchConstraintsInterface = imageSearchConstraintsInterface
-    return self
-end
+(define (ImageComparisonSearchWorker.jinit_1 this _imageSearchConstraintsInterface)
+  (BasicEventHandler.jinit_0 this)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    
+    
+    
+    
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_imageComparisonInfoVector this (BasicArrayListD.jnew_0))
+        (JR.set-field! f_imageSearchConstraintsInterface this _imageSearchConstraintsInterface))))
+(define (ImageComparisonSearchWorker.jnew_1 _imageSearchConstraintsInterface)
+  (JR.clinitChain BasicEventHandler%)
+  (define this (new ImageComparisonSearchWorker% [jclass "ImageComparisonSearchWorker"]))
+  (ImageComparisonSearchWorker.jinit_1 this _imageSearchConstraintsInterface)
+  this)
 
 
-function ImageComparisonSearchWorker:onImageComparisonResultsEvent(imageComparisonResultsEvent)
-        self.imageComparisonInfoVector:add(imageComparisonResultsEvent:getImageComparisonResult())
-        self:run()
-end
-
-
-function ImageComparisonSearchWorker:onEvent(allBinaryEventObject)
-        self:onImageComparisonResultsEvent(allBinaryEventObject)
-end
-
-
-function ImageComparisonSearchWorker:isRunning()
-        return self.running
-end
-
-
-function ImageComparisonSearchWorker:setRunning(running)
-        self.running = running
-end
-
-
-function ImageComparisonSearchWorker:run()
-        local try_ok, try_error = pcall(function()
-            self.logUtil:putF(self.commonStrings.START, self, self.commonStrings.RUN)
-            self:setRunning(true)
-            local timeHelper = TimeDelayHelper.new(1000)
-            timeHelper:setStartTimeTNT()
-            local imageComparisonInfo = self.imageComparisonInfoVector:get(0)
-            self.logUtil:putF(tostring(imageComparisonInfo), self, self.commonStrings.RUN)
-            local latestBufferedImage = imageComparisonInfo:getBufferedImages()[2]
-            self.imageComparisonInfoVector:remove(imageComparisonInfo)
-            self.index = self.index + 1
-            self.logUtil:putF(CommonLabels.getInstance().ELAPSED + timeHelper:getElapsedTNT(), self, self.commonStrings.RUN)
-            self:setRunning(false)
-            self.logUtil:putF(self.commonStrings.END, self, self.commonStrings.RUN)
-        end)
-        if not try_ok then
-            local e = try_error
-            self.logUtil:put(self.commonStrings.EXCEPTION, self, self.commonStrings.RUN, e)
-        end
-end
-
-return ImageComparisonSearchWorker
 

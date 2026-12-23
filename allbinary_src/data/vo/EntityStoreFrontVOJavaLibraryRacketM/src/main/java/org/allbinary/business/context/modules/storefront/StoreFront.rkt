@@ -1,1009 +1,984 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.business.context.modules.storefront
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.business.context.modules.storefront
+
+(require racket/class racket/lazy-require
+  "../../../../../../allbinary_java.rkt"
+  "../../../../../../java/util/Calendar.rkt"
+  "../../../../../../java/util/HashMap.rkt"
+  "../../../../../../java/lang/Long.rkt"
+  "../../../../../../java/lang/Boolean.rkt"
+  "./StoreFrontInterface.rkt")
+(lazy-require ["../../../../../../org/allbinary/util/BasicArrayListD.rkt" (BasicArrayListD.jnew_0)])
+(lazy-require ["../../../../../../org/allbinary/business/context/configuration/ContextConfiguration.rkt" (ContextConfiguration.jnew_0)])
+(lazy-require ["../../../../../../org/allbinary/business/context/configuration/ContextConfigurationDomDocumentMapping.rkt" (ContextConfigurationDomDocumentMapping.jnew_1)])
+(lazy-require ["../../../../../../org/allbinary/business/context/configuration/ContextConfigurationInterfaceFactory.rkt" (ContextConfigurationInterfaceFactory.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/business/entry/EntryData.rkt" (EntryData.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/business/user/UserData.rkt" (UserData.jstatic_MAINEMAIL)])
+(lazy-require ["../../../../../../org/allbinary/data/tree/dom/document/DomDocumentHelper.rkt" (DomDocumentHelper.jm_create_1)])
+(lazy-require ["../../../../../../org/allbinary/globals/FREEBLISKET_PATH_GLOBALS.rkt" (FREEBLISKET_PATH_GLOBALS.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/globals/URLGLOBALS.rkt" (URLGLOBALS.jm_getTestHtmlPath_0 URLGLOBALS.jm_isTestingMode_0 URLGLOBALS.jm_getMainPath_0 URLGLOBALS.jm_getWebappPath_0)])
+(lazy-require ["../../../../../../org/allbinary/logic/StdUtil.rkt" (StdUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/logic/communication/http/request/RequestParams.rkt" (RequestParams.jnew_1)])
+(lazy-require ["../../../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/logic/io/file/AbFile.rkt" (AbFile.jm_createAbFileFromAbPath_1)])
+(lazy-require ["../../../../../../org/allbinary/logic/io/file/FileUtil.rkt" (FileUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/logic/io/file/directory/Directory.rkt" (Directory.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/logic/io/path/AbPath.rkt" (AbPath.jnew_2)])
+(lazy-require ["../../../../../../org/allbinary/logic/io/path/AbPathData.rkt" (AbPathData.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/logic/io/path/AbPathUtil.rkt" (AbPathUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/logic/string/SpecialCharacterUtil.rkt" (SpecialCharacterUtil.jm_getHashMap_0)])
+(lazy-require ["../../../../../../org/allbinary/logic/string/StringMaker.rkt" (StringMaker.jnew_0)])
+(lazy-require ["../../../../../../org/allbinary/logic/string/StringUtil.rkt" (StringUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/logic/string/StringValidationUtil.rkt" (StringValidationUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/logic/string/regex/replace/Replace.rkt" (Replace.jnew_1)])
+(lazy-require ["../../../../../../org/allbinary/logic/string/tokens/Tokenizer.rkt" (Tokenizer.jnew_1)])
+(lazy-require ["../../../../../../org/allbinary/string/CommonSeps.rkt" (CommonSeps.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/util/BasicArrayListD.rkt" (BasicArrayListD.jnew_0)])
+(lazy-require ["../../../../../../org/apache/commons/lang3/StringEscapeUtils.rkt" (StringEscapeUtils.jm_escapeHtml3_1)])
+(lazy-require ["../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.rkt" (LogConfigTypeFactory.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.rkt" (LogConfigTypes.jstatic_LOGGING)])
+(lazy-require ["./StoreFrontData.rkt" (StoreFrontData.jm_getInstance_0)])
+(provide (all-defined-out))
+(provide (all-from-out "./StoreFrontInterface.rkt"))
+
+(define StoreFront%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.business.context.modules.storefront.StoreFront")
+    (field [f_logUtil JR.null])
+    (field [f_commonStrings JR.null])
+    (field [f_directory JR.null])
+    (field [f_stringUtil JR.null])
+    (field [f_abPathUtil JR.null])
+    (field [f_name JR.null])
+    (field [f_basketName JR.null])
+    (field [f_homeHostName JR.null])
+    (field [f_homeHostNamePath JR.null])
+    (field [f_hostName JR.null])
+    (field [f_hostNamePath JR.null])
+    (field [f_testHomeHostName JR.null])
+    (field [f_testHomeHostNamePath JR.null])
+    (field [f_testHostName JR.null])
+    (field [f_testHostNamePath JR.null])
+    (field [f_imagePath JR.null])
+    (field [f_staticPath JR.null])
+    (field [f_categoryPath JR.null])
+    (field [f_inventoryControl JR.null])
+    (field [f_contextConfigurationInterface JR.null])
+    (field [f_subStores JR.null])
+    (field [f_tagLocation JR.null])
+    (field [f_packageLocation JR.null])
+    (field [f_ftp JR.null])
+    (field [f_ftpPath JR.null])
+    (field [f_ftpUserName JR.null])
+    (field [f_ftpPassword JR.null])
+    (field [f_testFtp JR.null])
+    (field [f_testFtpPath JR.null])
+    (field [f_testFtpUserName JR.null])
+    (field [f_testFtpPassword JR.null])
+    (field [f_timeCreated JR.null])
+    (field [f_lastModified JR.null])
+    (field [f_MINCHAR 0])
+    (field [f_MINSTORENAMELENGTH 0])
+    (field [f_MAXCHAR 0])
+    (field [f_EMPTY_STRING JR.null])
+    (field [f_ONE_EMPTY_STRING_ARRAY JR.null])
+    (define/public (jm_isColumn_1 _columnName)
+    (let ()
+      (let/ec jreturn
+        (if (or (= (JR.compareTo _columnName (JR.get-field f_NAME (StoreFrontData.jm_getInstance_0))) 0) (= (JR.compareTo _columnName (UserData.jstatic_MAINEMAIL)) 0))
+            (begin
+            (jreturn #t))
+            (begin
+            (jreturn #f))))))
+    (define/public (jm_createPath_2 _key _hashMap)
+    (let ()
+      (let/ec jreturn
+        (jreturn (AbPath.jnew_2 (JR.send this jm_create_3 (JR.get-field f_EMPTY_STRING this) _key _hashMap) (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))))))
+    (define/public (jm_createPath_3 _append _key _hashMap)
+    (let ()
+      (let/ec jreturn
+        (jreturn (AbPath.jnew_2 (JR.send this jm_create_3 _append _key _hashMap) (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))))))
+    (define/public (jm_get_2 _key _hashMap)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.send this jm_create_3 (JR.get-field f_EMPTY_STRING this) _key _hashMap)))))
+    (define/public (jm_create_3 _append _key _hashMap)
+    (let ([_path JR.null])
+      (let/ec jreturn
+        (set! _path (JR.send _hashMap jm_get_1 _key))
+        (if (JR.send (StringValidationUtil.jm_getInstance_0) jm_isEmpty_1 _path)
+            (begin
+            (jreturn (JR.get-field f_EMPTY_STRING this)))
+            (begin
+            (if (JR.send this jm_isColumn_1 _path)
+                (begin
+                (jreturn (JR.concat (JR.str (JR.send _hashMap jm_get_1 _path)) _append)))
+                (begin
+                (jreturn _path))))))))
+    (define/public (jm_getFormData_1 _storeHashMap)
+    (let ([_storeFrontData JR.null])
+      (let/ec jreturn
+        (set! _storeFrontData (StoreFrontData.jm_getInstance_0))
+        (JR.set-field! f_name this (JR.send _storeHashMap jm_get_1 (JR.get-field f_NAME _storeFrontData)))
+        (JR.set-field! f_basketName this (JR.send _storeHashMap jm_get_1 (JR.get-field f_NAME _storeFrontData)))
+        (JR.set-field! f_homeHostName this (JR.send _storeHashMap jm_get_1 (JR.get-field f_HOMEHOSTNAME _storeFrontData)))
+        (JR.set-field! f_homeHostNamePath this (JR.send this jm_createPath_2 (JR.get-field f_HOMEHOSTNAMEPATH _storeFrontData) _storeHashMap))
+        (JR.set-field! f_hostName this (JR.send _storeHashMap jm_get_1 (JR.get-field f_HOSTNAME _storeFrontData)))
+        (JR.set-field! f_hostNamePath this (JR.send this jm_createPath_2 (JR.get-field f_HOSTNAMEPATH _storeFrontData) _storeHashMap))
+        (JR.set-field! f_testHomeHostName this (JR.send _storeHashMap jm_get_1 (JR.get-field f_TESTHOMEHOSTNAME _storeFrontData)))
+        (JR.set-field! f_testHomeHostNamePath this (JR.send this jm_createPath_2 (JR.get-field f_TESTHOMEHOSTNAMEPATH _storeFrontData) _storeHashMap))
+        (JR.set-field! f_testHostName this (JR.send _storeHashMap jm_get_1 (JR.get-field f_TESTHOSTNAME _storeFrontData)))
+        (JR.set-field! f_testHostNamePath this (JR.send this jm_createPath_2 (JR.get-field f_TESTHOSTNAMEPATH _storeFrontData) _storeHashMap))
+        (JR.set-field! f_imagePath this (JR.send this jm_createPath_3 (StoreFront.jstatic_RESOURCES) (JR.get-field f_IMAGEPATH _storeFrontData) _storeHashMap))
+        (JR.set-field! f_staticPath this (JR.send this jm_createPath_3 (JR.concat " Products" (JR.get-field f_SEPARATOR (AbPathData.jm_getInstance_0))) (JR.get-field f_STATICPATH _storeFrontData) _storeHashMap))
+        (JR.set-field! f_categoryPath this (JR.send this jm_createPath_3 (StoreFront.jstatic_RESOURCES) (JR.get-field f_CATEGORYPATH _storeFrontData) _storeHashMap))
+        (JR.set-field! f_inventoryControl this (JR.send _storeHashMap jm_get_1 (JR.get-field f_INVENTORYCONTROL _storeFrontData)))
+        (JR.set-field! f_subStores this (JR.send _storeHashMap jm_get_1 (JR.get-field f_SUBSTORES _storeFrontData)))
+        (JR.set-field! f_tagLocation this (JR.send _storeHashMap jm_get_1 (JR.get-field f_TAGLOCATION _storeFrontData)))
+        (JR.set-field! f_packageLocation this (JR.send _storeHashMap jm_get_1 (JR.get-field f_PACKAGELOCATION _storeFrontData)))
+        (JR.set-field! f_ftp this (JR.send _storeHashMap jm_get_1 (JR.get-field f_FTP _storeFrontData)))
+        (JR.set-field! f_ftpPath this (JR.send this jm_createPath_2 (JR.get-field f_FTPPATH _storeFrontData) _storeHashMap))
+        (JR.set-field! f_ftpUserName this (JR.send _storeHashMap jm_get_1 (JR.get-field f_FTPUSERNAME _storeFrontData)))
+        (JR.set-field! f_ftpPassword this (JR.send _storeHashMap jm_get_1 (JR.get-field f_FTPPASSWORD _storeFrontData)))
+        (JR.set-field! f_testFtp this (JR.send _storeHashMap jm_get_1 (JR.get-field f_TESTFTP _storeFrontData)))
+        (JR.set-field! f_testFtpPath this (JR.send this jm_createPath_2 (JR.get-field f_TESTFTPPATH _storeFrontData) _storeHashMap))
+        (JR.set-field! f_testFtpUserName this (JR.send _storeHashMap jm_get_1 (JR.get-field f_TESTFTPUSERNAME _storeFrontData)))
+        (JR.set-field! f_testFtpPassword this (JR.send _storeHashMap jm_get_1 (JR.get-field f_TESTFTPPASSWORD _storeFrontData)))
+        (JR.set-field! f_timeCreated this (JR.send _storeHashMap jm_get_1 (JR.get-field f_TIMECREATED (EntryData.jm_getInstance_0))))
+        (JR.set-field! f_lastModified this (JR.send _storeHashMap jm_get_1 (JR.get-field f_LASTMODIFIED (EntryData.jm_getInstance_0)))))))
+    (define/public (jm_isNameValid_0)
+    (let ([_isEscapedCharactersContained JR.null][_storeNameEscaped JR.null][_stringValidationUtil JR.null][_isSpacesContained JR.null][_hashMap JR.null])
+      (let/ec jreturn
+        (if (not (JR.send (StringValidationUtil.jm_getInstance_0) jm_isValidRequired_3 (JR.get-field f_name this) (JR.get-field f_MINSTORENAMELENGTH this) (JR.get-field f_MAXCHAR this)))
+            (begin
+            (jreturn #f))
+            (begin
+            (set! _isEscapedCharactersContained #f)
+            (set! _storeNameEscaped (StringEscapeUtils.jm_escapeHtml3_1 (JR.get-field f_name this)))
+            (when (not (= (JR.compareTo (JR.get-field f_name this) _storeNameEscaped) 0))
+                (begin
+                (set! _isEscapedCharactersContained #t)))
+            (set! _stringValidationUtil (StringValidationUtil.jm_getInstance_0))
+            (set! _isSpacesContained #f)
+            (when (JR.send _stringValidationUtil jm_containsSpaces_1 (JR.get-field f_name this))
+                (begin
+                (set! _isSpacesContained #t)))
+            (when (or _isSpacesContained _isEscapedCharactersContained)
+                (begin
+                (set! _hashMap (SpecialCharacterUtil.jm_getHashMap_0))
+                (JR.send _hashMap jm_put_2 (vector (JR.get-field f_SPACE (CommonSeps.jm_getInstance_0))) (JR.get-field f_ONE_EMPTY_STRING_ARRAY this))
+                (JR.set-field! f_name this (JR.send (Replace.jnew_1 _hashMap) jm_all_1 (JR.get-field f_name this)))))))
+        (jreturn #t))))
+    (define/public (jm_isValid_0)
+    (let ([_valid JR.null][_stringValidationUtil JR.null])
+      (let/ec jreturn
+        (set! _valid #t)
+        (set! _valid (JR.send this jm_isNameValid_0))
+        (set! _stringValidationUtil (StringValidationUtil.jm_getInstance_0))
+        (when (not (JR.send _stringValidationUtil jm_isValidRequired_3 (JR.get-field f_basketName this) (JR.get-field f_MINCHAR this) (JR.get-field f_MAXCHAR this)))
+            (begin
+            (set! _valid #f)))
+        (when (not (JR.send _stringValidationUtil jm_isValidRequired_3 (JR.get-field f_homeHostName this) (JR.get-field f_MINCHAR this) (JR.get-field f_MAXCHAR this)))
+            (begin
+            (set! _valid #f)))
+        (when (not (JR.send _stringValidationUtil jm_isValidNotRequired_3 (JR.send (JR.get-field f_homeHostNamePath this) jm_toString_0) (JR.get-field f_MINCHAR this) (JR.get-field f_MAXCHAR this)))
+            (begin
+            (set! _valid #f)))
+        (when (not (JR.send _stringValidationUtil jm_isValidRequired_3 (JR.get-field f_hostName this) (JR.get-field f_MINCHAR this) (JR.get-field f_MAXCHAR this)))
+            (begin
+            (set! _valid #f)))
+        (when (not (JR.send _stringValidationUtil jm_isValidRequired_3 (JR.send (JR.get-field f_hostNamePath this) jm_toString_0) (JR.get-field f_MINCHAR this) (JR.get-field f_MAXCHAR this)))
+            (begin
+            (set! _valid #f)))
+        (when (not (JR.send _stringValidationUtil jm_isValidNotRequired_3 (JR.get-field f_testHomeHostName this) (JR.get-field f_MINCHAR this) (JR.get-field f_MAXCHAR this)))
+            (begin
+            (set! _valid #f)))
+        (when (not (JR.send _stringValidationUtil jm_isValidNotRequired_3 (JR.send (JR.get-field f_testHomeHostNamePath this) jm_toString_0) (JR.get-field f_MINCHAR this) (JR.get-field f_MAXCHAR this)))
+            (begin
+            (set! _valid #f)))
+        (when (not (JR.send _stringValidationUtil jm_isValidNotRequired_3 (JR.get-field f_testHostName this) (JR.get-field f_MINCHAR this) (JR.get-field f_MAXCHAR this)))
+            (begin
+            (set! _valid #f)))
+        (when (not (JR.send _stringValidationUtil jm_isValidNotRequired_3 (JR.send (JR.get-field f_testHostNamePath this) jm_toString_0) (JR.get-field f_MINCHAR this) (JR.get-field f_MAXCHAR this)))
+            (begin
+            (set! _valid #f)))
+        (when (not (JR.send _stringValidationUtil jm_isValidRequired_3 (JR.send (JR.get-field f_imagePath this) jm_toString_0) (JR.get-field f_MINCHAR this) (JR.get-field f_MAXCHAR this)))
+            (begin
+            (set! _valid #f)))
+        (when (not (JR.send _stringValidationUtil jm_isValidRequired_3 (JR.send (JR.get-field f_staticPath this) jm_toString_0) (JR.get-field f_MINCHAR this) (JR.get-field f_MAXCHAR this)))
+            (begin
+            (set! _valid #f)))
+        (when (not (JR.send _stringValidationUtil jm_isValidRequired_3 (JR.send (JR.get-field f_categoryPath this) jm_toString_0) (JR.get-field f_MINCHAR this) (JR.get-field f_MAXCHAR this)))
+            (begin
+            (set! _valid #f)))
+        (when (not (JR.send _stringValidationUtil jm_isValidRequired_3 (JR.get-field f_inventoryControl this) (JR.get-field f_MINCHAR this) (JR.get-field f_MAXCHAR this)))
+            (begin
+            (set! _valid #f)))
+        (when (not (JR.send _stringValidationUtil jm_isValidNotRequired_3 (JR.get-field f_subStores this) (JR.get-field f_MINCHAR this) (JR.get-field f_MAXCHAR this)))
+            (begin
+            (set! _valid #f)))
+        (when (not (JR.send _stringValidationUtil jm_isValidNotRequired_3 (JR.get-field f_tagLocation this) (JR.get-field f_MINCHAR this) (JR.get-field f_MAXCHAR this)))
+            (begin
+            (set! _valid #f)))
+        (when (not (JR.send _stringValidationUtil jm_isValidRequired_3 (JR.get-field f_packageLocation this) (JR.get-field f_MINCHAR this) (JR.get-field f_MAXCHAR this)))
+            (begin
+            (set! _valid #f)))
+        (when (not (JR.send _stringValidationUtil jm_isValidNotRequired_3 (JR.get-field f_ftp this) (JR.get-field f_MINCHAR this) (JR.get-field f_MAXCHAR this)))
+            (begin
+            (set! _valid #f)))
+        (when (not (JR.send _stringValidationUtil jm_isValidNotRequired_3 (JR.send (JR.get-field f_ftpPath this) jm_toString_0) (JR.get-field f_MINCHAR this) (JR.get-field f_MAXCHAR this)))
+            (begin
+            (set! _valid #f)))
+        (when (not (JR.send _stringValidationUtil jm_isValidNotRequired_3 (JR.get-field f_ftpUserName this) (JR.get-field f_MINCHAR this) (JR.get-field f_MAXCHAR this)))
+            (begin
+            (set! _valid #f)))
+        (when (not (JR.send _stringValidationUtil jm_isValidNotRequired_3 (JR.get-field f_ftpPassword this) (JR.get-field f_MINCHAR this) (JR.get-field f_MAXCHAR this)))
+            (begin
+            (set! _valid #f)))
+        (when (not (JR.send _stringValidationUtil jm_isValidNotRequired_3 (JR.get-field f_testFtp this) (JR.get-field f_MINCHAR this) (JR.get-field f_MAXCHAR this)))
+            (begin
+            (set! _valid #f)))
+        (when (not (JR.send _stringValidationUtil jm_isValidNotRequired_3 (JR.send (JR.get-field f_testFtpPath this) jm_toString_0) (JR.get-field f_MINCHAR this) (JR.get-field f_MAXCHAR this)))
+            (begin
+            (set! _valid #f)))
+        (when (not (JR.send _stringValidationUtil jm_isValidNotRequired_3 (JR.get-field f_testFtpUserName this) (JR.get-field f_MINCHAR this) (JR.get-field f_MAXCHAR this)))
+            (begin
+            (set! _valid #f)))
+        (when (not (JR.send _stringValidationUtil jm_isValidNotRequired_3 (JR.get-field f_testFtpPassword this) (JR.get-field f_MINCHAR this) (JR.get-field f_MAXCHAR this)))
+            (begin
+            (set! _valid #f)))
+        (if (eq? _valid #t)
+            (begin
+            (jreturn #t))
+            (begin
+            (jreturn #f))))))
+    (define/public (jm_nameValidationInfo_0)
+    (let ([_stringValidationUtil JR.null][_stringBuffer JR.null])
+      (let/ec jreturn
+        (set! _stringValidationUtil (StringValidationUtil.jm_getInstance_0))
+        (when (not (JR.send _stringValidationUtil jm_isValidRequired_3 (JR.get-field f_name this) (JR.get-field f_MINCHAR this) (JR.get-field f_MAXCHAR this)))
+            (begin
+            (set! _stringBuffer (StringMaker.jnew_0))
+            (JR.send _stringBuffer jm_append_1 "Name is invalid. Must be < ")
+            (JR.send _stringBuffer jm_appendint_1 (JR.get-field f_MAXCHAR this))
+            (JR.send _stringBuffer jm_append_1 " and > 0 characters.<br>")
+            (jreturn (JR.send _stringBuffer jm_toString_0))))
+        (jreturn (JR.get-field f_EMPTY_STRING this)))))
+    (define/public (jm_validationInfo_0)
+    (let ([_stringValidationUtil JR.null][_stringBuffer JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLTAGSERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 "Failed to generate validation error info" this "validationInfo()" _e)))
+            (jreturn "Error Validating Form")))])
+            (set! _stringValidationUtil (StringValidationUtil.jm_getInstance_0))
+            (set! _stringBuffer (StringMaker.jnew_0))
+            (JR.send _stringBuffer jm_append_1 (JR.send this jm_nameValidationInfo_0))
+            (when (not (JR.send _stringValidationUtil jm_isValidRequired_3 (JR.get-field f_basketName this) (JR.get-field f_MINCHAR this) (JR.get-field f_MAXCHAR this)))
+                (begin
+                (JR.send _stringBuffer jm_append_1 "Basket name is invalid. Must be < ")
+                (JR.send _stringBuffer jm_appendint_1 (JR.get-field f_MAXCHAR this))
+                (JR.send _stringBuffer jm_append_1 " and > 0 characters.<br>")))
+            (when (not (JR.send _stringValidationUtil jm_isValidRequired_3 (JR.get-field f_homeHostName this) (JR.get-field f_MINCHAR this) (JR.get-field f_MAXCHAR this)))
+                (begin
+                (JR.send _stringBuffer jm_append_1 "Home host name is invalid. Must be < ")
+                (JR.send _stringBuffer jm_appendint_1 (JR.get-field f_MAXCHAR this))
+                (JR.send _stringBuffer jm_append_1 " and > 0 characters.<br>")))
+            (when (not (JR.send _stringValidationUtil jm_isValidNotRequired_3 (JR.send (JR.get-field f_homeHostNamePath this) jm_toString_0) (JR.get-field f_MINCHAR this) (JR.get-field f_MAXCHAR this)))
+                (begin
+                (JR.send _stringBuffer jm_append_1 "Home host name path is invalid. Must be < ")
+                (JR.send _stringBuffer jm_appendint_1 (JR.get-field f_MAXCHAR this))
+                (JR.send _stringBuffer jm_append_1 " and > 0 characters.<br>")))
+            (when (not (JR.send _stringValidationUtil jm_isValidRequired_3 (JR.get-field f_hostName this) (JR.get-field f_MINCHAR this) (JR.get-field f_MAXCHAR this)))
+                (begin
+                (JR.send _stringBuffer jm_append_1 "Host name is invalid. Must be < ")
+                (JR.send _stringBuffer jm_appendint_1 (JR.get-field f_MAXCHAR this))
+                (JR.send _stringBuffer jm_append_1 " and > 0 characters.<br>")))
+            (when (not (JR.send _stringValidationUtil jm_isValidRequired_3 (JR.send (JR.get-field f_hostNamePath this) jm_toString_0) (JR.get-field f_MINCHAR this) (JR.get-field f_MAXCHAR this)))
+                (begin
+                (JR.send _stringBuffer jm_append_1 "Host name path is invalid. Must be < ")
+                (JR.send _stringBuffer jm_appendint_1 (JR.get-field f_MAXCHAR this))
+                (JR.send _stringBuffer jm_append_1 " and > 0 characters.<br>")))
+            (when (not (JR.send _stringValidationUtil jm_isValidNotRequired_3 (JR.get-field f_testHomeHostName this) (JR.get-field f_MINCHAR this) (JR.get-field f_MAXCHAR this)))
+                (begin
+                (JR.send _stringBuffer jm_append_1 (JR.concat (JR.concat "Test home host name is invalid. Must be < " (JR.str (JR.get-field f_MAXCHAR this))) " and > 0 characters.<br>"))))
+            (when (not (JR.send _stringValidationUtil jm_isValidNotRequired_3 (JR.send (JR.get-field f_testHomeHostNamePath this) jm_toString_0) (JR.get-field f_MINCHAR this) (JR.get-field f_MAXCHAR this)))
+                (begin
+                (JR.send _stringBuffer jm_append_1 (JR.concat (JR.concat "Test home host name path is invalid. Must be < " (JR.str (JR.get-field f_MAXCHAR this))) " and > 0 characters.<br>"))))
+            (when (not (JR.send _stringValidationUtil jm_isValidNotRequired_3 (JR.get-field f_testHostName this) (JR.get-field f_MINCHAR this) (JR.get-field f_MAXCHAR this)))
+                (begin
+                (JR.send _stringBuffer jm_append_1 (JR.concat (JR.concat "Test host name is invalid. Must be < " (JR.str (JR.get-field f_MAXCHAR this))) " and > 0 characters.<br>"))))
+            (when (not (JR.send _stringValidationUtil jm_isValidNotRequired_3 (JR.send (JR.get-field f_testHostNamePath this) jm_toString_0) (JR.get-field f_MINCHAR this) (JR.get-field f_MAXCHAR this)))
+                (begin
+                (JR.send _stringBuffer jm_append_1 (JR.concat (JR.concat "Test host name path is invalid. Must be < " (JR.str (JR.get-field f_MAXCHAR this))) " and > 0 characters.<br>"))))
+            (when (not (JR.send _stringValidationUtil jm_isValidRequired_3 (JR.send (JR.get-field f_imagePath this) jm_toString_0) (JR.get-field f_MINCHAR this) (JR.get-field f_MAXCHAR this)))
+                (begin
+                (JR.send _stringBuffer jm_append_1 (JR.concat (JR.concat "Image path is invalid. Must be < " (JR.str (JR.get-field f_MAXCHAR this))) " and > 0 characters.<br>"))))
+            (when (not (JR.send _stringValidationUtil jm_isValidRequired_3 (JR.send (JR.get-field f_staticPath this) jm_toString_0) (JR.get-field f_MINCHAR this) (JR.get-field f_MAXCHAR this)))
+                (begin
+                (JR.send _stringBuffer jm_append_1 (JR.concat (JR.concat "Static path is invalid. Must be < " (JR.str (JR.get-field f_MAXCHAR this))) " and > 0 characters.<br>"))))
+            (when (not (JR.send _stringValidationUtil jm_isValidRequired_3 (JR.send (JR.get-field f_categoryPath this) jm_toString_0) (JR.get-field f_MINCHAR this) (JR.get-field f_MAXCHAR this)))
+                (begin
+                (JR.send _stringBuffer jm_append_1 (JR.concat (JR.concat "Category path is invalid. Must be < " (JR.str (JR.get-field f_MAXCHAR this))) " and > 0 characters.<br>"))))
+            (when (not (JR.send _stringValidationUtil jm_isValidRequired_3 (JR.get-field f_inventoryControl this) (JR.get-field f_MINCHAR this) (JR.get-field f_MAXCHAR this)))
+                (begin
+                (JR.send _stringBuffer jm_append_1 (JR.concat (JR.concat "Inventory control is invalid. Must be < " (JR.str (JR.get-field f_MAXCHAR this))) " and > 0 characters.<br>"))))
+            (when (not (JR.send _stringValidationUtil jm_isValidNotRequired_3 (JR.get-field f_subStores this) (JR.get-field f_MINCHAR this) (JR.get-field f_MAXCHAR this)))
+                (begin
+                (JR.send _stringBuffer jm_append_1 (JR.concat (JR.concat "Sub stores is invalid. Must be < " (JR.str (JR.get-field f_MAXCHAR this))) " and > 0 characters.<br>"))))
+            (when (not (JR.send _stringValidationUtil jm_isValidNotRequired_3 (JR.get-field f_tagLocation this) (JR.get-field f_MINCHAR this) (JR.get-field f_MAXCHAR this)))
+                (begin
+                (JR.send _stringBuffer jm_append_1 (JR.concat (JR.concat "Tag location is invalid. Must be < " (JR.str (JR.get-field f_MAXCHAR this))) " and > 0 characters.<br>"))))
+            (when (not (JR.send _stringValidationUtil jm_isValidRequired_3 (JR.get-field f_packageLocation this) (JR.get-field f_MINCHAR this) (JR.get-field f_MAXCHAR this)))
+                (begin
+                (JR.send _stringBuffer jm_append_1 (JR.concat (JR.concat "Package location is invalid. Must be < " (JR.str (JR.get-field f_MAXCHAR this))) " and > 0 characters.<br>"))))
+            (when (not (JR.send _stringValidationUtil jm_isValidNotRequired_3 (JR.get-field f_ftp this) (JR.get-field f_MINCHAR this) (JR.get-field f_MAXCHAR this)))
+                (begin
+                (JR.send _stringBuffer jm_append_1 (JR.concat (JR.concat "Ftp is invalid. Must be < " (JR.str (JR.get-field f_MAXCHAR this))) " and > 0 characters.<br>"))))
+            (when (not (JR.send _stringValidationUtil jm_isValidNotRequired_3 (JR.send (JR.get-field f_ftpPath this) jm_toString_0) (JR.get-field f_MINCHAR this) (JR.get-field f_MAXCHAR this)))
+                (begin
+                (JR.send _stringBuffer jm_append_1 (JR.concat (JR.concat "Ftp path is invalid. Must be < " (JR.str (JR.get-field f_MAXCHAR this))) " and > 0 characters.<br>"))))
+            (when (not (JR.send _stringValidationUtil jm_isValidNotRequired_3 (JR.get-field f_ftpUserName this) (JR.get-field f_MINCHAR this) (JR.get-field f_MAXCHAR this)))
+                (begin
+                (JR.send _stringBuffer jm_append_1 (JR.concat (JR.concat "Ftp username is invalid. Must be < " (JR.str (JR.get-field f_MAXCHAR this))) " and > 0 characters.<br>"))))
+            (when (not (JR.send _stringValidationUtil jm_isValidNotRequired_3 (JR.get-field f_ftpPassword this) (JR.get-field f_MINCHAR this) (JR.get-field f_MAXCHAR this)))
+                (begin
+                (JR.send _stringBuffer jm_append_1 (JR.concat (JR.concat "Ftp password is invalid. Must be < " (JR.str (JR.get-field f_MAXCHAR this))) " and > 0 characters.<br>"))))
+            (when (not (JR.send _stringValidationUtil jm_isValidNotRequired_3 (JR.get-field f_testFtp this) (JR.get-field f_MINCHAR this) (JR.get-field f_MAXCHAR this)))
+                (begin
+                (JR.send _stringBuffer jm_append_1 (JR.concat (JR.concat "Test ftp is invalid. Must be < " (JR.str (JR.get-field f_MAXCHAR this))) " and > 0 characters.<br>"))))
+            (when (not (JR.send _stringValidationUtil jm_isValidNotRequired_3 (JR.send (JR.get-field f_testFtpPath this) jm_toString_0) (JR.get-field f_MINCHAR this) (JR.get-field f_MAXCHAR this)))
+                (begin
+                (JR.send _stringBuffer jm_append_1 (JR.concat (JR.concat "Test ftp Path is invalid. Must be < " (JR.str (JR.get-field f_MAXCHAR this))) " and > 0 characters.<br>"))))
+            (when (not (JR.send _stringValidationUtil jm_isValidNotRequired_3 (JR.get-field f_testFtpUserName this) (JR.get-field f_MINCHAR this) (JR.get-field f_MAXCHAR this)))
+                (begin
+                (JR.send _stringBuffer jm_append_1 (JR.concat (JR.concat "Test ftp username is invalid. Must be < " (JR.str (JR.get-field f_MAXCHAR this))) " and > 0 characters.<br>"))))
+            (when (not (JR.send _stringValidationUtil jm_isValidNotRequired_3 (JR.get-field f_testFtpPassword this) (JR.get-field f_MINCHAR this) (JR.get-field f_MAXCHAR this)))
+                (begin
+                (JR.send _stringBuffer jm_append_1 (JR.concat (JR.concat "Test ftp password is invalid. Must be < " (JR.str (JR.get-field f_MAXCHAR this))) " and > 0 characters.<br>"))))
+            (jreturn (JR.send _stringBuffer jm_toString_0))))))
+    (define/public (jm_getTestHtmlPath_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.concat (JR.str (URLGLOBALS.jm_getTestHtmlPath_0)) (JR.send this jm_getCurrentHostNamePath_0))))))
+    (define/public (jm_getCurrentHostName_0)
+    (let ([_location JR.null])
+      (let/ec jreturn
+        (set! _location (JR.get-field f_EMPTY_STRING this))
+        (if (URLGLOBALS.jm_isTestingMode_0)
+            (begin
+            (set! _location (JR.send this jm_getTestHostName_0)))
+            (begin
+            (set! _location (JR.send this jm_getHostName_0))))
+        (jreturn _location))))
+    (define/public (jm_getCurrentHostNamePath_0)
+    (let ([_location JR.null])
+      (let/ec jreturn
+        (set! _location (JR.get-field f_EMPTY_STRING this))
+        (if (URLGLOBALS.jm_isTestingMode_0)
+            (begin
+            (set! _location (JR.send this jm_getTestHostNamePath_0)))
+            (begin
+            (set! _location (JR.send this jm_getHostNamePath_0))))
+        (jreturn _location))))
+    (define/public (jm_getCurrentHomeHostName_0)
+    (let ([_location JR.null])
+      (let/ec jreturn
+        (set! _location (JR.get-field f_EMPTY_STRING this))
+        (if (URLGLOBALS.jm_isTestingMode_0)
+            (begin
+            (set! _location (JR.send this jm_getTestHomeHostName_0)))
+            (begin
+            (set! _location (JR.send this jm_getHomeHostName_0))))
+        (jreturn _location))))
+    (define/public (jm_getCurrentHomeHostNamePath_0)
+    (let ([_location JR.null])
+      (let/ec jreturn
+        (set! _location (JR.get-field f_EMPTY_STRING this))
+        (if (URLGLOBALS.jm_isTestingMode_0)
+            (begin
+            (set! _location (JR.send this jm_getTestHomeHostNamePath_0)))
+            (begin
+            (set! _location (JR.send this jm_getHomeHostNamePath_0))))
+        (jreturn _location))))
+    (define/public (jm_getName_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_name this)))))
+    (define/public (jm_getBasketName_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_basketName this)))))
+    (define/public (jm_getHomeHostName_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_homeHostName this)))))
+    (define/public (jm_getHomeHostNamePath_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.send (JR.get-field f_homeHostNamePath this) jm_toString_0)))))
+    (define/public (jm_getHostName_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_hostName this)))))
+    (define/public (jm_getHostNamePath_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.send (JR.get-field f_hostNamePath this) jm_toString_0)))))
+    (define/public (jm_getTestHomeHostName_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_testHomeHostName this)))))
+    (define/public (jm_getTestHomeHostNamePath_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.send (JR.get-field f_testHomeHostNamePath this) jm_toString_0)))))
+    (define/public (jm_getTestHostName_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_testHostName this)))))
+    (define/public (jm_getTestHostNamePath_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.send (JR.get-field f_testHostNamePath this) jm_toString_0)))))
+    (define/public (jm_getStaticPath_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.send (JR.get-field f_staticPath this) jm_toString_0)))))
+    (define/public (jm_getCategoryPath_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.send (JR.get-field f_categoryPath this) jm_toString_0)))))
+    (define/public (jm_getInventoryControl_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_inventoryControl this)))))
+    (define/public (jm_getSubStores_0)
+    (let ([_tokenizer JR.null][_subStoreVector JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (raise _e)))])
+            (set! _tokenizer (Tokenizer.jnew_1 (JR.get-field f_SEMICOLON (CommonSeps.jm_getInstance_0))))
+            (set! _subStoreVector (JR.send _tokenizer jm_getTokensFromString_2 (JR.get-field f_subStores this) (BasicArrayListD.jnew_0)))
+            (jreturn _subStoreVector)))))
+    (define/public (jm_getTagLocation_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_tagLocation this)))))
+    (define/public (jm_getPackageLocation_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_packageLocation this)))))
+    (define/public (jm_getFtp_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_ftp this)))))
+    (define/public (jm_getFtpUserName_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_ftpUserName this)))))
+    (define/public (jm_getFtpPassword_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_ftpPassword this)))))
+    (define/public (jm_getTestFtp_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_testFtp this)))))
+    (define/public (jm_getTestFtpUserName_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_testFtpUserName this)))))
+    (define/public (jm_getTestFtpPassword_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_testFtpPassword this)))))
+    (define/public (jm_getFtpPath_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.send (JR.get-field f_ftpPath this) jm_toString_0)))))
+    (define/public (jm_getTestFtpPath_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.send (JR.get-field f_testFtpPath this) jm_toString_0)))))
+    (define/public (jm_getTimeCreated_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_timeCreated this)))))
+    (define/public (jm_getLastModified_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_lastModified this)))))
+    (define/public (jm_setName_1 _value)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_name this _value))))
+    (define/public (jm_setBasketName_1 _value)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_basketName this _value))))
+    (define/public (jm_setHomeHostName_1 _value)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_homeHostName this _value))))
+    (define/public (jm_setHomeHostNamePath_1 _value)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_homeHostNamePath this (AbPath.jnew_2 _value (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))))))
+    (define/public (jm_setHostName_1 _value)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_hostName this _value))))
+    (define/public (jm_setHostNamePath_1 _value)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_hostNamePath this (AbPath.jnew_2 _value (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))))))
+    (define/public (jm_setTestHomeHostName_1 _value)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_testHomeHostName this _value))))
+    (define/public (jm_setTestHomeHostNamePath_1 _value)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_testHomeHostNamePath this (AbPath.jnew_2 _value (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))))))
+    (define/public (jm_setTestHostName_1 _value)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_testHostName this _value))))
+    (define/public (jm_setTestHostNamePath_1 _value)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_testHostNamePath this (AbPath.jnew_2 _value (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))))))
+    (define/public (jm_setImagePath_1 _value)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_imagePath this (AbPath.jnew_2 _value (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))))))
+    (define/public (jm_setStaticPath_1 _value)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_staticPath this (AbPath.jnew_2 _value (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))))))
+    (define/public (jm_setCategoryPath_1 _value)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_categoryPath this (AbPath.jnew_2 _value (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))))))
+    (define/public (jm_setSubStores_1 _value)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_subStores this _value))))
+    (define/public (jm_setTagLocation_1 _value)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_tagLocation this _value))))
+    (define/public (jm_setPackageLocation_1 _value)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_packageLocation this _value))))
+    (define/public (jm_setInventoryControl_1 _value)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_inventoryControl this _value))))
+    (define/public (jm_getPackageLocation_1 _value)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_packageLocation this _value))))
+    (define/public (jm_setFtp_1 _value)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_ftp this _value))))
+    (define/public (jm_setFtpUserName_1 _value)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_ftpUserName this _value))))
+    (define/public (jm_setFtpPassword_1 _value)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_ftpPassword this _value))))
+    (define/public (jm_setTestFtp_1 _value)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_testFtp this _value))))
+    (define/public (jm_setTestFtpUserName_1 _value)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_testFtpUserName this _value))))
+    (define/public (jm_setTestFtpPassword_1 _value)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_testFtpPassword this _value))))
+    (define/public (jm_setTimeCreated_1 _value)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_timeCreated this _value))))
+    (define/public (jm_setLastModified_1 _value)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_lastModified this _value))))
+    (define/public (jm_setFtpPath_1 _value)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_ftpPath this (AbPath.jnew_2 _value (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))))))
+    (define/public (jm_setTestFtpPath_1 _value)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_testFtpPath this (AbPath.jnew_2 _value (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))))))
+    (define/public (jm_createDirectories_0)
+    (let ([_storeAbPath JR.null])
+      (let/ec jreturn
+        (set! _storeAbPath (AbPath.jnew_2 (JR.concat (URLGLOBALS.jm_getWebappPath_0) (JR.str (JR.send this jm_getCurrentHomeHostNamePath_0))) (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0))))
+        (when (not (JR.send (JR.get-field f_directory this) jm_create_1 _storeAbPath))
+            (begin
+            (jreturn #f)))
+        (when (not (JR.send (JR.get-field f_directory this) jm_create_1 (AbPath.jnew_2 (JR.concat (JR.str _storeAbPath) (JR.send this jm_getCategoryPath_0)) (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))))
+            (begin
+            (jreturn #f)))
+        (when (not (JR.send (JR.get-field f_directory this) jm_create_1 (AbPath.jnew_2 (JR.concat (JR.str _storeAbPath) (JR.send this jm_getStaticPath_0)) (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))))
+            (begin
+            (jreturn #f)))
+        (jreturn #t))))
+    (define/public (jm_install_2 _current _total)
+    (let ([_stringBuffer JR.null][_viewPath JR.null][_fromDirectoryAbPath JR.null][_fromSpecialDirectoryAbPath JR.null][_toDirectoryAbPath JR.null][_viewTotal JR.null][_installTotal JR.null][_file JR.null][_halfViewTotal JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLTAGSERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this "install()" _e)))
+            (raise _e)))])
+            (when (not (JR.send this jm_createDirectories_0))
+                (begin
+                (raise (JR.newException "Exception" "Unable to create store directories"))))
+            (set! _stringBuffer (StringMaker.jnew_0))
+            (JR.send _stringBuffer jm_delete_2 0 (JR.valueCall _stringBuffer 'jm_length_0))
+            (JR.send _stringBuffer jm_append_1 (URLGLOBALS.jm_getMainPath_0))
+            (JR.send _stringBuffer jm_append_1 (JR.get-field f_XSLPATH (FREEBLISKET_PATH_GLOBALS.jm_getInstance_0)))
+            (set! _viewPath (JR.send _stringBuffer jm_toString_0))
+            (JR.send _stringBuffer jm_delete_2 0 (JR.valueCall _stringBuffer 'jm_length_0))
+            (JR.send _stringBuffer jm_append_1 _viewPath)
+            (JR.send _stringBuffer jm_append_1 (JR.get-field f_INSTALLPATH (FREEBLISKET_PATH_GLOBALS.jm_getInstance_0)))
+            (set! _fromDirectoryAbPath (AbPath.jnew_2 (JR.send _stringBuffer jm_toString_0) (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0))))
+            (JR.send _stringBuffer jm_delete_2 0 (JR.valueCall _stringBuffer 'jm_length_0))
+            (JR.send _stringBuffer jm_append_1 _viewPath)
+            (JR.send _stringBuffer jm_append_1 "special")
+            (JR.send _stringBuffer jm_append_1 (JR.get-field f_SEPARATOR (AbPathData.jm_getInstance_0)))
+            (set! _fromSpecialDirectoryAbPath (AbPath.jnew_2 (JR.send _stringBuffer jm_toString_0) (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0))))
+            (JR.send _stringBuffer jm_delete_2 0 (JR.valueCall _stringBuffer 'jm_length_0))
+            (JR.send _stringBuffer jm_append_1 _viewPath)
+            (JR.send _stringBuffer jm_append_1 (JR.send this jm_getName_0))
+            (JR.send _stringBuffer jm_append_1 (JR.get-field f_SEPARATOR (AbPathData.jm_getInstance_0)))
+            (set! _toDirectoryAbPath (AbPath.jnew_2 (JR.send _stringBuffer jm_toString_0) (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0))))
+            (when (= _current 0)
+                (begin
+                (when (not (JR.send (JR.get-field f_directory this) jm_create_1 _toDirectoryAbPath))
+                    (begin
+                    (raise (JR.newException "Exception" (JR.concat "Unable to create store view directory: " (JR.send _toDirectoryAbPath jm_toString_0))))))))
+            (set! _viewTotal (JR.idiv (JR.i32 (* _total 85)) 100))
+            (set! _installTotal (JR.idiv (JR.i32 (* _total 93)) 100))
+            (if (< _current _viewTotal)
+                (begin
+                (set! _file (AbFile.jm_createAbFileFromAbPath_1 _fromSpecialDirectoryAbPath))
+                (if (JR.send _file jm_isDirectory_0)
+                    (begin
+                    (set! _halfViewTotal (JR.idiv _viewTotal 2))
+                    (if (< _current _halfViewTotal)
+                        (begin
+                        (JR.send this jm_installViews_4 _fromSpecialDirectoryAbPath _toDirectoryAbPath _current _halfViewTotal))
+                        (when (< _current _viewTotal)
+                        (begin
+                        (JR.send this jm_installViews_4 _fromDirectoryAbPath _toDirectoryAbPath (JR.i32 (- _current _halfViewTotal)) (JR.i32 (- _viewTotal _halfViewTotal)))))))
+                    (begin
+                    (JR.send this jm_installViews_4 _fromDirectoryAbPath _toDirectoryAbPath _current _viewTotal))))
+                (if (< _current _installTotal)
+                (begin
+                (JR.send this jm_installResources_3 _fromDirectoryAbPath (JR.i32 (- _current _viewTotal)) (JR.i32 (- _installTotal _viewTotal))))
+                (begin
+                (JR.send this jm_installMedia_3 _fromDirectoryAbPath (JR.i32 (- _current _installTotal)) (JR.i32 (- _total _installTotal))))))))))
+    (define/public (jm_installViews_4 _fromDirectoryAbPath _toDirectoryAbPath _current _total)
+    (let ()
+      (let/ec jreturn
+        (JR.send (FileUtil.jm_getInstance_0) jm_copyDirectoryPortion_6 _fromDirectoryAbPath _toDirectoryAbPath #t #f _current _total))))
+    (define/public (jm_installResources_3 _fromDirectoryAbPath _current _total)
+    (let ([_stringBuffer JR.null][_installCategoryAbPath JR.null][_categoryAbPath JR.null])
+      (let/ec jreturn
+        (set! _stringBuffer (StringMaker.jnew_0))
+        (JR.send _stringBuffer jm_append_1 (JR.send _fromDirectoryAbPath jm_toString_0))
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_SEPARATOR (AbPathData.jm_getInstance_0)))
+        (JR.send _stringBuffer jm_append_1 "Resources")
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_SEPARATOR (AbPathData.jm_getInstance_0)))
+        (set! _installCategoryAbPath (AbPath.jnew_2 (JR.send _stringBuffer jm_toString_0) (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0))))
+        (JR.send _stringBuffer jm_delete_2 0 (JR.valueCall _stringBuffer 'jm_length_0))
+        (JR.send _stringBuffer jm_append_1 (URLGLOBALS.jm_getMainPath_0))
+        (JR.send _stringBuffer jm_append_1 (JR.send this jm_getCurrentHomeHostNamePath_0))
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_SEPARATOR (AbPathData.jm_getInstance_0)))
+        (JR.send _stringBuffer jm_append_1 (JR.send this jm_getCategoryPath_0))
+        (set! _categoryAbPath (AbPath.jnew_2 (JR.send _stringBuffer jm_toString_0) (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0))))
+        (JR.send (FileUtil.jm_getInstance_0) jm_copyDirectoryPortion_6 _installCategoryAbPath _categoryAbPath #t #f _current _total))))
+    (define/public (jm_installMedia_3 _fromDirectoryAbPath _current _total)
+    (let ([_stringBuffer JR.null][_viewStoreImagesDirectoryAbPath JR.null][_storeAbPath JR.null])
+      (let/ec jreturn
+        (set! _stringBuffer (StringMaker.jnew_0))
+        (JR.send _stringBuffer jm_append_1 (JR.send _fromDirectoryAbPath jm_toString_0))
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_SEPARATOR (AbPathData.jm_getInstance_0)))
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_TEMPLATEPATH (FREEBLISKET_PATH_GLOBALS.jm_getInstance_0)))
+        (JR.send _stringBuffer jm_append_1 "images")
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_SEPARATOR (AbPathData.jm_getInstance_0)))
+        (set! _viewStoreImagesDirectoryAbPath (AbPath.jnew_2 (JR.send _stringBuffer jm_toString_0) (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0))))
+        (set! _storeAbPath (AbPath.jnew_2 (JR.concat (URLGLOBALS.jm_getWebappPath_0) (JR.str (JR.send this jm_getCurrentHomeHostNamePath_0))) (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0))))
+        (JR.send (FileUtil.jm_getInstance_0) jm_copyDirectoryPortion_6 _viewStoreImagesDirectoryAbPath _storeAbPath #t #f _current _total))))
+    (define/public (jm_toVector_0)
+    (let ([_dataVector JR.null][_contextConfigurationDomDocumentMapping JR.null][_calendar JR.null][_time JR.null])
+      (let/ec jreturn
+        (set! _dataVector (BasicArrayListD.jnew_0))
+        (JR.send _dataVector jm_add_1 (JR.get-field f_name this))
+        (JR.send _dataVector jm_add_1 (JR.get-field f_homeHostName this))
+        (JR.send _dataVector jm_add_1 (JR.send (JR.get-field f_homeHostNamePath this) jm_toString_0))
+        (JR.send _dataVector jm_add_1 (JR.get-field f_hostName this))
+        (JR.send _dataVector jm_add_1 (JR.send (JR.get-field f_hostNamePath this) jm_toString_0))
+        (JR.send _dataVector jm_add_1 (JR.get-field f_testHomeHostName this))
+        (JR.send _dataVector jm_add_1 (JR.send (JR.get-field f_testHomeHostNamePath this) jm_toString_0))
+        (JR.send _dataVector jm_add_1 (JR.get-field f_testHostName this))
+        (JR.send _dataVector jm_add_1 (JR.send (JR.get-field f_testHostNamePath this) jm_toString_0))
+        (JR.send _dataVector jm_add_1 (JR.send (JR.get-field f_imagePath this) jm_toString_0))
+        (JR.send _dataVector jm_add_1 (JR.send (JR.get-field f_staticPath this) jm_toString_0))
+        (JR.send _dataVector jm_add_1 (JR.send (JR.get-field f_categoryPath this) jm_toString_0))
+        (JR.send _dataVector jm_add_1 (JR.get-field f_inventoryControl this))
+        (set! _contextConfigurationDomDocumentMapping (ContextConfigurationDomDocumentMapping.jnew_1 (JR.send this jm_getContextConfigurationInterface_0)))
+        (JR.send _dataVector jm_add_1 (JR.send _contextConfigurationDomDocumentMapping jm_toDomDocumentString_0))
+        (JR.send _dataVector jm_add_1 (JR.get-field f_subStores this))
+        (JR.send _dataVector jm_add_1 (JR.get-field f_tagLocation this))
+        (JR.send _dataVector jm_add_1 (JR.get-field f_packageLocation this))
+        (JR.send _dataVector jm_add_1 (JR.get-field f_ftp this))
+        (JR.send _dataVector jm_add_1 (JR.send (JR.get-field f_ftpPath this) jm_toString_0))
+        (JR.send _dataVector jm_add_1 (JR.get-field f_ftpUserName this))
+        (JR.send _dataVector jm_add_1 (JR.get-field f_ftpPassword this))
+        (JR.send _dataVector jm_add_1 (JR.get-field f_testFtp this))
+        (JR.send _dataVector jm_add_1 (JR.send (JR.get-field f_testFtpPath this) jm_toString_0))
+        (JR.send _dataVector jm_add_1 (JR.get-field f_testFtpUserName this))
+        (JR.send _dataVector jm_add_1 (JR.get-field f_testFtpPassword this))
+        (set! _calendar (Calendar.jm_getInstance_0))
+        (set! _time (JR.copyString (JR.str (JR.send _calendar jm_getTimeInMillis_0))))
+        (JR.send _dataVector jm_add_1 _time)
+        (JR.send _dataVector jm_add_1 _time)
+        (jreturn _dataVector))))
+    (define/public (jm_toHashMap_0)
+    (let ([_storeFrontData JR.null][_dataHashMap JR.null][_contextConfigurationDomDocumentMapping JR.null][_calendar JR.null][_time JR.null])
+      (let/ec jreturn
+        (set! _storeFrontData (StoreFrontData.jm_getInstance_0))
+        (set! _dataHashMap (JR.send (StdUtil.jm_getInstance_0) jm_createHashMap_0))
+        (JR.send _dataHashMap jm_put_2 (JR.get-field f_NAME _storeFrontData) (JR.get-field f_name this))
+        (JR.send _dataHashMap jm_put_2 (JR.get-field f_HOMEHOSTNAME _storeFrontData) (JR.get-field f_homeHostName this))
+        (JR.send _dataHashMap jm_put_2 (JR.get-field f_HOMEHOSTNAMEPATH _storeFrontData) (JR.send (JR.get-field f_homeHostNamePath this) jm_toString_0))
+        (JR.send _dataHashMap jm_put_2 (JR.get-field f_HOSTNAME _storeFrontData) (JR.get-field f_hostName this))
+        (JR.send _dataHashMap jm_put_2 (JR.get-field f_HOSTNAMEPATH _storeFrontData) (JR.send (JR.get-field f_hostNamePath this) jm_toString_0))
+        (JR.send _dataHashMap jm_put_2 (JR.get-field f_TESTHOMEHOSTNAME _storeFrontData) (JR.get-field f_testHomeHostName this))
+        (JR.send _dataHashMap jm_put_2 (JR.get-field f_TESTHOMEHOSTNAMEPATH _storeFrontData) (JR.send (JR.get-field f_testHomeHostNamePath this) jm_toString_0))
+        (JR.send _dataHashMap jm_put_2 (JR.get-field f_TESTHOSTNAME _storeFrontData) (JR.get-field f_testHostName this))
+        (JR.send _dataHashMap jm_put_2 (JR.get-field f_TESTHOSTNAMEPATH _storeFrontData) (JR.send (JR.get-field f_testHostNamePath this) jm_toString_0))
+        (JR.send _dataHashMap jm_put_2 (JR.get-field f_IMAGEPATH _storeFrontData) (JR.send (JR.get-field f_imagePath this) jm_toString_0))
+        (JR.send _dataHashMap jm_put_2 (JR.get-field f_STATICPATH _storeFrontData) (JR.send (JR.get-field f_staticPath this) jm_toString_0))
+        (JR.send _dataHashMap jm_put_2 (JR.get-field f_CATEGORYPATH _storeFrontData) (JR.send (JR.get-field f_categoryPath this) jm_toString_0))
+        (JR.send _dataHashMap jm_put_2 (JR.get-field f_INVENTORYCONTROL _storeFrontData) (JR.get-field f_inventoryControl this))
+        (set! _contextConfigurationDomDocumentMapping (ContextConfigurationDomDocumentMapping.jnew_1 (JR.send this jm_getContextConfigurationInterface_0)))
+        (JR.send _dataHashMap jm_put_2 (JR.get-field f_CONFIGURATION _storeFrontData) (JR.send _contextConfigurationDomDocumentMapping jm_toDomDocumentString_0))
+        (JR.send _dataHashMap jm_put_2 (JR.get-field f_SUBSTORES _storeFrontData) (JR.get-field f_subStores this))
+        (JR.send _dataHashMap jm_put_2 (JR.get-field f_TAGLOCATION _storeFrontData) (JR.get-field f_tagLocation this))
+        (JR.send _dataHashMap jm_put_2 (JR.get-field f_PACKAGELOCATION _storeFrontData) (JR.get-field f_packageLocation this))
+        (JR.send _dataHashMap jm_put_2 (JR.get-field f_FTP _storeFrontData) (JR.get-field f_ftp this))
+        (JR.send _dataHashMap jm_put_2 (JR.get-field f_FTPPATH _storeFrontData) (JR.send (JR.get-field f_ftpPath this) jm_toString_0))
+        (JR.send _dataHashMap jm_put_2 (JR.get-field f_FTPUSERNAME _storeFrontData) (JR.get-field f_ftpUserName this))
+        (JR.send _dataHashMap jm_put_2 (JR.get-field f_FTPPASSWORD _storeFrontData) (JR.get-field f_ftpPassword this))
+        (JR.send _dataHashMap jm_put_2 (JR.get-field f_TESTFTP _storeFrontData) (JR.get-field f_testFtp this))
+        (JR.send _dataHashMap jm_put_2 (JR.get-field f_TESTFTPPATH _storeFrontData) (JR.send (JR.get-field f_testFtpPath this) jm_toString_0))
+        (JR.send _dataHashMap jm_put_2 (JR.get-field f_TESTFTPUSERNAME _storeFrontData) (JR.get-field f_testFtpUserName this))
+        (JR.send _dataHashMap jm_put_2 (JR.get-field f_TESTFTPPASSWORD _storeFrontData) (JR.get-field f_testFtpPassword this))
+        (set! _calendar (Calendar.jm_getInstance_0))
+        (set! _time (JR.copyString (JR.str (JR.send _calendar jm_getTimeInMillis_0))))
+        (JR.send _dataHashMap jm_put_2 (JR.get-field f_LASTMODIFIED (EntryData.jm_getInstance_0)) _time)
+        (jreturn _dataHashMap))))
+    (define/public (jm_getKey_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.send this jm_getName_0)))))
+    (define/public (jm_getContextConfigurationInterface_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_contextConfigurationInterface this)))))
+    (define/public (jm_setContextConfigurationInterface_1 _contextConfigurationInterface)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_contextConfigurationInterface this _contextConfigurationInterface))))))
+(define (StoreFront.jclassValue) StoreFront%)
+(JR.registerType "StoreFront" StoreFront%)
+
+(define StoreFront.jcell_RESOURCES 'jnone)
+(define (StoreFront.jstatic_RESOURCES)
+  (when (eq? StoreFront.jcell_RESOURCES 'jnone) (set! StoreFront.jcell_RESOURCES (JR.concat " Resources" (JR.get-field f_SEPARATOR (AbPathData.jm_getInstance_0)))))
+  StoreFront.jcell_RESOURCES)
+(define (StoreFront.jsetstatic_RESOURCES value) (set! StoreFront.jcell_RESOURCES value))
+
+(define (StoreFront.jinit_0 this)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    (set-field! f_directory this (Directory.jm_getInstance_0))
+    (set-field! f_stringUtil this (StringUtil.jm_getInstance_0))
+    (set-field! f_abPathUtil this (AbPathUtil.jm_getInstance_0))
+    (set-field! f_name this (JR.get-field f_EMPTY_STRING (JR.get-field f_stringUtil this)))
+    (set-field! f_basketName this (JR.get-field f_EMPTY_STRING (JR.get-field f_stringUtil this)))
+    (set-field! f_homeHostName this (JR.get-field f_EMPTY_STRING (JR.get-field f_stringUtil this)))
+    (set-field! f_homeHostNamePath this (JR.get-field f_NO_ABPATH (JR.get-field f_abPathUtil this)))
+    (set-field! f_hostName this (JR.get-field f_EMPTY_STRING (JR.get-field f_stringUtil this)))
+    (set-field! f_hostNamePath this (JR.get-field f_NO_ABPATH (JR.get-field f_abPathUtil this)))
+    (set-field! f_testHomeHostName this (JR.get-field f_EMPTY_STRING (JR.get-field f_stringUtil this)))
+    (set-field! f_testHomeHostNamePath this (JR.get-field f_NO_ABPATH (JR.get-field f_abPathUtil this)))
+    (set-field! f_testHostName this (JR.get-field f_EMPTY_STRING (JR.get-field f_stringUtil this)))
+    (set-field! f_testHostNamePath this (JR.get-field f_NO_ABPATH (JR.get-field f_abPathUtil this)))
+    (set-field! f_imagePath this (JR.get-field f_NO_ABPATH (JR.get-field f_abPathUtil this)))
+    (set-field! f_staticPath this (JR.get-field f_NO_ABPATH (JR.get-field f_abPathUtil this)))
+    (set-field! f_categoryPath this (JR.get-field f_NO_ABPATH (JR.get-field f_abPathUtil this)))
+    (set-field! f_inventoryControl this (JR.get-field f_EMPTY_STRING (JR.get-field f_stringUtil this)))
+    
+    (set-field! f_subStores this (JR.get-field f_EMPTY_STRING (JR.get-field f_stringUtil this)))
+    (set-field! f_tagLocation this (JR.get-field f_EMPTY_STRING (JR.get-field f_stringUtil this)))
+    (set-field! f_packageLocation this (JR.get-field f_EMPTY_STRING (JR.get-field f_stringUtil this)))
+    (set-field! f_ftp this (JR.get-field f_EMPTY_STRING (JR.get-field f_stringUtil this)))
+    (set-field! f_ftpPath this (JR.get-field f_NO_ABPATH (JR.get-field f_abPathUtil this)))
+    (set-field! f_ftpUserName this (JR.get-field f_EMPTY_STRING (JR.get-field f_stringUtil this)))
+    (set-field! f_ftpPassword this (JR.get-field f_EMPTY_STRING (JR.get-field f_stringUtil this)))
+    (set-field! f_testFtp this (JR.get-field f_EMPTY_STRING (JR.get-field f_stringUtil this)))
+    (set-field! f_testFtpPath this (JR.get-field f_NO_ABPATH (JR.get-field f_abPathUtil this)))
+    (set-field! f_testFtpUserName this (JR.get-field f_EMPTY_STRING (JR.get-field f_stringUtil this)))
+    (set-field! f_testFtpPassword this (JR.get-field f_EMPTY_STRING (JR.get-field f_stringUtil this)))
+    (set-field! f_timeCreated this (JR.get-field f_EMPTY_STRING (JR.get-field f_stringUtil this)))
+    (set-field! f_lastModified this (JR.get-field f_EMPTY_STRING (JR.get-field f_stringUtil this)))
+    (set-field! f_MINCHAR this 0)
+    (set-field! f_MINSTORENAMELENGTH this 1)
+    (set-field! f_MAXCHAR this 255)
+    (set-field! f_EMPTY_STRING this (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
+    (set-field! f_ONE_EMPTY_STRING_ARRAY this (JR.get-field f_ONE_EMPTY_STRING_ARRAY (StringUtil.jm_getInstance_0)))
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_contextConfigurationInterface this (ContextConfiguration.jnew_0)))))
+(define (StoreFront.jnew_0)
+  (define this (new StoreFront% [jclass "StoreFront"]))
+  (StoreFront.jinit_0 this)
+  this)
+
+(define (StoreFront.jinit_1 this jp1)
+      (cond
+        [(and (JR.namedInstance? jp1 "HttpServletRequest"))
+         ((lambda (_request)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    (set-field! f_directory this (Directory.jm_getInstance_0))
+    (set-field! f_stringUtil this (StringUtil.jm_getInstance_0))
+    (set-field! f_abPathUtil this (AbPathUtil.jm_getInstance_0))
+    (set-field! f_name this (JR.get-field f_EMPTY_STRING (JR.get-field f_stringUtil this)))
+    (set-field! f_basketName this (JR.get-field f_EMPTY_STRING (JR.get-field f_stringUtil this)))
+    (set-field! f_homeHostName this (JR.get-field f_EMPTY_STRING (JR.get-field f_stringUtil this)))
+    (set-field! f_homeHostNamePath this (JR.get-field f_NO_ABPATH (JR.get-field f_abPathUtil this)))
+    (set-field! f_hostName this (JR.get-field f_EMPTY_STRING (JR.get-field f_stringUtil this)))
+    (set-field! f_hostNamePath this (JR.get-field f_NO_ABPATH (JR.get-field f_abPathUtil this)))
+    (set-field! f_testHomeHostName this (JR.get-field f_EMPTY_STRING (JR.get-field f_stringUtil this)))
+    (set-field! f_testHomeHostNamePath this (JR.get-field f_NO_ABPATH (JR.get-field f_abPathUtil this)))
+    (set-field! f_testHostName this (JR.get-field f_EMPTY_STRING (JR.get-field f_stringUtil this)))
+    (set-field! f_testHostNamePath this (JR.get-field f_NO_ABPATH (JR.get-field f_abPathUtil this)))
+    (set-field! f_imagePath this (JR.get-field f_NO_ABPATH (JR.get-field f_abPathUtil this)))
+    (set-field! f_staticPath this (JR.get-field f_NO_ABPATH (JR.get-field f_abPathUtil this)))
+    (set-field! f_categoryPath this (JR.get-field f_NO_ABPATH (JR.get-field f_abPathUtil this)))
+    (set-field! f_inventoryControl this (JR.get-field f_EMPTY_STRING (JR.get-field f_stringUtil this)))
+    
+    (set-field! f_subStores this (JR.get-field f_EMPTY_STRING (JR.get-field f_stringUtil this)))
+    (set-field! f_tagLocation this (JR.get-field f_EMPTY_STRING (JR.get-field f_stringUtil this)))
+    (set-field! f_packageLocation this (JR.get-field f_EMPTY_STRING (JR.get-field f_stringUtil this)))
+    (set-field! f_ftp this (JR.get-field f_EMPTY_STRING (JR.get-field f_stringUtil this)))
+    (set-field! f_ftpPath this (JR.get-field f_NO_ABPATH (JR.get-field f_abPathUtil this)))
+    (set-field! f_ftpUserName this (JR.get-field f_EMPTY_STRING (JR.get-field f_stringUtil this)))
+    (set-field! f_ftpPassword this (JR.get-field f_EMPTY_STRING (JR.get-field f_stringUtil this)))
+    (set-field! f_testFtp this (JR.get-field f_EMPTY_STRING (JR.get-field f_stringUtil this)))
+    (set-field! f_testFtpPath this (JR.get-field f_NO_ABPATH (JR.get-field f_abPathUtil this)))
+    (set-field! f_testFtpUserName this (JR.get-field f_EMPTY_STRING (JR.get-field f_stringUtil this)))
+    (set-field! f_testFtpPassword this (JR.get-field f_EMPTY_STRING (JR.get-field f_stringUtil this)))
+    (set-field! f_timeCreated this (JR.get-field f_EMPTY_STRING (JR.get-field f_stringUtil this)))
+    (set-field! f_lastModified this (JR.get-field f_EMPTY_STRING (JR.get-field f_stringUtil this)))
+    (set-field! f_MINCHAR this 0)
+    (set-field! f_MINSTORENAMELENGTH this 1)
+    (set-field! f_MAXCHAR this 255)
+    (set-field! f_EMPTY_STRING this (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
+    (set-field! f_ONE_EMPTY_STRING_ARRAY this (JR.get-field f_ONE_EMPTY_STRING_ARRAY (StringUtil.jm_getInstance_0)))
+    (let ()
+      (let/ec jreturn
+        (JR.send this jm_getFormData_1 (JR.send (RequestParams.jnew_1 _request) jm_toHashMap_0))
+        (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_EMAILLOGGING (LogConfigTypeFactory.jm_getInstance_0)))
+            (begin
+            (JR.send (JR.get-field f_logUtil this) jm_putF_3 "TWB- needs update for adding and updating context configuration - currently defaults to admin context config" this "StoreFront")))
+        (JR.send this jm_setContextConfigurationInterface_1 (JR.send (ContextConfigurationInterfaceFactory.jm_getInstance_0) jm_getInstance_1 "Admin"))))) jp1)]
+        [else
+         ((lambda (_hashMap)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    (set-field! f_directory this (Directory.jm_getInstance_0))
+    (set-field! f_stringUtil this (StringUtil.jm_getInstance_0))
+    (set-field! f_abPathUtil this (AbPathUtil.jm_getInstance_0))
+    (set-field! f_name this (JR.get-field f_EMPTY_STRING (JR.get-field f_stringUtil this)))
+    (set-field! f_basketName this (JR.get-field f_EMPTY_STRING (JR.get-field f_stringUtil this)))
+    (set-field! f_homeHostName this (JR.get-field f_EMPTY_STRING (JR.get-field f_stringUtil this)))
+    (set-field! f_homeHostNamePath this (JR.get-field f_NO_ABPATH (JR.get-field f_abPathUtil this)))
+    (set-field! f_hostName this (JR.get-field f_EMPTY_STRING (JR.get-field f_stringUtil this)))
+    (set-field! f_hostNamePath this (JR.get-field f_NO_ABPATH (JR.get-field f_abPathUtil this)))
+    (set-field! f_testHomeHostName this (JR.get-field f_EMPTY_STRING (JR.get-field f_stringUtil this)))
+    (set-field! f_testHomeHostNamePath this (JR.get-field f_NO_ABPATH (JR.get-field f_abPathUtil this)))
+    (set-field! f_testHostName this (JR.get-field f_EMPTY_STRING (JR.get-field f_stringUtil this)))
+    (set-field! f_testHostNamePath this (JR.get-field f_NO_ABPATH (JR.get-field f_abPathUtil this)))
+    (set-field! f_imagePath this (JR.get-field f_NO_ABPATH (JR.get-field f_abPathUtil this)))
+    (set-field! f_staticPath this (JR.get-field f_NO_ABPATH (JR.get-field f_abPathUtil this)))
+    (set-field! f_categoryPath this (JR.get-field f_NO_ABPATH (JR.get-field f_abPathUtil this)))
+    (set-field! f_inventoryControl this (JR.get-field f_EMPTY_STRING (JR.get-field f_stringUtil this)))
+    
+    (set-field! f_subStores this (JR.get-field f_EMPTY_STRING (JR.get-field f_stringUtil this)))
+    (set-field! f_tagLocation this (JR.get-field f_EMPTY_STRING (JR.get-field f_stringUtil this)))
+    (set-field! f_packageLocation this (JR.get-field f_EMPTY_STRING (JR.get-field f_stringUtil this)))
+    (set-field! f_ftp this (JR.get-field f_EMPTY_STRING (JR.get-field f_stringUtil this)))
+    (set-field! f_ftpPath this (JR.get-field f_NO_ABPATH (JR.get-field f_abPathUtil this)))
+    (set-field! f_ftpUserName this (JR.get-field f_EMPTY_STRING (JR.get-field f_stringUtil this)))
+    (set-field! f_ftpPassword this (JR.get-field f_EMPTY_STRING (JR.get-field f_stringUtil this)))
+    (set-field! f_testFtp this (JR.get-field f_EMPTY_STRING (JR.get-field f_stringUtil this)))
+    (set-field! f_testFtpPath this (JR.get-field f_NO_ABPATH (JR.get-field f_abPathUtil this)))
+    (set-field! f_testFtpUserName this (JR.get-field f_EMPTY_STRING (JR.get-field f_stringUtil this)))
+    (set-field! f_testFtpPassword this (JR.get-field f_EMPTY_STRING (JR.get-field f_stringUtil this)))
+    (set-field! f_timeCreated this (JR.get-field f_EMPTY_STRING (JR.get-field f_stringUtil this)))
+    (set-field! f_lastModified this (JR.get-field f_EMPTY_STRING (JR.get-field f_stringUtil this)))
+    (set-field! f_MINCHAR this 0)
+    (set-field! f_MINSTORENAMELENGTH this 1)
+    (set-field! f_MAXCHAR this 255)
+    (set-field! f_EMPTY_STRING this (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
+    (set-field! f_ONE_EMPTY_STRING_ARRAY this (JR.get-field f_ONE_EMPTY_STRING_ARRAY (StringUtil.jm_getInstance_0)))
+    (let ([_domDocumentString JR.null][_document JR.null])
+      (let/ec jreturn
+        (JR.send this jm_getFormData_1 _hashMap)
+        (set! _domDocumentString (JR.send _hashMap jm_get_1 (JR.get-field f_CONFIGURATION (StoreFrontData.jm_getInstance_0))))
+        (when (JR.null? _domDocumentString)
+            (begin
+            (set! _document (DomDocumentHelper.jm_create_1 _domDocumentString))
+            (JR.send this jm_setContextConfigurationInterface_1 (JR.send (ContextConfigurationInterfaceFactory.jm_getInstance_0) jm_getInstance_1 _document))))))) jp1)]))
+
+(define (StoreFront.jnew_1 jp1)
+  (define this (new StoreFront% [jclass "StoreFront"]))
+  (StoreFront.jinit_1 this jp1)
+  this)
 
--- local Calendar = require("java.util.Calendar")
--- local HashMap = require("java.util.HashMap")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
--- local HttpServletRequest = require("javax.servlet.http.HttpServletRequest")
-local ContextConfiguration = require("org.allbinary.business.context.configuration.ContextConfiguration")
-local ContextConfigurationDomDocumentMapping = require("org.allbinary.business.context.configuration.ContextConfigurationDomDocumentMapping")
-local ContextConfigurationInterface = require("org.allbinary.business.context.configuration.ContextConfigurationInterface")
-local ContextConfigurationInterfaceFactory = require("org.allbinary.business.context.configuration.ContextConfigurationInterfaceFactory")
-local EntryData = require("org.allbinary.business.entry.EntryData")
-local UserData = require("org.allbinary.business.user.UserData")
-local DomDocumentHelper = require("org.allbinary.data.tree.dom.document.DomDocumentHelper")
-local FREEBLISKET_PATH_GLOBALS = require("org.allbinary.globals.FREEBLISKET_PATH_GLOBALS")
-local URLGLOBALS = require("org.allbinary.globals.URLGLOBALS")
-local StdUtil = require("org.allbinary.logic.StdUtil")
-local RequestParams = require("org.allbinary.logic.communication.http.request.RequestParams")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local AbFile = require("org.allbinary.logic.io.file.AbFile")
-local FileUtil = require("org.allbinary.logic.io.file.FileUtil")
-local Directory = require("org.allbinary.logic.io.file.directory.Directory")
-local AbPath = require("org.allbinary.logic.io.path.AbPath")
-local AbPathData = require("org.allbinary.logic.io.path.AbPathData")
-local AbPathUtil = require("org.allbinary.logic.io.path.AbPathUtil")
-local SpecialCharacterUtil = require("org.allbinary.logic.string.SpecialCharacterUtil")
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local StringUtil = require("org.allbinary.logic.string.StringUtil")
-local StringValidationUtil = require("org.allbinary.logic.string.StringValidationUtil")
-local Replace = require("org.allbinary.logic.string.regex.replace.Replace")
-local Tokenizer = require("org.allbinary.logic.string.tokens.Tokenizer")
-local CommonSeps = require("org.allbinary.string.CommonSeps")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
-local StringEscapeUtils = require("org.apache.commons.lang3.StringEscapeUtils")
-local Document = require("org.w3c.dom.Document")
-local StoreFrontInterface = require("org.allbinary.business.context.modules.storefront.StoreFrontInterface")
 
--- Java library Throwable. tostring gives the message like Java getMessage.
-local function java_exception(className, message, cause)
-    if cause == nil and type(message) == "table" then
-        cause = message
-        message = tostring(message)
-    end
-    local exception = {className = className, message = message, cause = cause}
-    function exception:getMessage() return self.message end
-    function exception:getCause() return self.cause end
-    function exception:printStackTrace() print(debug.traceback(tostring(self))) end
-    return setmetatable(exception, {__tostring = function(self) if self.message ~= nil then return tostring(self.message) end return self.className end})
-end
-
-local function java_new_array(default, size, ...)
-    local array = {n = size}
-    for index = 1, size do
-        if select("#", ...) > 0 then array[index] = java_new_array(default, ...) else array[index] = default end
-    end
-    return array
-end
-
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
-
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local StoreFront = {}
-StoreFront.__index = StoreFront
-StoreFront.className = "StoreFront"
-
-function StoreFront:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.commonStrings = CommonStrings.getInstance()
-    self.directory = Directory.getInstance()
-    self.stringUtil = StringUtil.getInstance()
-    self.abPathUtil = AbPathUtil.getInstance()
-    self.name = self.stringUtil.EMPTY_STRING
-    self.basketName = self.stringUtil.EMPTY_STRING
-    self.homeHostName = self.stringUtil.EMPTY_STRING
-    self.homeHostNamePath = self.abPathUtil.NO_ABPATH
-    self.hostName = self.stringUtil.EMPTY_STRING
-    self.hostNamePath = self.abPathUtil.NO_ABPATH
-    self.testHomeHostName = self.stringUtil.EMPTY_STRING
-    self.testHomeHostNamePath = self.abPathUtil.NO_ABPATH
-    self.testHostName = self.stringUtil.EMPTY_STRING
-    self.testHostNamePath = self.abPathUtil.NO_ABPATH
-    self.imagePath = self.abPathUtil.NO_ABPATH
-    self.staticPath = self.abPathUtil.NO_ABPATH
-    self.categoryPath = self.abPathUtil.NO_ABPATH
-    self.inventoryControl = self.stringUtil.EMPTY_STRING
-    self.contextConfigurationInterface = nil
-    self.subStores = self.stringUtil.EMPTY_STRING
-    self.tagLocation = self.stringUtil.EMPTY_STRING
-    self.packageLocation = self.stringUtil.EMPTY_STRING
-    self.ftp = self.stringUtil.EMPTY_STRING
-    self.ftpPath = self.abPathUtil.NO_ABPATH
-    self.ftpUserName = self.stringUtil.EMPTY_STRING
-    self.ftpPassword = self.stringUtil.EMPTY_STRING
-    self.testFtp = self.stringUtil.EMPTY_STRING
-    self.testFtpPath = self.abPathUtil.NO_ABPATH
-    self.testFtpUserName = self.stringUtil.EMPTY_STRING
-    self.testFtpPassword = self.stringUtil.EMPTY_STRING
-    self.timeCreated = self.stringUtil.EMPTY_STRING
-    self.lastModified = self.stringUtil.EMPTY_STRING
-    self.MINCHAR = 0
-    self.MINSTORENAMELENGTH = 1
-    self.MAXCHAR = 255
-    self.EMPTY_STRING = StringUtil.getInstance().EMPTY_STRING
-    self.ONE_EMPTY_STRING_ARRAY = StringUtil.getInstance().ONE_EMPTY_STRING_ARRAY
-end
-
-function StoreFront.new(...)
-    local count = select("#", ...)
-    if count == 0 then return StoreFront._new0(...)
-    elseif count == 1 then return StoreFront._new1(...)
-    elseif count == 1 then return StoreFront._new1(...)
-    end
-end
-
-
-function StoreFront._new0()
-    local self = setmetatable({}, StoreFront)
-    self:_init_fields()
-        self.contextConfigurationInterface = ContextConfiguration.new()
-    return self
-end
-
-
-function StoreFront._new1(request)
-    local self = setmetatable({}, StoreFront)
-    self:_init_fields()
-        self:getFormData(RequestParams.new(request):toHashMap())
-        if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().EMAILLOGGING) then
-            self.logUtil:putF("TWB- needs update for adding and updating context configuration - currently defaults to admin context config", self, "StoreFront")
-        end
-        self:setContextConfigurationInterface(ContextConfigurationInterfaceFactory.getInstance():getInstance("Admin"))
-    return self
-end
-
-
-function StoreFront._new1(hashMap)
-    local self = setmetatable({}, StoreFront)
-    self:_init_fields()
-        self:getFormData(hashMap)
-        local domDocumentString = hashMap:get(StoreFrontData.getInstance().CONFIGURATION)
-        if domDocumentString == nil then
-            local document = DomDocumentHelper.create(domDocumentString)
-            self:setContextConfigurationInterface(ContextConfigurationInterfaceFactory.getInstance():getInstance(document))
-        end
-    return self
-end
-
-
-function StoreFront:isColumn(columnName)
-        if ((columnName < StoreFrontData.getInstance().NAME and -1) or (columnName > StoreFrontData.getInstance().NAME and 1) or 0) == 0 or ((columnName < UserData.MAINEMAIL and -1) or (columnName > UserData.MAINEMAIL and 1) or 0) == 0 then
-            return true
-        else
-            return false
-        end
-end
-
-
--- throws Exception
-function StoreFront:createPath(key, hashMap)
-        return AbPath.new(self:create(self.EMPTY_STRING, key, hashMap), StringUtil.getInstance().EMPTY_STRING)
-end
-
-
--- throws Exception
--- Java overloaded method: Lua keeps the last definition
-function StoreFront:createPath(append, key, hashMap)
-        return AbPath.new(self:create(append, key, hashMap), StringUtil.getInstance().EMPTY_STRING)
-end
-
-
-function StoreFront:get(key, hashMap)
-        return self:create(self.EMPTY_STRING, key, hashMap)
-end
-
-
-function StoreFront:create(append, key, hashMap)
-        local path = hashMap:get(key)
-        if StringValidationUtil.getInstance():isEmpty(path) then
-            return self.EMPTY_STRING
-        else
-            if self:isColumn(path) then
-                return tostring(hashMap:get(path)) .. append
-            else
-                return path
-            end
-        end
-end
-
-
--- throws Exception
-function StoreFront:getFormData(storeHashMap)
-        local storeFrontData = StoreFrontData.getInstance()
-        self.name = storeHashMap:get(storeFrontData.NAME)
-        self.basketName = storeHashMap:get(storeFrontData.NAME)
-        self.homeHostName = storeHashMap:get(storeFrontData.HOMEHOSTNAME)
-        self.homeHostNamePath = self:createPath(storeFrontData.HOMEHOSTNAMEPATH, storeHashMap)
-        self.hostName = storeHashMap:get(storeFrontData.HOSTNAME)
-        self.hostNamePath = self:createPath(storeFrontData.HOSTNAMEPATH, storeHashMap)
-        self.testHomeHostName = storeHashMap:get(storeFrontData.TESTHOMEHOSTNAME)
-        self.testHomeHostNamePath = self:createPath(storeFrontData.TESTHOMEHOSTNAMEPATH, storeHashMap)
-        self.testHostName = storeHashMap:get(storeFrontData.TESTHOSTNAME)
-        self.testHostNamePath = self:createPath(storeFrontData.TESTHOSTNAMEPATH, storeHashMap)
-        self.imagePath = self:createPath(StoreFront.RESOURCES, storeFrontData.IMAGEPATH, storeHashMap)
-        self.staticPath = self:createPath(" Products" .. tostring(AbPathData.getInstance().SEPARATOR), storeFrontData.STATICPATH, storeHashMap)
-        self.categoryPath = self:createPath(StoreFront.RESOURCES, storeFrontData.CATEGORYPATH, storeHashMap)
-        self.inventoryControl = storeHashMap:get(storeFrontData.INVENTORYCONTROL)
-        self.subStores = storeHashMap:get(storeFrontData.SUBSTORES)
-        self.tagLocation = storeHashMap:get(storeFrontData.TAGLOCATION)
-        self.packageLocation = storeHashMap:get(storeFrontData.PACKAGELOCATION)
-        self.ftp = storeHashMap:get(storeFrontData.FTP)
-        self.ftpPath = self:createPath(storeFrontData.FTPPATH, storeHashMap)
-        self.ftpUserName = storeHashMap:get(storeFrontData.FTPUSERNAME)
-        self.ftpPassword = storeHashMap:get(storeFrontData.FTPPASSWORD)
-        self.testFtp = storeHashMap:get(storeFrontData.TESTFTP)
-        self.testFtpPath = self:createPath(storeFrontData.TESTFTPPATH, storeHashMap)
-        self.testFtpUserName = storeHashMap:get(storeFrontData.TESTFTPUSERNAME)
-        self.testFtpPassword = storeHashMap:get(storeFrontData.TESTFTPPASSWORD)
-        self.timeCreated = storeHashMap:get(EntryData.getInstance().TIMECREATED)
-        self.lastModified = storeHashMap:get(EntryData.getInstance().LASTMODIFIED)
-end
-
-
-function StoreFront:isNameValid()
-        if not StringValidationUtil.getInstance():isValidRequired(self.name, self.MINSTORENAMELENGTH, self.MAXCHAR) then
-            return false
-        else
-            local isEscapedCharactersContained = false
-            local storeNameEscaped = StringEscapeUtils.escapeHtml3(self.name)
-            if ((self.name < storeNameEscaped and -1) or (self.name > storeNameEscaped and 1) or 0) ~= 0 then
-                isEscapedCharactersContained = true
-            end
-            local stringValidationUtil = StringValidationUtil.getInstance()
-            local isSpacesContained = false
-            if stringValidationUtil:containsSpaces(self.name) then
-                isSpacesContained = true
-            end
-            if isSpacesContained or isEscapedCharactersContained then
-                local hashMap = SpecialCharacterUtil.getHashMap()
-                hashMap:put({CommonSeps.getInstance().SPACE}, self.ONE_EMPTY_STRING_ARRAY)
-                self.name = Replace.new(hashMap):all(self.name)
-            end
-        end
-        return true
-end
-
-
-function StoreFront:isValid()
-        local valid = true
-        valid = self:isNameValid()
-        local stringValidationUtil = StringValidationUtil.getInstance()
-        if not stringValidationUtil:isValidRequired(self.basketName, self.MINCHAR, self.MAXCHAR) then
-            valid = false
-        end
-        if not stringValidationUtil:isValidRequired(self.homeHostName, self.MINCHAR, self.MAXCHAR) then
-            valid = false
-        end
-        if not stringValidationUtil:isValidNotRequired(tostring(self.homeHostNamePath), self.MINCHAR, self.MAXCHAR) then
-            valid = false
-        end
-        if not stringValidationUtil:isValidRequired(self.hostName, self.MINCHAR, self.MAXCHAR) then
-            valid = false
-        end
-        if not stringValidationUtil:isValidRequired(tostring(self.hostNamePath), self.MINCHAR, self.MAXCHAR) then
-            valid = false
-        end
-        if not stringValidationUtil:isValidNotRequired(self.testHomeHostName, self.MINCHAR, self.MAXCHAR) then
-            valid = false
-        end
-        if not stringValidationUtil:isValidNotRequired(tostring(self.testHomeHostNamePath), self.MINCHAR, self.MAXCHAR) then
-            valid = false
-        end
-        if not stringValidationUtil:isValidNotRequired(self.testHostName, self.MINCHAR, self.MAXCHAR) then
-            valid = false
-        end
-        if not stringValidationUtil:isValidNotRequired(tostring(self.testHostNamePath), self.MINCHAR, self.MAXCHAR) then
-            valid = false
-        end
-        if not stringValidationUtil:isValidRequired(tostring(self.imagePath), self.MINCHAR, self.MAXCHAR) then
-            valid = false
-        end
-        if not stringValidationUtil:isValidRequired(tostring(self.staticPath), self.MINCHAR, self.MAXCHAR) then
-            valid = false
-        end
-        if not stringValidationUtil:isValidRequired(tostring(self.categoryPath), self.MINCHAR, self.MAXCHAR) then
-            valid = false
-        end
-        if not stringValidationUtil:isValidRequired(self.inventoryControl, self.MINCHAR, self.MAXCHAR) then
-            valid = false
-        end
-        if not stringValidationUtil:isValidNotRequired(self.subStores, self.MINCHAR, self.MAXCHAR) then
-            valid = false
-        end
-        if not stringValidationUtil:isValidNotRequired(self.tagLocation, self.MINCHAR, self.MAXCHAR) then
-            valid = false
-        end
-        if not stringValidationUtil:isValidRequired(self.packageLocation, self.MINCHAR, self.MAXCHAR) then
-            valid = false
-        end
-        if not stringValidationUtil:isValidNotRequired(self.ftp, self.MINCHAR, self.MAXCHAR) then
-            valid = false
-        end
-        if not stringValidationUtil:isValidNotRequired(tostring(self.ftpPath), self.MINCHAR, self.MAXCHAR) then
-            valid = false
-        end
-        if not stringValidationUtil:isValidNotRequired(self.ftpUserName, self.MINCHAR, self.MAXCHAR) then
-            valid = false
-        end
-        if not stringValidationUtil:isValidNotRequired(self.ftpPassword, self.MINCHAR, self.MAXCHAR) then
-            valid = false
-        end
-        if not stringValidationUtil:isValidNotRequired(self.testFtp, self.MINCHAR, self.MAXCHAR) then
-            valid = false
-        end
-        if not stringValidationUtil:isValidNotRequired(tostring(self.testFtpPath), self.MINCHAR, self.MAXCHAR) then
-            valid = false
-        end
-        if not stringValidationUtil:isValidNotRequired(self.testFtpUserName, self.MINCHAR, self.MAXCHAR) then
-            valid = false
-        end
-        if not stringValidationUtil:isValidNotRequired(self.testFtpPassword, self.MINCHAR, self.MAXCHAR) then
-            valid = false
-        end
-        if valid == true then
-            return true
-        else
-            return false
-        end
-end
-
-
-function StoreFront:nameValidationInfo()
-        local stringValidationUtil = StringValidationUtil.getInstance()
-        if not stringValidationUtil:isValidRequired(self.name, self.MINCHAR, self.MAXCHAR) then
-            local stringBuffer = StringMaker.new()
-            stringBuffer:append("Name is invalid. Must be < ")
-            stringBuffer:appendint(self.MAXCHAR)
-            stringBuffer:append(" and > 0 characters.<br>")
-            return tostring(stringBuffer)
-        end
-        return self.EMPTY_STRING
-end
-
-
-function StoreFront:validationInfo()
-        local try_ok, try_error = pcall(function()
-            local stringValidationUtil = StringValidationUtil.getInstance()
-            local stringBuffer = StringMaker.new()
-            stringBuffer:append(self:nameValidationInfo())
-            if not stringValidationUtil:isValidRequired(self.basketName, self.MINCHAR, self.MAXCHAR) then
-                stringBuffer:append("Basket name is invalid. Must be < ")
-                stringBuffer:appendint(self.MAXCHAR)
-                stringBuffer:append(" and > 0 characters.<br>")
-            end
-            if not stringValidationUtil:isValidRequired(self.homeHostName, self.MINCHAR, self.MAXCHAR) then
-                stringBuffer:append("Home host name is invalid. Must be < ")
-                stringBuffer:appendint(self.MAXCHAR)
-                stringBuffer:append(" and > 0 characters.<br>")
-            end
-            if not stringValidationUtil:isValidNotRequired(tostring(self.homeHostNamePath), self.MINCHAR, self.MAXCHAR) then
-                stringBuffer:append("Home host name path is invalid. Must be < ")
-                stringBuffer:appendint(self.MAXCHAR)
-                stringBuffer:append(" and > 0 characters.<br>")
-            end
-            if not stringValidationUtil:isValidRequired(self.hostName, self.MINCHAR, self.MAXCHAR) then
-                stringBuffer:append("Host name is invalid. Must be < ")
-                stringBuffer:appendint(self.MAXCHAR)
-                stringBuffer:append(" and > 0 characters.<br>")
-            end
-            if not stringValidationUtil:isValidRequired(tostring(self.hostNamePath), self.MINCHAR, self.MAXCHAR) then
-                stringBuffer:append("Host name path is invalid. Must be < ")
-                stringBuffer:appendint(self.MAXCHAR)
-                stringBuffer:append(" and > 0 characters.<br>")
-            end
-            if not stringValidationUtil:isValidNotRequired(self.testHomeHostName, self.MINCHAR, self.MAXCHAR) then
-                stringBuffer:append("Test home host name is invalid. Must be < " .. tostring(self.MAXCHAR) .. " and > 0 characters.<br>")
-            end
-            if not stringValidationUtil:isValidNotRequired(tostring(self.testHomeHostNamePath), self.MINCHAR, self.MAXCHAR) then
-                stringBuffer:append("Test home host name path is invalid. Must be < " .. tostring(self.MAXCHAR) .. " and > 0 characters.<br>")
-            end
-            if not stringValidationUtil:isValidNotRequired(self.testHostName, self.MINCHAR, self.MAXCHAR) then
-                stringBuffer:append("Test host name is invalid. Must be < " .. tostring(self.MAXCHAR) .. " and > 0 characters.<br>")
-            end
-            if not stringValidationUtil:isValidNotRequired(tostring(self.testHostNamePath), self.MINCHAR, self.MAXCHAR) then
-                stringBuffer:append("Test host name path is invalid. Must be < " .. tostring(self.MAXCHAR) .. " and > 0 characters.<br>")
-            end
-            if not stringValidationUtil:isValidRequired(tostring(self.imagePath), self.MINCHAR, self.MAXCHAR) then
-                stringBuffer:append("Image path is invalid. Must be < " .. tostring(self.MAXCHAR) .. " and > 0 characters.<br>")
-            end
-            if not stringValidationUtil:isValidRequired(tostring(self.staticPath), self.MINCHAR, self.MAXCHAR) then
-                stringBuffer:append("Static path is invalid. Must be < " .. tostring(self.MAXCHAR) .. " and > 0 characters.<br>")
-            end
-            if not stringValidationUtil:isValidRequired(tostring(self.categoryPath), self.MINCHAR, self.MAXCHAR) then
-                stringBuffer:append("Category path is invalid. Must be < " .. tostring(self.MAXCHAR) .. " and > 0 characters.<br>")
-            end
-            if not stringValidationUtil:isValidRequired(self.inventoryControl, self.MINCHAR, self.MAXCHAR) then
-                stringBuffer:append("Inventory control is invalid. Must be < " .. tostring(self.MAXCHAR) .. " and > 0 characters.<br>")
-            end
-            if not stringValidationUtil:isValidNotRequired(self.subStores, self.MINCHAR, self.MAXCHAR) then
-                stringBuffer:append("Sub stores is invalid. Must be < " .. tostring(self.MAXCHAR) .. " and > 0 characters.<br>")
-            end
-            if not stringValidationUtil:isValidNotRequired(self.tagLocation, self.MINCHAR, self.MAXCHAR) then
-                stringBuffer:append("Tag location is invalid. Must be < " .. tostring(self.MAXCHAR) .. " and > 0 characters.<br>")
-            end
-            if not stringValidationUtil:isValidRequired(self.packageLocation, self.MINCHAR, self.MAXCHAR) then
-                stringBuffer:append("Package location is invalid. Must be < " .. tostring(self.MAXCHAR) .. " and > 0 characters.<br>")
-            end
-            if not stringValidationUtil:isValidNotRequired(self.ftp, self.MINCHAR, self.MAXCHAR) then
-                stringBuffer:append("Ftp is invalid. Must be < " .. tostring(self.MAXCHAR) .. " and > 0 characters.<br>")
-            end
-            if not stringValidationUtil:isValidNotRequired(tostring(self.ftpPath), self.MINCHAR, self.MAXCHAR) then
-                stringBuffer:append("Ftp path is invalid. Must be < " .. tostring(self.MAXCHAR) .. " and > 0 characters.<br>")
-            end
-            if not stringValidationUtil:isValidNotRequired(self.ftpUserName, self.MINCHAR, self.MAXCHAR) then
-                stringBuffer:append("Ftp username is invalid. Must be < " .. tostring(self.MAXCHAR) .. " and > 0 characters.<br>")
-            end
-            if not stringValidationUtil:isValidNotRequired(self.ftpPassword, self.MINCHAR, self.MAXCHAR) then
-                stringBuffer:append("Ftp password is invalid. Must be < " .. tostring(self.MAXCHAR) .. " and > 0 characters.<br>")
-            end
-            if not stringValidationUtil:isValidNotRequired(self.testFtp, self.MINCHAR, self.MAXCHAR) then
-                stringBuffer:append("Test ftp is invalid. Must be < " .. tostring(self.MAXCHAR) .. " and > 0 characters.<br>")
-            end
-            if not stringValidationUtil:isValidNotRequired(tostring(self.testFtpPath), self.MINCHAR, self.MAXCHAR) then
-                stringBuffer:append("Test ftp Path is invalid. Must be < " .. tostring(self.MAXCHAR) .. " and > 0 characters.<br>")
-            end
-            if not stringValidationUtil:isValidNotRequired(self.testFtpUserName, self.MINCHAR, self.MAXCHAR) then
-                stringBuffer:append("Test ftp username is invalid. Must be < " .. tostring(self.MAXCHAR) .. " and > 0 characters.<br>")
-            end
-            if not stringValidationUtil:isValidNotRequired(self.testFtpPassword, self.MINCHAR, self.MAXCHAR) then
-                stringBuffer:append("Test ftp password is invalid. Must be < " .. tostring(self.MAXCHAR) .. " and > 0 characters.<br>")
-            end
-            return tostring(stringBuffer)
-        end)
-        if not try_ok then
-            local e = try_error
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLTAGSERROR) then
-                self.logUtil:put("Failed to generate validation error info", self, "validationInfo()", e)
-            end
-            return "Error Validating Form"
-        end
-end
-
-
-function StoreFront:getTestHtmlPath()
-        return org.allbinary.globals.URLGLOBALS:getTestHtmlPath() + self:getCurrentHostNamePath()
-end
-
-
-function StoreFront:getCurrentHostName()
-        local location = self.EMPTY_STRING
-        if org.allbinary.globals.URLGLOBALS:isTestingMode() then
-            location = self:getTestHostName()
-        else
-            location = self:getHostName()
-        end
-        return location
-end
-
-
-function StoreFront:getCurrentHostNamePath()
-        local location = self.EMPTY_STRING
-        if org.allbinary.globals.URLGLOBALS:isTestingMode() then
-            location = self:getTestHostNamePath()
-        else
-            location = self:getHostNamePath()
-        end
-        return location
-end
-
-
-function StoreFront:getCurrentHomeHostName()
-        local location = self.EMPTY_STRING
-        if org.allbinary.globals.URLGLOBALS:isTestingMode() then
-            location = self:getTestHomeHostName()
-        else
-            location = self:getHomeHostName()
-        end
-        return location
-end
-
-
-function StoreFront:getCurrentHomeHostNamePath()
-        local location = self.EMPTY_STRING
-        if org.allbinary.globals.URLGLOBALS:isTestingMode() then
-            location = self:getTestHomeHostNamePath()
-        else
-            location = self:getHomeHostNamePath()
-        end
-        return location
-end
-
-
-function StoreFront:getName()
-        return self.name
-end
-
-
-function StoreFront:getBasketName()
-        return self.basketName
-end
-
-
-function StoreFront:getHomeHostName()
-        return self.homeHostName
-end
-
-
-function StoreFront:getHomeHostNamePath()
-        return tostring(self.homeHostNamePath)
-end
-
-
-function StoreFront:getHostName()
-        return self.hostName
-end
-
-
-function StoreFront:getHostNamePath()
-        return tostring(self.hostNamePath)
-end
-
-
-function StoreFront:getTestHomeHostName()
-        return self.testHomeHostName
-end
-
-
-function StoreFront:getTestHomeHostNamePath()
-        return tostring(self.testHomeHostNamePath)
-end
-
-
-function StoreFront:getTestHostName()
-        return self.testHostName
-end
-
-
-function StoreFront:getTestHostNamePath()
-        return tostring(self.testHostNamePath)
-end
-
-
-function StoreFront:getStaticPath()
-        return tostring(self.staticPath)
-end
-
-
-function StoreFront:getCategoryPath()
-        return tostring(self.categoryPath)
-end
-
-
-function StoreFront:getInventoryControl()
-        return self.inventoryControl
-end
-
-
--- throws Exception
-function StoreFront:getSubStores()
-        local try_ok, try_error = pcall(function()
-            local tokenizer = Tokenizer.new(CommonSeps.getInstance().SEMICOLON)
-            local subStoreVector = tokenizer:getTokensFromString(self.subStores, BasicArrayListD.new())
-            return subStoreVector
-        end)
-        if not try_ok then
-            local e = try_error
-            error(e, 0)
-        end
-end
-
-
-function StoreFront:getTagLocation()
-        return self.tagLocation
-end
-
-
-function StoreFront:getPackageLocation()
-        return self.packageLocation
-end
-
-
-function StoreFront:getFtp()
-        return self.ftp
-end
-
-
-function StoreFront:getFtpUserName()
-        return self.ftpUserName
-end
-
-
-function StoreFront:getFtpPassword()
-        return self.ftpPassword
-end
-
-
-function StoreFront:getTestFtp()
-        return self.testFtp
-end
-
-
-function StoreFront:getTestFtpUserName()
-        return self.testFtpUserName
-end
-
-
-function StoreFront:getTestFtpPassword()
-        return self.testFtpPassword
-end
-
-
-function StoreFront:getFtpPath()
-        return tostring(self.ftpPath)
-end
-
-
-function StoreFront:getTestFtpPath()
-        return tostring(self.testFtpPath)
-end
-
-
-function StoreFront:getTimeCreated()
-        return self.timeCreated
-end
-
-
-function StoreFront:getLastModified()
-        return self.lastModified
-end
-
-
-function StoreFront:setName(value)
-        self.name = value
-end
-
-
-function StoreFront:setBasketName(value)
-        self.basketName = value
-end
-
-
-function StoreFront:setHomeHostName(value)
-        self.homeHostName = value
-end
-
-
--- throws Exception
-function StoreFront:setHomeHostNamePath(value)
-        self.homeHostNamePath = AbPath.new(value, StringUtil.getInstance().EMPTY_STRING)
-end
-
-
-function StoreFront:setHostName(value)
-        self.hostName = value
-end
-
-
--- throws Exception
-function StoreFront:setHostNamePath(value)
-        self.hostNamePath = AbPath.new(value, StringUtil.getInstance().EMPTY_STRING)
-end
-
-
-function StoreFront:setTestHomeHostName(value)
-        self.testHomeHostName = value
-end
-
-
--- throws Exception
-function StoreFront:setTestHomeHostNamePath(value)
-        self.testHomeHostNamePath = AbPath.new(value, StringUtil.getInstance().EMPTY_STRING)
-end
-
-
-function StoreFront:setTestHostName(value)
-        self.testHostName = value
-end
-
-
--- throws Exception
-function StoreFront:setTestHostNamePath(value)
-        self.testHostNamePath = AbPath.new(value, StringUtil.getInstance().EMPTY_STRING)
-end
-
-
--- throws Exception
-function StoreFront:setImagePath(value)
-        self.imagePath = AbPath.new(value, StringUtil.getInstance().EMPTY_STRING)
-end
-
-
--- throws Exception
-function StoreFront:setStaticPath(value)
-        self.staticPath = AbPath.new(value, StringUtil.getInstance().EMPTY_STRING)
-end
-
-
--- throws Exception
-function StoreFront:setCategoryPath(value)
-        self.categoryPath = AbPath.new(value, StringUtil.getInstance().EMPTY_STRING)
-end
-
-
-function StoreFront:setSubStores(value)
-        self.subStores = value
-end
-
-
-function StoreFront:setTagLocation(value)
-        self.tagLocation = value
-end
-
-
-function StoreFront:setPackageLocation(value)
-        self.packageLocation = value
-end
-
-
-function StoreFront:setInventoryControl(value)
-        self.inventoryControl = value
-end
-
-
--- Java overloaded method: Lua keeps the last definition
-function StoreFront:getPackageLocation(value)
-        self.packageLocation = value
-end
-
-
-function StoreFront:setFtp(value)
-        self.ftp = value
-end
-
-
-function StoreFront:setFtpUserName(value)
-        self.ftpUserName = value
-end
-
-
-function StoreFront:setFtpPassword(value)
-        self.ftpPassword = value
-end
-
-
-function StoreFront:setTestFtp(value)
-        self.testFtp = value
-end
-
-
-function StoreFront:setTestFtpUserName(value)
-        self.testFtpUserName = value
-end
-
-
-function StoreFront:setTestFtpPassword(value)
-        self.testFtpPassword = value
-end
-
-
-function StoreFront:setTimeCreated(value)
-        self.timeCreated = value
-end
-
-
-function StoreFront:setLastModified(value)
-        self.lastModified = value
-end
-
-
--- throws Exception
-function StoreFront:setFtpPath(value)
-        self.ftpPath = AbPath.new(value, StringUtil.getInstance().EMPTY_STRING)
-end
-
-
--- throws Exception
-function StoreFront:setTestFtpPath(value)
-        self.testFtpPath = AbPath.new(value, StringUtil.getInstance().EMPTY_STRING)
-end
-
-
--- throws Exception
-function StoreFront:createDirectories()
-        local storeAbPath = AbPath.new(self.URLGLOBALS:getWebappPath() + self:getCurrentHomeHostNamePath(), StringUtil.getInstance().EMPTY_STRING)
-        if not self.directory:create(storeAbPath) then
-            return false
-        end
-        if not self.directory:create(AbPath.new(storeAbPath + self:getCategoryPath(), StringUtil.getInstance().EMPTY_STRING)) then
-            return false
-        end
-        if not self.directory:create(AbPath.new(storeAbPath + self:getStaticPath(), StringUtil.getInstance().EMPTY_STRING)) then
-            return false
-        end
-        return true
-end
-
-
--- throws Exception
-function StoreFront:install(current, total)
-        local try_ok, try_error = pcall(function()
-            if not self:createDirectories() then
-                error(java_exception("Exception", "Unable to create store directories"), 0)
-            end
-            local stringBuffer = StringMaker.new()
-            stringBuffer:delete(0, stringBuffer:length())
-            stringBuffer:append(self.URLGLOBALS:getMainPath())
-            stringBuffer:append(self.FREEBLISKET_PATH_GLOBALS:getInstance().XSLPATH)
-            local viewPath = tostring(stringBuffer)
-            stringBuffer:delete(0, stringBuffer:length())
-            stringBuffer:append(viewPath)
-            stringBuffer:append(self.FREEBLISKET_PATH_GLOBALS:getInstance().INSTALLPATH)
-            local fromDirectoryAbPath = AbPath.new(tostring(stringBuffer), StringUtil.getInstance().EMPTY_STRING)
-            stringBuffer:delete(0, stringBuffer:length())
-            stringBuffer:append(viewPath)
-            stringBuffer:append("special")
-            stringBuffer:append(AbPathData.getInstance().SEPARATOR)
-            local fromSpecialDirectoryAbPath = AbPath.new(tostring(stringBuffer), StringUtil.getInstance().EMPTY_STRING)
-            stringBuffer:delete(0, stringBuffer:length())
-            stringBuffer:append(viewPath)
-            stringBuffer:append(self:getName())
-            stringBuffer:append(AbPathData.getInstance().SEPARATOR)
-            local toDirectoryAbPath = AbPath.new(tostring(stringBuffer), StringUtil.getInstance().EMPTY_STRING)
-            if current == 0 then
-                if not self.directory:create(toDirectoryAbPath) then
-                    error(java_exception("Exception", "Unable to create store view directory: " .. tostring(toDirectoryAbPath)), 0)
-                end
-            end
-            local viewTotal = java_idiv((total * 85), 100)
-            local installTotal = java_idiv((total * 93), 100)
-            if current < viewTotal then
-                local file = AbFile.createAbFileFromAbPath(fromSpecialDirectoryAbPath)
-                if file:isDirectory() then
-                    local halfViewTotal = java_idiv(viewTotal, 2)
-                    if current < halfViewTotal then
-                        self:installViews(fromSpecialDirectoryAbPath, toDirectoryAbPath, current, halfViewTotal)
-                    elseif current < viewTotal then
-                        self:installViews(fromDirectoryAbPath, toDirectoryAbPath, current - halfViewTotal, viewTotal - halfViewTotal)
-                    end
-                else
-                    self:installViews(fromDirectoryAbPath, toDirectoryAbPath, current, viewTotal)
-                end
-            elseif current < installTotal then
-                self:installResources(fromDirectoryAbPath, current - viewTotal, installTotal - viewTotal)
-            else
-                self:installMedia(fromDirectoryAbPath, current - installTotal, total - installTotal)
-            end
-        end)
-        if not try_ok then
-            local e = try_error
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLTAGSERROR) then
-                self.logUtil:put(self.commonStrings.EXCEPTION, self, "install()", e)
-            end
-            error(e, 0)
-        end
-end
-
-
--- throws Exception
-function StoreFront:installViews(fromDirectoryAbPath, toDirectoryAbPath, current, total)
-        FileUtil.getInstance():copyDirectoryPortion(fromDirectoryAbPath, toDirectoryAbPath, true, false, current, total)
-end
-
-
--- throws Exception
-function StoreFront:installResources(fromDirectoryAbPath, current, total)
-        local stringBuffer = StringMaker.new()
-        stringBuffer:append(tostring(fromDirectoryAbPath))
-        stringBuffer:append(AbPathData.getInstance().SEPARATOR)
-        stringBuffer:append("Resources")
-        stringBuffer:append(AbPathData.getInstance().SEPARATOR)
-        local installCategoryAbPath = AbPath.new(tostring(stringBuffer), StringUtil.getInstance().EMPTY_STRING)
-        stringBuffer:delete(0, stringBuffer:length())
-        stringBuffer:append(self.URLGLOBALS:getMainPath())
-        stringBuffer:append(self:getCurrentHomeHostNamePath())
-        stringBuffer:append(AbPathData.getInstance().SEPARATOR)
-        stringBuffer:append(self:getCategoryPath())
-        local categoryAbPath = AbPath.new(tostring(stringBuffer), StringUtil.getInstance().EMPTY_STRING)
-        FileUtil.getInstance():copyDirectoryPortion(installCategoryAbPath, categoryAbPath, true, false, current, total)
-end
-
-
--- throws Exception
-function StoreFront:installMedia(fromDirectoryAbPath, current, total)
-        local stringBuffer = StringMaker.new()
-        stringBuffer:append(tostring(fromDirectoryAbPath))
-        stringBuffer:append(AbPathData.getInstance().SEPARATOR)
-        stringBuffer:append(self.FREEBLISKET_PATH_GLOBALS:getInstance().TEMPLATEPATH)
-        stringBuffer:append("images")
-        stringBuffer:append(AbPathData.getInstance().SEPARATOR)
-        local viewStoreImagesDirectoryAbPath = AbPath.new(tostring(stringBuffer), StringUtil.getInstance().EMPTY_STRING)
-        local storeAbPath = AbPath.new(self.URLGLOBALS:getWebappPath() + self:getCurrentHomeHostNamePath(), StringUtil.getInstance().EMPTY_STRING)
-        FileUtil.getInstance():copyDirectoryPortion(viewStoreImagesDirectoryAbPath, storeAbPath, true, false, current, total)
-end
-
-
--- throws Exception
-function StoreFront:toVector()
-        local dataVector = BasicArrayListD.new()
-        dataVector:add(self.name)
-        dataVector:add(self.homeHostName)
-        dataVector:add(tostring(self.homeHostNamePath))
-        dataVector:add(self.hostName)
-        dataVector:add(tostring(self.hostNamePath))
-        dataVector:add(self.testHomeHostName)
-        dataVector:add(tostring(self.testHomeHostNamePath))
-        dataVector:add(self.testHostName)
-        dataVector:add(tostring(self.testHostNamePath))
-        dataVector:add(tostring(self.imagePath))
-        dataVector:add(tostring(self.staticPath))
-        dataVector:add(tostring(self.categoryPath))
-        dataVector:add(self.inventoryControl)
-        local contextConfigurationDomDocumentMapping = ContextConfigurationDomDocumentMapping.new(self:getContextConfigurationInterface())
-        dataVector:add(contextConfigurationDomDocumentMapping:toDomDocumentString())
-        dataVector:add(self.subStores)
-        dataVector:add(self.tagLocation)
-        dataVector:add(self.packageLocation)
-        dataVector:add(self.ftp)
-        dataVector:add(tostring(self.ftpPath))
-        dataVector:add(self.ftpUserName)
-        dataVector:add(self.ftpPassword)
-        dataVector:add(self.testFtp)
-        dataVector:add(tostring(self.testFtpPath))
-        dataVector:add(self.testFtpUserName)
-        dataVector:add(self.testFtpPassword)
-        local calendar = Calendar.getInstance()
-        local time = tostring(tostring(calendar:getTimeInMillis()))
-        dataVector:add(time)
-        dataVector:add(time)
-        return dataVector
-end
-
-
--- throws Exception
-function StoreFront:toHashMap()
-        local storeFrontData = StoreFrontData.getInstance()
-        local dataHashMap = StdUtil.getInstance():createHashMap()
-        dataHashMap:put(storeFrontData.NAME, self.name)
-        dataHashMap:put(storeFrontData.HOMEHOSTNAME, self.homeHostName)
-        dataHashMap:put(storeFrontData.HOMEHOSTNAMEPATH, tostring(self.homeHostNamePath))
-        dataHashMap:put(storeFrontData.HOSTNAME, self.hostName)
-        dataHashMap:put(storeFrontData.HOSTNAMEPATH, tostring(self.hostNamePath))
-        dataHashMap:put(storeFrontData.TESTHOMEHOSTNAME, self.testHomeHostName)
-        dataHashMap:put(storeFrontData.TESTHOMEHOSTNAMEPATH, tostring(self.testHomeHostNamePath))
-        dataHashMap:put(storeFrontData.TESTHOSTNAME, self.testHostName)
-        dataHashMap:put(storeFrontData.TESTHOSTNAMEPATH, tostring(self.testHostNamePath))
-        dataHashMap:put(storeFrontData.IMAGEPATH, tostring(self.imagePath))
-        dataHashMap:put(storeFrontData.STATICPATH, tostring(self.staticPath))
-        dataHashMap:put(storeFrontData.CATEGORYPATH, tostring(self.categoryPath))
-        dataHashMap:put(storeFrontData.INVENTORYCONTROL, self.inventoryControl)
-        local contextConfigurationDomDocumentMapping = ContextConfigurationDomDocumentMapping.new(self:getContextConfigurationInterface())
-        dataHashMap:put(storeFrontData.CONFIGURATION, contextConfigurationDomDocumentMapping:toDomDocumentString())
-        dataHashMap:put(storeFrontData.SUBSTORES, self.subStores)
-        dataHashMap:put(storeFrontData.TAGLOCATION, self.tagLocation)
-        dataHashMap:put(storeFrontData.PACKAGELOCATION, self.packageLocation)
-        dataHashMap:put(storeFrontData.FTP, self.ftp)
-        dataHashMap:put(storeFrontData.FTPPATH, tostring(self.ftpPath))
-        dataHashMap:put(storeFrontData.FTPUSERNAME, self.ftpUserName)
-        dataHashMap:put(storeFrontData.FTPPASSWORD, self.ftpPassword)
-        dataHashMap:put(storeFrontData.TESTFTP, self.testFtp)
-        dataHashMap:put(storeFrontData.TESTFTPPATH, tostring(self.testFtpPath))
-        dataHashMap:put(storeFrontData.TESTFTPUSERNAME, self.testFtpUserName)
-        dataHashMap:put(storeFrontData.TESTFTPPASSWORD, self.testFtpPassword)
-        local calendar = Calendar.getInstance()
-        local time = tostring(tostring(calendar:getTimeInMillis()))
-        dataHashMap:put(EntryData.getInstance().LASTMODIFIED, time)
-        return dataHashMap
-end
-
-
-function StoreFront:getKey()
-        return self:getName()
-end
-
-
-function StoreFront:getContextConfigurationInterface()
-        return self.contextConfigurationInterface
-end
-
-
-function StoreFront:setContextConfigurationInterface(contextConfigurationInterface)
-        self.contextConfigurationInterface = contextConfigurationInterface
-end
-
-StoreFront.RESOURCES = " Resources" .. tostring(AbPathData.getInstance().SEPARATOR)
-
-return StoreFront
 

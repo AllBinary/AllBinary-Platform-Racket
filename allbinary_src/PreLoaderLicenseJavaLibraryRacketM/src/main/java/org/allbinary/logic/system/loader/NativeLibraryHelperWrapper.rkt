@@ -1,98 +1,80 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.logic.system.loader
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.system.loader
 
--- local Constructor = require("java.lang.reflect.Constructor")
--- local Method = require("java.lang.reflect.Method")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
+(require racket/class racket/lazy-require
+  "../../../../../allbinary_java.rkt"
+  "../../../../../java/lang/System.rkt")
+(lazy-require ["../../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
+(lazy-require ["./NativeLibraryClassLoader.rkt" (NativeLibraryClassLoader.jnew_1)])
+(provide (all-defined-out))
 
-local function java_new_array(default, size, ...)
-    local array = {n = size}
-    for index = 1, size do
-        if select("#", ...) > 0 then array[index] = java_new_array(default, ...) else array[index] = default end
-    end
-    return array
-end
+(define NativeLibraryHelperWrapper%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.system.loader.NativeLibraryHelperWrapper")
+    (field [f_libraryName JR.null])
+    (field [f_loader JR.null])
+    (field [f_anyType JR.null])
+    (define/public (jm_load_0)
+    (let ([_params JR.null][_classes JR.null][_myClass JR.null][_constructor JR.null][_commonStrings JR.null][_method JR.null])
+      (let/ec jreturn
+        (set! _params (JR.newArray JR.null 1))
+        (vector-set! _params 0 (JR.send this jm_getLibraryName_0))
+        (set! _classes (JR.newArray JR.null 1))
+        (vector-set! _classes 0 (JR.javaClass (JR.send this jm_getLibraryName_0)))
+        (JR.set-field! f_loader this (NativeLibraryClassLoader.jnew_1 (JR.classCall (JR.javaClass this) 'jm_getClassLoader_0)))
+        (set! _myClass (JR.send (JR.get-field f_loader this) jm_loadClass_1 "dynamic.NativeLibraryHelper"))
+        (set! _constructor (JR.send _myClass jm_getConstructor_1 _classes))
+        (JR.set-field! f_anyType this (JR.send _constructor jm_newInstance_1 _params))
+        (set! _commonStrings (CommonStrings.jm_getInstance_0))
+        (set! _method (JR.send (JR.javaClass (JR.get-field f_anyType this)) jm_getMethod_2 (JR.get-field f_LOAD _commonStrings) JR.null))
+        (JR.send _method jm_invoke_2 (JR.get-field f_anyType this) JR.null))))
+    (define/public (jm_unload_0)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_anyType this JR.null)
+        (JR.set-field! f_loader this JR.null)
+        (System.jm_gc_0)
+        (System.jm_gc_0))))
+    (define/override (jm_toString_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.concat "Library: " (JR.str (JR.send this jm_getLibraryName_0)))))))
+    (define/public (jm_getLibraryName_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_libraryName this)))))
+    (define/public (jm_setLibraryName_1 _libraryName)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_libraryName this _libraryName))))))
+(define (NativeLibraryHelperWrapper.jclassValue) NativeLibraryHelperWrapper%)
+(JR.registerType "NativeLibraryHelperWrapper" NativeLibraryHelperWrapper%)
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
-
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local NativeLibraryHelperWrapper = {}
-NativeLibraryHelperWrapper.__index = NativeLibraryHelperWrapper
-NativeLibraryHelperWrapper.className = "NativeLibraryHelperWrapper"
-
-function NativeLibraryHelperWrapper:_init_fields()
-    self.libraryName = nil
-    self.loader = nil
-    self.anyType = nil
-end
-
-
-function NativeLibraryHelperWrapper.new(libraryName)
-    local self = setmetatable({}, NativeLibraryHelperWrapper)
-    self:_init_fields()
-        self:setLibraryName(libraryName)
-    return self
-end
-
-
--- throws Exception
-function NativeLibraryHelperWrapper:load()
-        local params = java_new_array(nil, 1)
-        params[1] = self:getLibraryName()
-        local classes = java_new_array(nil, 1)
-        classes[1] = getmetatable(self:getLibraryName())
-        self.loader = NativeLibraryClassLoader.new(getmetatable(self):getClassLoader())
-        local myClass = self.loader:loadClass("dynamic.NativeLibraryHelper")
-        local constructor = myClass:getConstructor(classes)
-        self.anyType = constructor:newInstance(params)
-        local commonStrings = CommonStrings.getInstance()
-        local method = getmetatable(self.anyType):getMethod(commonStrings.LOAD, nil)
-        method:invoke(self.anyType, nil)
-end
-
-
-function NativeLibraryHelperWrapper:unload()
-        self.anyType = nil
-        self.loader = nil
-        collectgarbage()
-        collectgarbage()
-end
+(define (NativeLibraryHelperWrapper.jinit_1 this _libraryName)
+    
+    
+    
+    (let ()
+      (let/ec jreturn
+        (JR.send this jm_setLibraryName_1 _libraryName))))
+(define (NativeLibraryHelperWrapper.jnew_1 _libraryName)
+  (define this (new NativeLibraryHelperWrapper% [jclass "NativeLibraryHelperWrapper"]))
+  (NativeLibraryHelperWrapper.jinit_1 this _libraryName)
+  this)
 
 
-function NativeLibraryHelperWrapper:toString()
-        return "Library: " .. tostring(self:getLibraryName())
-end
-NativeLibraryHelperWrapper.__tostring = function(self) return self:toString() end
-
-
-function NativeLibraryHelperWrapper:getLibraryName()
-        return self.libraryName
-end
-
-
-function NativeLibraryHelperWrapper:setLibraryName(libraryName)
-        self.libraryName = libraryName
-end
-
-return NativeLibraryHelperWrapper
 

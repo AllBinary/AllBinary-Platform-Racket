@@ -1,84 +1,81 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.logic.system.security.licensing
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.system.security.licensing
 
-local LicenseInitInfo = require("org.allbinary.business.init.LicenseInitInfo")
-local LicenseInitInfoUtil = require("org.allbinary.business.init.LicenseInitInfoUtil")
-local FileFactory = require("org.allbinary.logic.io.file.FileFactory")
-local PATH_GLOBALS = require("org.allbinary.globals.PATH_GLOBALS")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
+(require racket/class racket/lazy-require
+  "../../../../../../allbinary_java.rkt"
+  "../../../../../../java/lang/System.rkt")
+(lazy-require ["../../../../../../org/allbinary/business/init/LicenseInitInfo.rkt" (LicenseInitInfo.jnew_0)])
+(lazy-require ["../../../../../../org/allbinary/business/init/LicenseInitInfoUtil.rkt" (LicenseInitInfoUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/logic/io/file/FileFactory.rkt" (FileFactory.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/globals/PATH_GLOBALS.rkt" (PATH_GLOBALS.jm_getInstance_0)])
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define PrintLicenseInitInfo%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.system.security.licensing.PrintLicenseInitInfo")
+    (define/public (jm_getLicenseInitInfo_0)
+    (let ([_licenseInitInfoUtil JR.null])
+      (let/ec jreturn
+        (set! _licenseInitInfoUtil (LicenseInitInfoUtil.jm_getInstance_0))
+        (if (JR.send (FileFactory.jm_getInstance_0) jm_isFile_1 (JR.send _licenseInitInfoUtil jm_getFilePath_0))
+            (begin
+            (jreturn (JR.send _licenseInitInfoUtil jm_read_0)))
+            (begin
+            (JR.println (JR.concat "No Licence File at: " (JR.send _licenseInitInfoUtil jm_getFilePath_0)))
+            (jreturn (LicenseInitInfo.jnew_0)))))))
+    (define/public (jm_printInitInfo_0)
+    (let ([_licenseInitInfo JR.null][_list JR.null][_size JR.null][_index JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (JR.print (JR.concat "Error: " (JR.str _e)))
+            (JR.send _e jm_printStackTrace_0)))])
+            (set! _licenseInitInfo (JR.send this jm_getLicenseInitInfo_0))
+            (JR.println (JR.concat "License ID: " (JR.send _licenseInitInfo jm_getLicenseId_0)))
+            (set! _list (JR.send _licenseInitInfo jm_getServerList_0))
+            (set! _size (JR.send _list jm_size_0))
+            (begin
+                (set! _index 0)
+                (let/ec jbreak (let jloop () (when (< _index _size)
+                    (let/ec jcontinue
+                (JR.println (JR.concat "Lic Serv: " (JR.str (JR.send _list jm_get_1 _index)))))
+                    (set! _index (JR.i32 (+ _index 1))) (jloop)))))))))))
+(define (PrintLicenseInitInfo.jclassValue) PrintLicenseInitInfo%)
+(JR.registerType "PrintLicenseInitInfo" PrintLicenseInitInfo%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define PrintLicenseInitInfo.jcell_PATH 'jnone)
+(define (PrintLicenseInitInfo.jstatic_PATH)
+  (when (eq? PrintLicenseInitInfo.jcell_PATH 'jnone) (set! PrintLicenseInitInfo.jcell_PATH "G:\\mnt\\bc\\mydev\\work\\allbinary_src\\licensing\\data\\"))
+  PrintLicenseInitInfo.jcell_PATH)
+(define (PrintLicenseInitInfo.jsetstatic_PATH value) (set! PrintLicenseInitInfo.jcell_PATH value))
 
-local PrintLicenseInitInfo = {}
-PrintLicenseInitInfo.__index = PrintLicenseInitInfo
-PrintLicenseInitInfo.className = "PrintLicenseInitInfo"
+(define (PrintLicenseInitInfo.jinit_1 this _options)
+    (let ()
+      (let/ec jreturn
+        (JR.send (LicenseInitInfoUtil.jm_getInstance_0) jm_setFilePath_1 (JR.concat (PrintLicenseInitInfo.jstatic_PATH) (JR.get-field f_INIT_PATH (PATH_GLOBALS.jm_getInstance_0)))))))
+(define (PrintLicenseInitInfo.jnew_1 _options)
+  (define this (new PrintLicenseInitInfo% [jclass "PrintLicenseInitInfo"]))
+  (PrintLicenseInitInfo.jinit_1 this _options)
+  this)
 
-
-function PrintLicenseInitInfo.new(options)
-    local self = setmetatable({}, PrintLicenseInitInfo)
-        LicenseInitInfoUtil.getInstance():setFilePath(PrintLicenseInitInfo.PATH + self.PATH_GLOBALS:getInstance().INIT_PATH)
-    return self
-end
-
-
--- throws Exception
-function PrintLicenseInitInfo:getLicenseInitInfo()
-        local licenseInitInfoUtil = LicenseInitInfoUtil.getInstance()
-        if FileFactory.getInstance():isFile(licenseInitInfoUtil:getFilePath()) then
-            return licenseInitInfoUtil:read()
-        else
-            print("No Licence File at: " .. tostring(licenseInitInfoUtil:getFilePath()))
-            return LicenseInitInfo.new()
-        end
-end
+(define (PrintLicenseInitInfo.jm_main_1 _args)
+    (let ([_initInfo JR.null])
+      (let/ec jreturn
+        (set! _initInfo (PrintLicenseInitInfo.jnew_1 _args))
+        (JR.send _initInfo jm_printInitInfo_0))))
 
 
-function PrintLicenseInitInfo:printInitInfo()
-        local try_ok, try_error = pcall(function()
-            local licenseInitInfo = self:getLicenseInitInfo()
-            print("License ID: " .. tostring(licenseInitInfo:getLicenseId()))
-            local list = licenseInitInfo:getServerList()
-            local size = list:size()
-            for index = 0, size - 1 do
-                print("Lic Serv: " .. tostring(list:get(index)))
-            end
-        end)
-        if not try_ok then
-            local e = try_error
-            io.write(tostring("Error: " .. tostring(e)))
-            print(debug.traceback(tostring(e)))
-        end
-end
-
-
--- throws Exception
-function PrintLicenseInitInfo.main(args)
-        local initInfo = PrintLicenseInitInfo.new(args)
-        initInfo:printInitInfo()
-end
-
-PrintLicenseInitInfo.PATH = "G:\\mnt\\bc\\mydev\\work\\allbinary_src\\licensing\\data\\"
-
-return PrintLicenseInitInfo
 

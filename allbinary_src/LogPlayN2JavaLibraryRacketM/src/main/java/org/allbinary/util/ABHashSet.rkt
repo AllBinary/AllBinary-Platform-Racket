@@ -1,41 +1,37 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2026 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.util
+#lang racket/base
+;; 
+;; AllBinary Open License Version 1 
+;; Copyright (c) 2026 AllBinary 
+;;  
+;; By agreeing to this license you and any business entity you represent are 
+;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;  
+;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;  
+;; Created By: Travis Berthelot 
+;;   
+;; Generated Code Do Not Modify
+;; package org.allbinary.util
 
--- local HashSet = require("java.util.HashSet")
-local JsType = require("jsinterop.annotations.JsType")
+(require racket/class racket/lazy-require
+  "../../../allbinary_java.rkt"
+  "../../../java/util/HashSet.rkt")
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define ABHashSet%
+  (class HashSet%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.util.ABHashSet")))
+(define (ABHashSet.jclassValue) ABHashSet%)
+(JR.registerType "ABHashSet" ABHashSet%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define (ABHashSet.jinit_0 this)
+  (void))
+(define (ABHashSet.jnew_0)
+  (define this (new ABHashSet% [jclass "ABHashSet"]))
+  (ABHashSet.jinit_0 this)
+  this)
 
-local ABHashSet = {}
-ABHashSet.__index = ABHashSet
-ABHashSet.className = "ABHashSet"
-setmetatable(ABHashSet, {__index = HashSet})
 
-function ABHashSet.new()
-    local self = setmetatable(HashSet.new(), ABHashSet)
-    return self
-end
-
-return ABHashSet
 

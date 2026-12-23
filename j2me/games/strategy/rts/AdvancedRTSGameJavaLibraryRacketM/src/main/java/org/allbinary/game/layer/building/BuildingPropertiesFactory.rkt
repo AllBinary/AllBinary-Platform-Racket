@@ -31,19 +31,20 @@
 (define BuildingPropertiesFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.layer.building.BuildingPropertiesFactory")
     (field [f_damageFloatersPaintableInterface JR.null])
     (define/public (jm_getEfficiencyPerLevel_1 _buildingLayer)
     (let ()
       (let/ec jreturn
-        (jreturn (JR.i32 (+ (JR.idiv 10000 (send _buildingLayer jm_getMaxLevel_0)) (remainder 10000 (send _buildingLayer jm_getMaxLevel_0))))))))
+        (jreturn (JR.i32 (+ (JR.idiv 10000 (JR.send _buildingLayer jm_getMaxLevel_0)) (JR.irem 10000 (JR.send _buildingLayer jm_getMaxLevel_0))))))))
     (define/public (jm_getDamageFloaters_1 _buildingLayer)
     (let ([_damageFloaters JR.null])
       (let/ec jreturn
         (set! _damageFloaters (DamageFloaters.jm_getInstance_0))
-        (if (send (Features.jm_getInstance_0) jm_isFeature_1 (get-field f_DAMAGE_FLOATERS (GameFeatureFactory.jm_getInstance_0)))
+        (if (JR.send (Features.jm_getInstance_0) jm_isFeature_1 (JR.get-field f_DAMAGE_FLOATERS (GameFeatureFactory.jm_getInstance_0)))
             (begin
             (set! _damageFloaters (PtsDamageFloaters.jnew_1 _buildingLayer))
-            (set-field! f_damageFloatersPaintableInterface this _damageFloaters))
+            (JR.set-field! f_damageFloatersPaintableInterface this _damageFloaters))
             (begin
             (set! _damageFloaters (DamageFloaters.jnew_0))))
         (jreturn _damageFloaters))))
@@ -51,19 +52,20 @@
     (let ([_healthBar JR.null])
       (let/ec jreturn
         (set! _healthBar (NullPaintable.jm_getInstance_0))
-        (when (send (Features.jm_getInstance_0) jm_isFeature_1 (get-field f_HEALTH_BARS (GameFeatureFactory.jm_getInstance_0)))
+        (when (JR.send (Features.jm_getInstance_0) jm_isFeature_1 (JR.get-field f_HEALTH_BARS (GameFeatureFactory.jm_getInstance_0)))
             (begin
-            (set! _healthBar (HealthBar.jnew_4 _buildingLayer (send _buildingLayer jm_getHealthInterface_0) (HealthBarTwodAnimation.jnew_2 _buildingLayer (get-field f_BOTTOMLEFT (BasicHudFactory.jm_getInstance_0))) (JR.i32 (- 1))))))
+            (set! _healthBar (HealthBar.jnew_4 _buildingLayer (JR.send _buildingLayer jm_getHealthInterface_0) (HealthBarTwodAnimation.jnew_2 _buildingLayer (JR.get-field f_BOTTOMLEFT (BasicHudFactory.jm_getInstance_0))) (JR.i32 (- 1))))))
         (jreturn _healthBar))))
     (define/public (jm_getHashtable_0)
     (let ()
       (let/ec jreturn
-        (jreturn (send (StdUtil.jm_getInstance_0) jm_createHashtable_0)))))
+        (jreturn (JR.send (StdUtil.jm_getInstance_0) jm_createHashtable_0)))))
     (define/public (jm_getTrackingEvent_1 _buildingLayer)
     (let ()
       (let/ec jreturn
         (jreturn (TrackingEvent.jnew_1 _buildingLayer)))))))
 (define (BuildingPropertiesFactory.jclassValue) BuildingPropertiesFactory%)
+(JR.registerType "BuildingPropertiesFactory" BuildingPropertiesFactory%)
 
 (define BuildingPropertiesFactory.jcell_instance 'jnone)
 (define (BuildingPropertiesFactory.jstatic_instance)

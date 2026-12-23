@@ -1,42 +1,38 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.data.tree.dom
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.data.tree.dom
 
-local Document = require("org.w3c.dom.Document")
-local Node = require("org.w3c.dom.Node")
+(require racket/class racket/lazy-require
+  "../../../../../allbinary_java.rkt")
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define DomNodeInterface%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.data.tree.dom.DomNodeInterface")
+    (define/public (jm_toXmlNode_1 _document)
+      (raise (JR.newException "AbstractMethodError" "toXmlNode")))))
+(define (DomNodeInterface.jclassValue) DomNodeInterface%)
+(JR.registerType "DomNodeInterface" DomNodeInterface%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
--- Java interface
-local DomNodeInterface = {}
-DomNodeInterface.__index = DomNodeInterface
-DomNodeInterface.className = "DomNodeInterface"
+(define (DomNodeInterface.jinit_0 this)
+  (void))
+(define (DomNodeInterface.jnew_0)
+  (define this (new DomNodeInterface% [jclass "DomNodeInterface"]))
+  (DomNodeInterface.jinit_0 this)
+  this)
 
 
--- throws Exception
-function DomNodeInterface:toXmlNode(document)
-    error("abstract method toXmlNode")
-end
-
-return DomNodeInterface
 

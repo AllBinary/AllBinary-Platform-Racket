@@ -23,8 +23,10 @@
 (define ScrollMapGameInputProcessor%
   (class GameInputProcessor%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.input.ScrollMapGameInputProcessor")
     (field [f_scrollMapPlayerGameInput JR.null])))
 (define (ScrollMapGameInputProcessor.jclassValue) ScrollMapGameInputProcessor%)
+(JR.registerType "ScrollMapGameInputProcessor" ScrollMapGameInputProcessor%)
 
 (JR.registerClass! ScrollMapGameInputProcessor% GameInputProcessor% #f)
 
@@ -33,7 +35,7 @@
     
     (let ()
       (let/ec jreturn
-        (set-field! f_scrollMapPlayerGameInput this _scrollMapPlayerGameInput))))
+        (JR.set-field! f_scrollMapPlayerGameInput this _scrollMapPlayerGameInput))))
 (define (ScrollMapGameInputProcessor.jnew_1 _scrollMapPlayerGameInput)
   (JR.clinitChain GameInputProcessor%)
   (define this (new ScrollMapGameInputProcessor% [jclass "ScrollMapGameInputProcessor"]))

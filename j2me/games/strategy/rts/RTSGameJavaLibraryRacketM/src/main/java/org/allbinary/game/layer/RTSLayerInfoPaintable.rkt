@@ -24,25 +24,27 @@
 (define RTSLayerInfoPaintable%
   (class InitUpdatePaintable%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.layer.RTSLayerInfoPaintable")
     (field [f_initUpdatePaintable JR.null])
     (define/override (jm_update_0)
     (let ()
       (let/ec jreturn
-        (send (get-field f_initUpdatePaintable this) jm_update_0))))
+        (JR.send (JR.get-field f_initUpdatePaintable this) jm_update_0))))
     (define/override (jm_paint_1 _graphics)
     (let ()
       (let/ec jreturn
-        (send (get-field f_initUpdatePaintable this) jm_paint_1 _graphics))))
+        (JR.send (JR.get-field f_initUpdatePaintable this) jm_paint_1 _graphics))))
     (define/public (jm_updateRTSLayerInfoInit_1 _hudPaintable)
     (let ()
       (let/ec jreturn
-        (set-field! f_initUpdatePaintable this _hudPaintable))))
+        (JR.set-field! f_initUpdatePaintable this _hudPaintable))))
     (define/public (jm_updateRTSLayerInfoSelection_1 _hudPaintable)
     (let ()
       (let/ec jreturn
-        (send _hudPaintable jm_updateSelectionInfo_0)
-        (set-field! f_initUpdatePaintable this _hudPaintable))))))
+        (JR.send _hudPaintable jm_updateSelectionInfo_0)
+        (JR.set-field! f_initUpdatePaintable this _hudPaintable))))))
 (define (RTSLayerInfoPaintable.jclassValue) RTSLayerInfoPaintable%)
+(JR.registerType "RTSLayerInfoPaintable" RTSLayerInfoPaintable%)
 
 (JR.registerClass! RTSLayerInfoPaintable% InitUpdatePaintable% #f)
 

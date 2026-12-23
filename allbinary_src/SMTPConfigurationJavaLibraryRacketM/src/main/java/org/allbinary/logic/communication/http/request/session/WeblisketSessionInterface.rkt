@@ -1,159 +1,85 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.logic.communication.http.request.session
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.communication.http.request.session
 
-local OrderInterface = require("org.allbinary.business.user.commerce.inventory.order.OrderInterface")
-local UserRole = require("org.allbinary.business.user.role.UserRole")
+(require racket/class racket/lazy-require
+  "../../../../../../../allbinary_java.rkt"
+  "../../../../../../../java/lang/Integer.rkt")
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define WeblisketSessionInterface%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.communication.http.request.session.WeblisketSessionInterface")
+    (define/public (jm_clear_0)
+      (raise (JR.newException "AbstractMethodError" "clear")))
+    (define/public (jm_getAttempts_0)
+      (raise (JR.newException "AbstractMethodError" "getAttempts")))
+    (define/public (jm_getAuthentication_0)
+      (raise (JR.newException "AbstractMethodError" "getAuthentication")))
+    (define/public (jm_getCreationTime_0)
+      (raise (JR.newException "AbstractMethodError" "getCreationTime")))
+    (define/public (jm_getId_0)
+      (raise (JR.newException "AbstractMethodError" "getId")))
+    (define/public (jm_getLastAccessedTime_0)
+      (raise (JR.newException "AbstractMethodError" "getLastAccessedTime")))
+    (define/public (jm_getOrder_0)
+      (raise (JR.newException "AbstractMethodError" "getOrder")))
+    (define/public (jm_getPassword_0)
+      (raise (JR.newException "AbstractMethodError" "getPassword")))
+    (define/public (jm_getPaymentMethod_0)
+      (raise (JR.newException "AbstractMethodError" "getPaymentMethod")))
+    (define/public (jm_getRole_0)
+      (raise (JR.newException "AbstractMethodError" "getRole")))
+    (define/public (jm_getStoreName_0)
+      (raise (JR.newException "AbstractMethodError" "getStoreName")))
+    (define/public (jm_getTimeout_0)
+      (raise (JR.newException "AbstractMethodError" "getTimeout")))
+    (define/public (jm_getUserName_0)
+      (raise (JR.newException "AbstractMethodError" "getUserName")))
+    (define/public (jm_getWebAppPath_0)
+      (raise (JR.newException "AbstractMethodError" "getWebAppPath")))
+    (define/public (jm_removeBasket_0)
+      (raise (JR.newException "AbstractMethodError" "removeBasket")))
+    (define/public (jm_setAttempts_1 _value)
+      (raise (JR.newException "AbstractMethodError" "setAttempts")))
+    (define/public (jm_setAuthenticated_0)
+      (raise (JR.newException "AbstractMethodError" "setAuthenticated")))
+    (define/public (jm_setAuthenticated_1 _value)
+      (raise (JR.newException "AbstractMethodError" "setAuthenticated")))
+    (define/public (jm_setPassword_1 _password)
+      (raise (JR.newException "AbstractMethodError" "setPassword")))
+    (define/public (jm_setPaymentMethod_1 _value)
+      (raise (JR.newException "AbstractMethodError" "setPaymentMethod")))
+    (define/public (jm_setRole_1 _aRole)
+      (raise (JR.newException "AbstractMethodError" "setRole")))
+    (define/public (jm_setStoreName_1 _value)
+      (raise (JR.newException "AbstractMethodError" "setStoreName")))
+    (define/public (jm_setTimeout_1 _value)
+      (raise (JR.newException "AbstractMethodError" "setTimeout")))
+    (define/public (jm_setUserName_1 _userName)
+      (raise (JR.newException "AbstractMethodError" "setUserName")))))
+(define (WeblisketSessionInterface.jclassValue) WeblisketSessionInterface%)
+(JR.registerType "WeblisketSessionInterface" WeblisketSessionInterface%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
--- Java interface
-local WeblisketSessionInterface = {}
-WeblisketSessionInterface.__index = WeblisketSessionInterface
-WeblisketSessionInterface.className = "WeblisketSessionInterface"
-
-
-function WeblisketSessionInterface:clear()
-    error("abstract method clear")
-end
-
-
-function WeblisketSessionInterface:getAttempts()
-    error("abstract method getAttempts")
-end
-
-
-function WeblisketSessionInterface:getAuthentication()
-    error("abstract method getAuthentication")
-end
-
-
-function WeblisketSessionInterface:getCreationTime()
-    error("abstract method getCreationTime")
-end
-
-
-function WeblisketSessionInterface:getId()
-    error("abstract method getId")
-end
-
-
-function WeblisketSessionInterface:getLastAccessedTime()
-    error("abstract method getLastAccessedTime")
-end
-
-
--- throws Exception
-function WeblisketSessionInterface:getOrder()
-    error("abstract method getOrder")
-end
-
-
-function WeblisketSessionInterface:getPassword()
-    error("abstract method getPassword")
-end
-
-
-function WeblisketSessionInterface:getPaymentMethod()
-    error("abstract method getPaymentMethod")
-end
-
-
--- throws Exception
-function WeblisketSessionInterface:getRole()
-    error("abstract method getRole")
-end
+(define (WeblisketSessionInterface.jinit_0 this)
+  (void))
+(define (WeblisketSessionInterface.jnew_0)
+  (define this (new WeblisketSessionInterface% [jclass "WeblisketSessionInterface"]))
+  (WeblisketSessionInterface.jinit_0 this)
+  this)
 
 
-function WeblisketSessionInterface:getStoreName()
-    error("abstract method getStoreName")
-end
-
-
-function WeblisketSessionInterface:getTimeout()
-    error("abstract method getTimeout")
-end
-
-
-function WeblisketSessionInterface:getUserName()
-    error("abstract method getUserName")
-end
-
-
-function WeblisketSessionInterface:getWebAppPath()
-    error("abstract method getWebAppPath")
-end
-
-
-function WeblisketSessionInterface:removeBasket()
-    error("abstract method removeBasket")
-end
-
-
-function WeblisketSessionInterface:setAttempts(value)
-    error("abstract method setAttempts")
-end
-
-
-function WeblisketSessionInterface:setAuthenticated()
-    error("abstract method setAuthenticated")
-end
-
-
--- Java overloaded method: Lua keeps the last definition
-function WeblisketSessionInterface:setAuthenticated(value)
-    error("abstract method setAuthenticated")
-end
-
-
-function WeblisketSessionInterface:setPassword(password)
-    error("abstract method setPassword")
-end
-
-
-function WeblisketSessionInterface:setPaymentMethod(value)
-    error("abstract method setPaymentMethod")
-end
-
-
-function WeblisketSessionInterface:setRole(aRole)
-    error("abstract method setRole")
-end
-
-
-function WeblisketSessionInterface:setStoreName(value)
-    error("abstract method setStoreName")
-end
-
-
-function WeblisketSessionInterface:setTimeout(value)
-    error("abstract method setTimeout")
-end
-
-
-function WeblisketSessionInterface:setUserName(userName)
-    error("abstract method setUserName")
-end
-
-return WeblisketSessionInterface
 

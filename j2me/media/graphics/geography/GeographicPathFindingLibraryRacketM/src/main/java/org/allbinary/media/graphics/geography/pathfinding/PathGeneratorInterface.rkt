@@ -21,9 +21,11 @@
 (define PathGeneratorInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.graphics.geography.pathfinding.PathGeneratorInterface")
     (define/public (jm_createList_4 _geographicMapInterface _geographicMapCellHistory _pathFindingInfo _totalPaths)
       (raise (JR.newException "AbstractMethodError" "createList")))))
 (define (PathGeneratorInterface.jclassValue) PathGeneratorInterface%)
+(JR.registerType "PathGeneratorInterface" PathGeneratorInterface%)
 
 (define (PathGeneratorInterface.jinit_0 this)
   (void))

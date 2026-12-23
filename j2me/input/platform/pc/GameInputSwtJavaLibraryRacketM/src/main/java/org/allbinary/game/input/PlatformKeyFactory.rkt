@@ -24,6 +24,7 @@
 (define PlatformKeyFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.input.PlatformKeyFactory")
     (define/public (jm_getString_1 _keyCode)
     (let ()
       (let/ec jreturn
@@ -31,40 +32,41 @@
     (define/public (jm_isSubmission_1 _input)
     (let ()
       (let/ec jreturn
-        (jreturn (send (PCKeyFactory.jm_getInstance_0) jm_isSubmission_1 _input)))))
+        (jreturn (JR.send (PCKeyFactory.jm_getInstance_0) jm_isSubmission_1 _input)))))
     (define/public (jm_isDelete_1 _input)
     (let ()
       (let/ec jreturn
-        (jreturn (send (PCKeyFactory.jm_getInstance_0) jm_isDelete_1 _input)))))
+        (jreturn (JR.send (PCKeyFactory.jm_getInstance_0) jm_isDelete_1 _input)))))
     (define/public (jm_isBackSpace_1 _input)
     (let ()
       (let/ec jreturn
-        (jreturn (send (PCKeyFactory.jm_getInstance_0) jm_isBackSpace_1 _input)))))
+        (jreturn (JR.send (PCKeyFactory.jm_getInstance_0) jm_isBackSpace_1 _input)))))
     (define/public (jm_isUp_1 _input)
     (let ()
       (let/ec jreturn
-        (jreturn (send (PCKeyFactory.jm_getInstance_0) jm_isUp_1 _input)))))
+        (jreturn (JR.send (PCKeyFactory.jm_getInstance_0) jm_isUp_1 _input)))))
     (define/public (jm_isDown_1 _input)
     (let ()
       (let/ec jreturn
-        (jreturn (send (PCKeyFactory.jm_getInstance_0) jm_isDown_1 _input)))))
+        (jreturn (JR.send (PCKeyFactory.jm_getInstance_0) jm_isDown_1 _input)))))
     (define/public (jm_isEnter_1 _input)
     (let ()
       (let/ec jreturn
-        (jreturn (send (PCKeyFactory.jm_getInstance_0) jm_isEnter_1 _input)))))
+        (jreturn (JR.send (PCKeyFactory.jm_getInstance_0) jm_isEnter_1 _input)))))
     (define/public (jm_isLeft_1 _input)
     (let ()
       (let/ec jreturn
-        (jreturn (send (PCKeyFactory.jm_getInstance_0) jm_isLeft_1 _input)))))
+        (jreturn (JR.send (PCKeyFactory.jm_getInstance_0) jm_isLeft_1 _input)))))
     (define/public (jm_isRight_1 _input)
     (let ()
       (let/ec jreturn
-        (jreturn (send (PCKeyFactory.jm_getInstance_0) jm_isRight_1 _input)))))))
+        (jreturn (JR.send (PCKeyFactory.jm_getInstance_0) jm_isRight_1 _input)))))))
 (define (PlatformKeyFactory.jclassValue) PlatformKeyFactory%)
+(JR.registerType "PlatformKeyFactory" PlatformKeyFactory%)
 
 (define PlatformKeyFactory.jcell_instance 'jnone)
 (define (PlatformKeyFactory.jstatic_instance)
-  (when (eq? PlatformKeyFactory.jcell_instance 'jnone) (set! PlatformKeyFactory.jcell_instance (get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0))))
+  (when (eq? PlatformKeyFactory.jcell_instance 'jnone) (set! PlatformKeyFactory.jcell_instance (JR.get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0))))
   PlatformKeyFactory.jcell_instance)
 (define (PlatformKeyFactory.jsetstatic_instance value) (set! PlatformKeyFactory.jcell_instance value))
 
@@ -78,7 +80,7 @@
 (define (PlatformKeyFactory.jm_getInstance_0)
     (let ()
       (let/ec jreturn
-        (when (eq? (PlatformKeyFactory.jstatic_instance) (get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0)))
+        (when (eq? (PlatformKeyFactory.jstatic_instance) (JR.get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0)))
             (begin
             (set! PlatformKeyFactory.jcell_instance (PlatformKeyFactory.jnew_0))))
         (jreturn (PlatformKeyFactory.jstatic_instance)))))

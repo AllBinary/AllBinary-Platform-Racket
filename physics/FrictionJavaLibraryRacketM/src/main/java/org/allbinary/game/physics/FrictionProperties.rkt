@@ -23,11 +23,13 @@
 (define FrictionProperties%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.physics.FrictionProperties")
     (define/public (jm_friction_2 _velocityProperties _nominator)
     (let ()
       (let/ec jreturn
-        (JR.className (DragVelocityBehavior.jstatic_instance)))))))
+        (JR.send (DragVelocityBehavior.jstatic_instance) jm_reduce_3 _velocityProperties _nominator (FrictionData.jm_getFrictionDenominator_0)))))))
 (define (FrictionProperties.jclassValue) FrictionProperties%)
+(JR.registerType "FrictionProperties" FrictionProperties%)
 
 (define (FrictionProperties.jinit_0 this)
     (let ()

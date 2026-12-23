@@ -1,55 +1,49 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.input.automation.actions.script.condition
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.input.automation.actions.script.condition
 
-local ProfileActionScriptItemInterface = require("org.allbinary.input.automation.actions.script.ProfileActionScriptItemInterface")
-local ProfileActionScriptNodeInterface = require("org.allbinary.input.automation.actions.script.ProfileActionScriptNodeInterface")
-local ProfileActionScriptProcessorInterface = require("org.allbinary.input.automation.actions.script.condition.processors.ProfileActionScriptProcessorInterface")
-local CustomTreeNodeInterface = require("org.allbinary.input.automation.actions.script.condition.CustomTreeNodeInterface")
+(require racket/class racket/lazy-require
+  "../../../../../../../allbinary_java.rkt"
+  "../../../../../../../org/allbinary/input/automation/actions/script/ProfileActionScriptItemInterface.rkt"
+  "../../../../../../../org/allbinary/input/automation/actions/script/ProfileActionScriptNodeInterface.rkt"
+  "../../../../../../../java/lang/Long.rkt"
+  "./CustomTreeNodeInterface.rkt")
+(provide (all-defined-out))
+(provide (all-from-out "../../../../../../../org/allbinary/input/automation/actions/script/ProfileActionScriptNodeInterface.rkt"))
+(provide (all-from-out "./CustomTreeNodeInterface.rkt"))
+(provide (all-from-out "../../../../../../../org/allbinary/input/automation/actions/script/ProfileActionScriptItemInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define ProfileActionScriptConditionInterface%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.input.automation.actions.script.condition.ProfileActionScriptConditionInterface")
+    (define/public (jm_addProcessor_1 _profileActionProcessorInterface)
+      (raise (JR.newException "AbstractMethodError" "addProcessor")))
+    (define/public (jm_removeProcessor_1 _profileActionProcessorInterface)
+      (raise (JR.newException "AbstractMethodError" "removeProcessor")))
+    (define/public (jm_shouldProcess_1 _frame)
+      (raise (JR.newException "AbstractMethodError" "shouldProcess")))))
+(define (ProfileActionScriptConditionInterface.jclassValue) ProfileActionScriptConditionInterface%)
+(JR.registerType "ProfileActionScriptConditionInterface" ProfileActionScriptConditionInterface%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
--- Java interface
-local ProfileActionScriptConditionInterface = {}
-ProfileActionScriptConditionInterface.__index = ProfileActionScriptConditionInterface
-ProfileActionScriptConditionInterface.className = "ProfileActionScriptConditionInterface"
-setmetatable(ProfileActionScriptConditionInterface, {__index = ProfileActionScriptNodeInterface})
-
-
-function ProfileActionScriptConditionInterface:addProcessor(profileActionProcessorInterface)
-    error("abstract method addProcessor")
-end
+(define (ProfileActionScriptConditionInterface.jinit_0 this)
+  (void))
+(define (ProfileActionScriptConditionInterface.jnew_0)
+  (define this (new ProfileActionScriptConditionInterface% [jclass "ProfileActionScriptConditionInterface"]))
+  (ProfileActionScriptConditionInterface.jinit_0 this)
+  this)
 
 
-function ProfileActionScriptConditionInterface:removeProcessor(profileActionProcessorInterface)
-    error("abstract method removeProcessor")
-end
-
-
--- throws Exception
-function ProfileActionScriptConditionInterface:shouldProcess(frame)
-    error("abstract method shouldProcess")
-end
-
-return ProfileActionScriptConditionInterface
 

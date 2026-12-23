@@ -37,9 +37,9 @@
     (let ([_processor JR.null][_primaryThreadPool JR.null][_runnable JR.null])
       (let/ec jreturn
         (set! _processor (JR.send (MidletExitProcessorFactory.jm_getInstance_0) jm_getExitInstance_1 this))
-        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this "exit" _e)
-            (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e2 (JR.caughtThrowable jerror)])
+            (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e2 (JR.caughtThrowable jerror)])
                 (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this "exit" _e)))])
                 (JR.send _processor jm_process_0))))])
             (set! _primaryThreadPool (PrimaryThreadPool.jm_getInstance_0))

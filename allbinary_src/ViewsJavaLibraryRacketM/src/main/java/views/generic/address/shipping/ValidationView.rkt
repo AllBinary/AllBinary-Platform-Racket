@@ -1,89 +1,86 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package views.generic.address.shipping
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package views.generic.address.shipping
 
-local StreetAddress = require("org.allbinary.business.user.address.StreetAddress")
-local ShippingAddressesEntity = require("org.allbinary.data.tables.user.address.shipping.ShippingAddressesEntity")
-local ValidationComponentInterface = require("org.allbinary.logic.control.validate.ValidationComponentInterface")
-local TransformInfoInterface = require("org.allbinary.logic.visual.transform.info.TransformInfoInterface")
-local Document = require("org.w3c.dom.Document")
-local Node = require("org.w3c.dom.Node")
-local ShippingAddressesView = require("views.generic.address.shipping.ShippingAddressesView")
+(require racket/class racket/lazy-require
+  "../../../../allbinary_java.rkt"
+  "../../../../org/allbinary/logic/control/validate/ValidationComponentInterface.rkt"
+  "../../../../java/lang/Boolean.rkt"
+  "./ShippingAddressesView.rkt")
+(lazy-require ["../../../../org/allbinary/data/tables/user/address/shipping/ShippingAddressesEntity.rkt" (ShippingAddressesEntity.jnew_1)])
+(provide (all-defined-out))
+(provide (all-from-out "./ShippingAddressesView.rkt"))
+(provide (all-from-out "../../../../org/allbinary/logic/control/validate/ValidationComponentInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define ValidationView%
+  (class ShippingAddressesView%
+    (super-new)
+    (define/override (jm_getClass_0) "views.generic.address.shipping.ValidationView")
+    (define/public (jm_isValid_0)
+    (let ([_billingAddressesEntity JR.null][_size JR.null][_streetAddress JR.null][_index JR.null])
+      (let/ec jreturn
+        (set! _billingAddressesEntity (ShippingAddressesEntity.jnew_1 (JR.send (JR.send this jm_getWeblisketSession_0) jm_getUserName_0)))
+        (JR.set-field! f_streetAddressList this (JR.send _billingAddressesEntity jm_get_0))
+        (when (JR.null? (JR.get-field f_streetAddressList this))
+            (begin
+            (jreturn #f)))
+        (set! _size (JR.send (JR.get-field f_streetAddressList this) jm_size_0))
+        (begin
+            (set! _index 0)
+            (let/ec jbreak (let jloop () (when (< _index _size)
+                (let/ec jcontinue
+            (set! _streetAddress (JR.send (JR.get-field f_streetAddressList this) jm_get_1 _index))
+            (when (eq? (JR.send _streetAddress jm_isValid_0) #f)
+                (begin
+                (JR.send (JR.get-field f_streetAddressList this) jm_remove_1 _streetAddress))))
+                (set! _index (JR.i32 (+ _index 1))) (jloop)))))
+        (when (< (JR.send (JR.get-field f_streetAddressList this) jm_size_0) 1)
+            (begin
+            (jreturn #f)))
+        (jreturn #t))))
+    (define/public (jm_validationInfo_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn "No Shipping Addresses to display.<br />"))))
+    (define/public (jm_toValidationInfoDoc_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn JR.null))))
+    (define/public (jm_toValidationInfoNode_1 _document)
+    (let ()
+      (let/ec jreturn
+        (jreturn JR.null))))
+    (define/override (jm_getTransformInfoInterface_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (super jm_getTransformInfoInterface_0)))))))
+(define (ValidationView.jclassValue) ValidationView%)
+(JR.registerType "ValidationView" ValidationView%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! ValidationView% ShippingAddressesView% #f)
 
-local ValidationView = {}
-ValidationView.__index = ValidationView
-ValidationView.className = "ValidationView"
-setmetatable(ValidationView, {__index = ShippingAddressesView})
-
-
-function ValidationView.new(transformInfoInterface)
-    local self = setmetatable(ShippingAddressesView.new(transformInfoInterface), ValidationView)
-        -- super(...) made self above
-    return self
-end
+(define (ValidationView.jinit_1 this _transformInfoInterface)
+  (ShippingAddressesView.jinit_1 this _transformInfoInterface)
+    (let ()
+      (let/ec jreturn
+        (void))))
+(define (ValidationView.jnew_1 _transformInfoInterface)
+  (JR.clinitChain ShippingAddressesView%)
+  (define this (new ValidationView% [jclass "ValidationView"]))
+  (ValidationView.jinit_1 this _transformInfoInterface)
+  this)
 
 
-function ValidationView:isValid()
-        local billingAddressesEntity = ShippingAddressesEntity.new(self:getWeblisketSession():getUserName())
-        self.streetAddressList = billingAddressesEntity:get()
-        if self.streetAddressList == nil then
-            return false
-        end
-        local size = self.streetAddressList:size()
-        for index = 0, size - 1 do
-            local streetAddress = self.streetAddressList:get(index)
-            if streetAddress:isValid() == false then
-                self.streetAddressList:remove(streetAddress)
-            end
-        end
-        if self.streetAddressList:size() < 1 then
-            return false
-        end
-        return true
-end
-
-
-function ValidationView:validationInfo()
-        return "No Shipping Addresses to display.<br />"
-end
-
-
-function ValidationView:toValidationInfoDoc()
-        return nil
-end
-
-
-function ValidationView:toValidationInfoNode(document)
-        return nil
-end
-
-
--- throws Exception
-function ValidationView:getTransformInfoInterface()
-        return ShippingAddressesView.getTransformInfoInterface(self)
-end
-
-return ValidationView
 

@@ -1,86 +1,79 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.debug
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.debug
 
-local Debug = require("android.os.Debug")
-local DebugInterface = require("org.allbinary.debug.DebugInterface")
+(require racket/class racket/lazy-require
+  "../../../allbinary_java.rkt"
+  "../../../java/lang/System.rkt"
+  "../../../java/lang/Long.rkt"
+  "./DebugInterface.rkt")
+(lazy-require ["../../../android/os/Debug.rkt" (Debug.jm_startMethodTracing_2 Debug.jm_stopMethodTracing_0)])
+(provide (all-defined-out))
+(provide (all-from-out "./DebugInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define AndroidDebug%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.debug.AndroidDebug")
+    (field [f_startTime 0])
+    (field [f_running #f])
+    (field [f_bufferSize 0])
+    (define/public (jm_start_0)
+    (let ()
+      (let/ec jreturn
+        (JR.send this jm_setStartTime_1 (JR.currentTimeMillis))
+        (Debug.jm_startMethodTracing_2 "trace" (JR.get-field f_bufferSize this))
+        (JR.send this jm_setRunning_1 #t))))
+    (define/public (jm_stop_0)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_startTime this (Long.jstatic_MAX_VALUE))
+        (Debug.jm_stopMethodTracing_0)
+        (JR.send this jm_setRunning_1 #f))))
+    (define/public (jm_getMaxTime_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn 120000))))
+    (define/public (jm_setStartTime_1 _startTime)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_startTime this _startTime))))
+    (define/public (jm_getStartTime_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_startTime this)))))
+    (define/public (jm_setRunning_1 _running)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_running this _running))))
+    (define/public (jm_isRunning_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_running this)))))))
+(define (AndroidDebug.jclassValue) AndroidDebug%)
+(JR.registerType "AndroidDebug" AndroidDebug%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local AndroidDebug = {}
-AndroidDebug.__index = AndroidDebug
-AndroidDebug.className = "AndroidDebug"
-
-function AndroidDebug:_init_fields()
-    self.startTime = Long.MAX_VALUE
-    self.running = false
-    self.bufferSize = 32 * 1024 * 1024
-end
-
-function AndroidDebug.new()
-    local self = setmetatable({}, AndroidDebug)
-    self:_init_fields()
-    return self
-end
-
-
-function AndroidDebug:start()
-        self:setStartTime(math.floor(os.time() * 1000))
-        Debug.startMethodTracing("trace", self.bufferSize)
-        self:setRunning(true)
-end
-
-
-function AndroidDebug:stop()
-        self.startTime = Long.MAX_VALUE
-        Debug.stopMethodTracing()
-        self:setRunning(false)
-end
-
-
-function AndroidDebug:getMaxTime()
-        return 120000
-end
-
-
-function AndroidDebug:setStartTime(startTime)
-        self.startTime = startTime
-end
-
-
-function AndroidDebug:getStartTime()
-        return self.startTime
-end
-
-
-function AndroidDebug:setRunning(running)
-        self.running = running
-end
+(define (AndroidDebug.jinit_0 this)
+    (set-field! f_startTime this (Long.jstatic_MAX_VALUE))
+    (set-field! f_running this #f)
+    (set-field! f_bufferSize this (JR.i32 (* (JR.i32 (* 32 1024)) 1024)))
+  (void))
+(define (AndroidDebug.jnew_0)
+  (define this (new AndroidDebug% [jclass "AndroidDebug"]))
+  (AndroidDebug.jinit_0 this)
+  this)
 
 
-function AndroidDebug:isRunning()
-        return self.running
-end
-
-return AndroidDebug
 

@@ -1,51 +1,42 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.business.user.modules.admin.configuration
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.business.user.modules.admin.configuration
 
-local ContextConfigurationInterface = require("org.allbinary.business.context.configuration.ContextConfigurationInterface")
+(require racket/class racket/lazy-require
+  "../../../../../../../allbinary_java.rkt")
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define AdminConfigurationInterface%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.business.user.modules.admin.configuration.AdminConfigurationInterface")
+    (define/public (jm_write_0)
+      (raise (JR.newException "AbstractMethodError" "write")))
+    (define/public (jm_getContextConfigurationInterface_0)
+      (raise (JR.newException "AbstractMethodError" "getContextConfigurationInterface")))
+    (define/public (jm_setContextConfigurationInterface_1 _contextConfigurationInterface)
+      (raise (JR.newException "AbstractMethodError" "setContextConfigurationInterface")))))
+(define (AdminConfigurationInterface.jclassValue) AdminConfigurationInterface%)
+(JR.registerType "AdminConfigurationInterface" AdminConfigurationInterface%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
--- Java interface
-local AdminConfigurationInterface = {}
-AdminConfigurationInterface.__index = AdminConfigurationInterface
-AdminConfigurationInterface.className = "AdminConfigurationInterface"
-
-
--- throws Exception
-function AdminConfigurationInterface:write()
-    error("abstract method write")
-end
-
-
-function AdminConfigurationInterface:getContextConfigurationInterface()
-    error("abstract method getContextConfigurationInterface")
-end
+(define (AdminConfigurationInterface.jinit_0 this)
+  (void))
+(define (AdminConfigurationInterface.jnew_0)
+  (define this (new AdminConfigurationInterface% [jclass "AdminConfigurationInterface"]))
+  (AdminConfigurationInterface.jinit_0 this)
+  this)
 
 
-function AdminConfigurationInterface:setContextConfigurationInterface(contextConfigurationInterface)
-    error("abstract method setContextConfigurationInterface")
-end
-
-return AdminConfigurationInterface
 

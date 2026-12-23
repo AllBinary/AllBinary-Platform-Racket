@@ -1,51 +1,44 @@
--- Generated Code Do Not Modify
--- package org.allbinary.business.context.configuration
+#lang racket/base
+;; Generated Code Do Not Modify
+;; package org.allbinary.business.context.configuration
 
-local AbFile = require("org.allbinary.logic.io.file.AbFile")
-local AbPath = require("org.allbinary.logic.io.path.AbPath")
+(require racket/class racket/lazy-require
+  "../../../../../allbinary_java.rkt")
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define ContextConfigurationPathUtil%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.business.context.configuration.ContextConfigurationPathUtil")))
+(define (ContextConfigurationPathUtil.jclassValue) ContextConfigurationPathUtil%)
+(JR.registerType "ContextConfigurationPathUtil" ContextConfigurationPathUtil%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define (ContextConfigurationPathUtil.jinit_0 this)
+  (void))
+(define (ContextConfigurationPathUtil.jnew_0)
+  (define this (new ContextConfigurationPathUtil% [jclass "ContextConfigurationPathUtil"]))
+  (ContextConfigurationPathUtil.jinit_0 this)
+  this)
 
-local ContextConfigurationPathUtil = {}
-ContextConfigurationPathUtil.__index = ContextConfigurationPathUtil
-ContextConfigurationPathUtil.className = "ContextConfigurationPathUtil"
+(define (ContextConfigurationPathUtil.jm_getAbFile_1 _contextName)
+    (let ()
+      (let/ec jreturn
+        (jreturn JR.null))))
 
-function ContextConfigurationPathUtil.new()
-    local self = setmetatable({}, ContextConfigurationPathUtil)
-    return self
-end
+(define (ContextConfigurationPathUtil.jm_getAbPath_1 _contextName)
+    (let ()
+      (let/ec jreturn
+        (jreturn JR.null))))
 
+(define (ContextConfigurationPathUtil.jm_getPath_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn JR.null))))
 
--- throws Exception
-function ContextConfigurationPathUtil.getAbFile(contextName)
-        return nil
-end
-
-
--- throws Exception
-function ContextConfigurationPathUtil.getAbPath(contextName)
-        return nil
-end
-
-
--- throws Exception
-function ContextConfigurationPathUtil.getPath()
-        return nil
-end
+(define (ContextConfigurationPathUtil.jm_getFileName_1 _contextName)
+    (let ()
+      (let/ec jreturn
+        (jreturn JR.null))))
 
 
-function ContextConfigurationPathUtil.getFileName(contextName)
-        return nil
-end
-
-return ContextConfigurationPathUtil
 

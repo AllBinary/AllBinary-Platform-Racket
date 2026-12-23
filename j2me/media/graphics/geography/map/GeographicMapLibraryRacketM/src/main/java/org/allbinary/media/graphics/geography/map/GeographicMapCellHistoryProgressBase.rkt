@@ -21,6 +21,7 @@
 (define GeographicMapCellHistoryProgressBase%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.graphics.geography.map.GeographicMapCellHistoryProgressBase")
     (define/public (jm_init_0)
     (let ()
       (let/ec jreturn
@@ -30,6 +31,7 @@
       (let/ec jreturn
         (raise (JR.newException "RuntimeException")))))))
 (define (GeographicMapCellHistoryProgressBase.jclassValue) GeographicMapCellHistoryProgressBase%)
+(JR.registerType "GeographicMapCellHistoryProgressBase" GeographicMapCellHistoryProgressBase%)
 
 (define GeographicMapCellHistoryProgressBase.jcell_instance 'jnone)
 (define (GeographicMapCellHistoryProgressBase.jstatic_instance)

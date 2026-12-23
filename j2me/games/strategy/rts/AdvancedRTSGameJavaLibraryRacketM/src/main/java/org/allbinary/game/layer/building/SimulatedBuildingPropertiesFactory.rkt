@@ -28,6 +28,7 @@
 (define SimulatedBuildingPropertiesFactory%
   (class BuildingPropertiesFactory%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.layer.building.SimulatedBuildingPropertiesFactory")
     (define/override (jm_getEfficiencyPerLevel_1 _buildingLayer)
     (let ()
       (let/ec jreturn
@@ -36,7 +37,7 @@
     (let ([_damageFloaters JR.null])
       (let/ec jreturn
         (set! _damageFloaters (DamageFloaters.jm_getInstance_0))
-        (set-field! f_damageFloatersPaintableInterface this _damageFloaters)
+        (JR.set-field! f_damageFloatersPaintableInterface this _damageFloaters)
         (jreturn _damageFloaters))))
     (define/override (jm_getHealthBar_1 _buildingLayer)
     (let ()
@@ -45,12 +46,13 @@
     (define/override (jm_getHashtable_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_NULL_TABLE (StdUtil.jm_getInstance_0))))))
+        (jreturn (JR.get-field f_NULL_TABLE (StdUtil.jm_getInstance_0))))))
     (define/override (jm_getTrackingEvent_1 _buildingLayer)
     (let ()
       (let/ec jreturn
         (jreturn (TrackingEvent.jnew_1 (TrackingEventHandler.jm_getInstance_0))))))))
 (define (SimulatedBuildingPropertiesFactory.jclassValue) SimulatedBuildingPropertiesFactory%)
+(JR.registerType "SimulatedBuildingPropertiesFactory" SimulatedBuildingPropertiesFactory%)
 
 (JR.registerClass! SimulatedBuildingPropertiesFactory% BuildingPropertiesFactory% #f)
 

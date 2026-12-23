@@ -101,7 +101,7 @@
     (let ([_choiceGroup JR.null][_value JR.null])
       (let/ec jreturn
         (set! _choiceGroup (JR.send this jm_get_1 0))
-        (set! _value (JR.valueCall (JR.send _choiceGroup jm_getString_1 (JR.send _choiceGroup jm_getSelectedIndex_0)) 'jm_intValue_0))
+        (set! _value (JR.valueCall (Integer.jm_valueOf_1 (JR.send _choiceGroup jm_getString_1 (JR.send _choiceGroup jm_getSelectedIndex_0))) 'jm_intValue_0))
         (jreturn _value))))))
 (define (GameDifficultyOptions.jclassValue) GameDifficultyOptions%)
 (JR.registerType "GameDifficultyOptions" GameDifficultyOptions%)

@@ -1,78 +1,78 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2022 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.image.opengles
+#lang racket/base
+;; 
+;; AllBinary Open License Version 1 
+;; Copyright (c) 2022 AllBinary 
+;;  
+;; By agreeing to this license you and any business entity you represent are 
+;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;  
+;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;  
+;; Created By: Travis Berthelot 
+;;   
+;; Generated Code Do Not Modify
+;; package org.allbinary.image.opengles
 
--- local Image = require("javax.microedition.lcdui.Image")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
+(require racket/class racket/lazy-require
+  "../../../../allbinary_java.rkt")
+(lazy-require ["../../../../org/allbinary/util/BasicArrayListD.rkt" (BasicArrayListD.jnew_0)])
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define OpenGLESImageExclusionUtil%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.image.opengles.OpenGLESImageExclusionUtil")
+    (field [f_EXCLUSION JR.null])
+    (field [f_list JR.null])
+    (define/public (jm_isCustomScaling_1 _image)
+    (let ([_imageName JR.null][_isNormalScaling JR.null][_size JR.null][_name JR.null][_index JR.null])
+      (let/ec jreturn
+        (set! _imageName (JR.send _image jm_getName_0))
+        (set! _isNormalScaling (or (= (JR.send (JR.get-field f_list this) jm_size_0) 0) (JR.startsWith _imageName (JR.get-field f_EXCLUSION this))))
+        (if _isNormalScaling
+            (begin
+            (jreturn #f))
+            (begin
+            (set! _size (JR.send (JR.get-field f_list this) jm_size_0))
+            (set! _name JR.null)
+            (begin
+                (set! _index 0)
+                (let/ec jbreak (let jloop () (when (< _index _size)
+                    (let/ec jcontinue
+                (set! _name (JR.send (JR.get-field f_list this) jm_get_1 _index))
+                (when (JR.startsWith _imageName _name)
+                    (begin
+                    (set! _isNormalScaling #t))))
+                    (set! _index (JR.i32 (+ _index 1))) (jloop)))))))
+        (if _isNormalScaling
+            (begin
+            (jreturn #f))
+            (begin
+            (jreturn #t))))))))
+(define (OpenGLESImageExclusionUtil.jclassValue) OpenGLESImageExclusionUtil%)
+(JR.registerType "OpenGLESImageExclusionUtil" OpenGLESImageExclusionUtil%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define OpenGLESImageExclusionUtil.jcell_instance 'jnone)
+(define (OpenGLESImageExclusionUtil.jstatic_instance)
+  (when (eq? OpenGLESImageExclusionUtil.jcell_instance 'jnone) (set! OpenGLESImageExclusionUtil.jcell_instance (OpenGLESImageExclusionUtil.jnew_0)))
+  OpenGLESImageExclusionUtil.jcell_instance)
+(define (OpenGLESImageExclusionUtil.jsetstatic_instance value) (set! OpenGLESImageExclusionUtil.jcell_instance value))
 
-local OpenGLESImageExclusionUtil = {}
-OpenGLESImageExclusionUtil.__index = OpenGLESImageExclusionUtil
-OpenGLESImageExclusionUtil.className = "OpenGLESImageExclusionUtil"
+(define (OpenGLESImageExclusionUtil.jinit_0 this)
+    (set-field! f_EXCLUSION this "font")
+    (set-field! f_list this (BasicArrayListD.jnew_0))
+    (let ()
+      (let/ec jreturn (void))))
+(define (OpenGLESImageExclusionUtil.jnew_0)
+  (define this (new OpenGLESImageExclusionUtil% [jclass "OpenGLESImageExclusionUtil"]))
+  (OpenGLESImageExclusionUtil.jinit_0 this)
+  this)
 
-function OpenGLESImageExclusionUtil:_init_fields()
-    self.EXCLUSION = "font"
-    self.list = BasicArrayListD.new()
-end
-
-
-function OpenGLESImageExclusionUtil.getInstance()
-        return OpenGLESImageExclusionUtil.instance
-end
-
-
-function OpenGLESImageExclusionUtil.new()
-    local self = setmetatable({}, OpenGLESImageExclusionUtil)
-    self:_init_fields()
-    return self
-end
+(define (OpenGLESImageExclusionUtil.jm_getInstance_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (OpenGLESImageExclusionUtil.jstatic_instance)))))
 
 
-function OpenGLESImageExclusionUtil:isCustomScaling(image)
-        local imageName = image:getName()
-        local isNormalScaling = self.list:size() == 0 or (string.sub(imageName, 1, #self.EXCLUSION) == self.EXCLUSION)
-        if isNormalScaling then
-            return false
-        else
-            local size = self.list:size()
-            local name = nil
-            for index = 0, size - 1 do
-                name = self.list:get(index)
-                if (string.sub(imageName, 1, #name) == name) then
-                    isNormalScaling = true
-                end
-            end
-        end
-        if isNormalScaling then
-            return false
-        else
-            return true
-        end
-end
-
-OpenGLESImageExclusionUtil.instance = OpenGLESImageExclusionUtil.new()
-
-return OpenGLESImageExclusionUtil
 

@@ -22,11 +22,13 @@
 (define PlatformBitmapBaseFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.platform.graphics.PlatformBitmapBaseFactory")
     (define/public (jm_createBitmap_1 _image)
     (let ()
       (let/ec jreturn
         (jreturn (PlatformBitmapBase.jstatic_NULL_PLATFORM_BITMAP_BASE)))))))
 (define (PlatformBitmapBaseFactory.jclassValue) PlatformBitmapBaseFactory%)
+(JR.registerType "PlatformBitmapBaseFactory" PlatformBitmapBaseFactory%)
 
 (define PlatformBitmapBaseFactory.jcell_NULL_PLATFORM_BITMAP_BASE_FACTORY 'jnone)
 (define (PlatformBitmapBaseFactory.jstatic_NULL_PLATFORM_BITMAP_BASE_FACTORY)

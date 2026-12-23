@@ -1,126 +1,138 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.business.user.commerce.shipping
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.business.user.commerce.shipping
 
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
-local DynamicObjectData = require("org.allbinary.business.DynamicObjectData")
-local StoreFrontInterface = require("org.allbinary.business.context.modules.storefront.StoreFrontInterface")
-local BasicWeightShippingModuleView = require("org.allbinary.business.user.commerce.shipping.modules.BasicWeightShippingModuleView")
-local NoShippingModuleView = require("org.allbinary.business.user.commerce.shipping.modules.NoShippingModuleView")
-local ShippingInterface = require("org.allbinary.business.user.commerce.shipping.modules.ShippingInterface")
-local DomNodeHelper = require("org.allbinary.data.tree.dom.DomNodeHelper")
-local DomSearchHelper = require("org.allbinary.data.tree.dom.DomSearchHelper")
-local DomDocumentHelper = require("org.allbinary.data.tree.dom.document.DomDocumentHelper")
-local FREEBLISKET_PATH_GLOBALS = require("org.allbinary.globals.FREEBLISKET_PATH_GLOBALS")
-local URLGLOBALS = require("org.allbinary.globals.URLGLOBALS")
-local StdUtil = require("org.allbinary.logic.StdUtil")
-local CryptFileReader = require("org.allbinary.logic.control.crypt.file.CryptFileReader")
-local AbPath = require("org.allbinary.logic.io.path.AbPath")
-local AbPathData = require("org.allbinary.logic.io.path.AbPathData")
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local AbeFactory = require("org.allbinary.logic.system.loader.AbeFactory")
-local AbeClientInformationInterface = require("org.allbinary.logic.system.security.licensing.AbeClientInformationInterface")
-local TransformInfoObjectConfigData = require("org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigData")
-local Document = require("org.w3c.dom.Document")
-local Node = require("org.w3c.dom.Node")
-local NodeList = require("org.w3c.dom.NodeList")
+(require racket/class racket/lazy-require
+  "../../../../../../allbinary_java.rkt")
+(lazy-require ["../../../../../../org/allbinary/util/BasicArrayListD.rkt" (BasicArrayListD.jnew_0)])
+(lazy-require ["../../../../../../org/allbinary/business/DynamicObjectData.rkt" (DynamicObjectData.jstatic_NAME)])
+(lazy-require ["../../../../../../org/allbinary/business/user/commerce/shipping/modules/BasicWeightShippingModuleView.rkt" (BasicWeightShippingModuleView.jnew_0)])
+(lazy-require ["../../../../../../org/allbinary/business/user/commerce/shipping/modules/NoShippingModuleView.rkt" (NoShippingModuleView.jnew_0)])
+(lazy-require ["../../../../../../org/allbinary/data/tree/dom/DomNodeHelper.rkt" (DomNodeHelper.jm_getTextNodeValue_1)])
+(lazy-require ["../../../../../../org/allbinary/data/tree/dom/DomSearchHelper.rkt" (DomSearchHelper.jm_getNode_2)])
+(lazy-require ["../../../../../../org/allbinary/data/tree/dom/document/DomDocumentHelper.rkt" (DomDocumentHelper.jm_create_1)])
+(lazy-require ["../../../../../../org/allbinary/globals/FREEBLISKET_PATH_GLOBALS.rkt" (FREEBLISKET_PATH_GLOBALS.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/globals/URLGLOBALS.rkt" (URLGLOBALS.jm_getMainPath_0)])
+(lazy-require ["../../../../../../org/allbinary/logic/control/crypt/file/CryptFileReader.rkt" (CryptFileReader.jnew_2)])
+(lazy-require ["../../../../../../org/allbinary/logic/io/path/AbPath.rkt" (AbPath.jnew_2)])
+(lazy-require ["../../../../../../org/allbinary/logic/io/path/AbPathData.rkt" (AbPathData.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/logic/string/StringMaker.rkt" (StringMaker.jnew_0)])
+(lazy-require ["../../../../../../org/allbinary/logic/system/loader/AbeFactory.rkt" (AbeFactory.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/logic/visual/transform/info/objectConfig/TransformInfoObjectConfigData.rkt" (TransformInfoObjectConfigData.jm_getInstance_0)])
+(lazy-require ["./ShippingMethodsData.rkt" (ShippingMethodsData.jstatic_NAME)])
+(lazy-require ["./ShippingMethodData.rkt" (ShippingMethodData.jstatic_NAME ShippingMethodData.jstatic_DEFAULT)])
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define ShippingMethodsFactory%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.business.user.commerce.shipping.ShippingMethodsFactory")
+    (field [f_defaultShippingMethodInterface JR.null])
+    (field [f_document JR.null])
+    (field [f_shippingVector JR.null])
+    (define/public (jm_getInstance_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_shippingVector this)))))
+    (define/public (jm_getDefaultInstance_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_defaultShippingMethodInterface this)))))))
+(define (ShippingMethodsFactory.jclassValue) ShippingMethodsFactory%)
+(JR.registerType "ShippingMethodsFactory" ShippingMethodsFactory%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define ShippingMethodsFactory.jclinit_done #f)
+(define (ShippingMethodsFactory.jclinit)
+  (unless ShippingMethodsFactory.jclinit_done
+    (set! ShippingMethodsFactory.jclinit_done #t)
+    (ShippingMethodsFactory.jinitializer)))
 
-local ShippingMethodsFactory = {}
-ShippingMethodsFactory.__index = ShippingMethodsFactory
-ShippingMethodsFactory.className = "ShippingMethodsFactory"
+(JR.registerClass! ShippingMethodsFactory% #f ShippingMethodsFactory.jclinit)
 
-function ShippingMethodsFactory:_init_fields()
-    self.defaultShippingMethodInterface = nil
-    self.document = nil
-    self.shippingVector = nil
-end
+(define ShippingMethodsFactory.jcell_SHIPPINGMETHODSFILEPATHSTRING 'jnone)
+(define (ShippingMethodsFactory.jstatic_SHIPPINGMETHODSFILEPATHSTRING)
+  (ShippingMethodsFactory.jclinit)
+  (when (eq? ShippingMethodsFactory.jcell_SHIPPINGMETHODSFILEPATHSTRING 'jnone) (set! ShippingMethodsFactory.jcell_SHIPPINGMETHODSFILEPATHSTRING JR.null))
+  ShippingMethodsFactory.jcell_SHIPPINGMETHODSFILEPATHSTRING)
+(define (ShippingMethodsFactory.jsetstatic_SHIPPINGMETHODSFILEPATHSTRING value)
+  (ShippingMethodsFactory.jclinit) (set! ShippingMethodsFactory.jcell_SHIPPINGMETHODSFILEPATHSTRING value))
+
+(define ShippingMethodsFactory.jcell_SHIPPINGMETHODSFILENAME 'jnone)
+(define (ShippingMethodsFactory.jstatic_SHIPPINGMETHODSFILENAME)
+  (when (eq? ShippingMethodsFactory.jcell_SHIPPINGMETHODSFILENAME 'jnone) (set! ShippingMethodsFactory.jcell_SHIPPINGMETHODSFILENAME "shippingMethods.xml"))
+  ShippingMethodsFactory.jcell_SHIPPINGMETHODSFILENAME)
+(define (ShippingMethodsFactory.jsetstatic_SHIPPINGMETHODSFILENAME value)
+  (ShippingMethodsFactory.jclinit) (set! ShippingMethodsFactory.jcell_SHIPPINGMETHODSFILENAME value))
+
+(define (ShippingMethodsFactory.jinit_2 this _abeClientInformation _storeFrontInterface)
+    
+    
+    
+    (let ([_stringBuffer JR.null][_sep JR.null][_abPath JR.null][_data JR.null][_nodeList JR.null][_node JR.null][_shippingMethodNodeChildren JR.null][_shippingMethodNameNode JR.null][_classNameNode JR.null][_shippingMethodClassName JR.null][_shippingMethodInterface JR.null][_defaultShippingMethodNameNode JR.null][_defaultShippingMethodNameNodeValue JR.null][_index JR.null])
+      (let/ec jreturn
+        (set! _stringBuffer (StringMaker.jnew_0))
+        (set! _sep (JR.get-field f_SEPARATOR (AbPathData.jm_getInstance_0)))
+        (JR.send _stringBuffer jm_append_1 (URLGLOBALS.jm_getMainPath_0))
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_XSLPATH (FREEBLISKET_PATH_GLOBALS.jm_getInstance_0)))
+        (JR.send _stringBuffer jm_append_1 (JR.send _storeFrontInterface jm_getName_0))
+        (JR.send _stringBuffer jm_append_1 _sep)
+        (JR.send _stringBuffer jm_append_1 (ShippingMethodsFactory.jstatic_SHIPPINGMETHODSFILEPATHSTRING))
+        (set! _abPath (AbPath.jnew_2 (JR.send _stringBuffer jm_toString_0) (ShippingMethodsFactory.jstatic_SHIPPINGMETHODSFILENAME)))
+        (set! _data (JR.send (CryptFileReader.jnew_2 (JR.get-field f_UNCRYPTED_EXTENSION (TransformInfoObjectConfigData.jm_getInstance_0)) (JR.get-field f_ENCRYPTED_EXTENSION (TransformInfoObjectConfigData.jm_getInstance_0))) jm_get_1 _abPath))
+        (JR.set-field! f_document this (DomDocumentHelper.jm_create_1 _data))
+        (JR.set-field! f_shippingVector this (BasicArrayListD.jnew_0))
+        (set! _nodeList (JR.send (JR.get-field f_document this) jm_getElementsByTagName_1 (ShippingMethodsData.jstatic_NAME)))
+        (begin
+            (set! _index 0)
+            (let/ec jbreak (let jloop () (when (< _index (JR.send _nodeList jm_getLength_0))
+                (let/ec jcontinue
+            (set! _node (JR.send _nodeList jm_item_1 _index))
+            (set! _shippingMethodNodeChildren (JR.send _node jm_getChildNodes_0))
+            (set! _shippingMethodNameNode (DomSearchHelper.jm_getNode_2 (ShippingMethodData.jstatic_NAME) _shippingMethodNodeChildren))
+            (set! _classNameNode (DomSearchHelper.jm_getNode_2 (DynamicObjectData.jstatic_NAME) (JR.send _shippingMethodNameNode jm_getChildNodes_0)))
+            (set! _shippingMethodClassName (DomNodeHelper.jm_getTextNodeValue_1 _classNameNode))
+            (set! _shippingMethodInterface (JR.send (AbeFactory.jm_getInstance_0) jm_getInstance_2 _abeClientInformation _shippingMethodClassName))
+            (JR.send (JR.get-field f_shippingVector this) jm_add_1 _shippingMethodInterface)
+            (set! _defaultShippingMethodNameNode (DomSearchHelper.jm_getNode_2 (ShippingMethodData.jstatic_DEFAULT) (JR.send _shippingMethodNameNode jm_getChildNodes_0)))
+            (set! _defaultShippingMethodNameNodeValue (DomNodeHelper.jm_getTextNodeValue_1 _defaultShippingMethodNameNode))
+            (when (and (not (JR.null? _defaultShippingMethodNameNodeValue)) (eq? (JR.compareTo _defaultShippingMethodNameNodeValue (ShippingMethodData.jstatic_DEFAULT)) 0))
+                (begin
+                (JR.set-field! f_defaultShippingMethodInterface this _shippingMethodInterface))))
+                (set! _index (JR.i32 (+ _index 1))) (jloop)))))
+        (when (< (JR.send (JR.get-field f_shippingVector this) jm_size_0) 1)
+            (begin
+            (JR.set-field! f_defaultShippingMethodInterface this (BasicWeightShippingModuleView.jnew_0))
+            (JR.send (JR.get-field f_shippingVector this) jm_add_1 (JR.get-field f_defaultShippingMethodInterface this))
+            (JR.send (JR.get-field f_shippingVector this) jm_add_1 (NoShippingModuleView.jnew_0)))))))
+(define (ShippingMethodsFactory.jnew_2 _abeClientInformation _storeFrontInterface)
+  (ShippingMethodsFactory.jclinit)
+  (define this (new ShippingMethodsFactory% [jclass "ShippingMethodsFactory"]))
+  (ShippingMethodsFactory.jinit_2 this _abeClientInformation _storeFrontInterface)
+  this)
+
+(define (ShippingMethodsFactory.jinitializer)
+    (let ([_stringBuffer JR.null][_sep JR.null])
+      (let/ec jreturn
+        (set! _stringBuffer (StringMaker.jnew_0))
+        (set! _sep (JR.get-field f_SEPARATOR (AbPathData.jm_getInstance_0)))
+        (JR.send _stringBuffer jm_append_1 _sep)
+        (JR.send _stringBuffer jm_append_1 "generic")
+        (JR.send _stringBuffer jm_append_1 _sep)
+        (JR.send _stringBuffer jm_append_1 "shipping")
+        (JR.send _stringBuffer jm_append_1 _sep)
+        (set! ShippingMethodsFactory.jcell_SHIPPINGMETHODSFILEPATHSTRING (JR.send _stringBuffer jm_toString_0)))))
 
 
-function ShippingMethodsFactory.new(abeClientInformation, storeFrontInterface)
-    local self = setmetatable({}, ShippingMethodsFactory)
-    self:_init_fields()
-        local stringBuffer = StringMaker.new()
-        local sep = AbPathData.getInstance().SEPARATOR
-        stringBuffer:append(self.URLGLOBALS:getMainPath())
-        stringBuffer:append(self.FREEBLISKET_PATH_GLOBALS:getInstance().XSLPATH)
-        stringBuffer:append(storeFrontInterface:getName())
-        stringBuffer:append(sep)
-        stringBuffer:append(ShippingMethodsFactory.SHIPPINGMETHODSFILEPATHSTRING)
-        local abPath = AbPath.new(tostring(stringBuffer), self.SHIPPINGMETHODSFILENAME)
-        local data = CryptFileReader.new(TransformInfoObjectConfigData.getInstance().UNCRYPTED_EXTENSION, TransformInfoObjectConfigData.getInstance().ENCRYPTED_EXTENSION):get(abPath)
-        self.document = DomDocumentHelper.create(data)
-        self.shippingVector = BasicArrayListD.new()
-        local nodeList = self.document:getElementsByTagName(ShippingMethodsData.NAME)
-        for index = 0, nodeList:getLength() - 1 do
-            local node = nodeList:item(index)
-            local shippingMethodNodeChildren = node:getChildNodes()
-            local shippingMethodNameNode = DomSearchHelper.getNode(ShippingMethodData.NAME, shippingMethodNodeChildren)
-            local classNameNode = DomSearchHelper.getNode(DynamicObjectData.NAME, shippingMethodNameNode:getChildNodes())
-            local shippingMethodClassName = DomNodeHelper.getTextNodeValue(classNameNode)
-            local shippingMethodInterface = AbeFactory.getInstance():getInstance(abeClientInformation, shippingMethodClassName)
-            self.shippingVector:add(shippingMethodInterface)
-            local defaultShippingMethodNameNode = DomSearchHelper.getNode(ShippingMethodData.DEFAULT, shippingMethodNameNode:getChildNodes())
-            local defaultShippingMethodNameNodeValue = DomNodeHelper.getTextNodeValue(defaultShippingMethodNameNode)
-            if defaultShippingMethodNameNodeValue ~= nil and ((defaultShippingMethodNameNodeValue < ShippingMethodData.DEFAULT and -1) or (defaultShippingMethodNameNodeValue > ShippingMethodData.DEFAULT and 1) or 0) == 0 then
-                self.defaultShippingMethodInterface = shippingMethodInterface
-            end
-        end
-        if self.shippingVector:size() < 1 then
-            self.defaultShippingMethodInterface = BasicWeightShippingModuleView.new()
-            self.shippingVector:add(self.defaultShippingMethodInterface)
-            self.shippingVector:add(NoShippingModuleView.new())
-        end
-    return self
-end
-
-
--- throws Exception
-function ShippingMethodsFactory:getInstance()
-        return self.shippingVector
-end
-
-
-function ShippingMethodsFactory:getDefaultInstance()
-        return self.defaultShippingMethodInterface
-end
-
-ShippingMethodsFactory.SHIPPINGMETHODSFILEPATHSTRING = nil
-
-
-do -- Java static initializer
-        local stringBuffer = StringMaker.new()
-        local sep = AbPathData.getInstance().SEPARATOR
-        stringBuffer:append(sep)
-        stringBuffer:append("generic")
-        stringBuffer:append(sep)
-        stringBuffer:append("shipping")
-        stringBuffer:append(sep)
-        ShippingMethodsFactory.SHIPPINGMETHODSFILEPATHSTRING = tostring(stringBuffer)
-end
-ShippingMethodsFactory.SHIPPINGMETHODSFILENAME = "shippingMethods.xml"
-
-return ShippingMethodsFactory
 

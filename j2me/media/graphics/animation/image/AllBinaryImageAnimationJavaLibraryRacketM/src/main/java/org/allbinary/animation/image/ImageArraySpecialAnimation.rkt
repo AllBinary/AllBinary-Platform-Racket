@@ -55,7 +55,7 @@
                 (JR.send this jm_previousFrame_0)
                 (when (= (JR.send this jm_getFrame_0) 0)
                     (begin
-                    (JR.set-field! f_loopCount this (JR.i32 (+ (JR.get-field f_loopCount this) 1))))))))))))
+                    (JR.update! (JR.get-field f_loopCount this) jold (JR.i32 (+ jold 1))))))))))))
     (define/public (jm_isComplete_0)
     (let ()
       (let/ec jreturn

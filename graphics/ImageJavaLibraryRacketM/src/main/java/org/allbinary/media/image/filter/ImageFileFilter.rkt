@@ -1,63 +1,57 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.media.image.filter
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.media.image.filter
 
--- local File = require("java.io.File")
--- local FileFilter = require("javax.swing.filechooser.FileFilter")
+(require racket/class racket/lazy-require
+  "../../../../../allbinary_java.rkt"
+  "../../../../../java/io/File.rkt")
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+;TWB - replace with file visitor version
+(define ImageFileFilter%
+  (class FileFilter%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.image.filter.ImageFileFilter")
+    (define/override (jm_accept_1 _f)
+    (let ([_s JR.null][_i JR.null][_ext JR.null])
+      (let/ec jreturn
+        (when (JR.send _f jm_isDirectory_0)
+            (begin
+            (jreturn #t)))
+        (set! _s (JR.send _f jm_getName_0))
+        (set! _i (JR.lastIndexOf _s (char->integer #\.)))
+        (when (and (> _i 0) (< _i (JR.i32 (- (string-length _s) 1))))
+            (begin
+            (set! _ext (JR.toLowerCase (JR.substring _s (JR.i32 (+ _i 1)))))
+            (when (or (equal? _ext "jpg") (equal? _ext "jpeg"))
+                (begin
+                (jreturn #t)))))
+        (jreturn #f))))
+    (define/public (jm_getDescription_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn "Accepts .jpg and .jpeg files"))))))
+(define (ImageFileFilter.jclassValue) ImageFileFilter%)
+(JR.registerType "ImageFileFilter" ImageFileFilter%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
---TWB - replace with file visitor version
-local ImageFileFilter = {}
-ImageFileFilter.__index = ImageFileFilter
-ImageFileFilter.className = "ImageFileFilter"
-setmetatable(ImageFileFilter, {__index = FileFilter})
-
-function ImageFileFilter.new()
-    local self = setmetatable(FileFilter.new(), ImageFileFilter)
-    return self
-end
-
-
-function ImageFileFilter:accept(f)
-        if f:isDirectory() then
-            return true
-        end
-        local s = f:getName()
-        local i = s:lastIndexOf(".")
-        if i > 0 and i < #s - 1 then
-            local ext = string.lower(string.sub(s, (i + 1) + 1))
-            if (ext == "jpg") or (ext == "jpeg") then
-                return true
-            end
-        end
-        return false
-end
+(define (ImageFileFilter.jinit_0 this)
+  (void))
+(define (ImageFileFilter.jnew_0)
+  (define this (new ImageFileFilter% [jclass "ImageFileFilter"]))
+  (ImageFileFilter.jinit_0 this)
+  this)
 
 
-function ImageFileFilter:getDescription()
-        return "Accepts .jpg and .jpeg files"
-end
-
-return ImageFileFilter
 

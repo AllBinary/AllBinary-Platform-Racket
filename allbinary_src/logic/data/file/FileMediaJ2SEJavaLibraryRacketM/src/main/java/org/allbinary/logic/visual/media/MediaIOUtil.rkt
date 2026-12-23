@@ -1,44 +1,43 @@
--- Generated Code Do Not Modify
--- package org.allbinary.logic.visual.media
+#lang racket/base
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.visual.media
 
--- local ImageIO = require("javax.imageio.ImageIO")
+(require racket/class racket/lazy-require
+  "../../../../../allbinary_java.rkt")
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define MediaIOUtil%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.visual.media.MediaIOUtil")
+    (define/public (jm_getReaderFormatNames_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (ImageIO.jm_getReaderFormatNames_0)))))
+    (define/public (jm_getWriterFormatNames_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (ImageIO.jm_getWriterFormatNames_0)))))))
+(define (MediaIOUtil.jclassValue) MediaIOUtil%)
+(JR.registerType "MediaIOUtil" MediaIOUtil%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define MediaIOUtil.jcell_instance 'jnone)
+(define (MediaIOUtil.jstatic_instance)
+  (when (eq? MediaIOUtil.jcell_instance 'jnone) (set! MediaIOUtil.jcell_instance (MediaIOUtil.jnew_0)))
+  MediaIOUtil.jcell_instance)
+(define (MediaIOUtil.jsetstatic_instance value) (set! MediaIOUtil.jcell_instance value))
 
-local MediaIOUtil = {}
-MediaIOUtil.__index = MediaIOUtil
-MediaIOUtil.className = "MediaIOUtil"
+(define (MediaIOUtil.jinit_0 this)
+  (void))
+(define (MediaIOUtil.jnew_0)
+  (define this (new MediaIOUtil% [jclass "MediaIOUtil"]))
+  (MediaIOUtil.jinit_0 this)
+  this)
 
-function MediaIOUtil.new()
-    local self = setmetatable({}, MediaIOUtil)
-    return self
-end
-
-
-function MediaIOUtil.getInstance()
-        return MediaIOUtil.instance
-end
-
-
-function MediaIOUtil:getReaderFormatNames()
-        return ImageIO.getReaderFormatNames()
-end
+(define (MediaIOUtil.jm_getInstance_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (MediaIOUtil.jstatic_instance)))))
 
 
-function MediaIOUtil:getWriterFormatNames()
-        return ImageIO.getWriterFormatNames()
-end
-
-MediaIOUtil.instance = MediaIOUtil.new()
-
-return MediaIOUtil
 

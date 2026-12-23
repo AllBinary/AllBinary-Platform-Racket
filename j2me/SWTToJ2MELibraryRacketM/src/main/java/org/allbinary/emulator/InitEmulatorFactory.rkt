@@ -21,16 +21,18 @@
 (define InitEmulatorFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.emulator.InitEmulatorFactory")
     (field [f_initEmulator #f])
     (define/public (jm_setInitEmulator_1 _initEmulator)
     (let ()
       (let/ec jreturn
-        (set-field! f_initEmulator this _initEmulator))))
+        (JR.set-field! f_initEmulator this _initEmulator))))
     (define/public (jm_isInitEmulator_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_initEmulator this)))))))
+        (jreturn (JR.get-field f_initEmulator this)))))))
 (define (InitEmulatorFactory.jclassValue) InitEmulatorFactory%)
+(JR.registerType "InitEmulatorFactory" InitEmulatorFactory%)
 
 (define InitEmulatorFactory.jcell_instance 'jnone)
 (define (InitEmulatorFactory.jstatic_instance)

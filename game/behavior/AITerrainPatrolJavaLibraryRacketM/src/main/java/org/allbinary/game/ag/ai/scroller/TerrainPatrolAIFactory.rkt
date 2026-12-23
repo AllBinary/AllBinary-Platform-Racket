@@ -26,12 +26,14 @@
 (define TerrainPatrolAIFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.ag.ai.scroller.TerrainPatrolAIFactory")
     (define/public (jm_getInstance_3 _hashtable _ownerLayerInterface _gameInput)
     (let ()
       (let/ec jreturn
-        (send _hashtable jm_put_2 (BasePatrolAI.jstatic_MAX_DISTANCE) (send (SmallIntegerSingletonFactory.jm_getInstance_0) jm_getAt_1 220))
+        (JR.send _hashtable jm_put_2 (BasePatrolAI.jstatic_MAX_DISTANCE) (JR.send (SmallIntegerSingletonFactory.jm_getInstance_0) jm_getAt_1 220))
         (jreturn (TerrainPatrolAI.jnew_3 _hashtable _ownerLayerInterface _gameInput)))))))
 (define (TerrainPatrolAIFactory.jclassValue) TerrainPatrolAIFactory%)
+(JR.registerType "TerrainPatrolAIFactory" TerrainPatrolAIFactory%)
 
 (define (TerrainPatrolAIFactory.jinit_0 this)
   (void))

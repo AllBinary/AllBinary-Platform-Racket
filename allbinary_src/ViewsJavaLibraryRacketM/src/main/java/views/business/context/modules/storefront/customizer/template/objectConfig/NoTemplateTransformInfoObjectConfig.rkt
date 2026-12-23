@@ -1,108 +1,104 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package views.business.context.modules.storefront.customizer.template.objectConfig
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package views.business.context.modules.storefront.customizer.template.objectConfig
 
--- local HashMap = require("java.util.HashMap")
-local StoreFrontData = require("org.allbinary.business.context.modules.storefront.StoreFrontData")
-local DomDocumentHelper = require("org.allbinary.data.tree.dom.document.DomDocumentHelper")
-local XmlDocumentHelper = require("org.allbinary.data.tree.dom.document.XmlDocumentHelper")
-local StdUtil = require("org.allbinary.logic.StdUtil")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local Replace = require("org.allbinary.logic.string.regex.replace.Replace")
-local TransformInfoData = require("org.allbinary.logic.visual.transform.info.TransformInfoData")
-local TransformInfoInterface = require("org.allbinary.logic.visual.transform.info.TransformInfoInterface")
-local TransformInfoObjectConfig = require("org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfig")
-local TransformInfoObjectConfigData = require("org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigData")
-local TransformTemplateCustomizerUtil = require("org.allbinary.logic.visual.transform.template.util.TransformTemplateCustomizerUtil")
-local Document = require("org.w3c.dom.Document")
+(require racket/class racket/lazy-require
+  "../../../../../../../../allbinary_java.rkt"
+  "../../../../../../../../java/util/HashMap.rkt"
+  "../../../../../../../../org/allbinary/logic/visual/transform/info/objectConfig/TransformInfoObjectConfig.rkt")
+(lazy-require ["../../../../../../../../org/allbinary/business/context/modules/storefront/StoreFrontData.rkt" (StoreFrontData.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../org/allbinary/data/tree/dom/document/DomDocumentHelper.rkt" (DomDocumentHelper.jm_create_1)])
+(lazy-require ["../../../../../../../../org/allbinary/data/tree/dom/document/XmlDocumentHelper.rkt" (XmlDocumentHelper.jm_toString_1)])
+(lazy-require ["../../../../../../../../org/allbinary/logic/StdUtil.rkt" (StdUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../org/allbinary/logic/string/regex/replace/Replace.rkt" (Replace.jnew_1)])
+(lazy-require ["../../../../../../../../org/allbinary/logic/visual/transform/info/TransformInfoData.rkt" (TransformInfoData.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../org/allbinary/logic/visual/transform/info/objectConfig/TransformInfoObjectConfigData.rkt" (TransformInfoObjectConfigData.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../org/allbinary/logic/visual/transform/template/util/TransformTemplateCustomizerUtil.rkt" (TransformTemplateCustomizerUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.rkt" (LogConfigTypeFactory.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.rkt" (LogConfigTypes.jstatic_LOGGING)])
+(provide (all-defined-out))
+(provide (all-from-out "../../../../../../../../org/allbinary/logic/visual/transform/info/objectConfig/TransformInfoObjectConfig.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define NoTemplateTransformInfoObjectConfig%
+  (class TransformInfoObjectConfig%
+    (super-new)
+    (define/override (jm_getClass_0) "views.business.context.modules.storefront.customizer.template.objectConfig.NoTemplateTransformInfoObjectConfig")
+    (define/public (jm_generate_1 _objectConfigDocument)
+    (let ([_docString JR.null][_storeName JR.null][_viewName JR.null][_hashMap JR.null][_VARKEY JR.null][_pageName JR.null][_replace JR.null][_newObjectConfigDocument JR.null])
+      (let/ec jreturn
+        (set! _docString (XmlDocumentHelper.jm_toString_1 _objectConfigDocument))
+        (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_VIEW (LogConfigTypeFactory.jm_getInstance_0)))
+            (begin
+            (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat "Initial ObjectConfig: " _docString) this "generate()")))
+        (set! _storeName (JR.send (JR.send this jm_getTransformInfoInterface_0) jm_getStoreName_0))
+        (set! _viewName (JR.send (JR.send this jm_getTransformInfoInterface_0) jm_getName_0))
+        (set! _hashMap (JR.send (StdUtil.jm_getInstance_0) jm_createHashMap_0))
+        (set! _VARKEY (JR.get-field f_VARKEY (TransformInfoObjectConfigData.jm_getInstance_0)))
+        (JR.send _hashMap jm_put_2 (JR.concat _VARKEY (JR.get-field f_NAME (StoreFrontData.jm_getInstance_0))) _storeName)
+        (JR.send _hashMap jm_put_2 (JR.concat _VARKEY (JR.get-field f_OWNER (TransformInfoData.jm_getInstance_0))) _viewName)
+        (set! _pageName (JR.send (TransformTemplateCustomizerUtil.jm_getInstance_0) jm_getPageNameHack_2 (JR.send (JR.send this jm_getTransformInfoInterface_0) jm_getName_0) (JR.send (JR.send this jm_getTransformInfoInterface_0) jm_getStoreName_0)))
+        (JR.send _hashMap jm_put_2 (JR.concat _VARKEY (JR.get-field f_PARTIAL (TransformInfoData.jm_getInstance_0))) _pageName)
+        (set! _replace (Replace.jnew_1 _hashMap))
+        (set! _newObjectConfigDocument (DomDocumentHelper.jm_create_1 (JR.send _replace jm_all_1 _docString)))
+        (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_VIEW (LogConfigTypeFactory.jm_getInstance_0)))
+            (begin
+            (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat "Final ObjectConfig: " (XmlDocumentHelper.jm_toString_1 _newObjectConfigDocument)) this "generate()")))
+        (jreturn _newObjectConfigDocument))))))
+(define (NoTemplateTransformInfoObjectConfig.jclassValue) NoTemplateTransformInfoObjectConfig%)
+(JR.registerType "NoTemplateTransformInfoObjectConfig" NoTemplateTransformInfoObjectConfig%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! NoTemplateTransformInfoObjectConfig% TransformInfoObjectConfig% #f)
 
-local NoTemplateTransformInfoObjectConfig = {}
-NoTemplateTransformInfoObjectConfig.__index = NoTemplateTransformInfoObjectConfig
-NoTemplateTransformInfoObjectConfig.className = "NoTemplateTransformInfoObjectConfig"
-setmetatable(NoTemplateTransformInfoObjectConfig, {__index = TransformInfoObjectConfig})
+(define (NoTemplateTransformInfoObjectConfig.jinit_1 this _transformInfoInterface)
+  (TransformInfoObjectConfig.jinit_1 this _transformInfoInterface)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (let ()
+      (let/ec jreturn
+        (void))))
+(define (NoTemplateTransformInfoObjectConfig.jnew_1 _transformInfoInterface)
+  (JR.clinitChain TransformInfoObjectConfig%)
+  (define this (new NoTemplateTransformInfoObjectConfig% [jclass "NoTemplateTransformInfoObjectConfig"]))
+  (NoTemplateTransformInfoObjectConfig.jinit_1 this _transformInfoInterface)
+  this)
 
-function NoTemplateTransformInfoObjectConfig:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-end
+(define (NoTemplateTransformInfoObjectConfig.jinit_2 this _transformInfoInterface _document)
+  (TransformInfoObjectConfig.jinit_2 this _transformInfoInterface _document)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (let ()
+      (let/ec jreturn
+        (void)
+        (JR.send this jm_setDocument_1 (JR.send this jm_generate_1 (JR.send this jm_toXmlDoc_0))))))
+(define (NoTemplateTransformInfoObjectConfig.jnew_2 _transformInfoInterface _document)
+  (JR.clinitChain TransformInfoObjectConfig%)
+  (define this (new NoTemplateTransformInfoObjectConfig% [jclass "NoTemplateTransformInfoObjectConfig"]))
+  (NoTemplateTransformInfoObjectConfig.jinit_2 this _transformInfoInterface _document)
+  this)
 
-function NoTemplateTransformInfoObjectConfig.new(...)
-    local count = select("#", ...)
-    if count == 1 then return NoTemplateTransformInfoObjectConfig._new1(...)
-    elseif count == 2 then return NoTemplateTransformInfoObjectConfig._new2(...)
-    elseif count == 3 then return NoTemplateTransformInfoObjectConfig._new3(...)
-    end
-end
-
-
-function NoTemplateTransformInfoObjectConfig._new1(transformInfoInterface)
-    local self = setmetatable(TransformInfoObjectConfig.new(transformInfoInterface), NoTemplateTransformInfoObjectConfig)
-    self:_init_fields()
-        -- super(...) made self above
-    return self
-end
-
-
-function NoTemplateTransformInfoObjectConfig._new2(transformInfoInterface, document)
-    local self = setmetatable(TransformInfoObjectConfig.new(transformInfoInterface, document), NoTemplateTransformInfoObjectConfig)
-    self:_init_fields()
-        -- super(...) made self above
-        self:setDocument(self:generate(self:toXmlDoc()))
-    return self
-end
-
-
-function NoTemplateTransformInfoObjectConfig._new3(transformInfoInterface, name, type)
-    local self = setmetatable(TransformInfoObjectConfig.new(transformInfoInterface, name, type), NoTemplateTransformInfoObjectConfig)
-    self:_init_fields()
-        -- super(...) made self above
-        self:setDocument(self:generate(self:toXmlDoc()))
-    return self
-end
+(define (NoTemplateTransformInfoObjectConfig.jinit_3 this _transformInfoInterface _name _type)
+  (TransformInfoObjectConfig.jinit_3 this _transformInfoInterface _name _type)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (let ()
+      (let/ec jreturn
+        (void)
+        (JR.send this jm_setDocument_1 (JR.send this jm_generate_1 (JR.send this jm_toXmlDoc_0))))))
+(define (NoTemplateTransformInfoObjectConfig.jnew_3 _transformInfoInterface _name _type)
+  (JR.clinitChain TransformInfoObjectConfig%)
+  (define this (new NoTemplateTransformInfoObjectConfig% [jclass "NoTemplateTransformInfoObjectConfig"]))
+  (NoTemplateTransformInfoObjectConfig.jinit_3 this _transformInfoInterface _name _type)
+  this)
 
 
--- throws Exception
-function NoTemplateTransformInfoObjectConfig:generate(objectConfigDocument)
-        local docString = XmlDocumentHelper.toString(objectConfigDocument)
-        if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().VIEW) then
-            self.logUtil:putF("Initial ObjectConfig: " .. docString, self, "generate()")
-        end
-        local storeName = self:getTransformInfoInterface():getStoreName()
-        local viewName = self:getTransformInfoInterface():getName()
-        local hashMap = StdUtil.getInstance():createHashMap()
-        local VARKEY = TransformInfoObjectConfigData.getInstance().VARKEY
-        hashMap:put(VARKEY .. tostring(StoreFrontData.getInstance().NAME), storeName)
-        hashMap:put(VARKEY .. tostring(TransformInfoData.getInstance().OWNER), viewName)
-        local pageName = TransformTemplateCustomizerUtil.getInstance():getPageNameHack(self:getTransformInfoInterface():getName(), self:getTransformInfoInterface():getStoreName())
-        hashMap:put(VARKEY .. tostring(TransformInfoData.getInstance().PARTIAL), pageName)
-        local replace = Replace.new(hashMap)
-        local newObjectConfigDocument = DomDocumentHelper.create(replace:all(docString))
-        if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().VIEW) then
-            self.logUtil:putF("Final ObjectConfig: " .. XmlDocumentHelper.toString(newObjectConfigDocument), self, "generate()")
-        end
-        return newObjectConfigDocument
-end
-
-return NoTemplateTransformInfoObjectConfig
 

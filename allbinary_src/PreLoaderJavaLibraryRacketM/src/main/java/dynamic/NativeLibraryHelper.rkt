@@ -1,50 +1,45 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package dynamic
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package dynamic
+
+(require racket/class racket/lazy-require
+  "../allbinary_java.rkt"
+  "../java/lang/System.rkt")
+(provide (all-defined-out))
+
+(define NativeLibraryHelper%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "dynamic.NativeLibraryHelper")
+    (field [f_library JR.null])
+    (define/public (jm_load_0)
+    (let ()
+      (let/ec jreturn
+        (System.jm_loadLibrary_1 (JR.get-field f_library this)))))))
+(define (NativeLibraryHelper.jclassValue) NativeLibraryHelper%)
+(JR.registerType "NativeLibraryHelper" NativeLibraryHelper%)
+
+(define (NativeLibraryHelper.jinit_1 this _library)
+    
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_library this _library))))
+(define (NativeLibraryHelper.jnew_1 _library)
+  (define this (new NativeLibraryHelper% [jclass "NativeLibraryHelper"]))
+  (NativeLibraryHelper.jinit_1 this _library)
+  this)
 
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
-
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local NativeLibraryHelper = {}
-NativeLibraryHelper.__index = NativeLibraryHelper
-NativeLibraryHelper.className = "NativeLibraryHelper"
-
-function NativeLibraryHelper:_init_fields()
-    self.library = nil
-end
-
-
-function NativeLibraryHelper.new(library)
-    local self = setmetatable({}, NativeLibraryHelper)
-    self:_init_fields()
-        self.library = library
-    return self
-end
-
-
-function NativeLibraryHelper:load()
-        System.loadLibrary(self.library)
-end
-
-return NativeLibraryHelper
 

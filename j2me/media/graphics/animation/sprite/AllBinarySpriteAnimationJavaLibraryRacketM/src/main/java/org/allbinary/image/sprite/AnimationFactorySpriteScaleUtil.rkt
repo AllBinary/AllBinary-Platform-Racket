@@ -41,31 +41,31 @@
         (set! _scaledImage JR.null)
         (if (and (not (= _scaleWidth 0)) (not (= _scaleHeight 0)))
             (begin
-            (set! _scaleX (/ (JR.toDouble _scaleWidth) (JR.toDouble _width)))
-            (set! _scaleY (/ (JR.toDouble _scaleHeight) (JR.toDouble _height)))
-            (if (or (and (= _scaleX 1.0) (= _scaleY 1.0)) (or (= _scaleX 0.0) (= _scaleY 0.0)))
+            (set! _scaleX (JR.f32 (JR.fdiv (JR.f32 _scaleWidth) (JR.f32 _width))))
+            (set! _scaleY (JR.f32 (JR.fdiv (JR.f32 _scaleHeight) (JR.f32 _height))))
+            (if (or (and (= _scaleX (JR.f32 1.0)) (= _scaleY (JR.f32 1.0))) (or (= _scaleX (JR.f32 0.0)) (= _scaleY (JR.f32 0.0))))
                 (begin
                 (set! _scaledImage (JR.send (JR.get-field f_openGLUtil this) jm_addImage_1 _image))
                 (set! _sprite (JR.send _spriteFactory jm_createSprite_3 _scaledImage _width _height)))
                 (begin
                 (when (JR.send (JR.get-field f_openGLESImageExclusionUtil this) jm_isCustomScaling_1 _image)
                     (begin
-                    (set! _width2 (JR.send (JR.get-field f_j2seMath this) jm_round_1 (- (JR.toDouble _scaleWidth) 0.5)))
-                    (set! _height2 (JR.send (JR.get-field f_j2seMath this) jm_round_1 (- (JR.toDouble _scaleHeight) 0.5)))
+                    (set! _width2 (JR.send (JR.get-field f_j2seMath this) jm_round_1 (JR.f32 (- (JR.f32 _scaleWidth) (JR.f32 0.5)))))
+                    (set! _height2 (JR.send (JR.get-field f_j2seMath this) jm_round_1 (JR.f32 (- (JR.f32 _scaleHeight) (JR.f32 0.5)))))
                     (set! _multiplesOf16Width (JR.idiv _width2 16))
                     (set! _by16Width (JR.i32 (* _multiplesOf16Width 16)))
-                    (set! _scaleX (/ (JR.toDouble _by16Width) (JR.toDouble _width)))
+                    (set! _scaleX (JR.f32 (JR.fdiv (JR.f32 _by16Width) (JR.f32 _width))))
                     (set! _multiplesOf16Height (JR.idiv _height2 16))
                     (set! _by16Height (JR.i32 (* _multiplesOf16Height 16)))
-                    (set! _scaleY (/ (JR.toDouble _by16Height) (JR.toDouble _height)))
+                    (set! _scaleY (JR.f32 (JR.fdiv (JR.f32 _by16Height) (JR.f32 _height))))
                     (when (< _scaleWidth _width)
                         (begin
-                        (set! _scaleX (* _scaleX 2.35))))
+                        (set! _scaleX (JR.f32 (* _scaleX (JR.f32 2.35))))))
                     (when (< _scaleHeight _height)
                         (begin
-                        (set! _scaleY (* _scaleY 2.35))))))
-                (set! _scaledImage (JR.send (JR.get-field f_imageScaleUtil this) jm_createImage2_7 (JR.get-field f_imageCache this) _image _scaleX 1.0 _scaleY 1.0 #t))
-                (set! _sprite (JR.send _spriteFactory jm_createSprite_3 _scaledImage (JR.castIntegral 'INT (* (JR.toDouble _width) _scaleX)) (JR.castIntegral 'INT (* (JR.toDouble _height) _scaleY)))))))
+                        (set! _scaleY (JR.f32 (* _scaleY (JR.f32 2.35))))))))
+                (set! _scaledImage (JR.send (JR.get-field f_imageScaleUtil this) jm_createImage2_7 (JR.get-field f_imageCache this) _image _scaleX (JR.f32 1.0) _scaleY (JR.f32 1.0) #t))
+                (set! _sprite (JR.send _spriteFactory jm_createSprite_3 _scaledImage (JR.castIntegral 'INT (JR.f32 (* (JR.f32 _width) _scaleX))) (JR.castIntegral 'INT (JR.f32 (* (JR.f32 _height) _scaleY))))))))
             (begin
             (set! _scaledImage (JR.send (JR.get-field f_openGLUtil this) jm_addImage_1 _image))
             (set! _sprite (JR.send _spriteFactory jm_createSprite_3 _scaledImage _width _height))))

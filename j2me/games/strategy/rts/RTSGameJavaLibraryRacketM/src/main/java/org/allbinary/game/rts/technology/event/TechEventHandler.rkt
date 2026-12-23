@@ -22,12 +22,14 @@
 (define TechEventHandler%
   (class BasicEventHandler%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.rts.technology.event.TechEventHandler")
     (define/override (jm_process_2 _eventObject _eventListenerInterface)
     (let ([_techEventListenerInterface JR.null])
       (let/ec jreturn
         (set! _techEventListenerInterface _eventListenerInterface)
-        (send _techEventListenerInterface jm_onTechEvent_1 _eventObject))))))
+        (JR.send _techEventListenerInterface jm_onTechEvent_1 _eventObject))))))
 (define (TechEventHandler.jclassValue) TechEventHandler%)
+(JR.registerType "TechEventHandler" TechEventHandler%)
 
 (JR.registerClass! TechEventHandler% BasicEventHandler% #f)
 

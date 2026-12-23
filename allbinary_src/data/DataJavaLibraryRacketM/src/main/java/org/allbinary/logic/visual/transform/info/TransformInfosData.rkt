@@ -1,55 +1,58 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.logic.visual.transform.info
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.visual.transform.info
+
+(require racket/class racket/lazy-require
+  "../../../../../../allbinary_java.rkt")
+(provide (all-defined-out))
+
+(define TransformInfosData%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.visual.transform.info.TransformInfosData")
+    (field [f_NAME JR.null])
+    (field [f_GROUP JR.null])
+    (field [f_ALL JR.null])
+    (field [f_PREVIEW JR.null])
+    (field [f_SMALL_PREVIEW JR.null])))
+(define (TransformInfosData.jclassValue) TransformInfosData%)
+(JR.registerType "TransformInfosData" TransformInfosData%)
+
+(define TransformInfosData.jcell_instance 'jnone)
+(define (TransformInfosData.jstatic_instance)
+  (when (eq? TransformInfosData.jcell_instance 'jnone) (set! TransformInfosData.jcell_instance (TransformInfosData.jnew_0)))
+  TransformInfosData.jcell_instance)
+(define (TransformInfosData.jsetstatic_instance value) (set! TransformInfosData.jcell_instance value))
+
+(define (TransformInfosData.jinit_0 this)
+    (set-field! f_NAME this "TRANSFORM_INFOS_NAME")
+    (set-field! f_GROUP this "TRANSFORM_INFOS_GROUP")
+    (set-field! f_ALL this "TRANSFORM_INFOS_ALL")
+    (set-field! f_PREVIEW this "TRANSFORM_INFOS_PREVIEW")
+    (set-field! f_SMALL_PREVIEW this "TRANSFORM_INFOS_SMALL_PREVIEW")
+    (let ()
+      (let/ec jreturn (void))))
+(define (TransformInfosData.jnew_0)
+  (define this (new TransformInfosData% [jclass "TransformInfosData"]))
+  (TransformInfosData.jinit_0 this)
+  this)
+
+(define (TransformInfosData.jm_getInstance_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (TransformInfosData.jstatic_instance)))))
 
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
-
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local TransformInfosData = {}
-TransformInfosData.__index = TransformInfosData
-TransformInfosData.className = "TransformInfosData"
-
-function TransformInfosData:_init_fields()
-    self.NAME = "TRANSFORM_INFOS_NAME"
-    self.GROUP = "TRANSFORM_INFOS_GROUP"
-    self.ALL = "TRANSFORM_INFOS_ALL"
-    self.PREVIEW = "TRANSFORM_INFOS_PREVIEW"
-    self.SMALL_PREVIEW = "TRANSFORM_INFOS_SMALL_PREVIEW"
-end
-
-
-function TransformInfosData.new()
-    local self = setmetatable({}, TransformInfosData)
-    self:_init_fields()
-    return self
-end
-
-
-function TransformInfosData.getInstance()
-        return TransformInfosData.instance
-end
-
-TransformInfosData.instance = TransformInfosData.new()
-
-return TransformInfosData
 

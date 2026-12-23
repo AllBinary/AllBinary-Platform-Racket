@@ -1,61 +1,54 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package views.admin.inventory.listings
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package views.admin.inventory.listings
 
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local SearchRequest = require("org.allbinary.logic.control.search.SearchRequest")
-local LicensingException = require("org.allbinary.logic.system.security.licensing.LicensingException")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
-local InventorySearch = require("views.generic.inventory.InventorySearch")
+(require racket/class racket/lazy-require
+  "../../../../allbinary_java.rkt")
+(lazy-require ["../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
+(lazy-require ["../../../../views/generic/inventory/InventorySearch.rkt" (InventorySearch.jnew_1)])
+(lazy-require ["../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.rkt" (LogConfigTypeFactory.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.rkt" (LogConfigTypes.jstatic_LOGGING)])
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define InventoryViewFactory%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "views.admin.inventory.listings.InventoryViewFactory")))
+(define (InventoryViewFactory.jclassValue) InventoryViewFactory%)
+(JR.registerType "InventoryViewFactory" InventoryViewFactory%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define (InventoryViewFactory.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
+(define (InventoryViewFactory.jnew_0)
+  (define this (new InventoryViewFactory% [jclass "InventoryViewFactory"]))
+  (InventoryViewFactory.jinit_0 this)
+  this)
 
-local InventoryViewFactory = {}
-InventoryViewFactory.__index = InventoryViewFactory
-InventoryViewFactory.className = "InventoryViewFactory"
+(define (InventoryViewFactory.jm_getInstance_1 _searchRequest)
+    (let ([_logUtil JR.null][_commonStrings JR.null])
+      (let/ec jreturn
+        (set! _logUtil (LogUtil.jm_getInstance_0))
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_TAGHELPERFACTORYERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (set! _commonStrings (CommonStrings.jm_getInstance_0))
+                (JR.send _logUtil jm_put_4 (JR.get-field f_EXCEPTION _commonStrings) "InventoryViewFactory" "getInstance(SearchRequest)" _e)))
+            (jreturn JR.null)))])
+            (jreturn (InventorySearch.jnew_1 _searchRequest))))))
 
 
-function InventoryViewFactory.new()
-    local self = setmetatable({}, InventoryViewFactory)
-    return self
-end
-
-
--- throws LicensingException
-function InventoryViewFactory.getInstance(searchRequest)
-        local logUtil = LogUtil.getInstance()
-        local try_ok, try_error = pcall(function()
-            return InventorySearch.new(searchRequest)
-        end)
-        if not try_ok then
-            local e = try_error
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().TAGHELPERFACTORYERROR) then
-                local commonStrings = CommonStrings.getInstance()
-                logUtil:put(commonStrings.EXCEPTION, "InventoryViewFactory", "getInstance(SearchRequest)", e)
-            end
-            return nil
-        end
-end
-
-return InventoryViewFactory
 

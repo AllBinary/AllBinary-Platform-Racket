@@ -27,13 +27,15 @@
 (define AdvancedRTSLayerFormFactory%
   (class RTSLayerFormFactory%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.layer.AdvancedRTSLayerFormFactory")
     (field [f_logUtil JR.null])
     (field [f_scrollSelectionForm JR.null])
     (define/override (jm_getInstance_1 _rtsLayer)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_scrollSelectionForm this)))))))
+        (jreturn (JR.get-field f_scrollSelectionForm this)))))))
 (define (AdvancedRTSLayerFormFactory.jclassValue) AdvancedRTSLayerFormFactory%)
+(JR.registerType "AdvancedRTSLayerFormFactory" AdvancedRTSLayerFormFactory%)
 
 (JR.registerClass! AdvancedRTSLayerFormFactory% RTSLayerFormFactory% #f)
 
@@ -44,12 +46,12 @@
     (let ([_scrollSelectionForm JR.null][_items JR.null][_commonStrings JR.null])
       (let/ec jreturn
         (set! _scrollSelectionForm (ScrollSelectionForm.jm_getNullScrollSelectionForm_0))
-        (with-handlers ([(lambda (jerror) #t) (lambda (_e)
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (set! _commonStrings (CommonStrings.jm_getInstance_0))
-            (send (get-field f_logUtil this) jm_put_4 (get-field f_EXCEPTION _commonStrings) this (get-field f_CONSTRUCTOR _commonStrings) _e))])
-            (set! _items (send _itemArrayFactoryInterface jm_getItems_0))
+            (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION _commonStrings) this (JR.get-field f_CONSTRUCTOR _commonStrings) _e)))])
+            (set! _items (JR.send _itemArrayFactoryInterface jm_getItems_0))
             (set! _scrollSelectionForm (RTSScrollSelectionFormFactory.jm_getInstance_2 _label _items)))
-        (set-field! f_scrollSelectionForm this _scrollSelectionForm))))
+        (JR.set-field! f_scrollSelectionForm this _scrollSelectionForm))))
 (define (AdvancedRTSLayerFormFactory.jnew_2 _label _itemArrayFactoryInterface)
   (JR.clinitChain RTSLayerFormFactory%)
   (define this (new AdvancedRTSLayerFormFactory% [jclass "AdvancedRTSLayerFormFactory"]))

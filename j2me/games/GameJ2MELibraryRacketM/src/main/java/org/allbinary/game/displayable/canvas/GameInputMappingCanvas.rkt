@@ -82,7 +82,7 @@
     (define/public (jm_addGameKey_2 _keyCode _repeated)
     (let ([_gameKey JR.null][_input JR.null])
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (JR.send (JR.get-field f_logUtil this) jm_put_4 "Key Event Error" this (JR.get-field f_ADD_KEY_EVENT (JR.get-field f_gameInputStrings this)) _e)))])
             (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.send (JR.send (JR.send (StringMaker.jnew_0) jm_append_1 "Raw Device Key Code: ") jm_append_1 (Integer.jm_toHexString_1 _keyCode)) jm_toString_0) this (JR.get-field f_ADD_KEY_EVENT (JR.get-field f_gameInputStrings this)))
             (set! _gameKey (JR.send (JR.get-field f_inputToGameKeyMapping this) jm_getInstanceForCanvas_2 this _keyCode))
@@ -201,7 +201,6 @@
 
 (define GameInputMappingCanvas.jcell_NAME 'jnone)
 (define (GameInputMappingCanvas.jstatic_NAME)
-  (JR.clinitChain GameCommandCanvas%)
   (when (eq? GameInputMappingCanvas.jcell_NAME 'jnone) (set! GameInputMappingCanvas.jcell_NAME "GameInputMappingCanvas"))
   GameInputMappingCanvas.jcell_NAME)
 (define (GameInputMappingCanvas.jsetstatic_NAME value)

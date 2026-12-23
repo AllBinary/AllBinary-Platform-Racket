@@ -33,7 +33,7 @@
     (let ([_commonStrings JR.null][_osString JR.null])
       (let/ec jreturn
         (set! _commonStrings (CommonStrings.jm_getInstance_0))
-        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION _commonStrings) this (JR.get-field f_GET_INSTANCE _commonStrings) _e)))])
             (set! _osString (JR.send (JR.send (JR.send (StringMaker.jnew_0) jm_append_1 "OperatingSystem Info: ") jm_append_1 (JR.send (JR.get-field f_genericOperatingSystem this) jm_toString_0)) jm_toString_0))
             (JR.println _osString)

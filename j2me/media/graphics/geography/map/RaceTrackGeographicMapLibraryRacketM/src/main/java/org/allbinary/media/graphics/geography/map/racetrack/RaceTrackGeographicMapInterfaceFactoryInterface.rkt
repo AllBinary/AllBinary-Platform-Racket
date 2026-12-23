@@ -22,11 +22,13 @@
 (define RaceTrackGeographicMapInterfaceFactoryInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.graphics.geography.map.racetrack.RaceTrackGeographicMapInterfaceFactoryInterface")
     (define/public (jm_getLevelInstance_1 _id)
       (raise (JR.newException "AbstractMethodError" "getLevelInstance")))
     (define/public (jm_getTrackInstance_1 _id)
       (raise (JR.newException "AbstractMethodError" "getTrackInstance")))))
 (define (RaceTrackGeographicMapInterfaceFactoryInterface.jclassValue) RaceTrackGeographicMapInterfaceFactoryInterface%)
+(JR.registerType "RaceTrackGeographicMapInterfaceFactoryInterface" RaceTrackGeographicMapInterfaceFactoryInterface%)
 
 (define (RaceTrackGeographicMapInterfaceFactoryInterface.jinit_0 this)
   (void))

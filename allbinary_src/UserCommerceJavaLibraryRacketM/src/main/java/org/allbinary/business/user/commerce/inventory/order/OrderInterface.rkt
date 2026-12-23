@@ -1,125 +1,72 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.business.user.commerce.inventory.order
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.business.user.commerce.inventory.order
 
-local BasketInterface = require("org.allbinary.business.user.commerce.inventory.basket.BasketInterface")
+(require racket/class racket/lazy-require
+  "../../../../../../../allbinary_java.rkt")
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define OrderInterface%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.business.user.commerce.inventory.order.OrderInterface")
+    (define/public (jm_setShippingMethod_1 _shippingType)
+      (raise (JR.newException "AbstractMethodError" "setShippingMethod")))
+    (define/public (jm_setPaymentMethod_1 _value)
+      (raise (JR.newException "AbstractMethodError" "setPaymentMethod")))
+    (define/public (jm_setSpecial_1 _special)
+      (raise (JR.newException "AbstractMethodError" "setSpecial")))
+    (define/public (jm_setStoreName_1 _value)
+      (raise (JR.newException "AbstractMethodError" "setStoreName")))
+    (define/public (jm_setUserComments_1 _value)
+      (raise (JR.newException "AbstractMethodError" "setUserComments")))
+    (define/public (jm_setUserCancelComments_1 _value)
+      (raise (JR.newException "AbstractMethodError" "setUserCancelComments")))
+    (define/public (jm_setStoreComments_1 _value)
+      (raise (JR.newException "AbstractMethodError" "setStoreComments")))
+    (define/public (jm_setStoreCancelComments_1 _value)
+      (raise (JR.newException "AbstractMethodError" "setStoreCancelComments")))
+    (define/public (jm_getBasket_0)
+      (raise (JR.newException "AbstractMethodError" "getBasket")))
+    (define/public (jm_getShippingMethod_0)
+      (raise (JR.newException "AbstractMethodError" "getShippingMethod")))
+    (define/public (jm_getPaymentMethod_0)
+      (raise (JR.newException "AbstractMethodError" "getPaymentMethod")))
+    (define/public (jm_getSpecial_0)
+      (raise (JR.newException "AbstractMethodError" "getSpecial")))
+    (define/public (jm_getId_0)
+      (raise (JR.newException "AbstractMethodError" "getId")))
+    (define/public (jm_getStoreName_0)
+      (raise (JR.newException "AbstractMethodError" "getStoreName")))
+    (define/public (jm_getUserComments_0)
+      (raise (JR.newException "AbstractMethodError" "getUserComments")))
+    (define/public (jm_getUserCancelComments_0)
+      (raise (JR.newException "AbstractMethodError" "getUserCancelComments")))
+    (define/public (jm_getStoreComments_0)
+      (raise (JR.newException "AbstractMethodError" "getStoreComments")))
+    (define/public (jm_getStoreCancelComments_0)
+      (raise (JR.newException "AbstractMethodError" "getStoreCancelComments")))))
+(define (OrderInterface.jclassValue) OrderInterface%)
+(JR.registerType "OrderInterface" OrderInterface%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
--- Java interface
-local OrderInterface = {}
-OrderInterface.__index = OrderInterface
-OrderInterface.className = "OrderInterface"
-
-
-function OrderInterface:setShippingMethod(shippingType)
-    error("abstract method setShippingMethod")
-end
-
-
-function OrderInterface:setPaymentMethod(value)
-    error("abstract method setPaymentMethod")
-end
-
-
-function OrderInterface:setSpecial(special)
-    error("abstract method setSpecial")
-end
-
-
-function OrderInterface:setStoreName(value)
-    error("abstract method setStoreName")
-end
-
-
-function OrderInterface:setUserComments(value)
-    error("abstract method setUserComments")
-end
-
-
-function OrderInterface:setUserCancelComments(value)
-    error("abstract method setUserCancelComments")
-end
-
-
-function OrderInterface:setStoreComments(value)
-    error("abstract method setStoreComments")
-end
-
-
-function OrderInterface:setStoreCancelComments(value)
-    error("abstract method setStoreCancelComments")
-end
+(define (OrderInterface.jinit_0 this)
+  (void))
+(define (OrderInterface.jnew_0)
+  (define this (new OrderInterface% [jclass "OrderInterface"]))
+  (OrderInterface.jinit_0 this)
+  this)
 
 
-function OrderInterface:getBasket()
-    error("abstract method getBasket")
-end
-
-
-function OrderInterface:getShippingMethod()
-    error("abstract method getShippingMethod")
-end
-
-
-function OrderInterface:getPaymentMethod()
-    error("abstract method getPaymentMethod")
-end
-
-
-function OrderInterface:getSpecial()
-    error("abstract method getSpecial")
-end
-
-
-function OrderInterface:getId()
-    error("abstract method getId")
-end
-
-
-function OrderInterface:getStoreName()
-    error("abstract method getStoreName")
-end
-
-
-function OrderInterface:getUserComments()
-    error("abstract method getUserComments")
-end
-
-
-function OrderInterface:getUserCancelComments()
-    error("abstract method getUserCancelComments")
-end
-
-
-function OrderInterface:getStoreComments()
-    error("abstract method getStoreComments")
-end
-
-
-function OrderInterface:getStoreCancelComments()
-    error("abstract method getStoreCancelComments")
-end
-
-return OrderInterface
 

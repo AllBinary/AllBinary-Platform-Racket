@@ -21,6 +21,7 @@
 (define OpenGLESImageTranslate%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.image.opengles.OpenGLESImageTranslate")
     (define/public (jm_translate_4 _gl _openGLESImage _x _y)
     (let ()
       (let/ec jreturn (void))))
@@ -28,6 +29,7 @@
     (let ()
       (let/ec jreturn (void))))))
 (define (OpenGLESImageTranslate.jclassValue) OpenGLESImageTranslate%)
+(JR.registerType "OpenGLESImageTranslate" OpenGLESImageTranslate%)
 
 (define OpenGLESImageTranslate.jcell_instance 'jnone)
 (define (OpenGLESImageTranslate.jstatic_instance)

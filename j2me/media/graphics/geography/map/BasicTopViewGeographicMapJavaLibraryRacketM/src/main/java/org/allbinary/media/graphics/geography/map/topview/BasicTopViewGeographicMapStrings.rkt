@@ -21,6 +21,7 @@
 (define BasicTopViewGeographicMapStrings%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.graphics.geography.map.topview.BasicTopViewGeographicMapStrings")
     (field [f_DEFAULT JR.null])
     (field [f_OTHER JR.null])
     (field [f_WALL JR.null])
@@ -30,6 +31,7 @@
     (field [f_STAIRS_UP JR.null])
     (field [f_STAIRS_DOWN JR.null])))
 (define (BasicTopViewGeographicMapStrings.jclassValue) BasicTopViewGeographicMapStrings%)
+(JR.registerType "BasicTopViewGeographicMapStrings" BasicTopViewGeographicMapStrings%)
 
 (define BasicTopViewGeographicMapStrings.jcell_instance 'jnone)
 (define (BasicTopViewGeographicMapStrings.jstatic_instance)

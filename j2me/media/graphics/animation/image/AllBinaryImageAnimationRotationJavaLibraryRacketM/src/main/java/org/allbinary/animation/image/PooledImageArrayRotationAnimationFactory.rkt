@@ -30,26 +30,28 @@
 (define PooledImageArrayRotationAnimationFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.animation.image.PooledImageArrayRotationAnimationFactory")
     (field [f_allBinaryImageRotationAnimationInfo JR.null])
     (field [f_animationBehaviorFactory JR.null])
     (define/public (jm_getInstance_1 _instanceId)
     (let ()
       (let/ec jreturn
-        (jreturn (AdjustedImageArrayRotationAnimation.jm_createAdjustedImageArrayRotationAnimationInfo_2 (get-field f_allBinaryImageRotationAnimationInfo this) (send (get-field f_animationBehaviorFactory this) jm_getOrCreateInstance_0))))))
+        (jreturn (AdjustedImageArrayRotationAnimation.jm_createAdjustedImageArrayRotationAnimationInfo_2 (JR.get-field f_allBinaryImageRotationAnimationInfo this) (JR.send (JR.get-field f_animationBehaviorFactory this) jm_getOrCreateInstance_0))))))
     (define/public (jm_setInitialScale_1 _scaleProperties)
     (let ()
       (let/ec jreturn (void))))))
 (define (PooledImageArrayRotationAnimationFactory.jclassValue) PooledImageArrayRotationAnimationFactory%)
+(JR.registerType "PooledImageArrayRotationAnimationFactory" PooledImageArrayRotationAnimationFactory%)
 
 (define (PooledImageArrayRotationAnimationFactory.jinit_7 this _image _width _height _dx _dy _angleIncrement _animationBehaviorFactory)
-    (set-field! f_allBinaryImageRotationAnimationInfo this (get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0)))
+    (set-field! f_allBinaryImageRotationAnimationInfo this (JR.get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0)))
     
     (let ([_totalAngle JR.null][_imageArray JR.null])
       (let/ec jreturn
-        (set-field! f_animationBehaviorFactory this _animationBehaviorFactory)
-        (set! _totalAngle (get-field f_TOTAL_ANGLE (AngleFactory.jm_getInstance_0)))
-        (set! _imageArray (send (ImageToRotationImageArrayUtil.jm_getInstance_0) jm_generate_3 _image _angleIncrement _totalAngle))
-        (set-field! f_allBinaryImageRotationAnimationInfo this (ImageArrayRotationAnimationInfo.jnew_5 _imageArray _angleIncrement _totalAngle _dx _dy)))))
+        (JR.set-field! f_animationBehaviorFactory this _animationBehaviorFactory)
+        (set! _totalAngle (JR.castIntegral 'INT (JR.get-field f_TOTAL_ANGLE (AngleFactory.jm_getInstance_0))))
+        (set! _imageArray (JR.send (ImageToRotationImageArrayUtil.jm_getInstance_0) jm_generate_3 _image _angleIncrement _totalAngle))
+        (JR.set-field! f_allBinaryImageRotationAnimationInfo this (ImageArrayRotationAnimationInfo.jnew_5 _imageArray _angleIncrement _totalAngle _dx _dy)))))
 (define (PooledImageArrayRotationAnimationFactory.jnew_7 _image _width _height _dx _dy _angleIncrement _animationBehaviorFactory)
   (define this (new PooledImageArrayRotationAnimationFactory% [jclass "PooledImageArrayRotationAnimationFactory"]))
   (PooledImageArrayRotationAnimationFactory.jinit_7 this _image _width _height _dx _dy _angleIncrement _animationBehaviorFactory)
@@ -58,16 +60,16 @@
 (define (PooledImageArrayRotationAnimationFactory.jm_createFactory_2 _image _animationBehaviorFactory)
     (let ([_totalAngle JR.null][_angleIncrement JR.null])
       (let/ec jreturn
-        (set! _totalAngle (get-field f_TOTAL_ANGLE (AngleFactory.jm_getInstance_0)))
-        (set! _angleIncrement (JR.idiv _totalAngle (send (GameConfigurationCentral.jm_getInstance_0) jm_getGameControlFidelity_0)))
-        (jreturn (PooledImageArrayRotationAnimationFactory.jnew_7 _image (send _image jm_getWidth_0) (send _image jm_getHeight_0) (JR.i32 (- (arithmetic-shift (send _image jm_getWidth_0) (- (bitwise-and 2 31))))) (JR.i32 (- (arithmetic-shift (send _image jm_getHeight_0) (- (bitwise-and 2 31))))) _angleIncrement _animationBehaviorFactory)))))
+        (set! _totalAngle (JR.castIntegral 'INT (JR.get-field f_TOTAL_ANGLE (AngleFactory.jm_getInstance_0))))
+        (set! _angleIncrement (JR.idiv _totalAngle (JR.send (GameConfigurationCentral.jm_getInstance_0) jm_getGameControlFidelity_0)))
+        (jreturn (PooledImageArrayRotationAnimationFactory.jnew_7 _image (JR.send _image jm_getWidth_0) (JR.send _image jm_getHeight_0) (JR.i32 (- (arithmetic-shift (JR.send _image jm_getWidth_0) (- (bitwise-and 2 31))))) (JR.i32 (- (arithmetic-shift (JR.send _image jm_getHeight_0) (- (bitwise-and 2 31))))) _angleIncrement _animationBehaviorFactory)))))
 
 (define (PooledImageArrayRotationAnimationFactory.jm_createDXY_4 _image _dx _dy _animationBehaviorFactory)
     (let ([_totalAngle JR.null][_angleIncrement JR.null])
       (let/ec jreturn
-        (set! _totalAngle (get-field f_TOTAL_ANGLE (AngleFactory.jm_getInstance_0)))
-        (set! _angleIncrement (JR.idiv _totalAngle (send (GameConfigurationCentral.jm_getInstance_0) jm_getGameControlFidelity_0)))
-        (jreturn (PooledImageArrayRotationAnimationFactory.jnew_7 _image (send _image jm_getWidth_0) (send _image jm_getHeight_0) _dx _dy _angleIncrement _animationBehaviorFactory)))))
+        (set! _totalAngle (JR.castIntegral 'INT (JR.get-field f_TOTAL_ANGLE (AngleFactory.jm_getInstance_0))))
+        (set! _angleIncrement (JR.idiv _totalAngle (JR.send (GameConfigurationCentral.jm_getInstance_0) jm_getGameControlFidelity_0)))
+        (jreturn (PooledImageArrayRotationAnimationFactory.jnew_7 _image (JR.send _image jm_getWidth_0) (JR.send _image jm_getHeight_0) _dx _dy _angleIncrement _animationBehaviorFactory)))))
 
 
 

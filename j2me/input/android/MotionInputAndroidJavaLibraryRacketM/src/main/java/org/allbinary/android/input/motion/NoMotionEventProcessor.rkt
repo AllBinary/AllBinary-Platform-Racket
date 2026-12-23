@@ -1,47 +1,56 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2009 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.android.input.motion
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2009 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.android.input.motion
 
-local MotionEventProcessor = require("org.allbinary.android.input.motion.MotionEventProcessor")
+(require racket/class racket/lazy-require
+  "../../../../../allbinary_java.rkt"
+  "./MotionEventProcessor.rkt")
+(provide (all-defined-out))
+(provide (all-from-out "./MotionEventProcessor.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define NoMotionEventProcessor%
+  (class MotionEventProcessor%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.android.input.motion.NoMotionEventProcessor")))
+(define (NoMotionEventProcessor.jclassValue) NoMotionEventProcessor%)
+(JR.registerType "NoMotionEventProcessor" NoMotionEventProcessor%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! NoMotionEventProcessor% MotionEventProcessor% #f)
 
-local NoMotionEventProcessor = {}
-NoMotionEventProcessor.__index = NoMotionEventProcessor
-NoMotionEventProcessor.className = "NoMotionEventProcessor"
-setmetatable(NoMotionEventProcessor, {__index = MotionEventProcessor})
+(define NoMotionEventProcessor.jcell_SINGLETON 'jnone)
+(define (NoMotionEventProcessor.jstatic_SINGLETON)
+  (JR.clinitChain MotionEventProcessor%)
+  (when (eq? NoMotionEventProcessor.jcell_SINGLETON 'jnone) (set! NoMotionEventProcessor.jcell_SINGLETON (MotionEventProcessor.jnew_0)))
+  NoMotionEventProcessor.jcell_SINGLETON)
+(define (NoMotionEventProcessor.jsetstatic_SINGLETON value)
+  (JR.clinitChain MotionEventProcessor%) (set! NoMotionEventProcessor.jcell_SINGLETON value))
 
-function NoMotionEventProcessor.new()
-    local self = setmetatable(MotionEventProcessor.new(), NoMotionEventProcessor)
-    return self
-end
+(define (NoMotionEventProcessor.jinit_0 this)
+  (MotionEventProcessor.jinit_0 this)
+  (void))
+(define (NoMotionEventProcessor.jnew_0)
+  (JR.clinitChain MotionEventProcessor%)
+  (define this (new NoMotionEventProcessor% [jclass "NoMotionEventProcessor"]))
+  (NoMotionEventProcessor.jinit_0 this)
+  this)
+
+(define (NoMotionEventProcessor.jm_getInstance_0)
+  (JR.clinitChain MotionEventProcessor%)
+    (let ()
+      (let/ec jreturn
+        (jreturn (NoMotionEventProcessor.jstatic_SINGLETON)))))
 
 
-function NoMotionEventProcessor.getInstance()
-        return NoMotionEventProcessor.SINGLETON
-end
-
-NoMotionEventProcessor.SINGLETON = MotionEventProcessor.new()
-
-return NoMotionEventProcessor
 

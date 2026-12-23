@@ -126,6 +126,7 @@
     (field [f_thread JR.null])
     (field [f_loadGameForm JR.null])
     (field [f_isFullScreen #f])
+    (field [f_resized #f])
     (field [f_startedBefore #f])
     (define/public (jm_init_0)
     (let ()
@@ -194,7 +195,7 @@
     (let ([_METHOD_NAME JR.null][_gameAdState JR.null])
       (let/ec jreturn
         (set! _METHOD_NAME "GameMidlet::destroyApp")
-        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this _METHOD_NAME _e)))])
             (PreLogUtil.jm_put_3 (JR.send (GameStatisticsFactory.jm_getInstance_0) jm_toString_0) this _METHOD_NAME)
             (set! _gameAdState (JR.send (JR.get-field f_gameAdStateFactory this) jm_getCurrentInstance_0))
@@ -212,7 +213,7 @@
     (define/override (jm_startApp_0)
     (let ([_gameAdState JR.null][_START_APP JR.null][_gameCanvasRunnableInterface JR.null])
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this "startApp" _e)
             (JR.send this jm_destroyApp_1 #f)
             (JR.send this jm_notifyDestroyed_0)))])
@@ -235,7 +236,7 @@
     (define/override (jm_commandAction_2 _command _displayable)
     (let ([_displayableAsString JR.null][_label JR.null][_gameCommandsFactory JR.null][_allbinaryGameCanvasRunnableInterface JR.null][_gameCanvasRunnableInterface JR.null][_mainFeatureFactory JR.null][_isFullScreen JR.null][_virtualKeyboardEventHandler JR.null][_highScoreTextBox JR.null][_keyValuePersistance JR.null][_loadGameForm JR.null][_index JR.null][_menuListener JR.null][_layerManager JR.null][_stringBuffer JR.null][_inGameOptionsForm JR.null][_progressCanvas JR.null][_inGameOptionsFormFactory JR.null][_tempDisplayable JR.null][_gameInputMappingCanvas JR.null][_highScoresCanvas JR.null][_gameCanvas JR.null][_inApplicationPurchaseFactory JR.null][_list JR.null][_lockableFeature JR.null])
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.send (JR.send (JR.send (StringMaker.jnew_0) jm_append_1 (JR.get-field f_EXCEPTION_LABEL (JR.get-field f_commonStrings this))) jm_append_1 (JR.send _command jm_getLabel_0)) jm_toString_0) this (JR.get-field f_COMMAND_ACTION (JR.get-field f_midletStrings this)) _e)
             (when (not (eq? _command (JR.get-field f_EXIT_COMMAND (GameCommandsFactory.jm_getInstance_0))))
                 (begin
@@ -605,11 +606,11 @@
     (let ()
       (let/ec jreturn
         (jreturn (JR.get-field f_loadGameForm this)))))
-    (define/override (jm_setResized_1 _resized)
+    (define/public (jm_setResized_1 _resized)
     (let ()
       (let/ec jreturn
         (JR.set-field! f_resized this _resized))))
-    (define/override (jm_isResized_0)
+    (define/public (jm_isResized_0)
     (let ()
       (let/ec jreturn
         (jreturn (JR.get-field f_resized this)))))

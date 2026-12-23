@@ -1,89 +1,77 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package tags
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package tags
 
--- local Method = require("java.lang.reflect.Method")
--- local JspTagException = require("javax.servlet.jsp.JspTagException")
-local AbResponseHandler = require("org.allbinary.logic.communication.http.request.AbResponseHandler")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local LicensingException = require("org.allbinary.logic.system.security.licensing.LicensingException")
-local TransformTag = require("tags.TransformTag")
+(require racket/class racket/lazy-require
+  "../allbinary_java.rkt"
+  "../java/lang/Boolean.rkt"
+  "./TransformTag.rkt")
+(lazy-require ["../org/allbinary/logic/communication/http/request/AbResponseHandler.rkt" (AbResponseHandler.jm_sendJspTagLicensingRedirect_2 AbResponseHandler.jm_sendJspTagRedirect_2)])
+(lazy-require ["../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.rkt" (LogConfigTypeFactory.jm_getInstance_0)])
+(lazy-require ["../org/allbinary/logic/communication/log/config/type/LogConfigTypes.rkt" (LogConfigTypes.jstatic_LOGGING)])
+(provide (all-defined-out))
+(provide (all-from-out "./TransformTag.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define XmlValidationTransformTag%
+  (class TransformTag%
+    (super-new)
+    (define/override (jm_getClass_0) "tags.XmlValidationTransformTag")
+    (define/public (jm_isValid_0)
+    (let ([_helperClass JR.null][_method JR.null][_result JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLTAGSERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this (JR.get-field f_IS_VALID (JR.get-field f_commonStrings this)) _e)))
+            (raise _e)))])
+            (set! _helperClass (JR.javaClass (JR.send this jm_getHelper_0)))
+            (set! _method (JR.send _helperClass jm_getMethod_2 (JR.get-field f_IS_VALID (JR.get-field f_commonStrings this)) JR.null))
+            (set! _result (JR.send _method jm_invoke_2 (JR.send this jm_getHelper_0) JR.null))
+            (jreturn _result)))))
+    (define/override (jm_doStartTag_0)
+    (let ()
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "LicensingException")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (AbResponseHandler.jm_sendJspTagLicensingRedirect_2 (JR.get-field f_pageContext this) _e)
+            (jreturn (TransformTag.jstatic_SKIP_BODY))))][(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (AbResponseHandler.jm_sendJspTagRedirect_2 (JR.get-field f_pageContext this) _e)
+            (jreturn (TransformTag.jstatic_SKIP_BODY))))])
+            (JR.send this jm_setHelper_0)
+            (if (JR.send this jm_isValid_0)
+                (begin
+                (super jm_doStartTag_0)
+                (jreturn (JR.get-field f_EVAL_BODY_INCLUDE this)))
+                (begin
+                (super jm_doStartTag_0)
+                (jreturn (JR.get-field f_SKIP_BODY this))))))))))
+(define (XmlValidationTransformTag.jclassValue) XmlValidationTransformTag%)
+(JR.registerType "XmlValidationTransformTag" XmlValidationTransformTag%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! XmlValidationTransformTag% TransformTag% #f)
 
-local XmlValidationTransformTag = {}
-XmlValidationTransformTag.__index = XmlValidationTransformTag
-XmlValidationTransformTag.className = "XmlValidationTransformTag"
-setmetatable(XmlValidationTransformTag, {__index = TransformTag})
-
-function XmlValidationTransformTag:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-end
-
-
-function XmlValidationTransformTag.new()
-    local self = setmetatable(TransformTag.new(), XmlValidationTransformTag)
-    self:_init_fields()
-    return self
-end
+(define (XmlValidationTransformTag.jinit_0 this)
+  (TransformTag.jinit_0 this)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (let ()
+      (let/ec jreturn (void))))
+(define (XmlValidationTransformTag.jnew_0)
+  (JR.clinitChain TransformTag%)
+  (define this (new XmlValidationTransformTag% [jclass "XmlValidationTransformTag"]))
+  (XmlValidationTransformTag.jinit_0 this)
+  this)
 
 
--- throws Exception
-function XmlValidationTransformTag:isValid()
-        local try_ok, try_error = pcall(function()
-            local helperClass = getmetatable(self:getHelper())
-            local method = helperClass:getMethod(self.commonStrings.IS_VALID, nil)
-            local result = method:invoke(self:getHelper(), nil)
-            return result
-        end)
-        if not try_ok then
-            local e = try_error
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLTAGSERROR) then
-                self.logUtil:put(self.commonStrings.EXCEPTION, self, self.commonStrings.IS_VALID, e)
-            end
-            error(e, 0)
-        end
-end
-
-
--- throws JspTagException
-function XmlValidationTransformTag:doStartTag()
-        local try_ok, try_error = pcall(function()
-            self:setHelper()
-            if self:isValid() then
-                TransformTag.doStartTag(self)
-                return self.EVAL_BODY_INCLUDE
-            else
-                TransformTag.doStartTag(self)
-                return self.SKIP_BODY
-            end
-        end)
-        if not try_ok then
-            local e = try_error
-            AbResponseHandler.sendJspTagLicensingRedirect(self.pageContext, e)
-            return self.SKIP_BODY
-        end
-end
-
-return XmlValidationTransformTag
 

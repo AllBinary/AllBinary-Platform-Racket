@@ -1,90 +1,83 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.logic.system.security.licensing
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.system.security.licensing
 
-local StringUtil = require("org.allbinary.logic.string.StringUtil")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
-local AbeLicenseInterface = require("org.allbinary.logic.system.security.licensing.AbeLicenseInterface")
+(require racket/class racket/lazy-require
+  "../../../../../../allbinary_java.rkt"
+  "./AbeLicenseInterface.rkt")
+(lazy-require ["../../../../../../org/allbinary/logic/string/StringUtil.rkt" (StringUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/util/BasicArrayListD.rkt" (BasicArrayListD.jnew_0)])
+(lazy-require ["./LicenseTypeFactory.rkt" (LicenseTypeFactory.jm_getInstance_0)])
+(provide (all-defined-out))
+(provide (all-from-out "./AbeLicenseInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define AbeNoLicense%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.system.security.licensing.AbeNoLicense")
+    (field [f_serverVector JR.null])
+    (define/public (jm_hasKey_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn #f))))
+    (define/public (jm_getKey_1 _keyName)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0))))))
+    (define/public (jm_getLicenseId_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0))))))
+    (define/public (jm_getSpecial_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0))))))
+    (define/public (jm_getServers_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_serverVector this)))))
+    (define/public (jm_isValid_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn #f))))
+    (define/public (jm_getLicenseType_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_UNKNOWN (LicenseTypeFactory.jm_getInstance_0))))))))
+(define (AbeNoLicense.jclassValue) AbeNoLicense%)
+(JR.registerType "AbeNoLicense" AbeNoLicense%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define AbeNoLicense.jcell_abeNoLicense 'jnone)
+(define (AbeNoLicense.jstatic_abeNoLicense)
+  (when (eq? AbeNoLicense.jcell_abeNoLicense 'jnone) (set! AbeNoLicense.jcell_abeNoLicense (AbeNoLicense.jnew_0)))
+  AbeNoLicense.jcell_abeNoLicense)
+(define (AbeNoLicense.jsetstatic_abeNoLicense value) (set! AbeNoLicense.jcell_abeNoLicense value))
 
-local AbeNoLicense = {}
-AbeNoLicense.__index = AbeNoLicense
-AbeNoLicense.className = "AbeNoLicense"
+(define (AbeNoLicense.jinit_0 this)
+    (set-field! f_serverVector this (BasicArrayListD.jnew_0))
+    (let ()
+      (let/ec jreturn (void))))
+(define (AbeNoLicense.jnew_0)
+  (define this (new AbeNoLicense% [jclass "AbeNoLicense"]))
+  (AbeNoLicense.jinit_0 this)
+  this)
 
-function AbeNoLicense:_init_fields()
-    self.serverVector = BasicArrayListD.new()
-end
-
-
-function AbeNoLicense.new()
-    local self = setmetatable({}, AbeNoLicense)
-    self:_init_fields()
-    return self
-end
-
-
-function AbeNoLicense.getInstance()
-        return AbeNoLicense.abeNoLicense
-end
-
-
-function AbeNoLicense:hasKey()
-        return false
-end
-
-
-function AbeNoLicense:getKey(keyName)
-        return StringUtil.getInstance().EMPTY_STRING
-end
-
-
-function AbeNoLicense:getLicenseId()
-        return StringUtil.getInstance().EMPTY_STRING
-end
-
-
-function AbeNoLicense:getSpecial()
-        return StringUtil.getInstance().EMPTY_STRING
-end
-
-
-function AbeNoLicense:getServers()
-        return self.serverVector
-end
-
-
-function AbeNoLicense:isValid()
-        return false
-end
+(define (AbeNoLicense.jm_getInstance_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (AbeNoLicense.jstatic_abeNoLicense)))))
 
 
-function AbeNoLicense:getLicenseType()
-        return LicenseTypeFactory.getInstance().UNKNOWN
-end
-
-AbeNoLicense.abeNoLicense = AbeNoLicense.new()
-
-return AbeNoLicense
 

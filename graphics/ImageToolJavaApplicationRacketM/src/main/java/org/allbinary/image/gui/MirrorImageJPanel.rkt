@@ -1,199 +1,204 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.image.gui
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.image.gui
 
--- local awt = require("java.awt")
--- local BufferedImage = require("java.awt.image.BufferedImage")
--- local RenderedImage = require("java.awt.image.RenderedImage")
--- local File = require("java.io.File")
--- local ImageIO = require("javax.imageio.ImageIO")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local ImageProcessorInput = require("org.allbinary.media.image.ImageProcessorInput")
-local ImageProcessorInputCompositeInterface = require("org.allbinary.media.image.ImageProcessorInputCompositeInterface")
-local ImageStrings = require("org.allbinary.media.image.ImageStrings")
-local MirrorImageUtil = require("org.allbinary.media.image.MirrorImageUtil")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
-local JPanel = require("org.allbinary.image.gui.JPanel")
+(require racket/class racket/lazy-require
+  "../../../../allbinary_java.rkt"
+  "../../../../java/awt/Graphics.rkt"
+  "../../../../java/awt/image/BufferedImage.rkt"
+  "../../../../java/awt/image/RenderedImage.rkt"
+  "../../../../java/io/File.rkt"
+  "../../../../org/allbinary/media/image/ImageProcessorInputCompositeInterface.rkt"
+  "../../../../java/awt/event/ActionEvent.rkt"
+  "../../../../java/awt/event/ActionListener.rkt"
+  "../../../../java/lang/Short.rkt"
+  "../../../../java/lang/Thread.rkt")
+(lazy-require ["../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/media/image/ImageStrings.rkt" (ImageStrings.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/media/image/MirrorImageUtil.rkt" (MirrorImageUtil.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
+(lazy-require ["../../../../org/jdesktop/layout/GroupLayout.rkt" (GroupLayout.jnew_1 GroupLayout.jstatic_BASELINE GroupLayout.jstatic_TRAILING GroupLayout.jstatic_LEADING GroupLayout.jstatic_PREFERRED_SIZE GroupLayout.jstatic_DEFAULT_SIZE)])
+(lazy-require ["../../../../org/jdesktop/layout/LayoutStyle.rkt" (LayoutStyle.jstatic_UNRELATED LayoutStyle.jstatic_RELATED)])
+(provide (all-defined-out))
+(provide (all-from-out "../../../../org/allbinary/media/image/ImageProcessorInputCompositeInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define MirrorImageJPanel%
+  (class JPanel%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.image.gui.MirrorImageJPanel")
+    (field [f_logUtil JR.null])
+    (field [f_commonStrings JR.null])
+    (field [f_imageStrings JR.null])
+    (field [f_imageProcessorInput JR.null])
+    (field [f_result JR.null])
+    (field [f_buttonGroup JR.null])
+    (field [f_generateJButton JR.null])
+    (field [f_horizontalJCheckBox JR.null])
+    (field [f_jLabel2 JR.null])
+    (field [f_jLayeredPane1 JR.null])
+    (field [f_jPanel1 JR.null])
+    (field [f_jPanel2 JR.null])
+    (field [f_jPanel3 JR.null])
+    (field [f_renameJRadioButton JR.null])
+    (field [f_verticleJCheckBox JR.null])
+    (field [f_writeOverOriginalJRadioButton JR.null])
+    (define/public (jm_process_0)
+    (let ([_logUtil JR.null][_imageProcessorInput JR.null][_bufferedImageArray JR.null][_file JR.null][_filePath JR.null][_extensionIndex JR.null][_isWritten JR.null][_index JR.null])
+      (let/ec jreturn
+        (JR.send (let* (
+      [janon_m1 (lambda (janonSelf)
+    (let ([_logUtil JR.null][_imageProcessorInput JR.null][_bufferedImageArray JR.null][_file JR.null][_filePath JR.null][_extensionIndex JR.null][_isWritten JR.null][_index JR.null])
+      (let/ec jreturn
+                (set! _logUtil (LogUtil.jm_getInstance_0))
+                (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+                    (send _logUtil jm_put_4 (get-field f_EXCEPTION (get-field f_commonStrings this)) janonSelf (get-field f_RUN (get-field f_commonStrings this)) _e)))])
+                    (set! _imageProcessorInput (send this jm_getImageProcessorInput_0))
+                    (set! _bufferedImageArray (send _imageProcessorInput jm_getBufferedImageArray_0))
+                    (begin
+                        (set! _index 0)
+                        (let/ec jbreak (let jloop () (when (< _index (JR.length _bufferedImageArray))
+                            (let/ec jcontinue
+                        (set-field! f_result this (send (MirrorImageUtil.jm_getInstance_0) jm_getImage_3 (vector-ref _bufferedImageArray _index) (send (get-field f_verticleJCheckBox this) jm_isSelected_0) (send (get-field f_horizontalJCheckBox this) jm_isSelected_0)))
+                        (set! _file (vector-ref (send _imageProcessorInput jm_getFiles_0) _index))
+                        (if (send (get-field f_writeOverOriginalJRadioButton this) jm_isSelected_0)
+                            (begin
+                            (void))
+                            (when (send (get-field f_renameJRadioButton this) jm_isSelected_0)
+                            (begin
+                            (set! _filePath (send _file jm_getAbsolutePath_0))
+                            (set! _extensionIndex (JR.indexOf _filePath (get-field f_PNG_EXTENSION (get-field f_imageStrings this))))
+                            (set! _filePath (JR.concat (JR.concat (JR.substring _filePath 0 _extensionIndex) "_mirror") (get-field f_PNG_EXTENSION (get-field f_imageStrings this))))
+                            (send _logUtil jm_putF_3 (JR.concat "Renamed File: " _filePath) janonSelf (get-field f_RUN (get-field f_commonStrings this)))
+                            (set! _file (File.jnew_1 _filePath)))))
+                        (set! _isWritten (ImageIO.jm_write_3 (get-field f_result this) (get-field f_PNG (get-field f_imageStrings this)) _file))
+                        (send _logUtil jm_putF_3 (JR.concat (JR.concat (JR.concat "File: " (JR.str _file)) " Wrote: ") (JR.boolean _isWritten)) janonSelf (get-field f_RUN (get-field f_commonStrings this)))
+                        (send (send this jm_getParent_0) jm_repaint_0))
+                            (set! _index (JR.i32 (+ _index 1))) (jloop)))))))))]
+      [janon (new (class Thread% (super-new)
+        (define/override (jm_run_0) (janon_m1 this))) [jclass "Thread"])])
+    janon) jm_start_0))))
+    (define/public (jm_initComponents_0)
+    (let ([_jPanel1Layout JR.null][_jPanel2Layout JR.null][_jPanel3Layout JR.null][_layout JR.null])
+      (let/ec jreturn
+        (JR.set-field! f_jLayeredPane1 this (JLayeredPane.jnew_0))
+        (JR.set-field! f_buttonGroup this (ButtonGroup.jnew_0))
+        (JR.set-field! f_jPanel1 this (let* (
+      [janon_m1 (lambda (janonSelf _graphics)
+    (let ()
+      (let/ec jreturn
+                (when (not (JR.null? (get-field f_result this)))
+                    (begin
+                    (send _graphics jm_drawImage_6 (get-field f_result this) 0 0 (send (get-field f_result this) jm_getWidth_1 JR.null) (send (get-field f_result this) jm_getHeight_1 JR.null) JR.null))))))]
+      [janon (new (class JPanel% (super-new)
+        (define/public (jm_paint_1 _graphics) (janon_m1 this _graphics))) [jclass "JPanel"])])
+    janon))
+        (JR.set-field! f_jPanel2 this (JPanel.jnew_0))
+        (JR.set-field! f_horizontalJCheckBox this (JCheckBox.jnew_0))
+        (JR.set-field! f_verticleJCheckBox this (JCheckBox.jnew_0))
+        (JR.set-field! f_generateJButton this (JButton.jnew_0))
+        (JR.set-field! f_renameJRadioButton this (JRadioButton.jnew_0))
+        (JR.set-field! f_writeOverOriginalJRadioButton this (JRadioButton.jnew_0))
+        (JR.set-field! f_jPanel3 this (JPanel.jnew_0))
+        (JR.set-field! f_jLabel2 this (JLabel.jnew_0))
+        (set! _jPanel1Layout (GroupLayout.jnew_1 (JR.get-field f_jPanel1 this)))
+        (JR.send (JR.get-field f_jPanel1 this) jm_setLayout_1 _jPanel1Layout)
+        (JR.send _jPanel1Layout jm_setHorizontalGroup_1 (JR.send (JR.send _jPanel1Layout jm_createParallelGroup_1 (GroupLayout.jstatic_LEADING)) jm_add_3 0 522 (Short.jstatic_MAX_VALUE)))
+        (JR.send _jPanel1Layout jm_setVerticalGroup_1 (JR.send (JR.send _jPanel1Layout jm_createParallelGroup_1 (GroupLayout.jstatic_LEADING)) jm_add_3 0 230 (Short.jstatic_MAX_VALUE)))
+        (JR.send (JR.get-field f_horizontalJCheckBox this) jm_setSelected_1 #t)
+        (JR.send (JR.get-field f_horizontalJCheckBox this) jm_setText_1 "Horizontal")
+        (JR.send (JR.get-field f_horizontalJCheckBox this) jm_setEnabled_1 #f)
+        (JR.send (JR.get-field f_verticleJCheckBox this) jm_setText_1 "Verticle")
+        (JR.send (JR.get-field f_verticleJCheckBox this) jm_setEnabled_1 #f)
+        (JR.send (JR.get-field f_generateJButton this) jm_setText_1 "Generate")
+        (JR.send (JR.get-field f_generateJButton this) jm_addActionListener_1 (let* (
+      [janon_m1 (lambda (janonSelf _evt)
+    (let ()
+      (let/ec jreturn
+                (send this jm_generateJButtonActionPerformed_1 _evt))))]
+      [janon (new (class ActionListener% (super-new)
+        (define/public (jm_actionPerformed_1 _evt) (janon_m1 this _evt))) [jclass "ActionListener"])])
+    janon))
+        (JR.send (JR.get-field f_renameJRadioButton this) jm_setText_1 "Save As filename_mirror")
+        (JR.send (JR.get-field f_renameJRadioButton this) jm_addActionListener_1 (let* (
+      [janon_m1 (lambda (janonSelf _evt)
+    (let ()
+      (let/ec jreturn
+                (send this jm_renameJRadioButtonActionPerformed_1 _evt))))]
+      [janon (new (class ActionListener% (super-new)
+        (define/public (jm_actionPerformed_1 _evt) (janon_m1 this _evt))) [jclass "ActionListener"])])
+    janon))
+        (JR.send (JR.get-field f_writeOverOriginalJRadioButton this) jm_setText_1 "Write Over Original")
+        (set! _jPanel2Layout (GroupLayout.jnew_1 (JR.get-field f_jPanel2 this)))
+        (JR.send (JR.get-field f_jPanel2 this) jm_setLayout_1 _jPanel2Layout)
+        (JR.send _jPanel2Layout jm_setHorizontalGroup_1 (JR.send (JR.send _jPanel2Layout jm_createParallelGroup_1 (GroupLayout.jstatic_LEADING)) jm_add_1 (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send _jPanel2Layout jm_createSequentialGroup_0) jm_addContainerGap_2 (GroupLayout.jstatic_DEFAULT_SIZE) (Short.jstatic_MAX_VALUE)) jm_add_1 (JR.get-field f_verticleJCheckBox this)) jm_addPreferredGap_1 (LayoutStyle.jstatic_UNRELATED)) jm_add_1 (JR.get-field f_horizontalJCheckBox this)) jm_addPreferredGap_1 (LayoutStyle.jstatic_RELATED)) jm_add_1 (JR.get-field f_writeOverOriginalJRadioButton this)) jm_addPreferredGap_1 (LayoutStyle.jstatic_UNRELATED)) jm_add_1 (JR.get-field f_renameJRadioButton this)) jm_addPreferredGap_1 (LayoutStyle.jstatic_RELATED)) jm_add_1 (JR.get-field f_generateJButton this)) jm_add_3 37 37 37)))
+        (JR.send _jPanel2Layout jm_setVerticalGroup_1 (JR.send (JR.send _jPanel2Layout jm_createParallelGroup_1 (GroupLayout.jstatic_LEADING)) jm_add_1 (JR.send (JR.send (JR.send _jPanel2Layout jm_createSequentialGroup_0) jm_add_1 (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send _jPanel2Layout jm_createParallelGroup_1 (GroupLayout.jstatic_BASELINE)) jm_add_1 (JR.get-field f_horizontalJCheckBox this)) jm_add_1 (JR.get-field f_verticleJCheckBox this)) jm_add_1 (JR.get-field f_writeOverOriginalJRadioButton this)) jm_add_1 (JR.get-field f_renameJRadioButton this)) jm_add_1 (JR.get-field f_generateJButton this))) jm_addContainerGap_0)))
+        (JR.send (JR.get-field f_jLabel2 this) jm_setText_1 "Results:")
+        (set! _jPanel3Layout (GroupLayout.jnew_1 (JR.get-field f_jPanel3 this)))
+        (JR.send (JR.get-field f_jPanel3 this) jm_setLayout_1 _jPanel3Layout)
+        (JR.send _jPanel3Layout jm_setHorizontalGroup_1 (JR.send (JR.send _jPanel3Layout jm_createParallelGroup_1 (GroupLayout.jstatic_LEADING)) jm_add_1 (JR.send (JR.send (JR.send _jPanel3Layout jm_createSequentialGroup_0) jm_add_1 (JR.get-field f_jLabel2 this)) jm_addContainerGap_2 433 (Short.jstatic_MAX_VALUE))))
+        (JR.send _jPanel3Layout jm_setVerticalGroup_1 (JR.send (JR.send _jPanel3Layout jm_createParallelGroup_1 (GroupLayout.jstatic_LEADING)) jm_add_1 (JR.get-field f_jLabel2 this)))
+        (set! _layout (GroupLayout.jnew_1 this))
+        (JR.send this jm_setLayout_1 _layout)
+        (JR.send _layout jm_setHorizontalGroup_1 (JR.send (JR.send (JR.send (JR.send _layout jm_createParallelGroup_1 (GroupLayout.jstatic_LEADING)) jm_add_2 (GroupLayout.jstatic_TRAILING) (JR.send (JR.send (JR.send (JR.send _layout jm_createSequentialGroup_0) jm_addContainerGap_0) jm_add_4 (JR.get-field f_jPanel3 this) (GroupLayout.jstatic_DEFAULT_SIZE) (GroupLayout.jstatic_DEFAULT_SIZE) (Short.jstatic_MAX_VALUE)) jm_addContainerGap_0)) jm_add_4 (JR.get-field f_jPanel1 this) (GroupLayout.jstatic_DEFAULT_SIZE) (GroupLayout.jstatic_DEFAULT_SIZE) (Short.jstatic_MAX_VALUE)) jm_add_1 (JR.send (JR.send (JR.send _layout jm_createSequentialGroup_0) jm_add_4 (JR.get-field f_jPanel2 this) (GroupLayout.jstatic_DEFAULT_SIZE) (GroupLayout.jstatic_DEFAULT_SIZE) (Short.jstatic_MAX_VALUE)) jm_addContainerGap_2 (GroupLayout.jstatic_DEFAULT_SIZE) (Short.jstatic_MAX_VALUE))))
+        (JR.send _layout jm_setVerticalGroup_1 (JR.send (JR.send _layout jm_createParallelGroup_1 (GroupLayout.jstatic_LEADING)) jm_add_1 (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send _layout jm_createSequentialGroup_0) jm_add_4 (JR.get-field f_jPanel2 this) (GroupLayout.jstatic_PREFERRED_SIZE) 25 (GroupLayout.jstatic_PREFERRED_SIZE)) jm_addPreferredGap_1 (LayoutStyle.jstatic_RELATED)) jm_add_4 (JR.get-field f_jPanel3 this) (GroupLayout.jstatic_PREFERRED_SIZE) (GroupLayout.jstatic_DEFAULT_SIZE) (GroupLayout.jstatic_PREFERRED_SIZE)) jm_addPreferredGap_1 (LayoutStyle.jstatic_RELATED)) jm_add_4 (JR.get-field f_jPanel1 this) (GroupLayout.jstatic_DEFAULT_SIZE) (GroupLayout.jstatic_DEFAULT_SIZE) (Short.jstatic_MAX_VALUE)))))))
+    (define/public (jm_generateJButtonActionPerformed_1 _evt)
+    (let ()
+      (let/ec jreturn
+        (JR.send this jm_process_0))))
+    (define/public (jm_renameJRadioButtonActionPerformed_1 _evt)
+    (let ()
+      (let/ec jreturn (void))))
+    (define/public (jm_getImageProcessorInput_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_imageProcessorInput this)))))
+    (define/public (jm_setImageProcessorInput_1 _imageProcessorInput)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_imageProcessorInput this _imageProcessorInput))))))
+(define (MirrorImageJPanel.jclassValue) MirrorImageJPanel%)
+(JR.registerType "MirrorImageJPanel" MirrorImageJPanel%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local MirrorImageJPanel = {}
-MirrorImageJPanel.__index = MirrorImageJPanel
-MirrorImageJPanel.className = "MirrorImageJPanel"
-setmetatable(MirrorImageJPanel, {__index = JPanel})
-
-function MirrorImageJPanel:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.commonStrings = CommonStrings.getInstance()
-    self.imageStrings = ImageStrings.getInstance()
-    self.imageProcessorInput = nil
-    self.result = nil
-    self.buttonGroup = nil
-    self.generateJButton = nil
-    self.horizontalJCheckBox = nil
-    self.jLabel2 = nil
-    self.jLayeredPane1 = nil
-    self.jPanel1 = nil
-    self.jPanel2 = nil
-    self.jPanel3 = nil
-    self.renameJRadioButton = nil
-    self.verticleJCheckBox = nil
-    self.writeOverOriginalJRadioButton = nil
-end
-
-
-function MirrorImageJPanel.new(imageProcessorInput)
-    local self = setmetatable(JPanel.new(), MirrorImageJPanel)
-    self:_init_fields()
-        -- super(...) made self above
-        self.logUtil:putF("Starting", self, self.commonStrings.CONSTRUCTOR)
-        self:initComponents()
-        self.imageProcessorInput = imageProcessorInput
-    return self
-end
+(define (MirrorImageJPanel.jinit_1 this _imageProcessorInput)
+  (JR.superInit this 'jsuper_0)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    (set-field! f_imageStrings this (ImageStrings.jm_getInstance_0))
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    (let ()
+      (let/ec jreturn
+        (void)
+        (JR.send (JR.get-field f_logUtil this) jm_putF_3 "Starting" this (JR.get-field f_CONSTRUCTOR (JR.get-field f_commonStrings this)))
+        (JR.send this jm_initComponents_0)
+        (JR.set-field! f_imageProcessorInput this _imageProcessorInput))))
+(define (MirrorImageJPanel.jnew_1 _imageProcessorInput)
+  (define this (new MirrorImageJPanel% [jclass "MirrorImageJPanel"]))
+  (MirrorImageJPanel.jinit_1 this _imageProcessorInput)
+  this)
 
 
-function MirrorImageJPanel:process()
-        (function()
-            local o = Thread.new and Thread.new() or setmetatable({}, {__index = Thread})
-            
-
-            function o:run()
-                local logUtil = LogUtil.getInstance()
-                local try_ok, try_error = pcall(function()
-                    local imageProcessorInput = self:getImageProcessorInput()
-                    local bufferedImageArray = imageProcessorInput:getBufferedImageArray()
-                    for index = 0, (bufferedImageArray.n or #bufferedImageArray) - 1 do
-                        self.result = MirrorImageUtil.getInstance():getImage(bufferedImageArray[index + 1], self.verticleJCheckBox:isSelected(), self.horizontalJCheckBox:isSelected())
-                        local file = imageProcessorInput:getFiles()[index + 1]
-                        if self.writeOverOriginalJRadioButton:isSelected() then
-                        elseif self.renameJRadioButton:isSelected() then
-                            local filePath = file:getAbsolutePath()
-                            local extensionIndex = ((string.find(filePath, self.imageStrings.PNG_EXTENSION, 1, true) or 0) - 1)
-                            filePath = string.sub(filePath, (0) + 1, extensionIndex) .. "_mirror" .. tostring(self.imageStrings.PNG_EXTENSION)
-                            logUtil:putF("Renamed File: " .. filePath, self, self.commonStrings.RUN)
-                            file = File.new(filePath)
-                        end
-                        local isWritten = ImageIO.write(self.result, self.imageStrings.PNG, file)
-                        logUtil:putF("File: " .. tostring(file) .. " Wrote: " .. tostring(isWritten), self, self.commonStrings.RUN)
-                        self:getParent():repaint()
-                    end
-                end)
-                if not try_ok then
-                    local e = try_error
-                    logUtil:put(self.commonStrings.EXCEPTION, self, self.commonStrings.RUN, e)
-                end
-            end
-            return o
-        end)():start()
-end
-
-
-function MirrorImageJPanel:initComponents()
-        self.jLayeredPane1 = JLayeredPane.new()
-        self.buttonGroup = ButtonGroup.new()
-        self.jPanel1 = (function()
-            local o = JPanel.new and JPanel.new() or setmetatable({}, {__index = JPanel})
-            
-
-            function o:paint(graphics)
-                if self.result ~= nil then
-                    graphics:drawImage(self.result, 0, 0, self.result:getWidth(nil), self.result:getHeight(nil), nil)
-                end
-            end
-            return o
-        end)()
-        self.jPanel2 = JPanel.new()
-        self.horizontalJCheckBox = JCheckBox.new()
-        self.verticleJCheckBox = JCheckBox.new()
-        self.generateJButton = JButton.new()
-        self.renameJRadioButton = JRadioButton.new()
-        self.writeOverOriginalJRadioButton = JRadioButton.new()
-        self.jPanel3 = JPanel.new()
-        self.jLabel2 = JLabel.new()
-        local jPanel1Layout = GroupLayout.new(self.jPanel1)
-        self.jPanel1:setLayout(jPanel1Layout)
-        jPanel1Layout:setHorizontalGroup(jPanel1Layout:createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING):add(0, 522, Short.MAX_VALUE))
-        jPanel1Layout:setVerticalGroup(jPanel1Layout:createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING):add(0, 230, Short.MAX_VALUE))
-        self.horizontalJCheckBox:setSelected(true)
-        self.horizontalJCheckBox:setText("Horizontal")
-        self.horizontalJCheckBox:setEnabled(false)
-        self.verticleJCheckBox:setText("Verticle")
-        self.verticleJCheckBox:setEnabled(false)
-        self.generateJButton:setText("Generate")
-        self.generateJButton:addActionListener((function()
-            local o = ActionListener.new and ActionListener.new() or setmetatable({}, {__index = ActionListener})
-            
-
-            function o:actionPerformed(evt)
-                self:generateJButtonActionPerformed(evt)
-            end
-            return o
-        end)())
-        self.renameJRadioButton:setText("Save As filename_mirror")
-        self.renameJRadioButton:addActionListener((function()
-            local o = ActionListener.new and ActionListener.new() or setmetatable({}, {__index = ActionListener})
-            
-
-            function o:actionPerformed(evt)
-                self:renameJRadioButtonActionPerformed(evt)
-            end
-            return o
-        end)())
-        self.writeOverOriginalJRadioButton:setText("Write Over Original")
-        local jPanel2Layout = GroupLayout.new(self.jPanel2)
-        self.jPanel2:setLayout(jPanel2Layout)
-        jPanel2Layout:setHorizontalGroup(jPanel2Layout:createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING):add(jPanel2Layout:createSequentialGroup():addContainerGap(org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE):add(self.verticleJCheckBox):addPreferredGap(org.jdesktop.layout.LayoutStyle.UNRELATED):add(self.horizontalJCheckBox):addPreferredGap(org.jdesktop.layout.LayoutStyle.RELATED):add(self.writeOverOriginalJRadioButton):addPreferredGap(org.jdesktop.layout.LayoutStyle.UNRELATED):add(self.renameJRadioButton):addPreferredGap(org.jdesktop.layout.LayoutStyle.RELATED):add(self.generateJButton):add(37, 37, 37)))
-        jPanel2Layout:setVerticalGroup(jPanel2Layout:createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING):add(jPanel2Layout:createSequentialGroup():add(jPanel2Layout:createParallelGroup(org.jdesktop.layout.GroupLayout.BASELINE):add(self.horizontalJCheckBox):add(self.verticleJCheckBox):add(self.writeOverOriginalJRadioButton):add(self.renameJRadioButton):add(self.generateJButton)):addContainerGap()))
-        self.jLabel2:setText("Results:")
-        local jPanel3Layout = GroupLayout.new(self.jPanel3)
-        self.jPanel3:setLayout(jPanel3Layout)
-        jPanel3Layout:setHorizontalGroup(jPanel3Layout:createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING):add(jPanel3Layout:createSequentialGroup():add(self.jLabel2):addContainerGap(433, Short.MAX_VALUE)))
-        jPanel3Layout:setVerticalGroup(jPanel3Layout:createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING):add(self.jLabel2))
-        local layout = GroupLayout.new(self)
-        self:setLayout(layout)
-        layout:setHorizontalGroup(layout:createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING):add(org.jdesktop.layout.GroupLayout.TRAILING, layout:createSequentialGroup():addContainerGap():add(self.jPanel3, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE):addContainerGap()):add(self.jPanel1, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE):add(layout:createSequentialGroup():add(self.jPanel2, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE):addContainerGap(org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
-        layout:setVerticalGroup(layout:createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING):add(layout:createSequentialGroup():add(self.jPanel2, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, 25, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE):addPreferredGap(org.jdesktop.layout.LayoutStyle.RELATED):add(self.jPanel3, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE):addPreferredGap(org.jdesktop.layout.LayoutStyle.RELATED):add(self.jPanel1, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
-end
-
-
-function MirrorImageJPanel:generateJButtonActionPerformed(evt)
-        self:process()
-end
-
-
-function MirrorImageJPanel:renameJRadioButtonActionPerformed(evt)
-end
-
-
-function MirrorImageJPanel:getImageProcessorInput()
-        return self.imageProcessorInput
-end
-
-
-function MirrorImageJPanel:setImageProcessorInput(imageProcessorInput)
-        self.imageProcessorInput = imageProcessorInput
-end
-
-return MirrorImageJPanel
 

@@ -1,54 +1,47 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.logic.communication.http.file.upload
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.communication.http.file.upload
 
--- local IOException = require("java.io.IOException")
--- local HttpServletRequest = require("javax.servlet.http.HttpServletRequest")
-local FileItemFactory = require("org.apache.commons.fileupload.FileItemFactory")
-local FileItemIterator = require("org.apache.commons.fileupload.FileItemIterator")
-local FileUpload = require("org.apache.commons.fileupload.FileUpload")
-local FileUploadException = require("org.apache.commons.fileupload.FileUploadException")
-local ServletRequestContext = require("org.apache.commons.fileupload.servlet.ServletRequestContext")
+(require racket/class racket/lazy-require
+  "../../../../../../../allbinary_java.rkt"
+  "../../../../../../../java/io/IOException.rkt"
+  "../../../../../../../org/apache/commons/fileupload/FileUpload.rkt")
+(lazy-require ["../../../../../../../org/apache/commons/fileupload/servlet/ServletRequestContext.rkt" (ServletRequestContext.jnew_1)])
+(provide (all-defined-out))
+(provide (all-from-out "../../../../../../../org/apache/commons/fileupload/FileUpload.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define AbFileUpload%
+  (class FileUpload%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.communication.http.file.upload.AbFileUpload")
+    (define/override (jm_getItemIterator_1 _request)
+    (let ()
+      (let/ec jreturn
+        (jreturn (super jm_getItemIterator_1 (ServletRequestContext.jnew_1 _request))))))))
+(define (AbFileUpload.jclassValue) AbFileUpload%)
+(JR.registerType "AbFileUpload" AbFileUpload%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local AbFileUpload = {}
-AbFileUpload.__index = AbFileUpload
-AbFileUpload.className = "AbFileUpload"
-setmetatable(AbFileUpload, {__index = FileUpload})
-
-
-function AbFileUpload.new(fileItemFactory)
-    local self = setmetatable(FileUpload.new(fileItemFactory), AbFileUpload)
-        -- super(...) made self above
-    return self
-end
+(define (AbFileUpload.jinit_1 this _fileItemFactory)
+  (JR.superInit this 'jsuper_1 _fileItemFactory)
+    (let ()
+      (let/ec jreturn
+        (void))))
+(define (AbFileUpload.jnew_1 _fileItemFactory)
+  (define this (new AbFileUpload% [jclass "AbFileUpload"]))
+  (AbFileUpload.jinit_1 this _fileItemFactory)
+  this)
 
 
--- throws FileUploadException, IOException
-function AbFileUpload:getItemIterator(request)
-        return FileUpload.getItemIterator(self, ServletRequestContext.new(request))
-end
-
-return AbFileUpload
 

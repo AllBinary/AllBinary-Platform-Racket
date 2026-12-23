@@ -1,47 +1,43 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.logic.visual.dhtml.style.css
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.visual.dhtml.style.css
 
-local ValidationInterface = require("org.allbinary.logic.control.validate.ValidationInterface")
-local Node = require("org.w3c.dom.Node")
+(require racket/class racket/lazy-require
+  "../../../../../../../allbinary_java.rkt")
+(lazy-require ["./CssElementValidation.rkt" (CssElementValidation.jnew_1)])
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define CssElementValidationFactory%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.visual.dhtml.style.css.CssElementValidationFactory")))
+(define (CssElementValidationFactory.jclassValue) CssElementValidationFactory%)
+(JR.registerType "CssElementValidationFactory" CssElementValidationFactory%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define (CssElementValidationFactory.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
+(define (CssElementValidationFactory.jnew_0)
+  (define this (new CssElementValidationFactory% [jclass "CssElementValidationFactory"]))
+  (CssElementValidationFactory.jinit_0 this)
+  this)
 
-local CssElementValidationFactory = {}
-CssElementValidationFactory.__index = CssElementValidationFactory
-CssElementValidationFactory.className = "CssElementValidationFactory"
-
-
-function CssElementValidationFactory.new()
-    local self = setmetatable({}, CssElementValidationFactory)
-    return self
-end
+(define (CssElementValidationFactory.jm_getInstance_1 _node)
+    (let ()
+      (let/ec jreturn
+        (jreturn (CssElementValidation.jnew_1 _node)))))
 
 
--- throws Exception
-function CssElementValidationFactory.getInstance(node)
-        return CssElementValidation.new(node)
-end
-
-return CssElementValidationFactory
 

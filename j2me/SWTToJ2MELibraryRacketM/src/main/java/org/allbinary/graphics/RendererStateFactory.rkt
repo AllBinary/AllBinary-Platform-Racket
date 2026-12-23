@@ -21,25 +21,27 @@
 (define RendererStateFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.RendererStateFactory")
     (field [f_loaded #f])
     (field [f_surfaceChanged #f])
     (define/public (jm_setLoaded_1 _loaded)
     (let ()
       (let/ec jreturn
-        (set-field! f_loaded this _loaded))))
+        (JR.set-field! f_loaded this _loaded))))
     (define/public (jm_isLoaded_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_loaded this)))))
+        (jreturn (JR.get-field f_loaded this)))))
     (define/public (jm_setSurfaceChanged_1 _initialized)
     (let ()
       (let/ec jreturn
-        (set-field! f_surfaceChanged this _initialized))))
+        (JR.set-field! f_surfaceChanged this _initialized))))
     (define/public (jm_isSurfaceChanged_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_surfaceChanged this)))))))
+        (jreturn (JR.get-field f_surfaceChanged this)))))))
 (define (RendererStateFactory.jclassValue) RendererStateFactory%)
+(JR.registerType "RendererStateFactory" RendererStateFactory%)
 
 (define RendererStateFactory.jcell_instance 'jnone)
 (define (RendererStateFactory.jstatic_instance)

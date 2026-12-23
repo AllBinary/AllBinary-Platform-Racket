@@ -1,81 +1,83 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2019 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.android
+#lang racket/base
+;; 
+;; AllBinary Open License Version 1 
+;; Copyright (c) 2019 AllBinary 
+;;  
+;; By agreeing to this license you and any business entity you represent are 
+;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;  
+;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;  
+;; Created By: Travis Berthelot 
+;;   
+;; Generated Code Do Not Modify
+;; package org.allbinary.android
 
--- local List = require("java.util.List")
-local ActivityManager = require("android.app.ActivityManager")
-local RunningServiceInfo = require("android.app.ActivityManager.RunningServiceInfo")
-local ComponentName = require("android.content.ComponentName")
-local Context = require("android.content.Context")
-local ResourceUtil = require("org.allbinary.data.resource.ResourceUtil")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
+(require racket/class racket/lazy-require
+  "../../../allbinary_java.rkt"
+  "../../../java/util/List.rkt")
+(lazy-require ["../../../android/content/Context.rkt" (Context.jstatic_ACTIVITY_SERVICE)])
+(lazy-require ["../../../org/allbinary/data/resource/ResourceUtil.rkt" (ResourceUtil.jm_getInstance_0)])
+(lazy-require ["../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define AndroidServicesUtil%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.android.AndroidServicesUtil")
+    (field [f_logUtil JR.null])
+    (field [f_resourceUtil JR.null])
+    (field [f_SERVICE_LIMIT_MAX 0])
+    (field [f_IS_SERVICE_RUNNING JR.null])
+    (field [f_SERVICE_NOT_FOUND_RUNNING JR.null])
+    (define/public (jm_isServiceRunning_1 _name)
+    (let ([_activityManager JR.null][_runningServicesList JR.null][_runningServiceInfo JR.null][_serviceComponent JR.null][_serviceName JR.null][_size JR.null][_index JR.null])
+      (let/ec jreturn
+        (set! _activityManager (JR.send (JR.send (JR.get-field f_resourceUtil this) jm_getContext_0) jm_getSystemService_1 (Context.jstatic_ACTIVITY_SERVICE)))
+        (set! _runningServicesList (JR.send _activityManager jm_getRunningServices_1 (JR.get-field f_SERVICE_LIMIT_MAX this)))
+        (set! _runningServiceInfo JR.null)
+        (set! _serviceComponent JR.null)
+        (set! _serviceName JR.null)
+        (set! _size (JR.send _runningServicesList jm_size_0))
+        (begin
+            (set! _index 0)
+            (let/ec jbreak (let jloop () (when (< _index _size)
+                (let/ec jcontinue
+            (set! _runningServiceInfo (JR.send _runningServicesList jm_get_1 _index))
+            (set! _serviceComponent (JR.get-field f_service _runningServiceInfo))
+            (set! _serviceName (JR.send _serviceComponent jm_toString_0))
+            (when (>= (JR.indexOf _serviceName _name) 0)
+                (begin
+                (jreturn #t))))
+                (set! _index (JR.i32 (+ _index 1))) (jloop)))))
+        (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat (JR.get-field f_SERVICE_NOT_FOUND_RUNNING this) _name) this (JR.get-field f_IS_SERVICE_RUNNING this))
+        (jreturn #f))))))
+(define (AndroidServicesUtil.jclassValue) AndroidServicesUtil%)
+(JR.registerType "AndroidServicesUtil" AndroidServicesUtil%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define AndroidServicesUtil.jcell_instance 'jnone)
+(define (AndroidServicesUtil.jstatic_instance)
+  (when (eq? AndroidServicesUtil.jcell_instance 'jnone) (set! AndroidServicesUtil.jcell_instance (AndroidServicesUtil.jnew_0)))
+  AndroidServicesUtil.jcell_instance)
+(define (AndroidServicesUtil.jsetstatic_instance value) (set! AndroidServicesUtil.jcell_instance value))
 
-local AndroidServicesUtil = {}
-AndroidServicesUtil.__index = AndroidServicesUtil
-AndroidServicesUtil.className = "AndroidServicesUtil"
+(define (AndroidServicesUtil.jinit_0 this)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_resourceUtil this (ResourceUtil.jm_getInstance_0))
+    (set-field! f_SERVICE_LIMIT_MAX this 1000)
+    (set-field! f_IS_SERVICE_RUNNING this "isServiceRunning")
+    (set-field! f_SERVICE_NOT_FOUND_RUNNING this "Service not found Running: ")
+  (void))
+(define (AndroidServicesUtil.jnew_0)
+  (define this (new AndroidServicesUtil% [jclass "AndroidServicesUtil"]))
+  (AndroidServicesUtil.jinit_0 this)
+  this)
 
-function AndroidServicesUtil:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.resourceUtil = ResourceUtil.getInstance()
-    self.SERVICE_LIMIT_MAX = 1000
-    self.IS_SERVICE_RUNNING = "isServiceRunning"
-    self.SERVICE_NOT_FOUND_RUNNING = "Service not found Running: "
-end
-
-function AndroidServicesUtil.new()
-    local self = setmetatable({}, AndroidServicesUtil)
-    self:_init_fields()
-    return self
-end
-
-
-function AndroidServicesUtil.getInstance()
-        return AndroidServicesUtil.instance
-end
+(define (AndroidServicesUtil.jm_getInstance_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (AndroidServicesUtil.jstatic_instance)))))
 
 
-function AndroidServicesUtil:isServiceRunning(name)
-        local activityManager = self.resourceUtil:getContext():getSystemService(Context.ACTIVITY_SERVICE)
-        local runningServicesList = activityManager:getRunningServices(self.SERVICE_LIMIT_MAX)
-        local runningServiceInfo = nil
-        local serviceComponent = nil
-        local serviceName = nil
-        local size = runningServicesList:size()
-        for index = 0, size - 1 do
-            runningServiceInfo = runningServicesList:get(index)
-            serviceComponent = runningServiceInfo.service
-            serviceName = tostring(serviceComponent)
-            if ((string.find(serviceName, name, 1, true) or 0) - 1) >= 0 then
-                return true
-            end
-        end
-        self.logUtil:putF(self.SERVICE_NOT_FOUND_RUNNING .. name, self, self.IS_SERVICE_RUNNING)
-        return false
-end
-
-AndroidServicesUtil.instance = AndroidServicesUtil.new()
-
-return AndroidServicesUtil
 

@@ -1,77 +1,70 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2022 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.media.image
+#lang racket/base
+;; 
+;; AllBinary Open License Version 1 
+;; Copyright (c) 2022 AllBinary 
+;;  
+;; By agreeing to this license you and any business entity you represent are 
+;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;  
+;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;  
+;; Created By: Travis Berthelot 
+;;   
+;; Generated Code Do Not Modify
+;; package org.allbinary.media.image
 
--- local BufferedImage = require("java.awt.image.BufferedImage")
--- local IOException = require("java.io.IOException")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local StringUtil = require("org.allbinary.logic.string.StringUtil")
+(require racket/class racket/lazy-require
+  "../../../../allbinary_java.rkt"
+  "../../../../java/awt/image/BufferedImage.rkt"
+  "../../../../java/io/IOException.rkt")
+(lazy-require ["../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/logic/string/StringUtil.rkt" (StringUtil.jm_getInstance_0)])
+(provide (all-defined-out))
 
-local function java_new_array(default, size, ...)
-    local array = {n = size}
-    for index = 1, size do
-        if select("#", ...) > 0 then array[index] = java_new_array(default, ...) else array[index] = default end
-    end
-    return array
-end
+(define CanvasTrimUtil%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.image.CanvasTrimUtil")
+    (field [f_logUtil JR.null])
+    (field [f_stringUtil JR.null])
+    (define/public (jm_process_6 _imageProcessorInput _cutCanvasFromLeftReduction _cutCanvasFromTopReduction _cutCanvasFromRightReduction _cutCanvasFromBottomReduction _visitor)
+    (let ([_bufferedImageArray JR.null][_subBufferedImageArray JR.null][_size JR.null][_bufferedImage JR.null][_index JR.null])
+      (let/ec jreturn
+        (set! _bufferedImageArray (JR.send _imageProcessorInput jm_getBufferedImageArray_0))
+        (set! _subBufferedImageArray (JR.newArray JR.null (JR.length _bufferedImageArray)))
+        (set! _size (JR.length _bufferedImageArray))
+        (set! _bufferedImage JR.null)
+        (begin
+            (set! _index 0)
+            (let/ec jbreak (let jloop () (when (< _index _size)
+                (let/ec jcontinue
+            (set! _bufferedImage (vector-ref _bufferedImageArray _index))
+            (vector-set! _subBufferedImageArray _index (JR.send _bufferedImage jm_getSubimage_4 _cutCanvasFromLeftReduction _cutCanvasFromTopReduction (JR.i32 (- (JR.i32 (- (JR.send _bufferedImage jm_getWidth_0) _cutCanvasFromLeftReduction)) _cutCanvasFromRightReduction)) (JR.i32 (- (JR.i32 (- (JR.send _bufferedImage jm_getHeight_0) _cutCanvasFromTopReduction)) _cutCanvasFromBottomReduction))))
+            (JR.send _visitor jm_visit_3 (vector-ref _subBufferedImageArray _index) (JR.get-field f_EMPTY_STRING (JR.get-field f_stringUtil this)) _index))
+                (set! _index (JR.i32 (+ _index 1))) (jloop))))))))))
+(define (CanvasTrimUtil.jclassValue) CanvasTrimUtil%)
+(JR.registerType "CanvasTrimUtil" CanvasTrimUtil%)
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define CanvasTrimUtil.jcell_instance 'jnone)
+(define (CanvasTrimUtil.jstatic_instance)
+  (when (eq? CanvasTrimUtil.jcell_instance 'jnone) (set! CanvasTrimUtil.jcell_instance (CanvasTrimUtil.jnew_0)))
+  CanvasTrimUtil.jcell_instance)
+(define (CanvasTrimUtil.jsetstatic_instance value) (set! CanvasTrimUtil.jcell_instance value))
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define (CanvasTrimUtil.jinit_0 this)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_stringUtil this (StringUtil.jm_getInstance_0))
+  (void))
+(define (CanvasTrimUtil.jnew_0)
+  (define this (new CanvasTrimUtil% [jclass "CanvasTrimUtil"]))
+  (CanvasTrimUtil.jinit_0 this)
+  this)
 
-local CanvasTrimUtil = {}
-CanvasTrimUtil.__index = CanvasTrimUtil
-CanvasTrimUtil.className = "CanvasTrimUtil"
-
-function CanvasTrimUtil:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.stringUtil = StringUtil.getInstance()
-end
-
-function CanvasTrimUtil.new()
-    local self = setmetatable({}, CanvasTrimUtil)
-    self:_init_fields()
-    return self
-end
+(define (CanvasTrimUtil.jm_getInstance_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (CanvasTrimUtil.jstatic_instance)))))
 
 
-function CanvasTrimUtil.getInstance()
-        return CanvasTrimUtil.instance
-end
-
-
--- throws IOException
-function CanvasTrimUtil:process(imageProcessorInput, cutCanvasFromLeftReduction, cutCanvasFromTopReduction, cutCanvasFromRightReduction, cutCanvasFromBottomReduction, visitor)
-        local bufferedImageArray = imageProcessorInput:getBufferedImageArray()
-        local subBufferedImageArray = java_new_array(nil, (bufferedImageArray.n or #bufferedImageArray))
-        local size = (bufferedImageArray.n or #bufferedImageArray)
-        local bufferedImage = nil
-        for index = 0, size - 1 do
-            bufferedImage = bufferedImageArray[index + 1]
-            subBufferedImageArray[index + 1] = bufferedImage:getSubimage(cutCanvasFromLeftReduction, cutCanvasFromTopReduction, bufferedImage:getWidth() - cutCanvasFromLeftReduction - cutCanvasFromRightReduction, bufferedImage:getHeight() - cutCanvasFromTopReduction - cutCanvasFromBottomReduction)
-            visitor:visit(subBufferedImageArray[index + 1], self.stringUtil.EMPTY_STRING, index)
-        end
-end
-
-CanvasTrimUtil.instance = CanvasTrimUtil.new()
-
-return CanvasTrimUtil
 

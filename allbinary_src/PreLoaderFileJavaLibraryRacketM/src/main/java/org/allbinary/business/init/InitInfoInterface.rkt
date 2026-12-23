@@ -1,86 +1,56 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.business.init
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.business.init
 
-local AbPath = require("org.allbinary.logic.io.path.AbPath")
+(require racket/class racket/lazy-require
+  "../../../../allbinary_java.rkt")
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define InitInfoInterface%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.business.init.InitInfoInterface")
+    (define/public (jm_isTesting_0)
+      (raise (JR.newException "AbstractMethodError" "isTesting")))
+    (define/public (jm_getTesting_0)
+      (raise (JR.newException "AbstractMethodError" "getTesting")))
+    (define/public (jm_getTestHtmlPath_0)
+      (raise (JR.newException "AbstractMethodError" "getTestHtmlPath")))
+    (define/public (jm_getMainPath_0)
+      (raise (JR.newException "AbstractMethodError" "getMainPath")))
+    (define/public (jm_setTesting_1 _value)
+      (raise (JR.newException "AbstractMethodError" "setTesting")))
+    (define/public (jm_setTestHtmlPath_1 _value)
+      (raise (JR.newException "AbstractMethodError" "setTestHtmlPath")))
+    (define/public (jm_setMainPath_1 _value)
+      (raise (JR.newException "AbstractMethodError" "setMainPath")))
+    (define/public (jm_isTestingValid_1 _testing)
+      (raise (JR.newException "AbstractMethodError" "isTestingValid")))
+    (define/public (jm_isTestHtmlPathValid_1 _value)
+      (raise (JR.newException "AbstractMethodError" "isTestHtmlPathValid")))
+    (define/public (jm_isMainPathValid_1 _value)
+      (raise (JR.newException "AbstractMethodError" "isMainPathValid")))))
+(define (InitInfoInterface.jclassValue) InitInfoInterface%)
+(JR.registerType "InitInfoInterface" InitInfoInterface%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
--- Java interface
-local InitInfoInterface = {}
-InitInfoInterface.__index = InitInfoInterface
-InitInfoInterface.className = "InitInfoInterface"
-
-
-function InitInfoInterface:isTesting()
-    error("abstract method isTesting")
-end
-
-
-function InitInfoInterface:getTesting()
-    error("abstract method getTesting")
-end
-
-
-function InitInfoInterface:getTestHtmlPath()
-    error("abstract method getTestHtmlPath")
-end
-
-
-function InitInfoInterface:getMainPath()
-    error("abstract method getMainPath")
-end
-
-
-function InitInfoInterface:setTesting(value)
-    error("abstract method setTesting")
-end
+(define (InitInfoInterface.jinit_0 this)
+  (void))
+(define (InitInfoInterface.jnew_0)
+  (define this (new InitInfoInterface% [jclass "InitInfoInterface"]))
+  (InitInfoInterface.jinit_0 this)
+  this)
 
 
-function InitInfoInterface:setTestHtmlPath(value)
-    error("abstract method setTestHtmlPath")
-end
-
-
-function InitInfoInterface:setMainPath(value)
-    error("abstract method setMainPath")
-end
-
-
--- throws Exception
-function InitInfoInterface:isTestingValid(testing)
-    error("abstract method isTestingValid")
-end
-
-
-function InitInfoInterface:isTestHtmlPathValid(value)
-    error("abstract method isTestHtmlPathValid")
-end
-
-
-function InitInfoInterface:isMainPathValid(value)
-    error("abstract method isMainPathValid")
-end
-
-return InitInfoInterface
 

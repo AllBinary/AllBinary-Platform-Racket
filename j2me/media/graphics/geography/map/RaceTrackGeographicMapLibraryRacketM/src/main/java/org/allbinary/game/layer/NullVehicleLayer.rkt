@@ -23,6 +23,7 @@
 (define NullVehicleLayer%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.layer.NullVehicleLayer")
     (define/public (jm_getName_0)
     (let ()
       (let/ec jreturn
@@ -166,6 +167,7 @@
     (let ()
       (let/ec jreturn (void))))))
 (define (NullVehicleLayer.jclassValue) NullVehicleLayer%)
+(JR.registerType "NullVehicleLayer" NullVehicleLayer%)
 
 (define NullVehicleLayer.jcell_NULL_VEHICLE_LAYER 'jnone)
 (define (NullVehicleLayer.jstatic_NULL_VEHICLE_LAYER)

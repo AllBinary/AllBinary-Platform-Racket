@@ -296,7 +296,6 @@
 
 (define ScrollSelectionForm.jcell_INSIDE_FORM 'jnone)
 (define (ScrollSelectionForm.jstatic_INSIDE_FORM)
-  (JR.clinitChain PaintableForm%)
   (when (eq? ScrollSelectionForm.jcell_INSIDE_FORM 'jnone) (set! ScrollSelectionForm.jcell_INSIDE_FORM " inside form"))
   ScrollSelectionForm.jcell_INSIDE_FORM)
 (define (ScrollSelectionForm.jsetstatic_INSIDE_FORM value)
@@ -304,7 +303,6 @@
 
 (define ScrollSelectionForm.jcell_IS_IN_FORM 'jnone)
 (define (ScrollSelectionForm.jstatic_IS_IN_FORM)
-  (JR.clinitChain PaintableForm%)
   (when (eq? ScrollSelectionForm.jcell_IS_IN_FORM 'jnone) (set! ScrollSelectionForm.jcell_IS_IN_FORM "isInForm"))
   ScrollSelectionForm.jcell_IS_IN_FORM)
 (define (ScrollSelectionForm.jsetstatic_IS_IN_FORM value)
@@ -312,7 +310,6 @@
 
 (define ScrollSelectionForm.jcell_GET_SELECTED_INDEX 'jnone)
 (define (ScrollSelectionForm.jstatic_GET_SELECTED_INDEX)
-  (JR.clinitChain PaintableForm%)
   (when (eq? ScrollSelectionForm.jcell_GET_SELECTED_INDEX 'jnone) (set! ScrollSelectionForm.jcell_GET_SELECTED_INDEX "getSelectedIndexForPoint"))
   ScrollSelectionForm.jcell_GET_SELECTED_INDEX)
 (define (ScrollSelectionForm.jsetstatic_GET_SELECTED_INDEX value)
@@ -346,7 +343,7 @@
   (JR.clinitChain PaintableForm%)
     (let ([_commonStrings JR.null][_logUtil JR.null])
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (set! _commonStrings (CommonStrings.jm_getInstance_0))
             (set! _logUtil (LogUtil.jm_getInstance_0))
             (JR.send _logUtil jm_put_4 (JR.get-field f_EXCEPTION _commonStrings) _logUtil (JR.get-field f_EXCEPTION _commonStrings) _e)

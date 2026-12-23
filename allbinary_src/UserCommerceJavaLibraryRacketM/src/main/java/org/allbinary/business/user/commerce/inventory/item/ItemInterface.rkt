@@ -1,332 +1,156 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.business.user.commerce.inventory.item
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.business.user.commerce.inventory.item
+
+(require racket/class racket/lazy-require
+  "../../../../../../../allbinary_java.rkt"
+  "../../../../../../../org/allbinary/data/tables/TableMappingInterface.rkt")
+(provide (all-defined-out))
+(provide (all-from-out "../../../../../../../org/allbinary/data/tables/TableMappingInterface.rkt"))
+
+(define ItemInterface%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.business.user.commerce.inventory.item.ItemInterface")
+    (define/public (jm_setId_1 _itemId)
+      (raise (JR.newException "AbstractMethodError" "setId")))
+    (define/public (jm_setNumber_1 _number)
+      (raise (JR.newException "AbstractMethodError" "setNumber")))
+    (define/public (jm_setInBaskets_1 _value)
+      (raise (JR.newException "AbstractMethodError" "setInBaskets")))
+    (define/public (jm_setWeight_1 _value)
+      (raise (JR.newException "AbstractMethodError" "setWeight")))
+    (define/public (jm_setEnabled_1 _value)
+      (raise (JR.newException "AbstractMethodError" "setEnabled")))
+    (define/public (jm_setNewOrUsed_1 _value)
+      (raise (JR.newException "AbstractMethodError" "setNewOrUsed")))
+    (define/public (jm_setSummary_1 _value)
+      (raise (JR.newException "AbstractMethodError" "setSummary")))
+    (define/public (jm_setDistributor_1 _value)
+      (raise (JR.newException "AbstractMethodError" "setDistributor")))
+    (define/public (jm_setIdUsedByDistributor_1 _value)
+      (raise (JR.newException "AbstractMethodError" "setIdUsedByDistributor")))
+    (define/public (jm_setProducedBy_1 _value)
+      (raise (JR.newException "AbstractMethodError" "setProducedBy")))
+    (define/public (jm_setProductionDate_1 _value)
+      (raise (JR.newException "AbstractMethodError" "setProductionDate")))
+    (define/public (jm_setStartProductionDate_1 _value)
+      (raise (JR.newException "AbstractMethodError" "setStartProductionDate")))
+    (define/public (jm_setDescription_1 _value)
+      (raise (JR.newException "AbstractMethodError" "setDescription")))
+    (define/public (jm_setKeywords_1 _value)
+      (raise (JR.newException "AbstractMethodError" "setKeywords")))
+    (define/public (jm_setCategory_1 _value)
+      (raise (JR.newException "AbstractMethodError" "setCategory")))
+    (define/public (jm_setType_1 _value)
+      (raise (JR.newException "AbstractMethodError" "setType")))
+    (define/public (jm_setSmallImage_1 _value)
+      (raise (JR.newException "AbstractMethodError" "setSmallImage")))
+    (define/public (jm_setMediumImage_1 _value)
+      (raise (JR.newException "AbstractMethodError" "setMediumImage")))
+    (define/public (jm_setLargeImage_1 _value)
+      (raise (JR.newException "AbstractMethodError" "setLargeImage")))
+    (define/public (jm_setTimeEntered_1 _value)
+      (raise (JR.newException "AbstractMethodError" "setTimeEntered")))
+    (define/public (jm_setLastModified_1 _value)
+      (raise (JR.newException "AbstractMethodError" "setLastModified")))
+    (define/public (jm_setPrice_1 _value)
+      (raise (JR.newException "AbstractMethodError" "setPrice")))
+    (define/public (jm_setComment_1 _value)
+      (raise (JR.newException "AbstractMethodError" "setComment")))
+    (define/public (jm_setCustoms_1 _value)
+      (raise (JR.newException "AbstractMethodError" "setCustoms")))
+    (define/public (jm_setDownloads_1 _value)
+      (raise (JR.newException "AbstractMethodError" "setDownloads")))
+    (define/public (jm_setGroups_1 _value)
+      (raise (JR.newException "AbstractMethodError" "setGroups")))
+    (define/public (jm_setOptions_1 _value)
+      (raise (JR.newException "AbstractMethodError" "setOptions")))
+    (define/public (jm_setPermissions_1 _value)
+      (raise (JR.newException "AbstractMethodError" "setPermissions")))
+    (define/public (jm_setSpecials_1 _value)
+      (raise (JR.newException "AbstractMethodError" "setSpecials")))
+    (define/public (jm_getId_0)
+      (raise (JR.newException "AbstractMethodError" "getId")))
+    (define/public (jm_getNumber_0)
+      (raise (JR.newException "AbstractMethodError" "getNumber")))
+    (define/public (jm_getInBaskets_0)
+      (raise (JR.newException "AbstractMethodError" "getInBaskets")))
+    (define/public (jm_getWeight_0)
+      (raise (JR.newException "AbstractMethodError" "getWeight")))
+    (define/public (jm_getEnabled_0)
+      (raise (JR.newException "AbstractMethodError" "getEnabled")))
+    (define/public (jm_getNewOrUsed_0)
+      (raise (JR.newException "AbstractMethodError" "getNewOrUsed")))
+    (define/public (jm_getSummary_0)
+      (raise (JR.newException "AbstractMethodError" "getSummary")))
+    (define/public (jm_getDistributor_0)
+      (raise (JR.newException "AbstractMethodError" "getDistributor")))
+    (define/public (jm_getIdUsedByDistributor_0)
+      (raise (JR.newException "AbstractMethodError" "getIdUsedByDistributor")))
+    (define/public (jm_getProducedBy_0)
+      (raise (JR.newException "AbstractMethodError" "getProducedBy")))
+    (define/public (jm_getProductionDate_0)
+      (raise (JR.newException "AbstractMethodError" "getProductionDate")))
+    (define/public (jm_getStartProductionDate_0)
+      (raise (JR.newException "AbstractMethodError" "getStartProductionDate")))
+    (define/public (jm_getDescription_0)
+      (raise (JR.newException "AbstractMethodError" "getDescription")))
+    (define/public (jm_getKeywords_0)
+      (raise (JR.newException "AbstractMethodError" "getKeywords")))
+    (define/public (jm_getCategory_0)
+      (raise (JR.newException "AbstractMethodError" "getCategory")))
+    (define/public (jm_getType_0)
+      (raise (JR.newException "AbstractMethodError" "getType")))
+    (define/public (jm_getSmallImage_0)
+      (raise (JR.newException "AbstractMethodError" "getSmallImage")))
+    (define/public (jm_getMediumImage_0)
+      (raise (JR.newException "AbstractMethodError" "getMediumImage")))
+    (define/public (jm_getLargeImage_0)
+      (raise (JR.newException "AbstractMethodError" "getLargeImage")))
+    (define/public (jm_getTimeEntered_0)
+      (raise (JR.newException "AbstractMethodError" "getTimeEntered")))
+    (define/public (jm_getLastModified_0)
+      (raise (JR.newException "AbstractMethodError" "getLastModified")))
+    (define/public (jm_getPrice_0)
+      (raise (JR.newException "AbstractMethodError" "getPrice")))
+    (define/public (jm_getComment_0)
+      (raise (JR.newException "AbstractMethodError" "getComment")))
+    (define/public (jm_getCustoms_0)
+      (raise (JR.newException "AbstractMethodError" "getCustoms")))
+    (define/public (jm_getDownloads_0)
+      (raise (JR.newException "AbstractMethodError" "getDownloads")))
+    (define/public (jm_getGroups_0)
+      (raise (JR.newException "AbstractMethodError" "getGroups")))
+    (define/public (jm_getOptions_0)
+      (raise (JR.newException "AbstractMethodError" "getOptions")))
+    (define/public (jm_getPermissions_0)
+      (raise (JR.newException "AbstractMethodError" "getPermissions")))
+    (define/public (jm_getSpecials_0)
+      (raise (JR.newException "AbstractMethodError" "getSpecials")))
+    (define/public (jm_getTotal_0)
+      (raise (JR.newException "AbstractMethodError" "getTotal")))))
+(define (ItemInterface.jclassValue) ItemInterface%)
+(JR.registerType "ItemInterface" ItemInterface%)
+
+(define (ItemInterface.jinit_0 this)
+  (void))
+(define (ItemInterface.jnew_0)
+  (define this (new ItemInterface% [jclass "ItemInterface"]))
+  (ItemInterface.jinit_0 this)
+  this)
 
-local Money = require("org.allbinary.business.user.commerce.money.Money")
-local TableMappingInterface = require("org.allbinary.data.tables.TableMappingInterface")
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
-
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
--- Java interface
-local ItemInterface = {}
-ItemInterface.__index = ItemInterface
-ItemInterface.className = "ItemInterface"
-setmetatable(ItemInterface, {__index = TableMappingInterface})
-
-
-function ItemInterface:setId(itemId)
-    error("abstract method setId")
-end
-
-
-function ItemInterface:setNumber(number)
-    error("abstract method setNumber")
-end
-
-
-function ItemInterface:setInBaskets(value)
-    error("abstract method setInBaskets")
-end
-
-
-function ItemInterface:setWeight(value)
-    error("abstract method setWeight")
-end
-
-
-function ItemInterface:setEnabled(value)
-    error("abstract method setEnabled")
-end
-
-
-function ItemInterface:setNewOrUsed(value)
-    error("abstract method setNewOrUsed")
-end
-
-
-function ItemInterface:setSummary(value)
-    error("abstract method setSummary")
-end
-
-
-function ItemInterface:setDistributor(value)
-    error("abstract method setDistributor")
-end
-
-
-function ItemInterface:setIdUsedByDistributor(value)
-    error("abstract method setIdUsedByDistributor")
-end
-
-
-function ItemInterface:setProducedBy(value)
-    error("abstract method setProducedBy")
-end
-
-
-function ItemInterface:setProductionDate(value)
-    error("abstract method setProductionDate")
-end
-
-
-function ItemInterface:setStartProductionDate(value)
-    error("abstract method setStartProductionDate")
-end
-
-
-function ItemInterface:setDescription(value)
-    error("abstract method setDescription")
-end
-
-
-function ItemInterface:setKeywords(value)
-    error("abstract method setKeywords")
-end
-
-
-function ItemInterface:setCategory(value)
-    error("abstract method setCategory")
-end
-
-
-function ItemInterface:setType(value)
-    error("abstract method setType")
-end
-
-
-function ItemInterface:setSmallImage(value)
-    error("abstract method setSmallImage")
-end
-
-
-function ItemInterface:setMediumImage(value)
-    error("abstract method setMediumImage")
-end
-
-
-function ItemInterface:setLargeImage(value)
-    error("abstract method setLargeImage")
-end
-
-
-function ItemInterface:setTimeEntered(value)
-    error("abstract method setTimeEntered")
-end
-
-
-function ItemInterface:setLastModified(value)
-    error("abstract method setLastModified")
-end
-
-
-function ItemInterface:setPrice(value)
-    error("abstract method setPrice")
-end
-
-
-function ItemInterface:setComment(value)
-    error("abstract method setComment")
-end
-
-
-function ItemInterface:setCustoms(value)
-    error("abstract method setCustoms")
-end
-
-
-function ItemInterface:setDownloads(value)
-    error("abstract method setDownloads")
-end
-
-
-function ItemInterface:setGroups(value)
-    error("abstract method setGroups")
-end
-
-
-function ItemInterface:setOptions(value)
-    error("abstract method setOptions")
-end
-
-
-function ItemInterface:setPermissions(value)
-    error("abstract method setPermissions")
-end
-
-
-function ItemInterface:setSpecials(value)
-    error("abstract method setSpecials")
-end
-
-
-function ItemInterface:getId()
-    error("abstract method getId")
-end
-
-
-function ItemInterface:getNumber()
-    error("abstract method getNumber")
-end
-
-
-function ItemInterface:getInBaskets()
-    error("abstract method getInBaskets")
-end
-
-
-function ItemInterface:getWeight()
-    error("abstract method getWeight")
-end
-
-
-function ItemInterface:getEnabled()
-    error("abstract method getEnabled")
-end
-
-
-function ItemInterface:getNewOrUsed()
-    error("abstract method getNewOrUsed")
-end
-
-
-function ItemInterface:getSummary()
-    error("abstract method getSummary")
-end
-
-
-function ItemInterface:getDistributor()
-    error("abstract method getDistributor")
-end
-
-
-function ItemInterface:getIdUsedByDistributor()
-    error("abstract method getIdUsedByDistributor")
-end
-
-
-function ItemInterface:getProducedBy()
-    error("abstract method getProducedBy")
-end
-
-
-function ItemInterface:getProductionDate()
-    error("abstract method getProductionDate")
-end
-
-
-function ItemInterface:getStartProductionDate()
-    error("abstract method getStartProductionDate")
-end
-
-
-function ItemInterface:getDescription()
-    error("abstract method getDescription")
-end
-
-
-function ItemInterface:getKeywords()
-    error("abstract method getKeywords")
-end
-
-
-function ItemInterface:getCategory()
-    error("abstract method getCategory")
-end
-
-
-function ItemInterface:getType()
-    error("abstract method getType")
-end
-
-
-function ItemInterface:getSmallImage()
-    error("abstract method getSmallImage")
-end
-
-
-function ItemInterface:getMediumImage()
-    error("abstract method getMediumImage")
-end
-
-
-function ItemInterface:getLargeImage()
-    error("abstract method getLargeImage")
-end
-
-
-function ItemInterface:getTimeEntered()
-    error("abstract method getTimeEntered")
-end
-
-
-function ItemInterface:getLastModified()
-    error("abstract method getLastModified")
-end
-
-
-function ItemInterface:getPrice()
-    error("abstract method getPrice")
-end
-
-
-function ItemInterface:getComment()
-    error("abstract method getComment")
-end
-
-
-function ItemInterface:getCustoms()
-    error("abstract method getCustoms")
-end
-
-
-function ItemInterface:getDownloads()
-    error("abstract method getDownloads")
-end
-
-
-function ItemInterface:getGroups()
-    error("abstract method getGroups")
-end
-
-
-function ItemInterface:getOptions()
-    error("abstract method getOptions")
-end
-
-
-function ItemInterface:getPermissions()
-    error("abstract method getPermissions")
-end
-
-
-function ItemInterface:getSpecials()
-    error("abstract method getSpecials")
-end
-
-
-function ItemInterface:getTotal()
-    error("abstract method getTotal")
-end
-
-return ItemInterface
 

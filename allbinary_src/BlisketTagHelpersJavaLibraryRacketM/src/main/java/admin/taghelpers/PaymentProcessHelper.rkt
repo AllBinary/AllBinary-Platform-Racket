@@ -1,59 +1,54 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package admin.taghelpers
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package admin.taghelpers
 
--- local HashMap = require("java.util.HashMap")
--- local PageContext = require("javax.servlet.jsp.PageContext")
-local TransformInfoHttpFactory = require("org.allbinary.logic.visual.transform.info.TransformInfoHttpFactory")
-local TransformInfoHttpInterface = require("org.allbinary.logic.visual.transform.info.TransformInfoHttpInterface")
-local PaymentProcessorComponent = require("views.admin.payment.PaymentProcessorComponent")
-local TagHelper = require("admin.taghelpers.TagHelper")
+(require racket/class racket/lazy-require
+  "../../allbinary_java.rkt"
+  "../../java/util/HashMap.rkt"
+  "./TagHelper.rkt")
+(lazy-require ["../../org/allbinary/logic/visual/transform/info/TransformInfoHttpFactory.rkt" (TransformInfoHttpFactory.jm_getInstance_2)])
+(lazy-require ["../../views/admin/payment/PaymentProcessorComponent.rkt" (PaymentProcessorComponent.jnew_1)])
+(provide (all-defined-out))
+(provide (all-from-out "./TagHelper.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define PaymentProcessHelper%
+  (class TagHelper%
+    (super-new)
+    (define/override (jm_getClass_0) "admin.taghelpers.PaymentProcessHelper")
+    (field [f_paymentProcessorComponent JR.null])
+    (define/public (jm_process_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.send (JR.get-field f_paymentProcessorComponent this) jm_view_0)))))))
+(define (PaymentProcessHelper.jclassValue) PaymentProcessHelper%)
+(JR.registerType "PaymentProcessHelper" PaymentProcessHelper%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! PaymentProcessHelper% TagHelper% #f)
 
-local PaymentProcessHelper = {}
-PaymentProcessHelper.__index = PaymentProcessHelper
-PaymentProcessHelper.className = "PaymentProcessHelper"
-setmetatable(PaymentProcessHelper, {__index = TagHelper})
-
-function PaymentProcessHelper:_init_fields()
-    self.paymentProcessorComponent = nil
-end
-
-
-function PaymentProcessHelper.new(propertiesHashMap, pageContext)
-    local self = setmetatable(TagHelper.new(), PaymentProcessHelper)
-    self:_init_fields()
-        local transformInfoInterface = TransformInfoHttpFactory.getInstance(propertiesHashMap, pageContext)
-        self.paymentProcessorComponent = PaymentProcessorComponent.new(transformInfoInterface)
-    return self
-end
+(define (PaymentProcessHelper.jinit_2 this _propertiesHashMap _pageContext)
+  (TagHelper.jinit_0 this)
+    
+    (let ([_transformInfoInterface JR.null])
+      (let/ec jreturn
+        (set! _transformInfoInterface (TransformInfoHttpFactory.jm_getInstance_2 _propertiesHashMap _pageContext))
+        (JR.set-field! f_paymentProcessorComponent this (PaymentProcessorComponent.jnew_1 _transformInfoInterface)))))
+(define (PaymentProcessHelper.jnew_2 _propertiesHashMap _pageContext)
+  (JR.clinitChain TagHelper%)
+  (define this (new PaymentProcessHelper% [jclass "PaymentProcessHelper"]))
+  (PaymentProcessHelper.jinit_2 this _propertiesHashMap _pageContext)
+  this)
 
 
--- throws Exception
-function PaymentProcessHelper:process()
-        return self.paymentProcessorComponent:view()
-end
-
-return PaymentProcessHelper
 

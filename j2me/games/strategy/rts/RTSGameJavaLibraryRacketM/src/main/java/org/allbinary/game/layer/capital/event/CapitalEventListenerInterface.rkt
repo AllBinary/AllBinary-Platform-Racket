@@ -22,9 +22,11 @@
 (define CapitalEventListenerInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.layer.capital.event.CapitalEventListenerInterface")
     (define/public (jm_onCapitalChangeEvent_1 _event)
       (raise (JR.newException "AbstractMethodError" "onCapitalChangeEvent")))))
 (define (CapitalEventListenerInterface.jclassValue) CapitalEventListenerInterface%)
+(JR.registerType "CapitalEventListenerInterface" CapitalEventListenerInterface%)
 
 (define (CapitalEventListenerInterface.jinit_0 this)
   (void))

@@ -1,71 +1,64 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package tags.workflow.processing.basic
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package tags.workflow.processing.basic
 
--- local JspTagException = require("javax.servlet.jsp.JspTagException")
-local DynamicObjectData = require("org.allbinary.business.DynamicObjectData")
-local AbResponseHandler = require("org.allbinary.logic.communication.http.request.AbResponseHandler")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local StoreWorkFlowTag = require("tags.StoreWorkFlowTag")
+(require racket/class racket/lazy-require
+  "../../../../allbinary_java.rkt"
+  "../../../../tags/StoreWorkFlowTag.rkt")
+(lazy-require ["../../../../org/allbinary/business/DynamicObjectData.rkt" (DynamicObjectData.jstatic_NAME)])
+(lazy-require ["../../../../org/allbinary/logic/communication/http/request/AbResponseHandler.rkt" (AbResponseHandler.jm_sendJspTagRedirect_2)])
+(lazy-require ["../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.rkt" (LogConfigTypeFactory.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.rkt" (LogConfigTypes.jstatic_LOGGING)])
+(provide (all-defined-out))
+(provide (all-from-out "../../../../tags/StoreWorkFlowTag.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+;and remove the hidden fields
+(define BasicWorkFlowTag%
+  (class StoreWorkFlowTag%
+    (super-new)
+    (define/override (jm_getClass_0) "tags.workflow.processing.basic.BasicWorkFlowTag")
+    (define/override (jm_doStartTag_0)
+    (let ()
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (AbResponseHandler.jm_sendJspTagRedirect_2 (JR.get-field f_pageContext this) _e)
+            (jreturn (StoreWorkFlowTag.jstatic_SKIP_BODY))))])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_JSPTAG (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.get-field f_START (JR.get-field f_commonStrings this)) this (JR.get-field f_DO_START_TAG (JR.get-field f_tagStrings this)))))
+            (JR.send (JR.send this jm_getPropertiesHashMap_0) jm_put_2 (DynamicObjectData.jstatic_NAME) "workflows.template.data.BasicStoreWorkFlow")
+            (jreturn (super jm_doStartTag_0))))))))
+(define (BasicWorkFlowTag.jclassValue) BasicWorkFlowTag%)
+(JR.registerType "BasicWorkFlowTag" BasicWorkFlowTag%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! BasicWorkFlowTag% StoreWorkFlowTag% #f)
 
---and remove the hidden fields
-local BasicWorkFlowTag = {}
-BasicWorkFlowTag.__index = BasicWorkFlowTag
-BasicWorkFlowTag.className = "BasicWorkFlowTag"
-setmetatable(BasicWorkFlowTag, {__index = StoreWorkFlowTag})
-
-function BasicWorkFlowTag:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-end
-
-
-function BasicWorkFlowTag.new()
-    local self = setmetatable(StoreWorkFlowTag.new(), BasicWorkFlowTag)
-    self:_init_fields()
-        if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().JSPTAG) then
-            self.logUtil:putF(self.commonStrings.START, self, self.commonStrings.CONSTRUCTOR)
-        end
-    return self
-end
+(define (BasicWorkFlowTag.jinit_0 this)
+  (StoreWorkFlowTag.jinit_0 this)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (let ()
+      (let/ec jreturn
+        (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_JSPTAG (LogConfigTypeFactory.jm_getInstance_0)))
+            (begin
+            (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.get-field f_START (JR.get-field f_commonStrings this)) this (JR.get-field f_CONSTRUCTOR (JR.get-field f_commonStrings this))))))))
+(define (BasicWorkFlowTag.jnew_0)
+  (JR.clinitChain StoreWorkFlowTag%)
+  (define this (new BasicWorkFlowTag% [jclass "BasicWorkFlowTag"]))
+  (BasicWorkFlowTag.jinit_0 this)
+  this)
 
 
--- throws JspTagException
-function BasicWorkFlowTag:doStartTag()
-        local try_ok, try_error = pcall(function()
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().JSPTAG) then
-                self.logUtil:putF(self.commonStrings.START, self, self.tagStrings.DO_START_TAG)
-            end
-            self:getPropertiesHashMap():put(DynamicObjectData.NAME, "workflows.template.data.BasicStoreWorkFlow")
-            return StoreWorkFlowTag.doStartTag(self)
-        end)
-        if not try_ok then
-            local e = try_error
-            AbResponseHandler.sendJspTagRedirect(self.pageContext, e)
-            return self.SKIP_BODY
-        end
-end
-
-return BasicWorkFlowTag
 

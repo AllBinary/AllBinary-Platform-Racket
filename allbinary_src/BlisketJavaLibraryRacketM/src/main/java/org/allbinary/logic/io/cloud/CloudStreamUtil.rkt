@@ -1,100 +1,96 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.logic.io
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.io
 
--- local InputStream = require("java.io.InputStream")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local AbFile = require("org.allbinary.logic.io.file.AbFile")
+(require racket/class racket/lazy-require
+  "../../../../allbinary_java.rkt"
+  "../../../../java/io/InputStream.rkt")
+(lazy-require ["../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.rkt" (LogConfigTypeFactory.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.rkt" (LogConfigTypes.jstatic_LOGGING)])
+(lazy-require ["./AbFileInputStream.rkt" (AbFileInputStream.jm_createFromAbFile_1)])
+(lazy-require ["./AbFileLocalInputStream.rkt" (AbFileLocalInputStream.jnew_1)])
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define CloudStreamUtil%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.io.CloudStreamUtil")
+    (field [f_logUtil JR.null])
+    (define/public (jm_getFile_1 _file)
+    (let ([_inputStream JR.null][_available JR.null])
+      (let/ec jreturn
+        (set! _inputStream (AbFileInputStream.jm_createFromAbFile_1 _file))
+        (set! _available (JR.send _inputStream jm_available_0))
+        (when (> _available 0)
+            (begin
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_VIEW (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat "Cloud File Bytes: " (JR.str _available)) this "processRequest()")))))
+        (jreturn _inputStream))))
+    (define/public (jm_getFileAnyWhere_1 _file)
+    (let ([_inputStream JR.null][_available JR.null])
+      (let/ec jreturn
+        (set! _inputStream (AbFileLocalInputStream.jnew_1 _file))
+        (set! _available (JR.send _inputStream jm_available_0))
+        (if (> _available 0)
+            (begin
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_VIEW (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat "Local File Bytes: " (JR.str _available)) this "processRequest()"))))
+            (begin
+            (set! _inputStream (AbFileInputStream.jm_createFromAbFile_1 _file))
+            (set! _available (JR.send _inputStream jm_available_0))
+            (when (> _available 0)
+                (begin
+                (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_VIEWERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                    (begin
+                    (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat "Cloud File Bytes: " (JR.str _available)) this "processRequest()")))))))
+        (jreturn _inputStream))))
+    (define/public (jm_getFileLocal_1 _file)
+    (let ([_inputStream JR.null][_available JR.null])
+      (let/ec jreturn
+        (set! _inputStream (AbFileLocalInputStream.jnew_1 _file))
+        (set! _available (JR.send _inputStream jm_available_0))
+        (when (> _available 0)
+            (begin
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_VIEW (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat "Local File Bytes: " (JR.str _available)) this "processRequest()")))))
+        (jreturn _inputStream))))))
+(define (CloudStreamUtil.jclassValue) CloudStreamUtil%)
+(JR.registerType "CloudStreamUtil" CloudStreamUtil%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define CloudStreamUtil.jcell_instance 'jnone)
+(define (CloudStreamUtil.jstatic_instance)
+  (when (eq? CloudStreamUtil.jcell_instance 'jnone) (set! CloudStreamUtil.jcell_instance (CloudStreamUtil.jnew_0)))
+  CloudStreamUtil.jcell_instance)
+(define (CloudStreamUtil.jsetstatic_instance value) (set! CloudStreamUtil.jcell_instance value))
 
-local CloudStreamUtil = {}
-CloudStreamUtil.__index = CloudStreamUtil
-CloudStreamUtil.className = "CloudStreamUtil"
+(define (CloudStreamUtil.jinit_0 this)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+  (void))
+(define (CloudStreamUtil.jnew_0)
+  (define this (new CloudStreamUtil% [jclass "CloudStreamUtil"]))
+  (CloudStreamUtil.jinit_0 this)
+  this)
 
-function CloudStreamUtil:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-end
-
-function CloudStreamUtil.new()
-    local self = setmetatable({}, CloudStreamUtil)
-    self:_init_fields()
-    return self
-end
-
-
-function CloudStreamUtil.getInstance()
-        return CloudStreamUtil.instance
-end
+(define (CloudStreamUtil.jm_getInstance_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (CloudStreamUtil.jstatic_instance)))))
 
 
--- throws Exception
-function CloudStreamUtil:getFile(file)
-        local inputStream = AbFileInputStream.createFromAbFile(file)
-        local available = inputStream:available()
-        if available > 0 then
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().VIEW) then
-                self.logUtil:putF("Cloud File Bytes: " .. tostring(available), self, "processRequest()")
-            end
-        end
-        return inputStream
-end
-
-
--- throws Exception
-function CloudStreamUtil:getFileAnyWhere(file)
-        local inputStream = AbFileLocalInputStream.new(file)
-        local available = inputStream:available()
-        if available > 0 then
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().VIEW) then
-                self.logUtil:putF("Local File Bytes: " .. tostring(available), self, "processRequest()")
-            end
-        else
-            inputStream = AbFileInputStream.createFromAbFile(file)
-            available = inputStream:available()
-            if available > 0 then
-                if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().VIEWERROR) then
-                    self.logUtil:putF("Cloud File Bytes: " .. tostring(available), self, "processRequest()")
-                end
-            end
-        end
-        return inputStream
-end
-
-
--- throws Exception
-function CloudStreamUtil:getFileLocal(file)
-        local inputStream = AbFileLocalInputStream.new(file)
-        local available = inputStream:available()
-        if available > 0 then
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().VIEW) then
-                self.logUtil:putF("Local File Bytes: " .. tostring(available), self, "processRequest()")
-            end
-        end
-        return inputStream
-end
-
-CloudStreamUtil.instance = CloudStreamUtil.new()
-
-return CloudStreamUtil
 

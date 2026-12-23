@@ -26,11 +26,13 @@
 (define BasicArrayListCacheable%
   (class BasicArrayListD%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.util.cache.BasicArrayListCacheable")
     (define/public (jm_getKey_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0))))))))
+        (jreturn (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0))))))))
 (define (BasicArrayListCacheable.jclassValue) BasicArrayListCacheable%)
+(JR.registerType "BasicArrayListCacheable" BasicArrayListCacheable%)
 
 (JR.registerClass! BasicArrayListCacheable% BasicArrayListD% #f)
 

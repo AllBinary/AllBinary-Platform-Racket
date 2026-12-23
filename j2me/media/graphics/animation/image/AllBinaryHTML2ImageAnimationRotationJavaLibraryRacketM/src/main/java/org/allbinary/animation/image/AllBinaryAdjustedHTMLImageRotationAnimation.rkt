@@ -1,85 +1,74 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.animation.image
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.animation.image
 
--- local Graphics = require("javax.microedition.lcdui.Graphics")
--- local Image = require("javax.microedition.lcdui.Image")
-local AnimationBehavior = require("org.allbinary.animation.AnimationBehavior")
-local AngleInfo = require("org.allbinary.math.AngleInfo")
-local AllBinaryHTMLImageRotationAnimation = require("org.allbinary.animation.image.AllBinaryHTMLImageRotationAnimation")
+(require racket/class racket/lazy-require
+  "../../../../allbinary_java.rkt"
+  "./AllBinaryHTMLImageRotationAnimation.rkt")
+(provide (all-defined-out))
+(provide (all-from-out "./AllBinaryHTMLImageRotationAnimation.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define AllBinaryAdjustedHTMLImageRotationAnimation%
+  (class AllBinaryHTMLImageRotationAnimation%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.animation.image.AllBinaryAdjustedHTMLImageRotationAnimation")
+    (field [f_dx 0])
+    (field [f_dy 0])
+    (define/public (jm_init_2 _dx _dy)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_dx this _dx)
+        (JR.set-field! f_dy this _dy))))
+    (define/override (jm_setDx_1 _dx)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_dx this _dx))))
+    (define/override (jm_getDx_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_dx this)))))
+    (define/override (jm_setDy_1 _dy)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_dy this _dy))))
+    (define/override (jm_getDy_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_dy this)))))
+    (define/override (jm_paintXY_3 _graphics _x _y)
+    (let ()
+      (let/ec jreturn
+        (super jm_paintXY_3 _graphics (JR.i32 (+ _x (JR.get-field f_dx this))) (JR.i32 (+ _y (JR.get-field f_dy this)))))))))
+(define (AllBinaryAdjustedHTMLImageRotationAnimation.jclassValue) AllBinaryAdjustedHTMLImageRotationAnimation%)
+(JR.registerType "AllBinaryAdjustedHTMLImageRotationAnimation" AllBinaryAdjustedHTMLImageRotationAnimation%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! AllBinaryAdjustedHTMLImageRotationAnimation% AllBinaryHTMLImageRotationAnimation% #f)
 
-local AllBinaryAdjustedHTMLImageRotationAnimation = {}
-AllBinaryAdjustedHTMLImageRotationAnimation.__index = AllBinaryAdjustedHTMLImageRotationAnimation
-AllBinaryAdjustedHTMLImageRotationAnimation.className = "AllBinaryAdjustedHTMLImageRotationAnimation"
-setmetatable(AllBinaryAdjustedHTMLImageRotationAnimation, {__index = AllBinaryHTMLImageRotationAnimation})
-
-function AllBinaryAdjustedHTMLImageRotationAnimation:_init_fields()
-    self.dx = 0
-    self.dy = 0
-end
-
-
-function AllBinaryAdjustedHTMLImageRotationAnimation.new(originalImage, image, angleInfo, totalAngle, dx, dy, animationBehavior)
-    local self = setmetatable(AllBinaryHTMLImageRotationAnimation.new(originalImage, image, angleInfo, totalAngle, animationBehavior), AllBinaryAdjustedHTMLImageRotationAnimation)
-    self:_init_fields()
-        -- super(...) made self above
-        self:init(dx, dy)
-    return self
-end
-
-
--- throws Exception
-function AllBinaryAdjustedHTMLImageRotationAnimation:init(dx, dy)
-        self.dx = dx
-        self.dy = dy
-end
-
-
-function AllBinaryAdjustedHTMLImageRotationAnimation:setDx(dx)
-        self.dx = dx
-end
-
-
-function AllBinaryAdjustedHTMLImageRotationAnimation:getDx()
-        return self.dx
-end
-
-
-function AllBinaryAdjustedHTMLImageRotationAnimation:setDy(dy)
-        self.dy = dy
-end
-
-
-function AllBinaryAdjustedHTMLImageRotationAnimation:getDy()
-        return self.dy
-end
+(define (AllBinaryAdjustedHTMLImageRotationAnimation.jinit_7 this _originalImage _image _angleInfo _totalAngle _dx _dy _animationBehavior)
+  (AllBinaryHTMLImageRotationAnimation.jinit_5 this _originalImage _image _angleInfo _totalAngle _animationBehavior)
+    
+    
+    (let ()
+      (let/ec jreturn
+        (void)
+        (JR.send this jm_init_2 _dx _dy))))
+(define (AllBinaryAdjustedHTMLImageRotationAnimation.jnew_7 _originalImage _image _angleInfo _totalAngle _dx _dy _animationBehavior)
+  (JR.clinitChain AllBinaryHTMLImageRotationAnimation%)
+  (define this (new AllBinaryAdjustedHTMLImageRotationAnimation% [jclass "AllBinaryAdjustedHTMLImageRotationAnimation"]))
+  (AllBinaryAdjustedHTMLImageRotationAnimation.jinit_7 this _originalImage _image _angleInfo _totalAngle _dx _dy _animationBehavior)
+  this)
 
 
-function AllBinaryAdjustedHTMLImageRotationAnimation:paintXY(graphics, x, y)
-        AllBinaryHTMLImageRotationAnimation.paintXY(self, graphics, x + self.dx, y + self.dy)
-end
-
-return AllBinaryAdjustedHTMLImageRotationAnimation
 

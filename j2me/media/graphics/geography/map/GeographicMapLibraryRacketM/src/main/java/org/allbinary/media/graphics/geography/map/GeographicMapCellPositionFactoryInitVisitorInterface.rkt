@@ -21,9 +21,11 @@
 (define GeographicMapCellPositionFactoryInitVisitorInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.graphics.geography.map.GeographicMapCellPositionFactoryInitVisitorInterface")
     (define/public (jm_visit_2 _tiledLayer _cellPosition)
       (raise (JR.newException "AbstractMethodError" "visit")))))
 (define (GeographicMapCellPositionFactoryInitVisitorInterface.jclassValue) GeographicMapCellPositionFactoryInitVisitorInterface%)
+(JR.registerType "GeographicMapCellPositionFactoryInitVisitorInterface" GeographicMapCellPositionFactoryInitVisitorInterface%)
 
 (define (GeographicMapCellPositionFactoryInitVisitorInterface.jinit_0 this)
   (void))

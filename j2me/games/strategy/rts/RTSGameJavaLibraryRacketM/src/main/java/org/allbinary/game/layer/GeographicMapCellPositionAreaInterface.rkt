@@ -21,6 +21,7 @@
 (define GeographicMapCellPositionAreaInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.layer.GeographicMapCellPositionAreaInterface")
     (define/public (jm_getNextSurroundingGeographicMapCellPosition_0)
       (raise (JR.newException "AbstractMethodError" "getNextSurroundingGeographicMapCellPosition")))
     (define/public (jm_getOccupyingGeographicMapCellPositionList_0)
@@ -30,6 +31,7 @@
     (define/public (jm_update_1 _geographicMapInterface)
       (raise (JR.newException "AbstractMethodError" "update")))))
 (define (GeographicMapCellPositionAreaInterface.jclassValue) GeographicMapCellPositionAreaInterface%)
+(JR.registerType "GeographicMapCellPositionAreaInterface" GeographicMapCellPositionAreaInterface%)
 
 (define (GeographicMapCellPositionAreaInterface.jinit_0 this)
   (void))

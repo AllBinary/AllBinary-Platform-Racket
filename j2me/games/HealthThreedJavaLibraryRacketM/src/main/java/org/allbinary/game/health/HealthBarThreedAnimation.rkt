@@ -1,119 +1,111 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.game.health
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.game.health
 
--- local GL10 = require("javax.microedition.khronos.opengles.GL10")
--- local Graphics = require("javax.microedition.lcdui.Graphics")
-local ColorBufferList = require("min3d.core.ColorBufferList")
-local Number3dBufferList = require("min3d.core.Number3dBufferList")
-local Rectangle = require("min3d.objectPrimitives.Rectangle")
-local Number3d = require("min3d.vos.Number3d")
-local OpenGLESGraphics = require("org.allbinary.device.OpenGLESGraphics")
-local Object3dProcessor = require("org.allbinary.graphics.threed.min3d.renderer.Object3dProcessor")
-local Object3dProcessorUtil = require("org.allbinary.graphics.threed.min3d.renderer.Object3dProcessorUtil")
-local BasicColorFactory = require("org.allbinary.graphics.color.BasicColorFactory")
-local AllBinaryLayer = require("org.allbinary.layer.AllBinaryLayer")
-local ViewPositionBase = require("org.allbinary.view.ViewPositionBase")
-local HealthBarAnimation = require("org.allbinary.game.health.HealthBarAnimation")
+(require racket/class racket/lazy-require
+  "../../../../allbinary_java.rkt"
+  "./HealthBarAnimation.rkt")
+(lazy-require ["../../../../min3d/objectPrimitives/Rectangle.rkt" (Rectangle.jnew_5)])
+(lazy-require ["../../../../org/allbinary/graphics/threed/min3d/renderer/Object3dProcessorUtil.rkt" (Object3dProcessorUtil.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/graphics/color/BasicColorFactory.rkt" (BasicColorFactory.jm_getInstance_0)])
+(provide (all-defined-out))
+(provide (all-from-out "./HealthBarAnimation.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define HealthBarThreedAnimation%
+  (class HealthBarAnimation%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.health.HealthBarThreedAnimation")
+    (field [f_rectangle JR.null])
+    (field [f_object3dProcessor JR.null])
+    (define/public (jm_updateColor_0)
+    (let ([_colorBufferList JR.null][_size JR.null][_index JR.null])
+      (let/ec jreturn
+        (set! _colorBufferList (JR.send (JR.send (JR.get-field f_rectangle this) jm_getVertices_0) jm_getColor4BufferList_0))
+        (set! _size (JR.send _colorBufferList jm_size_0))
+        (begin
+            (set! _index _size)
+            (let/ec jbreak (let jloop () (when (>= (let ([jvalue (JR.i32 (- _index 1))]) (set! _index jvalue) jvalue) 0)
+                (let/ec jcontinue
+            (JR.send _colorBufferList jm_set_2 _index (JR.get-field f_basicColor this))) (jloop))))))))
+    (define/public (jm_updateSize_0)
+    (let ([_number3dBufferList JR.null][_width JR.null][_height JR.null][_segsH JR.null][_segsW JR.null][_row JR.null][_col JR.null][_w JR.null][_h JR.null][_width5 JR.null][_height5 JR.null][_index JR.null])
+      (let/ec jreturn
+        (set! _number3dBufferList (JR.send (JR.send (JR.get-field f_rectangle this) jm_getVertices_0) jm_getPointsOnFacesNumber3dBufferList_0))
+        (set! _width (JR.get-field f_x2 this))
+        (set! _height (JR.i32 (* (JR.get-field f_thickness this) 2)))
+        (set! _segsH 1)
+        (set! _segsW 1)
+        (set! _row 0)
+        (set! _col 0)
+        (set! _w (JR.f32 (JR.idiv _width _segsW)))
+        (set! _h (JR.f32 (JR.idiv _height _segsH)))
+        (set! _width5 (JR.f32 (JR.fdiv (JR.f32 _width) (JR.f32 2.0))))
+        (set! _height5 (JR.f32 (JR.fdiv (JR.f32 _height) (JR.f32 2.0))))
+        (set! _index 0)
+        (begin
+            (set! _row 0)
+            (let/ec jbreak (let jloop () (when (<= _row _segsH)
+                (let/ec jcontinue
+            (begin
+                (set! _col 0)
+                (let/ec jbreak (let jloop () (when (<= _col _segsW)
+                    (let/ec jcontinue
+                (JR.send _number3dBufferList jm_set_4 (let ([jvalue _index]) (set! _index (JR.i32 (+ _index 1))) jvalue) (JR.f32 (- (JR.f32 (* (JR.f32 _col) _w)) _width5)) (JR.f32 (- (JR.f32 (* (JR.f32 _row) _h)) _height5)) (JR.f32 0.0)))
+                    (set! _col (JR.i32 (+ _col 1))) (jloop))))))
+                (set! _row (JR.i32 (+ _row 1))) (jloop))))))))
+    (define/override (jm_onHealthChange_1 _newX2)
+    (let ()
+      (let/ec jreturn
+        (super jm_onHealthChange_1 _newX2)
+        (JR.send this jm_updateColor_0)
+        (JR.send this jm_updateSize_0))))
+    (define/override (jm_paintThreedXYZ_4 _graphics _x _y _z)
+    (let ([_openGLESGraphics JR.null][_gl JR.null][_viewPosition JR.null][_positionNumber3d JR.null])
+      (let/ec jreturn
+        (set! _openGLESGraphics _graphics)
+        (set! _gl (JR.send _openGLESGraphics jm_getGl10_0))
+        (set! _viewPosition (JR.send (JR.get-field f_allbinaryLayer this) jm_getViewPosition_0))
+        (set! _positionNumber3d (JR.send (JR.get-field f_rectangle this) jm_getPosition_0))
+        (JR.set-field! f_x _positionNumber3d (JR.d2i (- (JR.f32 (JR.send _viewPosition jm_getX_0)))))
+        (JR.set-field! f_z _positionNumber3d (JR.d2i (- (JR.f32 (JR.send _viewPosition jm_getY_0)))))
+        (JR.set-field! f_y _positionNumber3d (JR.i32 (+ (JR.send _viewPosition jm_getZ_0) (JR.send (JR.get-field f_allbinaryLayer this) jm_getHeight_0))))
+        (JR.send (JR.get-field f_object3dProcessor this) jm_drawObject_2 _gl (JR.get-field f_rectangle this)))))))
+(define (HealthBarThreedAnimation.jclassValue) HealthBarThreedAnimation%)
+(JR.registerType "HealthBarThreedAnimation" HealthBarThreedAnimation%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! HealthBarThreedAnimation% HealthBarAnimation% #f)
 
-local HealthBarThreedAnimation = {}
-HealthBarThreedAnimation.__index = HealthBarThreedAnimation
-HealthBarThreedAnimation.className = "HealthBarThreedAnimation"
-setmetatable(HealthBarThreedAnimation, {__index = HealthBarAnimation})
-
-function HealthBarThreedAnimation:_init_fields()
-    self.rectangle = nil
-    self.basicColorFactory = BasicColorFactory.getInstance()
-    self.object3dProcessor = Object3dProcessorUtil.getInstance():getInstanceObject3dProcessor()
-end
-
-
-function HealthBarThreedAnimation.new(layerInterface, location)
-    local self = setmetatable(HealthBarAnimation.new(layerInterface, location), HealthBarThreedAnimation)
-    self:_init_fields()
-        -- super(...) made self above
-        self.basicColor = self.basicColorFactory.GREEN
-        self.colorP = math.tointeger(self.basicColor // 1)
-        self.rectangle = Rectangle.new(0, 0, 1, 1, self.basicColor)
-        self.rectangle:setDoubleSidedEnabled(true)
-        self.rectangle:setNormalsEnabled(false)
-        self.rectangle:setTexturesEnabled(false)
-    return self
-end
+(define (HealthBarThreedAnimation.jinit_2 this _layerInterface _location)
+  (HealthBarAnimation.jinit_2 this _layerInterface _location)
+    
+    (set-field! f_basicColorFactory this (BasicColorFactory.jm_getInstance_0))
+    (set-field! f_object3dProcessor this (JR.send (Object3dProcessorUtil.jm_getInstance_0) jm_getInstanceObject3dProcessor_0))
+    (let ()
+      (let/ec jreturn
+        (void)
+        (JR.set-field! f_basicColor this (JR.get-field f_GREEN (JR.get-field f_basicColorFactory this)))
+        (JR.set-field! f_colorP this (JR.valueCall (JR.get-field f_basicColor this) 'jm_intValue_0))
+        (JR.set-field! f_rectangle this (Rectangle.jnew_5 0 0 1 1 (JR.get-field f_basicColor this)))
+        (JR.send (JR.get-field f_rectangle this) jm_setDoubleSidedEnabled_1 #t)
+        (JR.send (JR.get-field f_rectangle this) jm_setNormalsEnabled_1 #f)
+        (JR.send (JR.get-field f_rectangle this) jm_setTexturesEnabled_1 #f))))
+(define (HealthBarThreedAnimation.jnew_2 _layerInterface _location)
+  (JR.clinitChain HealthBarAnimation%)
+  (define this (new HealthBarThreedAnimation% [jclass "HealthBarThreedAnimation"]))
+  (HealthBarThreedAnimation.jinit_2 this _layerInterface _location)
+  this)
 
 
-function HealthBarThreedAnimation:updateColor()
-        local colorBufferList = self.rectangle:getVertices():getColor4BufferList()
-        local size = colorBufferList:size()
-        do
-            local index = size
-            while (function() index = index - 1 return index end)() >= 0 do
-            colorBufferList:set(index, self.basicColor)
-            end
-        end
-end
-
-
-function HealthBarThreedAnimation:updateSize()
-        local number3dBufferList = self.rectangle:getVertices():getPointsOnFacesNumber3dBufferList()
-        local width = self.x2
-        local height = self.thickness * 2
-        local segsH = 1
-        local segsW = 1
-        local row = 0
-        local col = 0
-        local w = (java_idiv(width, segsW) + 0.0)
-        local h = (java_idiv(height, segsH) + 0.0)
-        local width5 = (width + 0.0) / 2.0
-        local height5 = (height + 0.0) / 2.0
-        local index = 0
-        for row = 0, segsH do
-            for col = 0, segsW do
-                number3dBufferList:set((function() local value = index index = value + 1 return value end)(), (col + 0.0) * w - width5, (row + 0.0) * h - height5, 0.0)
-            end
-        end
-end
-
-
-function HealthBarThreedAnimation:onHealthChange(newX2)
-        HealthBarAnimation.onHealthChange(self, newX2)
-        self:updateColor()
-        self:updateSize()
-end
-
-
-function HealthBarThreedAnimation:paintThreedXYZ(graphics, x, y, z)
-        local openGLESGraphics = graphics
-        local gl = openGLESGraphics:getGl10()
-        local viewPosition = self.allbinaryLayer:getViewPosition()
-        local positionNumber3d = self.rectangle:getPosition()
-        positionNumber3d.x = -((viewPosition:getX() + 0.0))
-        positionNumber3d.z = -((viewPosition:getY() + 0.0))
-        positionNumber3d.y = viewPosition:getZ() + self.allbinaryLayer:getHeight()
-        self.object3dProcessor:drawObject(gl, self.rectangle)
-end
-
-return HealthBarThreedAnimation
 

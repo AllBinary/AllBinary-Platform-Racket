@@ -1,175 +1,155 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.media.audio
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.media.audio
 
--- local IOException = require("java.io.IOException")
--- local InputStream = require("java.io.InputStream")
--- local MediaException = require("javax.microedition.media.MediaException")
--- local Player = require("javax.microedition.media.Player")
-local TsUtil = require("org.allbinary.TsUtil")
-local Features = require("org.allbinary.game.configuration.feature.Features")
-local GameFeatureFactory = require("org.allbinary.game.configuration.feature.GameFeatureFactory")
-local ProgressCanvasFactory = require("org.allbinary.graphics.canvas.transition.progress.ProgressCanvasFactory")
-local ABSystemWrapper = require("org.allbinary.logic.ABSystemWrapper")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local CommonLabels = require("org.allbinary.string.CommonLabels")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
+(require racket/class racket/lazy-require
+  "../../../../allbinary_java.rkt"
+  "../../../../java/io/IOException.rkt"
+  "../../../../java/io/InputStream.rkt")
+(lazy-require ["../../../../javax/microedition/media/MediaException.rkt" (MediaException.jnew_1)])
+(lazy-require ["../../../../org/allbinary/TsUtil.rkt" (TsUtil.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/game/configuration/feature/Features.rkt" (Features.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/game/configuration/feature/GameFeatureFactory.rkt" (GameFeatureFactory.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/graphics/canvas/transition/progress/ProgressCanvasFactory.rkt" (ProgressCanvasFactory.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/string/CommonLabels.rkt" (CommonLabels.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
+(lazy-require ["./Sounds.rkt" (Sounds.jnew_1)])
+(lazy-require ["./AndroidMediaPlayerWrapper.rkt" (AndroidMediaPlayerWrapper.jnew_1 AndroidMediaPlayerWrapper.jclassValue)])
+(lazy-require ["./MediaPlayerUtil.rkt" (MediaPlayerUtil.jm_getInstance_0)])
+(lazy-require ["./NoPlayer.rkt" (NoPlayer.jstatic_NO_PLAYER)])
+(provide (all-defined-out))
 
--- Java library Throwable. tostring gives the message like Java getMessage.
-local function java_exception(className, message, cause)
-    if cause == nil and type(message) == "table" then
-        cause = message
-        message = tostring(message)
-    end
-    local exception = {className = className, message = message, cause = cause}
-    function exception:getMessage() return self.message end
-    function exception:getCause() return self.cause end
-    function exception:printStackTrace() print(debug.traceback(tostring(self))) end
-    return setmetatable(exception, {__tostring = function(self) if self.message ~= nil then return tostring(self.message) end return self.className end})
-end
+;AndroidMediaMIDPLibrary
+(define AllBinaryMediaManager%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.audio.AllBinaryMediaManager")))
+(define (AllBinaryMediaManager.jclassValue) AllBinaryMediaManager%)
+(JR.registerType "AllBinaryMediaManager" AllBinaryMediaManager%)
 
-local function java_instanceof(object, class)
-    local metatable = getmetatable(object)
-    while metatable do
-        if metatable == class then return true end
-        local parent = getmetatable(metatable)
-        metatable = parent and parent.__index
-    end
-    return false
-end
+(define AllBinaryMediaManager.jcell_THIS 'jnone)
+(define (AllBinaryMediaManager.jstatic_THIS)
+  (when (eq? AllBinaryMediaManager.jcell_THIS 'jnone) (set! AllBinaryMediaManager.jcell_THIS "AllBinaryMediaManagerAndroid"))
+  AllBinaryMediaManager.jcell_THIS)
+(define (AllBinaryMediaManager.jsetstatic_THIS value) (set! AllBinaryMediaManager.jcell_THIS value))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define AllBinaryMediaManager.jcell_mostUsedTotal 'jnone)
+(define (AllBinaryMediaManager.jstatic_mostUsedTotal)
+  (when (eq? AllBinaryMediaManager.jcell_mostUsedTotal 'jnone) (set! AllBinaryMediaManager.jcell_mostUsedTotal 0))
+  AllBinaryMediaManager.jcell_mostUsedTotal)
+(define (AllBinaryMediaManager.jsetstatic_mostUsedTotal value) (set! AllBinaryMediaManager.jcell_mostUsedTotal value))
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define (AllBinaryMediaManager.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
+(define (AllBinaryMediaManager.jnew_0)
+  (define this (new AllBinaryMediaManager% [jclass "AllBinaryMediaManager"]))
+  (AllBinaryMediaManager.jinit_0 this)
+  this)
 
---AndroidMediaMIDPLibrary
-local AllBinaryMediaManager = {}
-AllBinaryMediaManager.__index = AllBinaryMediaManager
-AllBinaryMediaManager.className = "AllBinaryMediaManager"
+(define (AllBinaryMediaManager.jm_isMuted_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn #f))))
 
+(define (AllBinaryMediaManager.jm_setMuted_1 _aMuted)
+    (let ()
+      (let/ec jreturn (void))))
 
-function AllBinaryMediaManager.new()
-    local self = setmetatable({}, AllBinaryMediaManager)
-    return self
-end
+(define (AllBinaryMediaManager.jm_update_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn #t))))
 
+(define (AllBinaryMediaManager.jm_init_1 _soundsFactoryInterface)
+    (let ([_logUtil JR.null][_commonString JR.null])
+      (let/ec jreturn
+        (set! _logUtil (LogUtil.jm_getInstance_0))
+        (set! _commonString (CommonStrings.jm_getInstance_0))
+        (JR.send _logUtil jm_putF_3 (JR.get-field f_START _commonString) (AllBinaryMediaManager.jstatic_THIS) (JR.get-field f_INIT _commonString))
+        (AllBinaryMediaManager.jm_shutdown_1 _soundsFactoryInterface)
+        (JR.send (ProgressCanvasFactory.jm_getInstance_0) jm_addNormalPortion_2 50 "Media Manager")
+        (JR.send (TsUtil.jm_getInstance_0) jm_gc_0)
+        (JR.send (Sounds.jnew_1 _soundsFactoryInterface) jm_init_0)
+        (JR.send _logUtil jm_putF_3 (JR.get-field f_END _commonString) (AllBinaryMediaManager.jstatic_THIS) (JR.get-field f_INIT _commonString)))))
 
-function AllBinaryMediaManager.isMuted()
-        return false
-end
+(define (AllBinaryMediaManager.jm_shutdown_1 _soundsFactoryInterface)
+    (let ([_logUtil JR.null][_commonString JR.null][_soundInterfaceArray JR.null][_player JR.null][_player2 JR.null][_androidMediaPlayerWrapper JR.null][_i JR.null])
+      (let/ec jreturn
+        (set! _logUtil (LogUtil.jm_getInstance_0))
+        (set! _commonString (CommonStrings.jm_getInstance_0))
+        (JR.send _logUtil jm_putF_3 (JR.get-field f_START _commonString) (AllBinaryMediaManager.jstatic_THIS) "shutdown")
+        (when (JR.send _soundsFactoryInterface jm_isInitialized_0)
+            (begin
+            (JR.send (Sounds.jnew_1 _soundsFactoryInterface) jm_stopAll_0)
+            (set! _soundInterfaceArray (JR.send _soundsFactoryInterface jm_getSoundInterfaceArray_0))
+            (set! _player JR.null)
+            (set! _player2 JR.null)
+            (set! _androidMediaPlayerWrapper JR.null)
+            (begin
+                (set! _i 0)
+                (let/ec jbreak (let jloop () (when (< _i (JR.length _soundInterfaceArray))
+                    (let/ec jcontinue
+                (when (not (JR.null? (vector-ref _soundInterfaceArray _i)))
+                    (begin
+                    (set! _player (JR.send (vector-ref _soundInterfaceArray _i) jm_getPlayerP_0))
+                    (when (not (JR.null? _player))
+                        (begin
+                        (set! _player2 (JR.send _player jm_getPlayerP_0))
+                        (if (is-a? _player2 (AndroidMediaPlayerWrapper.jclassValue))
+                            (begin
+                            (set! _androidMediaPlayerWrapper _player2)
+                            (JR.send (MediaPlayerUtil.jm_getInstance_0) jm_waitForMediaPlayer_1 (JR.send _androidMediaPlayerWrapper jm_getMediaPlayer_0)))
+                            (begin
+                            (raise (JR.newException "Exception" (JR.concat "Unknown Property Player: " (JR.javaClass _player)))))))))))
+                    (set! _i (JR.i32 (+ _i 1))) (jloop)))))
+            (JR.send (Sounds.jnew_1 _soundsFactoryInterface) jm_closeAll_0)
+            (JR.send (TsUtil.jm_getInstance_0) jm_gc_0)
+            (JR.send _soundsFactoryInterface jm_setInitialized_1 #f)
+            (set! AllBinaryMediaManager.jcell_mostUsedTotal 0)))
+        (JR.send _logUtil jm_putF_3 (JR.get-field f_START _commonString) (AllBinaryMediaManager.jstatic_THIS) "shutdown"))))
 
+(define (AllBinaryMediaManager.jm_createPlayer_1 _resource)
+    (let ([_logUtil JR.null])
+      (let/ec jreturn
+        (set! AllBinaryMediaManager.jcell_mostUsedTotal (JR.i32 (+ (AllBinaryMediaManager.jstatic_mostUsedTotal) 1)))
+        (set! _logUtil (LogUtil.jm_getInstance_0))
+        (if (JR.send (Features.jm_getInstance_0) jm_isFeature_1 (JR.get-field f_SOUND (GameFeatureFactory.jm_getInstance_0)))
+            (begin
+            (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+                (JR.send _logUtil jm_put_4 (JR.concat (JR.concat "Could not create AndroidMediaPlayerWrapper using NoPlayer at " (JR.get-field f_TOTAL_LABEL (CommonLabels.jm_getInstance_0))) (JR.str (AllBinaryMediaManager.jstatic_mostUsedTotal))) (AllBinaryMediaManager.jstatic_THIS) "createPlayer" _e)
+                (jreturn (NoPlayer.jstatic_NO_PLAYER))))])
+                (jreturn (AndroidMediaPlayerWrapper.jnew_1 _resource))))
+            (begin
+            (jreturn (NoPlayer.jstatic_NO_PLAYER)))))))
 
-function AllBinaryMediaManager.setMuted(aMuted)
-end
+(define (AllBinaryMediaManager.jm_createPlayerFromInputStream_2 _stream _type)
+    (let ()
+      (let/ec jreturn
+        (raise (MediaException.jnew_1 "No Input Stream Player")))))
 
+(define (AllBinaryMediaManager.jm_playTone_3 _frequency _time _volume)
+    (let ()
+      (let/ec jreturn
+        (raise (MediaException.jnew_1 "No Tone Player")))))
 
-function AllBinaryMediaManager.update()
-        return true
-end
-
-
--- throws Exception
-function AllBinaryMediaManager.init(soundsFactoryInterface)
-        local logUtil = LogUtil.getInstance()
-        local commonString = CommonStrings.getInstance()
-        logUtil:putF(commonString.START, AllBinaryMediaManager.THIS, commonString.INIT)
-        AllBinaryMediaManager.shutdown(soundsFactoryInterface)
-        ProgressCanvasFactory.getInstance():addNormalPortion(50, "Media Manager")
-        TsUtil.getInstance():gc()
-        Sounds.new(soundsFactoryInterface):init()
-        logUtil:putF(commonString.END, AllBinaryMediaManager.THIS, commonString.INIT)
-end
-
-
--- throws Exception
-function AllBinaryMediaManager.shutdown(soundsFactoryInterface)
-        local logUtil = LogUtil.getInstance()
-        local commonString = CommonStrings.getInstance()
-        logUtil:putF(commonString.START, AllBinaryMediaManager.THIS, "shutdown")
-        if soundsFactoryInterface:isInitialized() then
-            Sounds.new(soundsFactoryInterface):stopAll()
-            local soundInterfaceArray = soundsFactoryInterface:getSoundInterfaceArray()
-            local player = nil
-            local player2 = nil
-            local androidMediaPlayerWrapper = nil
-            for i = 0, (soundInterfaceArray.n or #soundInterfaceArray) - 1 do
-                if soundInterfaceArray[i + 1] ~= nil then
-                    player = soundInterfaceArray[i + 1]:getPlayerP()
-                    if player ~= nil then
-                        player2 = (player):getPlayerP()
-                        if java_instanceof(player2, AndroidMediaPlayerWrapper) then
-                            androidMediaPlayerWrapper = player2
-                            MediaPlayerUtil.getInstance():waitForMediaPlayer(androidMediaPlayerWrapper:getMediaPlayer())
-                        else
-                            error(java_exception("Exception", "Unknown Property Player: " .. getmetatable(player).className), 0)
-                        end
-                    end
-                end
-            end
-            Sounds.new(soundsFactoryInterface):closeAll()
-            TsUtil.getInstance():gc()
-            soundsFactoryInterface:setInitialized(false)
-            AllBinaryMediaManager.mostUsedTotal = 0
-        end
-        logUtil:putF(commonString.START, AllBinaryMediaManager.THIS, "shutdown")
-end
-
-
--- throws Exception
-function AllBinaryMediaManager.createPlayer(resource)
-        AllBinaryMediaManager.mostUsedTotal = AllBinaryMediaManager.mostUsedTotal + 1
-        local logUtil = LogUtil.getInstance()
-        if Features.getInstance():isFeature(GameFeatureFactory.getInstance().SOUND) then
-            local try_ok, try_error = pcall(function()
-                return AndroidMediaPlayerWrapper.new(resource)
-            end)
-            if not try_ok then
-                local e = try_error
-                logUtil:put("Could not create AndroidMediaPlayerWrapper using NoPlayer at " .. tostring(CommonLabels.getInstance().TOTAL_LABEL) .. tostring(AllBinaryMediaManager.mostUsedTotal), AllBinaryMediaManager.THIS, "createPlayer", e)
-                return NoPlayer.NO_PLAYER
-            end
-        else
-            return NoPlayer.NO_PLAYER
-        end
-end
-
-
--- throws IOException, MediaException
-function AllBinaryMediaManager.createPlayerFromInputStream(stream, type)
-        error(java_exception("MediaException", "No Input Stream Player"), 0)
-end
+(define (AllBinaryMediaManager.jm_isInitialized_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn #t))))
 
 
--- throws MediaException
-function AllBinaryMediaManager.playTone(frequency, time, volume)
-        error(java_exception("MediaException", "No Tone Player"), 0)
-end
-
-
-function AllBinaryMediaManager.isInitialized()
-        return true
-end
-
-AllBinaryMediaManager.THIS = "AllBinaryMediaManagerAndroid"
-AllBinaryMediaManager.mostUsedTotal = 0
-
-return AllBinaryMediaManager
 

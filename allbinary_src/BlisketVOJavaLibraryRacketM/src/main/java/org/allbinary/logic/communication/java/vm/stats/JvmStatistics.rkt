@@ -1,200 +1,167 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.logic.communication.java.vm.stats
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.communication.java.vm.stats
+
+(require racket/class racket/lazy-require
+  "../../../../../../../allbinary_java.rkt"
+  "../../../../../../../java/lang/Long.rkt"
+  "../../../../../../../java/lang/Thread.rkt"
+  "../../../../../../../java/lang/Runtime.rkt")
+(provide (all-defined-out))
+
+(define JvmStatistics%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.communication.java.vm.stats.JvmStatistics")
+    (field [f_runtime JR.null])
+    (define/public (jm_getFreeMemoryBytes_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.send (JR.get-field f_runtime this) jm_freeMemory_0)))))
+    (define/public (jm_getFreeMemoryKilobytes_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.ldiv (JR.send this jm_getFreeMemoryBytes_0) 1024)))))
+    (define/public (jm_getFreeMemoryMegabytes_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.ldiv (JR.send this jm_getFreeMemoryKilobytes_0) 1024)))))
+    (define/public (jm_getMaxMemoryBytes_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.send (JR.get-field f_runtime this) jm_maxMemory_0)))))
+    (define/public (jm_getMaxMemoryKilobytes_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.ldiv (JR.send this jm_getMaxMemoryBytes_0) 1024)))))
+    (define/public (jm_getMaxMemoryMegabytes_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.ldiv (JR.send this jm_getMaxMemoryKilobytes_0) 1024)))))
+    (define/public (jm_getTotalMemoryBytes_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.send (JR.get-field f_runtime this) jm_totalMemory_0)))))
+    (define/public (jm_getTotalMemoryKilobytes_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.ldiv (JR.send this jm_getTotalMemoryBytes_0) 1024)))))
+    (define/public (jm_getTotalMemoryMegabytes_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.ldiv (JR.send this jm_getTotalMemoryKilobytes_0) 1024)))))
+    (define/public (jm_getFreeMemoryBytesLong_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.send this jm_getFreeMemoryBytes_0)))))
+    (define/public (jm_getFreeMemoryKilobytesLong_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.send this jm_getFreeMemoryKilobytes_0)))))
+    (define/public (jm_getFreeMemoryMegabytesLong_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.send this jm_getFreeMemoryMegabytes_0)))))
+    (define/public (jm_getMaxMemoryBytesLong_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.send this jm_getMaxMemoryBytes_0)))))
+    (define/public (jm_getMaxMemoryKilobytesLong_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.send this jm_getMaxMemoryKilobytes_0)))))
+    (define/public (jm_getMaxMemoryMegabytesLong_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.send this jm_getMaxMemoryMegabytes_0)))))
+    (define/public (jm_getTotalMemoryBytesLong_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.send this jm_getTotalMemoryBytes_0)))))
+    (define/public (jm_getTotalMemoryKilobytesLong_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.send this jm_getTotalMemoryKilobytes_0)))))
+    (define/public (jm_getTotalMemoryMegabytesLong_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.send this jm_getTotalMemoryMegabytes_0)))))
+    (define/public (jm_getFreeMemoryBytesString_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.str (JR.send this jm_getFreeMemoryBytesLong_0))))))
+    (define/public (jm_getFreeMemoryKilobytesString_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.str (JR.send this jm_getFreeMemoryKilobytesLong_0))))))
+    (define/public (jm_getFreeMemoryMegabytesString_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.str (JR.send this jm_getFreeMemoryMegabytesLong_0))))))
+    (define/public (jm_getMaxMemoryBytesString_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.str (JR.send this jm_getMaxMemoryBytesLong_0))))))
+    (define/public (jm_getMaxMemoryKilobytesString_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.str (JR.send this jm_getMaxMemoryKilobytesLong_0))))))
+    (define/public (jm_getMaxMemoryMegabytesString_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.str (JR.send this jm_getMaxMemoryMegabytesLong_0))))))
+    (define/public (jm_getTotalMemoryBytesString_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.str (JR.send this jm_getTotalMemoryBytesLong_0))))))
+    (define/public (jm_getTotalMemoryKilobytesString_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.str (JR.send this jm_getTotalMemoryKilobytesLong_0))))))
+    (define/public (jm_getTotalMemoryMegabytesString_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.str (JR.send this jm_getTotalMemoryMegabytesLong_0))))))
+    (define/public (jm_getNumberOfThreads_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (Thread.jm_activeCount_0)))))
+    (define/public (jm_getNumberOfThreadsLong_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.send this jm_getNumberOfThreads_0)))))
+    (define/public (jm_getNumberOfThreadsString_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.str (JR.send this jm_getNumberOfThreadsLong_0))))))
+    (define/public (jm_collectGarbage_0)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_runtime this) jm_gc_0))))))
+(define (JvmStatistics.jclassValue) JvmStatistics%)
+(JR.registerType "JvmStatistics" JvmStatistics%)
+
+(define (JvmStatistics.jinit_0 this)
+    
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_runtime this (Runtime.jm_getRuntime_0)))))
+(define (JvmStatistics.jnew_0)
+  (define this (new JvmStatistics% [jclass "JvmStatistics"]))
+  (JvmStatistics.jinit_0 this)
+  this)
 
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
-
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local JvmStatistics = {}
-JvmStatistics.__index = JvmStatistics
-JvmStatistics.className = "JvmStatistics"
-
-function JvmStatistics:_init_fields()
-    self.runtime = nil
-end
-
-
-function JvmStatistics.new()
-    local self = setmetatable({}, JvmStatistics)
-    self:_init_fields()
-        self.runtime = Runtime.getRuntime()
-    return self
-end
-
-
-function JvmStatistics:getFreeMemoryBytes()
-        return self.runtime:freeMemory()
-end
-
-
-function JvmStatistics:getFreeMemoryKilobytes()
-        return java_idiv(self:getFreeMemoryBytes(), 1024)
-end
-
-
-function JvmStatistics:getFreeMemoryMegabytes()
-        return java_idiv(self:getFreeMemoryKilobytes(), 1024)
-end
-
-
-function JvmStatistics:getMaxMemoryBytes()
-        return self.runtime:maxMemory()
-end
-
-
-function JvmStatistics:getMaxMemoryKilobytes()
-        return java_idiv(self:getMaxMemoryBytes(), 1024)
-end
-
-
-function JvmStatistics:getMaxMemoryMegabytes()
-        return java_idiv(self:getMaxMemoryKilobytes(), 1024)
-end
-
-
-function JvmStatistics:getTotalMemoryBytes()
-        return self.runtime:totalMemory()
-end
-
-
-function JvmStatistics:getTotalMemoryKilobytes()
-        return java_idiv(self:getTotalMemoryBytes(), 1024)
-end
-
-
-function JvmStatistics:getTotalMemoryMegabytes()
-        return java_idiv(self:getTotalMemoryKilobytes(), 1024)
-end
-
-
-function JvmStatistics:getFreeMemoryBytesLong()
-        return self:getFreeMemoryBytes()
-end
-
-
-function JvmStatistics:getFreeMemoryKilobytesLong()
-        return self:getFreeMemoryKilobytes()
-end
-
-
-function JvmStatistics:getFreeMemoryMegabytesLong()
-        return self:getFreeMemoryMegabytes()
-end
-
-
-function JvmStatistics:getMaxMemoryBytesLong()
-        return self:getMaxMemoryBytes()
-end
-
-
-function JvmStatistics:getMaxMemoryKilobytesLong()
-        return self:getMaxMemoryKilobytes()
-end
-
-
-function JvmStatistics:getMaxMemoryMegabytesLong()
-        return self:getMaxMemoryMegabytes()
-end
-
-
-function JvmStatistics:getTotalMemoryBytesLong()
-        return self:getTotalMemoryBytes()
-end
-
-
-function JvmStatistics:getTotalMemoryKilobytesLong()
-        return self:getTotalMemoryKilobytes()
-end
-
-
-function JvmStatistics:getTotalMemoryMegabytesLong()
-        return self:getTotalMemoryMegabytes()
-end
-
-
-function JvmStatistics:getFreeMemoryBytesString()
-        return tostring(self:getFreeMemoryBytesLong())
-end
-
-
-function JvmStatistics:getFreeMemoryKilobytesString()
-        return tostring(self:getFreeMemoryKilobytesLong())
-end
-
-
-function JvmStatistics:getFreeMemoryMegabytesString()
-        return tostring(self:getFreeMemoryMegabytesLong())
-end
-
-
-function JvmStatistics:getMaxMemoryBytesString()
-        return tostring(self:getMaxMemoryBytesLong())
-end
-
-
-function JvmStatistics:getMaxMemoryKilobytesString()
-        return tostring(self:getMaxMemoryKilobytesLong())
-end
-
-
-function JvmStatistics:getMaxMemoryMegabytesString()
-        return tostring(self:getMaxMemoryMegabytesLong())
-end
-
-
-function JvmStatistics:getTotalMemoryBytesString()
-        return tostring(self:getTotalMemoryBytesLong())
-end
-
-
-function JvmStatistics:getTotalMemoryKilobytesString()
-        return tostring(self:getTotalMemoryKilobytesLong())
-end
-
-
-function JvmStatistics:getTotalMemoryMegabytesString()
-        return tostring(self:getTotalMemoryMegabytesLong())
-end
-
-
-function JvmStatistics:getNumberOfThreads()
-        return Thread.activeCount()
-end
-
-
-function JvmStatistics:getNumberOfThreadsLong()
-        return self:getNumberOfThreads()
-end
-
-
-function JvmStatistics:getNumberOfThreadsString()
-        return tostring(self:getNumberOfThreadsLong())
-end
-
-
-function JvmStatistics:collectGarbage()
-        self.runtime:gc()
-end
-
-return JvmStatistics
 

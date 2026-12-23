@@ -1,70 +1,99 @@
--- Generated Code Do Not Modify
--- package org.allbinary.logic.communication.sql
+#lang racket/base
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.communication.sql
 
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local CommonSeps = require("org.allbinary.string.CommonSeps")
+(require racket/class racket/lazy-require
+  "../../../../../allbinary_java.rkt")
+(lazy-require ["../../../../../org/allbinary/logic/string/StringMaker.rkt" (StringMaker.jnew_0)])
+(lazy-require ["../../../../../org/allbinary/string/CommonSeps.rkt" (CommonSeps.jm_getInstance_0)])
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define SqlTypeStrings%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.communication.sql.SqlTypeStrings")
+    (field [f_CHAR_COLUMN JR.null])
+    (field [f_INT_COLUMN JR.null])
+    (field [f_MAX_SIZE JR.null])
+    (field [f_SIXTY_SIZE JR.null])
+    (field [f_NOT_NULL JR.null])
+    (field [f_ONE_SIZE JR.null])
+    (field [f_TWO_SIZE JR.null])
+    (field [f_THREE_SIZE JR.null])
+    (field [f_SIX_SIZE JR.null])
+    (field [f_ELEVEN_SIZE JR.null])
+    (field [f_TWELVE_SIZE JR.null])
+    (field [f_ONE_KB_CHAR_COLUMN JR.null])
+    (field [f_MAX_CHAR_COLUMN JR.null])
+    (field [f_MAX_CHAR_COLUMN_NOT_NULL JR.null])
+    (field [f_SIXTY_CHAR_COLUMN_NOT_NULL JR.null])
+    (field [f_ONE_CHAR_COLUMN_NOT_NULL JR.null])
+    (field [f_SIX_CHAR_COLUMN_NOT_NULL JR.null])
+    (field [f_TWELVE_CHAR_COLUMN_NOT_NULL JR.null])
+    (field [f_TWO_INT_NOT_NULL JR.null])
+    (field [f_THREE_INT_NOT_NULL JR.null])
+    (field [f_FOUR_INT_NOT_NULL JR.null])
+    (field [f_MAX_INT_NOT_NULL JR.null])
+    (field [f_MAX_INT_UNSIGNED JR.null])
+    (field [f_MAX_INT_UNSIGNED_NOT_NULL JR.null])
+    (field [f_MAX_BIG_INT_NOT_NULL JR.null])
+    (field [f_MAX_BIG_INT_UNSIGNED JR.null])
+    (field [f_MAX_BIG_INT_UNSIGNED_NOT_NULL JR.null])
+    (field [f_MAX_BIG_INT_UNSIGNED_AUTO_INCREMENT_NOT_NULL JR.null])
+    (field [f_LONG_BLOB JR.null])
+    (field [f_BLOB JR.null])
+    (field [f_BLOB_NOT_NULL JR.null])))
+(define (SqlTypeStrings.jclassValue) SqlTypeStrings%)
+(JR.registerType "SqlTypeStrings" SqlTypeStrings%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define SqlTypeStrings.jcell_instance 'jnone)
+(define (SqlTypeStrings.jstatic_instance)
+  (when (eq? SqlTypeStrings.jcell_instance 'jnone) (set! SqlTypeStrings.jcell_instance (SqlTypeStrings.jnew_0)))
+  SqlTypeStrings.jcell_instance)
+(define (SqlTypeStrings.jsetstatic_instance value) (set! SqlTypeStrings.jcell_instance value))
 
-local SqlTypeStrings = {}
-SqlTypeStrings.__index = SqlTypeStrings
-SqlTypeStrings.className = "SqlTypeStrings"
+(define (SqlTypeStrings.jinit_0 this)
+    (set-field! f_CHAR_COLUMN this "VARCHAR")
+    (set-field! f_INT_COLUMN this "VARCHAR")
+    (set-field! f_MAX_SIZE this "(255)")
+    (set-field! f_SIXTY_SIZE this "(60)")
+    (set-field! f_NOT_NULL this "NOT NULL")
+    (set-field! f_ONE_SIZE this "(1)")
+    (set-field! f_TWO_SIZE this "(2)")
+    (set-field! f_THREE_SIZE this "(3)")
+    (set-field! f_SIX_SIZE this "(6)")
+    (set-field! f_ELEVEN_SIZE this "(11)")
+    (set-field! f_TWELVE_SIZE this "(12)")
+    (set-field! f_ONE_KB_CHAR_COLUMN this (JR.send (JR.send (JR.send (JR.send (JR.send (StringMaker.jnew_0) jm_append_1 (JR.get-field f_SPACE (CommonSeps.jm_getInstance_0))) jm_append_1 (JR.get-field f_CHAR_COLUMN this)) jm_append_1 "(1024)") jm_append_1 (JR.get-field f_COMMA_SEP (CommonSeps.jm_getInstance_0))) jm_toString_0))
+    (set-field! f_MAX_CHAR_COLUMN this (JR.send (JR.send (JR.send (JR.send (JR.send (StringMaker.jnew_0) jm_append_1 (JR.get-field f_SPACE (CommonSeps.jm_getInstance_0))) jm_append_1 (JR.get-field f_CHAR_COLUMN this)) jm_append_1 (JR.get-field f_MAX_SIZE this)) jm_append_1 (JR.get-field f_COMMA_SEP (CommonSeps.jm_getInstance_0))) jm_toString_0))
+    (set-field! f_MAX_CHAR_COLUMN_NOT_NULL this (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (StringMaker.jnew_0) jm_append_1 (JR.get-field f_SPACE (CommonSeps.jm_getInstance_0))) jm_append_1 (JR.get-field f_CHAR_COLUMN this)) jm_append_1 (JR.get-field f_MAX_SIZE this)) jm_append_1 (JR.get-field f_SPACE (CommonSeps.jm_getInstance_0))) jm_append_1 (JR.get-field f_NOT_NULL this)) jm_append_1 (JR.get-field f_COMMA_SEP (CommonSeps.jm_getInstance_0))) jm_toString_0))
+    (set-field! f_SIXTY_CHAR_COLUMN_NOT_NULL this (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (StringMaker.jnew_0) jm_append_1 (JR.get-field f_SPACE (CommonSeps.jm_getInstance_0))) jm_append_1 (JR.get-field f_CHAR_COLUMN this)) jm_append_1 (JR.get-field f_SIXTY_SIZE this)) jm_append_1 (JR.get-field f_NOT_NULL this)) jm_append_1 (JR.get-field f_COMMA_SEP (CommonSeps.jm_getInstance_0))) jm_toString_0))
+    (set-field! f_ONE_CHAR_COLUMN_NOT_NULL this (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (StringMaker.jnew_0) jm_append_1 (JR.get-field f_SPACE (CommonSeps.jm_getInstance_0))) jm_append_1 (JR.get-field f_CHAR_COLUMN this)) jm_append_1 (JR.get-field f_ONE_SIZE this)) jm_append_1 (JR.get-field f_NOT_NULL this)) jm_append_1 (JR.get-field f_COMMA_SEP (CommonSeps.jm_getInstance_0))) jm_toString_0))
+    (set-field! f_SIX_CHAR_COLUMN_NOT_NULL this (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (StringMaker.jnew_0) jm_append_1 (JR.get-field f_SPACE (CommonSeps.jm_getInstance_0))) jm_append_1 (JR.get-field f_CHAR_COLUMN this)) jm_append_1 (JR.get-field f_SIX_SIZE this)) jm_append_1 (JR.get-field f_NOT_NULL this)) jm_append_1 (JR.get-field f_COMMA_SEP (CommonSeps.jm_getInstance_0))) jm_toString_0))
+    (set-field! f_TWELVE_CHAR_COLUMN_NOT_NULL this (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (StringMaker.jnew_0) jm_append_1 (JR.get-field f_SPACE (CommonSeps.jm_getInstance_0))) jm_append_1 (JR.get-field f_CHAR_COLUMN this)) jm_append_1 (JR.get-field f_TWELVE_SIZE this)) jm_append_1 (JR.get-field f_NOT_NULL this)) jm_append_1 (JR.get-field f_COMMA_SEP (CommonSeps.jm_getInstance_0))) jm_toString_0))
+    (set-field! f_TWO_INT_NOT_NULL this " INT(2) NOT NULL, ")
+    (set-field! f_THREE_INT_NOT_NULL this " INT(3) NOT NULL, ")
+    (set-field! f_FOUR_INT_NOT_NULL this " INT(4) NOT NULL, ")
+    (set-field! f_MAX_INT_NOT_NULL this " INT(11) NOT NULL, ")
+    (set-field! f_MAX_INT_UNSIGNED this " INT(11) UNSIGNED, ")
+    (set-field! f_MAX_INT_UNSIGNED_NOT_NULL this " INT(11) UNSIGNED NOT NULL, ")
+    (set-field! f_MAX_BIG_INT_NOT_NULL this " BIGINT(19) NOT NULL, ")
+    (set-field! f_MAX_BIG_INT_UNSIGNED this " BIGINT(19) UNSIGNED, ")
+    (set-field! f_MAX_BIG_INT_UNSIGNED_NOT_NULL this " BIGINT(19) UNSIGNED NOT NULL, ")
+    (set-field! f_MAX_BIG_INT_UNSIGNED_AUTO_INCREMENT_NOT_NULL this " BIGINT(19) UNSIGNED AUTO_INCREMENT NOT NULL,")
+    (set-field! f_LONG_BLOB this " LONGBLOB, ")
+    (set-field! f_BLOB this " BLOB, ")
+    (set-field! f_BLOB_NOT_NULL this " BLOB NOT NULL, ")
+  (void))
+(define (SqlTypeStrings.jnew_0)
+  (define this (new SqlTypeStrings% [jclass "SqlTypeStrings"]))
+  (SqlTypeStrings.jinit_0 this)
+  this)
 
-function SqlTypeStrings:_init_fields()
-    self.CHAR_COLUMN = "VARCHAR"
-    self.INT_COLUMN = "VARCHAR"
-    self.MAX_SIZE = "(255)"
-    self.SIXTY_SIZE = "(60)"
-    self.NOT_NULL = "NOT NULL"
-    self.ONE_SIZE = "(1)"
-    self.TWO_SIZE = "(2)"
-    self.THREE_SIZE = "(3)"
-    self.SIX_SIZE = "(6)"
-    self.ELEVEN_SIZE = "(11)"
-    self.TWELVE_SIZE = "(12)"
-    self.ONE_KB_CHAR_COLUMN = tostring(StringMaker.new():append(CommonSeps.getInstance().SPACE):append(self.CHAR_COLUMN):append("(1024)"):append(CommonSeps.getInstance().COMMA_SEP))
-    self.MAX_CHAR_COLUMN = tostring(StringMaker.new():append(CommonSeps.getInstance().SPACE):append(self.CHAR_COLUMN):append(self.MAX_SIZE):append(CommonSeps.getInstance().COMMA_SEP))
-    self.MAX_CHAR_COLUMN_NOT_NULL = tostring(StringMaker.new():append(CommonSeps.getInstance().SPACE):append(self.CHAR_COLUMN):append(self.MAX_SIZE):append(CommonSeps.getInstance().SPACE):append(self.NOT_NULL):append(CommonSeps.getInstance().COMMA_SEP))
-    self.SIXTY_CHAR_COLUMN_NOT_NULL = tostring(StringMaker.new():append(CommonSeps.getInstance().SPACE):append(self.CHAR_COLUMN):append(self.SIXTY_SIZE):append(self.NOT_NULL):append(CommonSeps.getInstance().COMMA_SEP))
-    self.ONE_CHAR_COLUMN_NOT_NULL = tostring(StringMaker.new():append(CommonSeps.getInstance().SPACE):append(self.CHAR_COLUMN):append(self.ONE_SIZE):append(self.NOT_NULL):append(CommonSeps.getInstance().COMMA_SEP))
-    self.SIX_CHAR_COLUMN_NOT_NULL = tostring(StringMaker.new():append(CommonSeps.getInstance().SPACE):append(self.CHAR_COLUMN):append(self.SIX_SIZE):append(self.NOT_NULL):append(CommonSeps.getInstance().COMMA_SEP))
-    self.TWELVE_CHAR_COLUMN_NOT_NULL = tostring(StringMaker.new():append(CommonSeps.getInstance().SPACE):append(self.CHAR_COLUMN):append(self.TWELVE_SIZE):append(self.NOT_NULL):append(CommonSeps.getInstance().COMMA_SEP))
-    self.TWO_INT_NOT_NULL = " INT(2) NOT NULL, "
-    self.THREE_INT_NOT_NULL = " INT(3) NOT NULL, "
-    self.FOUR_INT_NOT_NULL = " INT(4) NOT NULL, "
-    self.MAX_INT_NOT_NULL = " INT(11) NOT NULL, "
-    self.MAX_INT_UNSIGNED = " INT(11) UNSIGNED, "
-    self.MAX_INT_UNSIGNED_NOT_NULL = " INT(11) UNSIGNED NOT NULL, "
-    self.MAX_BIG_INT_NOT_NULL = " BIGINT(19) NOT NULL, "
-    self.MAX_BIG_INT_UNSIGNED = " BIGINT(19) UNSIGNED, "
-    self.MAX_BIG_INT_UNSIGNED_NOT_NULL = " BIGINT(19) UNSIGNED NOT NULL, "
-    self.MAX_BIG_INT_UNSIGNED_AUTO_INCREMENT_NOT_NULL = " BIGINT(19) UNSIGNED AUTO_INCREMENT NOT NULL,"
-    self.LONG_BLOB = " LONGBLOB, "
-    self.BLOB = " BLOB, "
-    self.BLOB_NOT_NULL = " BLOB NOT NULL, "
-end
-
-function SqlTypeStrings.new()
-    local self = setmetatable({}, SqlTypeStrings)
-    self:_init_fields()
-    return self
-end
+(define (SqlTypeStrings.jm_getInstance_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (SqlTypeStrings.jstatic_instance)))))
 
 
-function SqlTypeStrings.getInstance()
-        return SqlTypeStrings.instance
-end
-
-SqlTypeStrings.instance = SqlTypeStrings.new()
-
-return SqlTypeStrings
 

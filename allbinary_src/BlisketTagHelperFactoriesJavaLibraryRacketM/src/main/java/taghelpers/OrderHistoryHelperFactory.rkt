@@ -1,65 +1,55 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package taghelpers
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package taghelpers
 
--- local HashMap = require("java.util.HashMap")
--- local PageContext = require("javax.servlet.jsp.PageContext")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local LicensingException = require("org.allbinary.logic.system.security.licensing.LicensingException")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
+(require racket/class racket/lazy-require
+  "../allbinary_java.rkt"
+  "../java/util/HashMap.rkt")
+(lazy-require ["../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
+(lazy-require ["../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.rkt" (LogConfigTypeFactory.jm_getInstance_0)])
+(lazy-require ["../org/allbinary/logic/communication/log/config/type/LogConfigTypes.rkt" (LogConfigTypes.jstatic_LOGGING)])
+(lazy-require ["./OrderHistoryHelper.rkt" (OrderHistoryHelper.jnew_2)])
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define OrderHistoryHelperFactory%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "taghelpers.OrderHistoryHelperFactory")
+    (field [f_logUtil JR.null])
+    (define/public (jm_getInstance_2 _hashMap _pageContext)
+    (let ([_commonStrings JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_TAGHELPERFACTORYERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (set! _commonStrings (CommonStrings.jm_getInstance_0))
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION _commonStrings) this (JR.get-field f_GET_INSTANCE _commonStrings) _e)))
+            (jreturn JR.null)))])
+            (jreturn (OrderHistoryHelper.jnew_2 _hashMap _pageContext))))))))
+(define (OrderHistoryHelperFactory.jclassValue) OrderHistoryHelperFactory%)
+(JR.registerType "OrderHistoryHelperFactory" OrderHistoryHelperFactory%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local OrderHistoryHelperFactory = {}
-OrderHistoryHelperFactory.__index = OrderHistoryHelperFactory
-OrderHistoryHelperFactory.className = "OrderHistoryHelperFactory"
-
-function OrderHistoryHelperFactory:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-end
+(define (OrderHistoryHelperFactory.jinit_0 this)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (let ()
+      (let/ec jreturn (void))))
+(define (OrderHistoryHelperFactory.jnew_0)
+  (define this (new OrderHistoryHelperFactory% [jclass "OrderHistoryHelperFactory"]))
+  (OrderHistoryHelperFactory.jinit_0 this)
+  this)
 
 
-function OrderHistoryHelperFactory.new()
-    local self = setmetatable({}, OrderHistoryHelperFactory)
-    self:_init_fields()
-    return self
-end
-
-
--- throws LicensingException
-function OrderHistoryHelperFactory:getInstance(hashMap, pageContext)
-        local try_ok, try_error = pcall(function()
-            return OrderHistoryHelper.new(hashMap, pageContext)
-        end)
-        if not try_ok then
-            local e = try_error
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().TAGHELPERFACTORYERROR) then
-                local commonStrings = CommonStrings.getInstance()
-                self.logUtil:put(commonStrings.EXCEPTION, self, commonStrings.GET_INSTANCE, e)
-            end
-            return nil
-        end
-end
-
-return OrderHistoryHelperFactory
 

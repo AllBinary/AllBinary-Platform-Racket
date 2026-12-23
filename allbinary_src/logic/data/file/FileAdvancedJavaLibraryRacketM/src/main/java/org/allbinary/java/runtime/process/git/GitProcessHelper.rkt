@@ -1,126 +1,105 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2026 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.java.runtime.process.git
+#lang racket/base
+;; 
+;; AllBinary Open License Version 1 
+;; Copyright (c) 2026 AllBinary 
+;;  
+;; By agreeing to this license you and any business entity you represent are 
+;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;  
+;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;  
+;; Created By: Travis Berthelot 
+;;   
+;; Generated Code Do Not Modify
+;; package org.allbinary.java.runtime.process.git
 
--- local File = require("java.io.File")
--- local IOException = require("java.io.IOException")
--- local StandardCharsets = require("java.nio.charset.StandardCharsets")
--- local ArrayList = require("java.util.ArrayList")
--- local List = require("java.util.List")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local AbFile = require("org.allbinary.logic.io.file.AbFile")
-local AbFileNativeUtil = require("org.allbinary.logic.io.file.AbFileNativeUtil")
-local TrackedStrings = require("org.allbinary.logic.io.file.directory.TrackedStrings")
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
+(require racket/class racket/lazy-require
+  "../../../../../../allbinary_java.rkt"
+  "../../../../../../java/io/File.rkt"
+  "../../../../../../java/io/IOException.rkt"
+  "../../../../../../java/nio/charset/StandardCharsets.rkt"
+  "../../../../../../java/util/ArrayList.rkt"
+  "../../../../../../java/util/List.rkt")
+(lazy-require ["../../../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/logic/io/file/AbFileNativeUtil.rkt" (AbFileNativeUtil.jm_get_1)])
+(lazy-require ["../../../../../../org/allbinary/logic/io/file/directory/TrackedStrings.rkt" (TrackedStrings.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/logic/string/StringMaker.rkt" (StringMaker.jnew_0)])
+(lazy-require ["../../../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
+(lazy-require ["./ProcessBuilder.rkt" (ProcessBuilder.jnew_7 ProcessBuilder.jstatic_Redirect)])
+(provide (all-defined-out))
 
--- Java library Throwable. tostring gives the message like Java getMessage.
-local function java_exception(className, message, cause)
-    if cause == nil and type(message) == "table" then
-        cause = message
-        message = tostring(message)
-    end
-    local exception = {className = className, message = message, cause = cause}
-    function exception:getMessage() return self.message end
-    function exception:getCause() return self.cause end
-    function exception:printStackTrace() print(debug.traceback(tostring(self))) end
-    return setmetatable(exception, {__tostring = function(self) if self.message ~= nil then return tostring(self.message) end return self.className end})
-end
+;Do not use this instead just skip target, build, Application paths.
+(define GitProcessHelper%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.java.runtime.process.git.GitProcessHelper")
+    (field [f_trackedStrings JR.null])
+    (define/public (jm_trackedFiles_2 _rootAsString _pathspec)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.send this jm_trackedFiles_3 _rootAsString _pathspec ".java")))))
+    (define/public (jm_trackedFiles_3 _rootAsString _pathspec _suffix)
+    (let ([_process JR.null][_output JR.null][_exitCode JR.null][_files JR.null][_start JR.null][_relativePath JR.null][_index JR.null])
+      (let/ec jreturn
+        (set! _process (JR.send (JR.send (ProcessBuilder.jnew_7 (JR.get-field f_GIT_COMMAND (JR.get-field f_trackedStrings this)) (JR.get-field f_CHANGE_DIRECTORY_OPTION (JR.get-field f_trackedStrings this)) _rootAsString (JR.get-field f_LIST_FILES_COMMAND (JR.get-field f_trackedStrings this)) (JR.get-field f_SEP_BY_NULL_CHAR_INSTEAD_OF_NEW_LINE (JR.get-field f_trackedStrings this)) (JR.get-field f_PATHSPEC_SEPARATOR (JR.get-field f_trackedStrings this)) _pathspec) jm_redirectError_1 (JR.get-field f_INHERIT (ProcessBuilder.jstatic_Redirect))) jm_start_0))
+        (set! _output (JR.send (JR.send _process jm_getInputStream_0) jm_readAllBytes_0))
+        (set! _exitCode (JR.send _process jm_waitFor_0))
+        (when (not (= _exitCode 0))
+            (begin
+            (raise (JR.newException "IllegalStateException" (JR.send (JR.send (JR.send (JR.send (JR.send (StringMaker.jnew_0) jm_append_1 "git ls-files failed for ") jm_append_1 _rootAsString) jm_append_1 " with exit code ") jm_appendint_1 _exitCode) jm_toString_0)))))
+        (set! _files (ArrayList.jnew_0))
+        (set! _start 0)
+        (set! _relativePath JR.null)
+        (begin
+            (set! _index 0)
+            (let/ec jbreak (let jloop () (when (< _index (JR.length _output))
+                (let/ec jcontinue
+            (when (= (vector-ref _output _index) 0)
+                (begin
+                (set! _relativePath (JR.fromChars _output _start (JR.i32 (- _index _start)) (StandardCharsets.jstatic_UTF_8)))
+                (when (JR.endsWith _relativePath _suffix)
+                    (begin
+                    (JR.send _files jm_add_1 _relativePath)))
+                (set! _start (JR.i32 (+ _index 1))))))
+                (set! _index (JR.i32 (+ _index 1))) (jloop)))))
+        (jreturn _files))))
+    (define/public (jm_isTracked_1 _file)
+    (let ([_nativeFile JR.null][_parentFile JR.null][_process JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (jreturn #f)))])
+            (set! _nativeFile (AbFileNativeUtil.jm_get_1 _file))
+            (set! _parentFile (JR.send _nativeFile jm_getParentFile_0))
+            (set! _process (JR.send (JR.send (ProcessBuilder.jnew_7 (JR.get-field f_GIT_COMMAND (JR.get-field f_trackedStrings this)) (JR.get-field f_CHANGE_DIRECTORY_OPTION (JR.get-field f_trackedStrings this)) (JR.send _parentFile jm_getPath_0) (JR.get-field f_LIST_FILES_COMMAND (JR.get-field f_trackedStrings this)) (JR.get-field f_ERROR_UNMATCH_OPTION (JR.get-field f_trackedStrings this)) (JR.get-field f_PATHSPEC_SEPARATOR (JR.get-field f_trackedStrings this)) (JR.send _nativeFile jm_getName_0)) jm_redirectErrorStream_1 #t) jm_start_0))
+            (JR.send (JR.send _process jm_getInputStream_0) jm_readAllBytes_0)
+            (jreturn (eq? (JR.send _process jm_waitFor_0) 0))))))))
+(define (GitProcessHelper.jclassValue) GitProcessHelper%)
+(JR.registerType "GitProcessHelper" GitProcessHelper%)
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define GitProcessHelper.jcell_instance 'jnone)
+(define (GitProcessHelper.jstatic_instance)
+  (when (eq? GitProcessHelper.jcell_instance 'jnone) (set! GitProcessHelper.jcell_instance (GitProcessHelper.jnew_0)))
+  GitProcessHelper.jcell_instance)
+(define (GitProcessHelper.jsetstatic_instance value) (set! GitProcessHelper.jcell_instance value))
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define (GitProcessHelper.jinit_0 this)
+    (set-field! f_trackedStrings this (TrackedStrings.jm_getInstance_0))
+    (let ([_logUtil JR.null][_commonStrings JR.null][_THIS_IS_SLOW JR.null])
+      (let/ec jreturn
+        (set! _logUtil (LogUtil.jm_getInstance_0))
+        (set! _commonStrings (CommonStrings.jm_getInstance_0))
+        (set! _THIS_IS_SLOW "This is slow consider path exclusion instead")
+        (JR.send _logUtil jm_putF_3 _THIS_IS_SLOW this (JR.get-field f_CONSTRUCTOR _commonStrings)))))
+(define (GitProcessHelper.jnew_0)
+  (define this (new GitProcessHelper% [jclass "GitProcessHelper"]))
+  (GitProcessHelper.jinit_0 this)
+  this)
 
---Do not use this instead just skip target, build, Application paths.
-local GitProcessHelper = {}
-GitProcessHelper.__index = GitProcessHelper
-GitProcessHelper.className = "GitProcessHelper"
-
-function GitProcessHelper:_init_fields()
-    self.trackedStrings = TrackedStrings.getInstance()
-end
-
-
-function GitProcessHelper.getInstance()
-        return GitProcessHelper.instance
-end
-
-
-function GitProcessHelper.new()
-    local self = setmetatable({}, GitProcessHelper)
-    self:_init_fields()
-        local logUtil = LogUtil.getInstance()
-        local commonStrings = CommonStrings.getInstance()
-        local THIS_IS_SLOW = "This is slow consider path exclusion instead"
-        logUtil:putF(THIS_IS_SLOW, self, commonStrings.CONSTRUCTOR)
-    return self
-end
-
-
--- throws IOException, InterruptedException
-function GitProcessHelper:trackedFiles(rootAsString, pathspec)
-        return self:trackedFiles(rootAsString, pathspec, ".java")
-end
-
-
--- throws IOException, InterruptedException
--- Java overloaded method: Lua keeps the last definition
-function GitProcessHelper:trackedFiles(rootAsString, pathspec, suffix)
-        local process = ProcessBuilder.new(self.trackedStrings.GIT_COMMAND, self.trackedStrings.CHANGE_DIRECTORY_OPTION, rootAsString, self.trackedStrings.LIST_FILES_COMMAND, self.trackedStrings.SEP_BY_NULL_CHAR_INSTEAD_OF_NEW_LINE, self.trackedStrings.PATHSPEC_SEPARATOR, pathspec):redirectError(ProcessBuilder.Redirect.INHERIT):start()
-        local output = process:getInputStream():readAllBytes()
-        local exitCode = process:waitFor()
-        if exitCode ~= 0 then
-            error(java_exception("IllegalStateException", tostring(StringMaker.new():append("git ls-files failed for "):append(rootAsString):append(" with exit code "):appendint(exitCode))), 0)
-        end
-        local files = ArrayList.new()
-        local start = 0
-        local relativePath = nil
-        for index = 0, (output.n or #output) - 1 do
-            if output[index + 1] == 0 then
-                relativePath = string.char(table.unpack(output, start, index - start, StandardCharsets.UTF_8))
-                if (suffix == "" or string.sub(relativePath, -#suffix) == suffix) then
-                    files:add(relativePath)
-                end
-                start = index + 1
-            end
-        end
-        return files
-end
+(define (GitProcessHelper.jm_getInstance_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (GitProcessHelper.jstatic_instance)))))
 
 
-function GitProcessHelper:isTracked(file)
-        local try_ok, try_error = pcall(function()
-            local nativeFile = AbFileNativeUtil.get(file)
-            local parentFile = nativeFile:getParentFile()
-            local process = ProcessBuilder.new(self.trackedStrings.GIT_COMMAND, self.trackedStrings.CHANGE_DIRECTORY_OPTION, parentFile:getPath(), self.trackedStrings.LIST_FILES_COMMAND, self.trackedStrings.ERROR_UNMATCH_OPTION, self.trackedStrings.PATHSPEC_SEPARATOR, nativeFile:getName()):redirectErrorStream(true):start()
-            process:getInputStream():readAllBytes()
-            return process:waitFor() == 0
-        end)
-        if not try_ok then
-            local e = try_error
-            return false
-        end
-end
-
-GitProcessHelper.instance = GitProcessHelper.new()
-
-return GitProcessHelper
 

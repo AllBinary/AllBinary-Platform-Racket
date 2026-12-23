@@ -1,56 +1,48 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.input.automation.configuration
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.input.automation.configuration
 
-local InputAutomationModuleConfiguration = require("org.allbinary.input.automation.module.configuration.InputAutomationModuleConfiguration")
+(require racket/class racket/lazy-require
+  "../../../../../allbinary_java.rkt")
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define InputAutomationConfigurationModuleChangeEvent%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.input.automation.configuration.InputAutomationConfigurationModuleChangeEvent")
+    (field [f_inputAutomationModuleConfiguration JR.null])
+    (define/public (jm_getInputAutomationModuleConfiguration_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_inputAutomationModuleConfiguration this)))))
+    (define/public (jm_setInputAutomationModuleConfiguration_1 _inputAutomationModuleConfiguration)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_inputAutomationModuleConfiguration this _inputAutomationModuleConfiguration))))))
+(define (InputAutomationConfigurationModuleChangeEvent.jclassValue) InputAutomationConfigurationModuleChangeEvent%)
+(JR.registerType "InputAutomationConfigurationModuleChangeEvent" InputAutomationConfigurationModuleChangeEvent%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local InputAutomationConfigurationModuleChangeEvent = {}
-InputAutomationConfigurationModuleChangeEvent.__index = InputAutomationConfigurationModuleChangeEvent
-InputAutomationConfigurationModuleChangeEvent.className = "InputAutomationConfigurationModuleChangeEvent"
-
-function InputAutomationConfigurationModuleChangeEvent:_init_fields()
-    self.inputAutomationModuleConfiguration = nil
-end
-
-
-function InputAutomationConfigurationModuleChangeEvent.new(inputAutomationModuleConfiguration)
-    local self = setmetatable({}, InputAutomationConfigurationModuleChangeEvent)
-    self:_init_fields()
-        self:setInputAutomationModuleConfiguration(inputAutomationModuleConfiguration)
-    return self
-end
-
-
-function InputAutomationConfigurationModuleChangeEvent:getInputAutomationModuleConfiguration()
-        return self.inputAutomationModuleConfiguration
-end
+(define (InputAutomationConfigurationModuleChangeEvent.jinit_1 this _inputAutomationModuleConfiguration)
+    
+    (let ()
+      (let/ec jreturn
+        (JR.send this jm_setInputAutomationModuleConfiguration_1 _inputAutomationModuleConfiguration))))
+(define (InputAutomationConfigurationModuleChangeEvent.jnew_1 _inputAutomationModuleConfiguration)
+  (define this (new InputAutomationConfigurationModuleChangeEvent% [jclass "InputAutomationConfigurationModuleChangeEvent"]))
+  (InputAutomationConfigurationModuleChangeEvent.jinit_1 this _inputAutomationModuleConfiguration)
+  this)
 
 
-function InputAutomationConfigurationModuleChangeEvent:setInputAutomationModuleConfiguration(inputAutomationModuleConfiguration)
-        self.inputAutomationModuleConfiguration = inputAutomationModuleConfiguration
-end
-
-return InputAutomationConfigurationModuleChangeEvent
 

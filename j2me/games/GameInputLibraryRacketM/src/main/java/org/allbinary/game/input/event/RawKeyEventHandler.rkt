@@ -72,7 +72,7 @@
         (set! _index 0)
         (let/ec jbreak (let jloop () (when (< _index (JR.send (JR.get-field f_eventListenerInterfaceList this) jm_size_0))
                 (let/ec jcontinue
-            (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
                 (set! _commonStrings (CommonStrings.jm_getInstance_0))
                 (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION _commonStrings) this (JR.get-field f_FIRE_EVENT (EventStrings.jm_getInstance_0)) _e)))])
                 (set! _eventListenerInterface (JR.send (JR.get-field f_eventListenerInterfaceList this) jm_get_1 _index))
@@ -96,7 +96,7 @@
         (set! _index 0)
         (let/ec jbreak (let jloop () (when (< _index (JR.send (JR.get-field f_eventListenerInterfaceList this) jm_size_0))
                 (let/ec jcontinue
-            (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
                 (set! _commonStrings (CommonStrings.jm_getInstance_0))
                 (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION _commonStrings) this (JR.get-field f_TOSTRING _commonStrings) _e)))])
                 (set! _eventListenerInterface (JR.send (JR.get-field f_eventListenerInterfaceList this) jm_get_1 _index))

@@ -1,59 +1,64 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.logic.communication.log.config.type
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.communication.log.config.type
 
-local LogConfigTypes = require("org.allbinary.logic.communication.log.config.type.LogConfigTypes")
-local LogConfigTypeFactory = require("org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory")
+(require racket/class racket/lazy-require
+  "../../../../../../../allbinary_java.rkt")
+(lazy-require ["../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.rkt" (LogConfigTypes.jstatic_LOGGING)])
+(lazy-require ["../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.rkt" (LogConfigTypeFactory.jnew_0 LogConfigTypeFactory.jstatic_instance)])
+(lazy-require ["./LogConfigType.rkt" (LogConfigType.jnew_2)])
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define LogConfigTypeFactory%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory")
+    (field [f_NO_DESCRIPTION JR.null])
+    (field [f_INIT_SERVER JR.null])
+    (field [f_LOBBY_SERVER JR.null])
+    (field [f_GAME_SERVER JR.null])
+    (field [f_GAME_SIMULATOR JR.null])
+    (field [f_CUSTOM_TYPES JR.null])))
+(define (LogConfigTypeFactory.jclassValue) LogConfigTypeFactory%)
+(JR.registerType "LogConfigTypeFactory" LogConfigTypeFactory%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define LogConfigTypeFactory.jcell_instance 'jnone)
+(define (LogConfigTypeFactory.jstatic_instance)
+  (when (eq? LogConfigTypeFactory.jcell_instance 'jnone) (set! LogConfigTypeFactory.jcell_instance (LogConfigTypeFactory.jnew_0)))
+  LogConfigTypeFactory.jcell_instance)
+(define (LogConfigTypeFactory.jsetstatic_instance value) (set! LogConfigTypeFactory.jcell_instance value))
 
-local LogConfigTypeFactory = {}
-LogConfigTypeFactory.__index = LogConfigTypeFactory
-LogConfigTypeFactory.className = "LogConfigTypeFactory"
+(define (LogConfigTypeFactory.jinit_0 this)
+    (set-field! f_NO_DESCRIPTION this "No Description")
+    (set-field! f_INIT_SERVER this (LogConfigType.jnew_2 "Init Server" (JR.get-field f_NO_DESCRIPTION this)))
+    (set-field! f_LOBBY_SERVER this (LogConfigType.jnew_2 "Lobby Server" (JR.get-field f_NO_DESCRIPTION this)))
+    (set-field! f_GAME_SERVER this (LogConfigType.jnew_2 "Game Server" (JR.get-field f_NO_DESCRIPTION this)))
+    (set-field! f_GAME_SIMULATOR this (LogConfigType.jnew_2 "Game Simulator" (JR.get-field f_NO_DESCRIPTION this)))
+    (set-field! f_CUSTOM_TYPES this (LogConfigType.jnew_2 "Custom Types" (JR.get-field f_NO_DESCRIPTION this)))
+    (let ()
+      (let/ec jreturn
+        (JR.send (LogConfigTypes.jstatic_LOGGING) jm_add_1 (JR.get-field f_INIT_SERVER this)))))
+(define (LogConfigTypeFactory.jnew_0)
+  (define this (new LogConfigTypeFactory% [jclass "LogConfigTypeFactory"]))
+  (LogConfigTypeFactory.jinit_0 this)
+  this)
 
-function LogConfigTypeFactory:_init_fields()
-    self.NO_DESCRIPTION = "No Description"
-    self.INIT_SERVER = LogConfigType.new("Init Server", self.NO_DESCRIPTION)
-    self.LOBBY_SERVER = LogConfigType.new("Lobby Server", self.NO_DESCRIPTION)
-    self.GAME_SERVER = LogConfigType.new("Game Server", self.NO_DESCRIPTION)
-    self.GAME_SIMULATOR = LogConfigType.new("Game Simulator", self.NO_DESCRIPTION)
-    self.CUSTOM_TYPES = LogConfigType.new("Custom Types", self.NO_DESCRIPTION)
-end
+(define (LogConfigTypeFactory.jm_getInstance_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (LogConfigTypeFactory.jstatic_instance)))))
 
 
-function LogConfigTypeFactory.getInstance()
-        return LogConfigTypeFactory.instance
-end
-
-
-function LogConfigTypeFactory.new()
-    local self = setmetatable({}, LogConfigTypeFactory)
-    self:_init_fields()
-        LogConfigTypes.LOGGING:add(self.INIT_SERVER)
-    return self
-end
-
-LogConfigTypeFactory.instance = LogConfigTypeFactory.new()
-
-return LogConfigTypeFactory
 

@@ -1,55 +1,54 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.data.generator
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.data.generator
 
-local PATH_GLOBALS = require("org.allbinary.globals.PATH_GLOBALS")
-local URLGLOBALS = require("org.allbinary.globals.URLGLOBALS")
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local UniqueIdGenerator = require("org.allbinary.data.generator.UniqueIdGenerator")
+(require racket/class racket/lazy-require
+  "../../../../allbinary_java.rkt"
+  "./UniqueIdGenerator.rkt")
+(lazy-require ["../../../../org/allbinary/globals/PATH_GLOBALS.rkt" (PATH_GLOBALS.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/globals/URLGLOBALS.rkt" (URLGLOBALS.jm_getMainPath_0)])
+(lazy-require ["../../../../org/allbinary/logic/string/StringMaker.rkt" (StringMaker.jnew_0)])
+(provide (all-defined-out))
+(provide (all-from-out "./UniqueIdGenerator.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define OrderIdGenerator%
+  (class UniqueIdGenerator%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.data.generator.OrderIdGenerator")
+    (field [f_IDFILE JR.null])))
+(define (OrderIdGenerator.jclassValue) OrderIdGenerator%)
+(JR.registerType "OrderIdGenerator" OrderIdGenerator%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! OrderIdGenerator% UniqueIdGenerator% #f)
 
-local OrderIdGenerator = {}
-OrderIdGenerator.__index = OrderIdGenerator
-OrderIdGenerator.className = "OrderIdGenerator"
-setmetatable(OrderIdGenerator, {__index = UniqueIdGenerator})
+(define (OrderIdGenerator.jinit_0 this)
+  (UniqueIdGenerator.jinit_0 this)
+    (set-field! f_IDFILE this "orderId")
+    (let ([_stringBuffer JR.null])
+      (let/ec jreturn
+        (set! _stringBuffer (StringMaker.jnew_0))
+        (JR.send _stringBuffer jm_append_1 (URLGLOBALS.jm_getMainPath_0))
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_INIT_PATH (PATH_GLOBALS.jm_getInstance_0)))
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_IDFILE this))
+        (JR.send _stringBuffer jm_append_1 (UniqueIdGenerator.jstatic_EXT))
+        (send this jm_setFile_2 (JR.send _stringBuffer jm_toString_0) (JR.get-field f_IDFILE this)))))
+(define (OrderIdGenerator.jnew_0)
+  (JR.clinitChain UniqueIdGenerator%)
+  (define this (new OrderIdGenerator% [jclass "OrderIdGenerator"]))
+  (OrderIdGenerator.jinit_0 this)
+  this)
 
-function OrderIdGenerator:_init_fields()
-    self.IDFILE = "orderId"
-end
 
-
-function OrderIdGenerator.new()
-    local self = setmetatable(UniqueIdGenerator.new(), OrderIdGenerator)
-    self:_init_fields()
-        local stringBuffer = StringMaker.new()
-        stringBuffer:append(self.URLGLOBALS:getMainPath())
-        stringBuffer:append(self.PATH_GLOBALS:getInstance().INIT_PATH)
-        stringBuffer:append(self.IDFILE)
-        stringBuffer:append(UniqueIdGenerator.EXT)
-        UniqueIdGenerator.setFile(self, tostring(stringBuffer), self.IDFILE)
-    return self
-end
-
-return OrderIdGenerator
 

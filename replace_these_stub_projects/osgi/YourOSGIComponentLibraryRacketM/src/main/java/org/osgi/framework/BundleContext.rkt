@@ -1,55 +1,37 @@
--- Generated Code Do Not Modify
--- package org.osgi.framework
+#lang racket/base
+;; Generated Code Do Not Modify
+;; package org.osgi.framework
 
--- local Dictionary = require("java.util.Dictionary")
+(require racket/class racket/lazy-require
+  "../../../allbinary_java.rkt"
+  "../../../java/util/Dictionary.rkt")
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define BundleContext%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.osgi.framework.BundleContext")
+    (define/public (jm_getBundles_0)
+      (raise (JR.newException "AbstractMethodError" "getBundles")))
+    (define/public (jm_installBundle_1 _location)
+      (raise (JR.newException "AbstractMethodError" "installBundle")))
+    (define/public (jm_registerService_3 _clazz _service _properties)
+      (raise (JR.newException "AbstractMethodError" "registerService")))
+    (define/public (jm_getService_1 _reference)
+      (raise (JR.newException "AbstractMethodError" "getService")))
+    (define/public (jm_getServiceReferences_2 _clazz _filter)
+      (raise (JR.newException "AbstractMethodError" "getServiceReferences")))
+    (define/public (jm_getServiceReference_1 _clazz)
+      (raise (JR.newException "AbstractMethodError" "getServiceReference")))))
+(define (BundleContext.jclassValue) BundleContext%)
+(JR.registerType "BundleContext" BundleContext%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
--- Java interface
-local BundleContext = {}
-BundleContext.__index = BundleContext
-BundleContext.className = "BundleContext"
-
-
-function BundleContext:getBundles()
-    error("abstract method getBundles")
-end
-
-
--- throws BundleException
-function BundleContext:installBundle(location)
-    error("abstract method installBundle")
-end
-
-
-function BundleContext:registerService(clazz, service, properties)
-    error("abstract method registerService")
-end
+(define (BundleContext.jinit_0 this)
+  (void))
+(define (BundleContext.jnew_0)
+  (define this (new BundleContext% [jclass "BundleContext"]))
+  (BundleContext.jinit_0 this)
+  this)
 
 
-function BundleContext:getService(reference)
-    error("abstract method getService")
-end
-
-
--- throws InvalidSyntaxException
-function BundleContext:getServiceReferences(clazz, filter)
-    error("abstract method getServiceReferences")
-end
-
-
-function BundleContext:getServiceReference(clazz)
-    error("abstract method getServiceReference")
-end
-
-return BundleContext
 

@@ -24,39 +24,40 @@
 (define GeologicalResourceInfoHudPaintable%
   (class WaypointInfoHudPaintable%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.layer.geological.resources.GeologicalResourceInfoHudPaintable")
     (field [f_fontHeight 0])
     (define/override (jm_updateMeasurement_1 _graphics)
     (let ([_font JR.null])
       (let/ec jreturn
         (super jm_updateMeasurement_1 _graphics)
-        (set! _font (send _graphics jm_getFont_0))
-        (set-field! f_fontHeight this (JR.i32 (* 2 (send _font jm_getHeight_0)))))))
+        (set! _font (JR.send _graphics jm_getFont_0))
+        (JR.set-field! f_fontHeight this (JR.i32 (* 2 (JR.send _font jm_getHeight_0)))))))
     (define/override (jm_updateSelectionInfo_0)
     (let ([_rtsLayer JR.null][_list JR.null][_total JR.null][_geographicMapCellPosition JR.null][_index JR.null])
       (let/ec jreturn
         (super jm_updateSelectionInfo_0)
-        (set! _rtsLayer (get-field f_rtsLayerP this))
-        (set! _list (JR.className (get-field f_geographicMapCellPositionAreaBase _rtsLayer)))
+        (set! _rtsLayer (JR.get-field f_rtsLayerP this))
+        (set! _list (JR.send (JR.get-field f_geographicMapCellPositionAreaBase _rtsLayer) jm_getOccupyingGeographicMapCellPositionList_0))
         (set! _total 0)
         (begin
-            (set! _index (send _list jm_size_0))
+            (set! _index (JR.send _list jm_size_0))
             (let/ec jbreak (let jloop () (when (>= (let ([jvalue (JR.i32 (- _index 1))]) (set! _index jvalue) jvalue) 0)
                 (let/ec jcontinue
-            (set! _geographicMapCellPosition (send _list jm_get_1 _index))
-            (set! _total (JR.i32 (+ _total (JR.className (send _geographicMapCellPosition jm_getGeologicalResource_0)))))) (jloop)))))
-        (send (get-field f_keyvalueDrawString this) jm_update_2 (JR.className (send this jm_getPrimitiveLongUtil_0)) (JR.className (send this jm_getPrimitiveLongUtil_0))))))
+            (set! _geographicMapCellPosition (JR.send _list jm_get_1 _index))
+            (set! _total (JR.i32 (+ _total (JR.send (JR.send _geographicMapCellPosition jm_getGeologicalResource_0) jm_getTotal_0))))) (jloop)))))
+        (JR.send (JR.get-field f_keyvalueDrawString this) jm_update_2 (JR.send (JR.send this jm_getPrimitiveLongUtil_0) jm_getCharArray_1 _total) (JR.send (JR.send this jm_getPrimitiveLongUtil_0) jm_getCurrentTotalDigits_0)))))
     (define/override (jm_paint_1 _graphics)
     (let ()
       (let/ec jreturn
         (super jm_paint_1 _graphics)
-        (send (get-field f_keyvalueDrawString this) jm_paint_2 _graphics (JR.i32 (+ (get-field f_y this) (get-field f_fontHeight this)))))))))
+        (JR.send (JR.get-field f_keyvalueDrawString this) jm_paint_2 _graphics (JR.i32 (+ (JR.get-field f_y this) (JR.get-field f_fontHeight this)))))))))
 (define (GeologicalResourceInfoHudPaintable.jclassValue) GeologicalResourceInfoHudPaintable%)
+(JR.registerType "GeologicalResourceInfoHudPaintable" GeologicalResourceInfoHudPaintable%)
 
 (JR.registerClass! GeologicalResourceInfoHudPaintable% WaypointInfoHudPaintable% #f)
 
 (define GeologicalResourceInfoHudPaintable.jcell_RESOURCES 'jnone)
 (define (GeologicalResourceInfoHudPaintable.jstatic_RESOURCES)
-  (JR.clinitChain WaypointInfoHudPaintable%)
   (when (eq? GeologicalResourceInfoHudPaintable.jcell_RESOURCES 'jnone) (set! GeologicalResourceInfoHudPaintable.jcell_RESOURCES "Resources: "))
   GeologicalResourceInfoHudPaintable.jcell_RESOURCES)
 (define (GeologicalResourceInfoHudPaintable.jsetstatic_RESOURCES value)
@@ -68,7 +69,7 @@
     (set-field! f_fontHeight this 0)
     (let ()
       (let/ec jreturn
-        (set-field! f_keyvalueDrawString this (KeyValueDrawCharArray.jnew_2 (GeologicalResourceInfoHudPaintable.jstatic_RESOURCES) (get-field f_textX this))))))
+        (JR.set-field! f_keyvalueDrawString this (KeyValueDrawCharArray.jnew_2 (GeologicalResourceInfoHudPaintable.jstatic_RESOURCES) (JR.get-field f_textX this))))))
 (define (GeologicalResourceInfoHudPaintable.jnew_0)
   (JR.clinitChain WaypointInfoHudPaintable%)
   (define this (new GeologicalResourceInfoHudPaintable% [jclass "GeologicalResourceInfoHudPaintable"]))

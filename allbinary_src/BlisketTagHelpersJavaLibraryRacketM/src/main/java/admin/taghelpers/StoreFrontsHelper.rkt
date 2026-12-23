@@ -1,171 +1,160 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package admin.taghelpers
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package admin.taghelpers
 
--- local HashMap = require("java.util.HashMap")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
--- local PageContext = require("javax.servlet.jsp.PageContext")
-local StoreFrontData = require("org.allbinary.business.context.modules.storefront.StoreFrontData")
-local Portion = require("org.allbinary.business.installer.Portion")
-local StoreFrontsEntityFactory = require("org.allbinary.data.tables.context.module.storefronts.StoreFrontsEntityFactory")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local AbSqlTableUtil = require("org.allbinary.logic.communication.sql.AbSqlTableUtil")
-local StringUtil = require("org.allbinary.logic.string.StringUtil")
-local HtmlSelect = require("org.allbinary.logic.visual.dhtml.html.select.HtmlSelect")
-local CommonPhoneStrings = require("org.allbinary.string.CommonPhoneStrings")
-local CommonSeps = require("org.allbinary.string.CommonSeps")
-local BasicTable = require("admin.taghelpers.BasicTable")
+(require racket/class racket/lazy-require
+  "../../allbinary_java.rkt"
+  "../../java/util/HashMap.rkt"
+  "./BasicTable.rkt")
+(lazy-require ["../../org/allbinary/business/context/modules/storefront/StoreFrontData.rkt" (StoreFrontData.jm_getInstance_0)])
+(lazy-require ["../../org/allbinary/business/installer/Portion.rkt" (Portion.jnew_1)])
+(lazy-require ["../../org/allbinary/data/tables/context/module/storefronts/StoreFrontsEntityFactory.rkt" (StoreFrontsEntityFactory.jm_getInstance_0)])
+(lazy-require ["../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../org/allbinary/logic/communication/sql/AbSqlTableUtil.rkt" (AbSqlTableUtil.jm_getInstance_0)])
+(lazy-require ["../../org/allbinary/logic/string/StringUtil.rkt" (StringUtil.jm_getInstance_0)])
+(lazy-require ["../../org/allbinary/logic/visual/dhtml/html/select/HtmlSelect.rkt" (HtmlSelect.jnew_4)])
+(lazy-require ["../../org/allbinary/string/CommonPhoneStrings.rkt" (CommonPhoneStrings.jm_getInstance_0)])
+(lazy-require ["../../org/allbinary/string/CommonSeps.rkt" (CommonSeps.jm_getInstance_0)])
+(lazy-require ["../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.rkt" (LogConfigTypeFactory.jm_getInstance_0)])
+(lazy-require ["../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.rkt" (LogConfigTypes.jstatic_LOGGING)])
+(provide (all-defined-out))
+(provide (all-from-out "./BasicTable.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define StoreFrontsHelper%
+  (class BasicTable%
+    (super-new)
+    (define/override (jm_getClass_0) "admin.taghelpers.StoreFrontsHelper")
+    (field [f_logUtil JR.null])
+    (field [f_portion JR.null])
+    (field [f_commonPhoneStrings JR.null])
+    (define/override (jm_drop_0)
+    (let ([_success JR.null][_error JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (set! _error "Failed to drop storefronts table")
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLTAGSERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this (JR.get-field f_DROP (JR.get-field f_commonStrings this)) _e)))
+            (jreturn _error)))])
+            (set! _success (JR.send (JR.send (StoreFrontsEntityFactory.jm_getInstance_0) jm_getStoreFrontsEntityInstance_0) jm_dropTable_0))
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLTAGS (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_putF_3 _success this (JR.get-field f_DROP (JR.get-field f_commonStrings this)))))
+            (jreturn _success)))))
+    (define/override (jm_create_0)
+    (let ([_success JR.null][_error JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (set! _error "Failed to create new storefronts table")
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLTAGSERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this "create()" _e)))
+            (jreturn _error)))])
+            (set! _success (JR.send (JR.send (StoreFrontsEntityFactory.jm_getInstance_0) jm_getStoreFrontsEntityInstance_0) jm_createTable_0))
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLTAGS (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_putF_3 _success this "create()")))
+            (jreturn _success)))))
+    (define/override (jm_restore_0)
+    (let ([_success JR.null][_result JR.null][_error JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (set! _error "Failed to restore backup")
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLTAGSERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this "restore()" _e)))
+            (jreturn _error)))])
+            (set! _success "Restore Successful")
+            (set! _result (JR.send (AbSqlTableUtil.jm_getInstance_0) jm_restoreTable_2 (JR.send (StoreFrontsEntityFactory.jm_getInstance_0) jm_getStoreFrontsEntityInstance_0) (JR.get-field f_portion this)))
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLTAGS (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_putF_3 _success this "restore()")))
+            (jreturn _result)))))
+    (define/override (jm_backup_0)
+    (let ([_success JR.null][_result JR.null][_error JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (set! _error "Failed to make backup")
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLTAGSERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this "backup()" _e)))
+            (jreturn _error)))])
+            (set! _success "Restore Successful")
+            (set! _result (JR.send (AbSqlTableUtil.jm_getInstance_0) jm_backupTable_1 (JR.send (StoreFrontsEntityFactory.jm_getInstance_0) jm_getStoreFrontsEntityInstance_0)))
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLTAGS (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_putF_3 _success this "backup()")))
+            (jreturn _result)))))
+    (define/public (jm_generateSelect_0)
+    (let ([_success JR.null][_storeNamesVector JR.null][_storeSelect JR.null][_size JR.null][_storeName JR.null][_index JR.null][_error JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (set! _error "Failed to generate storefronts select")
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLTAGSERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this "generateSelect()" _e)))
+            (jreturn _error)))])
+            (set! _success (JR.get-field f_SPACE (CommonSeps.jm_getInstance_0)))
+            (set! _storeNamesVector (JR.send (JR.send (StoreFrontsEntityFactory.jm_getInstance_0) jm_getStoreFrontsEntityInstance_0) jm_getStoreFrontNames_0))
+            (set! _storeSelect (HtmlSelect.jnew_4 (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)) (JR.get-field f_ONE (JR.get-field f_commonPhoneStrings this)) (JR.get-field f_SELECTSTORENAME (StoreFrontData.jm_getInstance_0)) (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0))))
+            (JR.send _storeSelect jm_addAttribute_2 (StoreFrontsHelper.jstatic_CLASS) (StoreFrontsHelper.jstatic_TEXT))
+            (set! _size (JR.send _storeNamesVector jm_size_0))
+            (begin
+                (set! _index 0)
+                (let/ec jbreak (let jloop () (when (< _index _size)
+                    (let/ec jcontinue
+                (set! _storeName (JR.send _storeNamesVector jm_get_1 _index))
+                (JR.send _storeSelect jm_addOption_1 _storeName))
+                    (set! _index (JR.i32 (+ _index 1))) (jloop)))))
+            (set! _success (JR.concat _success (JR.str _storeSelect)))
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLTAGS (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_putF_3 _success this "generateSelect()")))
+            (jreturn _success)))))))
+(define (StoreFrontsHelper.jclassValue) StoreFrontsHelper%)
+(JR.registerType "StoreFrontsHelper" StoreFrontsHelper%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! StoreFrontsHelper% BasicTable% #f)
 
-local StoreFrontsHelper = {}
-StoreFrontsHelper.__index = StoreFrontsHelper
-StoreFrontsHelper.className = "StoreFrontsHelper"
-setmetatable(StoreFrontsHelper, {__index = BasicTable})
+(define StoreFrontsHelper.jcell_CLASS 'jnone)
+(define (StoreFrontsHelper.jstatic_CLASS)
+  (when (eq? StoreFrontsHelper.jcell_CLASS 'jnone) (set! StoreFrontsHelper.jcell_CLASS "class"))
+  StoreFrontsHelper.jcell_CLASS)
+(define (StoreFrontsHelper.jsetstatic_CLASS value)
+  (JR.clinitChain BasicTable%) (set! StoreFrontsHelper.jcell_CLASS value))
 
-function StoreFrontsHelper:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.portion = nil
-    self.commonPhoneStrings = CommonPhoneStrings.getInstance()
-end
+(define StoreFrontsHelper.jcell_TEXT 'jnone)
+(define (StoreFrontsHelper.jstatic_TEXT)
+  (when (eq? StoreFrontsHelper.jcell_TEXT 'jnone) (set! StoreFrontsHelper.jcell_TEXT "text"))
+  StoreFrontsHelper.jcell_TEXT)
+(define (StoreFrontsHelper.jsetstatic_TEXT value)
+  (JR.clinitChain BasicTable%) (set! StoreFrontsHelper.jcell_TEXT value))
 
-
-function StoreFrontsHelper.new(hashMap, pageContext)
-    local self = setmetatable(BasicTable.new(), StoreFrontsHelper)
-    self:_init_fields()
-        self.portion = Portion.new(hashMap)
-    return self
-end
-
-
-function StoreFrontsHelper:drop()
-        local try_ok, try_error = pcall(function()
-            local success = StoreFrontsEntityFactory.getInstance():getStoreFrontsEntityInstance():dropTable()
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLTAGS) then
-                self.logUtil:putF(success, self, self.commonStrings.DROP)
-            end
-            return success
-        end)
-        if not try_ok then
-            local e = try_error
-            local error = "Failed to drop storefronts table"
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLTAGSERROR) then
-                self.logUtil:put(self.commonStrings.EXCEPTION, self, self.commonStrings.DROP, e)
-            end
-            return error
-        end
-end
+(define (StoreFrontsHelper.jinit_2 this _hashMap _pageContext)
+  (BasicTable.jinit_0 this)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    
+    (set-field! f_commonPhoneStrings this (CommonPhoneStrings.jm_getInstance_0))
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_portion this (Portion.jnew_1 _hashMap)))))
+(define (StoreFrontsHelper.jnew_2 _hashMap _pageContext)
+  (JR.clinitChain BasicTable%)
+  (define this (new StoreFrontsHelper% [jclass "StoreFrontsHelper"]))
+  (StoreFrontsHelper.jinit_2 this _hashMap _pageContext)
+  this)
 
 
-function StoreFrontsHelper:create()
-        local try_ok, try_error = pcall(function()
-            local success = StoreFrontsEntityFactory.getInstance():getStoreFrontsEntityInstance():createTable()
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLTAGS) then
-                self.logUtil:putF(success, self, "create()")
-            end
-            return success
-        end)
-        if not try_ok then
-            local e = try_error
-            local error = "Failed to create new storefronts table"
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLTAGSERROR) then
-                self.logUtil:put(self.commonStrings.EXCEPTION, self, "create()", e)
-            end
-            return error
-        end
-end
-
-
-function StoreFrontsHelper:restore()
-        local try_ok, try_error = pcall(function()
-            local success = "Restore Successful"
-            local result = AbSqlTableUtil.getInstance():restoreTable(StoreFrontsEntityFactory.getInstance():getStoreFrontsEntityInstance(), self.portion)
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLTAGS) then
-                self.logUtil:putF(success, self, "restore()")
-            end
-            return result
-        end)
-        if not try_ok then
-            local e = try_error
-            local error = "Failed to restore backup"
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLTAGSERROR) then
-                self.logUtil:put(self.commonStrings.EXCEPTION, self, "restore()", e)
-            end
-            return error
-        end
-end
-
-
-function StoreFrontsHelper:backup()
-        local try_ok, try_error = pcall(function()
-            local success = "Restore Successful"
-            local result = AbSqlTableUtil.getInstance():backupTable(StoreFrontsEntityFactory.getInstance():getStoreFrontsEntityInstance())
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLTAGS) then
-                self.logUtil:putF(success, self, "backup()")
-            end
-            return result
-        end)
-        if not try_ok then
-            local e = try_error
-            local error = "Failed to make backup"
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLTAGSERROR) then
-                self.logUtil:put(self.commonStrings.EXCEPTION, self, "backup()", e)
-            end
-            return error
-        end
-end
-
-
-function StoreFrontsHelper:generateSelect()
-        local try_ok, try_error = pcall(function()
-            local success = CommonSeps.getInstance().SPACE
-            local storeNamesVector = StoreFrontsEntityFactory.getInstance():getStoreFrontsEntityInstance():getStoreFrontNames()
-            local storeSelect = HtmlSelect.new(StringUtil.getInstance().EMPTY_STRING, self.commonPhoneStrings.ONE, StoreFrontData.getInstance().SELECTSTORENAME, StringUtil.getInstance().EMPTY_STRING)
-            storeSelect:addAttribute(StoreFrontsHelper.CLASS, StoreFrontsHelper.TEXT)
-            local size = storeNamesVector:size()
-            for index = 0, size - 1 do
-                local storeName = storeNamesVector:get(index)
-                storeSelect:addOption(storeName)
-            end
-            success = success .. tostring(storeSelect)
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLTAGS) then
-                self.logUtil:putF(success, self, "generateSelect()")
-            end
-            return success
-        end)
-        if not try_ok then
-            local e = try_error
-            local error = "Failed to generate storefronts select"
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLTAGSERROR) then
-                self.logUtil:put(self.commonStrings.EXCEPTION, self, "generateSelect()", e)
-            end
-            return error
-        end
-end
-
-StoreFrontsHelper.CLASS = "class"
-StoreFrontsHelper.TEXT = "text"
-
-return StoreFrontsHelper
 

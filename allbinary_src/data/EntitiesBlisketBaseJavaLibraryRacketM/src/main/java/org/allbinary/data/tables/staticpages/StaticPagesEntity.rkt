@@ -1,115 +1,106 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2011 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.data.tables.staticpages
+#lang racket/base
+;; 
+;; AllBinary Open License Version 1 
+;; Copyright (c) 2011 AllBinary 
+;;  
+;; By agreeing to this license you and any business entity you represent are 
+;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;  
+;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;  
+;; Created By: Travis Berthelot 
+;;   
+;; Generated Code Do Not Modify
+;; package org.allbinary.data.tables.staticpages
 
--- local HashMap = require("java.util.HashMap")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
-local StoreFrontData = require("org.allbinary.business.context.modules.storefront.StoreFrontData")
-local StaticPagesDbInitInfo = require("org.allbinary.business.init.db.StaticPagesDbInitInfo")
-local BasicItemData = require("org.allbinary.business.user.commerce.inventory.item.BasicItemData")
-local StdUtil = require("org.allbinary.logic.StdUtil")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local AbSqlBean = require("org.allbinary.logic.communication.sql.AbSqlBean")
-local SearchData = require("org.allbinary.logic.control.search.SearchData")
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local CommonSeps = require("org.allbinary.string.CommonSeps")
-local StaticPagesEntityInterface = require("org.allbinary.data.tables.staticpages.StaticPagesEntityInterface")
+(require racket/class racket/lazy-require
+  "../../../../../allbinary_java.rkt"
+  "../../../../../java/util/HashMap.rkt"
+  "../../../../../org/allbinary/logic/communication/sql/AbSqlBean.rkt"
+  "./StaticPagesEntityInterface.rkt")
+(lazy-require ["../../../../../org/allbinary/business/context/modules/storefront/StoreFrontData.rkt" (StoreFrontData.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/business/init/db/StaticPagesDbInitInfo.rkt" (StaticPagesDbInitInfo.jnew_0)])
+(lazy-require ["../../../../../org/allbinary/business/user/commerce/inventory/item/BasicItemData.rkt" (BasicItemData.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/logic/StdUtil.rkt" (StdUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/logic/control/search/SearchData.rkt" (SearchData.jstatic_PAGE)])
+(lazy-require ["../../../../../org/allbinary/logic/string/StringMaker.rkt" (StringMaker.jnew_0)])
+(lazy-require ["../../../../../org/allbinary/string/CommonSeps.rkt" (CommonSeps.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.rkt" (LogConfigTypeFactory.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.rkt" (LogConfigTypes.jstatic_LOGGING)])
+(provide (all-defined-out))
+(provide (all-from-out "../../../../../org/allbinary/logic/communication/sql/AbSqlBean.rkt"))
+(provide (all-from-out "./StaticPagesEntityInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define StaticPagesEntity%
+  (class AbSqlBean%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.data.tables.staticpages.StaticPagesEntity")
+    (inherit/super jm_getField_2 jm_deleteWhere_2 jm_updateWhere_3 jm_createTable_1)
+    (field [f_basicItemData JR.null])
+    (field [f_TABLENAME JR.null])
+    (define/override (jm_insert_1 _values)
+    (let ()
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLLOGGING (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_FAILURE (JR.get-field f_commonStrings this)) this (JR.get-field f_INSERT this) _e)))))])
+            (super jm_insert_1 _values)
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLLOGGING (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.get-field f_SUCCESS (JR.get-field f_commonStrings this)) this (JR.get-field f_INSERT this))))))))
+    (define/public (jm_getFile_2 _store _keywords)
+    (let ([_whereHashMap JR.null][_file JR.null])
+      (let/ec jreturn
+        (set! _whereHashMap (JR.send (StdUtil.jm_getInstance_0) jm_createHashMap_0))
+        (JR.send _whereHashMap jm_put_2 (JR.get-field f_NAME (StoreFrontData.jm_getInstance_0)) _store)
+        (JR.send _whereHashMap jm_put_2 (JR.get-field f_KEYWORDS (JR.get-field f_basicItemData this)) _keywords)
+        (set! _file (super jm_getField_2 _whereHashMap (SearchData.jstatic_PAGE)))
+        (jreturn _file))))
+    (define/public (jm_delete_1 _keywords)
+    (let ()
+      (let/ec jreturn
+        (super jm_deleteWhere_2 (JR.get-field f_KEYWORDS (JR.get-field f_basicItemData this)) _keywords))))
+    (define/override (jm_dropTable_0)
+    (let ([_returnStr JR.null])
+      (let/ec jreturn
+        (set! _returnStr (super jm_dropTable_0))
+        (jreturn _returnStr))))
+    (define/public (jm_update_1 _updatedValues)
+    (let ()
+      (let/ec jreturn
+        (super jm_updateWhere_3 (JR.get-field f_KEYWORDS (JR.get-field f_basicItemData this)) (JR.send _updatedValues jm_get_1 (JR.get-field f_KEYWORDS (JR.get-field f_basicItemData this))) _updatedValues))))
+    (define/public (jm_createTableStatement_0)
+    (let ([_stringBuffer JR.null])
+      (let/ec jreturn
+        (set! _stringBuffer (StringMaker.jnew_0))
+        (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send _stringBuffer jm_append_1 (JR.get-field f_CREATE_TABLE (JR.get-field f_sqlStrings this))) jm_append_1 (JR.get-field f_TABLENAME this)) jm_append_1 (JR.get-field f_START (JR.get-field f_sqlStrings this))) jm_append_1 (JR.get-field f_NAME (StoreFrontData.jm_getInstance_0))) jm_append_1 (JR.get-field f_SIXTY_CHAR_COLUMN_NOT_NULL (JR.get-field f_sqlTypeStrings this))) jm_append_1 (JR.get-field f_KEYWORDS (JR.get-field f_basicItemData this))) jm_append_1 (JR.get-field f_MAX_CHAR_COLUMN_NOT_NULL (JR.get-field f_sqlTypeStrings this))) jm_append_1 (SearchData.jstatic_PAGE)) jm_append_1 (JR.get-field f_MAX_CHAR_COLUMN_NOT_NULL (JR.get-field f_sqlTypeStrings this))) jm_append_1 (JR.get-field f_PRIMARY_KEY (JR.get-field f_sqlStrings this))) jm_append_1 (JR.get-field f_NAME (StoreFrontData.jm_getInstance_0))) jm_append_1 (JR.get-field f_COMMA_SEP (CommonSeps.jm_getInstance_0))) jm_append_1 (JR.get-field f_KEYWORDS (JR.get-field f_basicItemData this))) jm_append_1 (JR.get-field f_END (JR.get-field f_sqlStrings this)))
+        (jreturn (JR.send _stringBuffer jm_toString_0)))))
+    (define/public (jm_createTable_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (super jm_createTable_1 (JR.send this jm_createTableStatement_0))))))))
+(define (StaticPagesEntity.jclassValue) StaticPagesEntity%)
+(JR.registerType "StaticPagesEntity" StaticPagesEntity%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! StaticPagesEntity% AbSqlBean% #f)
 
-local StaticPagesEntity = {}
-StaticPagesEntity.__index = StaticPagesEntity
-StaticPagesEntity.className = "StaticPagesEntity"
-setmetatable(StaticPagesEntity, {__index = AbSqlBean})
-
-function StaticPagesEntity:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.basicItemData = BasicItemData.getInstance()
-    self.TABLENAME = "staticpages"
-end
-
-
-function StaticPagesEntity.new()
-    local self = setmetatable(AbSqlBean.new(StaticPagesDbInitInfo.new()), StaticPagesEntity)
-    self:_init_fields()
-        -- super(...) made self above
-        self:setTableName(self.TABLENAME)
-    return self
-end
-
-
-function StaticPagesEntity:insert(values)
-        local try_ok, try_error = pcall(function()
-            AbSqlBean.insert(self, values)
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLLOGGING) then
-                self.logUtil:putF(self.commonStrings.SUCCESS, self, self.INSERT)
-            end
-        end)
-        if not try_ok then
-            local e = try_error
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLLOGGING) then
-                self.logUtil:put(self.commonStrings.FAILURE, self, self.INSERT, e)
-            end
-        end
-end
-
-
-function StaticPagesEntity:getFile(store, keywords)
-        local whereHashMap = StdUtil.getInstance():createHashMap()
-        whereHashMap:put(StoreFrontData.getInstance().NAME, store)
-        whereHashMap:put(self.basicItemData.KEYWORDS, keywords)
-        local file = AbSqlBean.getField(self, whereHashMap, SearchData.PAGE)
-        return file
-end
-
-
-function StaticPagesEntity:delete(keywords)
-        AbSqlBean.deleteWhere(self, self.basicItemData.KEYWORDS, keywords)
-end
-
-
-function StaticPagesEntity:dropTable()
-        local returnStr = AbSqlBean.dropTable(self)
-        return returnStr
-end
-
-
-function StaticPagesEntity:update(updatedValues)
-        AbSqlBean.updateWhere(self, self.basicItemData.KEYWORDS, updatedValues:get(self.basicItemData.KEYWORDS), updatedValues)
-end
-
-
-function StaticPagesEntity:createTableStatement()
-        local stringBuffer = StringMaker.new()
-        stringBuffer:append(self.sqlStrings.CREATE_TABLE):append(self.TABLENAME):append(self.sqlStrings.START):append(StoreFrontData.getInstance().NAME):append(self.sqlTypeStrings.SIXTY_CHAR_COLUMN_NOT_NULL):append(self.basicItemData.KEYWORDS):append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL):append(SearchData.PAGE):append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL):append(self.sqlStrings.PRIMARY_KEY):append(StoreFrontData.getInstance().NAME):append(CommonSeps.getInstance().COMMA_SEP):append(self.basicItemData.KEYWORDS):append(self.sqlStrings.END)
-        return tostring(stringBuffer)
-end
+(define (StaticPagesEntity.jinit_0 this)
+  (AbSqlBean.jinit_1 this (StaticPagesDbInitInfo.jnew_0))
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_basicItemData this (BasicItemData.jm_getInstance_0))
+    (set-field! f_TABLENAME this "staticpages")
+    (let ()
+      (let/ec jreturn
+        (void)
+        (JR.send this jm_setTableName_1 (JR.get-field f_TABLENAME this)))))
+(define (StaticPagesEntity.jnew_0)
+  (JR.clinitChain AbSqlBean%)
+  (define this (new StaticPagesEntity% [jclass "StaticPagesEntity"]))
+  (StaticPagesEntity.jinit_0 this)
+  this)
 
 
-function StaticPagesEntity:createTable()
-        return AbSqlBean.createTable(self, self:createTableStatement())
-end
-
-return StaticPagesEntity
 

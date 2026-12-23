@@ -1,163 +1,153 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.logic.visual.transform.info.objectConfig
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.visual.transform.info.objectConfig
 
--- local HashMap = require("java.util.HashMap")
-local StoreFrontData = require("org.allbinary.business.context.modules.storefront.StoreFrontData")
-local DomDocumentHelper = require("org.allbinary.data.tree.dom.document.DomDocumentHelper")
-local XmlDocumentHelper = require("org.allbinary.data.tree.dom.document.XmlDocumentHelper")
-local StdUtil = require("org.allbinary.logic.StdUtil")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local StringUtil = require("org.allbinary.logic.string.StringUtil")
-local Replace = require("org.allbinary.logic.string.regex.replace.Replace")
-local AbeClientInformationInterface = require("org.allbinary.logic.system.security.licensing.AbeClientInformationInterface")
-local RootTransformInfoData = require("org.allbinary.logic.visual.transform.info.RootTransformInfoData")
-local TransformInfoData = require("org.allbinary.logic.visual.transform.info.TransformInfoData")
-local TransformInfoHttp = require("org.allbinary.logic.visual.transform.info.TransformInfoHttp")
-local TransformInfoInterface = require("org.allbinary.logic.visual.transform.info.TransformInfoInterface")
-local TransformTemplateFactory = require("org.allbinary.logic.visual.transform.template.TransformTemplateFactory")
-local TransformTemplateInterface = require("org.allbinary.logic.visual.transform.template.TransformTemplateInterface")
-local TransformTemplateCustomizerUtil = require("org.allbinary.logic.visual.transform.template.util.TransformTemplateCustomizerUtil")
-local CommonSeps = require("org.allbinary.string.CommonSeps")
-local Document = require("org.w3c.dom.Document")
-local TransformInfoObjectConfig = require("org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfig")
+(require racket/class racket/lazy-require
+  "../../../../../../../allbinary_java.rkt"
+  "../../../../../../../java/util/HashMap.rkt"
+  "./TransformInfoObjectConfig.rkt")
+(lazy-require ["../../../../../../../org/allbinary/business/context/modules/storefront/StoreFrontData.rkt" (StoreFrontData.jm_getInstance_0)])
+(lazy-require ["../../../../../../../org/allbinary/data/tree/dom/document/DomDocumentHelper.rkt" (DomDocumentHelper.jm_create_1)])
+(lazy-require ["../../../../../../../org/allbinary/data/tree/dom/document/XmlDocumentHelper.rkt" (XmlDocumentHelper.jm_toString_1)])
+(lazy-require ["../../../../../../../org/allbinary/logic/StdUtil.rkt" (StdUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../../org/allbinary/logic/string/StringMaker.rkt" (StringMaker.jnew_0)])
+(lazy-require ["../../../../../../../org/allbinary/logic/string/StringUtil.rkt" (StringUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../../org/allbinary/logic/string/regex/replace/Replace.rkt" (Replace.jnew_1)])
+(lazy-require ["../../../../../../../org/allbinary/logic/visual/transform/info/RootTransformInfoData.rkt" (RootTransformInfoData.jstatic_NAME)])
+(lazy-require ["../../../../../../../org/allbinary/logic/visual/transform/info/TransformInfoData.rkt" (TransformInfoData.jm_getInstance_0)])
+(lazy-require ["../../../../../../../org/allbinary/logic/visual/transform/template/TransformTemplateFactory.rkt" (TransformTemplateFactory.jm_getInstance_0)])
+(lazy-require ["../../../../../../../org/allbinary/logic/visual/transform/template/util/TransformTemplateCustomizerUtil.rkt" (TransformTemplateCustomizerUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../../org/allbinary/string/CommonSeps.rkt" (CommonSeps.jm_getInstance_0)])
+(lazy-require ["../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.rkt" (LogConfigTypeFactory.jm_getInstance_0)])
+(lazy-require ["../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.rkt" (LogConfigTypes.jstatic_LOGGING)])
+(lazy-require ["./TransformInfoObjectConfigData.rkt" (TransformInfoObjectConfigData.jm_getInstance_0)])
+(provide (all-defined-out))
+(provide (all-from-out "./TransformInfoObjectConfig.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define GenericStoreTransformInfoObjectConfig%
+  (class TransformInfoObjectConfig%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.visual.transform.info.objectConfig.GenericStoreTransformInfoObjectConfig")
+    (field [f_abeClientInformation JR.null])
+    (define/public (jm_generate_1 _objectConfigDocument)
+    (let ([_stringBuffer JR.null][_transformInfoHttpStoreInterface JR.null][_objectConfigDocumentString JR.null][_replaceHashMap JR.null])
+      (let/ec jreturn
+        (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_VIEW (LogConfigTypeFactory.jm_getInstance_0)))
+            (begin
+            (set! _stringBuffer (StringMaker.jnew_0))
+            (JR.send _stringBuffer jm_append_1 "TransformInfo: ")
+            (if (not (JR.null? (JR.send this jm_getTransformInfoInterface_0)))
+                (begin
+                (JR.send _stringBuffer jm_append_1 (JR.send (JR.send this jm_getTransformInfoInterface_0) jm_getName_0)))
+                (begin
+                (JR.send _stringBuffer jm_append_1 "No Owner!?#@")))
+            (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.send _stringBuffer jm_toString_0) this "generate()")))
+        (set! _transformInfoHttpStoreInterface (JR.send this jm_getTransformInfoInterface_0))
+        (set! _objectConfigDocumentString (XmlDocumentHelper.jm_toString_1 _objectConfigDocument))
+        (set! _replaceHashMap (JR.send this jm_createReplaceHashMap_2 _transformInfoHttpStoreInterface _objectConfigDocumentString))
+        (jreturn (JR.send this jm_generate_2 _objectConfigDocumentString _replaceHashMap)))))
+    (define/public (jm_createReplaceHashMap_2 _transformInfoHttpStoreInterface _objectConfigDocumentString)
+    (let ([_storeName JR.null][_hashMap JR.null][_transformInfoObjectConfigData JR.null][_pageName JR.null])
+      (let/ec jreturn
+        (set! _storeName (JR.send _transformInfoHttpStoreInterface jm_getStoreName_0))
+        (set! _hashMap (JR.send this jm_createHashMap_2 _transformInfoHttpStoreInterface _objectConfigDocumentString))
+        (set! _transformInfoObjectConfigData (TransformInfoObjectConfigData.jm_getInstance_0))
+        (JR.send _hashMap jm_put_2 (JR.concat (JR.get-field f_VARKEY _transformInfoObjectConfigData) (JR.get-field f_NAME (StoreFrontData.jm_getInstance_0))) _storeName)
+        (set! _pageName (JR.send (TransformTemplateCustomizerUtil.jm_getInstance_0) jm_getPageNameHack_2 (JR.send (JR.send this jm_getTransformInfoInterface_0) jm_getName_0) _storeName))
+        (JR.send _hashMap jm_put_2 (JR.concat (JR.get-field f_VARKEY _transformInfoObjectConfigData) (JR.get-field f_PARTIAL (TransformInfoData.jm_getInstance_0))) _pageName)
+        (jreturn _hashMap))))
+    (define/public (jm_createHashMap_2 _transformInfoHttpStoreInterface _objectConfigDocumentString)
+    (let ([_hashMap JR.null][_storeName JR.null][_propertiesHashMap JR.null][_templateNameOverride JR.null][_templateNameStringBuffer JR.null][_templateNameKey JR.null][_templateInterface JR.null][_selectedTemplate JR.null])
+      (let/ec jreturn
+        (set! _hashMap (JR.send (StdUtil.jm_getInstance_0) jm_createHashMap_0))
+        (set! _storeName (JR.send _transformInfoHttpStoreInterface jm_getStoreName_0))
+        (set! _propertiesHashMap (JR.send _transformInfoHttpStoreInterface jm_getPropertiesHashMap_0))
+        (set! _templateNameOverride (JR.send (StringUtil.jm_getInstance_0) jm_getNonNull_1 (JR.send _propertiesHashMap jm_get_1 (JR.get-field f_PARTIAL (TransformInfoData.jm_getInstance_0)))))
+        (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_VIEW (LogConfigTypeFactory.jm_getInstance_0)))
+            (begin
+            (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat "TemplateNameOverride: " _templateNameOverride) this "generate()")))
+        (set! _templateNameStringBuffer (StringMaker.jnew_0))
+        (JR.send _templateNameStringBuffer jm_append_1 _storeName)
+        (JR.send _templateNameStringBuffer jm_append_1 _templateNameOverride)
+        (JR.send _templateNameStringBuffer jm_append_1 (JR.get-field f_SPACE (CommonSeps.jm_getInstance_0)))
+        (JR.send _templateNameStringBuffer jm_append_1 (RootTransformInfoData.jstatic_NAME))
+        (set! _templateNameKey (JR.concat (JR.get-field f_VARKEY (TransformInfoObjectConfigData.jm_getInstance_0)) (JR.get-field f_OWNER (TransformInfoData.jm_getInstance_0))))
+        (when (not (= (JR.indexOf _objectConfigDocumentString _templateNameKey) (JR.i32 (- 1))))
+            (begin
+            (set! _templateInterface (JR.send (TransformTemplateFactory.jm_getInstance_0) jm_getInstance_4 (JR.get-field f_abeClientInformation this) (JR.send _templateNameStringBuffer jm_toString_0) (JR.send _transformInfoHttpStoreInterface jm_getPropertiesHashMap_0) (JR.send _transformInfoHttpStoreInterface jm_getPageContext_0)))
+            (set! _selectedTemplate (JR.send _templateInterface jm_getName_0))
+            (JR.send _hashMap jm_put_2 _templateNameKey _selectedTemplate)))
+        (jreturn _hashMap))))
+    (define/public (jm_generate_2 _objectConfigDocumentString _hashMap)
+    (let ([_replace JR.null][_newObjectConfigDocument JR.null])
+      (let/ec jreturn
+        (set! _replace (Replace.jnew_1 _hashMap))
+        (set! _newObjectConfigDocument (DomDocumentHelper.jm_create_1 (JR.send _replace jm_all_1 _objectConfigDocumentString)))
+        (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_VIEW (LogConfigTypeFactory.jm_getInstance_0)))
+            (begin
+            (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat "Final ObjectConfig: " (XmlDocumentHelper.jm_toString_1 _newObjectConfigDocument)) this "generate()")))
+        (jreturn _newObjectConfigDocument))))))
+(define (GenericStoreTransformInfoObjectConfig.jclassValue) GenericStoreTransformInfoObjectConfig%)
+(JR.registerType "GenericStoreTransformInfoObjectConfig" GenericStoreTransformInfoObjectConfig%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! GenericStoreTransformInfoObjectConfig% TransformInfoObjectConfig% #f)
 
-local GenericStoreTransformInfoObjectConfig = {}
-GenericStoreTransformInfoObjectConfig.__index = GenericStoreTransformInfoObjectConfig
-GenericStoreTransformInfoObjectConfig.className = "GenericStoreTransformInfoObjectConfig"
-setmetatable(GenericStoreTransformInfoObjectConfig, {__index = TransformInfoObjectConfig})
+(define (GenericStoreTransformInfoObjectConfig.jinit_2 this _abeClientInformation _transformInfoInterface)
+  (TransformInfoObjectConfig.jinit_1 this _transformInfoInterface)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    
+    (let ()
+      (let/ec jreturn
+        (void)
+        (JR.set-field! f_abeClientInformation this _abeClientInformation))))
+(define (GenericStoreTransformInfoObjectConfig.jnew_2 _abeClientInformation _transformInfoInterface)
+  (JR.clinitChain TransformInfoObjectConfig%)
+  (define this (new GenericStoreTransformInfoObjectConfig% [jclass "GenericStoreTransformInfoObjectConfig"]))
+  (GenericStoreTransformInfoObjectConfig.jinit_2 this _abeClientInformation _transformInfoInterface)
+  this)
 
-function GenericStoreTransformInfoObjectConfig:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.abeClientInformation = nil
-end
+(define (GenericStoreTransformInfoObjectConfig.jinit_3 this _abeClientInformation _transformInfoInterface _document)
+  (TransformInfoObjectConfig.jinit_2 this _transformInfoInterface _document)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    
+    (let ()
+      (let/ec jreturn
+        (void)
+        (JR.set-field! f_abeClientInformation this _abeClientInformation)
+        (JR.send this jm_setDocument_1 (JR.send this jm_generate_1 (JR.send this jm_toXmlDoc_0))))))
+(define (GenericStoreTransformInfoObjectConfig.jnew_3 _abeClientInformation _transformInfoInterface _document)
+  (JR.clinitChain TransformInfoObjectConfig%)
+  (define this (new GenericStoreTransformInfoObjectConfig% [jclass "GenericStoreTransformInfoObjectConfig"]))
+  (GenericStoreTransformInfoObjectConfig.jinit_3 this _abeClientInformation _transformInfoInterface _document)
+  this)
 
-function GenericStoreTransformInfoObjectConfig.new(...)
-    local count = select("#", ...)
-    if count == 2 then return GenericStoreTransformInfoObjectConfig._new2(...)
-    elseif count == 3 then return GenericStoreTransformInfoObjectConfig._new3(...)
-    elseif count == 4 then return GenericStoreTransformInfoObjectConfig._new4(...)
-    end
-end
-
-
-function GenericStoreTransformInfoObjectConfig._new2(abeClientInformation, transformInfoInterface)
-    local self = setmetatable(TransformInfoObjectConfig.new(transformInfoInterface), GenericStoreTransformInfoObjectConfig)
-    self:_init_fields()
-        -- super(...) made self above
-        self.abeClientInformation = abeClientInformation
-    return self
-end
-
-
-function GenericStoreTransformInfoObjectConfig._new3(abeClientInformation, transformInfoInterface, document)
-    local self = setmetatable(TransformInfoObjectConfig.new(transformInfoInterface, document), GenericStoreTransformInfoObjectConfig)
-    self:_init_fields()
-        -- super(...) made self above
-        self.abeClientInformation = abeClientInformation
-        self:setDocument(self:generate(self:toXmlDoc()))
-    return self
-end
-
-
-function GenericStoreTransformInfoObjectConfig._new4(abeClientInformation, transformInfoInterface, name, type)
-    local self = setmetatable(TransformInfoObjectConfig.new(transformInfoInterface, name, type), GenericStoreTransformInfoObjectConfig)
-    self:_init_fields()
-        -- super(...) made self above
-        self.abeClientInformation = abeClientInformation
-        self:setDocument(self:generate(self:toXmlDoc()))
-    return self
-end
+(define (GenericStoreTransformInfoObjectConfig.jinit_4 this _abeClientInformation _transformInfoInterface _name _type)
+  (TransformInfoObjectConfig.jinit_3 this _transformInfoInterface _name _type)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    
+    (let ()
+      (let/ec jreturn
+        (void)
+        (JR.set-field! f_abeClientInformation this _abeClientInformation)
+        (JR.send this jm_setDocument_1 (JR.send this jm_generate_1 (JR.send this jm_toXmlDoc_0))))))
+(define (GenericStoreTransformInfoObjectConfig.jnew_4 _abeClientInformation _transformInfoInterface _name _type)
+  (JR.clinitChain TransformInfoObjectConfig%)
+  (define this (new GenericStoreTransformInfoObjectConfig% [jclass "GenericStoreTransformInfoObjectConfig"]))
+  (GenericStoreTransformInfoObjectConfig.jinit_4 this _abeClientInformation _transformInfoInterface _name _type)
+  this)
 
 
--- throws Exception
-function GenericStoreTransformInfoObjectConfig:generate(objectConfigDocument)
-        if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().VIEW) then
-            local stringBuffer = StringMaker.new()
-            stringBuffer:append("TransformInfo: ")
-            if self:getTransformInfoInterface() ~= nil then
-                stringBuffer:append(self:getTransformInfoInterface():getName())
-            else
-                stringBuffer:append("No Owner!?#@")
-            end
-            self.logUtil:putF(tostring(stringBuffer), self, "generate()")
-        end
-        local transformInfoHttpStoreInterface = self:getTransformInfoInterface()
-        local objectConfigDocumentString = XmlDocumentHelper.toString(objectConfigDocument)
-        local replaceHashMap = self:createReplaceHashMap(transformInfoHttpStoreInterface, objectConfigDocumentString)
-        return self:generate(objectConfigDocumentString, replaceHashMap)
-end
-
-
--- throws Exception
-function GenericStoreTransformInfoObjectConfig:createReplaceHashMap(transformInfoHttpStoreInterface, objectConfigDocumentString)
-        local storeName = transformInfoHttpStoreInterface:getStoreName()
-        local hashMap = self:createHashMap(transformInfoHttpStoreInterface, objectConfigDocumentString)
-        local transformInfoObjectConfigData = TransformInfoObjectConfigData.getInstance()
-        hashMap:put(transformInfoObjectConfigData.VARKEY + StoreFrontData.getInstance().NAME, storeName)
-        local pageName = TransformTemplateCustomizerUtil.getInstance():getPageNameHack(self:getTransformInfoInterface():getName(), storeName)
-        hashMap:put(transformInfoObjectConfigData.VARKEY + TransformInfoData.getInstance().PARTIAL, pageName)
-        return hashMap
-end
-
-
--- throws Exception
-function GenericStoreTransformInfoObjectConfig:createHashMap(transformInfoHttpStoreInterface, objectConfigDocumentString)
-        local hashMap = StdUtil.getInstance():createHashMap()
-        local storeName = transformInfoHttpStoreInterface:getStoreName()
-        local propertiesHashMap = transformInfoHttpStoreInterface:getPropertiesHashMap()
-        local templateNameOverride = StringUtil.getInstance():getNonNull(propertiesHashMap:get(TransformInfoData.getInstance().PARTIAL))
-        if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().VIEW) then
-            self.logUtil:putF("TemplateNameOverride: " .. templateNameOverride, self, "generate()")
-        end
-        local templateNameStringBuffer = StringMaker.new()
-        templateNameStringBuffer:append(storeName)
-        templateNameStringBuffer:append(templateNameOverride)
-        templateNameStringBuffer:append(CommonSeps.getInstance().SPACE)
-        templateNameStringBuffer:append(RootTransformInfoData.NAME)
-        local templateNameKey = TransformInfoObjectConfigData.getInstance().VARKEY + TransformInfoData.getInstance().OWNER
-        if ((string.find(objectConfigDocumentString, templateNameKey, 1, true) or 0) - 1) ~= -1 then
-            local templateInterface = TransformTemplateFactory.getInstance():getInstance(self.abeClientInformation, tostring(templateNameStringBuffer), transformInfoHttpStoreInterface:getPropertiesHashMap(), transformInfoHttpStoreInterface:getPageContext())
-            local selectedTemplate = templateInterface:getName()
-            hashMap:put(templateNameKey, selectedTemplate)
-        end
-        return hashMap
-end
-
-
--- throws Exception
--- Java overloaded method: Lua keeps the last definition
-function GenericStoreTransformInfoObjectConfig:generate(objectConfigDocumentString, hashMap)
-        local replace = Replace.new(hashMap)
-        local newObjectConfigDocument = DomDocumentHelper.create(replace:all(objectConfigDocumentString))
-        if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().VIEW) then
-            self.logUtil:putF("Final ObjectConfig: " .. XmlDocumentHelper.toString(newObjectConfigDocument), self, "generate()")
-        end
-        return newObjectConfigDocument
-end
-
-return GenericStoreTransformInfoObjectConfig
 

@@ -1,248 +1,217 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.business.user.commerce.money.payment.gateway.transaction
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.business.user.commerce.money.payment.gateway.transaction
 
--- local HashMap = require("java.util.HashMap")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local StringUtil = require("org.allbinary.logic.string.StringUtil")
-local Tokenizer = require("org.allbinary.logic.string.tokens.Tokenizer")
-local CommonSeps = require("org.allbinary.string.CommonSeps")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
-local ABHashtable = require("org.allbinary.util.ABHashtable")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
-local TransactionResultInterface = require("org.allbinary.business.user.commerce.money.payment.gateway.transaction.TransactionResultInterface")
+(require racket/class racket/lazy-require
+  "../../../../../../../../../allbinary_java.rkt"
+  "../../../../../../../../../java/util/HashMap.rkt"
+  "./TransactionResultInterface.rkt")
+(lazy-require ["../../../../../../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../../org/allbinary/logic/string/StringUtil.rkt" (StringUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../../org/allbinary/logic/string/tokens/Tokenizer.rkt" (Tokenizer.jnew_1)])
+(lazy-require ["../../../../../../../../../org/allbinary/string/CommonSeps.rkt" (CommonSeps.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../../org/allbinary/util/BasicArrayListD.rkt" (BasicArrayListD.jnew_0)])
+(lazy-require ["./PaymentTransactionKeysFactory.rkt" (PaymentTransactionKeysFactory.jm_getInstance_0)])
+(provide (all-defined-out))
+(provide (all-from-out "./TransactionResultInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define TransactionResult%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.business.user.commerce.money.payment.gateway.transaction.TransactionResult")
+    (field [f_logUtil JR.null])
+    (field [f_commonStrings JR.null])
+    (field [f_keyValuePairs JR.null])
+    (field [f_result JR.null])
+    (define/override (jm_toString_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_result this)))))
+    (define/public (jm_toHashMap_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_keyValuePairs this)))))
+    (define/public (jm_getAllPossibleKeys_0)
+    (let ([_paymentTransactionKeysFactory JR.null][_verisignResponseKeys JR.null])
+      (let/ec jreturn
+        (set! _paymentTransactionKeysFactory (PaymentTransactionKeysFactory.jm_getInstance_0))
+        (set! _verisignResponseKeys (BasicArrayListD.jnew_0))
+        (JR.send _verisignResponseKeys jm_add_1 (JR.toString (JR.get-field f_RESULT _paymentTransactionKeysFactory)))
+        (JR.send _verisignResponseKeys jm_add_1 (JR.toString (JR.get-field f_PNREF _paymentTransactionKeysFactory)))
+        (JR.send _verisignResponseKeys jm_add_1 (JR.toString (JR.get-field f_RESPMSG _paymentTransactionKeysFactory)))
+        (JR.send _verisignResponseKeys jm_add_1 (JR.toString (JR.get-field f_AUTHCODE _paymentTransactionKeysFactory)))
+        (JR.send _verisignResponseKeys jm_add_1 (JR.toString (JR.get-field f_AVSADDR _paymentTransactionKeysFactory)))
+        (JR.send _verisignResponseKeys jm_add_1 (JR.toString (JR.get-field f_AVSZIP _paymentTransactionKeysFactory)))
+        (JR.send _verisignResponseKeys jm_add_1 (JR.toString (JR.get-field f_ORIGRESULT _paymentTransactionKeysFactory)))
+        (JR.send _verisignResponseKeys jm_add_1 (JR.toString (JR.get-field f_STATUS _paymentTransactionKeysFactory)))
+        (JR.send _verisignResponseKeys jm_add_1 (JR.toString (JR.get-field f_FRAUDCODE _paymentTransactionKeysFactory)))
+        (JR.send _verisignResponseKeys jm_add_1 (JR.toString (JR.get-field f_FRAUDMSG _paymentTransactionKeysFactory)))
+        (JR.send _verisignResponseKeys jm_add_1 (JR.toString (JR.get-field f_ERRCODE _paymentTransactionKeysFactory)))
+        (JR.send _verisignResponseKeys jm_add_1 (JR.toString (JR.get-field f_SCORE _paymentTransactionKeysFactory)))
+        (JR.send _verisignResponseKeys jm_add_1 (JR.toString (JR.get-field f_REASON1 _paymentTransactionKeysFactory)))
+        (JR.send _verisignResponseKeys jm_add_1 (JR.toString (JR.get-field f_REASON2 _paymentTransactionKeysFactory)))
+        (JR.send _verisignResponseKeys jm_add_1 (JR.toString (JR.get-field f_REASON3 _paymentTransactionKeysFactory)))
+        (JR.send _verisignResponseKeys jm_add_1 (JR.toString (JR.get-field f_EXCEPTION1 _paymentTransactionKeysFactory)))
+        (JR.send _verisignResponseKeys jm_add_1 (JR.toString (JR.get-field f_EXCEPTION2 _paymentTransactionKeysFactory)))
+        (JR.send _verisignResponseKeys jm_add_1 (JR.toString (JR.get-field f_EXCEPTION3 _paymentTransactionKeysFactory)))
+        (JR.send _verisignResponseKeys jm_add_1 (JR.toString (JR.get-field f_EXCEPTION4 _paymentTransactionKeysFactory)))
+        (JR.send _verisignResponseKeys jm_add_1 (JR.toString (JR.get-field f_EXCEPTION5 _paymentTransactionKeysFactory)))
+        (JR.send _verisignResponseKeys jm_add_1 (JR.toString (JR.get-field f_EXCEPTION6 _paymentTransactionKeysFactory)))
+        (JR.send _verisignResponseKeys jm_add_1 (JR.toString (JR.get-field f_EXCEPTION7 _paymentTransactionKeysFactory)))
+        (jreturn _verisignResponseKeys))))
+    (define/public (jm_getValues_0)
+    (let ([_keyVector JR.null][_valueVector JR.null][_size JR.null][_key JR.null][_stringUtil JR.null][_i JR.null])
+      (let/ec jreturn
+        (set! _keyVector (JR.send this jm_getAllPossibleKeys_0))
+        (set! _valueVector (BasicArrayListD.jnew_0))
+        (set! _size (JR.send _keyVector jm_size_0))
+        (begin
+            (set! _i 0)
+            (let/ec jbreak (let jloop () (when (< _i _size)
+                (let/ec jcontinue
+            (set! _key (JR.send _keyVector jm_get_1 _i))
+            (if (JR.send (JR.get-field f_keyValuePairs this) jm_containsKey_1 _key)
+                (begin
+                (JR.send _valueVector jm_add_1 (JR.send (JR.get-field f_keyValuePairs this) jm_get_1 _key)))
+                (begin
+                (set! _stringUtil (StringUtil.jm_getInstance_0))
+                (JR.send _valueVector jm_add_1 (JR.get-field f_EMPTY_STRING _stringUtil)))))
+                (set! _i (JR.i32 (+ _i 1))) (jloop)))))
+        (jreturn _valueVector))))
+    (define/public (jm_getPnRef_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.send (JR.get-field f_keyValuePairs this) jm_get_1 (JR.toString (JR.get-field f_PNREF (PaymentTransactionKeysFactory.jm_getInstance_0))))))))
+    (define/public (jm_getRespMsg_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.send (JR.get-field f_keyValuePairs this) jm_get_1 (JR.toString (JR.get-field f_RESPMSG (PaymentTransactionKeysFactory.jm_getInstance_0))))))))
+    (define/public (jm_getResult_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.send (JR.get-field f_keyValuePairs this) jm_get_1 (JR.toString (JR.get-field f_RESULT (PaymentTransactionKeysFactory.jm_getInstance_0))))))))
+    (define/public (jm_getScore_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.send (JR.get-field f_keyValuePairs this) jm_get_1 (JR.toString (JR.get-field f_SCORE (PaymentTransactionKeysFactory.jm_getInstance_0))))))))
+    (define/public (jm_getStatus_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.send (JR.get-field f_keyValuePairs this) jm_get_1 (JR.toString (JR.get-field f_STATUS (PaymentTransactionKeysFactory.jm_getInstance_0))))))))
+    (define/public (jm_getFraudCode_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.send (JR.get-field f_keyValuePairs this) jm_get_1 (JR.toString (JR.get-field f_FRAUDCODE (PaymentTransactionKeysFactory.jm_getInstance_0))))))))
+    (define/public (jm_getFraudMsg_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.send (JR.get-field f_keyValuePairs this) jm_get_1 (JR.toString (JR.get-field f_FRAUDMSG (PaymentTransactionKeysFactory.jm_getInstance_0))))))))
+    (define/public (jm_getOrigResult_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.send (JR.get-field f_keyValuePairs this) jm_get_1 (JR.toString (JR.get-field f_ORIGRESULT (PaymentTransactionKeysFactory.jm_getInstance_0))))))))
+    (define/public (jm_getAvsAddr_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.send (JR.get-field f_keyValuePairs this) jm_get_1 (JR.toString (JR.get-field f_AVSADDR (PaymentTransactionKeysFactory.jm_getInstance_0))))))))
+    (define/public (jm_getAvsZip_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.send (JR.get-field f_keyValuePairs this) jm_get_1 (JR.toString (JR.get-field f_AVSZIP (PaymentTransactionKeysFactory.jm_getInstance_0))))))))
+    (define/public (jm_getErrCode_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.send (JR.get-field f_keyValuePairs this) jm_get_1 (JR.toString (JR.get-field f_ERRCODE (PaymentTransactionKeysFactory.jm_getInstance_0))))))))
+    (define/public (jm_getException1_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.send (JR.get-field f_keyValuePairs this) jm_get_1 (JR.toString (JR.get-field f_EXCEPTION1 (PaymentTransactionKeysFactory.jm_getInstance_0))))))))
+    (define/public (jm_getException2_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.send (JR.get-field f_keyValuePairs this) jm_get_1 (JR.toString (JR.get-field f_EXCEPTION2 (PaymentTransactionKeysFactory.jm_getInstance_0))))))))
+    (define/public (jm_getException3_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.send (JR.get-field f_keyValuePairs this) jm_get_1 (JR.toString (JR.get-field f_EXCEPTION3 (PaymentTransactionKeysFactory.jm_getInstance_0))))))))
+    (define/public (jm_getException4_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.send (JR.get-field f_keyValuePairs this) jm_get_1 (JR.toString (JR.get-field f_EXCEPTION4 (PaymentTransactionKeysFactory.jm_getInstance_0))))))))
+    (define/public (jm_getException5_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.send (JR.get-field f_keyValuePairs this) jm_get_1 (JR.toString (JR.get-field f_EXCEPTION5 (PaymentTransactionKeysFactory.jm_getInstance_0))))))))
+    (define/public (jm_getException6_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.send (JR.get-field f_keyValuePairs this) jm_get_1 (JR.toString (JR.get-field f_EXCEPTION6 (PaymentTransactionKeysFactory.jm_getInstance_0))))))))
+    (define/public (jm_getException7_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.send (JR.get-field f_keyValuePairs this) jm_get_1 (JR.toString (JR.get-field f_EXCEPTION7 (PaymentTransactionKeysFactory.jm_getInstance_0))))))))
+    (define/public (jm_getReason1_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.send (JR.get-field f_keyValuePairs this) jm_get_1 (JR.toString (JR.get-field f_REASON1 (PaymentTransactionKeysFactory.jm_getInstance_0))))))))
+    (define/public (jm_getReason2_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.send (JR.get-field f_keyValuePairs this) jm_get_1 (JR.toString (JR.get-field f_REASON2 (PaymentTransactionKeysFactory.jm_getInstance_0))))))))
+    (define/public (jm_getReason3_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.send (JR.get-field f_keyValuePairs this) jm_get_1 (JR.toString (JR.get-field f_REASON3 (PaymentTransactionKeysFactory.jm_getInstance_0))))))))))
+(define (TransactionResult.jclassValue) TransactionResult%)
+(JR.registerType "TransactionResult" TransactionResult%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define (TransactionResult.jinit_1 this jp1)
+      (cond
+        [(and (or (JR.null? jp1) (string? jp1)))
+         ((lambda (_result)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    
+    
+    (let ([_tokenizer JR.null][_tokens JR.null][_tokenizer2 JR.null][_hashtable JR.null][_exceptionMessage JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (set! _exceptionMessage "TransactionResult Constructor Failed")
+            (JR.send (JR.get-field f_logUtil this) jm_putF_3 _exceptionMessage this (JR.get-field f_CONSTRUCTOR (JR.get-field f_commonStrings this)))))])
+            (JR.set-field! f_result this _result)
+            (set! _tokenizer (Tokenizer.jnew_1 (JR.get-field f_AMPERSAND (CommonSeps.jm_getInstance_0))))
+            (set! _tokens (JR.send _tokenizer jm_getTokensFromString_2 _result (BasicArrayListD.jnew_0)))
+            (set! _tokenizer2 (Tokenizer.jnew_1 (JR.get-field f_EQUALS (CommonSeps.jm_getInstance_0))))
+            (set! _hashtable (JR.send _tokenizer2 jm_getTokens_1 _tokens))
+            (JR.send (JR.get-field f_keyValuePairs this) jm_putAll_1 _hashtable))))) jp1)]
+        [else
+         ((lambda (_keyValuePairs)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    
+    
+    (let ()
+      (let/ec jreturn
+        (set! _keyValuePairs _keyValuePairs)
+        (JR.set-field! f_result this "Needs to have the hashmap converted to string for other constructor")))) jp1)]))
 
-local TransactionResult = {}
-TransactionResult.__index = TransactionResult
-TransactionResult.className = "TransactionResult"
-
-function TransactionResult:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.commonStrings = CommonStrings.getInstance()
-    self.keyValuePairs = nil
-    self.result = nil
-end
-
-function TransactionResult.new(...)
-    local count = select("#", ...)
-    if count == 1 then return TransactionResult._new1(...)
-    elseif count == 1 then return TransactionResult._new1(...)
-    end
-end
-
-
-function TransactionResult._new1(result)
-    local self = setmetatable({}, TransactionResult)
-    self:_init_fields()
-        local try_ok, try_error = pcall(function()
-            self.result = result
-            local tokenizer = Tokenizer.new(CommonSeps.getInstance().AMPERSAND)
-            local tokens = tokenizer:getTokensFromString(result, BasicArrayListD.new())
-            local tokenizer2 = Tokenizer.new(CommonSeps.getInstance().EQUALS)
-            local hashtable = tokenizer2:getTokens(tokens)
-            self.keyValuePairs:putAll(hashtable)
-        end)
-        if not try_ok then
-            local e = try_error
-            local exceptionMessage = "TransactionResult Constructor Failed"
-            self.logUtil:putF(exceptionMessage, self, self.commonStrings.CONSTRUCTOR)
-        end
-    return self
-end
-
-
-function TransactionResult._new1(keyValuePairs)
-    local self = setmetatable({}, TransactionResult)
-    self:_init_fields()
-        keyValuePairs = keyValuePairs
-        self.result = "Needs to have the hashmap converted to string for other constructor"
-    return self
-end
-
-
-function TransactionResult:toString()
-        return self.result
-end
-TransactionResult.__tostring = function(self) return self:toString() end
-
-
-function TransactionResult:toHashMap()
-        return self.keyValuePairs
-end
-
-
-function TransactionResult:getAllPossibleKeys()
-        local paymentTransactionKeysFactory = PaymentTransactionKeysFactory.getInstance()
-        local verisignResponseKeys = BasicArrayListD.new()
-        verisignResponseKeys:add(tostring(paymentTransactionKeysFactory.RESULT))
-        verisignResponseKeys:add(tostring(paymentTransactionKeysFactory.PNREF))
-        verisignResponseKeys:add(tostring(paymentTransactionKeysFactory.RESPMSG))
-        verisignResponseKeys:add(tostring(paymentTransactionKeysFactory.AUTHCODE))
-        verisignResponseKeys:add(tostring(paymentTransactionKeysFactory.AVSADDR))
-        verisignResponseKeys:add(tostring(paymentTransactionKeysFactory.AVSZIP))
-        verisignResponseKeys:add(tostring(paymentTransactionKeysFactory.ORIGRESULT))
-        verisignResponseKeys:add(tostring(paymentTransactionKeysFactory.STATUS))
-        verisignResponseKeys:add(tostring(paymentTransactionKeysFactory.FRAUDCODE))
-        verisignResponseKeys:add(tostring(paymentTransactionKeysFactory.FRAUDMSG))
-        verisignResponseKeys:add(tostring(paymentTransactionKeysFactory.ERRCODE))
-        verisignResponseKeys:add(tostring(paymentTransactionKeysFactory.SCORE))
-        verisignResponseKeys:add(tostring(paymentTransactionKeysFactory.REASON1))
-        verisignResponseKeys:add(tostring(paymentTransactionKeysFactory.REASON2))
-        verisignResponseKeys:add(tostring(paymentTransactionKeysFactory.REASON3))
-        verisignResponseKeys:add(tostring(paymentTransactionKeysFactory.EXCEPTION1))
-        verisignResponseKeys:add(tostring(paymentTransactionKeysFactory.EXCEPTION2))
-        verisignResponseKeys:add(tostring(paymentTransactionKeysFactory.EXCEPTION3))
-        verisignResponseKeys:add(tostring(paymentTransactionKeysFactory.EXCEPTION4))
-        verisignResponseKeys:add(tostring(paymentTransactionKeysFactory.EXCEPTION5))
-        verisignResponseKeys:add(tostring(paymentTransactionKeysFactory.EXCEPTION6))
-        verisignResponseKeys:add(tostring(paymentTransactionKeysFactory.EXCEPTION7))
-        return verisignResponseKeys
-end
-
-
-function TransactionResult:getValues()
-        local keyVector = self:getAllPossibleKeys()
-        local valueVector = BasicArrayListD.new()
-        local size = keyVector:size()
-        for i = 0, size - 1 do
-            local key = keyVector:get(i)
-            if self.keyValuePairs:containsKey(key) then
-                valueVector:add(self.keyValuePairs:get(key))
-            else
-                local stringUtil = StringUtil.getInstance()
-                valueVector:add(stringUtil.EMPTY_STRING)
-            end
-        end
-        return valueVector
-end
-
-
-function TransactionResult:getPnRef()
-        return self.keyValuePairs:get(tostring(PaymentTransactionKeysFactory.getInstance().PNREF))
-end
-
-
-function TransactionResult:getRespMsg()
-        return self.keyValuePairs:get(tostring(PaymentTransactionKeysFactory.getInstance().RESPMSG))
-end
-
-
-function TransactionResult:getResult()
-        return self.keyValuePairs:get(tostring(PaymentTransactionKeysFactory.getInstance().RESULT))
-end
-
-
-function TransactionResult:getScore()
-        return self.keyValuePairs:get(tostring(PaymentTransactionKeysFactory.getInstance().SCORE))
-end
-
-
-function TransactionResult:getStatus()
-        return self.keyValuePairs:get(tostring(PaymentTransactionKeysFactory.getInstance().STATUS))
-end
-
-
-function TransactionResult:getFraudCode()
-        return self.keyValuePairs:get(tostring(PaymentTransactionKeysFactory.getInstance().FRAUDCODE))
-end
-
-
-function TransactionResult:getFraudMsg()
-        return self.keyValuePairs:get(tostring(PaymentTransactionKeysFactory.getInstance().FRAUDMSG))
-end
-
-
-function TransactionResult:getOrigResult()
-        return self.keyValuePairs:get(tostring(PaymentTransactionKeysFactory.getInstance().ORIGRESULT))
-end
-
-
-function TransactionResult:getAvsAddr()
-        return self.keyValuePairs:get(tostring(PaymentTransactionKeysFactory.getInstance().AVSADDR))
-end
-
-
-function TransactionResult:getAvsZip()
-        return self.keyValuePairs:get(tostring(PaymentTransactionKeysFactory.getInstance().AVSZIP))
-end
-
-
-function TransactionResult:getErrCode()
-        return self.keyValuePairs:get(tostring(PaymentTransactionKeysFactory.getInstance().ERRCODE))
-end
-
-
-function TransactionResult:getException1()
-        return self.keyValuePairs:get(tostring(PaymentTransactionKeysFactory.getInstance().EXCEPTION1))
-end
-
-
-function TransactionResult:getException2()
-        return self.keyValuePairs:get(tostring(PaymentTransactionKeysFactory.getInstance().EXCEPTION2))
-end
-
-
-function TransactionResult:getException3()
-        return self.keyValuePairs:get(tostring(PaymentTransactionKeysFactory.getInstance().EXCEPTION3))
-end
-
-
-function TransactionResult:getException4()
-        return self.keyValuePairs:get(tostring(PaymentTransactionKeysFactory.getInstance().EXCEPTION4))
-end
-
-
-function TransactionResult:getException5()
-        return self.keyValuePairs:get(tostring(PaymentTransactionKeysFactory.getInstance().EXCEPTION5))
-end
+(define (TransactionResult.jnew_1 jp1)
+  (define this (new TransactionResult% [jclass "TransactionResult"]))
+  (TransactionResult.jinit_1 this jp1)
+  this)
 
 
-function TransactionResult:getException6()
-        return self.keyValuePairs:get(tostring(PaymentTransactionKeysFactory.getInstance().EXCEPTION6))
-end
-
-
-function TransactionResult:getException7()
-        return self.keyValuePairs:get(tostring(PaymentTransactionKeysFactory.getInstance().EXCEPTION7))
-end
-
-
-function TransactionResult:getReason1()
-        return self.keyValuePairs:get(tostring(PaymentTransactionKeysFactory.getInstance().REASON1))
-end
-
-
-function TransactionResult:getReason2()
-        return self.keyValuePairs:get(tostring(PaymentTransactionKeysFactory.getInstance().REASON2))
-end
-
-
-function TransactionResult:getReason3()
-        return self.keyValuePairs:get(tostring(PaymentTransactionKeysFactory.getInstance().REASON3))
-end
-
-return TransactionResult
 

@@ -1,85 +1,78 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.game.score.remote
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.game.score.remote
 
-local GameInfoData = require("org.allbinary.game.GameInfoData")
-local GameConfigurationCentral = require("org.allbinary.game.configuration.GameConfigurationCentral")
-local HighScore = require("org.allbinary.game.score.HighScore")
-local DisplayInfoSingleton = require("org.allbinary.graphics.displayable.DisplayInfoSingleton")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local XmlRpcAbeClient = require("org.allbinary.logic.communication.xmlrpc.XmlRpcAbeClient")
-local BooleanFactory = require("org.allbinary.logic.java.bool.BooleanFactory")
-local NoCrypt = require("org.allbinary.logic.system.security.crypt.jcehelper.NoCrypt")
-local AbeClientInformationInterface = require("org.allbinary.logic.system.security.licensing.AbeClientInformationInterface")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
-local ABHashtable = require("org.allbinary.util.ABHashtable")
-local HashtableUtil = require("org.allbinary.util.HashtableUtil")
-local RemoteHighScoresSubmissionProcessorInterface = require("org.allbinary.game.score.remote.RemoteHighScoresSubmissionProcessorInterface")
+(require racket/class racket/lazy-require
+  "../../../../../allbinary_java.rkt"
+  "../../../../../java/lang/Long.rkt"
+  "./RemoteHighScoresSubmissionProcessorInterface.rkt")
+(lazy-require ["../../../../../org/allbinary/game/GameInfoData.rkt" (GameInfoData.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/game/configuration/GameConfigurationCentral.rkt" (GameConfigurationCentral.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/graphics/displayable/DisplayInfoSingleton.rkt" (DisplayInfoSingleton.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/logic/communication/xmlrpc/XmlRpcAbeClient.rkt" (XmlRpcAbeClient.jstatic_isOnline)])
+(lazy-require ["../../../../../org/allbinary/logic/java/bool/BooleanFactory.rkt" (BooleanFactory.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/logic/system/security/crypt/jcehelper/NoCrypt.rkt" (NoCrypt.jnew_0)])
+(lazy-require ["../../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/util/HashtableUtil.rkt" (HashtableUtil.jm_getInstance_0)])
+(lazy-require ["./RemoteHighScoresData.rkt" (RemoteHighScoresData.jm_getInstance_0)])
+(lazy-require ["./XmlRpcRemoteHighScoresClient.rkt" (XmlRpcRemoteHighScoresClient.jnew_3)])
+(provide (all-defined-out))
+(provide (all-from-out "./RemoteHighScoresSubmissionProcessorInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define RemoteHighScoresSubmissionProcessor%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.score.remote.RemoteHighScoresSubmissionProcessor")
+    (field [f_logUtil JR.null])
+    (field [f_commonStrings JR.null])
+    (field [f_noCrypt JR.null])
+    (define/public (jm_process_3 _remoteHighScores _abeClientInformation _highScore)
+    (let ([_gameInfoData JR.null][_hashtable JR.null][_displayInfoSingleton JR.null][_resultHashtable JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this (JR.get-field f_PROCESS (JR.get-field f_commonStrings this)) _e)))])
+            (JR.send (JR.get-field f_logUtil this) jm_putF_3 "Begin Remote HighScores Submission" this (JR.get-field f_PROCESS (JR.get-field f_commonStrings this)))
+            (set! _gameInfoData (GameInfoData.jm_getInstance_0))
+            (set! _hashtable (JR.send _abeClientInformation jm_toHashtable_0))
+            (JR.send (HashtableUtil.jm_getInstance_0) jm_putAll_2 (JR.send (JR.send _highScore jm_getGameInfo_0) jm_toHashtable_0) _hashtable)
+            (JR.send _hashtable jm_put_2 (JR.get-field f_CUSTOMER_USER_NAME (RemoteHighScoresData.jm_getInstance_0)) "None")
+            (JR.send _hashtable jm_put_2 (JR.get-field f_DISPLAY_NAME (RemoteHighScoresData.jm_getInstance_0)) (JR.send _highScore jm_getName_0))
+            (JR.send _hashtable jm_put_2 (JR.get-field f_SOFTWARE_INFORMATION _gameInfoData) (JR.toString (JR.send _remoteHighScores jm_getSoftwareInformation_0)))
+            (JR.send _hashtable jm_put_2 (JR.get-field f_ASCENDING _remoteHighScores) (JR.toString (JR.send _remoteHighScores jm_getAscending_0)))
+            (set! _displayInfoSingleton (DisplayInfoSingleton.jm_getInstance_0))
+            (JR.send _hashtable jm_put_2 (JR.get-field f_ORIENTATION _displayInfoSingleton) (JR.send (BooleanFactory.jm_getInstance_0) jm_toStringb_1 (JR.send _displayInfoSingleton jm_isPortrait_0)))
+            (JR.send _hashtable jm_put_2 (JR.get-field f_GAME_CONFIGURATION (RemoteHighScoresData.jm_getInstance_0)) (JR.send (GameConfigurationCentral.jm_getInstance_0) jm_toString_0))
+            (JR.send _hashtable jm_put_2 (JR.get-field f_SCORE (RemoteHighScoresData.jm_getInstance_0)) (JR.str (JR.send _highScore jm_getScore_0)))
+            (when (XmlRpcAbeClient.jstatic_isOnline)
+                (begin
+                (set! _resultHashtable (JR.send (XmlRpcRemoteHighScoresClient.jnew_3 _abeClientInformation "highscoresubmissionservicessl.php" "HighScoreSubmissionService.process") jm_get_2 _hashtable (JR.get-field f_noCrypt this)))
+                (JR.send _remoteHighScores jm_update_1 _resultHashtable)))))))))
+(define (RemoteHighScoresSubmissionProcessor.jclassValue) RemoteHighScoresSubmissionProcessor%)
+(JR.registerType "RemoteHighScoresSubmissionProcessor" RemoteHighScoresSubmissionProcessor%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local RemoteHighScoresSubmissionProcessor = {}
-RemoteHighScoresSubmissionProcessor.__index = RemoteHighScoresSubmissionProcessor
-RemoteHighScoresSubmissionProcessor.className = "RemoteHighScoresSubmissionProcessor"
-
-function RemoteHighScoresSubmissionProcessor:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.commonStrings = CommonStrings.getInstance()
-    self.noCrypt = NoCrypt.new()
-end
+(define (RemoteHighScoresSubmissionProcessor.jinit_0 this)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    (set-field! f_noCrypt this (NoCrypt.jnew_0))
+    (let ()
+      (let/ec jreturn (void))))
+(define (RemoteHighScoresSubmissionProcessor.jnew_0)
+  (define this (new RemoteHighScoresSubmissionProcessor% [jclass "RemoteHighScoresSubmissionProcessor"]))
+  (RemoteHighScoresSubmissionProcessor.jinit_0 this)
+  this)
 
 
-function RemoteHighScoresSubmissionProcessor.new()
-    local self = setmetatable({}, RemoteHighScoresSubmissionProcessor)
-    self:_init_fields()
-    return self
-end
-
-
-function RemoteHighScoresSubmissionProcessor:process(remoteHighScores, abeClientInformation, highScore)
-        local try_ok, try_error = pcall(function()
-            self.logUtil:putF("Begin Remote HighScores Submission", self, self.commonStrings.PROCESS)
-            local gameInfoData = GameInfoData.getInstance()
-            local hashtable = abeClientInformation:toHashtable()
-            HashtableUtil.getInstance():putAll(highScore:getGameInfo():toHashtable(), hashtable)
-            hashtable:put(RemoteHighScoresData.getInstance().CUSTOMER_USER_NAME, "None")
-            hashtable:put(RemoteHighScoresData.getInstance().DISPLAY_NAME, highScore:getName())
-            hashtable:put(gameInfoData.SOFTWARE_INFORMATION, tostring(remoteHighScores:getSoftwareInformation()))
-            hashtable:put(remoteHighScores.ASCENDING, tostring(remoteHighScores:getAscending()))
-            local displayInfoSingleton = DisplayInfoSingleton.getInstance()
-            hashtable:put(displayInfoSingleton.ORIENTATION, BooleanFactory.getInstance():toStringb(displayInfoSingleton:isPortrait()))
-            hashtable:put(RemoteHighScoresData.getInstance().GAME_CONFIGURATION, tostring(GameConfigurationCentral.getInstance()))
-            hashtable:put(RemoteHighScoresData.getInstance().SCORE, tostring(highScore:getScore()))
-            if XmlRpcAbeClient.isOnline then
-                local resultHashtable = XmlRpcRemoteHighScoresClient.new(abeClientInformation, "highscoresubmissionservicessl.php", "HighScoreSubmissionService.process"):get(hashtable, self.noCrypt)
-                remoteHighScores:update(resultHashtable)
-            end
-        end)
-        if not try_ok then
-            local e = try_error
-            self.logUtil:put(self.commonStrings.EXCEPTION, self, self.commonStrings.PROCESS, e)
-        end
-end
-
-return RemoteHighScoresSubmissionProcessor
 

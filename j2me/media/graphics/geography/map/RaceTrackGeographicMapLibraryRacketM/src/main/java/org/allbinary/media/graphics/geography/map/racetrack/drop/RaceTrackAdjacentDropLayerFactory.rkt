@@ -23,25 +23,27 @@
 (define RaceTrackAdjacentDropLayerFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.graphics.geography.map.racetrack.drop.RaceTrackAdjacentDropLayerFactory")
     (field [f_list JR.null])
     (field [f_basicArrayListUtil JR.null])
     (define/public (jm_clear_0)
     (let ()
       (let/ec jreturn
-        (send (get-field f_list this) jm_clear_0))))
+        (JR.send (JR.get-field f_list this) jm_clear_0))))
     (define/public (jm_getSize_0)
     (let ()
       (let/ec jreturn
-        (jreturn (send (get-field f_list this) jm_size_0)))))
+        (jreturn (JR.send (JR.get-field f_list this) jm_size_0)))))
     (define/public (jm_getRandomInstance_0)
     (let ()
       (let/ec jreturn
-        (jreturn (send (get-field f_basicArrayListUtil this) jm_getRandom_1 (get-field f_list this))))))
+        (jreturn (JR.send (JR.get-field f_basicArrayListUtil this) jm_getRandom_1 (JR.get-field f_list this))))))
     (define/public (jm_add_1 _layerInterfaceFactoryInterface)
     (let ()
       (let/ec jreturn
-        (send (get-field f_list this) jm_add_1 _layerInterfaceFactoryInterface))))))
+        (JR.send (JR.get-field f_list this) jm_add_1 _layerInterfaceFactoryInterface))))))
 (define (RaceTrackAdjacentDropLayerFactory.jclassValue) RaceTrackAdjacentDropLayerFactory%)
+(JR.registerType "RaceTrackAdjacentDropLayerFactory" RaceTrackAdjacentDropLayerFactory%)
 
 (define RaceTrackAdjacentDropLayerFactory.jcell_DROP_LAYER_FACTORY 'jnone)
 (define (RaceTrackAdjacentDropLayerFactory.jstatic_DROP_LAYER_FACTORY)

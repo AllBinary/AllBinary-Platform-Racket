@@ -1,54 +1,43 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.data.tables
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.data.tables
 
--- local HashMap = require("java.util.HashMap")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
+(require racket/class racket/lazy-require
+  "../../../../allbinary_java.rkt"
+  "../../../../java/util/HashMap.rkt")
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define TableMappingInterface%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.data.tables.TableMappingInterface")
+    (define/public (jm_getKey_0)
+      (raise (JR.newException "AbstractMethodError" "getKey")))
+    (define/public (jm_toVector_0)
+      (raise (JR.newException "AbstractMethodError" "toVector")))
+    (define/public (jm_toHashMap_0)
+      (raise (JR.newException "AbstractMethodError" "toHashMap")))))
+(define (TableMappingInterface.jclassValue) TableMappingInterface%)
+(JR.registerType "TableMappingInterface" TableMappingInterface%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
--- Java interface
-local TableMappingInterface = {}
-TableMappingInterface.__index = TableMappingInterface
-TableMappingInterface.className = "TableMappingInterface"
-
-
--- throws Exception
-function TableMappingInterface:getKey()
-    error("abstract method getKey")
-end
-
-
--- throws Exception
-function TableMappingInterface:toVector()
-    error("abstract method toVector")
-end
+(define (TableMappingInterface.jinit_0 this)
+  (void))
+(define (TableMappingInterface.jnew_0)
+  (define this (new TableMappingInterface% [jclass "TableMappingInterface"]))
+  (TableMappingInterface.jinit_0 this)
+  this)
 
 
--- throws Exception
-function TableMappingInterface:toHashMap()
-    error("abstract method toHashMap")
-end
-
-return TableMappingInterface
 

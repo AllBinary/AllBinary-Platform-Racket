@@ -25,19 +25,21 @@
 (define StaticTileLayerIntoPositionViewPosition%
   (class ViewPosition%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.view.StaticTileLayerIntoPositionViewPosition")
     (define/override (jm_getX_0)
     (let ()
       (let/ec jreturn
-        (jreturn (JR.i32 (- (super jm_getX_0) (JR.className (StaticTileLayerIntoPositionViewPosition.jstatic_tiledLayer))))))))
+        (jreturn (JR.i32 (- (super jm_getX_0) (JR.send (StaticTileLayerIntoPositionViewPosition.jstatic_tiledLayer) jm_getXP_0)))))))
     (define/override (jm_getY_0)
     (let ()
       (let/ec jreturn
-        (jreturn (JR.i32 (- (super jm_getY_0) (JR.className (StaticTileLayerIntoPositionViewPosition.jstatic_tiledLayer))))))))
+        (jreturn (JR.i32 (- (super jm_getY_0) (JR.send (StaticTileLayerIntoPositionViewPosition.jstatic_tiledLayer) jm_getYP_0)))))))
     (define/override (jm_getZ_0)
     (let ()
       (let/ec jreturn
-        (jreturn (JR.i32 (- (super jm_getZ_0) (JR.className (StaticTileLayerIntoPositionViewPosition.jstatic_tiledLayer))))))))))
+        (jreturn (JR.i32 (- (super jm_getZ_0) (JR.send (StaticTileLayerIntoPositionViewPosition.jstatic_tiledLayer) jm_getZP_0)))))))))
 (define (StaticTileLayerIntoPositionViewPosition.jclassValue) StaticTileLayerIntoPositionViewPosition%)
+(JR.registerType "StaticTileLayerIntoPositionViewPosition" StaticTileLayerIntoPositionViewPosition%)
 
 (JR.registerClass! StaticTileLayerIntoPositionViewPosition% ViewPosition% #f)
 

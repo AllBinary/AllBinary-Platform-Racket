@@ -1,54 +1,42 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.business.user.commerce.shipping
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.business.user.commerce.shipping
 
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
-local ShippingInterface = require("org.allbinary.business.user.commerce.shipping.modules.ShippingInterface")
+(require racket/class racket/lazy-require
+  "../../../../../../allbinary_java.rkt")
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define ShippingMethodsInterface%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.business.user.commerce.shipping.ShippingMethodsInterface")
+    (define/public (jm_get_0)
+      (raise (JR.newException "AbstractMethodError" "get")))
+    (define/public (jm_getShippingInterface_1 _name)
+      (raise (JR.newException "AbstractMethodError" "getShippingInterface")))
+    (define/public (jm_getDefault_0)
+      (raise (JR.newException "AbstractMethodError" "getDefault")))))
+(define (ShippingMethodsInterface.jclassValue) ShippingMethodsInterface%)
+(JR.registerType "ShippingMethodsInterface" ShippingMethodsInterface%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
--- Java interface
-local ShippingMethodsInterface = {}
-ShippingMethodsInterface.__index = ShippingMethodsInterface
-ShippingMethodsInterface.className = "ShippingMethodsInterface"
-
-
-function ShippingMethodsInterface:get()
-    error("abstract method get")
-end
-
-
--- throws Exception
-function ShippingMethodsInterface:getShippingInterface(name)
-    error("abstract method getShippingInterface")
-end
+(define (ShippingMethodsInterface.jinit_0 this)
+  (void))
+(define (ShippingMethodsInterface.jnew_0)
+  (define this (new ShippingMethodsInterface% [jclass "ShippingMethodsInterface"]))
+  (ShippingMethodsInterface.jinit_0 this)
+  this)
 
 
--- throws Exception
-function ShippingMethodsInterface:getDefault()
-    error("abstract method getDefault")
-end
-
-return ShippingMethodsInterface
 

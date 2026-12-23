@@ -25,17 +25,19 @@
 (define GeographicMapCellType%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.graphics.geography.map.GeographicMapCellType")
     (field [f_logUtil JR.null])
     (field [f_type 0])
     (define/public (jm_getType_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_type this)))))
+        (jreturn (JR.get-field f_type this)))))
     (define/override (jm_toString_0)
     (let ()
       (let/ec jreturn
-        (jreturn (JR.toString (send (SmallIntegerSingletonFactory.jm_getInstance_0) jm_getAt_1 (get-field f_type this)))))))))
+        (jreturn (JR.toString (JR.send (SmallIntegerSingletonFactory.jm_getInstance_0) jm_getAt_1 (JR.get-field f_type this)))))))))
 (define (GeographicMapCellType.jclassValue) GeographicMapCellType%)
+(JR.registerType "GeographicMapCellType" GeographicMapCellType%)
 
 (define GeographicMapCellType.jcell_NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY 'jnone)
 (define (GeographicMapCellType.jstatic_NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY)
@@ -54,11 +56,11 @@
     
     (let ([_geographicMapCellTypeFactory JR.null][_geographicMapCellTypeArray JR.null])
       (let/ec jreturn
-        (set-field! f_type this _type)
+        (JR.set-field! f_type this _type)
         (when (not (= _type (Integer.jstatic_MIN_VALUE)))
             (begin
             (set! _geographicMapCellTypeFactory (GeographicMapCellTypeFactory.jm_getInstance_0))
-            (set! _geographicMapCellTypeArray (send _geographicMapCellTypeFactory jm_getGeographicMapCellTypeArray_0))
+            (set! _geographicMapCellTypeArray (JR.send _geographicMapCellTypeFactory jm_getGeographicMapCellTypeArray_0))
             (if (or (JR.null? (vector-ref _geographicMapCellTypeArray _type)) (= _reset 1))
                 (begin
                 (vector-set! _geographicMapCellTypeArray _type this))

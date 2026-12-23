@@ -1,118 +1,100 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.logic.visual.dhtml.style.css.property.font
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.visual.dhtml.style.css.property.font
 
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local ValidationInterface = require("org.allbinary.logic.control.validate.ValidationInterface")
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local Document = require("org.w3c.dom.Document")
-local Node = require("org.w3c.dom.Node")
-local FontFamilyView = require("org.allbinary.logic.visual.dhtml.style.css.property.font.FontFamilyView")
+(require racket/class racket/lazy-require
+  "../../../../../../../../../allbinary_java.rkt"
+  "../../../../../../../../../org/allbinary/logic/control/validate/ValidationInterface.rkt"
+  "../../../../../../../../../java/lang/Boolean.rkt"
+  "./FontFamilyView.rkt")
+(lazy-require ["../../../../../../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../../org/allbinary/logic/string/StringMaker.rkt" (StringMaker.jnew_0)])
+(lazy-require ["../../../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.rkt" (LogConfigTypeFactory.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.rkt" (LogConfigTypes.jstatic_LOGGING)])
+(provide (all-defined-out))
+(provide (all-from-out "./FontFamilyView.rkt"))
+(provide (all-from-out "../../../../../../../../../org/allbinary/logic/control/validate/ValidationInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define FontFamilyValidation%
+  (class FontFamilyView%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.visual.dhtml.style.css.property.font.FontFamilyValidation")
+    (field [f_logUtil JR.null])
+    (define/public (jm_isValid_0)
+    (let ([_valid JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_VIEWERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 "Failed to validate data" this (JR.get-field f_IS_VALID (JR.get-field f_commonStrings this)) _e)))
+            (jreturn #f)))])
+            (set! _valid #t)
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_VIEW (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_putF_3 "FontFamilyValidation" this (JR.get-field f_IS_VALID (JR.get-field f_commonStrings this)))))
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_VIEW (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat "CssValidation: " (JR.str _valid)) this (JR.get-field f_IS_VALID (JR.get-field f_commonStrings this)))))
+            (jreturn _valid)))))
+    (define/public (jm_validationInfo_0)
+    (let ([_stringBuffer JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_VIEWERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 "Failed to generate validation info error" this "validationInfo()" _e)))
+            (jreturn "Error Validating Data")))])
+            (set! _stringBuffer (StringMaker.jnew_0))
+            (JR.send _stringBuffer jm_append_1 "Css Font Family Property Validation Error")
+            (jreturn (JR.send _stringBuffer jm_toString_0))))))
+    (define/public (jm_toValidationInfoDoc_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn JR.null))))
+    (define/public (jm_toValidationInfoNode_1 _document)
+    (let ()
+      (let/ec jreturn
+        (jreturn JR.null))))))
+(define (FontFamilyValidation.jclassValue) FontFamilyValidation%)
+(JR.registerType "FontFamilyValidation" FontFamilyValidation%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! FontFamilyValidation% FontFamilyView% #f)
 
-local FontFamilyValidation = {}
-FontFamilyValidation.__index = FontFamilyValidation
-FontFamilyValidation.className = "FontFamilyValidation"
-setmetatable(FontFamilyValidation, {__index = FontFamilyView})
+(define (FontFamilyValidation.jinit_0 this)
+  (FontFamilyView.jinit_0 this)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (let ()
+      (let/ec jreturn
+        (void))))
+(define (FontFamilyValidation.jnew_0)
+  (JR.clinitChain FontFamilyView%)
+  (define this (new FontFamilyValidation% [jclass "FontFamilyValidation"]))
+  (FontFamilyValidation.jinit_0 this)
+  this)
 
-function FontFamilyValidation:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-end
-
-function FontFamilyValidation.new(...)
-    local count = select("#", ...)
-    if count == 0 then return FontFamilyValidation._new0(...)
-    elseif count == 1 then return FontFamilyValidation._new1(...)
-    end
-end
-
-
-function FontFamilyValidation._new0()
-    local self = setmetatable(FontFamilyView.new(), FontFamilyValidation)
-    self:_init_fields()
-        -- super(...) made self above
-    return self
-end
-
-
-function FontFamilyValidation._new1(node)
-    local self = setmetatable(FontFamilyView.new(node), FontFamilyValidation)
-    self:_init_fields()
-        -- super(...) made self above
-    return self
-end
-
-
--- throws Exception
-function FontFamilyValidation:isValid()
-        local try_ok, try_error = pcall(function()
-            local valid = true
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().VIEW) then
-                self.logUtil:putF("FontFamilyValidation", self, self.commonStrings.IS_VALID)
-            end
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().VIEW) then
-                self.logUtil:putF("CssValidation: " .. tostring(valid), self, self.commonStrings.IS_VALID)
-            end
-            return valid
-        end)
-        if not try_ok then
-            local e = try_error
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().VIEWERROR) then
-                self.logUtil:put("Failed to validate data", self, self.commonStrings.IS_VALID, e)
-            end
-            return false
-        end
-end
-
-
--- throws Exception
-function FontFamilyValidation:validationInfo()
-        local try_ok, try_error = pcall(function()
-            local stringBuffer = StringMaker.new()
-            stringBuffer:append("Css Font Family Property Validation Error")
-            return tostring(stringBuffer)
-        end)
-        if not try_ok then
-            local e = try_error
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().VIEWERROR) then
-                self.logUtil:put("Failed to generate validation info error", self, "validationInfo()", e)
-            end
-            return "Error Validating Data"
-        end
-end
+(define (FontFamilyValidation.jinit_1 this _node)
+  (FontFamilyView.jinit_1 this _node)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (let ()
+      (let/ec jreturn
+        (void))))
+(define (FontFamilyValidation.jnew_1 _node)
+  (JR.clinitChain FontFamilyView%)
+  (define this (new FontFamilyValidation% [jclass "FontFamilyValidation"]))
+  (FontFamilyValidation.jinit_1 this _node)
+  this)
 
 
--- throws Exception
-function FontFamilyValidation:toValidationInfoDoc()
-        return nil
-end
-
-
--- throws Exception
-function FontFamilyValidation:toValidationInfoNode(document)
-        return nil
-end
-
-return FontFamilyValidation
 

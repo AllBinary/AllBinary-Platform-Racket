@@ -1,35 +1,29 @@
--- Generated Code Do Not Modify
--- package org.osgi.framework
+#lang racket/base
+;; Generated Code Do Not Modify
+;; package org.osgi.framework
 
--- java.lang.Comparable has no Lua module
-local Comparable = {}
+(require racket/class racket/lazy-require
+  "../../../allbinary_java.rkt"
+  "../../../java/lang/Comparable.rkt")
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define ServiceReference%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.osgi.framework.ServiceReference")
+    (define/public (jm_getProperty_1 _key)
+      (raise (JR.newException "AbstractMethodError" "getProperty")))
+    (define/public (jm_getPropertyKeys_0)
+      (raise (JR.newException "AbstractMethodError" "getPropertyKeys")))))
+(define (ServiceReference.jclassValue) ServiceReference%)
+(JR.registerType "ServiceReference" ServiceReference%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
--- Java interface
-local ServiceReference = {}
-ServiceReference.__index = ServiceReference
-ServiceReference.className = "ServiceReference"
-setmetatable(ServiceReference, {__index = Comparable})
-
-
-function ServiceReference:getProperty(key)
-    error("abstract method getProperty")
-end
+(define (ServiceReference.jinit_0 this)
+  (void))
+(define (ServiceReference.jnew_0)
+  (define this (new ServiceReference% [jclass "ServiceReference"]))
+  (ServiceReference.jinit_0 this)
+  this)
 
 
-function ServiceReference:getPropertyKeys()
-    error("abstract method getPropertyKeys")
-end
-
-return ServiceReference
 

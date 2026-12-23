@@ -22,49 +22,51 @@
 (define LayerPartialCellPositionsUtil%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.layer.geographic.map.LayerPartialCellPositionsUtil")
     (define/public (jm_getAll_3 _geographicMapInterface _layerInterface _reusableList)
     (let ([_topLeftGeographicMapCellPosition JR.null][_topRightGeographicMapCellPosition JR.null][_bottomLeftGeographicMapCellPosition JR.null][_bottomRightGeographicMapCellPosition JR.null])
       (let/ec jreturn
-        (send _reusableList jm_clear_0)
-        (set! _topLeftGeographicMapCellPosition (send _geographicMapInterface jm_getCellPositionAtXYNoThrow_2 (send _layerInterface jm_getXP_0) (send _layerInterface jm_getYP_0)))
-        (set! _topRightGeographicMapCellPosition (send _geographicMapInterface jm_getCellPositionAtXYNoThrow_2 (JR.i32 (+ (send _layerInterface jm_getXP_0) (send _layerInterface jm_getWidth_0))) (send _layerInterface jm_getYP_0)))
-        (set! _bottomLeftGeographicMapCellPosition (send _geographicMapInterface jm_getCellPositionAtXYNoThrow_2 (send _layerInterface jm_getXP_0) (JR.i32 (+ (send _layerInterface jm_getYP_0) (send _layerInterface jm_getHeight_0)))))
-        (set! _bottomRightGeographicMapCellPosition (send _geographicMapInterface jm_getCellPositionAtXYNoThrow_2 (JR.i32 (+ (send _layerInterface jm_getXP_0) (send _layerInterface jm_getWidth_0))) (JR.i32 (+ (send _layerInterface jm_getYP_0) (send _layerInterface jm_getHeight_0)))))
+        (JR.send _reusableList jm_clear_0)
+        (set! _topLeftGeographicMapCellPosition (JR.send _geographicMapInterface jm_getCellPositionAtXYNoThrow_2 (JR.send _layerInterface jm_getXP_0) (JR.send _layerInterface jm_getYP_0)))
+        (set! _topRightGeographicMapCellPosition (JR.send _geographicMapInterface jm_getCellPositionAtXYNoThrow_2 (JR.i32 (+ (JR.send _layerInterface jm_getXP_0) (JR.send _layerInterface jm_getWidth_0))) (JR.send _layerInterface jm_getYP_0)))
+        (set! _bottomLeftGeographicMapCellPosition (JR.send _geographicMapInterface jm_getCellPositionAtXYNoThrow_2 (JR.send _layerInterface jm_getXP_0) (JR.i32 (+ (JR.send _layerInterface jm_getYP_0) (JR.send _layerInterface jm_getHeight_0)))))
+        (set! _bottomRightGeographicMapCellPosition (JR.send _geographicMapInterface jm_getCellPositionAtXYNoThrow_2 (JR.i32 (+ (JR.send _layerInterface jm_getXP_0) (JR.send _layerInterface jm_getWidth_0))) (JR.i32 (+ (JR.send _layerInterface jm_getYP_0) (JR.send _layerInterface jm_getHeight_0)))))
         (when (not (eq? _topLeftGeographicMapCellPosition (SimpleGeographicMapCellPositionFactory.jstatic_NULL_GEOGRAPHIC_MAP_CELL_POSITION)))
             (begin
-            (send _reusableList jm_add_1 _topLeftGeographicMapCellPosition)))
+            (JR.send _reusableList jm_add_1 _topLeftGeographicMapCellPosition)))
         (when (and (not (eq? _topRightGeographicMapCellPosition (SimpleGeographicMapCellPositionFactory.jstatic_NULL_GEOGRAPHIC_MAP_CELL_POSITION))) (not (eq? _topLeftGeographicMapCellPosition _topRightGeographicMapCellPosition)))
             (begin
-            (send _reusableList jm_add_1 _topRightGeographicMapCellPosition)))
-        (when (and (not (eq? _bottomLeftGeographicMapCellPosition (SimpleGeographicMapCellPositionFactory.jstatic_NULL_GEOGRAPHIC_MAP_CELL_POSITION))) (not (send _reusableList jm_contains_1 _bottomLeftGeographicMapCellPosition)))
+            (JR.send _reusableList jm_add_1 _topRightGeographicMapCellPosition)))
+        (when (and (not (eq? _bottomLeftGeographicMapCellPosition (SimpleGeographicMapCellPositionFactory.jstatic_NULL_GEOGRAPHIC_MAP_CELL_POSITION))) (not (JR.send _reusableList jm_contains_1 _bottomLeftGeographicMapCellPosition)))
             (begin
-            (send _reusableList jm_add_1 _bottomLeftGeographicMapCellPosition)))
-        (when (and (not (eq? _bottomRightGeographicMapCellPosition (SimpleGeographicMapCellPositionFactory.jstatic_NULL_GEOGRAPHIC_MAP_CELL_POSITION))) (not (send _reusableList jm_contains_1 _bottomRightGeographicMapCellPosition)))
+            (JR.send _reusableList jm_add_1 _bottomLeftGeographicMapCellPosition)))
+        (when (and (not (eq? _bottomRightGeographicMapCellPosition (SimpleGeographicMapCellPositionFactory.jstatic_NULL_GEOGRAPHIC_MAP_CELL_POSITION))) (not (JR.send _reusableList jm_contains_1 _bottomRightGeographicMapCellPosition)))
             (begin
-            (send _reusableList jm_add_1 _bottomRightGeographicMapCellPosition)))
+            (JR.send _reusableList jm_add_1 _bottomRightGeographicMapCellPosition)))
         (jreturn _reusableList))))
     (define/public (jm_getAllDXY_5 _geographicMapInterface _layerInterface _dx _dy _reusableList)
     (let ([_topLeftGeographicMapCellPosition JR.null][_topRightGeographicMapCellPosition JR.null][_bottomLeftGeographicMapCellPosition JR.null][_bottomRightGeographicMapCellPosition JR.null])
       (let/ec jreturn
-        (send _reusableList jm_clear_0)
-        (set! _topLeftGeographicMapCellPosition (send _geographicMapInterface jm_getCellPositionAtXYNoThrow_2 (JR.i32 (+ (send _layerInterface jm_getXP_0) _dx)) (JR.i32 (+ (send _layerInterface jm_getYP_0) _dy))))
-        (set! _topRightGeographicMapCellPosition (send _geographicMapInterface jm_getCellPositionAtXYNoThrow_2 (JR.i32 (+ (JR.i32 (+ (send _layerInterface jm_getXP_0) (send _layerInterface jm_getWidth_0))) _dx)) (JR.i32 (+ (send _layerInterface jm_getYP_0) _dy))))
-        (set! _bottomLeftGeographicMapCellPosition (send _geographicMapInterface jm_getCellPositionAtXYNoThrow_2 (JR.i32 (+ (send _layerInterface jm_getXP_0) _dx)) (JR.i32 (+ (JR.i32 (+ (send _layerInterface jm_getYP_0) (send _layerInterface jm_getHeight_0))) _dy))))
-        (set! _bottomRightGeographicMapCellPosition (send _geographicMapInterface jm_getCellPositionAtXYNoThrow_2 (JR.i32 (+ (JR.i32 (+ (send _layerInterface jm_getXP_0) (send _layerInterface jm_getWidth_0))) _dx)) (JR.i32 (+ (JR.i32 (+ (send _layerInterface jm_getYP_0) (send _layerInterface jm_getHeight_0))) _dy))))
+        (JR.send _reusableList jm_clear_0)
+        (set! _topLeftGeographicMapCellPosition (JR.send _geographicMapInterface jm_getCellPositionAtXYNoThrow_2 (JR.i32 (+ (JR.send _layerInterface jm_getXP_0) _dx)) (JR.i32 (+ (JR.send _layerInterface jm_getYP_0) _dy))))
+        (set! _topRightGeographicMapCellPosition (JR.send _geographicMapInterface jm_getCellPositionAtXYNoThrow_2 (JR.i32 (+ (JR.i32 (+ (JR.send _layerInterface jm_getXP_0) (JR.send _layerInterface jm_getWidth_0))) _dx)) (JR.i32 (+ (JR.send _layerInterface jm_getYP_0) _dy))))
+        (set! _bottomLeftGeographicMapCellPosition (JR.send _geographicMapInterface jm_getCellPositionAtXYNoThrow_2 (JR.i32 (+ (JR.send _layerInterface jm_getXP_0) _dx)) (JR.i32 (+ (JR.i32 (+ (JR.send _layerInterface jm_getYP_0) (JR.send _layerInterface jm_getHeight_0))) _dy))))
+        (set! _bottomRightGeographicMapCellPosition (JR.send _geographicMapInterface jm_getCellPositionAtXYNoThrow_2 (JR.i32 (+ (JR.i32 (+ (JR.send _layerInterface jm_getXP_0) (JR.send _layerInterface jm_getWidth_0))) _dx)) (JR.i32 (+ (JR.i32 (+ (JR.send _layerInterface jm_getYP_0) (JR.send _layerInterface jm_getHeight_0))) _dy))))
         (when (not (eq? _topLeftGeographicMapCellPosition (SimpleGeographicMapCellPositionFactory.jstatic_NULL_GEOGRAPHIC_MAP_CELL_POSITION)))
             (begin
-            (send _reusableList jm_add_1 _topLeftGeographicMapCellPosition)))
+            (JR.send _reusableList jm_add_1 _topLeftGeographicMapCellPosition)))
         (when (and (not (eq? _topRightGeographicMapCellPosition (SimpleGeographicMapCellPositionFactory.jstatic_NULL_GEOGRAPHIC_MAP_CELL_POSITION))) (not (eq? _topLeftGeographicMapCellPosition _topRightGeographicMapCellPosition)))
             (begin
-            (send _reusableList jm_add_1 _topRightGeographicMapCellPosition)))
-        (when (and (not (eq? _bottomLeftGeographicMapCellPosition (SimpleGeographicMapCellPositionFactory.jstatic_NULL_GEOGRAPHIC_MAP_CELL_POSITION))) (not (send _reusableList jm_contains_1 _bottomLeftGeographicMapCellPosition)))
+            (JR.send _reusableList jm_add_1 _topRightGeographicMapCellPosition)))
+        (when (and (not (eq? _bottomLeftGeographicMapCellPosition (SimpleGeographicMapCellPositionFactory.jstatic_NULL_GEOGRAPHIC_MAP_CELL_POSITION))) (not (JR.send _reusableList jm_contains_1 _bottomLeftGeographicMapCellPosition)))
             (begin
-            (send _reusableList jm_add_1 _bottomLeftGeographicMapCellPosition)))
-        (when (and (not (eq? _bottomRightGeographicMapCellPosition (SimpleGeographicMapCellPositionFactory.jstatic_NULL_GEOGRAPHIC_MAP_CELL_POSITION))) (not (send _reusableList jm_contains_1 _bottomRightGeographicMapCellPosition)))
+            (JR.send _reusableList jm_add_1 _bottomLeftGeographicMapCellPosition)))
+        (when (and (not (eq? _bottomRightGeographicMapCellPosition (SimpleGeographicMapCellPositionFactory.jstatic_NULL_GEOGRAPHIC_MAP_CELL_POSITION))) (not (JR.send _reusableList jm_contains_1 _bottomRightGeographicMapCellPosition)))
             (begin
-            (send _reusableList jm_add_1 _bottomRightGeographicMapCellPosition)))
+            (JR.send _reusableList jm_add_1 _bottomRightGeographicMapCellPosition)))
         (jreturn _reusableList))))))
 (define (LayerPartialCellPositionsUtil.jclassValue) LayerPartialCellPositionsUtil%)
+(JR.registerType "LayerPartialCellPositionsUtil" LayerPartialCellPositionsUtil%)
 
 (define LayerPartialCellPositionsUtil.jcell_instance 'jnone)
 (define (LayerPartialCellPositionsUtil.jstatic_instance)

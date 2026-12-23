@@ -1,92 +1,80 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.media.image.comparison.pixel
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.media.image.comparison.pixel
 
-local GPoint = require("org.allbinary.graphics.GPoint")
-local TsUtil = require("org.allbinary.TsUtil")
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local CacheableInterface = require("org.allbinary.logic.util.cache.CacheableInterface")
-local ColorDelta = require("org.allbinary.media.image.comparison.color.ColorDelta")
-local CommonSeps = require("org.allbinary.string.CommonSeps")
+(require racket/class racket/lazy-require
+  "../../../../../../allbinary_java.rkt"
+  "../../../../../../org/allbinary/logic/util/cache/CacheableInterface.rkt")
+(lazy-require ["../../../../../../org/allbinary/TsUtil.rkt" (TsUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/logic/string/StringMaker.rkt" (StringMaker.jnew_0)])
+(lazy-require ["../../../../../../org/allbinary/string/CommonSeps.rkt" (CommonSeps.jm_getInstance_0)])
+(provide (all-defined-out))
+(provide (all-from-out "../../../../../../org/allbinary/logic/util/cache/CacheableInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define PixelDelta%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.image.comparison.pixel.PixelDelta")
+    (field [f_point JR.null])
+    (field [f_colorDelta JR.null])
+    (field [f_key JR.null])
+    (define/public (jm_getKey_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_key this)))))
+    (define/public (jm_getPoint_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_point this)))))
+    (define/public (jm_setPoint_1 _point)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_point this _point))))
+    (define/public (jm_getColorDelta_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_colorDelta this)))))
+    (define/public (jm_setColorDelta_1 _colorDelta)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_colorDelta this _colorDelta))))
+    (define/override (jm_toString_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.send (JR.send (JR.send (JR.send (JR.send (StringMaker.jnew_0) jm_append_1 "PixelDelta: Point: ") jm_append_1 (JR.send (JR.get-field f_point this) jm_toString_0)) jm_append_1 (JR.get-field f_SPACE (CommonSeps.jm_getInstance_0))) jm_append_1 (JR.send (JR.get-field f_colorDelta this) jm_toString_0)) jm_toString_0)))))))
+(define (PixelDelta.jclassValue) PixelDelta%)
+(JR.registerType "PixelDelta" PixelDelta%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define (PixelDelta.jinit_2 this _point _colorDelta)
+    
+    
+    
+    (let ()
+      (let/ec jreturn
+        (JR.send this jm_setPoint_1 _point)
+        (JR.send this jm_setColorDelta_1 _colorDelta)
+        (JR.set-field! f_key this (PixelDelta.jm_getKey_2 (JR.send this jm_getPoint_0) (JR.send this jm_getColorDelta_0))))))
+(define (PixelDelta.jnew_2 _point _colorDelta)
+  (define this (new PixelDelta% [jclass "PixelDelta"]))
+  (PixelDelta.jinit_2 this _point _colorDelta)
+  this)
 
-local PixelDelta = {}
-PixelDelta.__index = PixelDelta
-PixelDelta.className = "PixelDelta"
-
-function PixelDelta:_init_fields()
-    self.point = nil
-    self.colorDelta = nil
-    self.key = nil
-end
-
-
-function PixelDelta.new(point, colorDelta)
-    local self = setmetatable({}, PixelDelta)
-    self:_init_fields()
-        self:setPoint(point)
-        self:setColorDelta(colorDelta)
-        self.key = PixelDelta.getKey(self:getPoint(), self:getColorDelta())
-    return self
-end
-
-
-function PixelDelta:getKey()
-        return self.key
-end
-
-
--- Java overloaded method: Lua keeps the last definition
-function PixelDelta.getKey(point, colorDelta)
-        return tostring(StringMaker.new():appendint(java_int(TsUtil.getInstance():hashCode(point))):append(CommonSeps.getInstance().UNDERSCORE):append(tostring(colorDelta:getKey())))
-end
-
-
-function PixelDelta:getPoint()
-        return self.point
-end
-
-
-function PixelDelta:setPoint(point)
-        self.point = point
-end
-
-
-function PixelDelta:getColorDelta()
-        return self.colorDelta
-end
-
-
-function PixelDelta:setColorDelta(colorDelta)
-        self.colorDelta = colorDelta
-end
+(define (PixelDelta.jm_getKey_2 _point _colorDelta)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.send (JR.send (JR.send (JR.send (StringMaker.jnew_0) jm_appendint_1 (JR.send (TsUtil.jm_getInstance_0) jm_hashCode_1 _point)) jm_append_1 (JR.get-field f_UNDERSCORE (CommonSeps.jm_getInstance_0))) jm_append_1 (JR.toString (JR.send _colorDelta jm_getKey_0))) jm_toString_0)))))
 
 
-function PixelDelta:toString()
-        return tostring(StringMaker.new():append("PixelDelta: Point: "):append(tostring(self.point)):append(CommonSeps.getInstance().SPACE):append(tostring(self.colorDelta)))
-end
-PixelDelta.__tostring = function(self) return self:toString() end
-
-return PixelDelta
 

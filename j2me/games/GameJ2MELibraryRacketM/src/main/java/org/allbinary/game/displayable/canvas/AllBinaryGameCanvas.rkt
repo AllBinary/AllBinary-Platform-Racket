@@ -236,7 +236,7 @@
     (define/public (jm_updateMeasurement_1 _graphics)
     (let ([_font JR.null][_popupMenuRectangle JR.null][_basicPopupMenuPaintable JR.null][_popupMenuInputProcessor JR.null])
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this (JR.get-field f_ON_DISPLAY_CHANGE_EVENT (JR.get-field f_canvasStrings this)) _e)))])
             (set! _font (JR.send _graphics jm_getFont_0))
             (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (StringMaker.jnew_0) jm_append_1 (JR.get-field f_START (JR.get-field f_commonStrings this))) jm_append_1 (JR.get-field f_FD_WIDTH (JR.get-field f_canvasStrings this))) jm_appendint_1 (MyFontProcessor.jm_defaultCharWidth_1 _font)) jm_append_1 (JR.get-field f_FD_HEIGHT (JR.get-field f_canvasStrings this))) jm_appendint_1 (JR.send _font jm_getHeight_0)) jm_toString_0) this (JR.get-field f_UPDATE_MEASUREMENT (JR.get-field f_canvasStrings this)))
@@ -269,7 +269,7 @@
     (define/public (jm_onDisplayChangeEvent_1 _displayChangeEvent)
     (let ()
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this (JR.get-field f_ON_DISPLAY_CHANGE_EVENT (JR.get-field f_canvasStrings this)) _e)))])
             (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.send (JR.send (JR.send (StringMaker.jnew_0) jm_append_1 (JR.get-field f_START (JR.get-field f_commonStrings this))) jm_append_1 (JR.send (DisplayInfoSingleton.jm_getInstance_0) jm_toString_0)) jm_toString_0) this (JR.get-field f_UPDATE_MEASUREMENT (JR.get-field f_canvasStrings this)))
             (JR.set-field! f_myFontProcessor this (JR.get-field f_updateMyFontProcessor this))
@@ -312,7 +312,7 @@
     (define/public (jm_initMenu_0)
     (let ()
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this "initMenu" _e)))])
             (JR.send (JR.get-field f_menuBehavior this) jm_initMenu_1 this)))))
     (define/public (jm_initMenu2_0)
@@ -342,7 +342,7 @@
     (define/public (jm_updateMenu_0)
     (let ()
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this "initMenu" _e)))])
             (JR.send (JR.get-field f_menuBehavior this) jm_updateMenu_1 this)))))
     (define/public (jm_updateMenu2_0)
@@ -596,7 +596,7 @@
     (define/public (jm_itemStateChanged_1 _item)
     (let ([_itemLabel JR.null][_gameFeatureUtil JR.null])
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this "itemStateChanged" _e)))])
             (set! _itemLabel (JR.send _item jm_getLabel_0))
             (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.send (JR.send (JR.send (StringMaker.jnew_0) jm_append_1 (JR.get-field f_ITEM_LABEL (JR.get-field f_commonLabels this))) jm_append_1 _itemLabel) jm_toString_0) this "itemStateChanged")
@@ -832,7 +832,7 @@
         (when (and (not (JR.null? _hashtable)) (> (JR.send _hashtable jm_size_0) 0))
             (begin
             (set! _levelAsString (JR.send _hashtable jm_get_1 (GameInfo.jstatic_LEVEL_NAME)))
-            (set! _level (JR.valueCall _levelAsString 'jm_intValue_0))
+            (set! _level (JR.valueCall (Integer.jm_valueOf_1 _levelAsString) 'jm_intValue_0))
             (set! _gameInfo (JR.send (JR.get-field f_gameLayerManager this) jm_getGameInfo_0))
             (JR.send _gameInfo jm_setCurrentLevel_1 _level))))))
     (define/public (jm_getLoadStateHashtable_0)
@@ -875,7 +875,7 @@
         (JR.send this jm_draw_1 _graphics)
         (JR.send (JR.get-field f_menuPaintable this) jm_paint_1 _graphics)
         (JR.send (JR.get-field f_progressPaintable this) jm_paint_1 _graphics))))
-    (define/override (jm_paintThreed_1 _graphics)
+    (define/public (jm_paintThreed_1 _graphics)
     (let ()
       (let/ec jreturn (void))))
     (define/public (jm_processEndLevelIntermissionGameState_0)
@@ -981,7 +981,7 @@
     (define/override (jm_run_0)
     (let ([_progressCanvas JR.null][_gameAdState JR.null])
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this (JR.get-field f_RUN (JR.get-field f_commonStrings this)) _e)))])
             (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.get-field f_START_RUNNABLE (JR.get-field f_commonStrings this)) this (JR.get-field f_RUN (JR.get-field f_commonStrings this)))
             (set! _progressCanvas (ProgressCanvasFactory.jm_getInstance_0))
@@ -1043,7 +1043,7 @@
     (let ([_features JR.null][_currentDisplayableFactory JR.null])
       (let/ec jreturn
         (super jm_setRunning_1 _running)
-        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this (JR.get-field f_SET_RUNNING this) _e)))])
             (set! _features (Features.jm_getInstance_0))
             (if _running
@@ -1359,7 +1359,6 @@
 
 (define AllBinaryGameCanvas.jcell_id 'jnone)
 (define (AllBinaryGameCanvas.jstatic_id)
-  (JR.clinitChain RunnableCanvas%)
   (when (eq? AllBinaryGameCanvas.jcell_id 'jnone) (set! AllBinaryGameCanvas.jcell_id 0))
   AllBinaryGameCanvas.jcell_id)
 (define (AllBinaryGameCanvas.jsetstatic_id value)
@@ -1367,7 +1366,6 @@
 
 (define AllBinaryGameCanvas.jcell_TYPE 'jnone)
 (define (AllBinaryGameCanvas.jstatic_TYPE)
-  (JR.clinitChain RunnableCanvas%)
   (when (eq? AllBinaryGameCanvas.jcell_TYPE 'jnone) (set! AllBinaryGameCanvas.jcell_TYPE 2))
   AllBinaryGameCanvas.jcell_TYPE)
 (define (AllBinaryGameCanvas.jsetstatic_TYPE value)

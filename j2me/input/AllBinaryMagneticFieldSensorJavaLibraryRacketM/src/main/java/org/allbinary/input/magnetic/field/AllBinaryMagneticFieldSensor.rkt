@@ -18,15 +18,25 @@
   "../../../../../allbinary_java.rkt"
   "../../../../../org/allbinary/input/AllBinarySensor.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../org/allbinary/input/AllBinarySensor.rkt"))
 
 (define AllBinaryMagneticFieldSensor%
   (class AllBinarySensor%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.input.magnetic.field.AllBinaryMagneticFieldSensor")))
+(define (AllBinaryMagneticFieldSensor.jclassValue) AllBinaryMagneticFieldSensor%)
+(JR.registerType "AllBinaryMagneticFieldSensor" AllBinaryMagneticFieldSensor%)
 
-(define (AllBinaryMagneticFieldSensor.jnew_0)
-  (define this (new AllBinaryMagneticFieldSensor% [jclass "AllBinaryMagneticFieldSensor"]))
+(JR.registerClass! AllBinaryMagneticFieldSensor% AllBinarySensor% #f)
+
+(define (AllBinaryMagneticFieldSensor.jinit_0 this)
+  (AllBinarySensor.jinit_0 this)
     (let ()
-      (let/ec jreturn (void)))
+      (let/ec jreturn (void))))
+(define (AllBinaryMagneticFieldSensor.jnew_0)
+  (JR.clinitChain AllBinarySensor%)
+  (define this (new AllBinaryMagneticFieldSensor% [jclass "AllBinaryMagneticFieldSensor"]))
+  (AllBinaryMagneticFieldSensor.jinit_0 this)
   this)
 
 

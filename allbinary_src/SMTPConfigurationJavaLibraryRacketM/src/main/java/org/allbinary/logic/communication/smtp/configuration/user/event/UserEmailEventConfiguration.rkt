@@ -1,99 +1,92 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.logic.communication.smtp.configuration.user.event
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.communication.smtp.configuration.user.event
 
--- local HashMap = require("java.util.HashMap")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local StringUtil = require("org.allbinary.logic.string.StringUtil")
-local UserEmailEventConfigurationInterface = require("org.allbinary.logic.communication.smtp.configuration.user.event.UserEmailEventConfigurationInterface")
+(require racket/class racket/lazy-require
+  "../../../../../../../../allbinary_java.rkt"
+  "../../../../../../../../java/util/HashMap.rkt"
+  "./UserEmailEventConfigurationInterface.rkt")
+(lazy-require ["../../../../../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../org/allbinary/logic/string/StringUtil.rkt" (StringUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.rkt" (LogConfigTypeFactory.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.rkt" (LogConfigTypes.jstatic_LOGGING)])
+(lazy-require ["./UserEmailEventConfigurationData.rkt" (UserEmailEventConfigurationData.jstatic_NAME UserEmailEventConfigurationData.jstatic_LISTENER_CLASSPATH)])
+(provide (all-defined-out))
+(provide (all-from-out "./UserEmailEventConfigurationInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define UserEmailEventConfiguration%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.communication.smtp.configuration.user.event.UserEmailEventConfiguration")
+    (field [f_logUtil JR.null])
+    (field [f_name JR.null])
+    (field [f_eventListenerClassPath JR.null])
+    (define/public (jm_getName_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_name this)))))
+    (define/public (jm_setName_1 _name)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_name this _name))))
+    (define/public (jm_getEventListenerClassPath_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_eventListenerClassPath this)))))
+    (define/public (jm_setEventListenerClassPath_1 _eventListenerClassPath)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_eventListenerClassPath this _eventListenerClassPath))))
+    (define/public (jm_log_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.concat (JR.concat (JR.concat (JR.concat "\nUser Email Event Log Info:" "\nName: ") (JR.send this jm_getName_0)) "\nEventListenerClassPath: ") (JR.str (JR.send this jm_getEventListenerClassPath_0)))))))))
+(define (UserEmailEventConfiguration.jclassValue) UserEmailEventConfiguration%)
+(JR.registerType "UserEmailEventConfiguration" UserEmailEventConfiguration%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define (UserEmailEventConfiguration.jinit_0 this)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    
+    
+    (let ()
+      (let/ec jreturn
+        (JR.send this jm_setName_1 (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
+        (JR.send this jm_setEventListenerClassPath_1 (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
+        (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_EMAILLOGGING (LogConfigTypeFactory.jm_getInstance_0)))
+            (begin
+            (JR.send (JR.get-field f_logUtil this) jm_putF_3 "New" this " Constructor"))))))
+(define (UserEmailEventConfiguration.jnew_0)
+  (define this (new UserEmailEventConfiguration% [jclass "UserEmailEventConfiguration"]))
+  (UserEmailEventConfiguration.jinit_0 this)
+  this)
 
-local UserEmailEventConfiguration = {}
-UserEmailEventConfiguration.__index = UserEmailEventConfiguration
-UserEmailEventConfiguration.className = "UserEmailEventConfiguration"
-
-function UserEmailEventConfiguration:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.name = nil
-    self.eventListenerClassPath = nil
-end
-
-function UserEmailEventConfiguration.new(...)
-    local count = select("#", ...)
-    if count == 0 then return UserEmailEventConfiguration._new0(...)
-    elseif count == 1 then return UserEmailEventConfiguration._new1(...)
-    end
-end
-
-
-function UserEmailEventConfiguration._new0()
-    local self = setmetatable({}, UserEmailEventConfiguration)
-    self:_init_fields()
-        self:setName(StringUtil.getInstance().EMPTY_STRING)
-        self:setEventListenerClassPath(StringUtil.getInstance().EMPTY_STRING)
-        if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().EMAILLOGGING) then
-            self.logUtil:putF("New", self, " Constructor")
-        end
-    return self
-end
-
-
-function UserEmailEventConfiguration._new1(hashMap)
-    local self = setmetatable({}, UserEmailEventConfiguration)
-    self:_init_fields()
-        self:setName(hashMap:get(UserEmailEventConfigurationData.NAME))
-        self:setEventListenerClassPath(hashMap:get(UserEmailEventConfigurationData.LISTENER_CLASSPATH))
-        if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().EMAILLOGGING) then
-            self.logUtil:putF("Log: " .. tostring(self:log()), self, " Constructor")
-        end
-    return self
-end
-
-
-function UserEmailEventConfiguration:getName()
-        return self.name
-end
-
-
-function UserEmailEventConfiguration:setName(name)
-        self.name = name
-end
-
-
-function UserEmailEventConfiguration:getEventListenerClassPath()
-        return self.eventListenerClassPath
-end
-
-
-function UserEmailEventConfiguration:setEventListenerClassPath(eventListenerClassPath)
-        self.eventListenerClassPath = eventListenerClassPath
-end
+(define (UserEmailEventConfiguration.jinit_1 this _hashMap)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    
+    
+    (let ()
+      (let/ec jreturn
+        (JR.send this jm_setName_1 (JR.send _hashMap jm_get_1 (UserEmailEventConfigurationData.jstatic_NAME)))
+        (JR.send this jm_setEventListenerClassPath_1 (JR.send _hashMap jm_get_1 (UserEmailEventConfigurationData.jstatic_LISTENER_CLASSPATH)))
+        (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_EMAILLOGGING (LogConfigTypeFactory.jm_getInstance_0)))
+            (begin
+            (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat "Log: " (JR.str (JR.send this jm_log_0))) this " Constructor"))))))
+(define (UserEmailEventConfiguration.jnew_1 _hashMap)
+  (define this (new UserEmailEventConfiguration% [jclass "UserEmailEventConfiguration"]))
+  (UserEmailEventConfiguration.jinit_1 this _hashMap)
+  this)
 
 
-function UserEmailEventConfiguration:log()
-        return "\nUser Email Event Log Info:" .. "\nName: " .. self:getName() .. "\nEventListenerClassPath: " .. tostring(self:getEventListenerClassPath())
-end
-
-return UserEmailEventConfiguration
 

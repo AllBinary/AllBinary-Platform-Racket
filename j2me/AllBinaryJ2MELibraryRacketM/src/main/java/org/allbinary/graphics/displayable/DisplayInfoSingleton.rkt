@@ -95,7 +95,7 @@
     (define/public (jm_setScaleLargestTo_1 _scaleLargestTo)
     (let ()
       (let/ec jreturn
-        (JR.set-field! f_scaleLargestTo this (JR.toDouble _scaleLargestTo)))))
+        (JR.set-field! f_scaleLargestTo this (JR.f32 _scaleLargestTo)))))
     (define/public (jm_setLastSize_3 _aLastWidth _aLastHeight _reason)
     (let ()
       (let/ec jreturn
@@ -120,31 +120,31 @@
             (begin
             (if (JR.send this jm_isPortraitWH_2 _aLastWidth _aLastHeight)
                 (begin
-                (if (> (JR.toDouble _aLastHeight) (JR.get-field f_scaleLargestTo this))
+                (if (> (JR.f32 _aLastHeight) (JR.get-field f_scaleLargestTo this))
                     (begin
-                    (JR.set-field! f_displayRatio this (/ (JR.get-field f_scaleLargestTo this) (JR.toDouble _aLastHeight)))
-                    (JR.set-field! f_ratio this (/ (JR.toDouble _aLastHeight) (JR.get-field f_scaleLargestTo this)))
+                    (JR.set-field! f_displayRatio this (JR.f32 (JR.fdiv (JR.get-field f_scaleLargestTo this) (JR.f32 _aLastHeight))))
+                    (JR.set-field! f_ratio this (JR.f32 (JR.fdiv (JR.f32 _aLastHeight) (JR.get-field f_scaleLargestTo this))))
                     (JR.send _stringMaker jm_delete_2 0 (JR.valueCall _stringMaker 'jm_length_0))
                     (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.send (JR.send (JR.send _stringMaker jm_append_1 (JR.get-field f_ADJUSTING_FOR_SCALING_IN_PORTRAIT this)) jm_appendfloat_1 (JR.get-field f_displayRatio this)) jm_toString_0) this (JR.get-field f_SET_LAST_SIZE_METHOD_NAME this))
-                    (set! _aLastWidth (JR.castIntegral 'INT (* (JR.toDouble _aLastWidth) (JR.get-field f_displayRatio this))))
-                    (set! _aLastHeight (JR.castIntegral 'INT (* (JR.toDouble _aLastHeight) (JR.get-field f_displayRatio this))))
-                    (JR.send (JR.get-field f_scalableListener this) jm_scale_1 (JR.toDouble (JR.get-field f_ratio this))))
+                    (set! _aLastWidth (JR.castIntegral 'INT (JR.f32 (* (JR.f32 _aLastWidth) (JR.get-field f_displayRatio this)))))
+                    (set! _aLastHeight (JR.castIntegral 'INT (JR.f32 (* (JR.f32 _aLastHeight) (JR.get-field f_displayRatio this)))))
+                    (JR.send (JR.get-field f_scalableListener this) jm_scale_1 (JR.f32 (JR.get-field f_ratio this))))
                     (begin
-                    (JR.set-field! f_ratio this 1.0)
-                    (JR.send (JR.get-field f_scalableListener this) jm_scale_1 (JR.toDouble (JR.get-field f_ratio this))))))
+                    (JR.set-field! f_ratio this (JR.f32 1.0))
+                    (JR.send (JR.get-field f_scalableListener this) jm_scale_1 (JR.f32 (JR.get-field f_ratio this))))))
                 (begin
-                (if (> (JR.toDouble _aLastWidth) (JR.get-field f_scaleLargestTo this))
+                (if (> (JR.f32 _aLastWidth) (JR.get-field f_scaleLargestTo this))
                     (begin
-                    (JR.set-field! f_displayRatio this (/ (JR.get-field f_scaleLargestTo this) (JR.toDouble _aLastWidth)))
-                    (JR.set-field! f_ratio this (/ (JR.toDouble _aLastWidth) (JR.get-field f_scaleLargestTo this)))
+                    (JR.set-field! f_displayRatio this (JR.f32 (JR.fdiv (JR.get-field f_scaleLargestTo this) (JR.f32 _aLastWidth))))
+                    (JR.set-field! f_ratio this (JR.f32 (JR.fdiv (JR.f32 _aLastWidth) (JR.get-field f_scaleLargestTo this))))
                     (JR.send _stringMaker jm_delete_2 0 (JR.valueCall _stringMaker 'jm_length_0))
                     (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.send (JR.send (JR.send _stringMaker jm_append_1 (JR.get-field f_ADJUSTING_FOR_SCALING_IN_LANDSCAPE this)) jm_appendfloat_1 (JR.get-field f_displayRatio this)) jm_toString_0) this (JR.get-field f_SET_LAST_SIZE_METHOD_NAME this))
-                    (set! _aLastWidth (JR.castIntegral 'INT (* (JR.toDouble _aLastWidth) (JR.get-field f_displayRatio this))))
-                    (set! _aLastHeight (JR.castIntegral 'INT (* (JR.toDouble _aLastHeight) (JR.get-field f_displayRatio this))))
-                    (JR.send (JR.get-field f_scalableListener this) jm_scale_1 (JR.toDouble (JR.get-field f_ratio this))))
+                    (set! _aLastWidth (JR.castIntegral 'INT (JR.f32 (* (JR.f32 _aLastWidth) (JR.get-field f_displayRatio this)))))
+                    (set! _aLastHeight (JR.castIntegral 'INT (JR.f32 (* (JR.f32 _aLastHeight) (JR.get-field f_displayRatio this)))))
+                    (JR.send (JR.get-field f_scalableListener this) jm_scale_1 (JR.f32 (JR.get-field f_ratio this))))
                     (begin
-                    (JR.set-field! f_ratio this 1.0)
-                    (JR.send (JR.get-field f_scalableListener this) jm_scale_1 (JR.toDouble (JR.get-field f_ratio this)))))))))
+                    (JR.set-field! f_ratio this (JR.f32 1.0))
+                    (JR.send (JR.get-field f_scalableListener this) jm_scale_1 (JR.f32 (JR.get-field f_ratio this)))))))))
         (JR.send _stringMaker jm_delete_2 0 (JR.valueCall _stringMaker 'jm_length_0))
         (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.send (JR.send (JR.send (JR.send (JR.send _stringMaker jm_append_1 (JR.get-field f_LAST_WIDTH this)) jm_appendint_1 _aLastWidth) jm_append_1 (JR.get-field f_LAST_HEIGHT this)) jm_appendint_1 _aLastHeight) jm_toString_0) this (JR.get-field f_SET_LAST_SIZE_METHOD_NAME this))
         (JR.set-field! f_xOffset this (JR.i32 (- _aFullWidth _aLastWidth)))
@@ -182,7 +182,7 @@
     (define/public (jm_process_0)
     (let ()
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (PreLogUtil.jm_putOE_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this (JR.get-field f_FIRE_METHOD_NAME this) _e)))])
             (when (> (JR.send (JR.get-field f_list this) jm_size_0) 0)
                 (begin
@@ -191,7 +191,7 @@
     (define/public (jm_processForced_0)
     (let ([_swtJOGLProcessor JR.null])
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (PreLogUtil.jm_putOE_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this (JR.get-field f_FIRE_METHOD_NAME this) _e)))])
             (set! _swtJOGLProcessor (SWTJOGLProcessor.jm_getInstance_0))
             (JR.send _swtJOGLProcessor jm_clear_0)
@@ -224,31 +224,31 @@
                     (begin
                     (if (JR.send this jm_isPortraitWH_2 _aLastWidth _aLastHeight)
                         (begin
-                        (if (> (JR.toDouble _aLastHeight) (JR.get-field f_scaleLargestTo this))
+                        (if (> (JR.f32 _aLastHeight) (JR.get-field f_scaleLargestTo this))
                             (begin
-                            (JR.set-field! f_displayRatio this (/ (JR.get-field f_scaleLargestTo this) (JR.toDouble _aLastHeight)))
-                            (JR.set-field! f_ratio this (/ (JR.toDouble _aLastHeight) (JR.get-field f_scaleLargestTo this)))
+                            (JR.set-field! f_displayRatio this (JR.f32 (JR.fdiv (JR.get-field f_scaleLargestTo this) (JR.f32 _aLastHeight))))
+                            (JR.set-field! f_ratio this (JR.f32 (JR.fdiv (JR.f32 _aLastHeight) (JR.get-field f_scaleLargestTo this))))
                             (JR.send _stringMaker jm_delete_2 0 (JR.valueCall _stringMaker 'jm_length_0))
                             (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.send (JR.send (JR.send _stringMaker jm_append_1 (JR.get-field f_ADJUSTING_FOR_SCALING_IN_PORTRAIT this)) jm_appendfloat_1 (JR.get-field f_displayRatio this)) jm_toString_0) this (JR.get-field f_UPDATE (JR.get-field f_commonStrings this)))
-                            (set! _aLastWidth (JR.castIntegral 'INT (* (JR.toDouble _aLastWidth) (JR.get-field f_displayRatio this))))
-                            (set! _aLastHeight (JR.castIntegral 'INT (* (JR.toDouble _aLastHeight) (JR.get-field f_displayRatio this))))
-                            (JR.send (JR.get-field f_scalableListener this) jm_scale_1 (JR.toDouble (JR.get-field f_ratio this))))
+                            (set! _aLastWidth (JR.castIntegral 'INT (JR.f32 (* (JR.f32 _aLastWidth) (JR.get-field f_displayRatio this)))))
+                            (set! _aLastHeight (JR.castIntegral 'INT (JR.f32 (* (JR.f32 _aLastHeight) (JR.get-field f_displayRatio this)))))
+                            (JR.send (JR.get-field f_scalableListener this) jm_scale_1 (JR.f32 (JR.get-field f_ratio this))))
                             (begin
-                            (JR.set-field! f_ratio this 1.0)
-                            (JR.send (JR.get-field f_scalableListener this) jm_scale_1 (JR.toDouble (JR.get-field f_ratio this))))))
+                            (JR.set-field! f_ratio this (JR.f32 1.0))
+                            (JR.send (JR.get-field f_scalableListener this) jm_scale_1 (JR.f32 (JR.get-field f_ratio this))))))
                         (begin
-                        (if (> (JR.toDouble _aLastWidth) (JR.get-field f_scaleLargestTo this))
+                        (if (> (JR.f32 _aLastWidth) (JR.get-field f_scaleLargestTo this))
                             (begin
-                            (JR.set-field! f_displayRatio this (/ (JR.get-field f_scaleLargestTo this) (JR.toDouble _aLastWidth)))
-                            (JR.set-field! f_ratio this (/ (JR.toDouble _aLastWidth) (JR.get-field f_scaleLargestTo this)))
+                            (JR.set-field! f_displayRatio this (JR.f32 (JR.fdiv (JR.get-field f_scaleLargestTo this) (JR.f32 _aLastWidth))))
+                            (JR.set-field! f_ratio this (JR.f32 (JR.fdiv (JR.f32 _aLastWidth) (JR.get-field f_scaleLargestTo this))))
                             (JR.send _stringMaker jm_delete_2 0 (JR.valueCall _stringMaker 'jm_length_0))
                             (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.send (JR.send (JR.send _stringMaker jm_append_1 (JR.get-field f_ADJUSTING_FOR_SCALING_IN_LANDSCAPE this)) jm_appendfloat_1 (JR.get-field f_displayRatio this)) jm_toString_0) this (JR.get-field f_UPDATE (JR.get-field f_commonStrings this)))
-                            (set! _aLastWidth (JR.castIntegral 'INT (* (JR.toDouble _aLastWidth) (JR.get-field f_displayRatio this))))
-                            (set! _aLastHeight (JR.castIntegral 'INT (* (JR.toDouble _aLastHeight) (JR.get-field f_displayRatio this))))
-                            (JR.send (JR.get-field f_scalableListener this) jm_scale_1 (JR.toDouble (JR.get-field f_ratio this))))
+                            (set! _aLastWidth (JR.castIntegral 'INT (JR.f32 (* (JR.f32 _aLastWidth) (JR.get-field f_displayRatio this)))))
+                            (set! _aLastHeight (JR.castIntegral 'INT (JR.f32 (* (JR.f32 _aLastHeight) (JR.get-field f_displayRatio this)))))
+                            (JR.send (JR.get-field f_scalableListener this) jm_scale_1 (JR.f32 (JR.get-field f_ratio this))))
                             (begin
-                            (JR.set-field! f_ratio this 1.0)
-                            (JR.send (JR.get-field f_scalableListener this) jm_scale_1 (JR.toDouble (JR.get-field f_ratio this)))))))))
+                            (JR.set-field! f_ratio this (JR.f32 1.0))
+                            (JR.send (JR.get-field f_scalableListener this) jm_scale_1 (JR.f32 (JR.get-field f_ratio this)))))))))
                 (JR.send _stringMaker jm_delete_2 0 (JR.valueCall _stringMaker 'jm_length_0))
                 (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send _stringMaker jm_append_1 (JR.get-field f_UPDATE_FROM_ORIENTATION_CHANGE this)) jm_append_1 (JR.get-field f_LAST_WIDTH this)) jm_appendint_1 _aLastWidth) jm_append_1 (JR.get-field f_LAST_HEIGHT this)) jm_appendint_1 _aLastHeight) jm_toString_0) this (JR.get-field f_UPDATE (JR.get-field f_commonStrings this)))
                 (JR.set-field! f_xOffset this (JR.i32 (- _aFullWidth _aLastWidth)))
@@ -404,7 +404,7 @@
     (set-field! f_CUSTOM_HEIGHT this 3)
     (set-field! f_scalableListener this (BaseScalable.jnew_0))
     
-    (set-field! f_ratio this 1.0)
+    (set-field! f_ratio this (JR.f32 1.0))
     (set-field! f_SET_LAST_SIZE_METHOD_NAME this "setLastSize")
     (set-field! f_FULL_WIDTH this " FullWidth: ")
     (set-field! f_FULL_HEIGHT this " FullHeight: ")
@@ -434,9 +434,9 @@
                 (set! _index (JR.i32 (+ _index 1))) (jloop)))))
         (if (AndroidUtil.jm_isAndroid_0)
             (begin
-            (JR.set-field! f_scaleLargestTo this (JR.toDouble 640)))
+            (JR.set-field! f_scaleLargestTo this (JR.f32 640)))
             (begin
-            (JR.set-field! f_scaleLargestTo this (JR.toDouble 1080)))))))
+            (JR.set-field! f_scaleLargestTo this (JR.f32 1080)))))))
 (define (DisplayInfoSingleton.jnew_0)
   (define this (new DisplayInfoSingleton% [jclass "DisplayInfoSingleton"]))
   (DisplayInfoSingleton.jinit_0 this)

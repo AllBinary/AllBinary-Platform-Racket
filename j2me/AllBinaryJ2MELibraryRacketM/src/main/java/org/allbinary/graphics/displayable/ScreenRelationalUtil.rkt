@@ -24,22 +24,22 @@
       (let/ec jreturn
         (set! _displayInfoSingleton (DisplayInfoSingleton.jm_getInstance_0))
         (set! _last (JR.send _displayInfoSingleton jm_getLast_0))
-        (set! _width (JR.toDouble (vector-ref _last (JR.get-field f_WIDTH _displayInfoSingleton))))
-        (set! _height (JR.toDouble (vector-ref _last (JR.get-field f_HEIGHT _displayInfoSingleton))))
+        (set! _width (JR.f32 (vector-ref _last (JR.get-field f_WIDTH _displayInfoSingleton))))
+        (set! _height (JR.f32 (vector-ref _last (JR.get-field f_HEIGHT _displayInfoSingleton))))
         (set! _largestSize _width)
         (when (< _largestSize _height)
             (begin
             (set! _largestSize _height)))
-        (set! _scale (/ _largestSize (JR.toDouble _aWidth)))
+        (set! _scale (JR.f32 (JR.fdiv _largestSize (JR.f32 _aWidth))))
         (jreturn _scale))))
     (define/public (jm_getScaledHeight_2 _aWidth _aHeight)
     (let ()
       (let/ec jreturn
-        (jreturn (JR.castIntegral 'INT (* (JR.send this jm_getScaleWH_2 _aWidth _aHeight) (JR.toDouble _aHeight)))))))
+        (jreturn (JR.castIntegral 'INT (JR.f32 (* (JR.send this jm_getScaleWH_2 _aWidth _aHeight) (JR.f32 _aHeight))))))))
     (define/public (jm_getScaledHeightAdd_3 _aWidth _aHeight _add)
     (let ()
       (let/ec jreturn
-        (jreturn (JR.castIntegral 'INT (* (JR.send this jm_getScaleWHA_3 _aWidth _aHeight _add) (JR.toDouble _aHeight)))))))))
+        (jreturn (JR.castIntegral 'INT (JR.f32 (* (JR.send this jm_getScaleWHA_3 _aWidth _aHeight _add) (JR.f32 _aHeight))))))))))
 (define (ScreenRelationalUtil.jclassValue) ScreenRelationalUtil%)
 (JR.registerType "ScreenRelationalUtil" ScreenRelationalUtil%)
 

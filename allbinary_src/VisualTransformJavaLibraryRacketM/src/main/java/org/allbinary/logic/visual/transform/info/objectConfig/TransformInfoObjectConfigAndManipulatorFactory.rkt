@@ -1,128 +1,118 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.logic.visual.transform.info.objectConfig
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.visual.transform.info.objectConfig
 
-local DomDocumentHelper = require("org.allbinary.data.tree.dom.document.DomDocumentHelper")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local CryptFileReader = require("org.allbinary.logic.control.crypt.file.CryptFileReader")
-local AbPath = require("org.allbinary.logic.io.path.AbPath")
-local StringValidationUtil = require("org.allbinary.logic.string.StringValidationUtil")
-local AbeClientInformationInterface = require("org.allbinary.logic.system.security.licensing.AbeClientInformationInterface")
-local TransformInfoInterface = require("org.allbinary.logic.visual.transform.info.TransformInfoInterface")
-local Document = require("org.w3c.dom.Document")
-local TransformInfoObjectConfigAndManipulatorFactoryBase = require("org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigAndManipulatorFactoryBase")
+(require racket/class racket/lazy-require
+  "../../../../../../../allbinary_java.rkt"
+  "./TransformInfoObjectConfigAndManipulatorFactoryBase.rkt")
+(lazy-require ["../../../../../../../org/allbinary/data/tree/dom/document/DomDocumentHelper.rkt" (DomDocumentHelper.jm_create_1)])
+(lazy-require ["../../../../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../../org/allbinary/logic/control/crypt/file/CryptFileReader.rkt" (CryptFileReader.jnew_2)])
+(lazy-require ["../../../../../../../org/allbinary/logic/string/StringValidationUtil.rkt" (StringValidationUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.rkt" (LogConfigTypeFactory.jm_getInstance_0)])
+(lazy-require ["../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.rkt" (LogConfigTypes.jstatic_LOGGING)])
+(lazy-require ["./TransformInfoObjectConfigData.rkt" (TransformInfoObjectConfigData.jm_getInstance_0)])
+(lazy-require ["./TransformInfoObjectConfig.rkt" (TransformInfoObjectConfig.jnew_1 TransformInfoObjectConfig.jnew_2)])
+(lazy-require ["./GenericStoreTransformInfoObjectConfig.rkt" (GenericStoreTransformInfoObjectConfig.jnew_2 GenericStoreTransformInfoObjectConfig.jnew_3)])
+(provide (all-defined-out))
+(provide (all-from-out "./TransformInfoObjectConfigAndManipulatorFactoryBase.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define TransformInfoObjectConfigAndManipulatorFactory%
+  (class TransformInfoObjectConfigAndManipulatorFactoryBase%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigAndManipulatorFactory")
+    (field [f_logUtil JR.null])
+    (define/override (jm_getInstance_3 jp1 jp2 jp3)
+      (cond
+        [(and (JR.namedInstance? jp1 "AbeClientInformationInterface") (JR.namedInstance? jp2 "TransformInfoInterface") (JR.namedInstance? jp3 "AbPath"))
+         ((lambda (_abeClientInformation _transformInfoInterface _objectConfigFileAbPath)
+    (let ([_data JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_VIEWERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 "Could Not Load Object Config" (TransformInfoObjectConfigAndManipulatorFactory.jm_getInstance_0) (JR.get-field f_GET_INSTANCE (JR.get-field f_commonStrings this)) _e)))
+            (raise _e)))])
+            (set! _data (JR.send (CryptFileReader.jnew_2 (JR.get-field f_UNCRYPTED_EXTENSION (TransformInfoObjectConfigData.jm_getInstance_0)) (JR.get-field f_ENCRYPTED_EXTENSION (TransformInfoObjectConfigData.jm_getInstance_0))) jm_get_1 _objectConfigFileAbPath))
+            (jreturn (JR.send this jm_getInstance_3 _abeClientInformation _transformInfoInterface (DomDocumentHelper.jm_create_1 _data))))))) jp1 jp2 jp3)]
+        [else
+         ((lambda (_abeClientInformation _transformInfoInterface _document)
+    (let ([_stringValidationUtil JR.null][_error JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (set! _error "Failed To Get Instance: ")
+            (when (not (JR.null? _transformInfoInterface))
+                (begin
+                (set! _error (JR.concat _error (JR.send _transformInfoInterface jm_getName_0)))))
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_TAGHELPERFACTORYERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) (TransformInfoObjectConfigAndManipulatorFactory.jm_getInstance_0) "getInstance(document)" _e)))
+            (raise _e)))])
+            (set! _stringValidationUtil (StringValidationUtil.jm_getInstance_0))
+            (if (and (not (JR.null? _transformInfoInterface)) (not (JR.send _stringValidationUtil jm_isEmpty_1 (JR.send _transformInfoInterface jm_getStoreName_0))))
+                (begin
+                (jreturn (GenericStoreTransformInfoObjectConfig.jnew_3 _abeClientInformation _transformInfoInterface _document)))
+                (begin
+                (jreturn (TransformInfoObjectConfig.jnew_2 _transformInfoInterface _document)))))))) jp1 jp2 jp3)]))
+    (define/override (jm_getInstance_2 _abeClientInformation _transformInfoInterface)
+    (let ([_stringValidationUtil JR.null][_error JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (set! _error "Failed To Get Instance: ")
+            (when (not (JR.null? _transformInfoInterface))
+                (begin
+                (set! _error (JR.concat _error (JR.send _transformInfoInterface jm_getName_0)))))
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_TAGHELPERFACTORYERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) (TransformInfoObjectConfigAndManipulatorFactory.jm_getInstance_0) (JR.get-field f_GET_INSTANCE (JR.get-field f_commonStrings this)) _e)))
+            (raise _e)))])
+            (set! _stringValidationUtil (StringValidationUtil.jm_getInstance_0))
+            (if (and (not (JR.null? _transformInfoInterface)) (not (JR.send _stringValidationUtil jm_isEmpty_1 (JR.send _transformInfoInterface jm_getStoreName_0))))
+                (begin
+                (jreturn (GenericStoreTransformInfoObjectConfig.jnew_2 _abeClientInformation _transformInfoInterface)))
+                (begin
+                (jreturn (TransformInfoObjectConfig.jnew_1 _transformInfoInterface))))))))))
+(define (TransformInfoObjectConfigAndManipulatorFactory.jclassValue) TransformInfoObjectConfigAndManipulatorFactory%)
+(JR.registerType "TransformInfoObjectConfigAndManipulatorFactory" TransformInfoObjectConfigAndManipulatorFactory%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! TransformInfoObjectConfigAndManipulatorFactory% TransformInfoObjectConfigAndManipulatorFactoryBase% #f)
 
-local TransformInfoObjectConfigAndManipulatorFactory = {}
-TransformInfoObjectConfigAndManipulatorFactory.__index = TransformInfoObjectConfigAndManipulatorFactory
-TransformInfoObjectConfigAndManipulatorFactory.className = "TransformInfoObjectConfigAndManipulatorFactory"
-setmetatable(TransformInfoObjectConfigAndManipulatorFactory, {__index = TransformInfoObjectConfigAndManipulatorFactoryBase})
+(define TransformInfoObjectConfigAndManipulatorFactory.jcell_instance 'jnone)
+(define (TransformInfoObjectConfigAndManipulatorFactory.jstatic_instance)
+  (JR.clinitChain TransformInfoObjectConfigAndManipulatorFactoryBase%)
+  (when (eq? TransformInfoObjectConfigAndManipulatorFactory.jcell_instance 'jnone) (set! TransformInfoObjectConfigAndManipulatorFactory.jcell_instance (TransformInfoObjectConfigAndManipulatorFactory.jnew_0)))
+  TransformInfoObjectConfigAndManipulatorFactory.jcell_instance)
+(define (TransformInfoObjectConfigAndManipulatorFactory.jsetstatic_instance value)
+  (JR.clinitChain TransformInfoObjectConfigAndManipulatorFactoryBase%) (set! TransformInfoObjectConfigAndManipulatorFactory.jcell_instance value))
 
-function TransformInfoObjectConfigAndManipulatorFactory:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-end
+(define (TransformInfoObjectConfigAndManipulatorFactory.jinit_0 this)
+  (TransformInfoObjectConfigAndManipulatorFactoryBase.jinit_0 this)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (let ()
+      (let/ec jreturn (void))))
+(define (TransformInfoObjectConfigAndManipulatorFactory.jnew_0)
+  (JR.clinitChain TransformInfoObjectConfigAndManipulatorFactoryBase%)
+  (define this (new TransformInfoObjectConfigAndManipulatorFactory% [jclass "TransformInfoObjectConfigAndManipulatorFactory"]))
+  (TransformInfoObjectConfigAndManipulatorFactory.jinit_0 this)
+  this)
 
-
-function TransformInfoObjectConfigAndManipulatorFactory.getInstance()
-        return TransformInfoObjectConfigAndManipulatorFactory.instance
-end
-
-
-function TransformInfoObjectConfigAndManipulatorFactory.new()
-    local self = setmetatable(TransformInfoObjectConfigAndManipulatorFactoryBase.new(), TransformInfoObjectConfigAndManipulatorFactory)
-    self:_init_fields()
-    return self
-end
-
-
--- throws Exception
--- Java overloaded method: Lua keeps the last definition
-function TransformInfoObjectConfigAndManipulatorFactory:getInstance(abeClientInformation, transformInfoInterface, objectConfigFileAbPath)
-        local try_ok, try_error = pcall(function()
-            local data = CryptFileReader.new(TransformInfoObjectConfigData.getInstance().UNCRYPTED_EXTENSION, TransformInfoObjectConfigData.getInstance().ENCRYPTED_EXTENSION):get(objectConfigFileAbPath)
-            return self:getInstance(abeClientInformation, transformInfoInterface, DomDocumentHelper.create(data))
-        end)
-        if not try_ok then
-            local e = try_error
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().VIEWERROR) then
-                self.logUtil:put("Could Not Load Object Config", TransformInfoObjectConfigAndManipulatorFactory.getInstance(), self.commonStrings.GET_INSTANCE, e)
-            end
-            error(e, 0)
-        end
-end
+(define (TransformInfoObjectConfigAndManipulatorFactory.jm_getInstance_0)
+  (JR.clinitChain TransformInfoObjectConfigAndManipulatorFactoryBase%)
+    (let ()
+      (let/ec jreturn
+        (jreturn (TransformInfoObjectConfigAndManipulatorFactory.jstatic_instance)))))
 
 
--- throws Exception
--- Java overloaded method: Lua keeps the last definition
-function TransformInfoObjectConfigAndManipulatorFactory:getInstance(abeClientInformation, transformInfoInterface)
-        local try_ok, try_error = pcall(function()
-            local stringValidationUtil = StringValidationUtil.getInstance()
-            if transformInfoInterface ~= nil and not stringValidationUtil:isEmpty(transformInfoInterface:getStoreName()) then
-                return GenericStoreTransformInfoObjectConfig.new(abeClientInformation, transformInfoInterface)
-            else
-                return TransformInfoObjectConfig.new(transformInfoInterface)
-            end
-        end)
-        if not try_ok then
-            local e = try_error
-            local error = "Failed To Get Instance: "
-            if transformInfoInterface ~= nil then
-                error = error .. transformInfoInterface:getName()
-            end
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().TAGHELPERFACTORYERROR) then
-                self.logUtil:put(self.commonStrings.EXCEPTION, TransformInfoObjectConfigAndManipulatorFactory.getInstance(), self.commonStrings.GET_INSTANCE, e)
-            end
-            error(e, 0)
-        end
-end
-
-
--- throws Exception
--- Java overloaded method: Lua keeps the last definition
-function TransformInfoObjectConfigAndManipulatorFactory:getInstance(abeClientInformation, transformInfoInterface, document)
-        local try_ok, try_error = pcall(function()
-            local stringValidationUtil = StringValidationUtil.getInstance()
-            if transformInfoInterface ~= nil and not stringValidationUtil:isEmpty(transformInfoInterface:getStoreName()) then
-                return GenericStoreTransformInfoObjectConfig.new(abeClientInformation, transformInfoInterface, document)
-            else
-                return TransformInfoObjectConfig.new(transformInfoInterface, document)
-            end
-        end)
-        if not try_ok then
-            local e = try_error
-            local error = "Failed To Get Instance: "
-            if transformInfoInterface ~= nil then
-                error = error .. transformInfoInterface:getName()
-            end
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().TAGHELPERFACTORYERROR) then
-                self.logUtil:put(self.commonStrings.EXCEPTION, TransformInfoObjectConfigAndManipulatorFactory.getInstance(), "getInstance(document)", e)
-            end
-            error(e, 0)
-        end
-end
-
-TransformInfoObjectConfigAndManipulatorFactory.instance = TransformInfoObjectConfigAndManipulatorFactory.new()
-
-return TransformInfoObjectConfigAndManipulatorFactory
 

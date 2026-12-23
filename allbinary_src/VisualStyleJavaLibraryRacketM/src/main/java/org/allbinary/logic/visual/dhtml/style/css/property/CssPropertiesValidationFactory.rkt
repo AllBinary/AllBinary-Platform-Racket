@@ -1,67 +1,66 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.logic.visual.dhtml.style.css.property
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.visual.dhtml.style.css.property
 
--- local HashMap = require("java.util.HashMap")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
-local StdUtil = require("org.allbinary.logic.StdUtil")
-local ValidationInterface = require("org.allbinary.logic.control.validate.ValidationInterface")
-local Node = require("org.w3c.dom.Node")
-local NodeList = require("org.w3c.dom.NodeList")
+(require racket/class racket/lazy-require
+  "../../../../../../../../allbinary_java.rkt"
+  "../../../../../../../../java/util/HashMap.rkt")
+(lazy-require ["../../../../../../../../org/allbinary/util/BasicArrayListD.rkt" (BasicArrayListD.jnew_0)])
+(lazy-require ["./CssPropertyData.rkt" (CssPropertyData.jm_getInstance_0)])
+(lazy-require ["./CssPropertyValidationFactory.rkt" (CssPropertyValidationFactory.jm_getInstance_1)])
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define CssPropertiesValidationFactory%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.visual.dhtml.style.css.property.CssPropertiesValidationFactory")))
+(define (CssPropertiesValidationFactory.jclassValue) CssPropertiesValidationFactory%)
+(JR.registerType "CssPropertiesValidationFactory" CssPropertiesValidationFactory%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define (CssPropertiesValidationFactory.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
+(define (CssPropertiesValidationFactory.jnew_0)
+  (define this (new CssPropertiesValidationFactory% [jclass "CssPropertiesValidationFactory"]))
+  (CssPropertiesValidationFactory.jinit_0 this)
+  this)
 
-local CssPropertiesValidationFactory = {}
-CssPropertiesValidationFactory.__index = CssPropertiesValidationFactory
-CssPropertiesValidationFactory.className = "CssPropertiesValidationFactory"
+(define (CssPropertiesValidationFactory.jm_getInstance_1 jp1)
+      (cond
+        [(and (JR.namedInstance? jp1 "NodeList"))
+         ((lambda (_nodeList)
+    (let ([_propertiesVector JR.null][_node JR.null][_cssPropertyValidationInterface JR.null][_index JR.null])
+      (let/ec jreturn
+        (set! _propertiesVector (BasicArrayListD.jnew_0))
+        (begin
+            (set! _index 0)
+            (let/ec jbreak (let jloop () (when (< _index (JR.send _nodeList jm_getLength_0))
+                (let/ec jcontinue
+            (set! _node (JR.send _nodeList jm_item_1 _index))
+            (when (eq? (JR.send (JR.send _node jm_getNodeName_0) jm_compareTo_1 (JR.get-field f_NAME (CssPropertyData.jm_getInstance_0))) 0)
+                (begin
+                (set! _cssPropertyValidationInterface (CssPropertyValidationFactory.jm_getInstance_1 _node))
+                (JR.send _propertiesVector jm_add_1 _cssPropertyValidationInterface))))
+                (set! _index (JR.i32 (+ _index 1))) (jloop)))))
+        (jreturn _propertiesVector)))) jp1)]
+        [else
+         ((lambda (_hashMap)
+    (let ([_styles JR.null])
+      (let/ec jreturn
+        (set! _styles (BasicArrayListD.jnew_0))
+        (jreturn _styles)))) jp1)]))
 
 
-function CssPropertiesValidationFactory.new()
-    local self = setmetatable({}, CssPropertiesValidationFactory)
-    return self
-end
-
-
--- throws Exception
-function CssPropertiesValidationFactory.getInstance(nodeList)
-        local propertiesVector = BasicArrayListD.new()
-        for index = 0, nodeList:getLength() - 1 do
-            local node = nodeList:item(index)
-            if node:getNodeName():compareTo(CssPropertyData.getInstance().NAME) == 0 then
-                local cssPropertyValidationInterface = CssPropertyValidationFactory.getInstance(node)
-                propertiesVector:add(cssPropertyValidationInterface)
-            end
-        end
-        return propertiesVector
-end
-
-
--- Java overloaded method: Lua keeps the last definition
-function CssPropertiesValidationFactory.getInstance(hashMap)
-        local styles = BasicArrayListD.new()
-        return styles
-end
-
-return CssPropertiesValidationFactory
 

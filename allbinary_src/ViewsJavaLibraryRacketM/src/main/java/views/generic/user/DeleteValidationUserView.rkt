@@ -1,126 +1,111 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package views.generic.user
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package views.generic.user
 
--- local HashMap = require("java.util.HashMap")
--- local HttpServletRequest = require("javax.servlet.http.HttpServletRequest")
-local UserName = require("org.allbinary.business.user.username.UserName")
-local UserEntityFactory = require("org.allbinary.data.tables.user.UserEntityFactory")
-local RequestParams = require("org.allbinary.logic.communication.http.request.RequestParams")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local ValidationComponentInterface = require("org.allbinary.logic.control.validate.ValidationComponentInterface")
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local TransformInfoInterface = require("org.allbinary.logic.visual.transform.info.TransformInfoInterface")
-local Document = require("org.w3c.dom.Document")
-local Node = require("org.w3c.dom.Node")
-local UserView = require("views.generic.user.UserView")
+(require racket/class racket/lazy-require
+  "../../../allbinary_java.rkt"
+  "../../../java/util/HashMap.rkt"
+  "../../../org/allbinary/logic/control/validate/ValidationComponentInterface.rkt"
+  "../../../java/lang/Boolean.rkt"
+  "./UserView.rkt")
+(lazy-require ["../../../org/allbinary/business/user/username/UserName.rkt" (UserName.jnew_1 UserName.jm_getInstance_0)])
+(lazy-require ["../../../org/allbinary/data/tables/user/UserEntityFactory.rkt" (UserEntityFactory.jm_getInstance_0)])
+(lazy-require ["../../../org/allbinary/logic/communication/http/request/RequestParams.rkt" (RequestParams.jnew_1)])
+(lazy-require ["../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../org/allbinary/logic/string/StringMaker.rkt" (StringMaker.jnew_0)])
+(lazy-require ["../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.rkt" (LogConfigTypeFactory.jm_getInstance_0)])
+(lazy-require ["../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.rkt" (LogConfigTypes.jstatic_LOGGING)])
+(provide (all-defined-out))
+(provide (all-from-out "./UserView.rkt"))
+(provide (all-from-out "../../../org/allbinary/logic/control/validate/ValidationComponentInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define DeleteValidationUserView%
+  (class UserView%
+    (super-new)
+    (define/override (jm_getClass_0) "views.generic.user.DeleteValidationUserView")
+    (field [f_userName JR.null])
+    (define/public (jm_isValid_0)
+    (let ()
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_VIEWERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 "Failed to validate form" this (JR.get-field f_IS_VALID (JR.get-field f_commonStrings this)) _e)))
+            (jreturn #f)))])
+            (if (eq? (JR.send (UserName.jm_getInstance_0) jm_isValid_1 (JR.get-field f_userName this)) #t)
+                (begin
+                (JR.set-field! f_user this (JR.send (UserEntityFactory.jm_getInstance_0) jm_getUser_1 (JR.get-field f_userName this)))
+                (when (JR.null? (JR.get-field f_user this))
+                    (begin
+                    (jreturn #f))))
+                (begin
+                (jreturn #f)))
+            (jreturn #t)))))
+    (define/public (jm_validationInfo_0)
+    (let ([_stringBuffer JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_VIEWERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 "Failed to generate validation error info" this "validationInfo()" _e)))
+            (jreturn "Error Validating Form")))])
+            (set! _stringBuffer (StringMaker.jnew_0))
+            (if (eq? (JR.send (UserName.jm_getInstance_0) jm_isValid_1 (JR.get-field f_userName this)) #t)
+                (begin
+                (JR.set-field! f_user this (JR.send (UserEntityFactory.jm_getInstance_0) jm_getUser_1 (JR.get-field f_userName this)))
+                (when (JR.null? (JR.get-field f_user this))
+                    (begin
+                    (JR.send _stringBuffer jm_append_1 "User does not exist.<br />"))))
+                (begin
+                (JR.send _stringBuffer jm_append_1 "User Name is not valid.<br />")))
+            (jreturn (JR.send _stringBuffer jm_toString_0))))))
+    (define/public (jm_toValidationInfoDoc_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn JR.null))))
+    (define/public (jm_toValidationInfoNode_1 _document)
+    (let ()
+      (let/ec jreturn
+        (jreturn JR.null))))
+    (define/override (jm_getTransformInfoInterface_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (super jm_getTransformInfoInterface_0)))))))
+(define (DeleteValidationUserView.jclassValue) DeleteValidationUserView%)
+(JR.registerType "DeleteValidationUserView" DeleteValidationUserView%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! DeleteValidationUserView% UserView% #f)
 
-local DeleteValidationUserView = {}
-DeleteValidationUserView.__index = DeleteValidationUserView
-DeleteValidationUserView.className = "DeleteValidationUserView"
-setmetatable(DeleteValidationUserView, {__index = UserView})
-
-function DeleteValidationUserView:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.userName = nil
-end
-
-
-function DeleteValidationUserView.new(transformInfoInterface)
-    local self = setmetatable(UserView.new(transformInfoInterface), DeleteValidationUserView)
-    self:_init_fields()
-        -- super(...) made self above
-        local httpServletRequest = self:getPageContext():getRequest()
-        local hashMap = RequestParams.new(httpServletRequest):toHashMap()
-        self.userName = UserName.new(hashMap):get()
-        if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().VIEW) then
-            self.logUtil:putF("User Name: " .. self.userName, self, self.commonStrings.CONSTRUCTOR)
-        end
-    return self
-end
-
-
-function DeleteValidationUserView:isValid()
-        local try_ok, try_error = pcall(function()
-            if UserName.getInstance():isValid(self.userName) == true then
-                self.user = UserEntityFactory.getInstance():getUser(self.userName)
-                if self.user == nil then
-                    return false
-                end
-            else
-                return false
-            end
-            return true
-        end)
-        if not try_ok then
-            local e = try_error
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().VIEWERROR) then
-                self.logUtil:put("Failed to validate form", self, self.commonStrings.IS_VALID, e)
-            end
-            return false
-        end
-end
-
-
-function DeleteValidationUserView:validationInfo()
-        local try_ok, try_error = pcall(function()
-            local stringBuffer = StringMaker.new()
-            if UserName.getInstance():isValid(self.userName) == true then
-                self.user = UserEntityFactory.getInstance():getUser(self.userName)
-                if self.user == nil then
-                    stringBuffer:append("User does not exist.<br />")
-                end
-            else
-                stringBuffer:append("User Name is not valid.<br />")
-            end
-            return tostring(stringBuffer)
-        end)
-        if not try_ok then
-            local e = try_error
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().VIEWERROR) then
-                self.logUtil:put("Failed to generate validation error info", self, "validationInfo()", e)
-            end
-            return "Error Validating Form"
-        end
-end
-
-
-function DeleteValidationUserView:toValidationInfoDoc()
-        return nil
-end
+(define (DeleteValidationUserView.jinit_1 this _transformInfoInterface)
+  (UserView.jinit_1 this _transformInfoInterface)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    
+    (let ([_httpServletRequest JR.null][_hashMap JR.null])
+      (let/ec jreturn
+        (void)
+        (set! _httpServletRequest (JR.send (JR.send this jm_getPageContext_0) jm_getRequest_0))
+        (set! _hashMap (JR.send (RequestParams.jnew_1 _httpServletRequest) jm_toHashMap_0))
+        (JR.set-field! f_userName this (JR.send (UserName.jnew_1 _hashMap) jm_get_0))
+        (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_VIEW (LogConfigTypeFactory.jm_getInstance_0)))
+            (begin
+            (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat "User Name: " (JR.get-field f_userName this)) this (JR.get-field f_CONSTRUCTOR (JR.get-field f_commonStrings this))))))))
+(define (DeleteValidationUserView.jnew_1 _transformInfoInterface)
+  (JR.clinitChain UserView%)
+  (define this (new DeleteValidationUserView% [jclass "DeleteValidationUserView"]))
+  (DeleteValidationUserView.jinit_1 this _transformInfoInterface)
+  this)
 
 
-function DeleteValidationUserView:toValidationInfoNode(document)
-        return nil
-end
-
-
--- throws Exception
-function DeleteValidationUserView:getTransformInfoInterface()
-        return UserView.getTransformInfoInterface(self)
-end
-
-return DeleteValidationUserView
 

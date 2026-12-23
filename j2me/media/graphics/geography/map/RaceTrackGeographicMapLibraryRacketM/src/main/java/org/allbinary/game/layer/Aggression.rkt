@@ -23,44 +23,46 @@
 (define Aggression%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.layer.Aggression")
     (field [f_ram JR.null])
     (field [f_projectile JR.null])
     (field [f_drops JR.null])
     (define/public (jm_getRam_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_ram this)))))
+        (jreturn (JR.get-field f_ram this)))))
     (define/public (jm_setRam_1 _ram)
     (let ()
       (let/ec jreturn
-        (set-field! f_ram this _ram))))
+        (JR.set-field! f_ram this _ram))))
     (define/public (jm_getProjectile_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_projectile this)))))
+        (jreturn (JR.get-field f_projectile this)))))
     (define/public (jm_setProjectile_1 _projectile)
     (let ()
       (let/ec jreturn
-        (set-field! f_projectile this _projectile))))
+        (JR.set-field! f_projectile this _projectile))))
     (define/public (jm_getDrops_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_drops this)))))
+        (jreturn (JR.get-field f_drops this)))))
     (define/public (jm_setDrops_1 _drops)
     (let ()
       (let/ec jreturn
-        (set-field! f_drops this _drops))))))
+        (JR.set-field! f_drops this _drops))))))
 (define (Aggression.jclassValue) Aggression%)
+(JR.registerType "Aggression" Aggression%)
 
 (define (Aggression.jinit_3 this _ram _projectile _drops)
-    (set-field! f_ram this (send (SmallIntegerSingletonFactory.jm_getInstance_0) jm_getAt_1 0))
-    (set-field! f_projectile this (send (SmallIntegerSingletonFactory.jm_getInstance_0) jm_getAt_1 0))
-    (set-field! f_drops this (send (SmallIntegerSingletonFactory.jm_getInstance_0) jm_getAt_1 0))
+    (set-field! f_ram this (JR.send (SmallIntegerSingletonFactory.jm_getInstance_0) jm_getAt_1 0))
+    (set-field! f_projectile this (JR.send (SmallIntegerSingletonFactory.jm_getInstance_0) jm_getAt_1 0))
+    (set-field! f_drops this (JR.send (SmallIntegerSingletonFactory.jm_getInstance_0) jm_getAt_1 0))
     (let ()
       (let/ec jreturn
-        (send this jm_setRam_1 _ram)
-        (send this jm_setProjectile_1 _projectile)
-        (send this jm_setDrops_1 _drops))))
+        (JR.send this jm_setRam_1 _ram)
+        (JR.send this jm_setProjectile_1 _projectile)
+        (JR.send this jm_setDrops_1 _drops))))
 (define (Aggression.jnew_3 _ram _projectile _drops)
   (define this (new Aggression% [jclass "Aggression"]))
   (Aggression.jinit_3 this _ram _projectile _drops)

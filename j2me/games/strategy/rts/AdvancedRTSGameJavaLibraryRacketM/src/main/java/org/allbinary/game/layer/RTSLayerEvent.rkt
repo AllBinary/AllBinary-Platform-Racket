@@ -24,24 +24,26 @@
 (define RTSLayerEvent%
   (class AllBinaryEventObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.layer.RTSLayerEvent")
     (field [f_rtsLayer JR.null])
     (define/override (jm_toString_0)
     (let ([_stringBuffer JR.null])
       (let/ec jreturn
         (set! _stringBuffer (StringMaker.jnew_0))
-        (send _stringBuffer jm_append_1 "RTSLayerEvent: \n")
-        (send _stringBuffer jm_append_1 "RTSLayer: ")
-        (send _stringBuffer jm_append_1 (send (send this jm_getRtsLayer_0) jm_toString_0))
-        (jreturn (send _stringBuffer jm_toString_0)))))
+        (JR.send _stringBuffer jm_append_1 "RTSLayerEvent: \n")
+        (JR.send _stringBuffer jm_append_1 "RTSLayer: ")
+        (JR.send _stringBuffer jm_append_1 (JR.send (JR.send this jm_getRtsLayer_0) jm_toString_0))
+        (jreturn (JR.send _stringBuffer jm_toString_0)))))
     (define/public (jm_getRtsLayer_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_rtsLayer this)))))
+        (jreturn (JR.get-field f_rtsLayer this)))))
     (define/public (jm_setRtsLayer_1 _rtsLayer)
     (let ()
       (let/ec jreturn
-        (set-field! f_rtsLayer this _rtsLayer))))))
+        (JR.set-field! f_rtsLayer this _rtsLayer))))))
 (define (RTSLayerEvent.jclassValue) RTSLayerEvent%)
+(JR.registerType "RTSLayerEvent" RTSLayerEvent%)
 
 (JR.registerClass! RTSLayerEvent% AllBinaryEventObject% #f)
 

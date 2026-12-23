@@ -34,8 +34,10 @@
 ;NotDeviceSpecificMIDP2JavaLibrary
 (define AllBinaryMediaManager%
   (class JObject%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.audio.AllBinaryMediaManager")))
 (define (AllBinaryMediaManager.jclassValue) AllBinaryMediaManager%)
+(JR.registerType "AllBinaryMediaManager" AllBinaryMediaManager%)
 
 (define AllBinaryMediaManager.jcell_THIS 'jnone)
 (define (AllBinaryMediaManager.jstatic_THIS)
@@ -70,35 +72,35 @@
       (let/ec jreturn
         (set! _logUtil (LogUtil.jm_getInstance_0))
         (set! _commonString (CommonStrings.jm_getInstance_0))
-        (send _logUtil jm_putF_3 (get-field f_START _commonString) (AllBinaryMediaManager.jstatic_THIS) (get-field f_INIT _commonString))
-        (send (ProgressCanvasFactory.jm_getInstance_0) jm_addNormalPortion_2 50 "Media Manager")
-        (send (Sounds.jnew_1 _soundsFactoryInterface) jm_init_0))))
+        (JR.send _logUtil jm_putF_3 (JR.get-field f_START _commonString) (AllBinaryMediaManager.jstatic_THIS) (JR.get-field f_INIT _commonString))
+        (JR.send (ProgressCanvasFactory.jm_getInstance_0) jm_addNormalPortion_2 50 "Media Manager")
+        (JR.send (Sounds.jnew_1 _soundsFactoryInterface) jm_init_0))))
 
 (define (AllBinaryMediaManager.jm_shutdown_1 _soundsFactoryInterface)
     (let ()
       (let/ec jreturn
-        (send (Sounds.jnew_1 _soundsFactoryInterface) jm_stopAll_0)
-        (send (Sounds.jnew_1 _soundsFactoryInterface) jm_closeAll_0)
-        (send (TsUtil.jm_getInstance_0) jm_gc_0))))
+        (JR.send (Sounds.jnew_1 _soundsFactoryInterface) jm_stopAll_0)
+        (JR.send (Sounds.jnew_1 _soundsFactoryInterface) jm_closeAll_0)
+        (JR.send (TsUtil.jm_getInstance_0) jm_gc_0))))
 
 (define (AllBinaryMediaManager.jm_createPlayer_1 _resource)
     (let ([_inputStream JR.null])
       (let/ec jreturn
-        (if (send (Features.jm_getInstance_0) jm_isFeature_1 (get-field f_SOUND (GameFeatureFactory.jm_getInstance_0)))
+        (if (JR.send (Features.jm_getInstance_0) jm_isFeature_1 (JR.get-field f_SOUND (GameFeatureFactory.jm_getInstance_0)))
             (begin
-            (if (= (send (TsUtil.jm_getInstance_0) jm_compareTo_2 _resource (Manager.jstatic_TONE_DEVICE_LOCATOR)) 0)
+            (if (= (JR.send (TsUtil.jm_getInstance_0) jm_compareTo_2 _resource (Manager.jstatic_TONE_DEVICE_LOCATOR)) 0)
                 (begin
                 (jreturn (Manager.jm_createPlayer_1 _resource)))
                 (begin
-                (set! _inputStream (send (ResourceUtil.jm_getInstance_0) jm_getResourceAsStream_1 _resource))
-                (jreturn (send (MIDPUtil.jm_getInstance_0) jm_createPlayerFromInputStream_2 _inputStream (JR.className (get-field f_MIME_AUDIO_WAV (AudioContentTypeDataFactory.jm_getInstance_0))))))))
+                (set! _inputStream (JR.classCall (ResourceUtil.jm_getInstance_0) 'jm_getResourceAsStream_1 _resource))
+                (jreturn (JR.send (MIDPUtil.jm_getInstance_0) jm_createPlayerFromInputStream_2 _inputStream (JR.send (JR.get-field f_MIME_AUDIO_WAV (AudioContentTypeDataFactory.jm_getInstance_0)) jm_getName_0))))))
             (begin
             (jreturn (NoPlayer.jstatic_NO_PLAYER)))))))
 
 (define (AllBinaryMediaManager.jm_playTone_3 _frequency _time _volume)
     (let ()
       (let/ec jreturn
-        (when (send (Features.jm_getInstance_0) jm_isFeature_1 (get-field f_SOUND (GameFeatureFactory.jm_getInstance_0)))
+        (when (JR.send (Features.jm_getInstance_0) jm_isFeature_1 (JR.get-field f_SOUND (GameFeatureFactory.jm_getInstance_0)))
             (begin
             (Manager.jm_playTone_3 _frequency _time _volume))))))
 

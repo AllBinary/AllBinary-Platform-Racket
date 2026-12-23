@@ -38,7 +38,7 @@
         (set! _initEmulatorFactory (InitEmulatorFactory.jm_getInstance_0))
         (when (not (JR.send _initEmulatorFactory jm_isInitEmulator_0))
             (begin
-            (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
                 (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this (JR.get-field f_ON_SURFACE_CREATED (JR.get-field f_renderStrings this)) _e)))])
                 (set! _WAIT_FOR_EMULATOR "Waiting on Emulator Initialization")
                 (let/ec jbreak (let jloop () (when (not (JR.send _initEmulatorFactory jm_isInitEmulator_0))

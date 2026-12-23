@@ -1,113 +1,106 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.business.context.modules.storefront.statistics.users
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.business.context.modules.storefront.statistics.users
 
--- local HashMap = require("java.util.HashMap")
--- local Set = require("java.util.Set")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
-local StoreFrontInterface = require("org.allbinary.business.context.modules.storefront.StoreFrontInterface")
-local UserInterface = require("org.allbinary.business.user.UserInterface")
-local UserRole = require("org.allbinary.business.user.role.UserRole")
-local UserEntityFactory = require("org.allbinary.data.tables.user.UserEntityFactory")
-local UserEntityInterface = require("org.allbinary.data.tables.user.UserEntityInterface")
-local StdUtil = require("org.allbinary.logic.StdUtil")
-local StoreFrontUsersStatisticsInterface = require("org.allbinary.business.context.modules.storefront.statistics.users.StoreFrontUsersStatisticsInterface")
+(require racket/class racket/lazy-require
+  "../../../../../../../../allbinary_java.rkt"
+  "../../../../../../../../java/util/HashMap.rkt"
+  "../../../../../../../../java/util/Set.rkt"
+  "../../../../../../../../java/lang/Long.rkt"
+  "./StoreFrontUsersStatisticsInterface.rkt")
+(lazy-require ["../../../../../../../../org/allbinary/data/tables/user/UserEntityFactory.rkt" (UserEntityFactory.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../org/allbinary/logic/StdUtil.rkt" (StdUtil.jm_getInstance_0)])
+(lazy-require ["./StoreFrontUsersStatisticsData.rkt" (StoreFrontUsersStatisticsData.jm_getInstance_0)])
+(provide (all-defined-out))
+(provide (all-from-out "./StoreFrontUsersStatisticsInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define StoreFrontUsersStatistics%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.business.context.modules.storefront.statistics.users.StoreFrontUsersStatistics")
+    (field [f_totalNumberOfUsers JR.null])
+    (field [f_totalUsersByRoleHashMap JR.null])
+    (define/public (jm_getNewTotal_1 _userRole)
+    (let ([_numberOfUsersForRoleLong JR.null])
+      (let/ec jreturn
+        (set! _numberOfUsersForRoleLong (JR.send (JR.get-field f_totalUsersByRoleHashMap this) jm_get_1 _userRole))
+        (when (JR.null? _numberOfUsersForRoleLong)
+            (begin
+            (set! _numberOfUsersForRoleLong 0)))
+        (jreturn (JR.i32 (+ (JR.i64 (JR.toIntegral _numberOfUsersForRoleLong)) 1))))))
+    (define/public (jm_getNumberOfUsers_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_totalNumberOfUsers this)))))
+    (define/public (jm_getNumberOfUsersByRole_1 _role)
+    (let ([_totalForRole JR.null])
+      (let/ec jreturn
+        (set! _totalForRole (JR.send (JR.get-field f_totalUsersByRoleHashMap this) jm_get_1 _role))
+        (jreturn _totalForRole))))
+    (define/public (jm_toHashMap_0)
+    (let ([_hashMap JR.null][_setOfUserRoles JR.null][_nextUserRole JR.null][_userRoleArray JR.null][_size JR.null][_totalForRole JR.null][_index JR.null])
+      (let/ec jreturn
+        (set! _hashMap (JR.send (StdUtil.jm_getInstance_0) jm_createHashMap_0))
+        (JR.send _hashMap jm_put_2 (JR.get-field f_NUMBEROFUSERS (StoreFrontUsersStatisticsData.jm_getInstance_0)) (JR.str (JR.send this jm_getNumberOfUsers_0)))
+        (set! _setOfUserRoles (JR.send (JR.get-field f_totalUsersByRoleHashMap this) jm_keySet_0))
+        (set! _nextUserRole JR.null)
+        (set! _userRoleArray (JR.send _setOfUserRoles jm_toArray_0))
+        (set! _size (JR.length _userRoleArray))
+        (begin
+            (set! _index 0)
+            (let/ec jbreak (let jloop () (when (< _index _size)
+                (let/ec jcontinue
+            (set! _nextUserRole (vector-ref _userRoleArray _index))
+            (set! _totalForRole (JR.send (JR.get-field f_totalUsersByRoleHashMap this) jm_get_1 _nextUserRole))
+            (JR.send _hashMap jm_put_2 (JR.send _nextUserRole jm_toString_0) (JR.str _totalForRole)))
+                (set! _index (JR.i32 (+ _index 1))) (jloop)))))
+        (jreturn _hashMap))))
+    (define/public (jm_toVector_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn JR.null))))
+    (define/public (jm_getKey_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn JR.null))))))
+(define (StoreFrontUsersStatistics.jclassValue) StoreFrontUsersStatistics%)
+(JR.registerType "StoreFrontUsersStatistics" StoreFrontUsersStatistics%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local StoreFrontUsersStatistics = {}
-StoreFrontUsersStatistics.__index = StoreFrontUsersStatistics
-StoreFrontUsersStatistics.className = "StoreFrontUsersStatistics"
-
-function StoreFrontUsersStatistics:_init_fields()
-    self.totalNumberOfUsers = nil
-    self.totalUsersByRoleHashMap = nil
-end
-
-
-function StoreFrontUsersStatistics.new(storeFrontInterface)
-    local self = setmetatable({}, StoreFrontUsersStatistics)
-    self:_init_fields()
-        self.totalUsersByRoleHashMap = StdUtil.getInstance():createHashMap()
-        local userEntityInterface = UserEntityFactory.getInstance()
-        local userVector = userEntityInterface:getCustomers()
-        self.totalNumberOfUsers = userVector:size()
-        local size = userVector:size()
-        for index = 0, size - 1 do
-            local userInterface = userVector:get(index)
-            local nextUserRole = userInterface:getRole()
-            local currentNumberOfUsersForRole = self:getNewTotal(nextUserRole)
-            self.totalUsersByRoleHashMap:put(nextUserRole, currentNumberOfUsersForRole)
-        end
-    return self
-end
-
-
-function StoreFrontUsersStatistics:getNewTotal(userRole)
-        local numberOfUsersForRoleLong = self.totalUsersByRoleHashMap:get(userRole)
-        if numberOfUsersForRoleLong == nil then
-            numberOfUsersForRoleLong = 0
-        end
-        return math.tointeger(numberOfUsersForRoleLong // 1) + 1
-end
-
-
-function StoreFrontUsersStatistics:getNumberOfUsers()
-        return self.totalNumberOfUsers
-end
-
-
-function StoreFrontUsersStatistics:getNumberOfUsersByRole(role)
-        local totalForRole = self.totalUsersByRoleHashMap:get(role)
-        return totalForRole
-end
-
-
-function StoreFrontUsersStatistics:toHashMap()
-        local hashMap = StdUtil.getInstance():createHashMap()
-        hashMap:put(StoreFrontUsersStatisticsData.getInstance().NUMBEROFUSERS, tostring(self:getNumberOfUsers()))
-        local setOfUserRoles = self.totalUsersByRoleHashMap:keySet()
-        local nextUserRole = nil
-        local userRoleArray = setOfUserRoles:toArray()
-        local size = (userRoleArray.n or #userRoleArray)
-        for index = 0, size - 1 do
-            nextUserRole = userRoleArray[index + 1]
-            local totalForRole = self.totalUsersByRoleHashMap:get(nextUserRole)
-            hashMap:put(tostring(nextUserRole), tostring(totalForRole))
-        end
-        return hashMap
-end
-
-
-function StoreFrontUsersStatistics:toVector()
-        return nil
-end
+(define (StoreFrontUsersStatistics.jinit_1 this _storeFrontInterface)
+    
+    
+    (let ([_userEntityInterface JR.null][_userVector JR.null][_size JR.null][_userInterface JR.null][_nextUserRole JR.null][_currentNumberOfUsersForRole JR.null][_index JR.null])
+      (let/ec jreturn
+        (JR.set-field! f_totalUsersByRoleHashMap this (JR.send (StdUtil.jm_getInstance_0) jm_createHashMap_0))
+        (set! _userEntityInterface (UserEntityFactory.jm_getInstance_0))
+        (set! _userVector (JR.send _userEntityInterface jm_getCustomers_0))
+        (JR.set-field! f_totalNumberOfUsers this (JR.send _userVector jm_size_0))
+        (set! _size (JR.send _userVector jm_size_0))
+        (begin
+            (set! _index 0)
+            (let/ec jbreak (let jloop () (when (< _index _size)
+                (let/ec jcontinue
+            (set! _userInterface (JR.send _userVector jm_get_1 _index))
+            (set! _nextUserRole (JR.send _userInterface jm_getRole_0))
+            (set! _currentNumberOfUsersForRole (JR.send this jm_getNewTotal_1 _nextUserRole))
+            (JR.send (JR.get-field f_totalUsersByRoleHashMap this) jm_put_2 _nextUserRole _currentNumberOfUsersForRole))
+                (set! _index (JR.i32 (+ _index 1))) (jloop))))))))
+(define (StoreFrontUsersStatistics.jnew_1 _storeFrontInterface)
+  (define this (new StoreFrontUsersStatistics% [jclass "StoreFrontUsersStatistics"]))
+  (StoreFrontUsersStatistics.jinit_1 this _storeFrontInterface)
+  this)
 
 
-function StoreFrontUsersStatistics:getKey()
-        return nil
-end
-
-return StoreFrontUsersStatistics
 

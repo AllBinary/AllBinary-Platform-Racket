@@ -1,568 +1,561 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.business.user.commerce.inventory.item
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.business.user.commerce.inventory.item
+
+(require racket/class racket/lazy-require
+  "../../../../../../../allbinary_java.rkt"
+  "../../../../../../../java/util/Calendar.rkt"
+  "../../../../../../../java/util/HashMap.rkt"
+  "../../../../../../../java/lang/Integer.rkt"
+  "../../../../../../../java/lang/Long.rkt"
+  "./ItemInterface.rkt")
+(lazy-require ["../../../../../../../org/allbinary/util/BasicArrayListD.rkt" (BasicArrayListD.jnew_0)])
+(lazy-require ["../../../../../../../org/allbinary/business/entry/EntryData.rkt" (EntryData.jm_getInstance_0)])
+(lazy-require ["../../../../../../../org/allbinary/business/user/commerce/money/Money.rkt" (Money.jnew_0 Money.jnew_1)])
+(lazy-require ["../../../../../../../org/allbinary/data/generator/ProductIdGenerator.rkt" (ProductIdGenerator.jnew_0)])
+(lazy-require ["../../../../../../../org/allbinary/logic/StdUtil.rkt" (StdUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../../org/allbinary/logic/string/StringUtil.rkt" (StringUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../../org/allbinary/logic/string/StringValidationUtil.rkt" (StringValidationUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../../org/allbinary/string/CommonPhoneStrings.rkt" (CommonPhoneStrings.jm_getInstance_0)])
+(lazy-require ["../../../../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
+(lazy-require ["../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.rkt" (LogConfigTypeFactory.jm_getInstance_0)])
+(lazy-require ["../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.rkt" (LogConfigTypes.jstatic_LOGGING)])
+(lazy-require ["./BasicItemData.rkt" (BasicItemData.jm_getInstance_0)])
+(provide (all-defined-out))
+(provide (all-from-out "./ItemInterface.rkt"))
+
+(define BasicItem%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.business.user.commerce.inventory.item.BasicItem")
+    (field [f_logUtil JR.null])
+    (field [f_commonStrings JR.null])
+    (field [f_basicItemData JR.null])
+    (field [f_itemId JR.null])
+    (field [f_number JR.null])
+    (field [f_inBaskets JR.null])
+    (field [f_weight JR.null])
+    (field [f_enabled JR.null])
+    (field [f_newOrUsed JR.null])
+    (field [f_summary JR.null])
+    (field [f_distributor JR.null])
+    (field [f_idUsedByDistributor JR.null])
+    (field [f_producedBy JR.null])
+    (field [f_productionDate JR.null])
+    (field [f_startProductionDate JR.null])
+    (field [f_description JR.null])
+    (field [f_keywords JR.null])
+    (field [f_category JR.null])
+    (field [f_type JR.null])
+    (field [f_smallImage JR.null])
+    (field [f_mediumImage JR.null])
+    (field [f_largeImage JR.null])
+    (field [f_price JR.null])
+    (field [f_comment JR.null])
+    (field [f_customs JR.null])
+    (field [f_downloads JR.null])
+    (field [f_groups JR.null])
+    (field [f_options JR.null])
+    (field [f_permissions JR.null])
+    (field [f_specials JR.null])
+    (field [f_downloadable #f])
+    (field [f_timeEntered JR.null])
+    (field [f_lastModified JR.null])
+    (define/public (jm_setId_1 _itemId)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_itemId this _itemId))))
+    (define/public (jm_setNumber_1 _number)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_number this _number))))
+    (define/public (jm_setInBaskets_1 _value)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_inBaskets this _value))))
+    (define/public (jm_setWeight_1 _value)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_weight this _value))))
+    (define/public (jm_setNewOrUsed_1 _value)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_newOrUsed this _value))))
+    (define/public (jm_setSummary_1 _value)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_summary this _value))))
+    (define/public (jm_setDistributor_1 _value)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_distributor this _value))))
+    (define/public (jm_setIdUsedByDistributor_1 _value)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_idUsedByDistributor this _value))))
+    (define/public (jm_setProducedBy_1 _value)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_producedBy this _value))))
+    (define/public (jm_setProductionDate_1 _value)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_productionDate this _value))))
+    (define/public (jm_setStartProductionDate_1 _value)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_startProductionDate this _value))))
+    (define/public (jm_setDescription_1 _value)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_description this _value))))
+    (define/public (jm_setKeywords_1 _value)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_keywords this _value))))
+    (define/public (jm_setCategory_1 _value)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_category this _value))))
+    (define/public (jm_setType_1 _value)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_type this _value))))
+    (define/public (jm_setSmallImage_1 _value)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_smallImage this _value))))
+    (define/public (jm_setMediumImage_1 _value)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_mediumImage this _value))))
+    (define/public (jm_setLargeImage_1 _value)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_largeImage this _value))))
+    (define/public (jm_setTimeEntered_1 _value)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_timeEntered this _value))))
+    (define/public (jm_setLastModified_1 _value)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_lastModified this _value))))
+    (define/public (jm_setPrice_1 _value)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_price this _value))))
+    (define/public (jm_setComment_1 _value)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_comment this _value))))
+    (define/public (jm_setCustoms_1 _value)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_customs this _value))))
+    (define/public (jm_setDownloads_1 _value)
+    (let ([_downloadInteger JR.null])
+      (let/ec jreturn
+        (JR.set-field! f_downloads this _value)
+        (when (not (JR.send (StringValidationUtil.jm_getInstance_0) jm_isEmpty_1 (JR.get-field f_downloads this)))
+            (begin
+            (set! _downloadInteger (Integer.jm_valueOf_1 (JR.get-field f_downloads this)))
+            (when (not (eq? (JR.i32 (JR.toIntegral _downloadInteger)) 0))
+                (begin
+                (JR.send this jm_setDownloadable_1 #t))))))))
+    (define/public (jm_setGroups_1 _value)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_groups this _value))))
+    (define/public (jm_setOptions_1 _value)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_options this _value))))
+    (define/public (jm_setPermissions_1 _value)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_permissions this _value))))
+    (define/public (jm_setSpecials_1 _value)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_specials this _value))))
+    (define/public (jm_setEnabled_1 _value)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_enabled this _value))))
+    (define/public (jm_getId_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_itemId this)))))
+    (define/public (jm_getNumber_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_number this)))))
+    (define/public (jm_getInBaskets_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_inBaskets this)))))
+    (define/public (jm_getWeight_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_weight this)))))
+    (define/public (jm_getNewOrUsed_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_newOrUsed this)))))
+    (define/public (jm_getSummary_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_summary this)))))
+    (define/public (jm_getDistributor_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_distributor this)))))
+    (define/public (jm_getIdUsedByDistributor_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_idUsedByDistributor this)))))
+    (define/public (jm_getProducedBy_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_producedBy this)))))
+    (define/public (jm_getProductionDate_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_productionDate this)))))
+    (define/public (jm_getStartProductionDate_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_startProductionDate this)))))
+    (define/public (jm_getDescription_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_description this)))))
+    (define/public (jm_getKeywords_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_keywords this)))))
+    (define/public (jm_getCategory_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_category this)))))
+    (define/public (jm_getType_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_type this)))))
+    (define/public (jm_getSmallImage_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_smallImage this)))))
+    (define/public (jm_getMediumImage_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_mediumImage this)))))
+    (define/public (jm_getLargeImage_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_largeImage this)))))
+    (define/public (jm_getTimeEntered_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_timeEntered this)))))
+    (define/public (jm_getLastModified_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_lastModified this)))))
+    (define/public (jm_getPrice_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_price this)))))
+    (define/public (jm_getComment_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_comment this)))))
+    (define/public (jm_getCustoms_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_customs this)))))
+    (define/public (jm_getDownloads_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_downloads this)))))
+    (define/public (jm_getGroups_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_groups this)))))
+    (define/public (jm_getOptions_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_options this)))))
+    (define/public (jm_getPermissions_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_permissions this)))))
+    (define/public (jm_getSpecials_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_specials this)))))
+    (define/public (jm_setDownloadable_1 _downloadable)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_downloadable this _downloadable))))
+    (define/public (jm_isDownloadable_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_downloadable this)))))
+    (define/public (jm_getEnabled_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_enabled this)))))
+    (define/public (jm_getTotal_0)
+    (let ([_itemTotal JR.null])
+      (let/ec jreturn
+        (set! _itemTotal (Money.jnew_1 (JR.get-field f_price this)))
+        (JR.send _itemTotal jm_multiply_1 (JR.i32 (JR.toIntegral (JR.get-field f_number this))))
+        (jreturn _itemTotal))))
+    (define/public (jm_toHashMap_0)
+    (let ([_hashMap JR.null][_calendar JR.null][_time JR.null])
+      (let/ec jreturn
+        (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_PRODUCTSEARCHLOGGING (LogConfigTypeFactory.jm_getInstance_0)))
+            (begin
+            (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.get-field f_START (JR.get-field f_commonStrings this)) this "toHashMap")))
+        (set! _hashMap (JR.send (StdUtil.jm_getInstance_0) jm_createHashMap_0))
+        (JR.send _hashMap jm_put_2 (JR.get-field f_ID (JR.get-field f_basicItemData this)) (JR.get-field f_itemId this))
+        (JR.send _hashMap jm_put_2 (JR.get-field f_NUMBER (JR.get-field f_basicItemData this)) (JR.get-field f_number this))
+        (JR.send _hashMap jm_put_2 (JR.get-field f_INBASKETS (JR.get-field f_basicItemData this)) (JR.get-field f_inBaskets this))
+        (JR.send _hashMap jm_put_2 (JR.get-field f_WEIGHT (JR.get-field f_basicItemData this)) (JR.get-field f_weight this))
+        (JR.send _hashMap jm_put_2 (JR.get-field f_ENABLE (EntryData.jm_getInstance_0)) (JR.get-field f_enabled this))
+        (JR.send _hashMap jm_put_2 (JR.get-field f_NEWORUSED (JR.get-field f_basicItemData this)) (JR.get-field f_newOrUsed this))
+        (JR.send _hashMap jm_put_2 (JR.get-field f_SUMMARY (JR.get-field f_basicItemData this)) (JR.get-field f_summary this))
+        (JR.send _hashMap jm_put_2 (JR.get-field f_DISTRIBUTOR (JR.get-field f_basicItemData this)) (JR.get-field f_distributor this))
+        (JR.send _hashMap jm_put_2 (JR.get-field f_IDUSEDBYDISTRIBUTOR (JR.get-field f_basicItemData this)) (JR.get-field f_idUsedByDistributor this))
+        (JR.send _hashMap jm_put_2 (JR.get-field f_PRODUCEDBY (JR.get-field f_basicItemData this)) (JR.get-field f_producedBy this))
+        (JR.send _hashMap jm_put_2 (JR.get-field f_PRODUCTIONDATE (JR.get-field f_basicItemData this)) (JR.get-field f_productionDate this))
+        (JR.send _hashMap jm_put_2 (JR.get-field f_STARTPRODUCTIONDATE (JR.get-field f_basicItemData this)) (JR.get-field f_startProductionDate this))
+        (JR.send _hashMap jm_put_2 (JR.get-field f_DESCRIPTION (JR.get-field f_basicItemData this)) (JR.get-field f_description this))
+        (JR.send _hashMap jm_put_2 (JR.get-field f_KEYWORDS (JR.get-field f_basicItemData this)) (JR.get-field f_keywords this))
+        (JR.send _hashMap jm_put_2 (JR.get-field f_CATEGORY (JR.get-field f_basicItemData this)) (JR.get-field f_category this))
+        (JR.send _hashMap jm_put_2 (JR.get-field f_TYPE (JR.get-field f_basicItemData this)) (JR.get-field f_type this))
+        (JR.send _hashMap jm_put_2 (JR.get-field f_SMALLIMAGE (JR.get-field f_basicItemData this)) (JR.get-field f_smallImage this))
+        (JR.send _hashMap jm_put_2 (JR.get-field f_MEDIUMIMAGE (JR.get-field f_basicItemData this)) (JR.get-field f_mediumImage this))
+        (JR.send _hashMap jm_put_2 (JR.get-field f_LARGEIMAGE (JR.get-field f_basicItemData this)) (JR.get-field f_largeImage this))
+        (set! _calendar (Calendar.jm_getInstance_0))
+        (set! _time (JR.str (JR.send _calendar jm_getTimeInMillis_0)))
+        (JR.send _hashMap jm_put_2 (JR.get-field f_LASTMODIFIED (EntryData.jm_getInstance_0)) _time)
+        (JR.send _hashMap jm_put_2 (JR.get-field f_PRICE (JR.get-field f_basicItemData this)) (JR.send (JR.get-field f_price this) jm_toString_0))
+        (JR.send _hashMap jm_put_2 (JR.get-field f_COMMENT (JR.get-field f_basicItemData this)) (JR.get-field f_comment this))
+        (JR.send _hashMap jm_put_2 (JR.get-field f_CUSTOMS (JR.get-field f_basicItemData this)) (JR.get-field f_customs this))
+        (JR.send _hashMap jm_put_2 (JR.get-field f_DOWNLOADS (JR.get-field f_basicItemData this)) (JR.send this jm_getDownloads_0))
+        (JR.send _hashMap jm_put_2 (JR.get-field f_GROUPS (JR.get-field f_basicItemData this)) (JR.get-field f_groups this))
+        (JR.send _hashMap jm_put_2 (JR.get-field f_OPTIONS (JR.get-field f_basicItemData this)) (JR.get-field f_options this))
+        (JR.send _hashMap jm_put_2 (JR.get-field f_PERMISSIONS (JR.get-field f_basicItemData this)) (JR.get-field f_permissions this))
+        (JR.send _hashMap jm_put_2 (JR.get-field f_SPECIALS (JR.get-field f_basicItemData this)) (JR.get-field f_specials this))
+        (jreturn _hashMap))))
+    (define/public (jm_toVector_0)
+    (let ([_values JR.null][_calendar JR.null][_time JR.null])
+      (let/ec jreturn
+        (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_PRODUCTSEARCHLOGGING (LogConfigTypeFactory.jm_getInstance_0)))
+            (begin
+            (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.get-field f_START (JR.get-field f_commonStrings this)) this "toVector")))
+        (set! _values (BasicArrayListD.jnew_0))
+        (JR.send _values jm_add_1 (JR.get-field f_itemId this))
+        (JR.send _values jm_add_1 (JR.get-field f_number this))
+        (JR.send _values jm_add_1 (JR.get-field f_inBaskets this))
+        (JR.send _values jm_add_1 (JR.get-field f_weight this))
+        (JR.send _values jm_add_1 (JR.get-field f_enabled this))
+        (JR.send _values jm_add_1 (JR.get-field f_newOrUsed this))
+        (JR.send _values jm_add_1 (JR.get-field f_summary this))
+        (JR.send _values jm_add_1 (JR.get-field f_distributor this))
+        (JR.send _values jm_add_1 (JR.get-field f_idUsedByDistributor this))
+        (JR.send _values jm_add_1 (JR.get-field f_producedBy this))
+        (JR.send _values jm_add_1 (JR.get-field f_productionDate this))
+        (JR.send _values jm_add_1 (JR.get-field f_startProductionDate this))
+        (JR.send _values jm_add_1 (JR.get-field f_description this))
+        (JR.send _values jm_add_1 (JR.get-field f_keywords this))
+        (JR.send _values jm_add_1 (JR.get-field f_category this))
+        (JR.send _values jm_add_1 (JR.get-field f_type this))
+        (JR.send _values jm_add_1 (JR.send this jm_getSmallImage_0))
+        (JR.send _values jm_add_1 (JR.send this jm_getMediumImage_0))
+        (JR.send _values jm_add_1 (JR.send this jm_getLargeImage_0))
+        (set! _calendar (Calendar.jm_getInstance_0))
+        (set! _time (JR.str (JR.send _calendar jm_getTimeInMillis_0)))
+        (JR.send _values jm_add_1 _time)
+        (JR.send _values jm_add_1 _time)
+        (JR.send _values jm_add_1 (JR.send (JR.get-field f_price this) jm_toString_0))
+        (JR.send _values jm_add_1 (JR.get-field f_comment this))
+        (JR.send _values jm_add_1 (JR.get-field f_customs this))
+        (JR.send _values jm_add_1 (JR.send this jm_getDownloads_0))
+        (JR.send _values jm_add_1 (JR.get-field f_groups this))
+        (JR.send _values jm_add_1 (JR.get-field f_options this))
+        (JR.send _values jm_add_1 (JR.get-field f_permissions this))
+        (JR.send _values jm_add_1 (JR.get-field f_specials this))
+        (jreturn _values))))
+    (define/public (jm_getKey_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.send this jm_getId_0)))))))
+(define (BasicItem.jclassValue) BasicItem%)
+(JR.registerType "BasicItem" BasicItem%)
+
+(define (BasicItem.jinit_1 this _itemHashMap)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    (set-field! f_basicItemData this (BasicItemData.jm_getInstance_0))
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    (let ()
+      (let/ec jreturn
+        (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_PRODUCTSEARCHLOGGING (LogConfigTypeFactory.jm_getInstance_0)))
+            (begin
+            (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.get-field f_START (JR.get-field f_commonStrings this)) this "Constructor(HashMap)")))
+        (JR.set-field! f_itemId this (JR.send _itemHashMap jm_get_1 (JR.get-field f_ID (JR.get-field f_basicItemData this))))
+        (JR.set-field! f_number this (JR.send _itemHashMap jm_get_1 (JR.get-field f_NUMBER (JR.get-field f_basicItemData this))))
+        (JR.set-field! f_inBaskets this (JR.send _itemHashMap jm_get_1 (JR.get-field f_INBASKETS (JR.get-field f_basicItemData this))))
+        (JR.set-field! f_weight this (JR.send _itemHashMap jm_get_1 (JR.get-field f_WEIGHT (JR.get-field f_basicItemData this))))
+        (JR.set-field! f_enabled this (JR.send _itemHashMap jm_get_1 (JR.get-field f_ENABLE (EntryData.jm_getInstance_0))))
+        (JR.set-field! f_newOrUsed this (JR.send _itemHashMap jm_get_1 (JR.get-field f_NEWORUSED (JR.get-field f_basicItemData this))))
+        (JR.set-field! f_summary this (JR.send _itemHashMap jm_get_1 (JR.get-field f_SUMMARY (JR.get-field f_basicItemData this))))
+        (JR.set-field! f_distributor this (JR.send _itemHashMap jm_get_1 (JR.get-field f_DISTRIBUTOR (JR.get-field f_basicItemData this))))
+        (JR.set-field! f_idUsedByDistributor this (JR.send _itemHashMap jm_get_1 (JR.get-field f_IDUSEDBYDISTRIBUTOR (JR.get-field f_basicItemData this))))
+        (JR.set-field! f_producedBy this (JR.send _itemHashMap jm_get_1 (JR.get-field f_PRODUCEDBY (JR.get-field f_basicItemData this))))
+        (JR.set-field! f_productionDate this (JR.send _itemHashMap jm_get_1 (JR.get-field f_PRODUCTIONDATE (JR.get-field f_basicItemData this))))
+        (JR.set-field! f_startProductionDate this (JR.send _itemHashMap jm_get_1 (JR.get-field f_STARTPRODUCTIONDATE (JR.get-field f_basicItemData this))))
+        (JR.set-field! f_description this (JR.send _itemHashMap jm_get_1 (JR.get-field f_DESCRIPTION (JR.get-field f_basicItemData this))))
+        (JR.set-field! f_keywords this (JR.send _itemHashMap jm_get_1 (JR.get-field f_KEYWORDS (JR.get-field f_basicItemData this))))
+        (JR.set-field! f_category this (JR.send _itemHashMap jm_get_1 (JR.get-field f_CATEGORY (JR.get-field f_basicItemData this))))
+        (JR.set-field! f_type this (JR.send _itemHashMap jm_get_1 (JR.get-field f_TYPE (JR.get-field f_basicItemData this))))
+        (JR.set-field! f_smallImage this (JR.send _itemHashMap jm_get_1 (JR.get-field f_SMALLIMAGE (JR.get-field f_basicItemData this))))
+        (JR.set-field! f_mediumImage this (JR.send _itemHashMap jm_get_1 (JR.get-field f_MEDIUMIMAGE (JR.get-field f_basicItemData this))))
+        (JR.set-field! f_largeImage this (JR.send _itemHashMap jm_get_1 (JR.get-field f_LARGEIMAGE (JR.get-field f_basicItemData this))))
+        (JR.set-field! f_timeEntered this (JR.send _itemHashMap jm_get_1 (JR.get-field f_TIMECREATED (EntryData.jm_getInstance_0))))
+        (JR.set-field! f_lastModified this (JR.send _itemHashMap jm_get_1 (JR.get-field f_LASTMODIFIED (EntryData.jm_getInstance_0))))
+        (JR.set-field! f_price this (Money.jnew_1 (JR.send _itemHashMap jm_get_1 (JR.get-field f_PRICE (JR.get-field f_basicItemData this)))))
+        (JR.set-field! f_comment this (JR.send _itemHashMap jm_get_1 (JR.get-field f_COMMENT (JR.get-field f_basicItemData this))))
+        (JR.set-field! f_customs this (JR.send _itemHashMap jm_get_1 (JR.get-field f_CUSTOMS (JR.get-field f_basicItemData this))))
+        (JR.send this jm_setDownloads_1 (JR.send _itemHashMap jm_get_1 (JR.get-field f_DOWNLOADS (JR.get-field f_basicItemData this))))
+        (JR.set-field! f_groups this (JR.send _itemHashMap jm_get_1 (JR.get-field f_GROUPS (JR.get-field f_basicItemData this))))
+        (JR.set-field! f_options this (JR.send _itemHashMap jm_get_1 (JR.get-field f_OPTIONS (JR.get-field f_basicItemData this))))
+        (JR.set-field! f_permissions this (JR.send _itemHashMap jm_get_1 (JR.get-field f_PERMISSIONS (JR.get-field f_basicItemData this))))
+        (JR.set-field! f_specials this (JR.send _itemHashMap jm_get_1 (JR.get-field f_SPECIALS (JR.get-field f_basicItemData this)))))))
+(define (BasicItem.jnew_1 _itemHashMap)
+  (define this (new BasicItem% [jclass "BasicItem"]))
+  (BasicItem.jinit_1 this _itemHashMap)
+  this)
+
+(define (BasicItem.jinit_0 this)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    (set-field! f_basicItemData this (BasicItemData.jm_getInstance_0))
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    (let ([_EMPTY JR.null])
+      (let/ec jreturn
+        (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_PRODUCTSEARCHLOGGING (LogConfigTypeFactory.jm_getInstance_0)))
+            (begin
+            (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.get-field f_START (JR.get-field f_commonStrings this)) this (JR.get-field f_CONSTRUCTOR (JR.get-field f_commonStrings this)))))
+        (set! _EMPTY (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
+        (JR.set-field! f_itemId this (JR.send (ProductIdGenerator.jnew_0) jm_getNext_0))
+        (JR.set-field! f_number this (JR.get-field f_ZERO (CommonPhoneStrings.jm_getInstance_0)))
+        (JR.set-field! f_inBaskets this _EMPTY)
+        (JR.set-field! f_weight this _EMPTY)
+        (JR.set-field! f_enabled this _EMPTY)
+        (JR.set-field! f_newOrUsed this _EMPTY)
+        (JR.set-field! f_summary this _EMPTY)
+        (JR.set-field! f_distributor this _EMPTY)
+        (JR.set-field! f_idUsedByDistributor this _EMPTY)
+        (JR.set-field! f_producedBy this _EMPTY)
+        (JR.set-field! f_productionDate this _EMPTY)
+        (JR.set-field! f_startProductionDate this _EMPTY)
+        (JR.set-field! f_description this _EMPTY)
+        (JR.set-field! f_keywords this _EMPTY)
+        (JR.set-field! f_category this _EMPTY)
+        (JR.set-field! f_type this _EMPTY)
+        (JR.set-field! f_smallImage this _EMPTY)
+        (JR.set-field! f_mediumImage this _EMPTY)
+        (JR.set-field! f_largeImage this _EMPTY)
+        (JR.set-field! f_timeEntered this _EMPTY)
+        (JR.set-field! f_lastModified this _EMPTY)
+        (JR.set-field! f_price this (Money.jnew_0))
+        (JR.set-field! f_comment this _EMPTY)
+        (JR.set-field! f_customs this _EMPTY)
+        (JR.send this jm_setDownloads_1 _EMPTY)
+        (JR.set-field! f_groups this _EMPTY)
+        (JR.set-field! f_options this _EMPTY)
+        (JR.set-field! f_permissions this _EMPTY)
+        (JR.set-field! f_specials this _EMPTY))))
+(define (BasicItem.jnew_0)
+  (define this (new BasicItem% [jclass "BasicItem"]))
+  (BasicItem.jinit_0 this)
+  this)
 
--- local Calendar = require("java.util.Calendar")
--- local HashMap = require("java.util.HashMap")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
-local EntryData = require("org.allbinary.business.entry.EntryData")
-local Money = require("org.allbinary.business.user.commerce.money.Money")
-local MoneyException = require("org.allbinary.business.user.commerce.money.MoneyException")
-local ProductIdGenerator = require("org.allbinary.data.generator.ProductIdGenerator")
-local StdUtil = require("org.allbinary.logic.StdUtil")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local StringUtil = require("org.allbinary.logic.string.StringUtil")
-local StringValidationUtil = require("org.allbinary.logic.string.StringValidationUtil")
-local CommonPhoneStrings = require("org.allbinary.string.CommonPhoneStrings")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
-local ItemInterface = require("org.allbinary.business.user.commerce.inventory.item.ItemInterface")
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
-
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local BasicItem = {}
-BasicItem.__index = BasicItem
-BasicItem.className = "BasicItem"
-
-function BasicItem:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.commonStrings = CommonStrings.getInstance()
-    self.basicItemData = BasicItemData.getInstance()
-    self.itemId = nil
-    self.number = nil
-    self.inBaskets = nil
-    self.weight = nil
-    self.enabled = nil
-    self.newOrUsed = nil
-    self.summary = nil
-    self.distributor = nil
-    self.idUsedByDistributor = nil
-    self.producedBy = nil
-    self.productionDate = nil
-    self.startProductionDate = nil
-    self.description = nil
-    self.keywords = nil
-    self.category = nil
-    self.type = nil
-    self.smallImage = nil
-    self.mediumImage = nil
-    self.largeImage = nil
-    self.price = nil
-    self.comment = nil
-    self.customs = nil
-    self.downloads = nil
-    self.groups = nil
-    self.options = nil
-    self.permissions = nil
-    self.specials = nil
-    self.downloadable = false
-    self.timeEntered = nil
-    self.lastModified = nil
-end
-
-function BasicItem.new(...)
-    local count = select("#", ...)
-    if count == 1 then return BasicItem._new1(...)
-    elseif count == 0 then return BasicItem._new0(...)
-    end
-end
-
-
-function BasicItem._new1(itemHashMap)
-    local self = setmetatable({}, BasicItem)
-    self:_init_fields()
-        if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().PRODUCTSEARCHLOGGING) then
-            self.logUtil:putF(self.commonStrings.START, self, "Constructor(HashMap)")
-        end
-        self.itemId = itemHashMap:get(self.basicItemData.ID)
-        self.number = itemHashMap:get(self.basicItemData.NUMBER)
-        self.inBaskets = itemHashMap:get(self.basicItemData.INBASKETS)
-        self.weight = itemHashMap:get(self.basicItemData.WEIGHT)
-        self.enabled = itemHashMap:get(EntryData.getInstance().ENABLE)
-        self.newOrUsed = itemHashMap:get(self.basicItemData.NEWORUSED)
-        self.summary = itemHashMap:get(self.basicItemData.SUMMARY)
-        self.distributor = itemHashMap:get(self.basicItemData.DISTRIBUTOR)
-        self.idUsedByDistributor = itemHashMap:get(self.basicItemData.IDUSEDBYDISTRIBUTOR)
-        self.producedBy = itemHashMap:get(self.basicItemData.PRODUCEDBY)
-        self.productionDate = itemHashMap:get(self.basicItemData.PRODUCTIONDATE)
-        self.startProductionDate = itemHashMap:get(self.basicItemData.STARTPRODUCTIONDATE)
-        self.description = itemHashMap:get(self.basicItemData.DESCRIPTION)
-        self.keywords = itemHashMap:get(self.basicItemData.KEYWORDS)
-        self.category = itemHashMap:get(self.basicItemData.CATEGORY)
-        self.type = itemHashMap:get(self.basicItemData.TYPE)
-        self.smallImage = itemHashMap:get(self.basicItemData.SMALLIMAGE)
-        self.mediumImage = itemHashMap:get(self.basicItemData.MEDIUMIMAGE)
-        self.largeImage = itemHashMap:get(self.basicItemData.LARGEIMAGE)
-        self.timeEntered = itemHashMap:get(EntryData.getInstance().TIMECREATED)
-        self.lastModified = itemHashMap:get(EntryData.getInstance().LASTMODIFIED)
-        self.price = Money.new(itemHashMap:get(self.basicItemData.PRICE))
-        self.comment = itemHashMap:get(self.basicItemData.COMMENT)
-        self.customs = itemHashMap:get(self.basicItemData.CUSTOMS)
-        self:setDownloads(itemHashMap:get(self.basicItemData.DOWNLOADS))
-        self.groups = itemHashMap:get(self.basicItemData.GROUPS)
-        self.options = itemHashMap:get(self.basicItemData.OPTIONS)
-        self.permissions = itemHashMap:get(self.basicItemData.PERMISSIONS)
-        self.specials = itemHashMap:get(self.basicItemData.SPECIALS)
-    return self
-end
-
-
-function BasicItem._new0()
-    local self = setmetatable({}, BasicItem)
-    self:_init_fields()
-        if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().PRODUCTSEARCHLOGGING) then
-            self.logUtil:putF(self.commonStrings.START, self, self.commonStrings.CONSTRUCTOR)
-        end
-        local EMPTY = StringUtil.getInstance().EMPTY_STRING
-        self.itemId = ProductIdGenerator.new():getNext()
-        self.number = CommonPhoneStrings.getInstance().ZERO
-        self.inBaskets = EMPTY
-        self.weight = EMPTY
-        self.enabled = EMPTY
-        self.newOrUsed = EMPTY
-        self.summary = EMPTY
-        self.distributor = EMPTY
-        self.idUsedByDistributor = EMPTY
-        self.producedBy = EMPTY
-        self.productionDate = EMPTY
-        self.startProductionDate = EMPTY
-        self.description = EMPTY
-        self.keywords = EMPTY
-        self.category = EMPTY
-        self.type = EMPTY
-        self.smallImage = EMPTY
-        self.mediumImage = EMPTY
-        self.largeImage = EMPTY
-        self.timeEntered = EMPTY
-        self.lastModified = EMPTY
-        self.price = Money.new()
-        self.comment = EMPTY
-        self.customs = EMPTY
-        self:setDownloads(EMPTY)
-        self.groups = EMPTY
-        self.options = EMPTY
-        self.permissions = EMPTY
-        self.specials = EMPTY
-    return self
-end
-
-
-function BasicItem:setId(itemId)
-        self.itemId = itemId
-end
-
-
-function BasicItem:setNumber(number)
-        self.number = number
-end
-
-
-function BasicItem:setInBaskets(value)
-        self.inBaskets = value
-end
-
-
-function BasicItem:setWeight(value)
-        self.weight = value
-end
-
-
-function BasicItem:setNewOrUsed(value)
-        self.newOrUsed = value
-end
-
-
-function BasicItem:setSummary(value)
-        self.summary = value
-end
-
-
-function BasicItem:setDistributor(value)
-        self.distributor = value
-end
-
-
-function BasicItem:setIdUsedByDistributor(value)
-        self.idUsedByDistributor = value
-end
-
-
-function BasicItem:setProducedBy(value)
-        self.producedBy = value
-end
-
-
-function BasicItem:setProductionDate(value)
-        self.productionDate = value
-end
-
-
-function BasicItem:setStartProductionDate(value)
-        self.startProductionDate = value
-end
-
-
-function BasicItem:setDescription(value)
-        self.description = value
-end
-
-
-function BasicItem:setKeywords(value)
-        self.keywords = value
-end
-
-
-function BasicItem:setCategory(value)
-        self.category = value
-end
-
-
-function BasicItem:setType(value)
-        self.type = value
-end
-
-
-function BasicItem:setSmallImage(value)
-        self.smallImage = value
-end
-
-
-function BasicItem:setMediumImage(value)
-        self.mediumImage = value
-end
-
-
-function BasicItem:setLargeImage(value)
-        self.largeImage = value
-end
-
-
-function BasicItem:setTimeEntered(value)
-        self.timeEntered = value
-end
-
-
-function BasicItem:setLastModified(value)
-        self.lastModified = value
-end
-
-
-function BasicItem:setPrice(value)
-        self.price = value
-end
-
-
-function BasicItem:setComment(value)
-        self.comment = value
-end
-
-
-function BasicItem:setCustoms(value)
-        self.customs = value
-end
-
-
-function BasicItem:setDownloads(value)
-        self.downloads = value
-        if not StringValidationUtil.getInstance():isEmpty(self.downloads) then
-            local downloadInteger = tostring(self.downloads)
-            if math.tointeger(downloadInteger // 1) ~= 0 then
-                self:setDownloadable(true)
-            end
-        end
-end
-
-
-function BasicItem:setGroups(value)
-        self.groups = value
-end
-
-
-function BasicItem:setOptions(value)
-        self.options = value
-end
-
-
-function BasicItem:setPermissions(value)
-        self.permissions = value
-end
-
-
-function BasicItem:setSpecials(value)
-        self.specials = value
-end
-
-
-function BasicItem:setEnabled(value)
-        self.enabled = value
-end
-
-
-function BasicItem:getId()
-        return self.itemId
-end
-
-
-function BasicItem:getNumber()
-        return self.number
-end
-
-
-function BasicItem:getInBaskets()
-        return self.inBaskets
-end
-
-
-function BasicItem:getWeight()
-        return self.weight
-end
-
-
-function BasicItem:getNewOrUsed()
-        return self.newOrUsed
-end
-
-
-function BasicItem:getSummary()
-        return self.summary
-end
-
-
-function BasicItem:getDistributor()
-        return self.distributor
-end
-
-
-function BasicItem:getIdUsedByDistributor()
-        return self.idUsedByDistributor
-end
-
-
-function BasicItem:getProducedBy()
-        return self.producedBy
-end
-
-
-function BasicItem:getProductionDate()
-        return self.productionDate
-end
-
-
-function BasicItem:getStartProductionDate()
-        return self.startProductionDate
-end
-
-
-function BasicItem:getDescription()
-        return self.description
-end
-
-
-function BasicItem:getKeywords()
-        return self.keywords
-end
-
-
-function BasicItem:getCategory()
-        return self.category
-end
-
-
-function BasicItem:getType()
-        return self.type
-end
-
-
-function BasicItem:getSmallImage()
-        return self.smallImage
-end
-
-
-function BasicItem:getMediumImage()
-        return self.mediumImage
-end
-
-
-function BasicItem:getLargeImage()
-        return self.largeImage
-end
-
-
-function BasicItem:getTimeEntered()
-        return self.timeEntered
-end
-
-
-function BasicItem:getLastModified()
-        return self.lastModified
-end
-
-
-function BasicItem:getPrice()
-        return self.price
-end
-
-
-function BasicItem:getComment()
-        return self.comment
-end
-
-
-function BasicItem:getCustoms()
-        return self.customs
-end
-
-
-function BasicItem:getDownloads()
-        return self.downloads
-end
-
-
-function BasicItem:getGroups()
-        return self.groups
-end
-
-
-function BasicItem:getOptions()
-        return self.options
-end
-
-
-function BasicItem:getPermissions()
-        return self.permissions
-end
-
-
-function BasicItem:getSpecials()
-        return self.specials
-end
-
-
-function BasicItem:setDownloadable(downloadable)
-        self.downloadable = downloadable
-end
-
-
-function BasicItem:isDownloadable()
-        return self.downloadable
-end
-
-
-function BasicItem:getEnabled()
-        return self.enabled
-end
-
-
-function BasicItem:getTotal()
-        local itemTotal = Money.new(self.price)
-        itemTotal:multiply(math.tointeger(self.number // 1))
-        return itemTotal
-end
-
-
-function BasicItem:toHashMap()
-        if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().PRODUCTSEARCHLOGGING) then
-            self.logUtil:putF(self.commonStrings.START, self, "toHashMap")
-        end
-        local hashMap = StdUtil.getInstance():createHashMap()
-        hashMap:put(self.basicItemData.ID, self.itemId)
-        hashMap:put(self.basicItemData.NUMBER, self.number)
-        hashMap:put(self.basicItemData.INBASKETS, self.inBaskets)
-        hashMap:put(self.basicItemData.WEIGHT, self.weight)
-        hashMap:put(EntryData.getInstance().ENABLE, self.enabled)
-        hashMap:put(self.basicItemData.NEWORUSED, self.newOrUsed)
-        hashMap:put(self.basicItemData.SUMMARY, self.summary)
-        hashMap:put(self.basicItemData.DISTRIBUTOR, self.distributor)
-        hashMap:put(self.basicItemData.IDUSEDBYDISTRIBUTOR, self.idUsedByDistributor)
-        hashMap:put(self.basicItemData.PRODUCEDBY, self.producedBy)
-        hashMap:put(self.basicItemData.PRODUCTIONDATE, self.productionDate)
-        hashMap:put(self.basicItemData.STARTPRODUCTIONDATE, self.startProductionDate)
-        hashMap:put(self.basicItemData.DESCRIPTION, self.description)
-        hashMap:put(self.basicItemData.KEYWORDS, self.keywords)
-        hashMap:put(self.basicItemData.CATEGORY, self.category)
-        hashMap:put(self.basicItemData.TYPE, self.type)
-        hashMap:put(self.basicItemData.SMALLIMAGE, self.smallImage)
-        hashMap:put(self.basicItemData.MEDIUMIMAGE, self.mediumImage)
-        hashMap:put(self.basicItemData.LARGEIMAGE, self.largeImage)
-        local calendar = Calendar.getInstance()
-        local time = tostring(calendar:getTimeInMillis())
-        hashMap:put(EntryData.getInstance().LASTMODIFIED, time)
-        hashMap:put(self.basicItemData.PRICE, tostring(self.price))
-        hashMap:put(self.basicItemData.COMMENT, self.comment)
-        hashMap:put(self.basicItemData.CUSTOMS, self.customs)
-        hashMap:put(self.basicItemData.DOWNLOADS, self:getDownloads())
-        hashMap:put(self.basicItemData.GROUPS, self.groups)
-        hashMap:put(self.basicItemData.OPTIONS, self.options)
-        hashMap:put(self.basicItemData.PERMISSIONS, self.permissions)
-        hashMap:put(self.basicItemData.SPECIALS, self.specials)
-        return hashMap
-end
-
-
-function BasicItem:toVector()
-        if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().PRODUCTSEARCHLOGGING) then
-            self.logUtil:putF(self.commonStrings.START, self, "toVector")
-        end
-        local values = BasicArrayListD.new()
-        values:add(self.itemId)
-        values:add(self.number)
-        values:add(self.inBaskets)
-        values:add(self.weight)
-        values:add(self.enabled)
-        values:add(self.newOrUsed)
-        values:add(self.summary)
-        values:add(self.distributor)
-        values:add(self.idUsedByDistributor)
-        values:add(self.producedBy)
-        values:add(self.productionDate)
-        values:add(self.startProductionDate)
-        values:add(self.description)
-        values:add(self.keywords)
-        values:add(self.category)
-        values:add(self.type)
-        values:add(self:getSmallImage())
-        values:add(self:getMediumImage())
-        values:add(self:getLargeImage())
-        local calendar = Calendar.getInstance()
-        local time = tostring(calendar:getTimeInMillis())
-        values:add(time)
-        values:add(time)
-        values:add(tostring(self.price))
-        values:add(self.comment)
-        values:add(self.customs)
-        values:add(self:getDownloads())
-        values:add(self.groups)
-        values:add(self.options)
-        values:add(self.permissions)
-        values:add(self.specials)
-        return values
-end
-
-
--- throws Exception
-function BasicItem:getKey()
-        return self:getId()
-end
-
-return BasicItem
 

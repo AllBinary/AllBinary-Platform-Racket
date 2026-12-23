@@ -1,64 +1,58 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.graphics.canvas.transition.progress
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.graphics.canvas.transition.progress
 
-local TransistionTypes = require("org.allbinary.animation.transition.TransistionTypes")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local Activity = require("android.app.Activity")
-local ProgressRunnable = require("org.allbinary.graphics.canvas.transition.progress.ProgressRunnable")
+(require racket/class racket/lazy-require
+  "../../../../../../allbinary_java.rkt"
+  "./ProgressRunnable.rkt")
+(lazy-require ["../../../../../../org/allbinary/animation/transition/TransistionTypes.rkt" (TransistionTypes.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(provide (all-defined-out))
+(provide (all-from-out "./ProgressRunnable.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define ShowTitleProgressBarRunnable%
+  (class ProgressRunnable%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.canvas.transition.progress.ShowTitleProgressBarRunnable")
+    (field [f_logUtil JR.null])
+    (field [f_FADE_IN_HALF JR.null])
+    (define/override (jm_run_0)
+    (let ([_commonStrings JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (set! _commonStrings (CommonStrings.jm_getInstance_0))
+            (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION _commonStrings) this (JR.get-field f_RUN _commonStrings) _e)))])
+            (JR.send (JR.get-field f_midletActivity this) jm_onShowProgress_2 #f (JR.get-field f_FADE_IN_HALF this))))))))
+(define (ShowTitleProgressBarRunnable.jclassValue) ShowTitleProgressBarRunnable%)
+(JR.registerType "ShowTitleProgressBarRunnable" ShowTitleProgressBarRunnable%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! ShowTitleProgressBarRunnable% ProgressRunnable% #f)
 
-local ShowTitleProgressBarRunnable = {}
-ShowTitleProgressBarRunnable.__index = ShowTitleProgressBarRunnable
-ShowTitleProgressBarRunnable.className = "ShowTitleProgressBarRunnable"
-setmetatable(ShowTitleProgressBarRunnable, {__index = ProgressRunnable})
-
-function ShowTitleProgressBarRunnable:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.FADE_IN_HALF = {TransistionTypes.getInstance().FADE_IN_TO_HALF_ALPHA, TransistionTypes.getInstance().FADE_IN_FROM_HALF_ALPHA}
-end
-
-
-function ShowTitleProgressBarRunnable.new(midletActivity, progressCanvas)
-    local self = setmetatable(ProgressRunnable.new(midletActivity, progressCanvas), ShowTitleProgressBarRunnable)
-    self:_init_fields()
-        -- super(...) made self above
-    return self
-end
+(define (ShowTitleProgressBarRunnable.jinit_2 this _midletActivity _progressCanvas)
+  (ProgressRunnable.jinit_2 this _midletActivity _progressCanvas)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_FADE_IN_HALF this (JR.typedArray #\I (vector (JR.get-field f_FADE_IN_TO_HALF_ALPHA (TransistionTypes.jm_getInstance_0)) (JR.get-field f_FADE_IN_FROM_HALF_ALPHA (TransistionTypes.jm_getInstance_0)))))
+    (let ()
+      (let/ec jreturn
+        (void))))
+(define (ShowTitleProgressBarRunnable.jnew_2 _midletActivity _progressCanvas)
+  (JR.clinitChain ProgressRunnable%)
+  (define this (new ShowTitleProgressBarRunnable% [jclass "ShowTitleProgressBarRunnable"]))
+  (ShowTitleProgressBarRunnable.jinit_2 this _midletActivity _progressCanvas)
+  this)
 
 
-function ShowTitleProgressBarRunnable:run()
-        local try_ok, try_error = pcall(function()
-            self.midletActivity:onShowProgress(false, self.FADE_IN_HALF)
-        end)
-        if not try_ok then
-            local e = try_error
-            local commonStrings = CommonStrings.getInstance()
-            self.logUtil:put(commonStrings.EXCEPTION, self, commonStrings.RUN, e)
-        end
-end
-
-return ShowTitleProgressBarRunnable
 

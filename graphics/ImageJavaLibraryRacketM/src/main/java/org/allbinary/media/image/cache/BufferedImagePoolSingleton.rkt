@@ -1,69 +1,79 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.media.image.cache
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.media.image.cache
 
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local CachePolicyFactory = require("org.allbinary.logic.util.cache.CachePolicyFactory")
-local PoolInterface = require("org.allbinary.logic.util.cache.PoolInterface")
-local PoolInterfaceFactory = require("org.allbinary.logic.util.cache.PoolInterfaceFactory")
-local PoolTypeFactory = require("org.allbinary.logic.util.cache.PoolTypeFactory")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
+(require racket/class racket/lazy-require
+  "../../../../../allbinary_java.rkt")
+(lazy-require ["../../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/logic/util/cache/CachePolicyFactory.rkt" (CachePolicyFactory.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/logic/util/cache/PoolInterfaceFactory.rkt" (PoolInterfaceFactory.jm_getInstance_3)])
+(lazy-require ["../../../../../org/allbinary/logic/util/cache/PoolTypeFactory.rkt" (PoolTypeFactory.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
+(lazy-require ["./BufferedImageCacheableFactory.rkt" (BufferedImageCacheableFactory.jnew_0)])
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define BufferedImagePoolSingleton%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.image.cache.BufferedImagePoolSingleton")))
+(define (BufferedImagePoolSingleton.jclassValue) BufferedImagePoolSingleton%)
+(JR.registerType "BufferedImagePoolSingleton" BufferedImagePoolSingleton%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define BufferedImagePoolSingleton.jclinit_done #f)
+(define (BufferedImagePoolSingleton.jclinit)
+  (unless BufferedImagePoolSingleton.jclinit_done
+    (set! BufferedImagePoolSingleton.jclinit_done #t)
+    (BufferedImagePoolSingleton.jinitializer)))
 
-local BufferedImagePoolSingleton = {}
-BufferedImagePoolSingleton.__index = BufferedImagePoolSingleton
-BufferedImagePoolSingleton.className = "BufferedImagePoolSingleton"
+(JR.registerClass! BufferedImagePoolSingleton% #f BufferedImagePoolSingleton.jclinit)
+
+(define BufferedImagePoolSingleton.jcell_poolInterface 'jnone)
+(define (BufferedImagePoolSingleton.jstatic_poolInterface)
+  (BufferedImagePoolSingleton.jclinit)
+  (when (eq? BufferedImagePoolSingleton.jcell_poolInterface 'jnone) (set! BufferedImagePoolSingleton.jcell_poolInterface JR.null))
+  BufferedImagePoolSingleton.jcell_poolInterface)
+(define (BufferedImagePoolSingleton.jsetstatic_poolInterface value)
+  (BufferedImagePoolSingleton.jclinit) (set! BufferedImagePoolSingleton.jcell_poolInterface value))
+
+(define (BufferedImagePoolSingleton.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
+(define (BufferedImagePoolSingleton.jnew_0)
+  (BufferedImagePoolSingleton.jclinit)
+  (define this (new BufferedImagePoolSingleton% [jclass "BufferedImagePoolSingleton"]))
+  (BufferedImagePoolSingleton.jinit_0 this)
+  this)
+
+(define (BufferedImagePoolSingleton.jm_getInstance_0)
+  (BufferedImagePoolSingleton.jclinit)
+    (let ()
+      (let/ec jreturn
+        (jreturn (BufferedImagePoolSingleton.jstatic_poolInterface)))))
+
+(define (BufferedImagePoolSingleton.jinitializer)
+    (let ([_logUtil JR.null][_commonStrings JR.null][_STATIC_BLOCK JR.null][_instance JR.null])
+      (let/ec jreturn
+        (set! _logUtil (LogUtil.jm_getInstance_0))
+        (set! _commonStrings (CommonStrings.jm_getInstance_0))
+        (set! _STATIC_BLOCK "Static Block")
+        (set! _instance "BufferedImagePoolSingleton")
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (JR.send _logUtil jm_put_4 (JR.get-field f_EXCEPTION _commonStrings) _instance _STATIC_BLOCK _e)))])
+            (JR.send _logUtil jm_putF_3 (JR.get-field f_START _commonStrings) _instance _STATIC_BLOCK)
+            (set! BufferedImagePoolSingleton.jcell_poolInterface (PoolInterfaceFactory.jm_getInstance_3 (BufferedImageCacheableFactory.jnew_0) (JR.get-field f_VECTOR_POOL (PoolTypeFactory.jm_getInstance_0)) (JR.get-field f_MAX_TIME_THOUSAND_MAX (CachePolicyFactory.jm_getInstance_0))))
+            (JR.send _logUtil jm_putF_3 (JR.get-field f_END _commonStrings) _instance _STATIC_BLOCK)))))
 
 
-function BufferedImagePoolSingleton.new()
-    local self = setmetatable({}, BufferedImagePoolSingleton)
-    return self
-end
-
-
-function BufferedImagePoolSingleton.getInstance()
-        return BufferedImagePoolSingleton.poolInterface
-end
-
-BufferedImagePoolSingleton.poolInterface = nil
-
-
-do -- Java static initializer
-        local logUtil = LogUtil.getInstance()
-        local commonStrings = CommonStrings.getInstance()
-        local STATIC_BLOCK = "Static Block"
-        local instance = "BufferedImagePoolSingleton"
-        local try_ok, try_error = pcall(function()
-            logUtil:putF(commonStrings.START, instance, STATIC_BLOCK)
-            BufferedImagePoolSingleton.poolInterface = PoolInterfaceFactory.getInstance(BufferedImageCacheableFactory.new(), PoolTypeFactory.getInstance().VECTOR_POOL, CachePolicyFactory.getInstance().MAX_TIME_THOUSAND_MAX)
-            logUtil:putF(commonStrings.END, instance, STATIC_BLOCK)
-        end)
-        if not try_ok then
-            local e = try_error
-            logUtil:put(commonStrings.EXCEPTION, instance, STATIC_BLOCK, e)
-        end
-end
-
-return BufferedImagePoolSingleton
 

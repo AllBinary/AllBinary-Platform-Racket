@@ -106,7 +106,7 @@
                     (begin
                     (JR.send this jm_setDestroyed_1 #t)))))))
         (JR.send (JR.get-field f_movement this) jm_process_1 this)
-        (JR.set-field! f_totalDamage this (JR.i32 (+ (JR.get-field f_totalDamage this) (JR.send (JR.get-field f_weaponProperties this) jm_getDissipation_0)))))))
+        (JR.update! (JR.get-field f_totalDamage this) jold (JR.i32 (+ jold (JR.send (JR.get-field f_weaponProperties this) jm_getDissipation_0)))))))
     (define/override (jm_isDestroyed_0)
     (let ()
       (let/ec jreturn
@@ -114,7 +114,7 @@
     (define/override (jm_damage_2 _damage _damageType)
     (let ()
       (let/ec jreturn
-        (JR.set-field! f_totalDamage this (JR.i32 (+ (JR.get-field f_totalDamage this) (JR.i32 (* _damage _damage))))))))
+        (JR.update! (JR.get-field f_totalDamage this) jold (JR.i32 (+ jold (JR.i32 (* _damage _damage))))))))
     (define/public (jm_givePoints_1 _total)
     (let ()
       (let/ec jreturn

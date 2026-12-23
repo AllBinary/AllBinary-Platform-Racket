@@ -1,41 +1,43 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.globals
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.globals
+
+(require racket/class racket/lazy-require
+  "../../../allbinary_java.rkt")
+(provide (all-defined-out))
+
+(define MESSAGES%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.globals.MESSAGES")))
+(define (MESSAGES.jclassValue) MESSAGES%)
+(JR.registerType "MESSAGES" MESSAGES%)
+
+(define MESSAGES.jcell_CONTACTADMIN 'jnone)
+(define (MESSAGES.jstatic_CONTACTADMIN)
+  (when (eq? MESSAGES.jcell_CONTACTADMIN 'jnone) (set! MESSAGES.jcell_CONTACTADMIN "Please contact the administrator."))
+  MESSAGES.jcell_CONTACTADMIN)
+(define (MESSAGES.jsetstatic_CONTACTADMIN value) (set! MESSAGES.jcell_CONTACTADMIN value))
+
+(define (MESSAGES.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
+(define (MESSAGES.jnew_0)
+  (define this (new MESSAGES% [jclass "MESSAGES"]))
+  (MESSAGES.jinit_0 this)
+  this)
 
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
-
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local MESSAGES = {}
-MESSAGES.__index = MESSAGES
-MESSAGES.className = "MESSAGES"
-
-
-function MESSAGES.new()
-    local self = setmetatable({}, MESSAGES)
-    return self
-end
-
-MESSAGES.CONTACTADMIN = "Please contact the administrator."
-
-return MESSAGES
 

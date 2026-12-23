@@ -1,115 +1,95 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package views.business.context.modules.storefront.customizer.includes.globals
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package views.business.context.modules.storefront.customizer.includes.globals
 
-local DomNodeInterface = require("org.allbinary.data.tree.dom.DomNodeInterface")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local ValidationComponentInterface = require("org.allbinary.logic.control.validate.ValidationComponentInterface")
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local TransformInfoInterface = require("org.allbinary.logic.visual.transform.info.TransformInfoInterface")
-local Document = require("org.w3c.dom.Document")
-local Node = require("org.w3c.dom.Node")
-local CustomizerUtil = require("views.business.context.modules.storefront.customizer.CustomizerUtil")
-local GlobalsView = require("views.business.context.modules.storefront.customizer.includes.globals.GlobalsView")
+(require racket/class racket/lazy-require
+  "../../../../../../../../allbinary_java.rkt"
+  "../../../../../../../../org/allbinary/logic/control/validate/ValidationComponentInterface.rkt"
+  "../../../../../../../../java/lang/Boolean.rkt"
+  "./GlobalsView.rkt")
+(lazy-require ["../../../../../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../org/allbinary/logic/string/StringMaker.rkt" (StringMaker.jnew_0)])
+(lazy-require ["../../../../../../../../views/business/context/modules/storefront/customizer/CustomizerUtil.rkt" (CustomizerUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.rkt" (LogConfigTypeFactory.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.rkt" (LogConfigTypes.jstatic_LOGGING)])
+(lazy-require ["../../../../../../../../views/ValidationOnlyTempUtil.rkt" (ValidationOnlyTempUtil.jm_getInstance_0)])
+(provide (all-defined-out))
+(provide (all-from-out "./GlobalsView.rkt"))
+(provide (all-from-out "../../../../../../../../org/allbinary/logic/control/validate/ValidationComponentInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define NewGlobalsValidationView%
+  (class GlobalsView%
+    (super-new)
+    (define/override (jm_getClass_0) "views.business.context.modules.storefront.customizer.includes.globals.NewGlobalsValidationView")
+    (define/override (jm_toXmlDoc_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn JR.null))))
+    (define/public (jm_isValid_0)
+    (let ()
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_VIEWERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 "Failed to validate" this (JR.get-field f_IS_VALID (JR.get-field f_commonStrings this)) _e)))
+            (jreturn #f)))])
+            (begin
+                (JR.send (CustomizerUtil.jm_getInstance_0) jm_insert_2 (JR.send this jm_getTransformInfoInterface_0) this))
+            (jreturn #t)))))
+    (define/public (jm_validationInfo_0)
+    (let ([_stringBuffer JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_VIEWERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 "Failed to generate validation error info" this "validationInfo()" _e)))
+            (jreturn "Error Getting Validation Info")))])
+            (set! _stringBuffer (StringMaker.jnew_0))
+            (jreturn (JR.send _stringBuffer jm_toString_0))))))
+    (define/public (jm_toValidationInfoDoc_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn JR.null))))
+    (define/public (jm_toValidationInfoNode_1 _document)
+    (let ()
+      (let/ec jreturn
+        (jreturn JR.null))))
+    (define/override (jm_view_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.send (ValidationOnlyTempUtil.jm_getInstance_0) jm_view_1 this)))))
+    (define/override (jm_getTransformInfoInterface_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (super jm_getTransformInfoInterface_0)))))))
+(define (NewGlobalsValidationView.jclassValue) NewGlobalsValidationView%)
+(JR.registerType "NewGlobalsValidationView" NewGlobalsValidationView%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! NewGlobalsValidationView% GlobalsView% #f)
 
-local NewGlobalsValidationView = {}
-NewGlobalsValidationView.__index = NewGlobalsValidationView
-NewGlobalsValidationView.className = "NewGlobalsValidationView"
-setmetatable(NewGlobalsValidationView, {__index = GlobalsView})
-
-function NewGlobalsValidationView:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-end
-
-
-function NewGlobalsValidationView.new(transformInfoInterface)
-    local self = setmetatable(GlobalsView.new(transformInfoInterface), NewGlobalsValidationView)
-    self:_init_fields()
-        -- super(...) made self above
-    return self
-end
-
-
--- throws Exception
-function NewGlobalsValidationView:toXmlDoc()
-        return nil
-end
-
-
-function NewGlobalsValidationView:isValid()
-        local try_ok, try_error = pcall(function()
-            do
-                CustomizerUtil.getInstance():insert(self:getTransformInfoInterface(), self)
-            end
-            return true
-        end)
-        if not try_ok then
-            local e = try_error
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().VIEWERROR) then
-                self.logUtil:put("Failed to validate", self, self.commonStrings.IS_VALID, e)
-            end
-            return false
-        end
-end
-
-
-function NewGlobalsValidationView:validationInfo()
-        local try_ok, try_error = pcall(function()
-            local stringBuffer = StringMaker.new()
-            return tostring(stringBuffer)
-        end)
-        if not try_ok then
-            local e = try_error
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().VIEWERROR) then
-                self.logUtil:put("Failed to generate validation error info", self, "validationInfo()", e)
-            end
-            return "Error Getting Validation Info"
-        end
-end
-
-
-function NewGlobalsValidationView:toValidationInfoDoc()
-        return nil
-end
+(define (NewGlobalsValidationView.jinit_1 this _transformInfoInterface)
+  (GlobalsView.jinit_1 this _transformInfoInterface)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (let ()
+      (let/ec jreturn
+        (void))))
+(define (NewGlobalsValidationView.jnew_1 _transformInfoInterface)
+  (JR.clinitChain GlobalsView%)
+  (define this (new NewGlobalsValidationView% [jclass "NewGlobalsValidationView"]))
+  (NewGlobalsValidationView.jinit_1 this _transformInfoInterface)
+  this)
 
 
-function NewGlobalsValidationView:toValidationInfoNode(document)
-        return nil
-end
-
-
--- throws Exception
-function NewGlobalsValidationView:view()
-        return self.views.ValidationOnlyTempUtil:getInstance():view(self)
-end
-
-
--- throws Exception
-function NewGlobalsValidationView:getTransformInfoInterface()
-        return GlobalsView.getTransformInfoInterface(self)
-end
-
-return NewGlobalsValidationView
 

@@ -1,53 +1,53 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---   
--- Generated Code Do Not Modify
--- package org.allbinary.logic.visual.transform.info.data
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;   
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.visual.transform.info.data
 
-local CommonDataFileStrings = require("org.allbinary.logic.io.file.CommonDataFileStrings")
+(require racket/class racket/lazy-require
+  "../../../../../../../allbinary_java.rkt")
+(lazy-require ["../../../../../../../org/allbinary/logic/io/file/CommonDataFileStrings.rkt" (CommonDataFileStrings.jm_getInstance_0)])
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define TransformInfoDataData%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.visual.transform.info.data.TransformInfoDataData")
+    (field [f_UNCRYPTED_EXTENSION JR.null])
+    (field [f_ENCRYPTED_EXTENSION JR.null])))
+(define (TransformInfoDataData.jclassValue) TransformInfoDataData%)
+(JR.registerType "TransformInfoDataData" TransformInfoDataData%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define TransformInfoDataData.jcell_instance 'jnone)
+(define (TransformInfoDataData.jstatic_instance)
+  (when (eq? TransformInfoDataData.jcell_instance 'jnone) (set! TransformInfoDataData.jcell_instance (TransformInfoDataData.jnew_0)))
+  TransformInfoDataData.jcell_instance)
+(define (TransformInfoDataData.jsetstatic_instance value) (set! TransformInfoDataData.jcell_instance value))
 
-local TransformInfoDataData = {}
-TransformInfoDataData.__index = TransformInfoDataData
-TransformInfoDataData.className = "TransformInfoDataData"
+(define (TransformInfoDataData.jinit_0 this)
+    (set-field! f_UNCRYPTED_EXTENSION this (JR.get-field f_UNCRYPTED_EXTENSION (CommonDataFileStrings.jm_getInstance_0)))
+    (set-field! f_ENCRYPTED_EXTENSION this (JR.get-field f_ENCRYPTED_EXTENSION (CommonDataFileStrings.jm_getInstance_0)))
+    (let ()
+      (let/ec jreturn (void))))
+(define (TransformInfoDataData.jnew_0)
+  (define this (new TransformInfoDataData% [jclass "TransformInfoDataData"]))
+  (TransformInfoDataData.jinit_0 this)
+  this)
 
-function TransformInfoDataData:_init_fields()
-    self.UNCRYPTED_EXTENSION = CommonDataFileStrings.getInstance().UNCRYPTED_EXTENSION
-    self.ENCRYPTED_EXTENSION = CommonDataFileStrings.getInstance().ENCRYPTED_EXTENSION
-end
+(define (TransformInfoDataData.jm_getInstance_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (TransformInfoDataData.jstatic_instance)))))
 
 
-function TransformInfoDataData.getInstance()
-        return TransformInfoDataData.instance
-end
-
-
-function TransformInfoDataData.new()
-    local self = setmetatable({}, TransformInfoDataData)
-    self:_init_fields()
-    return self
-end
-
-TransformInfoDataData.instance = TransformInfoDataData.new()
-
-return TransformInfoDataData
 

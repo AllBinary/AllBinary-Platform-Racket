@@ -21,8 +21,10 @@
 
 (define WorkSound%
   (class CompositeSound%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.audio.WorkSound")))
 (define (WorkSound.jclassValue) WorkSound%)
+(JR.registerType "WorkSound" WorkSound%)
 
 (JR.registerClass! WorkSound% CompositeSound% #f)
 

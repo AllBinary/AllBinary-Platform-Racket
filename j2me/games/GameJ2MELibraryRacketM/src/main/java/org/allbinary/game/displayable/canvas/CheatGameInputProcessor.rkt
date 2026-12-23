@@ -35,7 +35,7 @@
     (define/override (jm_update_0)
     (let ([_gameLayerManager JR.null][_list JR.null][_size JR.null][_anyType JR.null][_key JR.null][_index JR.null])
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this (JR.get-field f_UPDATE (JR.get-field f_commonStrings this)) _e)))])
             (set! _gameLayerManager (JR.send (JR.get-field f_gameCanvas this) jm_getLayerManager_0))
             (set! _list (JR.send this jm_getGameKeyEventList_0))

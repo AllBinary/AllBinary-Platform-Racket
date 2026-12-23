@@ -30,6 +30,7 @@
 (define BasicPlayer%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.audio.BasicPlayer")
     (field [f_listenersList JR.null])
     (field [f_timeBase JR.null])
     (field [f_stateP 0])
@@ -37,7 +38,7 @@
     (define/public (jm_getContentType_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0))))))
+        (jreturn (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0))))))
     (define/public (jm_getControl_1 _controlType)
     (let ()
       (let/ec jreturn
@@ -52,21 +53,21 @@
     (define/public (jm_addPlayerListener_1 _playerListener)
     (let ()
       (let/ec jreturn
-        (when (not (send (get-field f_listenersList this) jm_contains_1 _playerListener))
+        (when (not (JR.send (JR.get-field f_listenersList this) jm_contains_1 _playerListener))
             (begin
-            (send (get-field f_listenersList this) jm_add_1 _playerListener))))))
+            (JR.send (JR.get-field f_listenersList this) jm_add_1 _playerListener))))))
     (define/public (jm_removePlayerListener_1 _playerListener)
     (let ()
       (let/ec jreturn
-        (send (get-field f_listenersList this) jm_remove_1 _playerListener))))
+        (JR.send (JR.get-field f_listenersList this) jm_remove_1 _playerListener))))
     (define/public (jm_getState_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_stateP this)))))
+        (jreturn (JR.get-field f_stateP this)))))
     (define/public (jm_setState_1 _state)
     (let ()
       (let/ec jreturn
-        (set-field! f_stateP this _state))))
+        (JR.set-field! f_stateP this _state))))
     (define/public (jm_getDuration_0)
     (let ()
       (let/ec jreturn
@@ -78,11 +79,11 @@
     (define/public (jm_getTimeBase_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_timeBase this)))))
+        (jreturn (JR.get-field f_timeBase this)))))
     (define/public (jm_setTimeBase_1 _timeBase)
     (let ()
       (let/ec jreturn
-        (set-field! f_timeBase this _timeBase))))
+        (JR.set-field! f_timeBase this _timeBase))))
     (define/public (jm_deallocate_0)
     (let ()
       (let/ec jreturn (void))))
@@ -95,11 +96,11 @@
     (define/public (jm_setLoopCount_1 _count)
     (let ()
       (let/ec jreturn
-        (set-field! f_loopCountP this _count))))
+        (JR.set-field! f_loopCountP this _count))))
     (define/public (jm_getLoopCount_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_loopCountP this)))))
+        (jreturn (JR.get-field f_loopCountP this)))))
     (define/public (jm_setMediaTime_1 _now)
     (let ()
       (let/ec jreturn
@@ -107,15 +108,16 @@
     (define/public (jm_start_0)
     (let ()
       (let/ec jreturn
-        (send this jm_setState_1 (Player.jstatic_STARTED)))))
+        (JR.send this jm_setState_1 (Player.jstatic_STARTED)))))
     (define/public (jm_stop_0)
     (let ()
       (let/ec jreturn
-        (send this jm_setState_1 (Player.jstatic_PREFETCHED)))))
+        (JR.send this jm_setState_1 (Player.jstatic_PREFETCHED)))))
     (define/public (jm_setVolume_2 _leftVolume _rightVolume)
     (let ()
       (let/ec jreturn (void))))))
 (define (BasicPlayer.jclassValue) BasicPlayer%)
+(JR.registerType "BasicPlayer" BasicPlayer%)
 
 (define BasicPlayer.jcell_CONTROL_TYPE 'jnone)
 (define (BasicPlayer.jstatic_CONTROL_TYPE)
@@ -130,8 +132,8 @@
     
     (let ()
       (let/ec jreturn
-        (send this jm_setLoopCount_1 0)
-        (send this jm_setState_1 (Player.jstatic_UNREALIZED)))))
+        (JR.send this jm_setLoopCount_1 0)
+        (JR.send this jm_setState_1 (Player.jstatic_UNREALIZED)))))
 (define (BasicPlayer.jnew_0)
   (define this (new BasicPlayer% [jclass "BasicPlayer"]))
   (BasicPlayer.jinit_0 this)

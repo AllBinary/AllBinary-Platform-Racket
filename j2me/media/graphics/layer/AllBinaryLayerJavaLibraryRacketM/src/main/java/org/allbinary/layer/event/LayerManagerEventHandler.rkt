@@ -52,7 +52,7 @@
             (set! _index (JR.send (JR.get-field f_list this) jm_size_0))
             (let/ec jbreak (let jloop () (when (>= (let ([jvalue (JR.i32 (- _index 1))]) (set! _index jvalue) jvalue) 0)
                 (let/ec jcontinue
-            (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
                 (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this (JR.get-field f_FIRE_EVENT (EventStrings.jm_getInstance_0)) _e)))])
                 (set! _layerManagerEventListener (vector-ref (JR.get-field f_objectArray (JR.get-field f_list this)) _index))
                 (JR.send _layerManagerEventListener jm_onCreateLayerManagerEvent_1 _eventObject))) (jloop)))))
@@ -64,7 +64,7 @@
             (set! _index (JR.send (JR.get-field f_list this) jm_size_0))
             (let/ec jbreak (let jloop () (when (>= (let ([jvalue (JR.i32 (- _index 1))]) (set! _index jvalue) jvalue) 0)
                 (let/ec jcontinue
-            (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
                 (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this (JR.get-field f_FIRE_EVENT (EventStrings.jm_getInstance_0)) _e)))])
                 (set! _layerManagerEventListener (vector-ref (JR.get-field f_objectArray (JR.get-field f_list this)) _index))
                 (JR.send _layerManagerEventListener jm_onDeleteLayerManagerEvent_1 _eventObject))) (jloop)))))
@@ -74,7 +74,7 @@
         (set! _listenerIndex 0)
         (let/ec jbreak (let jloop () (when (< _listenerIndex (JR.send _eventListenerInterfaceList jm_size_0))
                 (let/ec jcontinue
-            (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
                 (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this (JR.get-field f_FIRE_EVENT (EventStrings.jm_getInstance_0)) _e)))])
                 (set! _eventListenerInterface (vector-ref (JR.get-field f_objectArray _eventListenerInterfaceList) _listenerIndex))
                 (set! _layerManagerEventListenerInterface _eventListenerInterface)

@@ -59,7 +59,7 @@
     (let ([_closeable JR.null][_idFile JR.null][_size JR.null])
       (let/ec jreturn
         (set! _closeable (JR.get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0)))
-        (dynamic-wind void (lambda () (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+        (dynamic-wind void (lambda () (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this "readAsString" _e)))])
             (set! _idFile (FileInputStream.jnew_1 _fileName))
             (set! _closeable _idFile)
@@ -73,7 +73,7 @@
     (define/public (jm_close_1 _closeable)
     (let ([_inputStream JR.null])
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this (JR.get-field f_CLOSE (JR.get-field f_commonStrings this)) _e)
             (jreturn #f)))])
             (when (not (JR.null? _closeable))

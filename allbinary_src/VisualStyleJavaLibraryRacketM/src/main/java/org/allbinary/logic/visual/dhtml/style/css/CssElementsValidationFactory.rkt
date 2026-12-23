@@ -1,67 +1,66 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.logic.visual.dhtml.style.css
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.visual.dhtml.style.css
 
--- local HashMap = require("java.util.HashMap")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
-local StdUtil = require("org.allbinary.logic.StdUtil")
-local ValidationInterface = require("org.allbinary.logic.control.validate.ValidationInterface")
-local Node = require("org.w3c.dom.Node")
+(require racket/class racket/lazy-require
+  "../../../../../../../allbinary_java.rkt"
+  "../../../../../../../java/util/HashMap.rkt")
+(lazy-require ["../../../../../../../org/allbinary/util/BasicArrayListD.rkt" (BasicArrayListD.jnew_0)])
+(lazy-require ["./CssElementValidationFactory.rkt" (CssElementValidationFactory.jm_getInstance_1)])
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define CssElementsValidationFactory%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.visual.dhtml.style.css.CssElementsValidationFactory")))
+(define (CssElementsValidationFactory.jclassValue) CssElementsValidationFactory%)
+(JR.registerType "CssElementsValidationFactory" CssElementsValidationFactory%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define (CssElementsValidationFactory.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
+(define (CssElementsValidationFactory.jnew_0)
+  (define this (new CssElementsValidationFactory% [jclass "CssElementsValidationFactory"]))
+  (CssElementsValidationFactory.jinit_0 this)
+  this)
 
-local CssElementsValidationFactory = {}
-CssElementsValidationFactory.__index = CssElementsValidationFactory
-CssElementsValidationFactory.className = "CssElementsValidationFactory"
+(define (CssElementsValidationFactory.jm_getInstance_1 jp1)
+      (cond
+        [(and (JR.namedInstance? jp1 "BasicArrayList"))
+         ((lambda (_cssElementStyleNodeList)
+    (let ([_styles JR.null][_size JR.null][_cssElementStyleNode JR.null][_cssValidationInterface JR.null][_index JR.null])
+      (let/ec jreturn
+        (set! _styles (BasicArrayListD.jnew_0))
+        (set! _size (JR.send _cssElementStyleNodeList jm_size_0))
+        (set! _cssElementStyleNode JR.null)
+        (set! _cssValidationInterface JR.null)
+        (begin
+            (set! _index 0)
+            (let/ec jbreak (let jloop () (when (< _index _size)
+                (let/ec jcontinue
+            (set! _cssElementStyleNode (JR.send _cssElementStyleNodeList jm_get_1 _index))
+            (set! _cssValidationInterface (CssElementValidationFactory.jm_getInstance_1 _cssElementStyleNode))
+            (JR.send _styles jm_add_1 _cssValidationInterface))
+                (set! _index (JR.i32 (+ _index 1))) (jloop)))))
+        (jreturn _styles)))) jp1)]
+        [else
+         ((lambda (_hashMap)
+    (let ([_styles JR.null])
+      (let/ec jreturn
+        (set! _styles (BasicArrayListD.jnew_0))
+        (jreturn _styles)))) jp1)]))
 
 
-function CssElementsValidationFactory.new()
-    local self = setmetatable({}, CssElementsValidationFactory)
-    return self
-end
-
-
--- throws Exception
-function CssElementsValidationFactory.getInstance(cssElementStyleNodeList)
-        local styles = BasicArrayListD.new()
-        local size = cssElementStyleNodeList:size()
-        local cssElementStyleNode = nil
-        local cssValidationInterface = nil
-        for index = 0, size - 1 do
-            cssElementStyleNode = cssElementStyleNodeList:get(index)
-            cssValidationInterface = CssElementValidationFactory.getInstance(cssElementStyleNode)
-            styles:add(cssValidationInterface)
-        end
-        return styles
-end
-
-
--- Java overloaded method: Lua keeps the last definition
-function CssElementsValidationFactory.getInstance(hashMap)
-        local styles = BasicArrayListD.new()
-        return styles
-end
-
-return CssElementsValidationFactory
 

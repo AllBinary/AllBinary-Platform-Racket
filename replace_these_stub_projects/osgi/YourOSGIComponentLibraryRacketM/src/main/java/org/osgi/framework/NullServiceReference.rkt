@@ -1,68 +1,50 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2025 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.osgi.framework
+#lang racket/base
+;; 
+;; AllBinary Open License Version 1 
+;; Copyright (c) 2025 AllBinary 
+;;  
+;; By agreeing to this license you and any business entity you represent are 
+;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;  
+;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;  
+;; Created By: Travis Berthelot 
+;;   
+;; Generated Code Do Not Modify
+;; package org.osgi.framework
 
-local NullUtil = require("org.allbinary.logic.NullUtil")
-local StringUtil = require("org.allbinary.logic.string.StringUtil")
+(require racket/class racket/lazy-require
+  "../../../allbinary_java.rkt")
+(lazy-require ["../../../org/allbinary/logic/NullUtil.rkt" (NullUtil.jm_getInstance_0)])
+(lazy-require ["../../../org/allbinary/logic/string/StringUtil.rkt" (StringUtil.jm_getInstance_0)])
+(provide (all-defined-out))
 
--- Java library Throwable. tostring gives the message like Java getMessage.
-local function java_exception(className, message, cause)
-    if cause == nil and type(message) == "table" then
-        cause = message
-        message = tostring(message)
-    end
-    local exception = {className = className, message = message, cause = cause}
-    function exception:getMessage() return self.message end
-    function exception:getCause() return self.cause end
-    function exception:printStackTrace() print(debug.traceback(tostring(self))) end
-    return setmetatable(exception, {__tostring = function(self) if self.message ~= nil then return tostring(self.message) end return self.className end})
-end
+(define NullServiceReference%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.osgi.framework.NullServiceReference")
+    (define/public (jm_getProperty_1 _key)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0))))))
+    (define/public (jm_getPropertyKeys_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.send (StringUtil.jm_getInstance_0) jm_getArrayInstance_0)))))
+    (define/public (jm_compareTo_1 _o)
+    (let ()
+      (let/ec jreturn
+        (raise (JR.newException "RuntimeException")))))))
+(define (NullServiceReference.jclassValue) NullServiceReference%)
+(JR.registerType "NullServiceReference" NullServiceReference%)
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
-
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local NullServiceReference = {}
-NullServiceReference.__index = NullServiceReference
-NullServiceReference.className = "NullServiceReference"
-
-function NullServiceReference.new()
-    local self = setmetatable({}, NullServiceReference)
-    return self
-end
+(define (NullServiceReference.jinit_0 this)
+  (void))
+(define (NullServiceReference.jnew_0)
+  (define this (new NullServiceReference% [jclass "NullServiceReference"]))
+  (NullServiceReference.jinit_0 this)
+  this)
 
 
-function NullServiceReference:getProperty(key)
-        return NullUtil.getInstance().NULL_OBJECT
-end
-
-
-function NullServiceReference:getPropertyKeys()
-        return StringUtil.getInstance():getArrayInstance()
-end
-
-
-function NullServiceReference:compareTo(o)
-        error(java_exception("RuntimeException"), 0)
-end
-
-return NullServiceReference
 

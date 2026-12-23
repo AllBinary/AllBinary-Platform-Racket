@@ -1,45 +1,40 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.graphics.j2me.workarea.tools
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.graphics.j2me.workarea.tools
 
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
+(require racket/class racket/lazy-require
+  "../../../../../../allbinary_java.rkt")
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define PointsInterface%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.j2me.workarea.tools.PointsInterface")
+    (define/public (jm_getPoints_0)
+      (raise (JR.newException "AbstractMethodError" "getPoints")))
+    (define/public (jm_addPoints_1 _vector)
+      (raise (JR.newException "AbstractMethodError" "addPoints")))))
+(define (PointsInterface.jclassValue) PointsInterface%)
+(JR.registerType "PointsInterface" PointsInterface%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
--- Java interface
-local PointsInterface = {}
-PointsInterface.__index = PointsInterface
-PointsInterface.className = "PointsInterface"
-
-
-function PointsInterface:getPoints()
-    error("abstract method getPoints")
-end
+(define (PointsInterface.jinit_0 this)
+  (void))
+(define (PointsInterface.jnew_0)
+  (define this (new PointsInterface% [jclass "PointsInterface"]))
+  (PointsInterface.jinit_0 this)
+  this)
 
 
-function PointsInterface:addPoints(vector)
-    error("abstract method addPoints")
-end
-
-return PointsInterface
 

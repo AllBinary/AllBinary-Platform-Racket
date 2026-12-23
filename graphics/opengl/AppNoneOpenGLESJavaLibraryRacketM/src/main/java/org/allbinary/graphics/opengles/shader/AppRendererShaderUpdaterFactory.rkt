@@ -1,71 +1,69 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2025 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.graphics.opengles.shader
+#lang racket/base
+;; 
+;; AllBinary Open License Version 1 
+;; Copyright (c) 2025 AllBinary 
+;;  
+;; By agreeing to this license you and any business entity you represent are 
+;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;  
+;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;  
+;; Created By: Travis Berthelot 
+;;   
+;; Generated Code Do Not Modify
+;; package org.allbinary.graphics.opengles.shader
 
-local ShaderUpdater = require("org.allbinary.graphics.opengles.shader.ShaderUpdater")
+(require racket/class racket/lazy-require
+  "../../../../../allbinary_java.rkt"
+  "./ShaderUpdater.rkt")
+(provide (all-defined-out))
+(provide (all-from-out "./ShaderUpdater.rkt"))
 
-local function java_new_array(default, size, ...)
-    local array = {n = size}
-    for index = 1, size do
-        if select("#", ...) > 0 then array[index] = java_new_array(default, ...) else array[index] = default end
-    end
-    return array
-end
+(define AppRendererShaderUpdaterFactory%
+  (class ShaderUpdater%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.opengles.shader.AppRendererShaderUpdaterFactory")
+    (field [f_NULL_SHADER_COMPOSITE_ARRAY JR.null])
+    (field [f_shaderCompositeArray JR.null])
+    (field [f_shaderOpenGLProcessorArray JR.null])
+    (define/public (jm_getTestShaders_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_shaderOpenGLProcessorArray this)))))
+    (define/public (jm_setShaderComposite_1 _object3d)
+    (let ()
+      (let/ec jreturn (void))))))
+(define (AppRendererShaderUpdaterFactory.jclassValue) AppRendererShaderUpdaterFactory%)
+(JR.registerType "AppRendererShaderUpdaterFactory" AppRendererShaderUpdaterFactory%)
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(JR.registerClass! AppRendererShaderUpdaterFactory% ShaderUpdater% #f)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define AppRendererShaderUpdaterFactory.jcell_instanceC 'jnone)
+(define (AppRendererShaderUpdaterFactory.jstatic_instanceC)
+  (JR.clinitChain ShaderUpdater%)
+  (when (eq? AppRendererShaderUpdaterFactory.jcell_instanceC 'jnone) (set! AppRendererShaderUpdaterFactory.jcell_instanceC (AppRendererShaderUpdaterFactory.jnew_0)))
+  AppRendererShaderUpdaterFactory.jcell_instanceC)
+(define (AppRendererShaderUpdaterFactory.jsetstatic_instanceC value)
+  (JR.clinitChain ShaderUpdater%) (set! AppRendererShaderUpdaterFactory.jcell_instanceC value))
 
-local AppRendererShaderUpdaterFactory = {}
-AppRendererShaderUpdaterFactory.__index = AppRendererShaderUpdaterFactory
-AppRendererShaderUpdaterFactory.className = "AppRendererShaderUpdaterFactory"
-setmetatable(AppRendererShaderUpdaterFactory, {__index = ShaderUpdater})
+(define (AppRendererShaderUpdaterFactory.jinit_0 this)
+  (ShaderUpdater.jinit_0 this)
+    (set-field! f_NULL_SHADER_COMPOSITE_ARRAY this (JR.newArray JR.null 0))
+    (set-field! f_shaderCompositeArray this (JR.get-field f_NULL_SHADER_COMPOSITE_ARRAY this))
+    (set-field! f_shaderOpenGLProcessorArray this (JR.newArray JR.null 0))
+  (void))
+(define (AppRendererShaderUpdaterFactory.jnew_0)
+  (JR.clinitChain ShaderUpdater%)
+  (define this (new AppRendererShaderUpdaterFactory% [jclass "AppRendererShaderUpdaterFactory"]))
+  (AppRendererShaderUpdaterFactory.jinit_0 this)
+  this)
 
-function AppRendererShaderUpdaterFactory:_init_fields()
-    self.NULL_SHADER_COMPOSITE_ARRAY = java_new_array(nil, 0)
-    self.shaderCompositeArray = self.NULL_SHADER_COMPOSITE_ARRAY
-    self.shaderOpenGLProcessorArray = java_new_array(nil, 0)
-end
-
-function AppRendererShaderUpdaterFactory.new()
-    local self = setmetatable(ShaderUpdater.new(), AppRendererShaderUpdaterFactory)
-    self:_init_fields()
-    return self
-end
-
-
-function AppRendererShaderUpdaterFactory.getInstance()
-        return AppRendererShaderUpdaterFactory.instanceC
-end
+(define (AppRendererShaderUpdaterFactory.jm_getInstance_0)
+  (JR.clinitChain ShaderUpdater%)
+    (let ()
+      (let/ec jreturn
+        (jreturn (AppRendererShaderUpdaterFactory.jstatic_instanceC)))))
 
 
-function AppRendererShaderUpdaterFactory:getTestShaders()
-        return self.shaderOpenGLProcessorArray
-end
-
-
-function AppRendererShaderUpdaterFactory:setShaderComposite(object3d)
-end
-
-AppRendererShaderUpdaterFactory.instanceC = AppRendererShaderUpdaterFactory.new()
-
-return AppRendererShaderUpdaterFactory
 

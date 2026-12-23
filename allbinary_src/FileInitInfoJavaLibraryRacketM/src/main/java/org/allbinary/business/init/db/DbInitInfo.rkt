@@ -1,234 +1,207 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2011 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.business.init.db
+#lang racket/base
+;; 
+;; AllBinary Open License Version 1 
+;; Copyright (c) 2011 AllBinary 
+;;  
+;; By agreeing to this license you and any business entity you represent are 
+;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;  
+;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;  
+;; Created By: Travis Berthelot 
+;;   
+;; Generated Code Do Not Modify
+;; package org.allbinary.business.init.db
 
-local FREEBLISKET_PATH_GLOBALS = require("org.allbinary.globals.FREEBLISKET_PATH_GLOBALS")
-local URLGLOBALS = require("org.allbinary.globals.URLGLOBALS")
-local HttpData = require("org.allbinary.logic.communication.http.HttpData")
-local PreLogUtil = require("org.allbinary.logic.communication.log.PreLogUtil")
-local LogConfigTypeFactory = require("org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory")
-local LogConfigTypes = require("org.allbinary.logic.communication.log.config.type.LogConfigTypes")
-local AbDataInputStream = require("org.allbinary.logic.io.AbDataInputStream")
-local AbDataOutputStream = require("org.allbinary.logic.io.AbDataOutputStream")
-local AbFileInputStream = require("org.allbinary.logic.io.AbFileInputStream")
-local DataOutputStreamFactory = require("org.allbinary.logic.io.DataOutputStreamFactory")
-local StreamUtil = require("org.allbinary.logic.io.StreamUtil")
-local AbFile = require("org.allbinary.logic.io.file.AbFile")
-local Directory = require("org.allbinary.logic.io.file.directory.Directory")
-local AbPath = require("org.allbinary.logic.io.path.AbPath")
-local StringUtil = require("org.allbinary.logic.string.StringUtil")
-local DatabaseEncoder = require("org.allbinary.logic.system.security.crypt.DatabaseEncoder")
-local WeakCrypt = require("org.allbinary.logic.system.security.crypt.WeakCrypt")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
-local DbConnectionInfo = require("org.allbinary.business.init.db.DbConnectionInfo")
+(require racket/class racket/lazy-require
+  "../../../../../allbinary_java.rkt"
+  "./DbConnectionInfo.rkt")
+(lazy-require ["../../../../../org/allbinary/globals/FREEBLISKET_PATH_GLOBALS.rkt" (FREEBLISKET_PATH_GLOBALS.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/globals/URLGLOBALS.rkt" (URLGLOBALS.jm_getWebappPath_0)])
+(lazy-require ["../../../../../org/allbinary/logic/communication/http/HttpData.rkt" (HttpData.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/logic/communication/log/PreLogUtil.rkt" (PreLogUtil.jm_putOE_4 PreLogUtil.jm_put_3)])
+(lazy-require ["../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.rkt" (LogConfigTypeFactory.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.rkt" (LogConfigTypes.jstatic_LOGGING)])
+(lazy-require ["../../../../../org/allbinary/logic/io/AbDataInputStream.rkt" (AbDataInputStream.jnew_1)])
+(lazy-require ["../../../../../org/allbinary/logic/io/AbFileInputStream.rkt" (AbFileInputStream.jm_createFromAbFile_1)])
+(lazy-require ["../../../../../org/allbinary/logic/io/DataOutputStreamFactory.rkt" (DataOutputStreamFactory.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/logic/io/StreamUtil.rkt" (StreamUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/logic/io/file/AbFile.rkt" (AbFile.jm_createAbFileFromAbPath_1)])
+(lazy-require ["../../../../../org/allbinary/logic/io/file/directory/Directory.rkt" (Directory.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/logic/io/path/AbPath.rkt" (AbPath.jnew_2)])
+(lazy-require ["../../../../../org/allbinary/logic/string/StringUtil.rkt" (StringUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/logic/system/security/crypt/DatabaseEncoder.rkt" (DatabaseEncoder.jm_encode_1 DatabaseEncoder.jm_decode_1)])
+(lazy-require ["../../../../../org/allbinary/logic/system/security/crypt/WeakCrypt.rkt" (WeakCrypt.jnew_1)])
+(lazy-require ["../../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
+(provide (all-defined-out))
+(provide (all-from-out "./DbConnectionInfo.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define DbInitInfo%
+  (class DbConnectionInfo%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.business.init.db.DbInitInfo")
+    (field [f_commonStrings JR.null])
+    (field [f_directory JR.null])
+    (field [f_httpData JR.null])
+    (field [f_GET_URL JR.null])
+    (field [f_PACKAGE JR.null])
+    (field [f_initFileName JR.null])
+    (field [f_hasRead #f])
+    (define/override (jm_getUrl_0)
+    (let ([_url JR.null])
+      (let/ec jreturn
+        (set! _url (super jm_getUrl_0))
+        (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_PRELOADER (LogConfigTypeFactory.jm_getInstance_0)))
+            (begin
+            (PreLogUtil.jm_put_3 (JR.concat (JR.get-field f_URL_LABEL (JR.get-field f_httpData this)) _url) this (JR.get-field f_GET_URL this))))
+        (jreturn _url))))
+    (define/public (jm_write_0)
+    (let ([_PATH JR.null][_FILEABPATH JR.null][_newFile JR.null][_dataOutputStream JR.null][_cryptedJdbcDriver JR.null][_cryptedName JR.null][_cryptedUserName JR.null][_cryptedPassword JR.null][_cryptedSchema JR.null][_cryptedServer JR.null][_cryptedPort JR.null])
+      (let/ec jreturn
+        (set! _PATH (AbPath.jnew_2 (JR.concat (URLGLOBALS.jm_getWebappPath_0) (JR.get-field f_PACKAGE this)) (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0))))
+        (JR.send (JR.get-field f_directory this) jm_create_1 _PATH)
+        (set! _FILEABPATH (AbPath.jnew_2 (JR.concat (URLGLOBALS.jm_getWebappPath_0) (JR.get-field f_PACKAGE this)) (JR.get-field f_initFileName this)))
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_PRELOADERERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (PreLogUtil.jm_putOE_4 (JR.concat "Failed Write: " (JR.send _FILEABPATH jm_toString_0)) this "write" _e)))))])
+            (set! _newFile (AbFile.jm_createAbFileFromAbPath_1 _FILEABPATH))
+            (JR.send _newFile jm_createNewFile_0)
+            (set! _dataOutputStream (JR.send (DataOutputStreamFactory.jm_getInstance_0) jm_getInstanceForAbFile_1 _newFile))
+            (dynamic-wind void (lambda () (begin
+                (set! _cryptedJdbcDriver (JR.send (JR.send (WeakCrypt.jnew_1 1) jm_encrypt_1 (JR.send this jm_getJdbcDriver_0)) jm_getBytes_0))
+                (set! _cryptedName (JR.send (JR.send (WeakCrypt.jnew_1 2) jm_encrypt_1 (JR.send this jm_getName_0)) jm_getBytes_0))
+                (set! _cryptedUserName (JR.send (JR.send (WeakCrypt.jnew_1 3) jm_encrypt_1 (JR.send this jm_getUserName_0)) jm_getBytes_0))
+                (set! _cryptedPassword (JR.send (JR.send (WeakCrypt.jnew_1 4) jm_encrypt_1 (JR.send this jm_getPassword_0)) jm_getBytes_0))
+                (set! _cryptedSchema (JR.send (JR.send (WeakCrypt.jnew_1 5) jm_encrypt_1 (JR.send this jm_getSchema_0)) jm_getBytes_0))
+                (set! _cryptedServer (JR.send (JR.send (WeakCrypt.jnew_1 6) jm_encrypt_1 (JR.send this jm_getServer_0)) jm_getBytes_0))
+                (set! _cryptedPort (JR.send (JR.send (WeakCrypt.jnew_1 7) jm_encrypt_1 (JR.send this jm_getPort_0)) jm_getBytes_0))
+                (JR.send _dataOutputStream jm_writeUTF_1 (DatabaseEncoder.jm_encode_1 _cryptedJdbcDriver))
+                (JR.send _dataOutputStream jm_writeUTF_1 (DatabaseEncoder.jm_encode_1 _cryptedName))
+                (JR.send _dataOutputStream jm_writeUTF_1 (DatabaseEncoder.jm_encode_1 _cryptedUserName))
+                (JR.send _dataOutputStream jm_writeUTF_1 (DatabaseEncoder.jm_encode_1 _cryptedPassword))
+                (JR.send _dataOutputStream jm_writeUTF_1 (DatabaseEncoder.jm_encode_1 _cryptedSchema))
+                (JR.send _dataOutputStream jm_writeUTF_1 (DatabaseEncoder.jm_encode_1 _cryptedServer))
+                (JR.send _dataOutputStream jm_writeUTF_1 (DatabaseEncoder.jm_encode_1 _cryptedPort))
+                (JR.set-field! f_hasRead this #f)))
+                (lambda ()
+                (JR.send (StreamUtil.jm_getInstance_0) jm_close_1 _dataOutputStream)))))))
+    (define/public (jm_load_0)
+    (let ([_FILEABPATH JR.null][_file JR.null][_iFile JR.null][_iData JR.null][_decryptedJdbcDriver JR.null][_decryptedName JR.null][_decryptedUserName JR.null][_decryptedPassword JR.null][_decryptedSchema JR.null][_decryptedServer JR.null][_decryptedPort JR.null][_stringUtil JR.null])
+      (let/ec jreturn
+        (set! _FILEABPATH (AbPath.jnew_2 (JR.concat (URLGLOBALS.jm_getWebappPath_0) (JR.get-field f_PACKAGE this)) (JR.get-field f_initFileName this)))
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_PRELOADERERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (PreLogUtil.jm_putOE_4 (JR.concat "Failed Loading: " (JR.send _FILEABPATH jm_toString_0)) this (JR.get-field f_LOAD (JR.get-field f_commonStrings this)) _e)))))])
+            (set! _file (AbFile.jm_createAbFileFromAbPath_1 _FILEABPATH))
+            (if (JR.send _file jm_isFile_0)
+                (begin
+                (set! _iFile (AbFileInputStream.jm_createFromAbFile_1 _file))
+                (set! _iData (AbDataInputStream.jnew_1 _iFile))
+                (dynamic-wind void (lambda () (begin
+                    (set! _decryptedJdbcDriver (JR.copyString (DatabaseEncoder.jm_decode_1 (JR.send _iData jm_readUTF_0))))
+                    (set! _decryptedName (JR.copyString (DatabaseEncoder.jm_decode_1 (JR.send _iData jm_readUTF_0))))
+                    (set! _decryptedUserName (JR.copyString (DatabaseEncoder.jm_decode_1 (JR.send _iData jm_readUTF_0))))
+                    (set! _decryptedPassword (JR.copyString (DatabaseEncoder.jm_decode_1 (JR.send _iData jm_readUTF_0))))
+                    (set! _decryptedSchema (JR.copyString (DatabaseEncoder.jm_decode_1 (JR.send _iData jm_readUTF_0))))
+                    (set! _decryptedServer (JR.copyString (DatabaseEncoder.jm_decode_1 (JR.send _iData jm_readUTF_0))))
+                    (set! _decryptedPort (JR.copyString (DatabaseEncoder.jm_decode_1 (JR.send _iData jm_readUTF_0))))
+                    (JR.send this jm_setJdbcDriver_1 (JR.send (WeakCrypt.jnew_1 1) jm_decrypt_1 _decryptedJdbcDriver))
+                    (JR.send this jm_setName_1 (JR.send (WeakCrypt.jnew_1 2) jm_decrypt_1 _decryptedName))
+                    (JR.send this jm_setUserName_1 (JR.send (WeakCrypt.jnew_1 3) jm_decrypt_1 _decryptedUserName))
+                    (JR.send this jm_setPassword_1 (JR.send (WeakCrypt.jnew_1 4) jm_decrypt_1 _decryptedPassword))
+                    (JR.send this jm_setSchema_1 (JR.send (WeakCrypt.jnew_1 5) jm_decrypt_1 _decryptedSchema))
+                    (JR.send this jm_setServer_1 (JR.send (WeakCrypt.jnew_1 6) jm_decrypt_1 _decryptedServer))
+                    (JR.send this jm_setPort_1 (JR.send (WeakCrypt.jnew_1 7) jm_decrypt_1 _decryptedPort))
+                    (set! _stringUtil (StringUtil.jm_getInstance_0))))
+                    (lambda ()
+                    (JR.send (StreamUtil.jm_getInstance_0) jm_close_1 _iData))))
+                (begin
+                (JR.set-field! f_hasRead this #f)
+                (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_PRELOADER (LogConfigTypeFactory.jm_getInstance_0)))
+                    (begin
+                    (PreLogUtil.jm_put_3 (JR.concat "Not a File - Failed Loading: " (JR.send _FILEABPATH jm_toString_0)) this (JR.get-field f_LOAD (JR.get-field f_commonStrings this)))))))))))
+    (define/public (jm_setHasRead_1 _value)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_hasRead this _value))))
+    (define/public (jm_updateIfNeeded_0)
+    (let ()
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_PRELOADERERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (PreLogUtil.jm_putOE_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this "updateIfNeeded" _e)))))])
+            (when (not (JR.get-field f_hasRead this))
+                (begin
+                (JR.set-field! f_hasRead this #t)
+                (JR.send this jm_load_0)))))))
+    (define/override (jm_getName_0)
+    (let ()
+      (let/ec jreturn
+        (JR.send this jm_updateIfNeeded_0)
+        (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_PRELOADER (LogConfigTypeFactory.jm_getInstance_0)))
+            (begin
+            (PreLogUtil.jm_put_3 (JR.concat "Name: " (super jm_getName_0)) this "getName")))
+        (jreturn (super jm_getName_0)))))
+    (define/override (jm_getUserName_0)
+    (let ()
+      (let/ec jreturn
+        (JR.send this jm_updateIfNeeded_0)
+        (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_PRELOADER (LogConfigTypeFactory.jm_getInstance_0)))
+            (begin
+            (PreLogUtil.jm_put_3 (JR.concat "Name: " (JR.str (super jm_getUserName_0))) this "getUserName")))
+        (jreturn (super jm_getUserName_0)))))
+    (define/override (jm_getPassword_0)
+    (let ()
+      (let/ec jreturn
+        (JR.send this jm_updateIfNeeded_0)
+        (jreturn (super jm_getPassword_0)))))
+    (define/override (jm_getSchema_0)
+    (let ()
+      (let/ec jreturn
+        (JR.send this jm_updateIfNeeded_0)
+        (jreturn (super jm_getSchema_0)))))
+    (define/override (jm_getServer_0)
+    (let ()
+      (let/ec jreturn
+        (JR.send this jm_updateIfNeeded_0)
+        (jreturn (super jm_getServer_0)))))
+    (define/override (jm_getPort_0)
+    (let ()
+      (let/ec jreturn
+        (JR.send this jm_updateIfNeeded_0)
+        (jreturn (super jm_getPort_0)))))))
+(define (DbInitInfo.jclassValue) DbInitInfo%)
+(JR.registerType "DbInitInfo" DbInitInfo%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! DbInitInfo% DbConnectionInfo% #f)
 
-local DbInitInfo = {}
-DbInitInfo.__index = DbInitInfo
-DbInitInfo.className = "DbInitInfo"
-setmetatable(DbInitInfo, {__index = DbConnectionInfo})
-
-function DbInitInfo:_init_fields()
-    self.commonStrings = CommonStrings.getInstance()
-    self.directory = Directory.getInstance()
-    self.httpData = HttpData.getInstance()
-    self.GET_URL = "getUrl"
-    self.PACKAGE = self.FREEBLISKET_PATH_GLOBALS:getInstance().DBINITPATH
-    self.initFileName = nil
-    self.hasRead = false
-end
-
-
-function DbInitInfo.new(initFileName, read)
-    local self = setmetatable(DbConnectionInfo.new(), DbInitInfo)
-    self:_init_fields()
-        -- super(...) made self above
-        self.initFileName = initFileName
-        if read then
-            self:updateIfNeeded()
-        else
-            self:setHasRead(true)
-        end
-    return self
-end
-
-
-function DbInitInfo:getUrl()
-        local url = DbConnectionInfo.getUrl(self)
-        if LogConfigTypes.LOGGING:contains(LogConfigTypeFactory.getInstance().PRELOADER) then
-            PreLogUtil.put(tostring(self.httpData.URL_LABEL) .. url, self, self.GET_URL)
-        end
-        return url
-end
-
-
--- throws Exception
-function DbInitInfo:write()
-        local PATH = AbPath.new(tostring(self.URLGLOBALS:getWebappPath()) .. self.PACKAGE, StringUtil.getInstance().EMPTY_STRING)
-        self.directory:create(PATH)
-        local FILEABPATH = AbPath.new(tostring(self.URLGLOBALS:getWebappPath()) .. self.PACKAGE, self.initFileName)
-        local try_ok, try_error = pcall(function()
-            local newFile = AbFile.createAbFileFromAbPath(FILEABPATH)
-            newFile:createNewFile()
-            local dataOutputStream = DataOutputStreamFactory.getInstance():getInstanceForAbFile(newFile)
-            local try_ok, try_error = pcall(function()
-                local cryptedJdbcDriver = WeakCrypt.new(1):encrypt(self:getJdbcDriver()):getBytes()
-                local cryptedName = WeakCrypt.new(2):encrypt(self:getName()):getBytes()
-                local cryptedUserName = WeakCrypt.new(3):encrypt(self:getUserName()):getBytes()
-                local cryptedPassword = WeakCrypt.new(4):encrypt(self:getPassword()):getBytes()
-                local cryptedSchema = WeakCrypt.new(5):encrypt(self:getSchema()):getBytes()
-                local cryptedServer = WeakCrypt.new(6):encrypt(self:getServer()):getBytes()
-                local cryptedPort = WeakCrypt.new(7):encrypt(self:getPort()):getBytes()
-                dataOutputStream:writeUTF(DatabaseEncoder.encode(cryptedJdbcDriver))
-                dataOutputStream:writeUTF(DatabaseEncoder.encode(cryptedName))
-                dataOutputStream:writeUTF(DatabaseEncoder.encode(cryptedUserName))
-                dataOutputStream:writeUTF(DatabaseEncoder.encode(cryptedPassword))
-                dataOutputStream:writeUTF(DatabaseEncoder.encode(cryptedSchema))
-                dataOutputStream:writeUTF(DatabaseEncoder.encode(cryptedServer))
-                dataOutputStream:writeUTF(DatabaseEncoder.encode(cryptedPort))
-                self.hasRead = false
-            end)
-            do -- finally
-                StreamUtil.getInstance():close(dataOutputStream)
-            end
-            if not try_ok then error(try_error, 0) end
-        end)
-        if not try_ok then
-            local e = try_error
-            if LogConfigTypes.LOGGING:contains(LogConfigTypeFactory.getInstance().PRELOADERERROR) then
-                PreLogUtil.putOE("Failed Write: " .. tostring(FILEABPATH), self, "write", e)
-            end
-        end
-end
-
-
--- throws Exception
-function DbInitInfo:load()
-        local FILEABPATH = AbPath.new(tostring(self.URLGLOBALS:getWebappPath()) .. self.PACKAGE, self.initFileName)
-        local try_ok, try_error = pcall(function()
-            local file = AbFile.createAbFileFromAbPath(FILEABPATH)
-            if file:isFile() then
-                local iFile = AbFileInputStream.createFromAbFile(file)
-                local iData = AbDataInputStream.new(iFile)
-                local try_ok, try_error = pcall(function()
-                    local decryptedJdbcDriver = tostring(DatabaseEncoder.decode(iData:readUTF()))
-                    local decryptedName = tostring(DatabaseEncoder.decode(iData:readUTF()))
-                    local decryptedUserName = tostring(DatabaseEncoder.decode(iData:readUTF()))
-                    local decryptedPassword = tostring(DatabaseEncoder.decode(iData:readUTF()))
-                    local decryptedSchema = tostring(DatabaseEncoder.decode(iData:readUTF()))
-                    local decryptedServer = tostring(DatabaseEncoder.decode(iData:readUTF()))
-                    local decryptedPort = tostring(DatabaseEncoder.decode(iData:readUTF()))
-                    self:setJdbcDriver(WeakCrypt.new(1):decrypt(decryptedJdbcDriver))
-                    self:setName(WeakCrypt.new(2):decrypt(decryptedName))
-                    self:setUserName(WeakCrypt.new(3):decrypt(decryptedUserName))
-                    self:setPassword(WeakCrypt.new(4):decrypt(decryptedPassword))
-                    self:setSchema(WeakCrypt.new(5):decrypt(decryptedSchema))
-                    self:setServer(WeakCrypt.new(6):decrypt(decryptedServer))
-                    self:setPort(WeakCrypt.new(7):decrypt(decryptedPort))
-                    local stringUtil = StringUtil.getInstance()
-                end)
-                do -- finally
-                    StreamUtil.getInstance():close(iData)
-                end
-                if not try_ok then error(try_error, 0) end
-            else
-                self.hasRead = false
-                if LogConfigTypes.LOGGING:contains(LogConfigTypeFactory.getInstance().PRELOADER) then
-                    PreLogUtil.put("Not a File - Failed Loading: " .. tostring(FILEABPATH), self, self.commonStrings.LOAD)
-                end
-            end
-        end)
-        if not try_ok then
-            local e = try_error
-            if LogConfigTypes.LOGGING:contains(LogConfigTypeFactory.getInstance().PRELOADERERROR) then
-                PreLogUtil.putOE("Failed Loading: " .. tostring(FILEABPATH), self, self.commonStrings.LOAD, e)
-            end
-        end
-end
-
-
-function DbInitInfo:setHasRead(value)
-        self.hasRead = value
-end
-
-
-function DbInitInfo:updateIfNeeded()
-        local try_ok, try_error = pcall(function()
-            if not self.hasRead then
-                self.hasRead = true
-                self:load()
-            end
-        end)
-        if not try_ok then
-            local e = try_error
-            if LogConfigTypes.LOGGING:contains(LogConfigTypeFactory.getInstance().PRELOADERERROR) then
-                PreLogUtil.putOE(self.commonStrings.EXCEPTION, self, "updateIfNeeded", e)
-            end
-        end
-end
-
-
-function DbInitInfo:getName()
-        self:updateIfNeeded()
-        if LogConfigTypes.LOGGING:contains(LogConfigTypeFactory.getInstance().PRELOADER) then
-            PreLogUtil.put("Name: " .. DbConnectionInfo.getName(self), self, "getName")
-        end
-        return DbConnectionInfo.getName(self)
-end
-
-
-function DbInitInfo:getUserName()
-        self:updateIfNeeded()
-        if LogConfigTypes.LOGGING:contains(LogConfigTypeFactory.getInstance().PRELOADER) then
-            PreLogUtil.put("Name: " .. tostring(DbConnectionInfo.getUserName(self)), self, "getUserName")
-        end
-        return DbConnectionInfo.getUserName(self)
-end
+(define (DbInitInfo.jinit_2 this _initFileName _read)
+  (DbConnectionInfo.jinit_0 this)
+    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    (set-field! f_directory this (Directory.jm_getInstance_0))
+    (set-field! f_httpData this (HttpData.jm_getInstance_0))
+    (set-field! f_GET_URL this "getUrl")
+    (set-field! f_PACKAGE this (JR.get-field f_DBINITPATH (FREEBLISKET_PATH_GLOBALS.jm_getInstance_0)))
+    
+    (set-field! f_hasRead this #f)
+    (let ()
+      (let/ec jreturn
+        (void)
+        (JR.set-field! f_initFileName this _initFileName)
+        (if _read
+            (begin
+            (JR.send this jm_updateIfNeeded_0))
+            (begin
+            (JR.send this jm_setHasRead_1 #t))))))
+(define (DbInitInfo.jnew_2 _initFileName _read)
+  (JR.clinitChain DbConnectionInfo%)
+  (define this (new DbInitInfo% [jclass "DbInitInfo"]))
+  (DbInitInfo.jinit_2 this _initFileName _read)
+  this)
 
 
-function DbInitInfo:getPassword()
-        self:updateIfNeeded()
-        return DbConnectionInfo.getPassword(self)
-end
-
-
-function DbInitInfo:getSchema()
-        self:updateIfNeeded()
-        return DbConnectionInfo.getSchema(self)
-end
-
-
-function DbInitInfo:getServer()
-        self:updateIfNeeded()
-        return DbConnectionInfo.getServer(self)
-end
-
-
-function DbInitInfo:getPort()
-        self:updateIfNeeded()
-        return DbConnectionInfo.getPort(self)
-end
-
-return DbInitInfo
 

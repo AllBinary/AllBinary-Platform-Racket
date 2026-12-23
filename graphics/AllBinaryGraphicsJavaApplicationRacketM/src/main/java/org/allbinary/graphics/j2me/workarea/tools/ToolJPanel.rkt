@@ -1,362 +1,345 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.graphics.j2me.workarea.tools
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.graphics.j2me.workarea.tools
 
-local JPanel = require("org.allbinary.graphics.j2me.workarea.tools.JPanel")
+(require racket/class racket/lazy-require
+  "../../../../../../allbinary_java.rkt"
+  "../../../../../../java/awt/Font.rkt"
+  "../../../../../../java/awt/GridLayout.rkt"
+  "../../../../../../java/awt/event/MouseAdapter.rkt"
+  "../../../../../../java/awt/event/MouseEvent.rkt")
+(lazy-require ["./LinesGraphicItem.rkt" (LinesGraphicItem.jm_getStaticName_0)])
+(lazy-require ["./ToolFactory.rkt" (ToolFactory.jm_getInstance_0)])
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define ToolJPanel%
+  (class JPanel%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.j2me.workarea.tools.ToolJPanel")
+    (field [f_arcJButton JR.null])
+    (field [f_charJButton JR.null])
+    (field [f_colorJList JR.null])
+    (field [f_colorJPanel JR.null])
+    (field [f_dottedArcJButton JR.null])
+    (field [f_dottedFillArcJButton JR.null])
+    (field [f_dottedFillRectJButton JR.null])
+    (field [f_dottedFillRountRectJButton JR.null])
+    (field [f_dottedLineJButton JR.null])
+    (field [f_dottedRectButton JR.null])
+    (field [f_fillArcJButton JR.null])
+    (field [f_fillRectJButton JR.null])
+    (field [f_fillRoundRectJButton JR.null])
+    (field [f_imageJButton JR.null])
+    (field [f_lineJButton JR.null])
+    (field [f_rectJButton JR.null])
+    (field [f_roundRectJButton JR.null])
+    (field [f_stringJButton JR.null])
+    (define/public (jm_initComponents_0)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_lineJButton this (JButton.jnew_0))
+        (JR.set-field! f_rectJButton this (JButton.jnew_0))
+        (JR.set-field! f_arcJButton this (JButton.jnew_0))
+        (JR.set-field! f_stringJButton this (JButton.jnew_0))
+        (JR.set-field! f_charJButton this (JButton.jnew_0))
+        (JR.set-field! f_roundRectJButton this (JButton.jnew_0))
+        (JR.set-field! f_imageJButton this (JButton.jnew_0))
+        (JR.set-field! f_fillArcJButton this (JButton.jnew_0))
+        (JR.set-field! f_fillRectJButton this (JButton.jnew_0))
+        (JR.set-field! f_fillRoundRectJButton this (JButton.jnew_0))
+        (JR.set-field! f_dottedLineJButton this (JButton.jnew_0))
+        (JR.set-field! f_dottedRectButton this (JButton.jnew_0))
+        (JR.set-field! f_dottedArcJButton this (JButton.jnew_0))
+        (JR.set-field! f_dottedFillRectJButton this (JButton.jnew_0))
+        (JR.set-field! f_dottedFillArcJButton this (JButton.jnew_0))
+        (JR.set-field! f_dottedFillRountRectJButton this (JButton.jnew_0))
+        (JR.set-field! f_colorJPanel this (JPanel.jnew_0))
+        (JR.set-field! f_colorJList this (JList.jnew_0))
+        (JR.send this jm_setLayout_1 (GridLayout.jnew_2 17 1))
+        (JR.send (JR.get-field f_lineJButton this) jm_setFont_1 (Font.jnew_3 "Dialog" 0 10))
+        (JR.send (JR.get-field f_lineJButton this) jm_setText_1 (LinesGraphicItem.jm_getStaticName_0))
+        (JR.send (JR.get-field f_lineJButton this) jm_addMouseListener_1 (let* (
+      [janon_m1 (lambda (janonSelf _evt)
+    (let ()
+      (let/ec jreturn
+                (send this jm_lineJButtonMouseClicked_1 _evt))))]
+      [janon (new (class MouseAdapter% (super-new)
+        (define/public (jm_mouseClicked_1 _evt) (janon_m1 this _evt))) [jclass "MouseAdapter"])])
+    janon))
+        (JR.send this jm_add_1 (JR.get-field f_lineJButton this))
+        (JR.send (JR.get-field f_rectJButton this) jm_setFont_1 (Font.jnew_3 "Dialog" 0 10))
+        (JR.send (JR.get-field f_rectJButton this) jm_setText_1 "Rect")
+        (JR.send (JR.get-field f_rectJButton this) jm_addMouseListener_1 (let* (
+      [janon_m1 (lambda (janonSelf _evt)
+    (let ()
+      (let/ec jreturn
+                (send this jm_rectJButtonMouseClicked_1 _evt))))]
+      [janon (new (class MouseAdapter% (super-new)
+        (define/public (jm_mouseClicked_1 _evt) (janon_m1 this _evt))) [jclass "MouseAdapter"])])
+    janon))
+        (JR.send this jm_add_1 (JR.get-field f_rectJButton this))
+        (JR.send (JR.get-field f_arcJButton this) jm_setFont_1 (Font.jnew_3 "Dialog" 0 10))
+        (JR.send (JR.get-field f_arcJButton this) jm_setText_1 "Arc")
+        (JR.send (JR.get-field f_arcJButton this) jm_addMouseListener_1 (let* (
+      [janon_m1 (lambda (janonSelf _evt)
+    (let ()
+      (let/ec jreturn
+                (send this jm_arcJButtonMousePressed_1 _evt))))]
+      [janon (new (class MouseAdapter% (super-new)
+        (define/public (jm_mousePressed_1 _evt) (janon_m1 this _evt))) [jclass "MouseAdapter"])])
+    janon))
+        (JR.send this jm_add_1 (JR.get-field f_arcJButton this))
+        (JR.send (JR.get-field f_stringJButton this) jm_setFont_1 (Font.jnew_3 "Dialog" 0 10))
+        (JR.send (JR.get-field f_stringJButton this) jm_setText_1 "String")
+        (JR.send (JR.get-field f_stringJButton this) jm_addMouseListener_1 (let* (
+      [janon_m1 (lambda (janonSelf _evt)
+    (let ()
+      (let/ec jreturn
+                (send this jm_stringJButtonMousePressed_1 _evt))))]
+      [janon (new (class MouseAdapter% (super-new)
+        (define/public (jm_mousePressed_1 _evt) (janon_m1 this _evt))) [jclass "MouseAdapter"])])
+    janon))
+        (JR.send this jm_add_1 (JR.get-field f_stringJButton this))
+        (JR.send (JR.get-field f_charJButton this) jm_setFont_1 (Font.jnew_3 "Dialog" 0 10))
+        (JR.send (JR.get-field f_charJButton this) jm_setText_1 "Char")
+        (JR.send (JR.get-field f_charJButton this) jm_addMouseListener_1 (let* (
+      [janon_m1 (lambda (janonSelf _evt)
+    (let ()
+      (let/ec jreturn
+                (send this jm_charJButtonMousePressed_1 _evt))))]
+      [janon (new (class MouseAdapter% (super-new)
+        (define/public (jm_mousePressed_1 _evt) (janon_m1 this _evt))) [jclass "MouseAdapter"])])
+    janon))
+        (JR.send this jm_add_1 (JR.get-field f_charJButton this))
+        (JR.send (JR.get-field f_roundRectJButton this) jm_setFont_1 (Font.jnew_3 "Dialog" 0 10))
+        (JR.send (JR.get-field f_roundRectJButton this) jm_setText_1 "Round Rect")
+        (JR.send (JR.get-field f_roundRectJButton this) jm_addMouseListener_1 (let* (
+      [janon_m1 (lambda (janonSelf _evt)
+    (let ()
+      (let/ec jreturn
+                (send this jm_roundRectJButtonMousePressed_1 _evt))))]
+      [janon (new (class MouseAdapter% (super-new)
+        (define/public (jm_mousePressed_1 _evt) (janon_m1 this _evt))) [jclass "MouseAdapter"])])
+    janon))
+        (JR.send this jm_add_1 (JR.get-field f_roundRectJButton this))
+        (JR.send (JR.get-field f_imageJButton this) jm_setFont_1 (Font.jnew_3 "Dialog" 0 10))
+        (JR.send (JR.get-field f_imageJButton this) jm_setText_1 "Image")
+        (JR.send (JR.get-field f_imageJButton this) jm_addMouseListener_1 (let* (
+      [janon_m1 (lambda (janonSelf _evt)
+    (let ()
+      (let/ec jreturn
+                (send this jm_imageJButtonMousePressed_1 _evt))))]
+      [janon (new (class MouseAdapter% (super-new)
+        (define/public (jm_mousePressed_1 _evt) (janon_m1 this _evt))) [jclass "MouseAdapter"])])
+    janon))
+        (JR.send this jm_add_1 (JR.get-field f_imageJButton this))
+        (JR.send (JR.get-field f_fillArcJButton this) jm_setFont_1 (Font.jnew_3 "Dialog" 0 10))
+        (JR.send (JR.get-field f_fillArcJButton this) jm_setText_1 "Fill Arc")
+        (JR.send (JR.get-field f_fillArcJButton this) jm_addMouseListener_1 (let* (
+      [janon_m1 (lambda (janonSelf _evt)
+    (let ()
+      (let/ec jreturn
+                (send this jm_fillArcJButtonMousePressed_1 _evt))))]
+      [janon (new (class MouseAdapter% (super-new)
+        (define/public (jm_mousePressed_1 _evt) (janon_m1 this _evt))) [jclass "MouseAdapter"])])
+    janon))
+        (JR.send this jm_add_1 (JR.get-field f_fillArcJButton this))
+        (JR.send (JR.get-field f_fillRectJButton this) jm_setFont_1 (Font.jnew_3 "Dialog" 0 10))
+        (JR.send (JR.get-field f_fillRectJButton this) jm_setText_1 "Fill Rect")
+        (JR.send (JR.get-field f_fillRectJButton this) jm_addMouseListener_1 (let* (
+      [janon_m1 (lambda (janonSelf _evt)
+    (let ()
+      (let/ec jreturn
+                (send this jm_fillRectJButtonMousePressed_1 _evt))))]
+      [janon (new (class MouseAdapter% (super-new)
+        (define/public (jm_mousePressed_1 _evt) (janon_m1 this _evt))) [jclass "MouseAdapter"])])
+    janon))
+        (JR.send this jm_add_1 (JR.get-field f_fillRectJButton this))
+        (JR.send (JR.get-field f_fillRoundRectJButton this) jm_setFont_1 (Font.jnew_3 "Dialog" 0 10))
+        (JR.send (JR.get-field f_fillRoundRectJButton this) jm_setText_1 "Fill Rnd Rect")
+        (JR.send (JR.get-field f_fillRoundRectJButton this) jm_addMouseListener_1 (let* (
+      [janon_m1 (lambda (janonSelf _evt)
+    (let ()
+      (let/ec jreturn
+                (send this jm_fillRoundRectJButtonMousePressed_1 _evt))))]
+      [janon (new (class MouseAdapter% (super-new)
+        (define/public (jm_mousePressed_1 _evt) (janon_m1 this _evt))) [jclass "MouseAdapter"])])
+    janon))
+        (JR.send this jm_add_1 (JR.get-field f_fillRoundRectJButton this))
+        (JR.send (JR.get-field f_dottedLineJButton this) jm_setFont_1 (Font.jnew_3 "Dialog" 0 10))
+        (JR.send (JR.get-field f_dottedLineJButton this) jm_setText_1 "Dot Line")
+        (JR.send (JR.get-field f_dottedLineJButton this) jm_addMouseListener_1 (let* (
+      [janon_m1 (lambda (janonSelf _evt)
+    (let ()
+      (let/ec jreturn
+                (send this jm_dottedLineJButtonMousePressed_1 _evt))))]
+      [janon (new (class MouseAdapter% (super-new)
+        (define/public (jm_mousePressed_1 _evt) (janon_m1 this _evt))) [jclass "MouseAdapter"])])
+    janon))
+        (JR.send this jm_add_1 (JR.get-field f_dottedLineJButton this))
+        (JR.send (JR.get-field f_dottedRectButton this) jm_setFont_1 (Font.jnew_3 "Dialog" 0 10))
+        (JR.send (JR.get-field f_dottedRectButton this) jm_setText_1 "Dot Rect")
+        (JR.send (JR.get-field f_dottedRectButton this) jm_addMouseListener_1 (let* (
+      [janon_m1 (lambda (janonSelf _evt)
+    (let ()
+      (let/ec jreturn
+                (send this jm_dottedRectButtonMousePressed_1 _evt))))]
+      [janon (new (class MouseAdapter% (super-new)
+        (define/public (jm_mousePressed_1 _evt) (janon_m1 this _evt))) [jclass "MouseAdapter"])])
+    janon))
+        (JR.send this jm_add_1 (JR.get-field f_dottedRectButton this))
+        (JR.send (JR.get-field f_dottedArcJButton this) jm_setFont_1 (Font.jnew_3 "Dialog" 0 10))
+        (JR.send (JR.get-field f_dottedArcJButton this) jm_setText_1 "Dot Arc")
+        (JR.send (JR.get-field f_dottedArcJButton this) jm_addMouseListener_1 (let* (
+      [janon_m1 (lambda (janonSelf _evt)
+    (let ()
+      (let/ec jreturn
+                (send this jm_dottedArcJButtonMousePressed_1 _evt))))]
+      [janon (new (class MouseAdapter% (super-new)
+        (define/public (jm_mousePressed_1 _evt) (janon_m1 this _evt))) [jclass "MouseAdapter"])])
+    janon))
+        (JR.send this jm_add_1 (JR.get-field f_dottedArcJButton this))
+        (JR.send (JR.get-field f_dottedFillRectJButton this) jm_setFont_1 (Font.jnew_3 "Dialog" 0 10))
+        (JR.send (JR.get-field f_dottedFillRectJButton this) jm_setText_1 "Dot Fill Rect")
+        (JR.send (JR.get-field f_dottedFillRectJButton this) jm_addMouseListener_1 (let* (
+      [janon_m1 (lambda (janonSelf _evt)
+    (let ()
+      (let/ec jreturn
+                (send this jm_dottedFillRectJButtonMousePressed_1 _evt))))]
+      [janon (new (class MouseAdapter% (super-new)
+        (define/public (jm_mousePressed_1 _evt) (janon_m1 this _evt))) [jclass "MouseAdapter"])])
+    janon))
+        (JR.send this jm_add_1 (JR.get-field f_dottedFillRectJButton this))
+        (JR.send (JR.get-field f_dottedFillArcJButton this) jm_setFont_1 (Font.jnew_3 "Dialog" 0 10))
+        (JR.send (JR.get-field f_dottedFillArcJButton this) jm_setText_1 "Dot Fill Arc")
+        (JR.send (JR.get-field f_dottedFillArcJButton this) jm_addMouseListener_1 (let* (
+      [janon_m1 (lambda (janonSelf _evt)
+    (let ()
+      (let/ec jreturn
+                (send this jm_dottedFillArcJButtonMousePressed_1 _evt))))]
+      [janon (new (class MouseAdapter% (super-new)
+        (define/public (jm_mousePressed_1 _evt) (janon_m1 this _evt))) [jclass "MouseAdapter"])])
+    janon))
+        (JR.send this jm_add_1 (JR.get-field f_dottedFillArcJButton this))
+        (JR.send (JR.get-field f_dottedFillRountRectJButton this) jm_setFont_1 (Font.jnew_3 "Dialog" 0 10))
+        (JR.send (JR.get-field f_dottedFillRountRectJButton this) jm_setText_1 "Dot Fill Rnd Rect")
+        (JR.send (JR.get-field f_dottedFillRountRectJButton this) jm_addMouseListener_1 (let* (
+      [janon_m1 (lambda (janonSelf _evt)
+    (let ()
+      (let/ec jreturn
+                (send this jm_dottedFillRountRectJButtonMousePressed_1 _evt))))]
+      [janon (new (class MouseAdapter% (super-new)
+        (define/public (jm_mousePressed_1 _evt) (janon_m1 this _evt))) [jclass "MouseAdapter"])])
+    janon))
+        (JR.send this jm_add_1 (JR.get-field f_dottedFillRountRectJButton this))
+        (JR.send (JR.get-field f_colorJPanel this) jm_setLayout_1 (GridLayout.jnew_2 1 1))
+        (JR.send (JR.get-field f_colorJPanel this) jm_add_1 (JR.get-field f_colorJList this))
+        (JR.send this jm_add_1 (JR.get-field f_colorJPanel this)))))
+    (define/public (jm_dottedFillRountRectJButtonMousePressed_1 _evt)
+    (let ()
+      (let/ec jreturn
+        (JR.send (ToolFactory.jm_getInstance_0) jm_setSelectedTool_1 (JR.send (JR.get-field f_dottedFillRountRectJButton this) jm_getText_0)))))
+    (define/public (jm_dottedFillArcJButtonMousePressed_1 _evt)
+    (let ()
+      (let/ec jreturn
+        (JR.send (ToolFactory.jm_getInstance_0) jm_setSelectedTool_1 (JR.send (JR.get-field f_dottedFillArcJButton this) jm_getText_0)))))
+    (define/public (jm_dottedFillRectJButtonMousePressed_1 _evt)
+    (let ()
+      (let/ec jreturn
+        (JR.send (ToolFactory.jm_getInstance_0) jm_setSelectedTool_1 (JR.send (JR.get-field f_dottedFillRectJButton this) jm_getText_0)))))
+    (define/public (jm_dottedArcJButtonMousePressed_1 _evt)
+    (let ()
+      (let/ec jreturn
+        (JR.send (ToolFactory.jm_getInstance_0) jm_setSelectedTool_1 (JR.send (JR.get-field f_dottedArcJButton this) jm_getText_0)))))
+    (define/public (jm_dottedRectButtonMousePressed_1 _evt)
+    (let ()
+      (let/ec jreturn
+        (JR.send (ToolFactory.jm_getInstance_0) jm_setSelectedTool_1 (JR.send (JR.get-field f_dottedRectButton this) jm_getText_0)))))
+    (define/public (jm_dottedLineJButtonMousePressed_1 _evt)
+    (let ()
+      (let/ec jreturn
+        (JR.send (ToolFactory.jm_getInstance_0) jm_setSelectedTool_1 (JR.send (JR.get-field f_dottedLineJButton this) jm_getText_0)))))
+    (define/public (jm_fillRoundRectJButtonMousePressed_1 _evt)
+    (let ()
+      (let/ec jreturn
+        (JR.send (ToolFactory.jm_getInstance_0) jm_setSelectedTool_1 (JR.send (JR.get-field f_fillRoundRectJButton this) jm_getText_0)))))
+    (define/public (jm_fillRectJButtonMousePressed_1 _evt)
+    (let ()
+      (let/ec jreturn
+        (JR.send (ToolFactory.jm_getInstance_0) jm_setSelectedTool_1 (JR.send (JR.get-field f_fillRectJButton this) jm_getText_0)))))
+    (define/public (jm_fillArcJButtonMousePressed_1 _evt)
+    (let ()
+      (let/ec jreturn
+        (JR.send (ToolFactory.jm_getInstance_0) jm_setSelectedTool_1 (JR.send (JR.get-field f_fillArcJButton this) jm_getText_0)))))
+    (define/public (jm_imageJButtonMousePressed_1 _evt)
+    (let ()
+      (let/ec jreturn
+        (JR.send (ToolFactory.jm_getInstance_0) jm_setSelectedTool_1 (JR.send (JR.get-field f_imageJButton this) jm_getText_0)))))
+    (define/public (jm_roundRectJButtonMousePressed_1 _evt)
+    (let ()
+      (let/ec jreturn
+        (JR.send (ToolFactory.jm_getInstance_0) jm_setSelectedTool_1 (JR.send (JR.get-field f_roundRectJButton this) jm_getText_0)))))
+    (define/public (jm_charJButtonMousePressed_1 _evt)
+    (let ()
+      (let/ec jreturn
+        (JR.send (ToolFactory.jm_getInstance_0) jm_setSelectedTool_1 (JR.send (JR.get-field f_charJButton this) jm_getText_0)))))
+    (define/public (jm_stringJButtonMousePressed_1 _evt)
+    (let ()
+      (let/ec jreturn
+        (JR.send (ToolFactory.jm_getInstance_0) jm_setSelectedTool_1 (JR.send (JR.get-field f_stringJButton this) jm_getText_0)))))
+    (define/public (jm_arcJButtonMousePressed_1 _evt)
+    (let ()
+      (let/ec jreturn
+        (JR.send (ToolFactory.jm_getInstance_0) jm_setSelectedTool_1 (JR.send (JR.get-field f_arcJButton this) jm_getText_0)))))
+    (define/public (jm_rectJButtonMouseClicked_1 _evt)
+    (let ()
+      (let/ec jreturn
+        (JR.send (ToolFactory.jm_getInstance_0) jm_setSelectedTool_1 (JR.send (JR.get-field f_rectJButton this) jm_getText_0)))))
+    (define/public (jm_lineJButtonMouseClicked_1 _evt)
+    (let ()
+      (let/ec jreturn
+        (JR.send (ToolFactory.jm_getInstance_0) jm_setSelectedTool_1 (JR.send (JR.get-field f_lineJButton this) jm_getText_0)))))))
+(define (ToolJPanel.jclassValue) ToolJPanel%)
+(JR.registerType "ToolJPanel" ToolJPanel%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local ToolJPanel = {}
-ToolJPanel.__index = ToolJPanel
-ToolJPanel.className = "ToolJPanel"
-setmetatable(ToolJPanel, {__index = JPanel})
-
-function ToolJPanel:_init_fields()
-    self.arcJButton = nil
-    self.charJButton = nil
-    self.colorJList = nil
-    self.colorJPanel = nil
-    self.dottedArcJButton = nil
-    self.dottedFillArcJButton = nil
-    self.dottedFillRectJButton = nil
-    self.dottedFillRountRectJButton = nil
-    self.dottedLineJButton = nil
-    self.dottedRectButton = nil
-    self.fillArcJButton = nil
-    self.fillRectJButton = nil
-    self.fillRoundRectJButton = nil
-    self.imageJButton = nil
-    self.lineJButton = nil
-    self.rectJButton = nil
-    self.roundRectJButton = nil
-    self.stringJButton = nil
-end
-
-
-function ToolJPanel.new()
-    local self = setmetatable(JPanel.new(), ToolJPanel)
-    self:_init_fields()
-        self:initComponents()
-    return self
-end
-
-
-function ToolJPanel:initComponents()
-        self.lineJButton = JButton.new()
-        self.rectJButton = JButton.new()
-        self.arcJButton = JButton.new()
-        self.stringJButton = JButton.new()
-        self.charJButton = JButton.new()
-        self.roundRectJButton = JButton.new()
-        self.imageJButton = JButton.new()
-        self.fillArcJButton = JButton.new()
-        self.fillRectJButton = JButton.new()
-        self.fillRoundRectJButton = JButton.new()
-        self.dottedLineJButton = JButton.new()
-        self.dottedRectButton = JButton.new()
-        self.dottedArcJButton = JButton.new()
-        self.dottedFillRectJButton = JButton.new()
-        self.dottedFillArcJButton = JButton.new()
-        self.dottedFillRountRectJButton = JButton.new()
-        self.colorJPanel = JPanel.new()
-        self.colorJList = JList.new()
-        self:setLayout(GridLayout.new(17, 1))
-        self.lineJButton:setFont(Font.new("Dialog", 0, 10))
-        self.lineJButton:setText(LinesGraphicItem.getStaticName())
-        self.lineJButton:addMouseListener((function()
-            local o = MouseAdapter.new and MouseAdapter.new() or setmetatable({}, {__index = MouseAdapter})
-            
-
-            function o:mouseClicked(evt)
-                self:lineJButtonMouseClicked(evt)
-            end
-            return o
-        end)())
-        self:add(self.lineJButton)
-        self.rectJButton:setFont(Font.new("Dialog", 0, 10))
-        self.rectJButton:setText("Rect")
-        self.rectJButton:addMouseListener((function()
-            local o = MouseAdapter.new and MouseAdapter.new() or setmetatable({}, {__index = MouseAdapter})
-            
-
-            function o:mouseClicked(evt)
-                self:rectJButtonMouseClicked(evt)
-            end
-            return o
-        end)())
-        self:add(self.rectJButton)
-        self.arcJButton:setFont(Font.new("Dialog", 0, 10))
-        self.arcJButton:setText("Arc")
-        self.arcJButton:addMouseListener((function()
-            local o = MouseAdapter.new and MouseAdapter.new() or setmetatable({}, {__index = MouseAdapter})
-            
-
-            function o:mousePressed(evt)
-                self:arcJButtonMousePressed(evt)
-            end
-            return o
-        end)())
-        self:add(self.arcJButton)
-        self.stringJButton:setFont(Font.new("Dialog", 0, 10))
-        self.stringJButton:setText("String")
-        self.stringJButton:addMouseListener((function()
-            local o = MouseAdapter.new and MouseAdapter.new() or setmetatable({}, {__index = MouseAdapter})
-            
-
-            function o:mousePressed(evt)
-                self:stringJButtonMousePressed(evt)
-            end
-            return o
-        end)())
-        self:add(self.stringJButton)
-        self.charJButton:setFont(Font.new("Dialog", 0, 10))
-        self.charJButton:setText("Char")
-        self.charJButton:addMouseListener((function()
-            local o = MouseAdapter.new and MouseAdapter.new() or setmetatable({}, {__index = MouseAdapter})
-            
-
-            function o:mousePressed(evt)
-                self:charJButtonMousePressed(evt)
-            end
-            return o
-        end)())
-        self:add(self.charJButton)
-        self.roundRectJButton:setFont(Font.new("Dialog", 0, 10))
-        self.roundRectJButton:setText("Round Rect")
-        self.roundRectJButton:addMouseListener((function()
-            local o = MouseAdapter.new and MouseAdapter.new() or setmetatable({}, {__index = MouseAdapter})
-            
-
-            function o:mousePressed(evt)
-                self:roundRectJButtonMousePressed(evt)
-            end
-            return o
-        end)())
-        self:add(self.roundRectJButton)
-        self.imageJButton:setFont(Font.new("Dialog", 0, 10))
-        self.imageJButton:setText("Image")
-        self.imageJButton:addMouseListener((function()
-            local o = MouseAdapter.new and MouseAdapter.new() or setmetatable({}, {__index = MouseAdapter})
-            
-
-            function o:mousePressed(evt)
-                self:imageJButtonMousePressed(evt)
-            end
-            return o
-        end)())
-        self:add(self.imageJButton)
-        self.fillArcJButton:setFont(Font.new("Dialog", 0, 10))
-        self.fillArcJButton:setText("Fill Arc")
-        self.fillArcJButton:addMouseListener((function()
-            local o = MouseAdapter.new and MouseAdapter.new() or setmetatable({}, {__index = MouseAdapter})
-            
-
-            function o:mousePressed(evt)
-                self:fillArcJButtonMousePressed(evt)
-            end
-            return o
-        end)())
-        self:add(self.fillArcJButton)
-        self.fillRectJButton:setFont(Font.new("Dialog", 0, 10))
-        self.fillRectJButton:setText("Fill Rect")
-        self.fillRectJButton:addMouseListener((function()
-            local o = MouseAdapter.new and MouseAdapter.new() or setmetatable({}, {__index = MouseAdapter})
-            
-
-            function o:mousePressed(evt)
-                self:fillRectJButtonMousePressed(evt)
-            end
-            return o
-        end)())
-        self:add(self.fillRectJButton)
-        self.fillRoundRectJButton:setFont(Font.new("Dialog", 0, 10))
-        self.fillRoundRectJButton:setText("Fill Rnd Rect")
-        self.fillRoundRectJButton:addMouseListener((function()
-            local o = MouseAdapter.new and MouseAdapter.new() or setmetatable({}, {__index = MouseAdapter})
-            
-
-            function o:mousePressed(evt)
-                self:fillRoundRectJButtonMousePressed(evt)
-            end
-            return o
-        end)())
-        self:add(self.fillRoundRectJButton)
-        self.dottedLineJButton:setFont(Font.new("Dialog", 0, 10))
-        self.dottedLineJButton:setText("Dot Line")
-        self.dottedLineJButton:addMouseListener((function()
-            local o = MouseAdapter.new and MouseAdapter.new() or setmetatable({}, {__index = MouseAdapter})
-            
-
-            function o:mousePressed(evt)
-                self:dottedLineJButtonMousePressed(evt)
-            end
-            return o
-        end)())
-        self:add(self.dottedLineJButton)
-        self.dottedRectButton:setFont(Font.new("Dialog", 0, 10))
-        self.dottedRectButton:setText("Dot Rect")
-        self.dottedRectButton:addMouseListener((function()
-            local o = MouseAdapter.new and MouseAdapter.new() or setmetatable({}, {__index = MouseAdapter})
-            
-
-            function o:mousePressed(evt)
-                self:dottedRectButtonMousePressed(evt)
-            end
-            return o
-        end)())
-        self:add(self.dottedRectButton)
-        self.dottedArcJButton:setFont(Font.new("Dialog", 0, 10))
-        self.dottedArcJButton:setText("Dot Arc")
-        self.dottedArcJButton:addMouseListener((function()
-            local o = MouseAdapter.new and MouseAdapter.new() or setmetatable({}, {__index = MouseAdapter})
-            
-
-            function o:mousePressed(evt)
-                self:dottedArcJButtonMousePressed(evt)
-            end
-            return o
-        end)())
-        self:add(self.dottedArcJButton)
-        self.dottedFillRectJButton:setFont(Font.new("Dialog", 0, 10))
-        self.dottedFillRectJButton:setText("Dot Fill Rect")
-        self.dottedFillRectJButton:addMouseListener((function()
-            local o = MouseAdapter.new and MouseAdapter.new() or setmetatable({}, {__index = MouseAdapter})
-            
-
-            function o:mousePressed(evt)
-                self:dottedFillRectJButtonMousePressed(evt)
-            end
-            return o
-        end)())
-        self:add(self.dottedFillRectJButton)
-        self.dottedFillArcJButton:setFont(Font.new("Dialog", 0, 10))
-        self.dottedFillArcJButton:setText("Dot Fill Arc")
-        self.dottedFillArcJButton:addMouseListener((function()
-            local o = MouseAdapter.new and MouseAdapter.new() or setmetatable({}, {__index = MouseAdapter})
-            
-
-            function o:mousePressed(evt)
-                self:dottedFillArcJButtonMousePressed(evt)
-            end
-            return o
-        end)())
-        self:add(self.dottedFillArcJButton)
-        self.dottedFillRountRectJButton:setFont(Font.new("Dialog", 0, 10))
-        self.dottedFillRountRectJButton:setText("Dot Fill Rnd Rect")
-        self.dottedFillRountRectJButton:addMouseListener((function()
-            local o = MouseAdapter.new and MouseAdapter.new() or setmetatable({}, {__index = MouseAdapter})
-            
-
-            function o:mousePressed(evt)
-                self:dottedFillRountRectJButtonMousePressed(evt)
-            end
-            return o
-        end)())
-        self:add(self.dottedFillRountRectJButton)
-        self.colorJPanel:setLayout(GridLayout.new(1, 1))
-        self.colorJPanel:add(self.colorJList)
-        self:add(self.colorJPanel)
-end
-
-
-function ToolJPanel:dottedFillRountRectJButtonMousePressed(evt)
-        ToolFactory.getInstance():setSelectedTool(self.dottedFillRountRectJButton:getText())
-end
-
-
-function ToolJPanel:dottedFillArcJButtonMousePressed(evt)
-        ToolFactory.getInstance():setSelectedTool(self.dottedFillArcJButton:getText())
-end
-
-
-function ToolJPanel:dottedFillRectJButtonMousePressed(evt)
-        ToolFactory.getInstance():setSelectedTool(self.dottedFillRectJButton:getText())
-end
-
-
-function ToolJPanel:dottedArcJButtonMousePressed(evt)
-        ToolFactory.getInstance():setSelectedTool(self.dottedArcJButton:getText())
-end
-
-
-function ToolJPanel:dottedRectButtonMousePressed(evt)
-        ToolFactory.getInstance():setSelectedTool(self.dottedRectButton:getText())
-end
-
-
-function ToolJPanel:dottedLineJButtonMousePressed(evt)
-        ToolFactory.getInstance():setSelectedTool(self.dottedLineJButton:getText())
-end
-
-
-function ToolJPanel:fillRoundRectJButtonMousePressed(evt)
-        ToolFactory.getInstance():setSelectedTool(self.fillRoundRectJButton:getText())
-end
-
-
-function ToolJPanel:fillRectJButtonMousePressed(evt)
-        ToolFactory.getInstance():setSelectedTool(self.fillRectJButton:getText())
-end
-
-
-function ToolJPanel:fillArcJButtonMousePressed(evt)
-        ToolFactory.getInstance():setSelectedTool(self.fillArcJButton:getText())
-end
-
-
-function ToolJPanel:imageJButtonMousePressed(evt)
-        ToolFactory.getInstance():setSelectedTool(self.imageJButton:getText())
-end
-
-
-function ToolJPanel:roundRectJButtonMousePressed(evt)
-        ToolFactory.getInstance():setSelectedTool(self.roundRectJButton:getText())
-end
-
-
-function ToolJPanel:charJButtonMousePressed(evt)
-        ToolFactory.getInstance():setSelectedTool(self.charJButton:getText())
-end
-
-
-function ToolJPanel:stringJButtonMousePressed(evt)
-        ToolFactory.getInstance():setSelectedTool(self.stringJButton:getText())
-end
+(define (ToolJPanel.jinit_0 this)
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    (let ()
+      (let/ec jreturn
+        (JR.send this jm_initComponents_0))))
+(define (ToolJPanel.jnew_0)
+  (define this (new ToolJPanel% [jclass "ToolJPanel"]))
+  (ToolJPanel.jinit_0 this)
+  this)
 
 
-function ToolJPanel:arcJButtonMousePressed(evt)
-        ToolFactory.getInstance():setSelectedTool(self.arcJButton:getText())
-end
-
-
-function ToolJPanel:rectJButtonMouseClicked(evt)
-        ToolFactory.getInstance():setSelectedTool(self.rectJButton:getText())
-end
-
-
-function ToolJPanel:lineJButtonMouseClicked(evt)
-        ToolFactory.getInstance():setSelectedTool(self.lineJButton:getText())
-end
-
-return ToolJPanel
 

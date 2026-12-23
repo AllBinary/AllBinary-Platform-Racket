@@ -1,66 +1,55 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.logic.communication.log
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.communication.log
 
-local Globals = require("org.allbinary.globals.Globals")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
+(require racket/class racket/lazy-require
+  "../../../../../allbinary_java.rkt")
+(lazy-require ["../../../../../org/allbinary/globals/Globals.rkt" (Globals.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
+(lazy-require ["./LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(provide (all-defined-out))
 
--- Java library Throwable. tostring gives the message like Java getMessage.
-local function java_exception(className, message, cause)
-    if cause == nil and type(message) == "table" then
-        cause = message
-        message = tostring(message)
-    end
-    local exception = {className = className, message = message, cause = cause}
-    function exception:getMessage() return self.message end
-    function exception:getCause() return self.cause end
-    function exception:printStackTrace() print(debug.traceback(tostring(self))) end
-    return setmetatable(exception, {__tostring = function(self) if self.message ~= nil then return tostring(self.message) end return self.className end})
-end
+(define TestRemoteLogUtil%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.communication.log.TestRemoteLogUtil")))
+(define (TestRemoteLogUtil.jclassValue) TestRemoteLogUtil%)
+(JR.registerType "TestRemoteLogUtil" TestRemoteLogUtil%)
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define TestRemoteLogUtil.jcell_PATH 'jnone)
+(define (TestRemoteLogUtil.jstatic_PATH)
+  (when (eq? TestRemoteLogUtil.jcell_PATH 'jnone) (set! TestRemoteLogUtil.jcell_PATH "G:\\mnt\\bc\\mydev\\work\\allbinary_src\\licensing\\data\\"))
+  TestRemoteLogUtil.jcell_PATH)
+(define (TestRemoteLogUtil.jsetstatic_PATH value) (set! TestRemoteLogUtil.jcell_PATH value))
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define (TestRemoteLogUtil.jinit_0 this)
+    (let ([_logUtil JR.null][_commonStrings JR.null])
+      (let/ec jreturn
+        (JR.send (Globals.jm_getInstance_0) jm_init_2 (JR.classCall (JR.javaClass this) 'jm_getClassLoader_0) (TestRemoteLogUtil.jstatic_PATH))
+        (set! _logUtil (LogUtil.jm_getInstance_0))
+        (set! _commonStrings (CommonStrings.jm_getInstance_0))
+        (JR.send _logUtil jm_put_4 (JR.get-field f_EXCEPTION _commonStrings) "Test" "TestClass" (JR.newException "Exception" "Pretend Exception")))))
+(define (TestRemoteLogUtil.jnew_0)
+  (define this (new TestRemoteLogUtil% [jclass "TestRemoteLogUtil"]))
+  (TestRemoteLogUtil.jinit_0 this)
+  this)
 
-local TestRemoteLogUtil = {}
-TestRemoteLogUtil.__index = TestRemoteLogUtil
-TestRemoteLogUtil.className = "TestRemoteLogUtil"
-
-
-function TestRemoteLogUtil.new()
-    local self = setmetatable({}, TestRemoteLogUtil)
-        Globals.getInstance():init(getmetatable(self):getClassLoader(), TestRemoteLogUtil.PATH)
-        local logUtil = LogUtil.getInstance()
-        local commonStrings = CommonStrings.getInstance()
-        logUtil:put(commonStrings.EXCEPTION, "Test", "TestClass", java_exception("Exception", "Pretend Exception"))
-    return self
-end
+(define (TestRemoteLogUtil.jm_main_1 _args)
+    (let ()
+      (let/ec jreturn
+        (TestRemoteLogUtil.jnew_0))))
 
 
--- throws Exception
-function TestRemoteLogUtil.main(args)
-        TestRemoteLogUtil.new()
-end
-
-TestRemoteLogUtil.PATH = "G:\\mnt\\bc\\mydev\\work\\allbinary_src\\licensing\\data\\"
-
-return TestRemoteLogUtil
 

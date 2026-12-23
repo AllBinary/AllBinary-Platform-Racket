@@ -1,122 +1,190 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2022 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.logic.communication.log.config.type
+#lang racket/base
+;; 
+;; AllBinary Open License Version 1 
+;; Copyright (c) 2022 AllBinary 
+;;  
+;; By agreeing to this license you and any business entity you represent are 
+;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;  
+;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;  
+;; Created By: Travis Berthelot 
+;;   
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.communication.log.config.type
 
-local PreLogUtil = require("org.allbinary.logic.communication.log.PreLogUtil")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
+(require racket/class racket/lazy-require
+  "../../../../../../../allbinary_java.rkt")
+(lazy-require ["../../../../../../../org/allbinary/logic/communication/log/PreLogUtil.rkt" (PreLogUtil.jm_put_3)])
+(lazy-require ["../../../../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
+(lazy-require ["./LogConfigType.rkt" (LogConfigType.jnew_2)])
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define LogConfigTypeFactory%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory")
+    (field [f_NO_DESCRIPTION JR.null])
+    (field [f_AUTHENTICATION JR.null])
+    (field [f_AUTHENTICATIONERROR JR.null])
+    (field [f_CATEGORY JR.null])
+    (field [f_CATEGORYERROR JR.null])
+    (field [f_CRYPT JR.null])
+    (field [f_CRYPTERROR JR.null])
+    (field [f_EMAILLOGGING JR.null])
+    (field [f_EMAILLOGGINGERROR JR.null])
+    (field [f_ENTITYFACTORYERROR JR.null])
+    (field [f_NETBEANS_MODULE JR.null])
+    (field [f_NETBEANS_MODULE_ERROR JR.null])
+    (field [f_FACTORYERROR JR.null])
+    (field [f_FILE JR.null])
+    (field [f_FILEERROR JR.null])
+    (field [f_HTTP JR.null])
+    (field [f_HTTPERROR JR.null])
+    (field [f_HTTPREQUEST JR.null])
+    (field [f_HTTPREQUESTERROR JR.null])
+    (field [f_IDLOGGING JR.null])
+    (field [f_JSPEXTRAOUTPUT JR.null])
+    (field [f_JSPTAGEXTRAOUTPUT JR.null])
+    (field [f_JSPTAG JR.null])
+    (field [f_JSPTAGERROR JR.null])
+    (field [f_LICENSING JR.null])
+    (field [f_LICENSINGERROR JR.null])
+    (field [f_LOADER JR.null])
+    (field [f_LOADERERROR JR.null])
+    (field [f_OS JR.null])
+    (field [f_OSERROR JR.null])
+    (field [f_PAYMENT JR.null])
+    (field [f_PAYMENTERROR JR.null])
+    (field [f_PRELOADER JR.null])
+    (field [f_PRELOADERERROR JR.null])
+    (field [f_PRODUCTSEARCHLOGGING JR.null])
+    (field [f_PRODUCTSEARCHLOGGINGERROR JR.null])
+    (field [f_SERVLET JR.null])
+    (field [f_SERVLETERROR JR.null])
+    (field [f_SHIPPINGERROR JR.null])
+    (field [f_SQLLOGGINGERROR JR.null])
+    (field [f_SQLLOGGING JR.null])
+    (field [f_SQLTAGS JR.null])
+    (field [f_SQLTAGSERROR JR.null])
+    (field [f_STYLE JR.null])
+    (field [f_STYLEERROR JR.null])
+    (field [f_TAGHELPER JR.null])
+    (field [f_TAGHELPERERROR JR.null])
+    (field [f_TAGHELPERFACTORY JR.null])
+    (field [f_TAGHELPERFACTORYERROR JR.null])
+    (field [f_TAX JR.null])
+    (field [f_TAXERROR JR.null])
+    (field [f_VALIDATION JR.null])
+    (field [f_VALIDATIONERROR JR.null])
+    (field [f_VIEW JR.null])
+    (field [f_VIEWERROR JR.null])
+    (field [f_VIEWFACTORYERROR JR.null])
+    (field [f_WORKFLOW JR.null])
+    (field [f_WORKFLOWERROR JR.null])
+    (field [f_XMLLOGGING JR.null])
+    (field [f_XMLLOGGINGERROR JR.null])
+    (field [f_XSLLOGGING JR.null])
+    (field [f_XSLLOGGINGERROR JR.null])
+    (field [f_REPLACE JR.null])
+    (field [f_REPLACE_INFO JR.null])
+    (field [f_REPLACEERROR JR.null])
+    (field [f_SQLLOGGINGPOOL JR.null])
+    (field [f_SQLLOGGINGPOOLERROR JR.null])
+    (field [f_STATICPAGEGENERATIONLOGGING JR.null])
+    (field [f_STATICPAGEGENERATIONLOGGINGERROR JR.null])))
+(define (LogConfigTypeFactory.jclassValue) LogConfigTypeFactory%)
+(JR.registerType "LogConfigTypeFactory" LogConfigTypeFactory%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define LogConfigTypeFactory.jcell_instance 'jnone)
+(define (LogConfigTypeFactory.jstatic_instance)
+  (when (eq? LogConfigTypeFactory.jcell_instance 'jnone) (set! LogConfigTypeFactory.jcell_instance (LogConfigTypeFactory.jnew_0)))
+  LogConfigTypeFactory.jcell_instance)
+(define (LogConfigTypeFactory.jsetstatic_instance value) (set! LogConfigTypeFactory.jcell_instance value))
 
-local LogConfigTypeFactory = {}
-LogConfigTypeFactory.__index = LogConfigTypeFactory
-LogConfigTypeFactory.className = "LogConfigTypeFactory"
+(define (LogConfigTypeFactory.jinit_0 this)
+    (set-field! f_NO_DESCRIPTION this "No Description")
+    (set-field! f_AUTHENTICATION this (LogConfigType.jnew_2 "Authentication" (JR.get-field f_NO_DESCRIPTION this)))
+    (set-field! f_AUTHENTICATIONERROR this (LogConfigType.jnew_2 "Authentication Error" (JR.get-field f_NO_DESCRIPTION this)))
+    (set-field! f_CATEGORY this (LogConfigType.jnew_2 "Category" (JR.get-field f_NO_DESCRIPTION this)))
+    (set-field! f_CATEGORYERROR this (LogConfigType.jnew_2 "Category Error" (JR.get-field f_NO_DESCRIPTION this)))
+    (set-field! f_CRYPT this (LogConfigType.jnew_2 "Crypt" (JR.get-field f_NO_DESCRIPTION this)))
+    (set-field! f_CRYPTERROR this (LogConfigType.jnew_2 "Crypt Error" (JR.get-field f_NO_DESCRIPTION this)))
+    (set-field! f_EMAILLOGGING this (LogConfigType.jnew_2 "Email" (JR.get-field f_NO_DESCRIPTION this)))
+    (set-field! f_EMAILLOGGINGERROR this (LogConfigType.jnew_2 "Email Error" (JR.get-field f_NO_DESCRIPTION this)))
+    (set-field! f_ENTITYFACTORYERROR this (LogConfigType.jnew_2 "Entity Factory Error" (JR.get-field f_NO_DESCRIPTION this)))
+    (set-field! f_NETBEANS_MODULE this (LogConfigType.jnew_2 "NetBeans Module" (JR.get-field f_NO_DESCRIPTION this)))
+    (set-field! f_NETBEANS_MODULE_ERROR this (LogConfigType.jnew_2 "NetBeans Module Error" (JR.get-field f_NO_DESCRIPTION this)))
+    (set-field! f_FACTORYERROR this (LogConfigType.jnew_2 "General Factory Error" (JR.get-field f_NO_DESCRIPTION this)))
+    (set-field! f_FILE this (LogConfigType.jnew_2 "File" (JR.get-field f_NO_DESCRIPTION this)))
+    (set-field! f_FILEERROR this (LogConfigType.jnew_2 "File Error" (JR.get-field f_NO_DESCRIPTION this)))
+    (set-field! f_HTTP this (LogConfigType.jnew_2 "HTTP" (JR.get-field f_NO_DESCRIPTION this)))
+    (set-field! f_HTTPERROR this (LogConfigType.jnew_2 "HTTP Error" (JR.get-field f_NO_DESCRIPTION this)))
+    (set-field! f_HTTPREQUEST this (LogConfigType.jnew_2 "Http Request" (JR.get-field f_NO_DESCRIPTION this)))
+    (set-field! f_HTTPREQUESTERROR this (LogConfigType.jnew_2 "Http Request Error" (JR.get-field f_NO_DESCRIPTION this)))
+    (set-field! f_IDLOGGING this (LogConfigType.jnew_2 "ID Logging" (JR.get-field f_NO_DESCRIPTION this)))
+    (set-field! f_JSPEXTRAOUTPUT this (LogConfigType.jnew_2 "JSP Extra Output" (JR.get-field f_NO_DESCRIPTION this)))
+    (set-field! f_JSPTAGEXTRAOUTPUT this (LogConfigType.jnew_2 "JSP Tag Extra Output" (JR.get-field f_NO_DESCRIPTION this)))
+    (set-field! f_JSPTAG this (LogConfigType.jnew_2 "JSP Tag" (JR.get-field f_NO_DESCRIPTION this)))
+    (set-field! f_JSPTAGERROR this (LogConfigType.jnew_2 "JSP Tag Error" (JR.get-field f_NO_DESCRIPTION this)))
+    (set-field! f_LICENSING this (LogConfigType.jnew_2 "Licensing" (JR.get-field f_NO_DESCRIPTION this)))
+    (set-field! f_LICENSINGERROR this (LogConfigType.jnew_2 "Licensing Error" (JR.get-field f_NO_DESCRIPTION this)))
+    (set-field! f_LOADER this (LogConfigType.jnew_2 "Loader" (JR.get-field f_NO_DESCRIPTION this)))
+    (set-field! f_LOADERERROR this (LogConfigType.jnew_2 "Loader Error" (JR.get-field f_NO_DESCRIPTION this)))
+    (set-field! f_OS this (LogConfigType.jnew_2 "OS" (JR.get-field f_NO_DESCRIPTION this)))
+    (set-field! f_OSERROR this (LogConfigType.jnew_2 "OS Error" (JR.get-field f_NO_DESCRIPTION this)))
+    (set-field! f_PAYMENT this (LogConfigType.jnew_2 "Payment" (JR.get-field f_NO_DESCRIPTION this)))
+    (set-field! f_PAYMENTERROR this (LogConfigType.jnew_2 "Payment Error" (JR.get-field f_NO_DESCRIPTION this)))
+    (set-field! f_PRELOADER this (LogConfigType.jnew_2 "PreLoader" (JR.get-field f_NO_DESCRIPTION this)))
+    (set-field! f_PRELOADERERROR this (LogConfigType.jnew_2 "PreLoader Error" (JR.get-field f_NO_DESCRIPTION this)))
+    (set-field! f_PRODUCTSEARCHLOGGING this (LogConfigType.jnew_2 "Product Search Logging" (JR.get-field f_NO_DESCRIPTION this)))
+    (set-field! f_PRODUCTSEARCHLOGGINGERROR this (LogConfigType.jnew_2 "Product Search Logging Error" (JR.get-field f_NO_DESCRIPTION this)))
+    (set-field! f_SERVLET this (LogConfigType.jnew_2 "Servlet" (JR.get-field f_NO_DESCRIPTION this)))
+    (set-field! f_SERVLETERROR this (LogConfigType.jnew_2 "Servlet Error" (JR.get-field f_NO_DESCRIPTION this)))
+    (set-field! f_SHIPPINGERROR this (LogConfigType.jnew_2 "Shipping Error" (JR.get-field f_NO_DESCRIPTION this)))
+    (set-field! f_SQLLOGGINGERROR this (LogConfigType.jnew_2 "SQL Error" (JR.get-field f_NO_DESCRIPTION this)))
+    (set-field! f_SQLLOGGING this (LogConfigType.jnew_2 "SQL Logging" (JR.get-field f_NO_DESCRIPTION this)))
+    (set-field! f_SQLTAGS this (LogConfigType.jnew_2 "SQL Tag Logging" (JR.get-field f_NO_DESCRIPTION this)))
+    (set-field! f_SQLTAGSERROR this (LogConfigType.jnew_2 "SQL Tag Error" (JR.get-field f_NO_DESCRIPTION this)))
+    (set-field! f_STYLE this (LogConfigType.jnew_2 "Style" (JR.get-field f_NO_DESCRIPTION this)))
+    (set-field! f_STYLEERROR this (LogConfigType.jnew_2 "Style Error" (JR.get-field f_NO_DESCRIPTION this)))
+    (set-field! f_TAGHELPER this (LogConfigType.jnew_2 "Tag Helper" (JR.get-field f_NO_DESCRIPTION this)))
+    (set-field! f_TAGHELPERERROR this (LogConfigType.jnew_2 "Tag Helper Error" (JR.get-field f_NO_DESCRIPTION this)))
+    (set-field! f_TAGHELPERFACTORY this (LogConfigType.jnew_2 "Tag Helper Factory" (JR.get-field f_NO_DESCRIPTION this)))
+    (set-field! f_TAGHELPERFACTORYERROR this (LogConfigType.jnew_2 "Tag Helper Factory Error" (JR.get-field f_NO_DESCRIPTION this)))
+    (set-field! f_TAX this (LogConfigType.jnew_2 "Tax" (JR.get-field f_NO_DESCRIPTION this)))
+    (set-field! f_TAXERROR this (LogConfigType.jnew_2 "Tax Error" (JR.get-field f_NO_DESCRIPTION this)))
+    (set-field! f_VALIDATION this (LogConfigType.jnew_2 "Validation" (JR.get-field f_NO_DESCRIPTION this)))
+    (set-field! f_VALIDATIONERROR this (LogConfigType.jnew_2 "Validation Error" (JR.get-field f_NO_DESCRIPTION this)))
+    (set-field! f_VIEW this (LogConfigType.jnew_2 "View" (JR.get-field f_NO_DESCRIPTION this)))
+    (set-field! f_VIEWERROR this (LogConfigType.jnew_2 "View Error" (JR.get-field f_NO_DESCRIPTION this)))
+    (set-field! f_VIEWFACTORYERROR this (LogConfigType.jnew_2 "View Factory Error" (JR.get-field f_NO_DESCRIPTION this)))
+    (set-field! f_WORKFLOW this (LogConfigType.jnew_2 "Workflow" (JR.get-field f_NO_DESCRIPTION this)))
+    (set-field! f_WORKFLOWERROR this (LogConfigType.jnew_2 "Workflow Error" (JR.get-field f_NO_DESCRIPTION this)))
+    (set-field! f_XMLLOGGING this (LogConfigType.jnew_2 "XML Logging" (JR.get-field f_NO_DESCRIPTION this)))
+    (set-field! f_XMLLOGGINGERROR this (LogConfigType.jnew_2 "XML Logging Error" (JR.get-field f_NO_DESCRIPTION this)))
+    (set-field! f_XSLLOGGING this (LogConfigType.jnew_2 "XSL Logging" (JR.get-field f_NO_DESCRIPTION this)))
+    (set-field! f_XSLLOGGINGERROR this (LogConfigType.jnew_2 "XSL Logging Error" (JR.get-field f_NO_DESCRIPTION this)))
+    (set-field! f_REPLACE this (LogConfigType.jnew_2 "Replace" (JR.get-field f_NO_DESCRIPTION this)))
+    (set-field! f_REPLACE_INFO this (LogConfigType.jnew_2 "Replace Info" (JR.get-field f_NO_DESCRIPTION this)))
+    (set-field! f_REPLACEERROR this (LogConfigType.jnew_2 "Replace Error" (JR.get-field f_NO_DESCRIPTION this)))
+    (set-field! f_SQLLOGGINGPOOL this (LogConfigType.jnew_2 "SQL Pool" (JR.get-field f_NO_DESCRIPTION this)))
+    (set-field! f_SQLLOGGINGPOOLERROR this (LogConfigType.jnew_2 "SQL Pool Error" (JR.get-field f_NO_DESCRIPTION this)))
+    (set-field! f_STATICPAGEGENERATIONLOGGING this (LogConfigType.jnew_2 "Static Page Generation Logging" (JR.get-field f_NO_DESCRIPTION this)))
+    (set-field! f_STATICPAGEGENERATIONLOGGINGERROR this (LogConfigType.jnew_2 "Static Page Generation Logging Error" (JR.get-field f_NO_DESCRIPTION this)))
+    (let ()
+      (let/ec jreturn
+        (PreLogUtil.jm_put_3 "FreeBlisket" this (JR.get-field f_CONSTRUCTOR (CommonStrings.jm_getInstance_0))))))
+(define (LogConfigTypeFactory.jnew_0)
+  (define this (new LogConfigTypeFactory% [jclass "LogConfigTypeFactory"]))
+  (LogConfigTypeFactory.jinit_0 this)
+  this)
 
-function LogConfigTypeFactory:_init_fields()
-    self.NO_DESCRIPTION = "No Description"
-    self.AUTHENTICATION = LogConfigType.new("Authentication", self.NO_DESCRIPTION)
-    self.AUTHENTICATIONERROR = LogConfigType.new("Authentication Error", self.NO_DESCRIPTION)
-    self.CATEGORY = LogConfigType.new("Category", self.NO_DESCRIPTION)
-    self.CATEGORYERROR = LogConfigType.new("Category Error", self.NO_DESCRIPTION)
-    self.CRYPT = LogConfigType.new("Crypt", self.NO_DESCRIPTION)
-    self.CRYPTERROR = LogConfigType.new("Crypt Error", self.NO_DESCRIPTION)
-    self.EMAILLOGGING = LogConfigType.new("Email", self.NO_DESCRIPTION)
-    self.EMAILLOGGINGERROR = LogConfigType.new("Email Error", self.NO_DESCRIPTION)
-    self.ENTITYFACTORYERROR = LogConfigType.new("Entity Factory Error", self.NO_DESCRIPTION)
-    self.NETBEANS_MODULE = LogConfigType.new("NetBeans Module", self.NO_DESCRIPTION)
-    self.NETBEANS_MODULE_ERROR = LogConfigType.new("NetBeans Module Error", self.NO_DESCRIPTION)
-    self.FACTORYERROR = LogConfigType.new("General Factory Error", self.NO_DESCRIPTION)
-    self.FILE = LogConfigType.new("File", self.NO_DESCRIPTION)
-    self.FILEERROR = LogConfigType.new("File Error", self.NO_DESCRIPTION)
-    self.HTTP = LogConfigType.new("HTTP", self.NO_DESCRIPTION)
-    self.HTTPERROR = LogConfigType.new("HTTP Error", self.NO_DESCRIPTION)
-    self.HTTPREQUEST = LogConfigType.new("Http Request", self.NO_DESCRIPTION)
-    self.HTTPREQUESTERROR = LogConfigType.new("Http Request Error", self.NO_DESCRIPTION)
-    self.IDLOGGING = LogConfigType.new("ID Logging", self.NO_DESCRIPTION)
-    self.JSPEXTRAOUTPUT = LogConfigType.new("JSP Extra Output", self.NO_DESCRIPTION)
-    self.JSPTAGEXTRAOUTPUT = LogConfigType.new("JSP Tag Extra Output", self.NO_DESCRIPTION)
-    self.JSPTAG = LogConfigType.new("JSP Tag", self.NO_DESCRIPTION)
-    self.JSPTAGERROR = LogConfigType.new("JSP Tag Error", self.NO_DESCRIPTION)
-    self.LICENSING = LogConfigType.new("Licensing", self.NO_DESCRIPTION)
-    self.LICENSINGERROR = LogConfigType.new("Licensing Error", self.NO_DESCRIPTION)
-    self.LOADER = LogConfigType.new("Loader", self.NO_DESCRIPTION)
-    self.LOADERERROR = LogConfigType.new("Loader Error", self.NO_DESCRIPTION)
-    self.OS = LogConfigType.new("OS", self.NO_DESCRIPTION)
-    self.OSERROR = LogConfigType.new("OS Error", self.NO_DESCRIPTION)
-    self.PAYMENT = LogConfigType.new("Payment", self.NO_DESCRIPTION)
-    self.PAYMENTERROR = LogConfigType.new("Payment Error", self.NO_DESCRIPTION)
-    self.PRELOADER = LogConfigType.new("PreLoader", self.NO_DESCRIPTION)
-    self.PRELOADERERROR = LogConfigType.new("PreLoader Error", self.NO_DESCRIPTION)
-    self.PRODUCTSEARCHLOGGING = LogConfigType.new("Product Search Logging", self.NO_DESCRIPTION)
-    self.PRODUCTSEARCHLOGGINGERROR = LogConfigType.new("Product Search Logging Error", self.NO_DESCRIPTION)
-    self.SERVLET = LogConfigType.new("Servlet", self.NO_DESCRIPTION)
-    self.SERVLETERROR = LogConfigType.new("Servlet Error", self.NO_DESCRIPTION)
-    self.SHIPPINGERROR = LogConfigType.new("Shipping Error", self.NO_DESCRIPTION)
-    self.SQLLOGGINGERROR = LogConfigType.new("SQL Error", self.NO_DESCRIPTION)
-    self.SQLLOGGING = LogConfigType.new("SQL Logging", self.NO_DESCRIPTION)
-    self.SQLTAGS = LogConfigType.new("SQL Tag Logging", self.NO_DESCRIPTION)
-    self.SQLTAGSERROR = LogConfigType.new("SQL Tag Error", self.NO_DESCRIPTION)
-    self.STYLE = LogConfigType.new("Style", self.NO_DESCRIPTION)
-    self.STYLEERROR = LogConfigType.new("Style Error", self.NO_DESCRIPTION)
-    self.TAGHELPER = LogConfigType.new("Tag Helper", self.NO_DESCRIPTION)
-    self.TAGHELPERERROR = LogConfigType.new("Tag Helper Error", self.NO_DESCRIPTION)
-    self.TAGHELPERFACTORY = LogConfigType.new("Tag Helper Factory", self.NO_DESCRIPTION)
-    self.TAGHELPERFACTORYERROR = LogConfigType.new("Tag Helper Factory Error", self.NO_DESCRIPTION)
-    self.TAX = LogConfigType.new("Tax", self.NO_DESCRIPTION)
-    self.TAXERROR = LogConfigType.new("Tax Error", self.NO_DESCRIPTION)
-    self.VALIDATION = LogConfigType.new("Validation", self.NO_DESCRIPTION)
-    self.VALIDATIONERROR = LogConfigType.new("Validation Error", self.NO_DESCRIPTION)
-    self.VIEW = LogConfigType.new("View", self.NO_DESCRIPTION)
-    self.VIEWERROR = LogConfigType.new("View Error", self.NO_DESCRIPTION)
-    self.VIEWFACTORYERROR = LogConfigType.new("View Factory Error", self.NO_DESCRIPTION)
-    self.WORKFLOW = LogConfigType.new("Workflow", self.NO_DESCRIPTION)
-    self.WORKFLOWERROR = LogConfigType.new("Workflow Error", self.NO_DESCRIPTION)
-    self.XMLLOGGING = LogConfigType.new("XML Logging", self.NO_DESCRIPTION)
-    self.XMLLOGGINGERROR = LogConfigType.new("XML Logging Error", self.NO_DESCRIPTION)
-    self.XSLLOGGING = LogConfigType.new("XSL Logging", self.NO_DESCRIPTION)
-    self.XSLLOGGINGERROR = LogConfigType.new("XSL Logging Error", self.NO_DESCRIPTION)
-    self.REPLACE = LogConfigType.new("Replace", self.NO_DESCRIPTION)
-    self.REPLACE_INFO = LogConfigType.new("Replace Info", self.NO_DESCRIPTION)
-    self.REPLACEERROR = LogConfigType.new("Replace Error", self.NO_DESCRIPTION)
-    self.SQLLOGGINGPOOL = LogConfigType.new("SQL Pool", self.NO_DESCRIPTION)
-    self.SQLLOGGINGPOOLERROR = LogConfigType.new("SQL Pool Error", self.NO_DESCRIPTION)
-    self.STATICPAGEGENERATIONLOGGING = LogConfigType.new("Static Page Generation Logging", self.NO_DESCRIPTION)
-    self.STATICPAGEGENERATIONLOGGINGERROR = LogConfigType.new("Static Page Generation Logging Error", self.NO_DESCRIPTION)
-end
+(define (LogConfigTypeFactory.jm_getInstance_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (LogConfigTypeFactory.jstatic_instance)))))
 
 
-function LogConfigTypeFactory.getInstance()
-        return LogConfigTypeFactory.instance
-end
-
-
-function LogConfigTypeFactory.new()
-    local self = setmetatable({}, LogConfigTypeFactory)
-    self:_init_fields()
-        PreLogUtil.put("FreeBlisket", self, CommonStrings.getInstance().CONSTRUCTOR)
-    return self
-end
-
-LogConfigTypeFactory.instance = LogConfigTypeFactory.new()
-
-return LogConfigTypeFactory
 

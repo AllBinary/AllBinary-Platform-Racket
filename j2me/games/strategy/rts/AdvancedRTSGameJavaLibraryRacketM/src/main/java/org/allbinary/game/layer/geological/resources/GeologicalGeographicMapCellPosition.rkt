@@ -23,12 +23,14 @@
 (define GeologicalGeographicMapCellPosition%
   (class GeographicMapCellPosition%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.layer.geological.resources.GeologicalGeographicMapCellPosition")
     (field [f_geologicalResource JR.null])
     (define/public (jm_getGeologicalResource_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_geologicalResource this)))))))
+        (jreturn (JR.get-field f_geologicalResource this)))))))
 (define (GeologicalGeographicMapCellPosition.jclassValue) GeologicalGeographicMapCellPosition%)
+(JR.registerType "GeologicalGeographicMapCellPosition" GeologicalGeographicMapCellPosition%)
 
 (JR.registerClass! GeologicalGeographicMapCellPosition% GeographicMapCellPosition% #f)
 
@@ -38,7 +40,7 @@
     (let ()
       (let/ec jreturn
         (void)
-        (set-field! f_geologicalResource this _geologicalResource))))
+        (JR.set-field! f_geologicalResource this _geologicalResource))))
 (define (GeologicalGeographicMapCellPosition.jnew_7 _column _row _columns _rows _width _height _geologicalResource)
   (JR.clinitChain GeographicMapCellPosition%)
   (define this (new GeologicalGeographicMapCellPosition% [jclass "GeologicalGeographicMapCellPosition"]))

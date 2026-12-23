@@ -25,19 +25,21 @@
 (define CachingGeographicMapCellPositionFactory%
   (class BasicGeographicMapCellPositionFactory%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.graphics.geography.map.CachingGeographicMapCellPositionFactory")
     (define/override (jm_createInstance_4 _i_column _i_row _width _height)
     (let ([_hashtable JR.null][_cellPositionKey JR.null][_cellPositionCanBeNull JR.null])
       (let/ec jreturn
         (set! _hashtable (GeographicMapCellPositionFactory.jm_getHashtable_0))
         (set! _cellPositionKey (CellPosition.jm_toStringColRow_2 _i_column _i_row))
-        (set! _cellPositionCanBeNull (send _hashtable jm_get_1 _cellPositionKey))
+        (set! _cellPositionCanBeNull (JR.send _hashtable jm_get_1 _cellPositionKey))
         (when (JR.null? _cellPositionCanBeNull)
             (begin
-            (set! _cellPositionCanBeNull (JR.className (get-field f_geographicMapCellPositionFactoryInterface this)))
-            (vector-set! (vector-ref (get-field f_geographicMapCellPositionArray this) _i_row) _i_column _cellPositionCanBeNull)
-            (send _hashtable jm_put_2 _cellPositionKey _cellPositionCanBeNull)))
+            (set! _cellPositionCanBeNull (JR.send (JR.get-field f_geographicMapCellPositionFactoryInterface this) jm_getInstance_7 (JR.get-field f_geographicMapInterface this) _i_column _i_row (JR.send this jm_getColumns_0) (JR.send this jm_getRows_0) _width _height))
+            (vector-set! (vector-ref (JR.get-field f_geographicMapCellPositionArray this) _i_row) _i_column _cellPositionCanBeNull)
+            (JR.send _hashtable jm_put_2 _cellPositionKey _cellPositionCanBeNull)))
         (jreturn _cellPositionCanBeNull))))))
 (define (CachingGeographicMapCellPositionFactory.jclassValue) CachingGeographicMapCellPositionFactory%)
+(JR.registerType "CachingGeographicMapCellPositionFactory" CachingGeographicMapCellPositionFactory%)
 
 (JR.registerClass! CachingGeographicMapCellPositionFactory% BasicGeographicMapCellPositionFactory% #f)
 

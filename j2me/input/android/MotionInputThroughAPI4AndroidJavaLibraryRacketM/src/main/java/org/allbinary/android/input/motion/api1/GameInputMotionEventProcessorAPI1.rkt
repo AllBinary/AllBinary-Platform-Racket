@@ -1,82 +1,85 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2009 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.android.input.motion.api1
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2009 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.android.input.motion.api1
 
-local MotionEvent = require("android.view.MotionEvent")
-local BaseGameInputMotionEventProcessor = require("org.allbinary.android.input.motion.BaseGameInputMotionEventProcessor")
-local AllMotionRecognizer = require("org.allbinary.input.motion.AllMotionRecognizer")
-local MotionRecognizer = require("org.allbinary.input.motion.MotionRecognizer")
-local NullUtil = require("org.allbinary.logic.NullUtil")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
+(require racket/class racket/lazy-require
+  "../../../../../../allbinary_java.rkt"
+  "../../../../../../org/allbinary/android/input/motion/BaseGameInputMotionEventProcessor.rkt")
+(lazy-require ["../../../../../../android/view/MotionEvent.rkt" (MotionEvent.jstatic_ACTION_DOWN MotionEvent.jstatic_ACTION_UP MotionEvent.jstatic_ACTION_CANCEL MotionEvent.jstatic_ACTION_MOVE)])
+(lazy-require ["../../../../../../org/allbinary/input/motion/AllMotionRecognizer.rkt" (AllMotionRecognizer.jnew_0)])
+(lazy-require ["../../../../../../org/allbinary/logic/NullUtil.rkt" (NullUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(provide (all-defined-out))
+(provide (all-from-out "../../../../../../org/allbinary/android/input/motion/BaseGameInputMotionEventProcessor.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define GameInputMotionEventProcessorAPI1%
+  (class BaseGameInputMotionEventProcessor%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.android.input.motion.api1.GameInputMotionEventProcessorAPI1")
+    (field [f_logUtil JR.null])
+    (field [f_motionRecognizer JR.null])
+    (define/override (jm_process_1 _motionEvent)
+    (let ([_x JR.null][_y JR.null][_action JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this (JR.get-field f_PROCESS (JR.get-field f_commonStrings this)) _e)))])
+            (set! _x (JR.castIntegral 'INT (JR.send _motionEvent jm_getX_0)))
+            (set! _y (JR.castIntegral 'INT (JR.send _motionEvent jm_getY_0)))
+            (set! _action (JR.send _motionEvent jm_getAction_0))
+            (if (= _action (MotionEvent.jstatic_ACTION_DOWN))
+                (begin
+                (JR.send (JR.get-field f_motionRecognizer this) jm_processStartMotionEvent_4 _x _y (JR.send _motionEvent jm_getDeviceId_0) 0))
+                (if (or (= _action (MotionEvent.jstatic_ACTION_UP)) (= _action (MotionEvent.jstatic_ACTION_CANCEL)))
+                (begin
+                (JR.send (JR.get-field f_motionRecognizer this) jm_processEndMotionEvent_4 _x _y (JR.send _motionEvent jm_getDeviceId_0) 0))
+                (when (= _action (MotionEvent.jstatic_ACTION_MOVE))
+                (begin
+                (JR.send (JR.get-field f_motionRecognizer this) jm_processDraggedMotionEvent_4 _x _y (JR.send _motionEvent jm_getDeviceId_0) 0)))))))))))
+(define (GameInputMotionEventProcessorAPI1.jclassValue) GameInputMotionEventProcessorAPI1%)
+(JR.registerType "GameInputMotionEventProcessorAPI1" GameInputMotionEventProcessorAPI1%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! GameInputMotionEventProcessorAPI1% BaseGameInputMotionEventProcessor% #f)
 
-local GameInputMotionEventProcessorAPI1 = {}
-GameInputMotionEventProcessorAPI1.__index = GameInputMotionEventProcessorAPI1
-GameInputMotionEventProcessorAPI1.className = "GameInputMotionEventProcessorAPI1"
-setmetatable(GameInputMotionEventProcessorAPI1, {__index = BaseGameInputMotionEventProcessor})
+(define GameInputMotionEventProcessorAPI1.jcell_instance 'jnone)
+(define (GameInputMotionEventProcessorAPI1.jstatic_instance)
+  (JR.clinitChain BaseGameInputMotionEventProcessor%)
+  (when (eq? GameInputMotionEventProcessorAPI1.jcell_instance 'jnone) (set! GameInputMotionEventProcessorAPI1.jcell_instance (JR.get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0))))
+  GameInputMotionEventProcessorAPI1.jcell_instance)
+(define (GameInputMotionEventProcessorAPI1.jsetstatic_instance value)
+  (JR.clinitChain BaseGameInputMotionEventProcessor%) (set! GameInputMotionEventProcessorAPI1.jcell_instance value))
 
-function GameInputMotionEventProcessorAPI1:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.motionRecognizer = AllMotionRecognizer.new()
-end
+(define (GameInputMotionEventProcessorAPI1.jinit_0 this)
+  (BaseGameInputMotionEventProcessor.jinit_0 this)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_motionRecognizer this (AllMotionRecognizer.jnew_0))
+    (let ()
+      (let/ec jreturn (void))))
+(define (GameInputMotionEventProcessorAPI1.jnew_0)
+  (JR.clinitChain BaseGameInputMotionEventProcessor%)
+  (define this (new GameInputMotionEventProcessorAPI1% [jclass "GameInputMotionEventProcessorAPI1"]))
+  (GameInputMotionEventProcessorAPI1.jinit_0 this)
+  this)
+
+(define (GameInputMotionEventProcessorAPI1.jm_getInstance_0)
+  (JR.clinitChain BaseGameInputMotionEventProcessor%)
+    (let ()
+      (let/ec jreturn
+        (when (eq? (GameInputMotionEventProcessorAPI1.jstatic_instance) (JR.get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0)))
+            (begin
+            (set! GameInputMotionEventProcessorAPI1.jcell_instance (GameInputMotionEventProcessorAPI1.jnew_0))))
+        (jreturn (GameInputMotionEventProcessorAPI1.jstatic_instance)))))
 
 
-function GameInputMotionEventProcessorAPI1.getInstance()
-        if GameInputMotionEventProcessorAPI1.instance == NullUtil.getInstance().NULL_OBJECT then
-            GameInputMotionEventProcessorAPI1.instance = GameInputMotionEventProcessorAPI1.new()
-        end
-        return GameInputMotionEventProcessorAPI1.instance
-end
-
-
-function GameInputMotionEventProcessorAPI1.new()
-    local self = setmetatable(BaseGameInputMotionEventProcessor.new(), GameInputMotionEventProcessorAPI1)
-    self:_init_fields()
-    return self
-end
-
-
-function GameInputMotionEventProcessorAPI1:process(motionEvent)
-        local try_ok, try_error = pcall(function()
-            local x = java_int(motionEvent:getX())
-            local y = java_int(motionEvent:getY())
-            local action = motionEvent:getAction()
-            if action == MotionEvent.ACTION_DOWN then
-                self.motionRecognizer:processStartMotionEvent(x, y, motionEvent:getDeviceId(), 0)
-            elseif action == MotionEvent.ACTION_UP or action == MotionEvent.ACTION_CANCEL then
-                self.motionRecognizer:processEndMotionEvent(x, y, motionEvent:getDeviceId(), 0)
-            elseif action == MotionEvent.ACTION_MOVE then
-                self.motionRecognizer:processDraggedMotionEvent(x, y, motionEvent:getDeviceId(), 0)
-            end
-        end)
-        if not try_ok then
-            local e = try_error
-            self.logUtil:put(self.commonStrings.EXCEPTION, self, self.commonStrings.PROCESS, e)
-        end
-end
-
-GameInputMotionEventProcessorAPI1.instance = NullUtil.getInstance().NULL_OBJECT
-
-return GameInputMotionEventProcessorAPI1
 

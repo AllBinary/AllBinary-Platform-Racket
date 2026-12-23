@@ -1,124 +1,108 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package views
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package views
 
-local XmlDocumentHelper = require("org.allbinary.data.tree.dom.document.XmlDocumentHelper")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local AbeClientInformationInterface = require("org.allbinary.logic.system.security.licensing.AbeClientInformationInterface")
-local ServiceClientInformationInterfaceFactory = require("org.allbinary.logic.system.security.licensing.ServiceClientInformationInterfaceFactory")
-local BasicTransformer = require("org.allbinary.logic.visual.transform.BasicTransformer")
-local TransformInterface = require("org.allbinary.logic.visual.transform.TransformInterface")
-local TransformDocumentFactory = require("org.allbinary.logic.visual.transform.data.TransformDocumentFactory")
-local TransformDocumentInterface = require("org.allbinary.logic.visual.transform.data.TransformDocumentInterface")
-local TransformInfoInterface = require("org.allbinary.logic.visual.transform.info.TransformInfoInterface")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
-local Document = require("org.w3c.dom.Document")
-local Node = require("org.w3c.dom.Node")
+(require racket/class racket/lazy-require
+  "../allbinary_java.rkt"
+  "../org/allbinary/logic/visual/transform/TransformInterface.rkt")
+(lazy-require ["../org/allbinary/data/tree/dom/document/XmlDocumentHelper.rkt" (XmlDocumentHelper.jm_toString_1)])
+(lazy-require ["../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../org/allbinary/logic/system/security/licensing/ServiceClientInformationInterfaceFactory.rkt" (ServiceClientInformationInterfaceFactory.jm_getInstance_0)])
+(lazy-require ["../org/allbinary/logic/visual/transform/BasicTransformer.rkt" (BasicTransformer.jnew_2)])
+(lazy-require ["../org/allbinary/logic/visual/transform/data/TransformDocumentFactory.rkt" (TransformDocumentFactory.jm_getInstance_0)])
+(lazy-require ["../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
+(lazy-require ["../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.rkt" (LogConfigTypeFactory.jm_getInstance_0)])
+(lazy-require ["../org/allbinary/logic/communication/log/config/type/LogConfigTypes.rkt" (LogConfigTypes.jstatic_LOGGING)])
+(provide (all-defined-out))
+(provide (all-from-out "../org/allbinary/logic/visual/transform/TransformInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define BasicComponentView%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "views.BasicComponentView")
+    (field [f_logUtil JR.null])
+    (field [f_commonStrings JR.null])
+    (field [f_abeClientInformation JR.null])
+    (field [f_transformDocumentInterface JR.null])
+    (field [f_transformInfoInterface JR.null])
+    (field [f_NO_TYPE 0])
+    (define/public (jm_getTypeId_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_NO_TYPE this)))))
+    (define/public (jm_getTransformDocumentInterface_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_transformDocumentInterface this)))))
+    (define/public (jm_setTransformDocumentInterface_1 _transformDocumentInterface)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_transformDocumentInterface this _transformDocumentInterface))))
+    (define/public (jm_getTransformInfoInterface_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_transformInfoInterface this)))))
+    (define/public (jm_setTransformInfoInterface_1 _transformInfoInterface)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_transformInfoInterface this _transformInfoInterface))))
+    (define/public (jm_toXmlDoc_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.send (JR.get-field f_transformDocumentInterface this) jm_getDoc_0)))))
+    (define/public (jm_getDoc_0)
+    (let ([_document JR.null][_dataNode JR.null])
+      (let/ec jreturn
+        (set! _document (JR.send (JR.send this jm_getTransformInfoInterface_0) jm_getDataDocument_0))
+        (set! _dataNode (JR.send (JR.send (JR.send this jm_getTransformDocumentInterface_0) jm_getDoc_0) jm_importNode_2 (JR.send _document jm_getFirstChild_0) #t))
+        (when (not (JR.null? _dataNode))
+            (begin
+            (JR.send (JR.send (JR.send this jm_getTransformDocumentInterface_0) jm_getBaseNode_0) jm_appendChild_1 _dataNode)))
+        (jreturn (JR.send (JR.send this jm_getTransformDocumentInterface_0) jm_getDoc_0)))))
+    (define/public (jm_view_0)
+    (let ([_success JR.null][_result JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_TAGHELPERERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this "view()" _e)))
+            (raise _e)))])
+            (set! _success (XmlDocumentHelper.jm_toString_1 (JR.send this jm_getDoc_0)))
+            (set! _result (JR.send (BasicTransformer.jnew_2 (JR.get-field f_abeClientInformation this) (JR.send this jm_getTransformInfoInterface_0)) jm_translate_1 _success))
+            (jreturn _result)))))))
+(define (BasicComponentView.jclassValue) BasicComponentView%)
+(JR.registerType "BasicComponentView" BasicComponentView%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local BasicComponentView = {}
-BasicComponentView.__index = BasicComponentView
-BasicComponentView.className = "BasicComponentView"
-
-function BasicComponentView:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.commonStrings = CommonStrings.getInstance()
-    self.abeClientInformation = ServiceClientInformationInterfaceFactory.getInstance()
-    self.transformDocumentInterface = nil
-    self.transformInfoInterface = nil
-    self.NO_TYPE = 0
-end
-
-
-function BasicComponentView.new(transformInfoInterface)
-    local self = setmetatable({}, BasicComponentView)
-    self:_init_fields()
-        if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().VIEW) then
-            self.logUtil:putF("View Name: " .. transformInfoInterface:getName(), self, self.commonStrings.CONSTRUCTOR)
-        end
-        self:setTransformInfoInterface(transformInfoInterface)
-        self:setTransformDocumentInterface(TransformDocumentFactory.getInstance())
-    return self
-end
+(define (BasicComponentView.jinit_1 this _transformInfoInterface)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    (set-field! f_abeClientInformation this (ServiceClientInformationInterfaceFactory.jm_getInstance_0))
+    
+    
+    (set-field! f_NO_TYPE this 0)
+    (let ()
+      (let/ec jreturn
+        (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_VIEW (LogConfigTypeFactory.jm_getInstance_0)))
+            (begin
+            (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat "View Name: " (JR.send _transformInfoInterface jm_getName_0)) this (JR.get-field f_CONSTRUCTOR (JR.get-field f_commonStrings this)))))
+        (JR.send this jm_setTransformInfoInterface_1 _transformInfoInterface)
+        (JR.send this jm_setTransformDocumentInterface_1 (TransformDocumentFactory.jm_getInstance_0)))))
+(define (BasicComponentView.jnew_1 _transformInfoInterface)
+  (define this (new BasicComponentView% [jclass "BasicComponentView"]))
+  (BasicComponentView.jinit_1 this _transformInfoInterface)
+  this)
 
 
-function BasicComponentView:getTypeId()
-        return self.NO_TYPE
-end
-
-
-function BasicComponentView:getTransformDocumentInterface()
-        return self.transformDocumentInterface
-end
-
-
-function BasicComponentView:setTransformDocumentInterface(transformDocumentInterface)
-        self.transformDocumentInterface = transformDocumentInterface
-end
-
-
-function BasicComponentView:getTransformInfoInterface()
-        return self.transformInfoInterface
-end
-
-
-function BasicComponentView:setTransformInfoInterface(transformInfoInterface)
-        self.transformInfoInterface = transformInfoInterface
-end
-
-
-function BasicComponentView:toXmlDoc()
-        return self.transformDocumentInterface:getDoc()
-end
-
-
--- throws Exception
-function BasicComponentView:getDoc()
-        local document = self:getTransformInfoInterface():getDataDocument()
-        local dataNode = self:getTransformDocumentInterface():getDoc():importNode(document:getFirstChild(), true)
-        if dataNode ~= nil then
-            self:getTransformDocumentInterface():getBaseNode():appendChild(dataNode)
-        end
-        return self:getTransformDocumentInterface():getDoc()
-end
-
-
--- throws Exception
-function BasicComponentView:view()
-        local try_ok, try_error = pcall(function()
-            local success = XmlDocumentHelper.toString(self:getDoc())
-            local result = BasicTransformer.new(self.abeClientInformation, self:getTransformInfoInterface()):translate(success)
-            return result
-        end)
-        if not try_ok then
-            local e = try_error
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().TAGHELPERERROR) then
-                self.logUtil:put(self.commonStrings.EXCEPTION, self, "view()", e)
-            end
-            error(e, 0)
-        end
-end
-
-return BasicComponentView
 

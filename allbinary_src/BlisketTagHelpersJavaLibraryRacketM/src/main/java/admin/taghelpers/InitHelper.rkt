@@ -1,143 +1,118 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package admin.taghelpers
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package admin.taghelpers
 
--- local HashMap = require("java.util.HashMap")
--- local PageContext = require("javax.servlet.jsp.PageContext")
-local InitInfoEntity = require("org.allbinary.business.init.InitInfoEntity")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local BasicTable = require("admin.taghelpers.BasicTable")
+(require racket/class racket/lazy-require
+  "../../allbinary_java.rkt"
+  "../../java/util/HashMap.rkt"
+  "./BasicTable.rkt")
+(lazy-require ["../../org/allbinary/business/init/InitInfoEntity.rkt" (InitInfoEntity.jnew_0)])
+(lazy-require ["../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.rkt" (LogConfigTypeFactory.jm_getInstance_0)])
+(lazy-require ["../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.rkt" (LogConfigTypes.jstatic_LOGGING)])
+(provide (all-defined-out))
+(provide (all-from-out "./BasicTable.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define InitHelper%
+  (class BasicTable%
+    (super-new)
+    (define/override (jm_getClass_0) "admin.taghelpers.InitHelper")
+    (field [f_logUtil JR.null])
+    (define/override (jm_drop_0)
+    (let ([_error JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (set! _error "Failed to drop log table")
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLTAGSERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this (JR.get-field f_DROP (JR.get-field f_commonStrings this)) _e)))
+            (jreturn _error)))])
+            (if (JR.send (InitInfoEntity.jnew_0) jm_dropTable_0)
+                (begin
+                (jreturn "Table Dropped Successfully"))
+                (begin
+                (jreturn "Failed To Drop Table")))))))
+    (define/override (jm_create_0)
+    (let ([_error JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (set! _error "Failed to create new log table")
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLTAGSERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this "create()" _e)))
+            (jreturn _error)))])
+            (jreturn (JR.send (InitInfoEntity.jnew_0) jm_createTable_0))))))
+    (define/public (jm_view_0)
+    (let ([_success JR.null][_error JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (set! _error "Failed to view Log table")
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLTAGSERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this "view()" _e)))
+            (jreturn _error)))])
+            (set! _success "Fix Me")
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLTAGS (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_putF_3 _success this "view()")))
+            (jreturn _success)))))
+    (define/override (jm_restore_0)
+    (let ([_success JR.null][_result JR.null][_error JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (set! _error "Failed to restore backup")
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLTAGSERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this "restore()" _e)))
+            (jreturn _error)))])
+            (set! _success "Restore Successful")
+            (set! _result "Fix Me")
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLTAGS (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_putF_3 _success this "restore()")))
+            (jreturn _result)))))
+    (define/override (jm_backup_0)
+    (let ([_success JR.null][_result JR.null][_error JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (set! _error "Failed to make backup")
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLTAGSERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this "backup()" _e)))
+            (jreturn _error)))])
+            (set! _success "Restore Successful")
+            (set! _result "Fix Me")
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLTAGS (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_putF_3 _success this "backup()")))
+            (jreturn _result)))))))
+(define (InitHelper.jclassValue) InitHelper%)
+(JR.registerType "InitHelper" InitHelper%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! InitHelper% BasicTable% #f)
 
-local InitHelper = {}
-InitHelper.__index = InitHelper
-InitHelper.className = "InitHelper"
-setmetatable(InitHelper, {__index = BasicTable})
-
-function InitHelper:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-end
-
-
-function InitHelper.new(hashMap, pageContext)
-    local self = setmetatable(BasicTable.new(), InitHelper)
-    self:_init_fields()
-    return self
-end
-
-
-function InitHelper:drop()
-        local try_ok, try_error = pcall(function()
-            if InitInfoEntity.new():dropTable() then
-                return "Table Dropped Successfully"
-            else
-                return "Failed To Drop Table"
-            end
-        end)
-        if not try_ok then
-            local e = try_error
-            local error = "Failed to drop log table"
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLTAGSERROR) then
-                self.logUtil:put(self.commonStrings.EXCEPTION, self, self.commonStrings.DROP, e)
-            end
-            return error
-        end
-end
-
-
-function InitHelper:create()
-        local try_ok, try_error = pcall(function()
-            return InitInfoEntity.new():createTable()
-        end)
-        if not try_ok then
-            local e = try_error
-            local error = "Failed to create new log table"
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLTAGSERROR) then
-                self.logUtil:put(self.commonStrings.EXCEPTION, self, "create()", e)
-            end
-            return error
-        end
-end
-
-
-function InitHelper:view()
-        local try_ok, try_error = pcall(function()
-            local success = "Fix Me"
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLTAGS) then
-                self.logUtil:putF(success, self, "view()")
-            end
-            return success
-        end)
-        if not try_ok then
-            local e = try_error
-            local error = "Failed to view Log table"
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLTAGSERROR) then
-                self.logUtil:put(self.commonStrings.EXCEPTION, self, "view()", e)
-            end
-            return error
-        end
-end
-
-
-function InitHelper:restore()
-        local try_ok, try_error = pcall(function()
-            local success = "Restore Successful"
-            local result = "Fix Me"
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLTAGS) then
-                self.logUtil:putF(success, self, "restore()")
-            end
-            return result
-        end)
-        if not try_ok then
-            local e = try_error
-            local error = "Failed to restore backup"
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLTAGSERROR) then
-                self.logUtil:put(self.commonStrings.EXCEPTION, self, "restore()", e)
-            end
-            return error
-        end
-end
+(define (InitHelper.jinit_2 this _hashMap _pageContext)
+  (BasicTable.jinit_0 this)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (let ()
+      (let/ec jreturn (void))))
+(define (InitHelper.jnew_2 _hashMap _pageContext)
+  (JR.clinitChain BasicTable%)
+  (define this (new InitHelper% [jclass "InitHelper"]))
+  (InitHelper.jinit_2 this _hashMap _pageContext)
+  this)
 
 
-function InitHelper:backup()
-        local try_ok, try_error = pcall(function()
-            local success = "Restore Successful"
-            local result = "Fix Me"
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLTAGS) then
-                self.logUtil:putF(success, self, "backup()")
-            end
-            return result
-        end)
-        if not try_ok then
-            local e = try_error
-            local error = "Failed to make backup"
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLTAGSERROR) then
-                self.logUtil:put(self.commonStrings.EXCEPTION, self, "backup()", e)
-            end
-            return error
-        end
-end
-
-return InitHelper
 

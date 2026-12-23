@@ -1,57 +1,50 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.input.automation.module.configuration
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.input.automation.module.configuration
 
-local JPanel = require("org.allbinary.input.automation.module.configuration.JPanel")
+(require racket/class racket/lazy-require
+  "../../../../../../allbinary_java.rkt"
+  "../../../../../../java/lang/Short.rkt")
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define BlankModuleConfigurationJPanel%
+  (class JPanel%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.input.automation.module.configuration.BlankModuleConfigurationJPanel")
+    (field [f_jLabel1 JR.null])
+    (define/public (jm_initComponents_0)
+    (let ([_layout JR.null])
+      (let/ec jreturn
+        (JR.set-field! f_jLabel1 this (JLabel.jnew_0))
+        (JR.send (JR.get-field f_jLabel1 this) jm_setText_1 "No Configuration Available")
+        (set! _layout (GroupLayout.jnew_1 this))
+        (JR.send this jm_setLayout_1 _layout)
+        (JR.send _layout jm_setHorizontalGroup_1 (JR.send (JR.send _layout jm_createParallelGroup_1 (JR.get-field f_LEADING (GroupLayout.jstatic_Alignment))) jm_addGroup_2 (JR.get-field f_TRAILING (GroupLayout.jstatic_Alignment)) (JR.send (JR.send (JR.send (JR.send _layout jm_createSequentialGroup_0) jm_addContainerGap_2 231 (Short.jstatic_MAX_VALUE)) jm_addComponent_1 (JR.get-field f_jLabel1 this)) jm_addGap_3 225 225 225)))
+        (JR.send _layout jm_setVerticalGroup_1 (JR.send (JR.send _layout jm_createParallelGroup_1 (JR.get-field f_LEADING (GroupLayout.jstatic_Alignment))) jm_addGroup_1 (JR.send (JR.send (JR.send (JR.send _layout jm_createSequentialGroup_0) jm_addContainerGap_0) jm_addComponent_1 (JR.get-field f_jLabel1 this)) jm_addContainerGap_2 362 (Short.jstatic_MAX_VALUE)))))))))
+(define (BlankModuleConfigurationJPanel.jclassValue) BlankModuleConfigurationJPanel%)
+(JR.registerType "BlankModuleConfigurationJPanel" BlankModuleConfigurationJPanel%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local BlankModuleConfigurationJPanel = {}
-BlankModuleConfigurationJPanel.__index = BlankModuleConfigurationJPanel
-BlankModuleConfigurationJPanel.className = "BlankModuleConfigurationJPanel"
-setmetatable(BlankModuleConfigurationJPanel, {__index = JPanel})
-
-function BlankModuleConfigurationJPanel:_init_fields()
-    self.jLabel1 = nil
-end
+(define (BlankModuleConfigurationJPanel.jinit_0 this)
+    
+    (let ()
+      (let/ec jreturn
+        (JR.send this jm_initComponents_0))))
+(define (BlankModuleConfigurationJPanel.jnew_0)
+  (define this (new BlankModuleConfigurationJPanel% [jclass "BlankModuleConfigurationJPanel"]))
+  (BlankModuleConfigurationJPanel.jinit_0 this)
+  this)
 
 
-function BlankModuleConfigurationJPanel.new()
-    local self = setmetatable(JPanel.new(), BlankModuleConfigurationJPanel)
-    self:_init_fields()
-        self:initComponents()
-    return self
-end
-
-
-function BlankModuleConfigurationJPanel:initComponents()
-        self.jLabel1 = JLabel.new()
-        self.jLabel1:setText("No Configuration Available")
-        local layout = GroupLayout.new(self)
-        self:setLayout(layout)
-        layout:setHorizontalGroup(layout:createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING):addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout:createSequentialGroup():addContainerGap(231, Short.MAX_VALUE):addComponent(self.jLabel1):addGap(225, 225, 225)))
-        layout:setVerticalGroup(layout:createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING):addGroup(layout:createSequentialGroup():addContainerGap():addComponent(self.jLabel1):addContainerGap(362, Short.MAX_VALUE)))
-end
-
-return BlankModuleConfigurationJPanel
 

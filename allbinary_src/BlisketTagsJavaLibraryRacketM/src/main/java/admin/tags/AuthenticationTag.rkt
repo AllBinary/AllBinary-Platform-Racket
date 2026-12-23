@@ -1,388 +1,366 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package admin.tags
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package admin.tags
 
--- local Method = require("java.lang.reflect.Method")
--- local HashMap = require("java.util.HashMap")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
--- local HttpServletRequest = require("javax.servlet.http.HttpServletRequest")
--- local JspTagException = require("javax.servlet.jsp.JspTagException")
--- local TagSupport = require("javax.servlet.jsp.tagext.TagSupport")
-local AuthenticationHelperFactory = require("admin.taghelpers.AuthenticationHelperFactory")
-local AuthenticationRequestHelperFactory = require("admin.taghelpers.AuthenticationRequestHelperFactory")
-local StdUtil = require("org.allbinary.logic.StdUtil")
-local AbResponseHandler = require("org.allbinary.logic.communication.http.request.AbResponseHandler")
-local WeblisketSessionData = require("org.allbinary.logic.communication.http.request.session.WeblisketSessionData")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local StringUtil = require("org.allbinary.logic.string.StringUtil")
-local LicensingException = require("org.allbinary.logic.system.security.licensing.LicensingException")
-local CustomTagSupport = require("tags.CustomTagSupport")
+(require racket/class racket/lazy-require
+  "../../allbinary_java.rkt"
+  "../../java/util/HashMap.rkt"
+  "../../tags/CustomTagSupport.rkt"
+  "../../java/lang/Integer.rkt"
+  "../../java/lang/Boolean.rkt")
+(lazy-require ["../../admin/taghelpers/AuthenticationHelperFactory.rkt" (AuthenticationHelperFactory.jnew_0)])
+(lazy-require ["../../admin/taghelpers/AuthenticationRequestHelperFactory.rkt" (AuthenticationRequestHelperFactory.jnew_0)])
+(lazy-require ["../../org/allbinary/logic/StdUtil.rkt" (StdUtil.jm_getInstance_0)])
+(lazy-require ["../../org/allbinary/logic/communication/http/request/AbResponseHandler.rkt" (AbResponseHandler.jm_sendJspTagLicensingRedirect_2 AbResponseHandler.jm_sendJspTagRedirect_2)])
+(lazy-require ["../../org/allbinary/logic/communication/http/request/session/WeblisketSessionData.rkt" (WeblisketSessionData.jstatic_INVALIDATESESSION)])
+(lazy-require ["../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../org/allbinary/logic/string/StringMaker.rkt" (StringMaker.jnew_0)])
+(lazy-require ["../../org/allbinary/logic/string/StringUtil.rkt" (StringUtil.jm_getInstance_0)])
+(lazy-require ["../../org/allbinary/globals/GLOBALS2.rkt" (GLOBALS2.jstatic_NEWPASSWORD GLOBALS2.jstatic_CHANGEPASSWORD GLOBALS2.jstatic_PROCESSBODYIFAUTHENTICATED)])
+(lazy-require ["../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.rkt" (LogConfigTypeFactory.jm_getInstance_0)])
+(lazy-require ["../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.rkt" (LogConfigTypes.jstatic_LOGGING)])
+(provide (all-defined-out))
+(provide (all-from-out "../../tags/CustomTagSupport.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define AuthenticationTag%
+  (class CustomTagSupport%
+    (super-new)
+    (define/override (jm_getClass_0) "admin.tags.AuthenticationTag")
+    (field [f_logUtil JR.null])
+    (field [f_command JR.null])
+    (field [f_userName JR.null])
+    (field [f_password JR.null])
+    (field [f_newPassword JR.null])
+    (field [f_roles JR.null])
+    (field [f_propertiesHashMap JR.null])
+    (define/public (jm_setCommand_1 _command)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_command this _command))))
+    (define/public (jm_setUserName_1 _userName)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_userName this _userName))))
+    (define/public (jm_setPassword_1 _value)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_password this _value))))
+    (define/public (jm_setNewPassword_1 _value)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_newPassword this _value))))
+    (define/public (jm_setRoles_1 _values)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_roles this _values))))
+    (define/public (jm_changePassword_0)
+    (let ([_anyType JR.null][_addressHelperClass JR.null][_method JR.null][_result JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "LicensingException")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (raise _e)))][(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_JSPTAGERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this "changePassword()" _e)))
+            (jreturn #f)))])
+            (set! _anyType (JR.send (AuthenticationRequestHelperFactory.jnew_0) jm_getInstance_2 (JR.get-field f_propertiesHashMap this) (JR.get-field f_pageContext this)))
+            (set! _addressHelperClass (JR.javaClass _anyType))
+            (set! _method (JR.send _addressHelperClass jm_getMethod_2 "changePassword" JR.null))
+            (set! _result (JR.send _method jm_invoke_2 _anyType JR.null))
+            (jreturn _result)))))
+    (define/public (jm_newPassword_0)
+    (let ([_anyType JR.null][_addressHelperClass JR.null][_method JR.null][_result JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "LicensingException")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (raise _e)))][(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_JSPTAGERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this "newPassword()" _e)))
+            (jreturn #f)))])
+            (set! _anyType (JR.send (AuthenticationRequestHelperFactory.jnew_0) jm_getInstance_2 (JR.get-field f_propertiesHashMap this) (JR.get-field f_pageContext this)))
+            (set! _addressHelperClass (JR.javaClass _anyType))
+            (set! _method (JR.send _addressHelperClass jm_getMethod_2 "newPassword" JR.null))
+            (set! _result (JR.send _method jm_invoke_2 _anyType JR.null))
+            (jreturn _result)))))
+    (define/public (jm_invalidateSession_0)
+    (let ([_anyType JR.null][_addressHelperClass JR.null][_method JR.null][_resultInteger JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "LicensingException")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (raise _e)))][(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_JSPTAGERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this "invalidateSession()" _e)))
+            (jreturn (TagSupport.jstatic_SKIP_BODY))))])
+            (set! _anyType (JR.send (AuthenticationHelperFactory.jnew_0) jm_getInstance_2 (JR.get-field f_propertiesHashMap this) (JR.get-field f_pageContext this)))
+            (set! _addressHelperClass (JR.javaClass _anyType))
+            (set! _method (JR.send _addressHelperClass jm_getMethod_2 "invalidateSession" JR.null))
+            (set! _resultInteger (JR.send _method jm_invoke_2 _anyType JR.null))
+            (jreturn (JR.i32 (JR.toIntegral _resultInteger)))))))
+    (define/public (jm_isSessionOld_0)
+    (let ([_anyType JR.null][_helperClass JR.null][_method JR.null][_resultBoolean JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "LicensingException")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (raise _e)))][(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_JSPTAGERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this "isSessionOld()" _e)))
+            (jreturn #f)))])
+            (set! _anyType (JR.send (AuthenticationHelperFactory.jnew_0) jm_getInstance_2 (JR.get-field f_propertiesHashMap this) (JR.get-field f_pageContext this)))
+            (set! _helperClass (JR.javaClass _anyType))
+            (set! _method (JR.send _helperClass jm_getMethod_2 "isSessionOld" JR.null))
+            (set! _resultBoolean (JR.send _method jm_invoke_2 _anyType JR.null))
+            (jreturn _resultBoolean)))))
+    (define/public (jm_isRoleValid_0)
+    (let ([_anyType JR.null][_addressHelperClass JR.null][_methodParams JR.null][_method JR.null][_methodArgs JR.null][_resultBoolean JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "LicensingException")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (raise _e)))][(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_JSPTAGERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this "isRoleValid()" _e)))
+            (jreturn #f)))])
+            (set! _anyType (JR.send (AuthenticationRequestHelperFactory.jnew_0) jm_getInstance_2 (JR.get-field f_propertiesHashMap this) (JR.get-field f_pageContext this)))
+            (set! _addressHelperClass (JR.javaClass _anyType))
+            (set! _methodParams (vector (JR.javaClass (JR.get-field f_userName this)) (JR.javaClass (JR.get-field f_password this)) (JR.javaClass (JR.get-field f_roles this))))
+            (set! _method (JR.send _addressHelperClass jm_getMethod_2 "isRoleValid" _methodParams))
+            (set! _methodArgs (vector (JR.get-field f_userName this) (JR.get-field f_password this) (JR.get-field f_roles this)))
+            (set! _resultBoolean (JR.send _method jm_invoke_2 _anyType _methodArgs))
+            (jreturn _resultBoolean)))))
+    (define/public (jm_validRole_0)
+    (let ([_anyType JR.null][_addressHelperClass JR.null][_method JR.null][_result JR.null][_error JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "LicensingException")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (raise _e)))][(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (set! _error "Failed to set valid role")
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_JSPTAGERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this "validRole()" _e)))
+            (jreturn _error)))])
+            (set! _anyType (JR.send (AuthenticationHelperFactory.jnew_0) jm_getInstance_2 (JR.get-field f_propertiesHashMap this) (JR.get-field f_pageContext this)))
+            (set! _addressHelperClass (JR.javaClass _anyType))
+            (set! _method (JR.send _addressHelperClass jm_getMethod_2 "validRole" JR.null))
+            (set! _result (JR.send _method jm_invoke_2 _anyType JR.null))
+            (jreturn _result)))))
+    (define/public (jm_invalidRole_0)
+    (let ([_anyType JR.null][_addressHelperClass JR.null][_method JR.null][_result JR.null][_error JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "LicensingException")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (raise _e)))][(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (set! _error "Failed to set role invalid")
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_JSPTAGERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this "invalidRole()" _e)))
+            (jreturn _error)))])
+            (set! _anyType (JR.send (AuthenticationHelperFactory.jnew_0) jm_getInstance_2 (JR.get-field f_propertiesHashMap this) (JR.get-field f_pageContext this)))
+            (set! _addressHelperClass (JR.javaClass _anyType))
+            (set! _method (JR.send _addressHelperClass jm_getMethod_2 "invalidRole" JR.null))
+            (set! _result (JR.send _method jm_invoke_2 _anyType JR.null))
+            (jreturn _result)))))
+    (define/public (jm_isAuthenticationSessionValid_0)
+    (let ([_anyType JR.null][_addressHelperClass JR.null][_methodParams JR.null][_method JR.null][_methodArgs JR.null][_resultBoolean JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "LicensingException")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (raise _e)))][(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_JSPTAGERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this "isAuthenticationSessionValid()" _e)))
+            (jreturn #f)))])
+            (set! _anyType (JR.send (AuthenticationHelperFactory.jnew_0) jm_getInstance_2 (JR.get-field f_propertiesHashMap this) (JR.get-field f_pageContext this)))
+            (set! _addressHelperClass (JR.javaClass _anyType))
+            (set! _methodParams (vector (JR.javaClass (JR.get-field f_roles this))))
+            (set! _method (JR.send _addressHelperClass jm_getMethod_2 "isAuthenticationSessionValid" _methodParams))
+            (set! _methodArgs (vector (JR.get-field f_roles this)))
+            (set! _resultBoolean (JR.send _method jm_invoke_2 _anyType _methodArgs))
+            (jreturn _resultBoolean)))))
+    (define/public (jm_processIfNewLogin_0)
+    (let ([_anyType JR.null][_helperClass JR.null][_methodParams JR.null][_method JR.null][_methodArgs JR.null][_resultBoolean JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "LicensingException")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (raise _e)))][(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_JSPTAGERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this "processIfNewLogin()" _e)))
+            (jreturn #f)))])
+            (set! _anyType (JR.send (AuthenticationHelperFactory.jnew_0) jm_getInstance_2 (JR.get-field f_propertiesHashMap this) (JR.get-field f_pageContext this)))
+            (set! _helperClass (JR.javaClass _anyType))
+            (set! _methodParams (vector (JR.javaClass (JR.get-field f_userName this)) (JR.javaClass (JR.get-field f_password this))))
+            (set! _method (JR.send _helperClass jm_getMethod_2 "processIfNewLogin" _methodParams))
+            (set! _methodArgs (vector (JR.get-field f_userName this) (JR.get-field f_password this)))
+            (set! _resultBoolean (JR.send _method jm_invoke_2 _anyType _methodArgs))
+            (jreturn _resultBoolean)))))
+    (define/public (jm_processInvalidation_0)
+    (let ([_anyType JR.null][_addressHelperClass JR.null][_method JR.null][_resultBoolean JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "LicensingException")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (raise _e)))][(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_JSPTAGERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this "isSetToInvalidate()" _e)))
+            (jreturn #f)))])
+            (set! _anyType (JR.send (AuthenticationHelperFactory.jnew_0) jm_getInstance_2 (JR.get-field f_propertiesHashMap this) (JR.get-field f_pageContext this)))
+            (set! _addressHelperClass (JR.javaClass _anyType))
+            (set! _method (JR.send _addressHelperClass jm_getMethod_2 "processInvalidation" JR.null))
+            (set! _resultBoolean (JR.send _method jm_invoke_2 _anyType JR.null))
+            (jreturn _resultBoolean)))))
+    (define/public (jm_doStartTag_0)
+    (let ([_stringUtil JR.null][_request JR.null][_stringBuffer JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "LicensingException")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (AbResponseHandler.jm_sendJspTagLicensingRedirect_2 (JR.get-field f_pageContext this) _e)
+            (jreturn (CustomTagSupport.jstatic_SKIP_BODY))))][(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (AbResponseHandler.jm_sendJspTagRedirect_2 (JR.get-field f_pageContext this) _e)
+            (jreturn (CustomTagSupport.jstatic_SKIP_BODY))))])
+            (set! _stringUtil (StringUtil.jm_getInstance_0))
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_JSPTAG (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (set! _request (JR.send (JR.get-field f_pageContext this) jm_getRequest_0))
+                (set! _stringBuffer (StringMaker.jnew_0))
+                (JR.send _stringBuffer jm_append_1 " Request URI: ")
+                (JR.send _stringBuffer jm_append_1 (JR.send _request jm_getRequestURI_0))
+                (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.send _stringBuffer jm_toString_0) this (JR.get-field f_DO_START_TAG (JR.get-field f_tagStrings this)))))
+            (when (not (JR.null? (JR.get-field f_command this)))
+                (begin
+                (JR.set-field! f_propertiesHashMap this (JR.send (StdUtil.jm_getInstance_0) jm_createHashMap_0))
+                (if (eq? (JR.compareTo (JR.get-field f_command this) (GLOBALS2.jstatic_NEWPASSWORD)) 0)
+                    (begin
+                    (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_JSPTAG (LogConfigTypeFactory.jm_getInstance_0)))
+                        (begin
+                        (JR.send (JR.get-field f_logUtil this) jm_putF_3 "New Password" this (JR.get-field f_DO_START_TAG (JR.get-field f_tagStrings this)))))
+                    (if (not (JR.send this jm_newPassword_0))
+                        (begin
+                        (JR.send (JR.send (JR.get-field f_pageContext this) jm_getOut_0) jm_print_1 "New Password Request Failed.<p/>")
+                        (jreturn (CustomTagSupport.jstatic_EVAL_BODY_INCLUDE)))
+                        (begin
+                        (JR.send (JR.send (JR.get-field f_pageContext this) jm_getOut_0) jm_print_1 "New Password Was Sent.<p/>")
+                        (jreturn (CustomTagSupport.jstatic_SKIP_BODY)))))
+                    (if (eq? (JR.compareTo (JR.get-field f_command this) (GLOBALS2.jstatic_CHANGEPASSWORD)) 0)
+                    (begin
+                    (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_JSPTAG (LogConfigTypeFactory.jm_getInstance_0)))
+                        (begin
+                        (JR.send (JR.get-field f_logUtil this) jm_putF_3 "Change Password" this (JR.get-field f_DO_START_TAG (JR.get-field f_tagStrings this)))))
+                    (if (not (JR.send this jm_changePassword_0))
+                        (begin
+                        (JR.send (JR.send (JR.get-field f_pageContext this) jm_getOut_0) jm_print_1 "Password Change Attempt Failed.<p/>")
+                        (jreturn (CustomTagSupport.jstatic_EVAL_BODY_INCLUDE)))
+                        (begin
+                        (JR.send (JR.send (JR.get-field f_pageContext this) jm_getOut_0) jm_print_1 "Password Changed Successfully.<p/>")
+                        (jreturn (CustomTagSupport.jstatic_SKIP_BODY)))))
+                    (if (eq? (JR.compareTo (JR.get-field f_command this) (WeblisketSessionData.jstatic_INVALIDATESESSION)) 0)
+                    (begin
+                    (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_JSPTAG (LogConfigTypeFactory.jm_getInstance_0)))
+                        (begin
+                        (JR.send (JR.get-field f_logUtil this) jm_putF_3 "INVALIDATESESSION" this (JR.get-field f_DO_START_TAG (JR.get-field f_tagStrings this)))))
+                    (jreturn (JR.send this jm_invalidateSession_0)))
+                    (begin
+                    (when (JR.send this jm_isSessionOld_0)
+                        (begin
+                        (if (JR.send this jm_processInvalidation_0)
+                            (begin
+                            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_JSPTAG (LogConfigTypeFactory.jm_getInstance_0)))
+                                (begin
+                                (JR.send (JR.get-field f_logUtil this) jm_putF_3 "Processing Invalidation" this (JR.get-field f_DO_START_TAG (JR.get-field f_tagStrings this)))))
+                            (JR.send (JR.send (JR.get-field f_pageContext this) jm_getOut_0) jm_print_1 "Please login again.<p>")
+                            (if (eq? (JR.compareTo (JR.get-field f_command this) (GLOBALS2.jstatic_PROCESSBODYIFAUTHENTICATED)) 0)
+                                (begin
+                                (jreturn (TagSupport.jstatic_SKIP_BODY)))
+                                (begin
+                                (jreturn (TagSupport.jstatic_EVAL_BODY_INCLUDE)))))
+                            (begin
+                            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_JSPTAG (LogConfigTypeFactory.jm_getInstance_0)))
+                                (begin
+                                (JR.send (JR.get-field f_logUtil this) jm_putF_3 "Preparing session for invalidation" this (JR.get-field f_DO_START_TAG (JR.get-field f_tagStrings this)))))
+                            (if (eq? (JR.compareTo (JR.get-field f_command this) (GLOBALS2.jstatic_PROCESSBODYIFAUTHENTICATED)) 0)
+                                (begin
+                                (jreturn (TagSupport.jstatic_SKIP_BODY)))
+                                (begin
+                                (jreturn (TagSupport.jstatic_EVAL_BODY_INCLUDE))))))))
+                    (when (and (and (and (or (JR.null? (JR.get-field f_userName this)) (eq? (JR.compareTo (JR.get-field f_userName this) (JR.get-field f_EMPTY_STRING _stringUtil)) 0)) (or (JR.null? (JR.get-field f_password this)) (eq? (JR.compareTo (JR.get-field f_password this) (JR.get-field f_EMPTY_STRING _stringUtil)) 0))) (not (JR.null? (JR.get-field f_roles this)))) (JR.send this jm_isAuthenticationSessionValid_0))
+                        (begin
+                        (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_JSPTAG (LogConfigTypeFactory.jm_getInstance_0)))
+                            (begin
+                            (JR.send (JR.get-field f_logUtil this) jm_putF_3 "Authenticated session is valid" this (JR.get-field f_DO_START_TAG (JR.get-field f_tagStrings this)))))
+                        (if (eq? (JR.compareTo (JR.get-field f_command this) (GLOBALS2.jstatic_PROCESSBODYIFAUTHENTICATED)) 0)
+                            (begin
+                            (jreturn (TagSupport.jstatic_EVAL_BODY_INCLUDE)))
+                            (begin
+                            (jreturn (TagSupport.jstatic_SKIP_BODY))))))
+                    (if (and (and (not (JR.null? (JR.get-field f_userName this))) (not (JR.null? (JR.get-field f_password this)))) (JR.send this jm_processIfNewLogin_0))
+                        (begin
+                        (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_JSPTAG (LogConfigTypeFactory.jm_getInstance_0)))
+                            (begin
+                            (JR.send (JR.get-field f_logUtil this) jm_putF_3 "Processing new login." this (JR.get-field f_DO_START_TAG (JR.get-field f_tagStrings this)))))
+                        (if (JR.send this jm_isRoleValid_0)
+                            (begin
+                            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_JSPTAG (LogConfigTypeFactory.jm_getInstance_0)))
+                                (begin
+                                (JR.send (JR.get-field f_logUtil this) jm_putF_3 "Role is valid - Processing new login" this (JR.get-field f_DO_START_TAG (JR.get-field f_tagStrings this)))))
+                            (JR.send (JR.send (JR.get-field f_pageContext this) jm_getOut_0) jm_print_1 (JR.send this jm_validRole_0))
+                            (if (eq? (JR.compareTo (JR.get-field f_command this) (GLOBALS2.jstatic_PROCESSBODYIFAUTHENTICATED)) 0)
+                                (begin
+                                (jreturn (CustomTagSupport.jstatic_EVAL_BODY_INCLUDE)))
+                                (begin
+                                (jreturn (CustomTagSupport.jstatic_SKIP_BODY)))))
+                            (begin
+                            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_JSPTAG (LogConfigTypeFactory.jm_getInstance_0)))
+                                (begin
+                                (JR.send (JR.get-field f_logUtil this) jm_putF_3 "Role is not valid - Processing new login" this (JR.get-field f_DO_START_TAG (JR.get-field f_tagStrings this)))))
+                            (JR.send (JR.send (JR.get-field f_pageContext this) jm_getOut_0) jm_print_1 (JR.send this jm_invalidRole_0))
+                            (if (eq? (JR.compareTo (JR.get-field f_command this) (GLOBALS2.jstatic_PROCESSBODYIFAUTHENTICATED)) 0)
+                                (begin
+                                (jreturn (CustomTagSupport.jstatic_SKIP_BODY)))
+                                (begin
+                                (jreturn (CustomTagSupport.jstatic_EVAL_BODY_INCLUDE)))))))
+                        (begin
+                        (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_JSPTAG (LogConfigTypeFactory.jm_getInstance_0)))
+                            (begin
+                            (JR.send (JR.get-field f_logUtil this) jm_putF_3 "Invalid Login" this (JR.get-field f_DO_START_TAG (JR.get-field f_tagStrings this)))))
+                        (when (and (and (and (not (JR.null? (JR.get-field f_userName this))) (not (eq? (JR.compareTo (JR.get-field f_userName this) (JR.get-field f_EMPTY_STRING _stringUtil)) 0))) (not (JR.null? (JR.get-field f_password this)))) (not (eq? (JR.compareTo (JR.get-field f_password this) (JR.get-field f_EMPTY_STRING _stringUtil)) 0)))
+                            (begin
+                            (JR.send (JR.send (JR.get-field f_pageContext this) jm_getOut_0) jm_print_1 "Sorry your username and/or password is invalid.<p/>")))))
+                    (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_JSPTAG (LogConfigTypeFactory.jm_getInstance_0)))
+                        (begin
+                        (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (StringMaker.jnew_0) jm_append_1 "Major authentication error - userName: ") jm_append_1 (JR.get-field f_userName this)) jm_append_1 " Password: ") jm_append_1 (JR.get-field f_password this)) jm_append_1 " Command: ") jm_append_1 (JR.get-field f_command this)) jm_toString_0) this (JR.get-field f_DO_START_TAG (JR.get-field f_tagStrings this)))))
+                    (if (eq? (JR.compareTo (JR.get-field f_command this) (GLOBALS2.jstatic_PROCESSBODYIFAUTHENTICATED)) 0)
+                        (begin
+                        (jreturn (TagSupport.jstatic_SKIP_BODY)))
+                        (begin
+                        (jreturn (TagSupport.jstatic_EVAL_BODY_INCLUDE))))))))))
+            (jreturn (CustomTagSupport.jstatic_SKIP_BODY))))))))
+(define (AuthenticationTag.jclassValue) AuthenticationTag%)
+(JR.registerType "AuthenticationTag" AuthenticationTag%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! AuthenticationTag% CustomTagSupport% #f)
 
-local AuthenticationTag = {}
-AuthenticationTag.__index = AuthenticationTag
-AuthenticationTag.className = "AuthenticationTag"
-setmetatable(AuthenticationTag, {__index = CustomTagSupport})
-
-function AuthenticationTag:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.command = nil
-    self.userName = nil
-    self.password = nil
-    self.newPassword = nil
-    self.roles = nil
-    self.propertiesHashMap = nil
-end
-
-
-function AuthenticationTag.new()
-    local self = setmetatable(CustomTagSupport.new(), AuthenticationTag)
-    self:_init_fields()
-        local stringUtil = StringUtil.getInstance()
-        self.userName = stringUtil.EMPTY_STRING
-        self.password = stringUtil.EMPTY_STRING
-    return self
-end
+(define (AuthenticationTag.jinit_0 this)
+  (CustomTagSupport.jinit_0 this)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    
+    
+    
+    
+    
+    
+    (let ([_stringUtil JR.null])
+      (let/ec jreturn
+        (set! _stringUtil (StringUtil.jm_getInstance_0))
+        (JR.set-field! f_userName this (JR.get-field f_EMPTY_STRING _stringUtil))
+        (JR.set-field! f_password this (JR.get-field f_EMPTY_STRING _stringUtil)))))
+(define (AuthenticationTag.jnew_0)
+  (JR.clinitChain CustomTagSupport%)
+  (define this (new AuthenticationTag% [jclass "AuthenticationTag"]))
+  (AuthenticationTag.jinit_0 this)
+  this)
 
 
-function AuthenticationTag:setCommand(command)
-        self.command = command
-end
-
-
-function AuthenticationTag:setUserName(userName)
-        self.userName = userName
-end
-
-
-function AuthenticationTag:setPassword(value)
-        self.password = value
-end
-
-
-function AuthenticationTag:setNewPassword(value)
-        self.newPassword = value
-end
-
-
-function AuthenticationTag:setRoles(values)
-        self.roles = values
-end
-
-
--- throws LicensingException
-function AuthenticationTag:changePassword()
-        local try_ok, try_error = pcall(function()
-            local anyType = AuthenticationRequestHelperFactory.new():getInstance(self.propertiesHashMap, self.pageContext)
-            local addressHelperClass = getmetatable(anyType)
-            local method = addressHelperClass:getMethod("changePassword", nil)
-            local result = method:invoke(anyType, nil)
-            return result
-        end)
-        if not try_ok then
-            local e = try_error
-            error(e, 0)
-        end
-end
-
-
--- throws LicensingException
-function AuthenticationTag:newPassword()
-        local try_ok, try_error = pcall(function()
-            local anyType = AuthenticationRequestHelperFactory.new():getInstance(self.propertiesHashMap, self.pageContext)
-            local addressHelperClass = getmetatable(anyType)
-            local method = addressHelperClass:getMethod("newPassword", nil)
-            local result = method:invoke(anyType, nil)
-            return result
-        end)
-        if not try_ok then
-            local e = try_error
-            error(e, 0)
-        end
-end
-
-
--- throws LicensingException
-function AuthenticationTag:invalidateSession()
-        local try_ok, try_error = pcall(function()
-            local anyType = AuthenticationHelperFactory.new():getInstance(self.propertiesHashMap, self.pageContext)
-            local addressHelperClass = getmetatable(anyType)
-            local method = addressHelperClass:getMethod("invalidateSession", nil)
-            local resultInteger = method:invoke(anyType, nil)
-            return math.tointeger(resultInteger // 1)
-        end)
-        if not try_ok then
-            local e = try_error
-            error(e, 0)
-        end
-end
-
-
--- throws LicensingException
-function AuthenticationTag:isSessionOld()
-        local try_ok, try_error = pcall(function()
-            local anyType = AuthenticationHelperFactory.new():getInstance(self.propertiesHashMap, self.pageContext)
-            local helperClass = getmetatable(anyType)
-            local method = helperClass:getMethod("isSessionOld", nil)
-            local resultBoolean = method:invoke(anyType, nil)
-            return resultBoolean
-        end)
-        if not try_ok then
-            local e = try_error
-            error(e, 0)
-        end
-end
-
-
--- throws LicensingException
-function AuthenticationTag:isRoleValid()
-        local try_ok, try_error = pcall(function()
-            local anyType = AuthenticationRequestHelperFactory.new():getInstance(self.propertiesHashMap, self.pageContext)
-            local addressHelperClass = getmetatable(anyType)
-            local methodParams = {getmetatable(self.userName), getmetatable(self.password), getmetatable(self.roles)}
-            local method = addressHelperClass:getMethod("isRoleValid", methodParams)
-            local methodArgs = {self.userName, self.password, self.roles}
-            local resultBoolean = method:invoke(anyType, methodArgs)
-            return resultBoolean
-        end)
-        if not try_ok then
-            local e = try_error
-            error(e, 0)
-        end
-end
-
-
--- throws LicensingException
-function AuthenticationTag:validRole()
-        local try_ok, try_error = pcall(function()
-            local anyType = AuthenticationHelperFactory.new():getInstance(self.propertiesHashMap, self.pageContext)
-            local addressHelperClass = getmetatable(anyType)
-            local method = addressHelperClass:getMethod("validRole", nil)
-            local result = method:invoke(anyType, nil)
-            return result
-        end)
-        if not try_ok then
-            local e = try_error
-            error(e, 0)
-        end
-end
-
-
--- throws LicensingException
-function AuthenticationTag:invalidRole()
-        local try_ok, try_error = pcall(function()
-            local anyType = AuthenticationHelperFactory.new():getInstance(self.propertiesHashMap, self.pageContext)
-            local addressHelperClass = getmetatable(anyType)
-            local method = addressHelperClass:getMethod("invalidRole", nil)
-            local result = method:invoke(anyType, nil)
-            return result
-        end)
-        if not try_ok then
-            local e = try_error
-            error(e, 0)
-        end
-end
-
-
--- throws LicensingException
-function AuthenticationTag:isAuthenticationSessionValid()
-        local try_ok, try_error = pcall(function()
-            local anyType = AuthenticationHelperFactory.new():getInstance(self.propertiesHashMap, self.pageContext)
-            local addressHelperClass = getmetatable(anyType)
-            local methodParams = {getmetatable(self.roles)}
-            local method = addressHelperClass:getMethod("isAuthenticationSessionValid", methodParams)
-            local methodArgs = {self.roles}
-            local resultBoolean = method:invoke(anyType, methodArgs)
-            return resultBoolean
-        end)
-        if not try_ok then
-            local e = try_error
-            error(e, 0)
-        end
-end
-
-
--- throws LicensingException
-function AuthenticationTag:processIfNewLogin()
-        local try_ok, try_error = pcall(function()
-            local anyType = AuthenticationHelperFactory.new():getInstance(self.propertiesHashMap, self.pageContext)
-            local helperClass = getmetatable(anyType)
-            local methodParams = {getmetatable(self.userName), getmetatable(self.password)}
-            local method = helperClass:getMethod("processIfNewLogin", methodParams)
-            local methodArgs = {self.userName, self.password}
-            local resultBoolean = method:invoke(anyType, methodArgs)
-            return resultBoolean
-        end)
-        if not try_ok then
-            local e = try_error
-            error(e, 0)
-        end
-end
-
-
--- throws LicensingException
-function AuthenticationTag:processInvalidation()
-        local try_ok, try_error = pcall(function()
-            local anyType = AuthenticationHelperFactory.new():getInstance(self.propertiesHashMap, self.pageContext)
-            local addressHelperClass = getmetatable(anyType)
-            local method = addressHelperClass:getMethod("processInvalidation", nil)
-            local resultBoolean = method:invoke(anyType, nil)
-            return resultBoolean
-        end)
-        if not try_ok then
-            local e = try_error
-            error(e, 0)
-        end
-end
-
-
--- throws JspTagException
-function AuthenticationTag:doStartTag()
-        local try_ok, try_error = pcall(function()
-            local stringUtil = StringUtil.getInstance()
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().JSPTAG) then
-                local request = self.pageContext:getRequest()
-                local stringBuffer = StringMaker.new()
-                stringBuffer:append(" Request URI: ")
-                stringBuffer:append(request:getRequestURI())
-                self.logUtil:putF(tostring(stringBuffer), self, self.tagStrings.DO_START_TAG)
-            end
-            if self.command ~= nil then
-                self.propertiesHashMap = StdUtil.getInstance():createHashMap()
-                if ((self.command < org.allbinary.globals.GLOBALS2.NEWPASSWORD and -1) or (self.command > org.allbinary.globals.GLOBALS2.NEWPASSWORD and 1) or 0) == 0 then
-                    if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().JSPTAG) then
-                        self.logUtil:putF("New Password", self, self.tagStrings.DO_START_TAG)
-                    end
-                    if not self:newPassword() then
-                        self.pageContext:getOut():print("New Password Request Failed.<p/>")
-                        return self.EVAL_BODY_INCLUDE
-                    else
-                        self.pageContext:getOut():print("New Password Was Sent.<p/>")
-                        return self.SKIP_BODY
-                    end
-                elseif ((self.command < org.allbinary.globals.GLOBALS2.CHANGEPASSWORD and -1) or (self.command > org.allbinary.globals.GLOBALS2.CHANGEPASSWORD and 1) or 0) == 0 then
-                    if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().JSPTAG) then
-                        self.logUtil:putF("Change Password", self, self.tagStrings.DO_START_TAG)
-                    end
-                    if not self:changePassword() then
-                        self.pageContext:getOut():print("Password Change Attempt Failed.<p/>")
-                        return self.EVAL_BODY_INCLUDE
-                    else
-                        self.pageContext:getOut():print("Password Changed Successfully.<p/>")
-                        return self.SKIP_BODY
-                    end
-                elseif ((self.command < WeblisketSessionData.INVALIDATESESSION and -1) or (self.command > WeblisketSessionData.INVALIDATESESSION and 1) or 0) == 0 then
-                    if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().JSPTAG) then
-                        self.logUtil:putF("INVALIDATESESSION", self, self.tagStrings.DO_START_TAG)
-                    end
-                    return self:invalidateSession()
-                else
-                    if self:isSessionOld() then
-                        if self:processInvalidation() then
-                            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().JSPTAG) then
-                                self.logUtil:putF("Processing Invalidation", self, self.tagStrings.DO_START_TAG)
-                            end
-                            self.pageContext:getOut():print("Please login again.<p>")
-                            if ((self.command < org.allbinary.globals.GLOBALS2.PROCESSBODYIFAUTHENTICATED and -1) or (self.command > org.allbinary.globals.GLOBALS2.PROCESSBODYIFAUTHENTICATED and 1) or 0) == 0 then
-                                return TagSupport.SKIP_BODY
-                            else
-                                return TagSupport.EVAL_BODY_INCLUDE
-                            end
-                        else
-                            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().JSPTAG) then
-                                self.logUtil:putF("Preparing session for invalidation", self, self.tagStrings.DO_START_TAG)
-                            end
-                            if ((self.command < org.allbinary.globals.GLOBALS2.PROCESSBODYIFAUTHENTICATED and -1) or (self.command > org.allbinary.globals.GLOBALS2.PROCESSBODYIFAUTHENTICATED and 1) or 0) == 0 then
-                                return TagSupport.SKIP_BODY
-                            else
-                                return TagSupport.EVAL_BODY_INCLUDE
-                            end
-                        end
-                    end
-                    if (self.userName == nil or ((self.userName < stringUtil.EMPTY_STRING and -1) or (self.userName > stringUtil.EMPTY_STRING and 1) or 0) == 0) and (self.password == nil or ((self.password < stringUtil.EMPTY_STRING and -1) or (self.password > stringUtil.EMPTY_STRING and 1) or 0) == 0) and self.roles ~= nil and self:isAuthenticationSessionValid() then
-                        if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().JSPTAG) then
-                            self.logUtil:putF("Authenticated session is valid", self, self.tagStrings.DO_START_TAG)
-                        end
-                        if ((self.command < org.allbinary.globals.GLOBALS2.PROCESSBODYIFAUTHENTICATED and -1) or (self.command > org.allbinary.globals.GLOBALS2.PROCESSBODYIFAUTHENTICATED and 1) or 0) == 0 then
-                            return TagSupport.EVAL_BODY_INCLUDE
-                        else
-                            return TagSupport.SKIP_BODY
-                        end
-                    end
-                    if self.userName ~= nil and self.password ~= nil and self:processIfNewLogin() then
-                        if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().JSPTAG) then
-                            self.logUtil:putF("Processing new login.", self, self.tagStrings.DO_START_TAG)
-                        end
-                        if self:isRoleValid() then
-                            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().JSPTAG) then
-                                self.logUtil:putF("Role is valid - Processing new login", self, self.tagStrings.DO_START_TAG)
-                            end
-                            self.pageContext:getOut():print(self:validRole())
-                            if ((self.command < org.allbinary.globals.GLOBALS2.PROCESSBODYIFAUTHENTICATED and -1) or (self.command > org.allbinary.globals.GLOBALS2.PROCESSBODYIFAUTHENTICATED and 1) or 0) == 0 then
-                                return self.EVAL_BODY_INCLUDE
-                            else
-                                return self.SKIP_BODY
-                            end
-                        else
-                            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().JSPTAG) then
-                                self.logUtil:putF("Role is not valid - Processing new login", self, self.tagStrings.DO_START_TAG)
-                            end
-                            self.pageContext:getOut():print(self:invalidRole())
-                            if ((self.command < org.allbinary.globals.GLOBALS2.PROCESSBODYIFAUTHENTICATED and -1) or (self.command > org.allbinary.globals.GLOBALS2.PROCESSBODYIFAUTHENTICATED and 1) or 0) == 0 then
-                                return self.SKIP_BODY
-                            else
-                                return self.EVAL_BODY_INCLUDE
-                            end
-                        end
-                    else
-                        if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().JSPTAG) then
-                            self.logUtil:putF("Invalid Login", self, self.tagStrings.DO_START_TAG)
-                        end
-                        if self.userName ~= nil and ((self.userName < stringUtil.EMPTY_STRING and -1) or (self.userName > stringUtil.EMPTY_STRING and 1) or 0) ~= 0 and self.password ~= nil and ((self.password < stringUtil.EMPTY_STRING and -1) or (self.password > stringUtil.EMPTY_STRING and 1) or 0) ~= 0 then
-                            self.pageContext:getOut():print("Sorry your username and/or password is invalid.<p/>")
-                        end
-                    end
-                    if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().JSPTAG) then
-                        self.logUtil:putF(tostring(StringMaker.new():append("Major authentication error - userName: "):append(self.userName):append(" Password: "):append(self.password):append(" Command: "):append(self.command)), self, self.tagStrings.DO_START_TAG)
-                    end
-                    if ((self.command < org.allbinary.globals.GLOBALS2.PROCESSBODYIFAUTHENTICATED and -1) or (self.command > org.allbinary.globals.GLOBALS2.PROCESSBODYIFAUTHENTICATED and 1) or 0) == 0 then
-                        return TagSupport.SKIP_BODY
-                    else
-                        return TagSupport.EVAL_BODY_INCLUDE
-                    end
-                end
-            end
-            return self.SKIP_BODY
-        end)
-        if not try_ok then
-            local e = try_error
-            AbResponseHandler.sendJspTagLicensingRedirect(self.pageContext, e)
-            return self.SKIP_BODY
-        end
-end
-
-return AuthenticationTag
 

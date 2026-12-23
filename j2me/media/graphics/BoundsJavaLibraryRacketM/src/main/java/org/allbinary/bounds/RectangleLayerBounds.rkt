@@ -23,22 +23,24 @@
 (define RectangleLayerBounds%
   (class LayerBounds%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.bounds.RectangleLayerBounds")
     (define/override (jm_visit_1 _boundsVisitorInterface)
     (let ()
       (let/ec jreturn
-        (when (> (send _boundsVisitorInterface jm_getX_0) (JR.className (get-field f_rectangle this)))
+        (when (> (JR.send _boundsVisitorInterface jm_getX_0) (JR.send (JR.get-field f_rectangle this) jm_getMaxX_0))
             (begin
-            (send _boundsVisitorInterface jm_maxX_0)))
-        (when (> (send _boundsVisitorInterface jm_getY_0) (JR.className (get-field f_rectangle this)))
+            (JR.send _boundsVisitorInterface jm_maxX_0)))
+        (when (> (JR.send _boundsVisitorInterface jm_getY_0) (JR.send (JR.get-field f_rectangle this) jm_getMaxY_0))
             (begin
-            (send _boundsVisitorInterface jm_maxY_0)))
-        (when (< (send _boundsVisitorInterface jm_getX_0) (JR.className (JR.className (get-field f_rectangle this))))
+            (JR.send _boundsVisitorInterface jm_maxY_0)))
+        (when (< (JR.send _boundsVisitorInterface jm_getX_0) (JR.send (JR.send (JR.get-field f_rectangle this) jm_getPoint_0) jm_getX_0))
             (begin
-            (send _boundsVisitorInterface jm_minX_0)))
-        (when (< (send _boundsVisitorInterface jm_getY_0) (JR.className (JR.className (get-field f_rectangle this))))
+            (JR.send _boundsVisitorInterface jm_minX_0)))
+        (when (< (JR.send _boundsVisitorInterface jm_getY_0) (JR.send (JR.send (JR.get-field f_rectangle this) jm_getPoint_0) jm_getY_0))
             (begin
-            (send _boundsVisitorInterface jm_minY_0))))))))
+            (JR.send _boundsVisitorInterface jm_minY_0))))))))
 (define (RectangleLayerBounds.jclassValue) RectangleLayerBounds%)
+(JR.registerType "RectangleLayerBounds" RectangleLayerBounds%)
 
 (JR.registerClass! RectangleLayerBounds% LayerBounds% #f)
 

@@ -63,7 +63,7 @@
       (let/ec jreturn
         (void)
         (JR.send this jm_setName_1 _name)
-        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (set! _commonStrings (CommonStrings.jm_getInstance_0))
             (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION _commonStrings) this "InputToGameKeyEventAction" _e)))])
             (JR.send this jm_setMotionGestureInput_1 _motionGestureInput)))))

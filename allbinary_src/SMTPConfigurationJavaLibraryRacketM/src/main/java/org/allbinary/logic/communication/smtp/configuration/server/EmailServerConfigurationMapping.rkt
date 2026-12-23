@@ -1,73 +1,64 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.logic.communication.smtp.configuration.server
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.communication.smtp.configuration.server
 
--- local HashMap = require("java.util.HashMap")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
-local TableMappingInterface = require("org.allbinary.data.tables.TableMappingInterface")
-local StdUtil = require("org.allbinary.logic.StdUtil")
+(require racket/class racket/lazy-require
+  "../../../../../../../allbinary_java.rkt"
+  "../../../../../../../java/util/HashMap.rkt"
+  "../../../../../../../org/allbinary/data/tables/TableMappingInterface.rkt")
+(lazy-require ["../../../../../../../org/allbinary/util/BasicArrayListD.rkt" (BasicArrayListD.jnew_0)])
+(lazy-require ["../../../../../../../org/allbinary/logic/StdUtil.rkt" (StdUtil.jm_getInstance_0)])
+(lazy-require ["./EmailServerConfigurationData.rkt" (EmailServerConfigurationData.jstatic_SERVER EmailServerConfigurationData.jstatic_ACCOUNT EmailServerConfigurationData.jstatic_PASSWORD EmailServerConfigurationData.jstatic_NAME)])
+(provide (all-defined-out))
+(provide (all-from-out "../../../../../../../org/allbinary/data/tables/TableMappingInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define EmailServerConfigurationMapping%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.communication.smtp.configuration.server.EmailServerConfigurationMapping")
+    (field [f_emailServerConfigurationInterface JR.null])
+    (define/public (jm_toHashMap_0)
+    (let ([_hashMap JR.null])
+      (let/ec jreturn
+        (set! _hashMap (JR.send (StdUtil.jm_getInstance_0) jm_createHashMap_0))
+        (JR.send _hashMap jm_put_2 (EmailServerConfigurationData.jstatic_SERVER) (JR.send (JR.get-field f_emailServerConfigurationInterface this) jm_getSmtpServer_0))
+        (JR.send _hashMap jm_put_2 (EmailServerConfigurationData.jstatic_ACCOUNT) (JR.send (JR.get-field f_emailServerConfigurationInterface this) jm_getAccountName_0))
+        (JR.send _hashMap jm_put_2 (EmailServerConfigurationData.jstatic_PASSWORD) (JR.send (JR.get-field f_emailServerConfigurationInterface this) jm_getPassword_0))
+        (jreturn _hashMap))))
+    (define/public (jm_getKey_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (EmailServerConfigurationData.jstatic_NAME)))))
+    (define/public (jm_toVector_0)
+    (let ([_vector JR.null])
+      (let/ec jreturn
+        (set! _vector (BasicArrayListD.jnew_0))
+        (JR.send _vector jm_add_1 (JR.send (JR.get-field f_emailServerConfigurationInterface this) jm_getSmtpServer_0))
+        (jreturn _vector))))))
+(define (EmailServerConfigurationMapping.jclassValue) EmailServerConfigurationMapping%)
+(JR.registerType "EmailServerConfigurationMapping" EmailServerConfigurationMapping%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local EmailServerConfigurationMapping = {}
-EmailServerConfigurationMapping.__index = EmailServerConfigurationMapping
-EmailServerConfigurationMapping.className = "EmailServerConfigurationMapping"
-
-function EmailServerConfigurationMapping:_init_fields()
-    self.emailServerConfigurationInterface = nil
-end
-
-
-function EmailServerConfigurationMapping.new(emailServerConfigurationInterface)
-    local self = setmetatable({}, EmailServerConfigurationMapping)
-    self:_init_fields()
-        self.emailServerConfigurationInterface = emailServerConfigurationInterface
-    return self
-end
-
-
-function EmailServerConfigurationMapping:toHashMap()
-        local hashMap = StdUtil.getInstance():createHashMap()
-        hashMap:put(EmailServerConfigurationData.SERVER, self.emailServerConfigurationInterface:getSmtpServer())
-        hashMap:put(EmailServerConfigurationData.ACCOUNT, self.emailServerConfigurationInterface:getAccountName())
-        hashMap:put(EmailServerConfigurationData.PASSWORD, self.emailServerConfigurationInterface:getPassword())
-        return hashMap
-end
-
-
--- throws Exception
-function EmailServerConfigurationMapping:getKey()
-        return EmailServerConfigurationData.NAME
-end
+(define (EmailServerConfigurationMapping.jinit_1 this _emailServerConfigurationInterface)
+    
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_emailServerConfigurationInterface this _emailServerConfigurationInterface))))
+(define (EmailServerConfigurationMapping.jnew_1 _emailServerConfigurationInterface)
+  (define this (new EmailServerConfigurationMapping% [jclass "EmailServerConfigurationMapping"]))
+  (EmailServerConfigurationMapping.jinit_1 this _emailServerConfigurationInterface)
+  this)
 
 
--- throws Exception
-function EmailServerConfigurationMapping:toVector()
-        local vector = BasicArrayListD.new()
-        vector:add(self.emailServerConfigurationInterface:getSmtpServer())
-        return vector
-end
-
-return EmailServerConfigurationMapping
 

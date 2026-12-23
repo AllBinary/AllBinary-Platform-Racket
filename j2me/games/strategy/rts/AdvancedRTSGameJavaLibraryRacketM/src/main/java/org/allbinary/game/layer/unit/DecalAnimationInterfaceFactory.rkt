@@ -24,17 +24,19 @@
 (define DecalAnimationInterfaceFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.layer.unit.DecalAnimationInterfaceFactory")
     (define/public (jm_getAnimationFactory_2 _basicGameResources _basicColor)
     (let ([_animationInterfaceFactoryInterface JR.null])
       (let/ec jreturn
         (set! _animationInterfaceFactoryInterface JR.null)
-        (if (eq? _basicColor (get-field f_RED (BasicColorFactory.jm_getInstance_0)))
+        (if (eq? _basicColor (JR.get-field f_RED (BasicColorFactory.jm_getInstance_0)))
             (begin
-            (set! _animationInterfaceFactoryInterface (send (FeaturedAnimationInterfaceFactoryInterfaceFactory.jm_getInstance_0) jm_get_1 (get-field f_RESOURCE _basicGameResources))))
+            (set! _animationInterfaceFactoryInterface (JR.send (FeaturedAnimationInterfaceFactoryInterfaceFactory.jm_getInstance_0) jm_get_1 (JR.get-field f_RESOURCE _basicGameResources))))
             (begin
             (set! _animationInterfaceFactoryInterface (NullRotationAnimationFactory.jm_getFactoryInstance_0))))
         (jreturn _animationInterfaceFactoryInterface))))))
 (define (DecalAnimationInterfaceFactory.jclassValue) DecalAnimationInterfaceFactory%)
+(JR.registerType "DecalAnimationInterfaceFactory" DecalAnimationInterfaceFactory%)
 
 (define DecalAnimationInterfaceFactory.jcell_instance 'jnone)
 (define (DecalAnimationInterfaceFactory.jstatic_instance)

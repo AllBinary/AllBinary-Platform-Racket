@@ -1,354 +1,332 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package views.admin.inventory.download
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package views.admin.inventory.download
 
--- local HashMap = require("java.util.HashMap")
-local StoreFrontFactory = require("org.allbinary.business.context.modules.storefront.StoreFrontFactory")
-local StoreFrontInterface = require("org.allbinary.business.context.modules.storefront.StoreFrontInterface")
-local BasicItemData = require("org.allbinary.business.user.commerce.inventory.item.BasicItemData")
-local BasicItemValidation = require("org.allbinary.business.user.commerce.inventory.item.BasicItemValidation")
-local DownloadItemData = require("org.allbinary.business.user.commerce.inventory.item.download.DownloadItemData")
-local DownloadableItem = require("org.allbinary.business.user.commerce.inventory.item.download.DownloadableItem")
-local DownloadableItemValidation = require("org.allbinary.business.user.commerce.inventory.item.download.DownloadableItemValidation")
-local MoneyException = require("org.allbinary.business.user.commerce.money.MoneyException")
-local InventoryEntity = require("org.allbinary.data.tables.user.commerce.inventory.item.InventoryEntity")
-local InventoryEntityFactory = require("org.allbinary.data.tables.user.commerce.inventory.item.InventoryEntityFactory")
-local GLOBALS2 = require("org.allbinary.globals.GLOBALS2")
-local URLGLOBALS = require("org.allbinary.globals.URLGLOBALS")
-local HttpFileUploadUtil = require("org.allbinary.logic.communication.http.file.upload.HttpFileUploadUtil")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local ValidationComponentInterface = require("org.allbinary.logic.control.validate.ValidationComponentInterface")
-local AbFile = require("org.allbinary.logic.io.file.AbFile")
-local FileData = require("org.allbinary.logic.io.file.FileData")
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local StringUtil = require("org.allbinary.logic.string.StringUtil")
-local StringValidationUtil = require("org.allbinary.logic.string.StringValidationUtil")
-local TransformInfoInterface = require("org.allbinary.logic.visual.transform.info.TransformInfoInterface")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
-local FileItem = require("org.apache.commons.fileupload.FileItem")
-local Document = require("org.w3c.dom.Document")
-local Node = require("org.w3c.dom.Node")
-local DownloadableInventoryItemView = require("views.admin.inventory.download.DownloadableInventoryItemView")
+(require racket/class racket/lazy-require
+  "../../../../allbinary_java.rkt"
+  "../../../../java/util/HashMap.rkt"
+  "../../../../org/allbinary/logic/control/validate/ValidationComponentInterface.rkt"
+  "../../../../java/lang/Long.rkt"
+  "../../../../java/lang/Boolean.rkt"
+  "./DownloadableInventoryItemView.rkt")
+(lazy-require ["../../../../org/allbinary/business/context/modules/storefront/StoreFrontFactory.rkt" (StoreFrontFactory.jm_getInstance_1)])
+(lazy-require ["../../../../org/allbinary/business/user/commerce/inventory/item/BasicItemValidation.rkt" (BasicItemValidation.jnew_1)])
+(lazy-require ["../../../../org/allbinary/business/user/commerce/inventory/item/download/DownloadItemData.rkt" (DownloadItemData.jstatic_SIZE DownloadItemData.jstatic_FILE DownloadItemData.jstatic_LICENSE_FILE DownloadItemData.jstatic_EXTRA_FILES)])
+(lazy-require ["../../../../org/allbinary/business/user/commerce/inventory/item/download/DownloadableItem.rkt" (DownloadableItem.jnew_1)])
+(lazy-require ["../../../../org/allbinary/business/user/commerce/inventory/item/download/DownloadableItemValidation.rkt" (DownloadableItemValidation.jnew_1)])
+(lazy-require ["../../../../org/allbinary/data/tables/user/commerce/inventory/item/InventoryEntityFactory.rkt" (InventoryEntityFactory.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/globals/GLOBALS2.rkt" (GLOBALS2.jstatic_ADMINCOMMAND)])
+(lazy-require ["../../../../org/allbinary/globals/URLGLOBALS.rkt" (URLGLOBALS.jm_getWebappPath_0)])
+(lazy-require ["../../../../org/allbinary/logic/communication/http/file/upload/HttpFileUploadUtil.rkt" (HttpFileUploadUtil.jm_log_1 HttpFileUploadUtil.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/logic/io/file/AbFile.rkt" (AbFile.jm_createAbFile_1)])
+(lazy-require ["../../../../org/allbinary/logic/io/file/FileData.rkt" (FileData.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/logic/string/StringMaker.rkt" (StringMaker.jnew_0)])
+(lazy-require ["../../../../org/allbinary/logic/string/StringUtil.rkt" (StringUtil.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/logic/string/StringValidationUtil.rkt" (StringValidationUtil.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.rkt" (LogConfigTypeFactory.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.rkt" (LogConfigTypes.jstatic_LOGGING)])
+(provide (all-defined-out))
+(provide (all-from-out "./DownloadableInventoryItemView.rkt"))
+(provide (all-from-out "../../../../org/allbinary/logic/control/validate/ValidationComponentInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define UpdateFileValidationView%
+  (class DownloadableInventoryItemView%
+    (super-new)
+    (define/override (jm_getClass_0) "views.admin.inventory.download.UpdateFileValidationView")
+    (define/public (jm_isValid_0)
+    (let ([_command JR.null][_inventoryEntity JR.null][_storeFrontInterface JR.null][_fullCategory JR.null][_categoryFile JR.null][_downloadableFileObject JR.null][_fileItem JR.null][_fileName JR.null][_size JR.null][_licenseFileObject JR.null][_extraFilesObject JR.null][_hashMap JR.null][_licenseObject JR.null][_fileObject JR.null][_downloadableItemValidation JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_VIEWERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 "Exception in validation" this (JR.get-field f_IS_VALID (JR.get-field f_commonStrings this)) _e)))
+            (jreturn #f)))])
+            (set! _command (JR.send (JR.send this jm_getRequestHashMap_0) jm_get_1 (GLOBALS2.jstatic_ADMINCOMMAND)))
+            (when (or (JR.send (StringValidationUtil.jm_getInstance_0) jm_isEmpty_1 _command) (not (= (JR.compareTo _command (JR.get-field f_UPDATE (JR.get-field f_commonStrings this))) 0)))
+                (begin
+                (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_VIEW (LogConfigTypeFactory.jm_getInstance_0)))
+                    (begin
+                    (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat "Invalid AdminCommand=" _command) this (JR.get-field f_IS_VALID (JR.get-field f_commonStrings this)))))
+                (jreturn #f)))
+            (with-handlers ([(lambda (jerror) (JR.catches? jerror "MoneyException")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+                (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_VIEW (LogConfigTypeFactory.jm_getInstance_0)))
+                    (begin
+                    (JR.send (JR.get-field f_logUtil this) jm_put_4 "Existing Item With MoneyException" this (JR.get-field f_IS_VALID (JR.get-field f_commonStrings this)) _e)))))])
+                (set! _inventoryEntity (JR.send (InventoryEntityFactory.jm_getInstance_0) jm_getInventoryEntityInstance_0))
+                (JR.set-field! f_itemInterface this (JR.send _inventoryEntity jm_getItem_1 (JR.get-field f_id this))))
+            (when (JR.null? (JR.get-field f_itemInterface this))
+                (begin
+                (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_VIEW (LogConfigTypeFactory.jm_getInstance_0)))
+                    (begin
+                    (JR.send (JR.get-field f_logUtil this) jm_putF_3 "Item Does Not Exist" this (JR.get-field f_IS_VALID (JR.get-field f_commonStrings this)))))
+                (jreturn #f)))
+            (when (eq? (JR.send (BasicItemValidation.jnew_1 (JR.get-field f_itemInterface this)) jm_isValid_0) #f)
+                (begin
+                (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_VIEW (LogConfigTypeFactory.jm_getInstance_0)))
+                    (begin
+                    (JR.send (JR.get-field f_logUtil this) jm_putF_3 "BasicItem is not valid" this (JR.get-field f_IS_VALID (JR.get-field f_commonStrings this)))))
+                (jreturn #f)))
+            (set! _storeFrontInterface (StoreFrontFactory.jm_getInstance_1 (JR.send (JR.send this jm_getWeblisketSession_0) jm_getStoreName_0)))
+            (set! _fullCategory (JR.send (JR.send (JR.send (JR.send (StringMaker.jnew_0) jm_append_1 (URLGLOBALS.jm_getWebappPath_0)) jm_append_1 (JR.send _storeFrontInterface jm_getCurrentHostNamePath_0)) jm_append_1 (JR.send (JR.get-field f_itemInterface this) jm_getCategory_0)) jm_toString_0))
+            (set! _categoryFile (AbFile.jm_createAbFile_1 _fullCategory))
+            (when (not (JR.send _categoryFile jm_isDirectory_0))
+                (begin
+                (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_VIEW (LogConfigTypeFactory.jm_getInstance_0)))
+                    (begin
+                    (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat "Category Does Not Exist: " _fullCategory) this (JR.get-field f_IS_VALID (JR.get-field f_commonStrings this)))))
+                (jreturn #f)))
+            (set! _downloadableFileObject (JR.send (JR.send this jm_getRequestHashMap_0) jm_get_1 (DownloadItemData.jstatic_FILE)))
+            (if (JR.send (HttpFileUploadUtil.jm_getInstance_0) jm_isValid_1 _downloadableFileObject)
+                (begin
+                (set! _fileItem _downloadableFileObject)
+                (set! _fileName (JR.send _fileItem jm_getName_0))
+                (set! _size (JR.send _fileItem jm_getSize_0))
+                (HttpFileUploadUtil.jm_log_1 _fileItem)
+                (if (eq? (JR.send this jm_isValid_2 _fileName _size) #f)
+                    (begin
+                    (jreturn #f))
+                    (begin
+                    (JR.send this jm_processFile_1 _fileItem)
+                    (JR.send (JR.send this jm_getRequestHashMap_0) jm_put_2 (DownloadItemData.jstatic_SIZE) (JR.str _size)))))
+                (begin
+                (JR.send (JR.send this jm_getRequestHashMap_0) jm_remove_1 (DownloadItemData.jstatic_FILE))))
+            (set! _licenseFileObject (JR.send (JR.send this jm_getRequestHashMap_0) jm_get_1 (DownloadItemData.jstatic_LICENSE_FILE)))
+            (if (JR.send (HttpFileUploadUtil.jm_getInstance_0) jm_isValid_1 _licenseFileObject)
+                (begin
+                (set! _fileItem _licenseFileObject)
+                (set! _fileName (JR.send _fileItem jm_getName_0))
+                (set! _size (JR.send _fileItem jm_getSize_0))
+                (HttpFileUploadUtil.jm_log_1 _fileItem)
+                (if (eq? (JR.send this jm_isValid_2 _fileName _size) #f)
+                    (begin
+                    (void))
+                    (begin
+                    (JR.send this jm_processFile_1 _fileItem))))
+                (begin
+                (JR.send (JR.send this jm_getRequestHashMap_0) jm_remove_1 (DownloadItemData.jstatic_LICENSE_FILE))))
+            (set! _extraFilesObject (JR.send (JR.send this jm_getRequestHashMap_0) jm_get_1 (DownloadItemData.jstatic_EXTRA_FILES)))
+            (if (JR.send (HttpFileUploadUtil.jm_getInstance_0) jm_isValid_1 _extraFilesObject)
+                (begin
+                (set! _fileItem _extraFilesObject)
+                (set! _fileName (JR.send _fileItem jm_getName_0))
+                (set! _size (JR.send _fileItem jm_getSize_0))
+                (HttpFileUploadUtil.jm_log_1 _fileItem)
+                (if (eq? (JR.send this jm_isValid_2 _fileName _size) #f)
+                    (begin
+                    (void))
+                    (begin
+                    (JR.send this jm_processFile_1 _fileItem)
+                    (JR.send this jm_unzip_1 _fileItem))))
+                (begin
+                (JR.send (JR.send this jm_getRequestHashMap_0) jm_remove_1 (DownloadItemData.jstatic_EXTRA_FILES))))
+            (set! _hashMap (JR.send this jm_getRequestHashMap_0))
+            (JR.send _hashMap jm_put_2 (JR.get-field f_ID (JR.get-field f_basicItemData this)) (JR.send (JR.get-field f_itemInterface this) jm_getId_0))
+            (set! _licenseObject (JR.send _hashMap jm_get_1 (DownloadItemData.jstatic_LICENSE_FILE)))
+            (if (not (JR.null? _licenseObject))
+                (begin
+                (JR.send _hashMap jm_put_2 (DownloadItemData.jstatic_LICENSE_FILE) (JR.send _licenseObject jm_getName_0)))
+                (begin
+                (JR.send _hashMap jm_put_2 (DownloadItemData.jstatic_LICENSE_FILE) (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))))
+            (set! _fileObject (JR.send _hashMap jm_get_1 (DownloadItemData.jstatic_FILE)))
+            (if (not (JR.null? _fileObject))
+                (begin
+                (JR.send _hashMap jm_put_2 (DownloadItemData.jstatic_FILE) (JR.send _fileObject jm_getName_0)))
+                (begin
+                (JR.send _hashMap jm_put_2 (DownloadItemData.jstatic_FILE) (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))))
+            (JR.set-field! f_downloadableItem this (DownloadableItem.jnew_1 _hashMap))
+            (set! _downloadableItemValidation (DownloadableItemValidation.jnew_1 (JR.get-field f_downloadableItem this)))
+            (when (eq? (JR.send _downloadableItemValidation jm_isValid_0) #f)
+                (begin
+                (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_VIEW (LogConfigTypeFactory.jm_getInstance_0)))
+                    (begin
+                    (JR.send (JR.get-field f_logUtil this) jm_putF_3 "DownloadableItem is not valid" this (JR.get-field f_IS_VALID (JR.get-field f_commonStrings this)))))
+                (jreturn #f)))
+            (jreturn #t)))))
+    (define/public (jm_toValidationInfoDoc_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn JR.null))))
+    (define/public (jm_toValidationInfoNode_1 _document)
+    (let ()
+      (let/ec jreturn
+        (jreturn JR.null))))
+    (define/public (jm_validationInfo_0)
+    (let ([_stringBuffer JR.null][_command JR.null][_ITEM_NOT_FOUND JR.null][_basicItemValidation JR.null][_storeFrontInterface JR.null][_fullCategory JR.null][_categoryFile JR.null][_downloadableFileObject JR.null][_fileItem JR.null][_fileName JR.null][_size JR.null][_licenseFileObject JR.null][_extraFilesObject JR.null][_downloadableItemValidation JR.null][_log JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_VIEWERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 "Failed to generate validation error info" this "validationInfo()" _e)))
+            (jreturn "Error Getting Validation Info")))])
+            (set! _stringBuffer (StringMaker.jnew_0))
+            (set! _command (JR.send (JR.send this jm_getRequestHashMap_0) jm_get_1 (GLOBALS2.jstatic_ADMINCOMMAND)))
+            (when (or (JR.send (StringValidationUtil.jm_getInstance_0) jm_isEmpty_1 _command) (not (= (JR.compareTo _command (JR.get-field f_UPDATE (JR.get-field f_commonStrings this))) 0)))
+                (begin
+                (jreturn (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))))
+            (when (JR.null? (JR.get-field f_itemInterface this))
+                (begin
+                (set! _ITEM_NOT_FOUND "Item Does Not Exist")
+                (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_VIEW (LogConfigTypeFactory.jm_getInstance_0)))
+                    (begin
+                    (JR.send (JR.get-field f_logUtil this) jm_putF_3 _ITEM_NOT_FOUND this "validationInfo()")))
+                (jreturn _ITEM_NOT_FOUND)))
+            (set! _basicItemValidation (BasicItemValidation.jnew_1 (JR.get-field f_itemInterface this)))
+            (when (eq? (JR.send _basicItemValidation jm_isValid_0) #f)
+                (begin
+                (JR.send _stringBuffer jm_append_1 (JR.send _basicItemValidation jm_validationInfo_0))
+                (JR.send _stringBuffer jm_append_1 "<br/>")))
+            (set! _storeFrontInterface (StoreFrontFactory.jm_getInstance_1 (JR.send (JR.send this jm_getWeblisketSession_0) jm_getStoreName_0)))
+            (set! _fullCategory (JR.send (JR.send (JR.send (JR.send (StringMaker.jnew_0) jm_append_1 (URLGLOBALS.jm_getWebappPath_0)) jm_append_1 (JR.send _storeFrontInterface jm_getCurrentHostNamePath_0)) jm_append_1 (JR.send (JR.get-field f_itemInterface this) jm_getCategory_0)) jm_toString_0))
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_VIEW (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat "Category: " _fullCategory) this "validationInfo()")))
+            (set! _categoryFile (AbFile.jm_createAbFile_1 _fullCategory))
+            (when (not (JR.send _categoryFile jm_isDirectory_0))
+                (begin
+                (JR.send _stringBuffer jm_append_1 "Category ")
+                (JR.send _stringBuffer jm_append_1 (JR.send (JR.get-field f_itemInterface this) jm_getCategory_0))
+                (JR.send _stringBuffer jm_append_1 " does not exist.")
+                (JR.send _stringBuffer jm_append_1 "<br />")))
+            (set! _downloadableFileObject (JR.send (JR.send this jm_getRequestHashMap_0) jm_get_1 (DownloadItemData.jstatic_FILE)))
+            (if (JR.send (HttpFileUploadUtil.jm_getInstance_0) jm_isValid_1 _downloadableFileObject)
+                (begin
+                (set! _fileItem _downloadableFileObject)
+                (set! _fileName (JR.send _fileItem jm_getName_0))
+                (set! _size (JR.send _fileItem jm_getSize_0))
+                (JR.send this jm_validationInfo_3 _stringBuffer _fileName _size))
+                (begin
+                (JR.send _stringBuffer jm_append_1 "Download File Missing")
+                (JR.send _stringBuffer jm_append_1 "<br/>")))
+            (set! _licenseFileObject (JR.send (JR.send this jm_getRequestHashMap_0) jm_get_1 (DownloadItemData.jstatic_LICENSE_FILE)))
+            (if (JR.send (HttpFileUploadUtil.jm_getInstance_0) jm_isValid_1 _licenseFileObject)
+                (begin
+                (set! _fileItem _licenseFileObject)
+                (set! _fileName (JR.send _fileItem jm_getName_0))
+                (set! _size (JR.send _fileItem jm_getSize_0))
+                (JR.send this jm_validationInfo_3 _stringBuffer _fileName _size))
+                (begin
+                (void)))
+            (set! _extraFilesObject (JR.send (JR.send this jm_getRequestHashMap_0) jm_get_1 (DownloadItemData.jstatic_EXTRA_FILES)))
+            (if (JR.send (HttpFileUploadUtil.jm_getInstance_0) jm_isValid_1 _extraFilesObject)
+                (begin
+                (set! _fileItem _extraFilesObject)
+                (set! _fileName (JR.send _fileItem jm_getName_0))
+                (set! _size (JR.send _fileItem jm_getSize_0))
+                (JR.send this jm_validationInfo_3 _stringBuffer _fileName _size))
+                (begin
+                (void)))
+            (when (not (JR.null? (JR.get-field f_downloadableItem this)))
+                (begin
+                (set! _downloadableItemValidation (DownloadableItemValidation.jnew_1 (JR.get-field f_downloadableItem this)))
+                (when (eq? (JR.send _downloadableItemValidation jm_isValid_0) #f)
+                    (begin
+                    (set! _log (JR.send _downloadableItemValidation jm_validationInfo_0))
+                    (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_VIEW (LogConfigTypeFactory.jm_getInstance_0)))
+                        (begin
+                        (JR.send (JR.get-field f_logUtil this) jm_putF_3 _log this (JR.get-field f_IS_VALID (JR.get-field f_commonStrings this)))))
+                    (JR.send _stringBuffer jm_append_1 _log)
+                    (JR.send _stringBuffer jm_append_1 "<br/>")))))
+            (jreturn (JR.send _stringBuffer jm_toString_0))))))
+    (define/public (jm_isValid_2 _fileName _size)
+    (let ([_fileData JR.null][_stringBuffer JR.null])
+      (let/ec jreturn
+        (set! _fileData (FileData.jm_getInstance_0))
+        (if (> _size (JR.get-field f_MINDOWNLOADABLEFILESIZE _fileData))
+            (begin
+            (if (< _size (JR.get-field f_MAXDOWNLOADABLEFILESIZE _fileData))
+                (begin
+                (if (not (JR.send (StringValidationUtil.jm_getInstance_0) jm_isValidRequired_3 _fileName (JR.get-field f_MINLEN _fileData) (JR.get-field f_MAXLEN _fileData)))
+                    (begin
+                    (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_VIEW (LogConfigTypeFactory.jm_getInstance_0)))
+                        (begin
+                        (set! _stringBuffer (StringMaker.jnew_0))
+                        (JR.send _stringBuffer jm_append_1 "File name is not valid: ")
+                        (JR.send _stringBuffer jm_append_1 _fileName)
+                        (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.send _stringBuffer jm_toString_0) this (JR.get-field f_IS_VALID (JR.get-field f_commonStrings this)))))
+                    (jreturn #f))
+                    (begin
+                    (void))))
+                (begin
+                (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_VIEW (LogConfigTypeFactory.jm_getInstance_0)))
+                    (begin
+                    (set! _stringBuffer (StringMaker.jnew_0))
+                    (JR.send _stringBuffer jm_append_1 "File Size To Large: ")
+                    (JR.send _stringBuffer jm_appendlong_1 _size)
+                    (JR.send _stringBuffer jm_append_1 ">")
+                    (JR.send _stringBuffer jm_appendint_1 (JR.get-field f_MAXDOWNLOADABLEFILESIZE _fileData))
+                    (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.send _stringBuffer jm_toString_0) this (JR.get-field f_IS_VALID (JR.get-field f_commonStrings this)))))
+                (jreturn #f))))
+            (begin
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_VIEW (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (set! _stringBuffer (StringMaker.jnew_0))
+                (JR.send _stringBuffer jm_append_1 "File Size To Small: ")
+                (JR.send _stringBuffer jm_appendlong_1 _size)
+                (JR.send _stringBuffer jm_append_1 ">")
+                (JR.send _stringBuffer jm_appendint_1 (JR.get-field f_MINDOWNLOADABLEFILESIZE _fileData))
+                (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.send _stringBuffer jm_toString_0) this (JR.get-field f_IS_VALID (JR.get-field f_commonStrings this)))))
+            (jreturn #f)))
+        (jreturn #t))))
+    (define/public (jm_validationInfo_3 _stringBuffer _fileName _size)
+    (let ([_fileData JR.null])
+      (let/ec jreturn
+        (set! _fileData (FileData.jm_getInstance_0))
+        (when (> _size (JR.get-field f_MINDOWNLOADABLEFILESIZE _fileData))
+            (begin
+            (if (< _size (JR.get-field f_MAXDOWNLOADABLEFILESIZE _fileData))
+                (begin
+                (if (not (JR.send (StringValidationUtil.jm_getInstance_0) jm_isValidRequired_3 _fileName (JR.get-field f_MINLEN _fileData) (JR.get-field f_MAXLEN _fileData)))
+                    (begin
+                    (JR.send _stringBuffer jm_append_1 "File Name must be more than ")
+                    (JR.send _stringBuffer jm_appendint_1 (JR.get-field f_MINLEN _fileData))
+                    (JR.send _stringBuffer jm_append_1 " and less than ")
+                    (JR.send _stringBuffer jm_appendint_1 (JR.get-field f_MAXLEN _fileData))
+                    (JR.send _stringBuffer jm_append_1 " characters in length: ")
+                    (JR.send _stringBuffer jm_append_1 _fileName)
+                    (JR.send _stringBuffer jm_append_1 "<br/>"))
+                    (begin
+                    (void))))
+                (begin
+                (JR.send _stringBuffer jm_append_1 "File Is Not The Right Size. ")
+                (JR.send _stringBuffer jm_appendint_1 (JR.get-field f_MINDOWNLOADABLEFILESIZE _fileData))
+                (JR.send _stringBuffer jm_append_1 "< >")
+                (JR.send _stringBuffer jm_appendint_1 (JR.get-field f_MAXDOWNLOADABLEFILESIZE _fileData))
+                (JR.send _stringBuffer jm_append_1 "<br/>"))))))))
+    (define/override (jm_getTransformInfoInterface_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (super jm_getTransformInfoInterface_0)))))))
+(define (UpdateFileValidationView.jclassValue) UpdateFileValidationView%)
+(JR.registerType "UpdateFileValidationView" UpdateFileValidationView%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! UpdateFileValidationView% DownloadableInventoryItemView% #f)
 
-local UpdateFileValidationView = {}
-UpdateFileValidationView.__index = UpdateFileValidationView
-UpdateFileValidationView.className = "UpdateFileValidationView"
-setmetatable(UpdateFileValidationView, {__index = DownloadableInventoryItemView})
-
-function UpdateFileValidationView:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.commonStrings = CommonStrings.getInstance()
-end
-
-
-function UpdateFileValidationView.new(transformInfoInterface)
-    local self = setmetatable(DownloadableInventoryItemView.new(transformInfoInterface), UpdateFileValidationView)
-    self:_init_fields()
-        -- super(...) made self above
-    return self
-end
-
-
-function UpdateFileValidationView:isValid()
-        local try_ok, try_error = pcall(function()
-            local command = self:getRequestHashMap():get(self.GLOBALS2.ADMINCOMMAND)
-            if StringValidationUtil.getInstance():isEmpty(command) or ((command < self.commonStrings.UPDATE and -1) or (command > self.commonStrings.UPDATE and 1) or 0) ~= 0 then
-                if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().VIEW) then
-                    self.logUtil:putF("Invalid AdminCommand=" .. command, self, self.commonStrings.IS_VALID)
-                end
-                return false
-            end
-            local try_ok, try_error = pcall(function()
-                local inventoryEntity = InventoryEntityFactory.getInstance():getInventoryEntityInstance()
-                self.itemInterface = inventoryEntity:getItem(self.id)
-            end)
-            if not try_ok then
-                local e = try_error
-                if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().VIEW) then
-                    self.logUtil:put("Existing Item With MoneyException", self, self.commonStrings.IS_VALID, e)
-                end
-            end
-            if self.itemInterface == nil then
-                if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().VIEW) then
-                    self.logUtil:putF("Item Does Not Exist", self, self.commonStrings.IS_VALID)
-                end
-                return false
-            end
-            if BasicItemValidation.new(self.itemInterface):isValid() == false then
-                if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().VIEW) then
-                    self.logUtil:putF("BasicItem is not valid", self, self.commonStrings.IS_VALID)
-                end
-                return false
-            end
-            local storeFrontInterface = StoreFrontFactory.getInstance(self:getWeblisketSession():getStoreName())
-            local fullCategory = tostring(StringMaker.new():append(self.URLGLOBALS:getWebappPath()):append(storeFrontInterface:getCurrentHostNamePath()):append(self.itemInterface:getCategory()))
-            local categoryFile = AbFile.createAbFile(fullCategory)
-            if not categoryFile:isDirectory() then
-                if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().VIEW) then
-                    self.logUtil:putF("Category Does Not Exist: " .. fullCategory, self, self.commonStrings.IS_VALID)
-                end
-                return false
-            end
-            local downloadableFileObject = self:getRequestHashMap():get(DownloadItemData.FILE)
-            if HttpFileUploadUtil.getInstance():isValid(downloadableFileObject) then
-                local fileItem = downloadableFileObject
-                local fileName = fileItem:getName()
-                local size = fileItem:getSize()
-                HttpFileUploadUtil.log(fileItem)
-                if self:isValid(fileName, size) == false then
-                    return false
-                else
-                    self:processFile(fileItem)
-                    self:getRequestHashMap():put(DownloadItemData.SIZE, tostring(size))
-                end
-            else
-                self:getRequestHashMap():remove(DownloadItemData.FILE)
-            end
-            local licenseFileObject = self:getRequestHashMap():get(DownloadItemData.LICENSE_FILE)
-            if HttpFileUploadUtil.getInstance():isValid(licenseFileObject) then
-                local fileItem = licenseFileObject
-                local fileName = fileItem:getName()
-                local size = fileItem:getSize()
-                HttpFileUploadUtil.log(fileItem)
-                if self:isValid(fileName, size) == false then
-                else
-                    self:processFile(fileItem)
-                end
-            else
-                self:getRequestHashMap():remove(DownloadItemData.LICENSE_FILE)
-            end
-            local extraFilesObject = self:getRequestHashMap():get(DownloadItemData.EXTRA_FILES)
-            if HttpFileUploadUtil.getInstance():isValid(extraFilesObject) then
-                local fileItem = extraFilesObject
-                local fileName = fileItem:getName()
-                local size = fileItem:getSize()
-                HttpFileUploadUtil.log(fileItem)
-                if self:isValid(fileName, size) == false then
-                else
-                    self:processFile(fileItem)
-                    self:unzip(fileItem)
-                end
-            else
-                self:getRequestHashMap():remove(DownloadItemData.EXTRA_FILES)
-            end
-            local hashMap = self:getRequestHashMap()
-            hashMap:put(self.basicItemData.ID, self.itemInterface:getId())
-            local licenseObject = hashMap:get(DownloadItemData.LICENSE_FILE)
-            if licenseObject ~= nil then
-                hashMap:put(DownloadItemData.LICENSE_FILE, (licenseObject):getName())
-            else
-                hashMap:put(DownloadItemData.LICENSE_FILE, StringUtil.getInstance().EMPTY_STRING)
-            end
-            local fileObject = hashMap:get(DownloadItemData.FILE)
-            if fileObject ~= nil then
-                hashMap:put(DownloadItemData.FILE, (fileObject):getName())
-            else
-                hashMap:put(DownloadItemData.FILE, StringUtil.getInstance().EMPTY_STRING)
-            end
-            self.downloadableItem = DownloadableItem.new(hashMap)
-            local downloadableItemValidation = DownloadableItemValidation.new(self.downloadableItem)
-            if downloadableItemValidation:isValid() == false then
-                if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().VIEW) then
-                    self.logUtil:putF("DownloadableItem is not valid", self, self.commonStrings.IS_VALID)
-                end
-                return false
-            end
-            return true
-        end)
-        if not try_ok then
-            local e = try_error
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().VIEWERROR) then
-                self.logUtil:put("Exception in validation", self, self.commonStrings.IS_VALID, e)
-            end
-            return false
-        end
-end
-
-
-function UpdateFileValidationView:toValidationInfoDoc()
-        return nil
-end
-
-
-function UpdateFileValidationView:toValidationInfoNode(document)
-        return nil
-end
-
-
-function UpdateFileValidationView:validationInfo()
-        local try_ok, try_error = pcall(function()
-            local stringBuffer = StringMaker.new()
-            local command = self:getRequestHashMap():get(self.GLOBALS2.ADMINCOMMAND)
-            if StringValidationUtil.getInstance():isEmpty(command) or ((command < self.commonStrings.UPDATE and -1) or (command > self.commonStrings.UPDATE and 1) or 0) ~= 0 then
-                return StringUtil.getInstance().EMPTY_STRING
-            end
-            if self.itemInterface == nil then
-                local ITEM_NOT_FOUND = "Item Does Not Exist"
-                if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().VIEW) then
-                    self.logUtil:putF(ITEM_NOT_FOUND, self, "validationInfo()")
-                end
-                return ITEM_NOT_FOUND
-            end
-            local basicItemValidation = BasicItemValidation.new(self.itemInterface)
-            if basicItemValidation:isValid() == false then
-                stringBuffer:append(basicItemValidation:validationInfo())
-                stringBuffer:append("<br/>")
-            end
-            local storeFrontInterface = StoreFrontFactory.getInstance(self:getWeblisketSession():getStoreName())
-            local fullCategory = tostring(StringMaker.new():append(self.URLGLOBALS:getWebappPath()):append(storeFrontInterface:getCurrentHostNamePath()):append(self.itemInterface:getCategory()))
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().VIEW) then
-                self.logUtil:putF("Category: " .. fullCategory, self, "validationInfo()")
-            end
-            local categoryFile = AbFile.createAbFile(fullCategory)
-            if not categoryFile:isDirectory() then
-                stringBuffer:append("Category ")
-                stringBuffer:append(self.itemInterface:getCategory())
-                stringBuffer:append(" does not exist.")
-                stringBuffer:append("<br />")
-            end
-            local downloadableFileObject = self:getRequestHashMap():get(DownloadItemData.FILE)
-            if HttpFileUploadUtil.getInstance():isValid(downloadableFileObject) then
-                local fileItem = downloadableFileObject
-                local fileName = fileItem:getName()
-                local size = fileItem:getSize()
-                self:validationInfo(stringBuffer, fileName, size)
-            else
-                stringBuffer:append("Download File Missing")
-                stringBuffer:append("<br/>")
-            end
-            local licenseFileObject = self:getRequestHashMap():get(DownloadItemData.LICENSE_FILE)
-            if HttpFileUploadUtil.getInstance():isValid(licenseFileObject) then
-                local fileItem = licenseFileObject
-                local fileName = fileItem:getName()
-                local size = fileItem:getSize()
-                self:validationInfo(stringBuffer, fileName, size)
-            else
-            end
-            local extraFilesObject = self:getRequestHashMap():get(DownloadItemData.EXTRA_FILES)
-            if HttpFileUploadUtil.getInstance():isValid(extraFilesObject) then
-                local fileItem = extraFilesObject
-                local fileName = fileItem:getName()
-                local size = fileItem:getSize()
-                self:validationInfo(stringBuffer, fileName, size)
-            else
-            end
-            if self.downloadableItem ~= nil then
-                local downloadableItemValidation = DownloadableItemValidation.new(self.downloadableItem)
-                if downloadableItemValidation:isValid() == false then
-                    local log = downloadableItemValidation:validationInfo()
-                    if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().VIEW) then
-                        self.logUtil:putF(log, self, self.commonStrings.IS_VALID)
-                    end
-                    stringBuffer:append(log)
-                    stringBuffer:append("<br/>")
-                end
-            end
-            return tostring(stringBuffer)
-        end)
-        if not try_ok then
-            local e = try_error
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().VIEWERROR) then
-                self.logUtil:put("Failed to generate validation error info", self, "validationInfo()", e)
-            end
-            return "Error Getting Validation Info"
-        end
-end
-
-
--- throws Exception
--- Java overloaded method: Lua keeps the last definition
-function UpdateFileValidationView:isValid(fileName, size)
-        local fileData = FileData.getInstance()
-        if size > fileData.MINDOWNLOADABLEFILESIZE then
-            if size < fileData.MAXDOWNLOADABLEFILESIZE then
-                if not StringValidationUtil.getInstance():isValidRequired(fileName, fileData.MINLEN, fileData.MAXLEN) then
-                    if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().VIEW) then
-                        local stringBuffer = StringMaker.new()
-                        stringBuffer:append("File name is not valid: ")
-                        stringBuffer:append(fileName)
-                        self.logUtil:putF(tostring(stringBuffer), self, self.commonStrings.IS_VALID)
-                    end
-                    return false
-                else
-                end
-            else
-                if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().VIEW) then
-                    local stringBuffer = StringMaker.new()
-                    stringBuffer:append("File Size To Large: ")
-                    stringBuffer:appendlong(size)
-                    stringBuffer:append(">")
-                    stringBuffer:appendint(java_int(fileData.MAXDOWNLOADABLEFILESIZE))
-                    self.logUtil:putF(tostring(stringBuffer), self, self.commonStrings.IS_VALID)
-                end
-                return false
-            end
-        else
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().VIEW) then
-                local stringBuffer = StringMaker.new()
-                stringBuffer:append("File Size To Small: ")
-                stringBuffer:appendlong(size)
-                stringBuffer:append(">")
-                stringBuffer:appendint(java_int(fileData.MINDOWNLOADABLEFILESIZE))
-                self.logUtil:putF(tostring(stringBuffer), self, self.commonStrings.IS_VALID)
-            end
-            return false
-        end
-        return true
-end
-
-
--- Java overloaded method: Lua keeps the last definition
-function UpdateFileValidationView:validationInfo(stringBuffer, fileName, size)
-        local fileData = FileData.getInstance()
-        if size > fileData.MINDOWNLOADABLEFILESIZE then
-            if size < fileData.MAXDOWNLOADABLEFILESIZE then
-                if not StringValidationUtil.getInstance():isValidRequired(fileName, fileData.MINLEN, fileData.MAXLEN) then
-                    stringBuffer:append("File Name must be more than ")
-                    stringBuffer:appendint(java_int(fileData.MINLEN))
-                    stringBuffer:append(" and less than ")
-                    stringBuffer:appendint(java_int(fileData.MAXLEN))
-                    stringBuffer:append(" characters in length: ")
-                    stringBuffer:append(fileName)
-                    stringBuffer:append("<br/>")
-                else
-                end
-            else
-                stringBuffer:append("File Is Not The Right Size. ")
-                stringBuffer:appendint(java_int(fileData.MINDOWNLOADABLEFILESIZE))
-                stringBuffer:append("< >")
-                stringBuffer:appendint(java_int(fileData.MAXDOWNLOADABLEFILESIZE))
-                stringBuffer:append("<br/>")
-            end
-        end
-end
+(define (UpdateFileValidationView.jinit_1 this _transformInfoInterface)
+  (DownloadableInventoryItemView.jinit_1 this _transformInfoInterface)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    (let ()
+      (let/ec jreturn
+        (void))))
+(define (UpdateFileValidationView.jnew_1 _transformInfoInterface)
+  (JR.clinitChain DownloadableInventoryItemView%)
+  (define this (new UpdateFileValidationView% [jclass "UpdateFileValidationView"]))
+  (UpdateFileValidationView.jinit_1 this _transformInfoInterface)
+  this)
 
 
--- throws Exception
-function UpdateFileValidationView:getTransformInfoInterface()
-        return DownloadableInventoryItemView.getTransformInfoInterface(self)
-end
-
-return UpdateFileValidationView
 

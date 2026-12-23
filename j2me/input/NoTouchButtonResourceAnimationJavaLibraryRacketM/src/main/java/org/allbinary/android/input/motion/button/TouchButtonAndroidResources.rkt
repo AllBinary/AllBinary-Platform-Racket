@@ -23,10 +23,12 @@
 (define TouchButtonAndroidResources%
   (class Init%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.android.input.motion.button.TouchButtonAndroidResources")
     (define/override (jm_init_0)
     (let ()
       (let/ec jreturn (void))))))
 (define (TouchButtonAndroidResources.jclassValue) TouchButtonAndroidResources%)
+(JR.registerType "TouchButtonAndroidResources" TouchButtonAndroidResources%)
 
 (JR.registerClass! TouchButtonAndroidResources% Init% #f)
 

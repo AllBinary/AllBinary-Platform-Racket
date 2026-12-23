@@ -1,78 +1,75 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package admin.taghelpers
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package admin.taghelpers
 
--- local HashMap = require("java.util.HashMap")
--- local PageContext = require("javax.servlet.jsp.PageContext")
-local StoreFront = require("org.allbinary.business.context.modules.storefront.StoreFront")
-local StoreFrontData = require("org.allbinary.business.context.modules.storefront.StoreFrontData")
-local StoreFrontFactory = require("org.allbinary.business.context.modules.storefront.StoreFrontFactory")
-local StoreFrontInterface = require("org.allbinary.business.context.modules.storefront.StoreFrontInterface")
-local StringUtil = require("org.allbinary.logic.string.StringUtil")
-local Replace = require("org.allbinary.logic.string.regex.replace.Replace")
-local CommonSeps = require("org.allbinary.string.CommonSeps")
-local TagHelper = require("admin.taghelpers.TagHelper")
+(require racket/class racket/lazy-require
+  "../../allbinary_java.rkt"
+  "../../java/util/HashMap.rkt"
+  "./TagHelper.rkt")
+(lazy-require ["../../org/allbinary/business/context/modules/storefront/StoreFront.rkt" (StoreFront.jnew_0)])
+(lazy-require ["../../org/allbinary/business/context/modules/storefront/StoreFrontData.rkt" (StoreFrontData.jm_getInstance_0)])
+(lazy-require ["../../org/allbinary/business/context/modules/storefront/StoreFrontFactory.rkt" (StoreFrontFactory.jm_getInstance_1)])
+(lazy-require ["../../org/allbinary/logic/string/StringUtil.rkt" (StringUtil.jm_getInstance_0)])
+(lazy-require ["../../org/allbinary/logic/string/regex/replace/Replace.rkt" (Replace.jnew_2)])
+(lazy-require ["../../org/allbinary/string/CommonSeps.rkt" (CommonSeps.jm_getInstance_0)])
+(provide (all-defined-out))
+(provide (all-from-out "./TagHelper.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define StoreFrontHelper%
+  (class TagHelper%
+    (super-new)
+    (define/override (jm_getClass_0) "admin.taghelpers.StoreFrontHelper")
+    (field [f_storeFrontInterface JR.null])
+    (field [f_currentLocation JR.null])
+    (field [f_currentHomeLocation JR.null])
+    (define/public (jm_getCurrentLocation_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_currentLocation this)))))
+    (define/public (jm_getCurrentHomeLocation_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_currentHomeLocation this)))))))
+(define (StoreFrontHelper.jclassValue) StoreFrontHelper%)
+(JR.registerType "StoreFrontHelper" StoreFrontHelper%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! StoreFrontHelper% TagHelper% #f)
 
-local StoreFrontHelper = {}
-StoreFrontHelper.__index = StoreFrontHelper
-StoreFrontHelper.className = "StoreFrontHelper"
-setmetatable(StoreFrontHelper, {__index = TagHelper})
-
-function StoreFrontHelper:_init_fields()
-    self.storeFrontInterface = nil
-    self.currentLocation = nil
-    self.currentHomeLocation = nil
-end
-
-
-function StoreFrontHelper.new(hashMap, pageContext)
-    local self = setmetatable(TagHelper.new(), StoreFrontHelper)
-    self:_init_fields()
-        local storeName = hashMap:get(StoreFrontData.getInstance().NAME)
-        if storeName ~= nil then
-            self.storeFrontInterface = StoreFrontFactory.getInstance(storeName)
-            self.currentLocation = Replace.new(CommonSeps.getInstance().SPACE, "%20"):all(self.storeFrontInterface:getCurrentHostName() + self.storeFrontInterface:getCurrentHostNamePath())
-            self.currentHomeLocation = Replace.new(CommonSeps.getInstance().SPACE, "%20"):all(self.storeFrontInterface:getCurrentHomeHostName() + self.storeFrontInterface:getCurrentHomeHostNamePath())
-        else
-            local stringUtil = StringUtil.getInstance()
-            self.storeFrontInterface = StoreFront.new()
-            self.currentLocation = stringUtil.EMPTY_STRING
-            self.currentHomeLocation = stringUtil.EMPTY_STRING
-        end
-    return self
-end
+(define (StoreFrontHelper.jinit_2 this _hashMap _pageContext)
+  (TagHelper.jinit_0 this)
+    
+    
+    
+    (let ([_storeName JR.null][_stringUtil JR.null])
+      (let/ec jreturn
+        (set! _storeName (JR.send _hashMap jm_get_1 (JR.get-field f_NAME (StoreFrontData.jm_getInstance_0))))
+        (if (not (JR.null? _storeName))
+            (begin
+            (JR.set-field! f_storeFrontInterface this (StoreFrontFactory.jm_getInstance_1 _storeName))
+            (JR.set-field! f_currentLocation this (JR.send (Replace.jnew_2 (JR.get-field f_SPACE (CommonSeps.jm_getInstance_0)) "%20") jm_all_1 (JR.concat (JR.send (JR.get-field f_storeFrontInterface this) jm_getCurrentHostName_0) (JR.send (JR.get-field f_storeFrontInterface this) jm_getCurrentHostNamePath_0))))
+            (JR.set-field! f_currentHomeLocation this (JR.send (Replace.jnew_2 (JR.get-field f_SPACE (CommonSeps.jm_getInstance_0)) "%20") jm_all_1 (JR.concat (JR.send (JR.get-field f_storeFrontInterface this) jm_getCurrentHomeHostName_0) (JR.send (JR.get-field f_storeFrontInterface this) jm_getCurrentHomeHostNamePath_0)))))
+            (begin
+            (set! _stringUtil (StringUtil.jm_getInstance_0))
+            (JR.set-field! f_storeFrontInterface this (StoreFront.jnew_0))
+            (JR.set-field! f_currentLocation this (JR.get-field f_EMPTY_STRING _stringUtil))
+            (JR.set-field! f_currentHomeLocation this (JR.get-field f_EMPTY_STRING _stringUtil)))))))
+(define (StoreFrontHelper.jnew_2 _hashMap _pageContext)
+  (JR.clinitChain TagHelper%)
+  (define this (new StoreFrontHelper% [jclass "StoreFrontHelper"]))
+  (StoreFrontHelper.jinit_2 this _hashMap _pageContext)
+  this)
 
 
-function StoreFrontHelper:getCurrentLocation()
-        return self.currentLocation
-end
-
-
-function StoreFrontHelper:getCurrentHomeLocation()
-        return self.currentHomeLocation
-end
-
-return StoreFrontHelper
 

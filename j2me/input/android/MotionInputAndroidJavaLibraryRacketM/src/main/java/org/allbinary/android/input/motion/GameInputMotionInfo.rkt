@@ -1,47 +1,43 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2009 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.android.input.motion
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2009 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.android.input.motion
+
+(require racket/class racket/lazy-require
+  "../../../../../allbinary_java.rkt")
+(provide (all-defined-out))
+
+(define GameInputMotionInfo%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.android.input.motion.GameInputMotionInfo")
+    (field [f_MAX_API 0])
+    (field [f_MAX_POINTERS 0])))
+(define (GameInputMotionInfo.jclassValue) GameInputMotionInfo%)
+(JR.registerType "GameInputMotionInfo" GameInputMotionInfo%)
+
+(define (GameInputMotionInfo.jinit_2 this _maxApi _maxPointers)
+    
+    
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_MAX_API this _maxApi)
+        (JR.set-field! f_MAX_POINTERS this _maxPointers))))
+(define (GameInputMotionInfo.jnew_2 _maxApi _maxPointers)
+  (define this (new GameInputMotionInfo% [jclass "GameInputMotionInfo"]))
+  (GameInputMotionInfo.jinit_2 this _maxApi _maxPointers)
+  this)
 
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
-
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local GameInputMotionInfo = {}
-GameInputMotionInfo.__index = GameInputMotionInfo
-GameInputMotionInfo.className = "GameInputMotionInfo"
-
-function GameInputMotionInfo:_init_fields()
-    self.MAX_API = nil
-    self.MAX_POINTERS = nil
-end
-
-
-function GameInputMotionInfo.new(maxApi, maxPointers)
-    local self = setmetatable({}, GameInputMotionInfo)
-    self:_init_fields()
-        self.MAX_API = maxApi
-        self.MAX_POINTERS = maxPointers
-    return self
-end
-
-return GameInputMotionInfo
 

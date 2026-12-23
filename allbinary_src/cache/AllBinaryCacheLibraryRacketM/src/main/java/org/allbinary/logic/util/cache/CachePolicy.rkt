@@ -21,30 +21,32 @@
 (define CachePolicy%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.util.cache.CachePolicy")
     (field [f_name JR.null])
     (field [f_maxTime 0])
     (field [f_maxSize 0])
     (define/public (jm_getMaxTime_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_maxTime this)))))
+        (jreturn (JR.get-field f_maxTime this)))))
     (define/public (jm_setMaxTime_1 _maxTime)
     (let ()
       (let/ec jreturn
-        (set-field! f_maxTime this _maxTime))))
+        (JR.set-field! f_maxTime this _maxTime))))
     (define/public (jm_getMaxSize_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_maxSize this)))))
+        (jreturn (JR.get-field f_maxSize this)))))
     (define/public (jm_setMaxSize_1 _maxSize)
     (let ()
       (let/ec jreturn
-        (set-field! f_maxSize this _maxSize))))
+        (JR.set-field! f_maxSize this _maxSize))))
     (define/public (jm_getName_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_name this)))))))
+        (jreturn (JR.get-field f_name this)))))))
 (define (CachePolicy.jclassValue) CachePolicy%)
+(JR.registerType "CachePolicy" CachePolicy%)
 
 (define (CachePolicy.jinit_3 this _name _maxTime _maxSize)
     
@@ -52,9 +54,9 @@
     
     (let ()
       (let/ec jreturn
-        (set-field! f_name this _name)
-        (send this jm_setMaxTime_1 _maxTime)
-        (send this jm_setMaxSize_1 _maxSize))))
+        (JR.set-field! f_name this _name)
+        (JR.send this jm_setMaxTime_1 _maxTime)
+        (JR.send this jm_setMaxSize_1 _maxSize))))
 (define (CachePolicy.jnew_3 _name _maxTime _maxSize)
   (define this (new CachePolicy% [jclass "CachePolicy"]))
   (CachePolicy.jinit_3 this _name _maxTime _maxSize)

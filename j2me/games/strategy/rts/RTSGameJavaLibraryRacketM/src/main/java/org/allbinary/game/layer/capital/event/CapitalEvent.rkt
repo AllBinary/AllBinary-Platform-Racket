@@ -23,23 +23,25 @@
 (define CapitalEvent%
   (class AllBinaryEventObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.layer.capital.event.CapitalEvent")
     (field [f_value 0])
     (define/override (jm_toString_0)
     (let ([_stringBuffer JR.null])
       (let/ec jreturn
         (set! _stringBuffer (StringMaker.jnew_0))
-        (send _stringBuffer jm_append_1 "CapitalEvent: Value: \n")
-        (send _stringBuffer jm_appendint_1 (send this jm_getValue_0))
-        (jreturn (send _stringBuffer jm_toString_0)))))
+        (JR.send _stringBuffer jm_append_1 "CapitalEvent: Value: \n")
+        (JR.send _stringBuffer jm_appendint_1 (JR.send this jm_getValue_0))
+        (jreturn (JR.send _stringBuffer jm_toString_0)))))
     (define/public (jm_getValue_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_value this)))))
+        (jreturn (JR.get-field f_value this)))))
     (define/public (jm_setValue_1 _value)
     (let ()
       (let/ec jreturn
-        (set-field! f_value this _value))))))
+        (JR.set-field! f_value this _value))))))
 (define (CapitalEvent.jclassValue) CapitalEvent%)
+(JR.registerType "CapitalEvent" CapitalEvent%)
 
 (JR.registerClass! CapitalEvent% AllBinaryEventObject% #f)
 

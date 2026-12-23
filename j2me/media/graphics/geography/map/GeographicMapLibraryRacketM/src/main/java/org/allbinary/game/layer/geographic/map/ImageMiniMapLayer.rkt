@@ -26,20 +26,22 @@
 (define ImageMiniMapLayer%
   (class MiniMapLayer%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.layer.geographic.map.ImageMiniMapLayer")
     (field [f_image JR.null])
     (field [f_anchor 0])
     (define/override (jm_init_0)
     (let ([_aWidth JR.null][_aHeight JR.null])
       (let/ec jreturn
-        (set! _aWidth (JR.className (get-field f_allBinaryTiledLayer this)))
-        (set! _aHeight (JR.className (get-field f_allBinaryTiledLayer this)))
-        (set-field! f_image this (PaintableToImageUtil.jm_getImage_3 (get-field f_allBinaryTiledLayer this) _aWidth _aHeight)))))
+        (set! _aWidth (JR.send (JR.get-field f_allBinaryTiledLayer this) jm_getWidth_0))
+        (set! _aHeight (JR.send (JR.get-field f_allBinaryTiledLayer this) jm_getHeight_0))
+        (JR.set-field! f_image this (PaintableToImageUtil.jm_getImage_3 (JR.get-field f_allBinaryTiledLayer this) _aWidth _aHeight)))))
     (define/override (jm_paint_1 _graphics)
     (let ()
       (let/ec jreturn
-        (send _graphics jm_drawImage_4 (get-field f_image this) (get-field f_x this) (get-field f_y this) (get-field f_anchor this))
-        (send this jm_paintDots_1 _graphics))))))
+        (JR.send _graphics jm_drawImage_4 (JR.get-field f_image this) (JR.get-field f_x this) (JR.get-field f_y this) (JR.get-field f_anchor this))
+        (JR.send this jm_paintDots_1 _graphics))))))
 (define (ImageMiniMapLayer.jclassValue) ImageMiniMapLayer%)
+(JR.registerType "ImageMiniMapLayer" ImageMiniMapLayer%)
 
 (JR.registerClass! ImageMiniMapLayer% MiniMapLayer% #f)
 

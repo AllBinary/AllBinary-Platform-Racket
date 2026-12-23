@@ -34,7 +34,7 @@
     (define/public (jm_add_1 _sound)
     (let ()
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (PreLogUtil.jm_put_3 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this (JR.get-field f_ADD (JR.get-field f_commonStrings this)))))])
             (when (not (JR.send (JR.get-field f_list this) jm_contains_1 _sound))
                 (begin
@@ -43,7 +43,7 @@
     (let ([_sound JR.null][_played JR.null][_resource JR.null])
       (let/ec jreturn
         (set! _sound (NoSound.jm_getInstance_0))
-        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (set! _resource (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
             (when (not (JR.null? _sound))
                 (begin

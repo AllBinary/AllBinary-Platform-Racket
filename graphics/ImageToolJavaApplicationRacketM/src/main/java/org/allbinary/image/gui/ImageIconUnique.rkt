@@ -1,60 +1,51 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.image.gui
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.image.gui
 
--- local BufferedImage = require("java.awt.image.BufferedImage")
--- local swing = require("javax.swing")
-local ImageIcon = require("org.allbinary.image.gui.ImageIcon")
+(require racket/class racket/lazy-require
+  "../../../../allbinary_java.rkt"
+  "../../../../java/awt/image/BufferedImage.rkt")
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define ImageIconUnique%
+  (class ImageIcon%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.image.gui.ImageIconUnique")
+    (field [f_id 0])
+    (define/public (jm_getId_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_id this)))))
+    (define/public (jm_setId_1 _id)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_id this _id))))))
+(define (ImageIconUnique.jclassValue) ImageIconUnique%)
+(JR.registerType "ImageIconUnique" ImageIconUnique%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local ImageIconUnique = {}
-ImageIconUnique.__index = ImageIconUnique
-ImageIconUnique.className = "ImageIconUnique"
-setmetatable(ImageIconUnique, {__index = ImageIcon})
-
-function ImageIconUnique:_init_fields()
-    self.id = 0
-end
-
-
-function ImageIconUnique.new(bufferedImage, index)
-    local self = setmetatable(ImageIcon.new(bufferedImage), ImageIconUnique)
-    self:_init_fields()
-        -- super(...) made self above
-        self:setId(index)
-    return self
-end
-
-
-function ImageIconUnique:getId()
-        return self.id
-end
+(define (ImageIconUnique.jinit_2 this _bufferedImage _index)
+  (JR.superInit this 'jsuper_1 _bufferedImage)
+    
+    (let ()
+      (let/ec jreturn
+        (void)
+        (JR.send this jm_setId_1 _index))))
+(define (ImageIconUnique.jnew_2 _bufferedImage _index)
+  (define this (new ImageIconUnique% [jclass "ImageIconUnique"]))
+  (ImageIconUnique.jinit_2 this _bufferedImage _index)
+  this)
 
 
-function ImageIconUnique:setId(id)
-        self.id = id
-end
-
-return ImageIconUnique
 

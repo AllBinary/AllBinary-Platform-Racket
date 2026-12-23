@@ -1,56 +1,46 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.logic.visual.theme
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.visual.theme
 
-local TableMappingInterface = require("org.allbinary.data.tables.TableMappingInterface")
+(require racket/class racket/lazy-require
+  "../../../../../allbinary_java.rkt"
+  "../../../../../org/allbinary/data/tables/TableMappingInterface.rkt")
+(provide (all-defined-out))
+(provide (all-from-out "../../../../../org/allbinary/data/tables/TableMappingInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define ThemeInterface%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.visual.theme.ThemeInterface")
+    (define/public (jm_getName_0)
+      (raise (JR.newException "AbstractMethodError" "getName")))
+    (define/public (jm_getPath_0)
+      (raise (JR.newException "AbstractMethodError" "getPath")))
+    (define/public (jm_getPreviewImageName_0)
+      (raise (JR.newException "AbstractMethodError" "getPreviewImageName")))
+    (define/public (jm_getPreviewImagePath_0)
+      (raise (JR.newException "AbstractMethodError" "getPreviewImagePath")))))
+(define (ThemeInterface.jclassValue) ThemeInterface%)
+(JR.registerType "ThemeInterface" ThemeInterface%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
--- Java interface
-local ThemeInterface = {}
-ThemeInterface.__index = ThemeInterface
-ThemeInterface.className = "ThemeInterface"
-setmetatable(ThemeInterface, {__index = TableMappingInterface})
-
-
-function ThemeInterface:getName()
-    error("abstract method getName")
-end
-
-
-function ThemeInterface:getPath()
-    error("abstract method getPath")
-end
-
-
-function ThemeInterface:getPreviewImageName()
-    error("abstract method getPreviewImageName")
-end
+(define (ThemeInterface.jinit_0 this)
+  (void))
+(define (ThemeInterface.jnew_0)
+  (define this (new ThemeInterface% [jclass "ThemeInterface"]))
+  (ThemeInterface.jinit_0 this)
+  this)
 
 
-function ThemeInterface:getPreviewImagePath()
-    error("abstract method getPreviewImagePath")
-end
-
-return ThemeInterface
 

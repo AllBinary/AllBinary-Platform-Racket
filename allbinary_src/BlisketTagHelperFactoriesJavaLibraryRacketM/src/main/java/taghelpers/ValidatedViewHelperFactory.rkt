@@ -1,65 +1,59 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package taghelpers
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package taghelpers
 
--- local HashMap = require("java.util.HashMap")
--- local PageContext = require("javax.servlet.jsp.PageContext")
-local TagHelperFactory = require("admin.taghelpers.TagHelperFactory")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local LicensingException = require("org.allbinary.logic.system.security.licensing.LicensingException")
+(require racket/class racket/lazy-require
+  "../allbinary_java.rkt"
+  "../java/util/HashMap.rkt"
+  "../admin/taghelpers/TagHelperFactory.rkt")
+(lazy-require ["../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.rkt" (LogConfigTypeFactory.jm_getInstance_0)])
+(lazy-require ["../org/allbinary/logic/communication/log/config/type/LogConfigTypes.rkt" (LogConfigTypes.jstatic_LOGGING)])
+(lazy-require ["./ValidationViewHelper.rkt" (ValidationViewHelper.jnew_2)])
+(provide (all-defined-out))
+(provide (all-from-out "../admin/taghelpers/TagHelperFactory.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define ValidatedViewHelperFactory%
+  (class TagHelperFactory%
+    (super-new)
+    (define/override (jm_getClass_0) "taghelpers.ValidatedViewHelperFactory")
+    (field [f_logUtil JR.null])
+    (define/override (jm_getInstance_2 _hashMap _pageContext)
+    (let ()
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_TAGHELPERFACTORYERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this (JR.get-field f_GET_INSTANCE (JR.get-field f_commonStrings this)) _e)))
+            (jreturn JR.null)))])
+            (jreturn (ValidationViewHelper.jnew_2 _hashMap _pageContext))))))))
+(define (ValidatedViewHelperFactory.jclassValue) ValidatedViewHelperFactory%)
+(JR.registerType "ValidatedViewHelperFactory" ValidatedViewHelperFactory%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! ValidatedViewHelperFactory% TagHelperFactory% #f)
 
-local ValidatedViewHelperFactory = {}
-ValidatedViewHelperFactory.__index = ValidatedViewHelperFactory
-ValidatedViewHelperFactory.className = "ValidatedViewHelperFactory"
-setmetatable(ValidatedViewHelperFactory, {__index = TagHelperFactory})
-
-function ValidatedViewHelperFactory:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-end
-
-
-function ValidatedViewHelperFactory.new()
-    local self = setmetatable(TagHelperFactory.new(), ValidatedViewHelperFactory)
-    self:_init_fields()
-    return self
-end
+(define (ValidatedViewHelperFactory.jinit_0 this)
+  (TagHelperFactory.jinit_0 this)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (let ()
+      (let/ec jreturn (void))))
+(define (ValidatedViewHelperFactory.jnew_0)
+  (JR.clinitChain TagHelperFactory%)
+  (define this (new ValidatedViewHelperFactory% [jclass "ValidatedViewHelperFactory"]))
+  (ValidatedViewHelperFactory.jinit_0 this)
+  this)
 
 
--- throws Exception, LicensingException
-function ValidatedViewHelperFactory:getInstance(hashMap, pageContext)
-        local try_ok, try_error = pcall(function()
-            return ValidationViewHelper.new(hashMap, pageContext)
-        end)
-        if not try_ok then
-            local e = try_error
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().TAGHELPERFACTORYERROR) then
-                self.logUtil:put(self.commonStrings.EXCEPTION, self, self.commonStrings.GET_INSTANCE, e)
-            end
-            return nil
-        end
-end
-
-return ValidatedViewHelperFactory
 

@@ -24,9 +24,11 @@
 (define J2SECacheInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.util.cache.J2SECacheInterface")
     (define/public (jm_keySet_0)
       (raise (JR.newException "AbstractMethodError" "keySet")))))
 (define (J2SECacheInterface.jclassValue) J2SECacheInterface%)
+(JR.registerType "J2SECacheInterface" J2SECacheInterface%)
 
 (define (J2SECacheInterface.jinit_0 this)
   (void))

@@ -1,196 +1,181 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package views.business.context.modules.storefront.customizer.template
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package views.business.context.modules.storefront.customizer.template
 
--- local HashMap = require("java.util.HashMap")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
-local TransformInfoEntityBuilder = require("org.allbinary.data.tables.transform.info.TransformInfoEntityBuilder")
-local RequestParams = require("org.allbinary.logic.communication.http.request.RequestParams")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local ValidationComponentInterface = require("org.allbinary.logic.control.validate.ValidationComponentInterface")
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local StringValidationUtil = require("org.allbinary.logic.string.StringValidationUtil")
-local TransformFactory = require("org.allbinary.logic.visual.transform.TransformFactory")
-local TransformInterface = require("org.allbinary.logic.visual.transform.TransformInterface")
-local GeneratorTransformInfoData = require("org.allbinary.logic.visual.transform.info.GeneratorTransformInfoData")
-local TransformInfo = require("org.allbinary.logic.visual.transform.info.TransformInfo")
-local TransformInfoData = require("org.allbinary.logic.visual.transform.info.TransformInfoData")
-local TransformInfoInterface = require("org.allbinary.logic.visual.transform.info.TransformInfoInterface")
-local TransformInfosData = require("org.allbinary.logic.visual.transform.info.TransformInfosData")
-local CommonSeps = require("org.allbinary.string.CommonSeps")
-local Document = require("org.w3c.dom.Document")
-local Node = require("org.w3c.dom.Node")
-local HttpStoreComponentView = require("views.business.context.modules.storefront.HttpStoreComponentView")
-local InsertTemplateCustomizerTransformInfoObjectConfig = require("views.business.context.modules.storefront.customizer.template.objectConfig.InsertTemplateCustomizerTransformInfoObjectConfig")
-local NoTemplateTransformInfoObjectConfig = require("views.business.context.modules.storefront.customizer.template.objectConfig.NoTemplateTransformInfoObjectConfig")
+(require racket/class racket/lazy-require
+  "../../../../../../../allbinary_java.rkt"
+  "../../../../../../../java/util/HashMap.rkt"
+  "../../../../../../../org/allbinary/logic/control/validate/ValidationComponentInterface.rkt"
+  "../../../../../../../views/business/context/modules/storefront/HttpStoreComponentView.rkt"
+  "../../../../../../../java/lang/Boolean.rkt")
+(lazy-require ["../../../../../../../org/allbinary/data/tables/transform/info/TransformInfoEntityBuilder.rkt" (TransformInfoEntityBuilder.jm_getInstance_0)])
+(lazy-require ["../../../../../../../org/allbinary/logic/communication/http/request/RequestParams.rkt" (RequestParams.jnew_1)])
+(lazy-require ["../../../../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../../org/allbinary/logic/string/StringMaker.rkt" (StringMaker.jnew_0)])
+(lazy-require ["../../../../../../../org/allbinary/logic/string/StringValidationUtil.rkt" (StringValidationUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../../org/allbinary/logic/visual/transform/TransformFactory.rkt" (TransformFactory.jm_getInstance_0)])
+(lazy-require ["../../../../../../../org/allbinary/logic/visual/transform/info/GeneratorTransformInfoData.rkt" (GeneratorTransformInfoData.jstatic_NAME)])
+(lazy-require ["../../../../../../../org/allbinary/logic/visual/transform/info/TransformInfoData.rkt" (TransformInfoData.jm_getInstance_0)])
+(lazy-require ["../../../../../../../org/allbinary/logic/visual/transform/info/TransformInfosData.rkt" (TransformInfosData.jm_getInstance_0)])
+(lazy-require ["../../../../../../../org/allbinary/string/CommonSeps.rkt" (CommonSeps.jm_getInstance_0)])
+(lazy-require ["../../../../../../../views/business/context/modules/storefront/customizer/template/objectConfig/InsertTemplateCustomizerTransformInfoObjectConfig.rkt" (InsertTemplateCustomizerTransformInfoObjectConfig.jnew_2)])
+(lazy-require ["../../../../../../../views/business/context/modules/storefront/customizer/template/objectConfig/NoTemplateTransformInfoObjectConfig.rkt" (NoTemplateTransformInfoObjectConfig.jnew_2)])
+(lazy-require ["../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.rkt" (LogConfigTypeFactory.jm_getInstance_0)])
+(lazy-require ["../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.rkt" (LogConfigTypes.jstatic_LOGGING)])
+(lazy-require ["../../../../../../../views/ValidationOnlyTempUtil.rkt" (ValidationOnlyTempUtil.jm_getInstance_0)])
+(provide (all-defined-out))
+(provide (all-from-out "../../../../../../../views/business/context/modules/storefront/HttpStoreComponentView.rkt"))
+(provide (all-from-out "../../../../../../../org/allbinary/logic/control/validate/ValidationComponentInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+;Sets Template Type
+(define InsertCustomizerValidationView%
+  (class HttpStoreComponentView%
+    (super-new)
+    (define/override (jm_getClass_0) "views.business.context.modules.storefront.customizer.template.InsertCustomizerValidationView")
+    (field [f_viewName JR.null])
+    (define/public (jm_isValid_0)
+    (let ([_isValid JR.null][_objectConfig JR.null][_componentVector JR.null][_size JR.null][_stringBuffer JR.null][_transformInfo JR.null][_transformInfoName JR.null][_componentInterface JR.null][_templateViewObjectConfig JR.null][_storeName JR.null][_endIndex JR.null][_storePrepend JR.null][_viewNamePostfix JR.null][_newViewNameStringBuffer JR.null][_commonSeps JR.null][_transformInfosData JR.null][_newViewName JR.null][_updatedTransformInfoHashMap JR.null][_index JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_VIEWERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 "Failed to validate" this (JR.get-field f_IS_VALID (JR.get-field f_commonStrings this)) _e)))
+            (jreturn #f)))])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_VIEW (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_putF_3 "Started Validation" this (JR.get-field f_IS_VALID (JR.get-field f_commonStrings this)))))
+            (set! _isValid #t)
+            (if (JR.send (StringValidationUtil.jm_getInstance_0) jm_isEmpty_1 (JR.get-field f_viewName this))
+                (begin
+                (set! _isValid #f))
+                (begin
+                (set! _objectConfig (NoTemplateTransformInfoObjectConfig.jnew_2 (JR.send this jm_getTransformInfoInterface_0) (JR.send (JR.send (JR.send this jm_getTransformInfoInterface_0) jm_getObjectConfigInterface_0) jm_toXmlDoc_0)))
+                (set! _componentVector (JR.send _objectConfig jm_getGroupTransforms_0))
+                (set! _size (JR.send _componentVector jm_size_0))
+                (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_VIEW (LogConfigTypeFactory.jm_getInstance_0)))
+                    (begin
+                    (set! _stringBuffer (StringMaker.jnew_0))
+                    (JR.send _stringBuffer jm_append_1 "Pointing ")
+                    (JR.send _stringBuffer jm_appendint_1 (JR.send _componentVector jm_size_0))
+                    (JR.send _stringBuffer jm_append_1 " Components")
+                    (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.send _stringBuffer jm_toString_0) this (JR.get-field f_IS_VALID (JR.get-field f_commonStrings this)))))
+                (begin
+                    (set! _index 0)
+                    (let/ec jbreak (let jloop () (when (< _index _size)
+                        (let/ec jcontinue
+                    (set! _transformInfo (JR.send _componentVector jm_get_1 _index))
+                    (set! _transformInfoName (JR.send _transformInfo jm_getName_0))
+                    (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_VIEW (LogConfigTypeFactory.jm_getInstance_0)))
+                        (begin
+                        (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat "Setting Template Component with ViewName: " _transformInfoName) this (JR.get-field f_IS_VALID (JR.get-field f_commonStrings this)))))
+                    (set! _componentInterface (JR.send (TransformFactory.jm_getInstance_0) jm_getInstance_3 (JR.get-field f_abeClientInformation this) _transformInfoName (JR.send this jm_getTransformInfoInterface_0)))
+                    (set! _templateViewObjectConfig (InsertTemplateCustomizerTransformInfoObjectConfig.jnew_2 (JR.send _componentInterface jm_getTransformInfoInterface_0) (JR.send (JR.send (JR.send _componentInterface jm_getTransformInfoInterface_0) jm_getObjectConfigInterface_0) jm_toXmlDoc_0)))
+                    (set! _storeName (JR.send (JR.send this jm_getTransformInfoInterface_0) jm_getStoreName_0))
+                    (set! _endIndex (JR.i32 (+ (JR.indexOf (JR.get-field f_viewName this) _storeName) (string-length _storeName))))
+                    (set! _storePrepend (JR.substring (JR.get-field f_viewName this) 0 _endIndex))
+                    (set! _viewNamePostfix (JR.substring (JR.get-field f_viewName this) _endIndex (string-length (JR.get-field f_viewName this))))
+                    (set! _newViewNameStringBuffer (StringMaker.jnew_0))
+                    (JR.send _newViewNameStringBuffer jm_append_1 _storePrepend)
+                    (set! _commonSeps (CommonSeps.jm_getInstance_0))
+                    (set! _transformInfosData (TransformInfosData.jm_getInstance_0))
+                    (if (>= (JR.indexOf _transformInfoName (JR.get-field f_SMALL_PREVIEW _transformInfosData)) 0)
+                        (begin
+                        (JR.send _newViewNameStringBuffer jm_append_1 (JR.get-field f_SPACE _commonSeps))
+                        (JR.send _newViewNameStringBuffer jm_append_1 (JR.get-field f_SMALL_PREVIEW _transformInfosData)))
+                        (when (>= (JR.indexOf _transformInfoName (JR.get-field f_PREVIEW _transformInfosData)) 0)
+                        (begin
+                        (JR.send _newViewNameStringBuffer jm_append_1 (JR.get-field f_SPACE _commonSeps))
+                        (JR.send _newViewNameStringBuffer jm_append_1 (JR.get-field f_PREVIEW _transformInfosData)))))
+                    (JR.send _newViewNameStringBuffer jm_append_1 (JR.get-field f_SPACE _commonSeps))
+                    (JR.send _newViewNameStringBuffer jm_append_1 _viewNamePostfix)
+                    (when (>= (JR.indexOf _transformInfoName (GeneratorTransformInfoData.jstatic_NAME)) 0)
+                        (begin
+                        (JR.send _newViewNameStringBuffer jm_append_1 (JR.get-field f_SPACE _commonSeps))
+                        (JR.send _newViewNameStringBuffer jm_append_1 (GeneratorTransformInfoData.jstatic_NAME))))
+                    (set! _newViewName (JR.send _newViewNameStringBuffer jm_toString_0))
+                    (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_VIEW (LogConfigTypeFactory.jm_getInstance_0)))
+                        (begin
+                        (set! _stringBuffer (StringMaker.jnew_0))
+                        (JR.send _stringBuffer jm_append_1 "Template Component: ")
+                        (JR.send _stringBuffer jm_append_1 _transformInfoName)
+                        (JR.send _stringBuffer jm_append_1 "\n Now Pointing To View Name: ")
+                        (JR.send _stringBuffer jm_append_1 _newViewName)
+                        (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.send _stringBuffer jm_toString_0) this (JR.get-field f_IS_VALID (JR.get-field f_commonStrings this)))))
+                    (JR.send _templateViewObjectConfig jm_set_1 _newViewName)
+                    (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_VIEW (LogConfigTypeFactory.jm_getInstance_0)))
+                        (begin
+                        (set! _stringBuffer (StringMaker.jnew_0))
+                        (JR.send _stringBuffer jm_append_1 "Template Component: ")
+                        (JR.send _stringBuffer jm_append_1 _transformInfoName)
+                        (JR.send _stringBuffer jm_append_1 "\n with ObjectConfig: ")
+                        (JR.send _stringBuffer jm_append_1 (JR.send _templateViewObjectConfig jm_toString_0))
+                        (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.send _stringBuffer jm_toString_0) this (JR.get-field f_IS_VALID (JR.get-field f_commonStrings this)))))
+                    (JR.send (JR.send _componentInterface jm_getTransformInfoInterface_0) jm_setObjectConfigInterface_1 _templateViewObjectConfig)
+                    (set! _updatedTransformInfoHashMap (JR.send (JR.send _componentInterface jm_getTransformInfoInterface_0) jm_toHashMap_0))
+                    (JR.send (TransformInfoEntityBuilder.jm_getInstance_0) jm_update_1 _updatedTransformInfoHashMap))
+                        (set! _index (JR.i32 (+ _index 1))) (jloop)))))))
+            (jreturn _isValid)))))
+    (define/public (jm_validationInfo_0)
+    (let ([_stringBuffer JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_VIEWERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 "Failed to generate validation error info" this "validationInfo()" _e)))
+            (jreturn "Error Getting Validation Info")))])
+            (set! _stringBuffer (StringMaker.jnew_0))
+            (JR.send _stringBuffer jm_append_1 "Error: Template Name Is Empty.")
+            (jreturn (JR.send _stringBuffer jm_toString_0))))))
+    (define/public (jm_toValidationInfoDoc_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn JR.null))))
+    (define/public (jm_toValidationInfoNode_1 _document)
+    (let ()
+      (let/ec jreturn
+        (jreturn JR.null))))
+    (define/override (jm_view_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.send (ValidationOnlyTempUtil.jm_getInstance_0) jm_view_1 this)))))
+    (define/override (jm_getTransformInfoInterface_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (super jm_getTransformInfoInterface_0)))))))
+(define (InsertCustomizerValidationView.jclassValue) InsertCustomizerValidationView%)
+(JR.registerType "InsertCustomizerValidationView" InsertCustomizerValidationView%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! InsertCustomizerValidationView% HttpStoreComponentView% #f)
 
---Sets Template Type
-local InsertCustomizerValidationView = {}
-InsertCustomizerValidationView.__index = InsertCustomizerValidationView
-InsertCustomizerValidationView.className = "InsertCustomizerValidationView"
-setmetatable(InsertCustomizerValidationView, {__index = HttpStoreComponentView})
-
-function InsertCustomizerValidationView:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.viewName = nil
-end
-
-
-function InsertCustomizerValidationView.new(transformInfoInterface)
-    local self = setmetatable(HttpStoreComponentView.new(transformInfoInterface), InsertCustomizerValidationView)
-    self:_init_fields()
-        -- super(...) made self above
-        if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().VIEW) then
-            self.logUtil:putF("View Name: " .. transformInfoInterface:getName(), self, self.commonStrings.CONSTRUCTOR)
-        end
-        local requestHashMap = RequestParams.new(self:getPageContext()):toHashMap()
-        self.viewName = requestHashMap:get(TransformInfoData.getInstance().NAME)
-    return self
-end
-
-
-function InsertCustomizerValidationView:isValid()
-        local try_ok, try_error = pcall(function()
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().VIEW) then
-                self.logUtil:putF("Started Validation", self, self.commonStrings.IS_VALID)
-            end
-            local isValid = true
-            if StringValidationUtil.getInstance():isEmpty(self.viewName) then
-                isValid = false
-            else
-                local objectConfig = NoTemplateTransformInfoObjectConfig.new(self:getTransformInfoInterface(), self:getTransformInfoInterface():getObjectConfigInterface():toXmlDoc())
-                local componentVector = objectConfig:getGroupTransforms()
-                local size = componentVector:size()
-                if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().VIEW) then
-                    local stringBuffer = StringMaker.new()
-                    stringBuffer:append("Pointing ")
-                    stringBuffer:appendint(componentVector:size())
-                    stringBuffer:append(" Components")
-                    self.logUtil:putF(tostring(stringBuffer), self, self.commonStrings.IS_VALID)
-                end
-                for index = 0, size - 1 do
-                    local transformInfo = componentVector:get(index)
-                    local transformInfoName = transformInfo:getName()
-                    if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().VIEW) then
-                        self.logUtil:putF("Setting Template Component with ViewName: " .. transformInfoName, self, self.commonStrings.IS_VALID)
-                    end
-                    local componentInterface = TransformFactory.getInstance():getInstance(self.abeClientInformation, transformInfoName, self:getTransformInfoInterface())
-                    local templateViewObjectConfig = InsertTemplateCustomizerTransformInfoObjectConfig.new(componentInterface:getTransformInfoInterface(), componentInterface:getTransformInfoInterface():getObjectConfigInterface():toXmlDoc())
-                    local storeName = self:getTransformInfoInterface():getStoreName()
-                    local endIndex = ((string.find(self.viewName, storeName, 1, true) or 0) - 1) + #storeName
-                    local storePrepend = string.sub(self.viewName, (0) + 1, endIndex)
-                    local viewNamePostfix = string.sub(self.viewName, (endIndex) + 1, #self.viewName)
-                    local newViewNameStringBuffer = StringMaker.new()
-                    newViewNameStringBuffer:append(storePrepend)
-                    local commonSeps = CommonSeps.getInstance()
-                    local transformInfosData = TransformInfosData.getInstance()
-                    if ((string.find(transformInfoName, transformInfosData.SMALL_PREVIEW, 1, true) or 0) - 1) >= 0 then
-                        newViewNameStringBuffer:append(commonSeps.SPACE)
-                        newViewNameStringBuffer:append(transformInfosData.SMALL_PREVIEW)
-                    elseif ((string.find(transformInfoName, transformInfosData.PREVIEW, 1, true) or 0) - 1) >= 0 then
-                        newViewNameStringBuffer:append(commonSeps.SPACE)
-                        newViewNameStringBuffer:append(transformInfosData.PREVIEW)
-                    end
-                    newViewNameStringBuffer:append(commonSeps.SPACE)
-                    newViewNameStringBuffer:append(viewNamePostfix)
-                    if ((string.find(transformInfoName, GeneratorTransformInfoData.NAME, 1, true) or 0) - 1) >= 0 then
-                        newViewNameStringBuffer:append(commonSeps.SPACE)
-                        newViewNameStringBuffer:append(GeneratorTransformInfoData.NAME)
-                    end
-                    local newViewName = tostring(newViewNameStringBuffer)
-                    if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().VIEW) then
-                        local stringBuffer = StringMaker.new()
-                        stringBuffer:append("Template Component: ")
-                        stringBuffer:append(transformInfoName)
-                        stringBuffer:append("\n Now Pointing To View Name: ")
-                        stringBuffer:append(newViewName)
-                        self.logUtil:putF(tostring(stringBuffer), self, self.commonStrings.IS_VALID)
-                    end
-                    templateViewObjectConfig:set(newViewName)
-                    if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().VIEW) then
-                        local stringBuffer = StringMaker.new()
-                        stringBuffer:append("Template Component: ")
-                        stringBuffer:append(transformInfoName)
-                        stringBuffer:append("\n with ObjectConfig: ")
-                        stringBuffer:append(tostring(templateViewObjectConfig))
-                        self.logUtil:putF(tostring(stringBuffer), self, self.commonStrings.IS_VALID)
-                    end
-                    componentInterface:getTransformInfoInterface():setObjectConfigInterface(templateViewObjectConfig)
-                    local updatedTransformInfoHashMap = componentInterface:getTransformInfoInterface():toHashMap()
-                    TransformInfoEntityBuilder.getInstance():update(updatedTransformInfoHashMap)
-                end
-            end
-            return isValid
-        end)
-        if not try_ok then
-            local e = try_error
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().VIEWERROR) then
-                self.logUtil:put("Failed to validate", self, self.commonStrings.IS_VALID, e)
-            end
-            return false
-        end
-end
-
-
-function InsertCustomizerValidationView:validationInfo()
-        local try_ok, try_error = pcall(function()
-            local stringBuffer = StringMaker.new()
-            stringBuffer:append("Error: Template Name Is Empty.")
-            return tostring(stringBuffer)
-        end)
-        if not try_ok then
-            local e = try_error
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().VIEWERROR) then
-                self.logUtil:put("Failed to generate validation error info", self, "validationInfo()", e)
-            end
-            return "Error Getting Validation Info"
-        end
-end
-
-
-function InsertCustomizerValidationView:toValidationInfoDoc()
-        return nil
-end
-
-
-function InsertCustomizerValidationView:toValidationInfoNode(document)
-        return nil
-end
+(define (InsertCustomizerValidationView.jinit_1 this _transformInfoInterface)
+  (HttpStoreComponentView.jinit_1 this _transformInfoInterface)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    
+    (let ([_requestHashMap JR.null])
+      (let/ec jreturn
+        (void)
+        (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_VIEW (LogConfigTypeFactory.jm_getInstance_0)))
+            (begin
+            (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat "View Name: " (JR.send _transformInfoInterface jm_getName_0)) this (JR.get-field f_CONSTRUCTOR (JR.get-field f_commonStrings this)))))
+        (set! _requestHashMap (JR.send (RequestParams.jnew_1 (JR.send this jm_getPageContext_0)) jm_toHashMap_0))
+        (JR.set-field! f_viewName this (JR.send _requestHashMap jm_get_1 (JR.get-field f_NAME (TransformInfoData.jm_getInstance_0)))))))
+(define (InsertCustomizerValidationView.jnew_1 _transformInfoInterface)
+  (JR.clinitChain HttpStoreComponentView%)
+  (define this (new InsertCustomizerValidationView% [jclass "InsertCustomizerValidationView"]))
+  (InsertCustomizerValidationView.jinit_1 this _transformInfoInterface)
+  this)
 
 
--- throws Exception
-function InsertCustomizerValidationView:view()
-        return self.views.ValidationOnlyTempUtil:getInstance():view(self)
-end
-
-
--- throws Exception
-function InsertCustomizerValidationView:getTransformInfoInterface()
-        return HttpStoreComponentView.getTransformInfoInterface(self)
-end
-
-return InsertCustomizerValidationView
 

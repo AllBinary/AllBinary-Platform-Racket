@@ -1,491 +1,478 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.image.gui
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.image.gui
+
+(require racket/class racket/lazy-require
+  "../../../../allbinary_java.rkt"
+  "../../../../java/awt/image/BufferedImage.rkt"
+  "../../../../java/io/File.rkt"
+  "../../../../org/allbinary/media/image/ImageProcessorInputCompositeInterface.rkt"
+  "../../../../java/awt/Dimension.rkt"
+  "../../../../java/awt/event/ActionEvent.rkt"
+  "../../../../java/awt/event/ActionListener.rkt"
+  "../../../../java/awt/event/KeyAdapter.rkt"
+  "../../../../java/awt/event/KeyEvent.rkt"
+  "../../../../java/beans/PropertyChangeEvent.rkt"
+  "../../../../java/beans/PropertyChangeListener.rkt"
+  "../../../../java/lang/Integer.rkt"
+  "../../../../java/lang/Short.rkt"
+  "../../../../java/lang/Double.rkt")
+(lazy-require ["../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/logic/io/file/FileWrapperUtil.rkt" (FileWrapperUtil.jm_wrapFile_1)])
+(lazy-require ["../../../../org/allbinary/logic/string/StringMaker.rkt" (StringMaker.jnew_0)])
+(lazy-require ["../../../../org/allbinary/logic/string/StringUtil.rkt" (StringUtil.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/media/image/ImagePersistanceUtil.rkt" (ImagePersistanceUtil.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/media/image/ImageStrings.rkt" (ImageStrings.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/media/image/ImageUnifierCell.rkt" (ImageUnifierCell.jnew_2)])
+(lazy-require ["../../../../org/allbinary/media/image/ImageUnifierProperties.rkt" (ImageUnifierProperties.jnew_0)])
+(lazy-require ["../../../../org/allbinary/media/image/ImageUnifierUtil.rkt" (ImageUnifierUtil.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/media/image/ImageUtil.rkt" (ImageUtil.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/media/image/ImagesRatioUtil.rkt" (ImagesRatioUtil.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/string/CommonPhoneStrings.rkt" (CommonPhoneStrings.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/string/CommonSeps.rkt" (CommonSeps.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
+(lazy-require ["./ImageIconUnique.rkt" (ImageIconUnique.jnew_2)])
+(provide (all-defined-out))
+(provide (all-from-out "../../../../org/allbinary/media/image/ImageProcessorInputCompositeInterface.rkt"))
+
+(define ImageUnifierJPanel%
+  (class JPanel%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.image.gui.ImageUnifierJPanel")
+    (field [f_logUtil JR.null])
+    (field [f_commonStrings JR.null])
+    (field [f_imageStrings JR.null])
+    (field [f_imagesRatioUtil JR.null])
+    (field [f_imageProcessorInput JR.null])
+    (field [f_icon JR.null])
+    (field [f_imageUnifierProperties JR.null])
+    (field [f_result JR.null])
+    (field [f_isImageFillIn #f])
+    (field [f_avgRatioJTextField JR.null])
+    (field [f_cellHeightJTextField JR.null])
+    (field [f_cellRatioJTextField JR.null])
+    (field [f_cellWidthJTextField JR.null])
+    (field [f_columnsJTextField JR.null])
+    (field [f_downJButton JR.null])
+    (field [f_fudgeItJButton JR.null])
+    (field [f_imageJList JR.null])
+    (field [f_jButton1 JR.null])
+    (field [f_jButton2 JR.null])
+    (field [f_jButtonOrder JR.null])
+    (field [f_jLabel1 JR.null])
+    (field [f_jLabel2 JR.null])
+    (field [f_jLabel3 JR.null])
+    (field [f_jLabel4 JR.null])
+    (field [f_jLabel5 JR.null])
+    (field [f_jLabel6 JR.null])
+    (field [f_jPanel1 JR.null])
+    (field [f_jScrollPane1 JR.null])
+    (field [f_jScrollPane2 JR.null])
+    (field [f_rowsJTextField JR.null])
+    (field [f_upJButton JR.null])
+    (define/public (jm_init_0)
+    (let ([_imageProcessorInput JR.null][_bufferedImageArray JR.null][_defaultListModel JR.null][_width JR.null][_height JR.null][_newWidth JR.null][_oldRatio JR.null][_newHeight JR.null][_iconBufferedImage JR.null][_index JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this (JR.get-field f_INIT (JR.get-field f_commonStrings this)) _e)))])
+            (set! _imageProcessorInput (JR.send this jm_getImageProcessorInput_0))
+            (set! _bufferedImageArray (JR.send _imageProcessorInput jm_getBufferedImageArray_0))
+            (JR.set-field! f_icon this (JR.newArray JR.null (JR.length _bufferedImageArray)))
+            (set! _defaultListModel (DefaultListModel.jnew_0))
+            (begin
+                (set! _index 0)
+                (let/ec jbreak (let jloop () (when (< _index (JR.length _bufferedImageArray))
+                    (let/ec jcontinue
+                (set! _width (JR.send (vector-ref _bufferedImageArray _index) jm_getWidth_0))
+                (set! _height (JR.send (vector-ref _bufferedImageArray _index) jm_getHeight_0))
+                (set! _newWidth 52)
+                (set! _oldRatio (JR.fdiv _width _height))
+                (set! _newHeight (JR.castIntegral 'INT (JR.fdiv (JR.toDouble _newWidth) _oldRatio)))
+                (set! _iconBufferedImage (JR.send (ImageUtil.jm_getInstance_0) jm_createBufferedImage_4 (vector-ref _bufferedImageArray _index) _newWidth _newHeight #t))
+                (vector-set! (JR.get-field f_icon this) _index (ImageIconUnique.jnew_2 _iconBufferedImage _index))
+                (JR.send _defaultListModel jm_addElement_1 (vector-ref (JR.get-field f_icon this) _index)))
+                    (set! _index (JR.i32 (+ _index 1))) (jloop)))))
+            (JR.send (JR.get-field f_imageJList this) jm_setModel_1 _defaultListModel)
+            (JR.send this jm_updateOnPropertiesChange_0)))))
+    (define/public (jm_updateImage_0)
+    (let ([_bufferedImageArray JR.null][_tempBufferedImageArray JR.null][_indexedImageIcon JR.null][_bufferedImage JR.null][_index JR.null][_totalImages JR.null][_averageRatio JR.null][_averageRatioString JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this "updateImage" _e)))])
+            (set! _bufferedImageArray (JR.send (JR.send this jm_getImageProcessorInput_0) jm_getBufferedImageArray_0))
+            (set! _tempBufferedImageArray (JR.newArray JR.null (JR.length _bufferedImageArray)))
+            (begin
+                (set! _index 0)
+                (let/ec jbreak (let jloop () (when (< _index (JR.length _bufferedImageArray))
+                    (let/ec jcontinue
+                (set! _indexedImageIcon (JR.send (JR.send (JR.get-field f_imageJList this) jm_getModel_0) jm_getElementAt_1 _index))
+                (set! _bufferedImage (JR.send (ImageUtil.jm_getInstance_0) jm_createBufferedImage_4 (vector-ref _bufferedImageArray (JR.send _indexedImageIcon jm_getId_0)) (JR.send (JR.send (JR.get-field f_imageUnifierProperties this) jm_getImageUnifierCell_0) jm_getWidth_0) (JR.send (JR.send (JR.get-field f_imageUnifierProperties this) jm_getImageUnifierCell_0) jm_getHeight_0) #f))
+                (vector-set! _tempBufferedImageArray _index _bufferedImage))
+                    (set! _index (JR.i32 (+ _index 1))) (jloop)))))
+            (set! _totalImages (JR.i32 (* (JR.send (JR.get-field f_imageUnifierProperties this) jm_getRows_0) (JR.send (JR.get-field f_imageUnifierProperties this) jm_getColumns_0))))
+            (set! _averageRatio (JR.send (JR.get-field f_imagesRatioUtil this) jm_getAverage_2 _tempBufferedImageArray _totalImages))
+            (set! _averageRatioString (JR.str _averageRatio))
+            (when (> (string-length _averageRatioString) 4)
+                (begin
+                (set! _averageRatioString (JR.substring _averageRatioString 0 4))))
+            (JR.send (JR.get-field f_avgRatioJTextField this) jm_setText_1 _averageRatioString)
+            (JR.send (JR.get-field f_fudgeItJButton this) jm_setEnabled_1 #f)
+            (when (not (JR.send (JR.get-field f_imagesRatioUtil this) jm_isEqual_2 _tempBufferedImageArray _totalImages))
+                (begin
+                (when (JR.get-field f_isImageFillIn this)
+                    (begin
+                    (JR.send (JR.get-field f_fudgeItJButton this) jm_setEnabled_1 #t)))))
+            (JR.send this jm_updateImage_1 _tempBufferedImageArray)))))
+    (define/public (jm_updateImageWithFudgedImages_0)
+    (let ([_bufferedImageArray JR.null][_tempBufferedImageArray JR.null][_indexedImageIcon JR.null][_bufferedImage JR.null][_index JR.null][_totalImages JR.null][_averageRatio JR.null][_fudgedBufferedImageArray JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this "updateImageWithFudgedImages" _e)))])
+            (set! _bufferedImageArray (JR.send (JR.send this jm_getImageProcessorInput_0) jm_getBufferedImageArray_0))
+            (set! _tempBufferedImageArray (JR.newArray JR.null (JR.length _bufferedImageArray)))
+            (begin
+                (set! _index 0)
+                (let/ec jbreak (let jloop () (when (< _index (JR.length _bufferedImageArray))
+                    (let/ec jcontinue
+                (set! _indexedImageIcon (JR.send (JR.send (JR.get-field f_imageJList this) jm_getModel_0) jm_getElementAt_1 _index))
+                (set! _bufferedImage (JR.send (ImageUtil.jm_getInstance_0) jm_createBufferedImage_4 (vector-ref _bufferedImageArray (JR.send _indexedImageIcon jm_getId_0)) (JR.send (JR.send (JR.get-field f_imageUnifierProperties this) jm_getImageUnifierCell_0) jm_getWidth_0) (JR.send (JR.send (JR.get-field f_imageUnifierProperties this) jm_getImageUnifierCell_0) jm_getHeight_0) #f))
+                (vector-set! _tempBufferedImageArray _index _bufferedImage))
+                    (set! _index (JR.i32 (+ _index 1))) (jloop)))))
+            (set! _totalImages (JR.i32 (* (JR.send (JR.get-field f_imageUnifierProperties this) jm_getRows_0) (JR.send (JR.get-field f_imageUnifierProperties this) jm_getColumns_0))))
+            (set! _averageRatio (JR.send (JR.get-field f_imagesRatioUtil this) jm_getAverage_2 _tempBufferedImageArray _totalImages))
+            (set! _fudgedBufferedImageArray (JR.send (JR.get-field f_imagesRatioUtil this) jm_fudge_3 _tempBufferedImageArray _totalImages _averageRatio))
+            (JR.send this jm_updateImage_1 _fudgedBufferedImageArray)))))
+    (define/public (jm_updateImage_1 _tempBufferedImageArray)
+    (let ([_image JR.null][_label JR.null])
+      (let/ec jreturn
+        (JR.set-field! f_result this (JR.send (ImageUnifierUtil.jm_getInstance_0) jm_getImage_2 _tempBufferedImageArray (JR.get-field f_imageUnifierProperties this)))
+        (set! _image (ImageIcon.jnew_1 (JR.get-field f_result this)))
+        (set! _label (JLabel.jnew_1 _image))
+        (JR.send (JR.send (JR.get-field f_jScrollPane2 this) jm_getViewport_0) jm_add_1 _label)
+        (JR.send this jm_updateUI_0))))
+    (define/public (jm_updateOnPropertiesChange_0)
+    (let ([_imageUnifierCell JR.null][_cellRatio JR.null][_cellRatioString JR.null])
+      (let/ec jreturn
+        (when (and (and (and (> (JR.valueCall (JR.send (JR.get-field f_rowsJTextField this) jm_getText_0) 'jm_length_0) 0) (> (JR.valueCall (JR.send (JR.get-field f_columnsJTextField this) jm_getText_0) 'jm_length_0) 0)) (> (JR.valueCall (JR.send (JR.get-field f_cellWidthJTextField this) jm_getText_0) 'jm_length_0) 0)) (> (JR.valueCall (JR.send (JR.get-field f_cellHeightJTextField this) jm_getText_0) 'jm_length_0) 0))
+            (begin
+            (JR.set-field! f_imageUnifierProperties this (ImageUnifierProperties.jnew_0))
+            (JR.send (JR.get-field f_imageUnifierProperties this) jm_setRows_1 (JR.send (JR.get-field f_rowsJTextField this) jm_getText_0))
+            (JR.send (JR.get-field f_imageUnifierProperties this) jm_setColumns_1 (JR.send (JR.get-field f_columnsJTextField this) jm_getText_0))
+            (set! _imageUnifierCell (ImageUnifierCell.jnew_2 (JR.send (JR.get-field f_cellWidthJTextField this) jm_getText_0) (JR.send (JR.get-field f_cellHeightJTextField this) jm_getText_0)))
+            (JR.send (JR.get-field f_imageUnifierProperties this) jm_setImageUnifierCell_1 _imageUnifierCell)
+            (set! _cellRatio (JR.fdiv (JR.toDouble (JR.send _imageUnifierCell jm_getWidth_0)) (JR.send _imageUnifierCell jm_getHeight_0)))
+            (set! _cellRatioString (JR.str _cellRatio))
+            (when (> (string-length _cellRatioString) 4)
+                (begin
+                (set! _cellRatioString (JR.substring _cellRatioString 0 4))))
+            (JR.send (JR.get-field f_cellRatioJTextField this) jm_setText_1 _cellRatioString)
+            (JR.send this jm_updateImage_0))))))
+    (define/public (jm_initComponents_0)
+    (let ([_commonPhoneStrings JR.null][_jPanel1Layout JR.null][_layout JR.null])
+      (let/ec jreturn
+        (set! _commonPhoneStrings (CommonPhoneStrings.jm_getInstance_0))
+        (JR.set-field! f_jScrollPane1 this (JScrollPane.jnew_0))
+        (JR.set-field! f_imageJList this (JList.jnew_0))
+        (JR.set-field! f_jScrollPane2 this (JScrollPane.jnew_0))
+        (JR.set-field! f_jPanel1 this (JPanel.jnew_0))
+        (JR.set-field! f_jButton1 this (JButton.jnew_0))
+        (JR.set-field! f_upJButton this (JButton.jnew_0))
+        (JR.set-field! f_downJButton this (JButton.jnew_0))
+        (JR.set-field! f_fudgeItJButton this (JButton.jnew_0))
+        (JR.set-field! f_jLabel2 this (JLabel.jnew_0))
+        (JR.set-field! f_columnsJTextField this (JTextField.jnew_0))
+        (JR.set-field! f_jLabel1 this (JLabel.jnew_0))
+        (JR.set-field! f_rowsJTextField this (JTextField.jnew_0))
+        (JR.set-field! f_jLabel3 this (JLabel.jnew_0))
+        (JR.set-field! f_cellWidthJTextField this (JTextField.jnew_0))
+        (JR.set-field! f_jLabel4 this (JLabel.jnew_0))
+        (JR.set-field! f_cellHeightJTextField this (JTextField.jnew_0))
+        (JR.set-field! f_jLabel5 this (JLabel.jnew_0))
+        (JR.set-field! f_cellRatioJTextField this (JTextField.jnew_0))
+        (JR.set-field! f_jLabel6 this (JLabel.jnew_0))
+        (JR.set-field! f_avgRatioJTextField this (JTextField.jnew_0))
+        (JR.set-field! f_jButton2 this (JButton.jnew_0))
+        (JR.set-field! f_jButtonOrder this (JButton.jnew_0))
+        (JR.send this jm_setMinimumSize_1 (Dimension.jnew_2 500 375))
+        (JR.send this jm_setPreferredSize_1 (Dimension.jnew_2 0 0))
+        (JR.send (JR.get-field f_imageJList this) jm_setMinimumSize_1 (Dimension.jnew_2 50 0))
+        (JR.send (JR.get-field f_jScrollPane1 this) jm_setViewportView_1 (JR.get-field f_imageJList this))
+        (JR.send (JR.get-field f_jButton1 this) jm_setText_1 "Save")
+        (JR.send (JR.get-field f_jButton1 this) jm_addActionListener_1 (let* (
+      [janon_m1 (lambda (janonSelf _evt)
+    (let ()
+      (let/ec jreturn
+                (send this jm_jButton1ActionPerformed_1 _evt))))]
+      [janon (new (class ActionListener% (super-new)
+        (define/public (jm_actionPerformed_1 _evt) (janon_m1 this _evt))) [jclass "ActionListener"])])
+    janon))
+        (JR.send (JR.get-field f_upJButton this) jm_setText_1 "Up")
+        (JR.send (JR.get-field f_upJButton this) jm_addActionListener_1 (let* (
+      [janon_m1 (lambda (janonSelf _evt)
+    (let ()
+      (let/ec jreturn
+                (send this jm_upJButtonActionPerformed_1 _evt))))]
+      [janon (new (class ActionListener% (super-new)
+        (define/public (jm_actionPerformed_1 _evt) (janon_m1 this _evt))) [jclass "ActionListener"])])
+    janon))
+        (JR.send (JR.get-field f_downJButton this) jm_setText_1 "Down")
+        (JR.send (JR.get-field f_downJButton this) jm_addActionListener_1 (let* (
+      [janon_m1 (lambda (janonSelf _evt)
+    (let ()
+      (let/ec jreturn
+                (send this jm_downJButtonActionPerformed_1 _evt))))]
+      [janon (new (class ActionListener% (super-new)
+        (define/public (jm_actionPerformed_1 _evt) (janon_m1 this _evt))) [jclass "ActionListener"])])
+    janon))
+        (JR.send (JR.get-field f_fudgeItJButton this) jm_setText_1 "Fudge It!")
+        (JR.send (JR.get-field f_fudgeItJButton this) jm_addActionListener_1 (let* (
+      [janon_m1 (lambda (janonSelf _evt)
+    (let ()
+      (let/ec jreturn
+                (send this jm_fudgeItJButtonActionPerformed_1 _evt))))]
+      [janon (new (class ActionListener% (super-new)
+        (define/public (jm_actionPerformed_1 _evt) (janon_m1 this _evt))) [jclass "ActionListener"])])
+    janon))
+        (JR.send (JR.get-field f_jLabel2 this) jm_setText_1 "Columns:")
+        (JR.send (JR.get-field f_columnsJTextField this) jm_setText_1 (JR.get-field f_TWO _commonPhoneStrings))
+        (JR.send (JR.get-field f_columnsJTextField this) jm_addActionListener_1 (let* (
+      [janon_m1 (lambda (janonSelf _evt)
+    (let ()
+      (let/ec jreturn
+                (send this jm_columnsJTextFieldActionPerformed_1 _evt))))]
+      [janon (new (class ActionListener% (super-new)
+        (define/public (jm_actionPerformed_1 _evt) (janon_m1 this _evt))) [jclass "ActionListener"])])
+    janon))
+        (JR.send (JR.get-field f_columnsJTextField this) jm_addPropertyChangeListener_1 (let* (
+      [janon_m1 (lambda (janonSelf _evt)
+    (let ()
+      (let/ec jreturn
+                (send this jm_columnsJTextFieldPropertyChange_1 _evt))))]
+      [janon (new (class PropertyChangeListener% (super-new)
+        (define/public (jm_propertyChange_1 _evt) (janon_m1 this _evt))) [jclass "PropertyChangeListener"])])
+    janon))
+        (JR.send (JR.get-field f_columnsJTextField this) jm_addKeyListener_1 (let* (
+      [janon_m1 (lambda (janonSelf _evt)
+    (let ()
+      (let/ec jreturn
+                (send this jm_columnsJTextFieldKeyPressed_1 _evt))))]
+      [janon_m2 (lambda (janonSelf _evt)
+    (let ()
+      (let/ec jreturn
+                (send this jm_columnsJTextFieldKeyTyped_1 _evt))))]
+      [janon (new (class KeyAdapter% (super-new)
+        (define/public (jm_keyPressed_1 _evt) (janon_m1 this _evt))
+        (define/public (jm_keyTyped_1 _evt) (janon_m2 this _evt))) [jclass "KeyAdapter"])])
+    janon))
+        (JR.send (JR.get-field f_jLabel1 this) jm_setText_1 "Rows:")
+        (JR.send (JR.get-field f_rowsJTextField this) jm_setText_1 (JR.get-field f_TWO _commonPhoneStrings))
+        (JR.send (JR.get-field f_rowsJTextField this) jm_addActionListener_1 (let* (
+      [janon_m1 (lambda (janonSelf _evt)
+    (let ()
+      (let/ec jreturn
+                (send this jm_rowsJTextFieldActionPerformed_1 _evt))))]
+      [janon (new (class ActionListener% (super-new)
+        (define/public (jm_actionPerformed_1 _evt) (janon_m1 this _evt))) [jclass "ActionListener"])])
+    janon))
+        (JR.send (JR.get-field f_jLabel3 this) jm_setText_1 "Cell Width:")
+        (JR.send (JR.get-field f_cellWidthJTextField this) jm_setText_1 "200")
+        (JR.send (JR.get-field f_cellWidthJTextField this) jm_addActionListener_1 (let* (
+      [janon_m1 (lambda (janonSelf _evt)
+    (let ()
+      (let/ec jreturn
+                (send this jm_cellWidthJTextFieldActionPerformed_1 _evt))))]
+      [janon (new (class ActionListener% (super-new)
+        (define/public (jm_actionPerformed_1 _evt) (janon_m1 this _evt))) [jclass "ActionListener"])])
+    janon))
+        (JR.send (JR.get-field f_jLabel4 this) jm_setText_1 "Cell Height:")
+        (JR.send (JR.get-field f_cellHeightJTextField this) jm_setText_1 "150")
+        (JR.send (JR.get-field f_cellHeightJTextField this) jm_addActionListener_1 (let* (
+      [janon_m1 (lambda (janonSelf _evt)
+    (let ()
+      (let/ec jreturn
+                (send this jm_cellHeightJTextFieldActionPerformed_1 _evt))))]
+      [janon (new (class ActionListener% (super-new)
+        (define/public (jm_actionPerformed_1 _evt) (janon_m1 this _evt))) [jclass "ActionListener"])])
+    janon))
+        (JR.send (JR.get-field f_jLabel5 this) jm_setText_1 "Cell Ratio:")
+        (JR.send (JR.get-field f_cellRatioJTextField this) jm_setEditable_1 #f)
+        (JR.send (JR.get-field f_jLabel6 this) jm_setText_1 "Avg Image Ratio:")
+        (JR.send (JR.get-field f_avgRatioJTextField this) jm_setEditable_1 #f)
+        (JR.send (JR.get-field f_jButton2 this) jm_setText_1 (JR.get-field f_UPDATE (JR.get-field f_commonStrings this)))
+        (JR.send (JR.get-field f_jButton2 this) jm_addActionListener_1 (let* (
+      [janon_m1 (lambda (janonSelf _evt)
+    (let ()
+      (let/ec jreturn
+                (send this jm_jButton2ActionPerformed_1 _evt))))]
+      [janon (new (class ActionListener% (super-new)
+        (define/public (jm_actionPerformed_1 _evt) (janon_m1 this _evt))) [jclass "ActionListener"])])
+    janon))
+        (JR.send (JR.get-field f_jButtonOrder this) jm_setText_1 "Order")
+        (JR.send (JR.get-field f_jButtonOrder this) jm_addActionListener_1 (let* (
+      [janon_m1 (lambda (janonSelf _evt)
+    (let ()
+      (let/ec jreturn
+                (send this jm_jButtonOrderActionPerformed_1 _evt))))]
+      [janon (new (class ActionListener% (super-new)
+        (define/public (jm_actionPerformed_1 _evt) (janon_m1 this _evt))) [jclass "ActionListener"])])
+    janon))
+        (set! _jPanel1Layout (GroupLayout.jnew_1 (JR.get-field f_jPanel1 this)))
+        (JR.send (JR.get-field f_jPanel1 this) jm_setLayout_1 _jPanel1Layout)
+        (JR.send _jPanel1Layout jm_setHorizontalGroup_1 (JR.send (JR.send _jPanel1Layout jm_createParallelGroup_1 (JR.get-field f_LEADING (GroupLayout.jstatic_Alignment))) jm_addGroup_2 (JR.get-field f_TRAILING (GroupLayout.jstatic_Alignment)) (JR.send (JR.send (JR.send (JR.send _jPanel1Layout jm_createSequentialGroup_0) jm_addContainerGap_0) jm_addGroup_1 (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send _jPanel1Layout jm_createParallelGroup_1 (JR.get-field f_TRAILING (GroupLayout.jstatic_Alignment))) jm_addComponent_4 (JR.get-field f_jButton1 this) (GroupLayout.jstatic_DEFAULT_SIZE) 151 (Short.jstatic_MAX_VALUE)) jm_addGroup_1 (JR.send (JR.send (JR.send (JR.send _jPanel1Layout jm_createSequentialGroup_0) jm_addComponent_4 (JR.get-field f_upJButton this) (GroupLayout.jstatic_PREFERRED_SIZE) 71 (GroupLayout.jstatic_PREFERRED_SIZE)) jm_addPreferredGap_3 (JR.get-field f_RELATED (LayoutStyle.jstatic_ComponentPlacement)) 10 (Short.jstatic_MAX_VALUE)) jm_addComponent_4 (JR.get-field f_downJButton this) (GroupLayout.jstatic_PREFERRED_SIZE) 70 (GroupLayout.jstatic_PREFERRED_SIZE))) jm_addComponent_5 (JR.get-field f_fudgeItJButton this) (JR.get-field f_LEADING (GroupLayout.jstatic_Alignment)) (GroupLayout.jstatic_DEFAULT_SIZE) 151 (Short.jstatic_MAX_VALUE)) jm_addGroup_2 (JR.get-field f_LEADING (GroupLayout.jstatic_Alignment)) (JR.send (JR.send (JR.send _jPanel1Layout jm_createSequentialGroup_0) jm_addComponent_1 (JR.get-field f_jLabel3 this)) jm_addPreferredGap_3 (JR.get-field f_RELATED (LayoutStyle.jstatic_ComponentPlacement)) 99 (GroupLayout.jstatic_PREFERRED_SIZE))) jm_addGroup_2 (JR.get-field f_LEADING (GroupLayout.jstatic_Alignment)) (JR.send (JR.send (JR.send _jPanel1Layout jm_createSequentialGroup_0) jm_addComponent_1 (JR.get-field f_jLabel4 this)) jm_addPreferredGap_3 (JR.get-field f_RELATED (LayoutStyle.jstatic_ComponentPlacement)) 96 (GroupLayout.jstatic_PREFERRED_SIZE))) jm_addComponent_5 (JR.get-field f_avgRatioJTextField this) (JR.get-field f_LEADING (GroupLayout.jstatic_Alignment)) (GroupLayout.jstatic_DEFAULT_SIZE) 151 (Short.jstatic_MAX_VALUE)) jm_addComponent_5 (JR.get-field f_jLabel6 this) (JR.get-field f_LEADING (GroupLayout.jstatic_Alignment)) (GroupLayout.jstatic_DEFAULT_SIZE) 151 (Short.jstatic_MAX_VALUE)) jm_addComponent_5 (JR.get-field f_cellRatioJTextField this) (JR.get-field f_LEADING (GroupLayout.jstatic_Alignment)) (GroupLayout.jstatic_DEFAULT_SIZE) 151 (Short.jstatic_MAX_VALUE)) jm_addComponent_5 (JR.get-field f_jLabel5 this) (JR.get-field f_LEADING (GroupLayout.jstatic_Alignment)) (GroupLayout.jstatic_DEFAULT_SIZE) 151 (Short.jstatic_MAX_VALUE)) jm_addComponent_5 (JR.get-field f_cellHeightJTextField this) (JR.get-field f_LEADING (GroupLayout.jstatic_Alignment)) (GroupLayout.jstatic_DEFAULT_SIZE) 151 (Short.jstatic_MAX_VALUE)) jm_addComponent_5 (JR.get-field f_cellWidthJTextField this) (JR.get-field f_LEADING (GroupLayout.jstatic_Alignment)) (GroupLayout.jstatic_DEFAULT_SIZE) 151 (Short.jstatic_MAX_VALUE)) jm_addComponent_5 (JR.get-field f_jButton2 this) (JR.get-field f_LEADING (GroupLayout.jstatic_Alignment)) (GroupLayout.jstatic_DEFAULT_SIZE) 151 (Short.jstatic_MAX_VALUE)) jm_addGroup_2 (JR.get-field f_LEADING (GroupLayout.jstatic_Alignment)) (JR.send (JR.send (JR.send (JR.send _jPanel1Layout jm_createSequentialGroup_0) jm_addGroup_1 (JR.send (JR.send (JR.send _jPanel1Layout jm_createParallelGroup_1 (JR.get-field f_LEADING (GroupLayout.jstatic_Alignment))) jm_addComponent_1 (JR.get-field f_jLabel2 this)) jm_addComponent_1 (JR.get-field f_jLabel1 this))) jm_addPreferredGap_1 (JR.get-field f_RELATED (LayoutStyle.jstatic_ComponentPlacement))) jm_addGroup_1 (JR.send (JR.send (JR.send _jPanel1Layout jm_createParallelGroup_1 (JR.get-field f_LEADING (GroupLayout.jstatic_Alignment))) jm_addComponent_4 (JR.get-field f_rowsJTextField this) (GroupLayout.jstatic_DEFAULT_SIZE) 103 (Short.jstatic_MAX_VALUE)) jm_addGroup_1 (JR.send (JR.send (JR.send _jPanel1Layout jm_createSequentialGroup_0) jm_addComponent_4 (JR.get-field f_columnsJTextField this) (GroupLayout.jstatic_DEFAULT_SIZE) 102 (Short.jstatic_MAX_VALUE)) jm_addGap_3 1 1 1)))) jm_addComponent_4 (JR.get-field f_jButtonOrder this) (GroupLayout.jstatic_DEFAULT_SIZE) 151 (Short.jstatic_MAX_VALUE))) jm_addContainerGap_0)))
+        (JR.send _jPanel1Layout jm_setVerticalGroup_1 (JR.send (JR.send _jPanel1Layout jm_createParallelGroup_1 (JR.get-field f_LEADING (GroupLayout.jstatic_Alignment))) jm_addGroup_1 (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send _jPanel1Layout jm_createSequentialGroup_0) jm_addContainerGap_0) jm_addComponent_1 (JR.get-field f_jButton1 this)) jm_addPreferredGap_1 (JR.get-field f_RELATED (LayoutStyle.jstatic_ComponentPlacement))) jm_addGroup_1 (JR.send (JR.send (JR.send _jPanel1Layout jm_createParallelGroup_1 (JR.get-field f_BASELINE (GroupLayout.jstatic_Alignment))) jm_addComponent_1 (JR.get-field f_upJButton this)) jm_addComponent_1 (JR.get-field f_downJButton this))) jm_addPreferredGap_1 (JR.get-field f_RELATED (LayoutStyle.jstatic_ComponentPlacement))) jm_addComponent_1 (JR.get-field f_jButtonOrder this)) jm_addPreferredGap_1 (JR.get-field f_RELATED (LayoutStyle.jstatic_ComponentPlacement))) jm_addComponent_1 (JR.get-field f_fudgeItJButton this)) jm_addPreferredGap_1 (JR.get-field f_RELATED (LayoutStyle.jstatic_ComponentPlacement))) jm_addGroup_1 (JR.send (JR.send (JR.send _jPanel1Layout jm_createParallelGroup_1 (JR.get-field f_BASELINE (GroupLayout.jstatic_Alignment))) jm_addComponent_1 (JR.get-field f_jLabel2 this)) jm_addComponent_4 (JR.get-field f_columnsJTextField this) (GroupLayout.jstatic_PREFERRED_SIZE) (GroupLayout.jstatic_DEFAULT_SIZE) (GroupLayout.jstatic_PREFERRED_SIZE))) jm_addPreferredGap_1 (JR.get-field f_RELATED (LayoutStyle.jstatic_ComponentPlacement))) jm_addGroup_1 (JR.send (JR.send (JR.send _jPanel1Layout jm_createParallelGroup_1 (JR.get-field f_BASELINE (GroupLayout.jstatic_Alignment))) jm_addComponent_1 (JR.get-field f_jLabel1 this)) jm_addComponent_4 (JR.get-field f_rowsJTextField this) (GroupLayout.jstatic_PREFERRED_SIZE) (GroupLayout.jstatic_DEFAULT_SIZE) (GroupLayout.jstatic_PREFERRED_SIZE))) jm_addPreferredGap_1 (JR.get-field f_RELATED (LayoutStyle.jstatic_ComponentPlacement))) jm_addComponent_1 (JR.get-field f_jLabel3 this)) jm_addPreferredGap_1 (JR.get-field f_RELATED (LayoutStyle.jstatic_ComponentPlacement))) jm_addComponent_4 (JR.get-field f_cellWidthJTextField this) (GroupLayout.jstatic_PREFERRED_SIZE) (GroupLayout.jstatic_DEFAULT_SIZE) (GroupLayout.jstatic_PREFERRED_SIZE)) jm_addPreferredGap_1 (JR.get-field f_RELATED (LayoutStyle.jstatic_ComponentPlacement))) jm_addComponent_1 (JR.get-field f_jLabel4 this)) jm_addPreferredGap_1 (JR.get-field f_RELATED (LayoutStyle.jstatic_ComponentPlacement))) jm_addComponent_4 (JR.get-field f_cellHeightJTextField this) (GroupLayout.jstatic_PREFERRED_SIZE) (GroupLayout.jstatic_DEFAULT_SIZE) (GroupLayout.jstatic_PREFERRED_SIZE)) jm_addPreferredGap_1 (JR.get-field f_RELATED (LayoutStyle.jstatic_ComponentPlacement))) jm_addComponent_1 (JR.get-field f_jButton2 this)) jm_addPreferredGap_1 (JR.get-field f_RELATED (LayoutStyle.jstatic_ComponentPlacement))) jm_addComponent_1 (JR.get-field f_jLabel5 this)) jm_addPreferredGap_3 (JR.get-field f_RELATED (LayoutStyle.jstatic_ComponentPlacement)) (GroupLayout.jstatic_DEFAULT_SIZE) (Short.jstatic_MAX_VALUE)) jm_addComponent_4 (JR.get-field f_cellRatioJTextField this) (GroupLayout.jstatic_PREFERRED_SIZE) (GroupLayout.jstatic_DEFAULT_SIZE) (GroupLayout.jstatic_PREFERRED_SIZE)) jm_addGap_3 7 7 7) jm_addComponent_1 (JR.get-field f_jLabel6 this)) jm_addPreferredGap_1 (JR.get-field f_RELATED (LayoutStyle.jstatic_ComponentPlacement))) jm_addComponent_4 (JR.get-field f_avgRatioJTextField this) (GroupLayout.jstatic_PREFERRED_SIZE) (GroupLayout.jstatic_DEFAULT_SIZE) (GroupLayout.jstatic_PREFERRED_SIZE)) jm_addGap_3 66 66 66)))
+        (set! _layout (GroupLayout.jnew_1 this))
+        (JR.send this jm_setLayout_1 _layout)
+        (JR.send _layout jm_setHorizontalGroup_1 (JR.send (JR.send _layout jm_createParallelGroup_1 (JR.get-field f_LEADING (GroupLayout.jstatic_Alignment))) jm_addGroup_1 (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send _layout jm_createSequentialGroup_0) jm_addComponent_4 (JR.get-field f_jScrollPane1 this) (GroupLayout.jstatic_PREFERRED_SIZE) 84 (GroupLayout.jstatic_PREFERRED_SIZE)) jm_addPreferredGap_1 (JR.get-field f_RELATED (LayoutStyle.jstatic_ComponentPlacement))) jm_addComponent_4 (JR.get-field f_jPanel1 this) (GroupLayout.jstatic_PREFERRED_SIZE) (GroupLayout.jstatic_DEFAULT_SIZE) (GroupLayout.jstatic_PREFERRED_SIZE)) jm_addPreferredGap_1 (JR.get-field f_RELATED (LayoutStyle.jstatic_ComponentPlacement))) jm_addComponent_4 (JR.get-field f_jScrollPane2 this) (GroupLayout.jstatic_DEFAULT_SIZE) 527 (Short.jstatic_MAX_VALUE))))
+        (JR.send _layout jm_setVerticalGroup_1 (JR.send (JR.send _layout jm_createParallelGroup_1 (JR.get-field f_LEADING (GroupLayout.jstatic_Alignment))) jm_addGroup_2 (JR.get-field f_TRAILING (GroupLayout.jstatic_Alignment)) (JR.send (JR.send (JR.send _layout jm_createSequentialGroup_0) jm_addGroup_1 (JR.send (JR.send (JR.send (JR.send _layout jm_createParallelGroup_1 (JR.get-field f_TRAILING (GroupLayout.jstatic_Alignment))) jm_addComponent_5 (JR.get-field f_jPanel1 this) (JR.get-field f_LEADING (GroupLayout.jstatic_Alignment)) 0 445 (Short.jstatic_MAX_VALUE)) jm_addComponent_5 (JR.get-field f_jScrollPane2 this) (JR.get-field f_LEADING (GroupLayout.jstatic_Alignment)) (GroupLayout.jstatic_DEFAULT_SIZE) 445 (Short.jstatic_MAX_VALUE)) jm_addComponent_5 (JR.get-field f_jScrollPane1 this) (JR.get-field f_LEADING (GroupLayout.jstatic_Alignment)) (GroupLayout.jstatic_DEFAULT_SIZE) 445 (Short.jstatic_MAX_VALUE))) jm_addContainerGap_0))))))
+    (define/public (jm_jButton2ActionPerformed_1 _evt)
+    (let ()
+      (let/ec jreturn
+        (JR.send this jm_updateOnPropertiesChange_0))))
+    (define/public (jm_columnsJTextFieldKeyPressed_1 _evt)
+    (let ()
+      (let/ec jreturn (void))))
+    (define/public (jm_columnsJTextFieldKeyTyped_1 _evt)
+    (let ()
+      (let/ec jreturn (void))))
+    (define/public (jm_columnsJTextFieldPropertyChange_1 _evt)
+    (let ()
+      (let/ec jreturn (void))))
+    (define/public (jm_fudgeItJButtonActionPerformed_1 _evt)
+    (let ()
+      (let/ec jreturn
+        (JR.send this jm_updateImageWithFudgedImages_0))))
+    (define/public (jm_cellHeightJTextFieldActionPerformed_1 _evt)
+    (let ()
+      (let/ec jreturn
+        (JR.send this jm_updateOnPropertiesChange_0))))
+    (define/public (jm_cellWidthJTextFieldActionPerformed_1 _evt)
+    (let ()
+      (let/ec jreturn
+        (JR.send this jm_updateOnPropertiesChange_0))))
+    (define/public (jm_columnsJTextFieldActionPerformed_1 _evt)
+    (let ()
+      (let/ec jreturn
+        (JR.send this jm_updateOnPropertiesChange_0))))
+    (define/public (jm_rowsJTextFieldActionPerformed_1 _evt)
+    (let ()
+      (let/ec jreturn
+        (JR.send this jm_updateOnPropertiesChange_0))))
+    (define/public (jm_jButton1ActionPerformed_1 _evt)
+    (let ([_fileArray JR.null][_file JR.null][_filePath JR.null][_extensionIndex JR.null][_outputFile JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this "jButton1ActionPerformed" _e)))])
+            (set! _fileArray (JR.send (JR.get-field f_imageProcessorInput this) jm_getFiles_0))
+            (set! _file (vector-ref _fileArray 0))
+            (set! _filePath (JR.send _file jm_getAbsolutePath_0))
+            (set! _extensionIndex (JR.indexOf _filePath (JR.get-field f_PNG_EXTENSION (JR.get-field f_imageStrings this))))
+            (set! _filePath (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (StringMaker.jnew_0) jm_append_1 (JR.substring _filePath 0 _extensionIndex)) jm_append_1 (JR.get-field f_UNDERSCORE (CommonSeps.jm_getInstance_0))) jm_appendint_1 (JR.send (JR.get-field f_imageUnifierProperties this) jm_getColumns_0)) jm_append_1 "_By_") jm_appendint_1 (JR.send (JR.get-field f_imageUnifierProperties this) jm_getRows_0)) jm_append_1 "_Unified") jm_append_1 (JR.get-field f_PNG_EXTENSION (JR.get-field f_imageStrings this))) jm_toString_0))
+            (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat "New File Path: " _filePath) this (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
+            (set! _outputFile (File.jnew_1 _filePath))
+            (JR.send (ImagePersistanceUtil.jm_getInstance_0) jm_saveWithBatik_2 (FileWrapperUtil.jm_wrapFile_1 _outputFile) (JR.get-field f_result this))))))
+    (define/public (jm_downJButtonActionPerformed_1 _evt)
+    (let ([_index JR.null][_defaultListModel JR.null][_indexedImageIcon JR.null])
+      (let/ec jreturn
+        (set! _index (JR.send (JR.get-field f_imageJList this) jm_getSelectedIndex_0))
+        (set! _defaultListModel (JR.send (JR.get-field f_imageJList this) jm_getModel_0))
+        (when (and (>= _index 0) (< (JR.i32 (+ _index 1)) (JR.send _defaultListModel jm_size_0)))
+            (begin
+            (set! _indexedImageIcon (JR.send _defaultListModel jm_remove_1 _index))
+            (JR.send _defaultListModel jm_insertElementAt_2 _indexedImageIcon (JR.i32 (+ _index 1)))
+            (JR.send (JR.get-field f_imageJList this) jm_setSelectedIndex_1 (JR.i32 (+ _index 1)))
+            (JR.send this jm_updateImage_0))))))
+    (define/public (jm_upJButtonActionPerformed_1 _evt)
+    (let ([_index JR.null][_defaultListModel JR.null][_indexedImageIcon JR.null])
+      (let/ec jreturn
+        (set! _index (JR.send (JR.get-field f_imageJList this) jm_getSelectedIndex_0))
+        (when (> _index 0)
+            (begin
+            (set! _defaultListModel (JR.send (JR.get-field f_imageJList this) jm_getModel_0))
+            (set! _indexedImageIcon (JR.send _defaultListModel jm_remove_1 _index))
+            (JR.send _defaultListModel jm_insertElementAt_2 _indexedImageIcon (JR.i32 (- _index 1)))
+            (JR.send (JR.get-field f_imageJList this) jm_setSelectedIndex_1 (JR.i32 (- _index 1)))
+            (JR.send this jm_updateImage_0))))))
+    (define/public (jm_jButtonOrderActionPerformed_1 _evt)
+    (let ([_defaultListModel JR.null][_size JR.null][_last JR.null][_indexedImageIcon JR.null][_index JR.null])
+      (let/ec jreturn
+        (set! _defaultListModel (JR.send (JR.get-field f_imageJList this) jm_getModel_0))
+        (set! _size (JR.send _defaultListModel jm_size_0))
+        (set! _last (JR.i32 (- _size 1)))
+        (begin
+            (set! _index _last)
+            (let/ec jbreak (let jloop () (when (>= _index 0)
+                (let/ec jcontinue
+            (set! _indexedImageIcon (JR.send _defaultListModel jm_remove_1 _last))
+            (JR.send _defaultListModel jm_insertElementAt_2 _indexedImageIcon (JR.i32 (- _last _index))))
+                (set! _index (JR.i32 (- _index 1))) (jloop)))))
+        (when (> _size 0)
+            (begin
+            (JR.send (JR.get-field f_imageJList this) jm_setSelectedIndex_1 0)
+            (JR.send this jm_updateImage_0))))))
+    (define/public (jm_getImageProcessorInput_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_imageProcessorInput this)))))
+    (define/public (jm_setImageProcessorInput_1 _imageProcessorInput)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_imageProcessorInput this _imageProcessorInput)
+        (JR.send this jm_init_0))))))
+(define (ImageUnifierJPanel.jclassValue) ImageUnifierJPanel%)
+(JR.registerType "ImageUnifierJPanel" ImageUnifierJPanel%)
+
+(define (ImageUnifierJPanel.jinit_1 this _imageProcessorInput)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    (set-field! f_imageStrings this (ImageStrings.jm_getInstance_0))
+    (set-field! f_imagesRatioUtil this (ImagesRatioUtil.jm_getInstance_0))
+    
+    
+    
+    
+    (set-field! f_isImageFillIn this #t)
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    (let ()
+      (let/ec jreturn
+        (JR.send this jm_initComponents_0)
+        (JR.send this jm_setImageProcessorInput_1 _imageProcessorInput))))
+(define (ImageUnifierJPanel.jnew_1 _imageProcessorInput)
+  (define this (new ImageUnifierJPanel% [jclass "ImageUnifierJPanel"]))
+  (ImageUnifierJPanel.jinit_1 this _imageProcessorInput)
+  this)
 
--- local BufferedImage = require("java.awt.image.BufferedImage")
--- local File = require("java.io.File")
--- local swing = require("javax.swing")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local FileWrapperUtil = require("org.allbinary.logic.io.file.FileWrapperUtil")
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local StringUtil = require("org.allbinary.logic.string.StringUtil")
-local ImagePersistanceUtil = require("org.allbinary.media.image.ImagePersistanceUtil")
-local ImageProcessorInput = require("org.allbinary.media.image.ImageProcessorInput")
-local ImageProcessorInputCompositeInterface = require("org.allbinary.media.image.ImageProcessorInputCompositeInterface")
-local ImageStrings = require("org.allbinary.media.image.ImageStrings")
-local ImageUnifierCell = require("org.allbinary.media.image.ImageUnifierCell")
-local ImageUnifierProperties = require("org.allbinary.media.image.ImageUnifierProperties")
-local ImageUnifierUtil = require("org.allbinary.media.image.ImageUnifierUtil")
-local ImageUtil = require("org.allbinary.media.image.ImageUtil")
-local ImagesRatioUtil = require("org.allbinary.media.image.ImagesRatioUtil")
-local CommonPhoneStrings = require("org.allbinary.string.CommonPhoneStrings")
-local CommonSeps = require("org.allbinary.string.CommonSeps")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
-local JPanel = require("org.allbinary.image.gui.JPanel")
 
-local function java_new_array(default, size, ...)
-    local array = {n = size}
-    for index = 1, size do
-        if select("#", ...) > 0 then array[index] = java_new_array(default, ...) else array[index] = default end
-    end
-    return array
-end
-
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
-
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local ImageUnifierJPanel = {}
-ImageUnifierJPanel.__index = ImageUnifierJPanel
-ImageUnifierJPanel.className = "ImageUnifierJPanel"
-setmetatable(ImageUnifierJPanel, {__index = JPanel})
-
-function ImageUnifierJPanel:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.commonStrings = CommonStrings.getInstance()
-    self.imageStrings = ImageStrings.getInstance()
-    self.imagesRatioUtil = ImagesRatioUtil.getInstance()
-    self.imageProcessorInput = nil
-    self.icon = nil
-    self.imageUnifierProperties = nil
-    self.result = nil
-    self.isImageFillIn = true
-    self.avgRatioJTextField = nil
-    self.cellHeightJTextField = nil
-    self.cellRatioJTextField = nil
-    self.cellWidthJTextField = nil
-    self.columnsJTextField = nil
-    self.downJButton = nil
-    self.fudgeItJButton = nil
-    self.imageJList = nil
-    self.jButton1 = nil
-    self.jButton2 = nil
-    self.jButtonOrder = nil
-    self.jLabel1 = nil
-    self.jLabel2 = nil
-    self.jLabel3 = nil
-    self.jLabel4 = nil
-    self.jLabel5 = nil
-    self.jLabel6 = nil
-    self.jPanel1 = nil
-    self.jScrollPane1 = nil
-    self.jScrollPane2 = nil
-    self.rowsJTextField = nil
-    self.upJButton = nil
-end
-
-
-function ImageUnifierJPanel.new(imageProcessorInput)
-    local self = setmetatable(JPanel.new(), ImageUnifierJPanel)
-    self:_init_fields()
-        self:initComponents()
-        self:setImageProcessorInput(imageProcessorInput)
-    return self
-end
-
-
-function ImageUnifierJPanel:init()
-        local try_ok, try_error = pcall(function()
-            local imageProcessorInput = self:getImageProcessorInput()
-            local bufferedImageArray = imageProcessorInput:getBufferedImageArray()
-            self.icon = java_new_array(nil, (bufferedImageArray.n or #bufferedImageArray))
-            local defaultListModel = DefaultListModel.new()
-            for index = 0, (bufferedImageArray.n or #bufferedImageArray) - 1 do
-                local width = bufferedImageArray[index + 1]:getWidth()
-                local height = bufferedImageArray[index + 1]:getHeight()
-                local newWidth = 52
-                local oldRatio = width / height
-                local newHeight = java_int(((newWidth + 0.0) / oldRatio))
-                local iconBufferedImage = ImageUtil.getInstance():createBufferedImage(bufferedImageArray[index + 1], newWidth, newHeight, true)
-                self.icon[index + 1] = ImageIconUnique.new(iconBufferedImage, index)
-                defaultListModel:addElement(self.icon[index + 1])
-            end
-            self.imageJList:setModel(defaultListModel)
-            self:updateOnPropertiesChange()
-        end)
-        if not try_ok then
-            local e = try_error
-            self.logUtil:put(self.commonStrings.EXCEPTION, self, self.commonStrings.INIT, e)
-        end
-end
-
-
-function ImageUnifierJPanel:updateImage()
-        local try_ok, try_error = pcall(function()
-            local bufferedImageArray = self:getImageProcessorInput():getBufferedImageArray()
-            local tempBufferedImageArray = java_new_array(nil, (bufferedImageArray.n or #bufferedImageArray))
-            for index = 0, (bufferedImageArray.n or #bufferedImageArray) - 1 do
-                local indexedImageIcon = self.imageJList:getModel():getElementAt(index)
-                local bufferedImage = ImageUtil.getInstance():createBufferedImage(bufferedImageArray[indexedImageIcon:getId() + 1], self.imageUnifierProperties:getImageUnifierCell():getWidth(), self.imageUnifierProperties:getImageUnifierCell():getHeight(), false)
-                tempBufferedImageArray[index + 1] = bufferedImage
-            end
-            local totalImages = self.imageUnifierProperties:getRows() * self.imageUnifierProperties:getColumns()
-            local averageRatio = self.imagesRatioUtil:getAverage(tempBufferedImageArray, totalImages)
-            local averageRatioString = tostring(averageRatio)
-            if #averageRatioString > 4 then
-                averageRatioString = string.sub(averageRatioString, (0) + 1, 4)
-            end
-            self.avgRatioJTextField:setText(averageRatioString)
-            self.fudgeItJButton:setEnabled(false)
-            if not self.imagesRatioUtil:isEqual(tempBufferedImageArray, totalImages) then
-                if self.isImageFillIn then
-                    self.fudgeItJButton:setEnabled(true)
-                end
-            end
-            self:updateImage(tempBufferedImageArray)
-        end)
-        if not try_ok then
-            local e = try_error
-            self.logUtil:put(self.commonStrings.EXCEPTION, self, "updateImage", e)
-        end
-end
-
-
-function ImageUnifierJPanel:updateImageWithFudgedImages()
-        local try_ok, try_error = pcall(function()
-            local bufferedImageArray = self:getImageProcessorInput():getBufferedImageArray()
-            local tempBufferedImageArray = java_new_array(nil, (bufferedImageArray.n or #bufferedImageArray))
-            for index = 0, (bufferedImageArray.n or #bufferedImageArray) - 1 do
-                local indexedImageIcon = self.imageJList:getModel():getElementAt(index)
-                local bufferedImage = ImageUtil.getInstance():createBufferedImage(bufferedImageArray[indexedImageIcon:getId() + 1], self.imageUnifierProperties:getImageUnifierCell():getWidth(), self.imageUnifierProperties:getImageUnifierCell():getHeight(), false)
-                tempBufferedImageArray[index + 1] = bufferedImage
-            end
-            local totalImages = self.imageUnifierProperties:getRows() * self.imageUnifierProperties:getColumns()
-            local averageRatio = self.imagesRatioUtil:getAverage(tempBufferedImageArray, totalImages)
-            local fudgedBufferedImageArray = self.imagesRatioUtil:fudge(tempBufferedImageArray, totalImages, averageRatio)
-            self:updateImage(fudgedBufferedImageArray)
-        end)
-        if not try_ok then
-            local e = try_error
-            self.logUtil:put(self.commonStrings.EXCEPTION, self, "updateImageWithFudgedImages", e)
-        end
-end
-
-
--- Java overloaded method: Lua keeps the last definition
-function ImageUnifierJPanel:updateImage(tempBufferedImageArray)
-        self.result = ImageUnifierUtil.getInstance():getImage(tempBufferedImageArray, self.imageUnifierProperties)
-        local image = ImageIcon.new(self.result)
-        local label = JLabel.new(image)
-        self.jScrollPane2:getViewport():add(label)
-        self:updateUI()
-end
-
-
-function ImageUnifierJPanel:updateOnPropertiesChange()
-        if self.rowsJTextField:getText():length() > 0 and self.columnsJTextField:getText():length() > 0 and self.cellWidthJTextField:getText():length() > 0 and self.cellHeightJTextField:getText():length() > 0 then
-            self.imageUnifierProperties = ImageUnifierProperties.new()
-            self.imageUnifierProperties:setRows(self.rowsJTextField:getText())
-            self.imageUnifierProperties:setColumns(self.columnsJTextField:getText())
-            local imageUnifierCell = ImageUnifierCell.new(self.cellWidthJTextField:getText(), self.cellHeightJTextField:getText())
-            self.imageUnifierProperties:setImageUnifierCell(imageUnifierCell)
-            local cellRatio = ((imageUnifierCell:getWidth() + 0.0) / imageUnifierCell:getHeight())
-            local cellRatioString = tostring(cellRatio)
-            if #cellRatioString > 4 then
-                cellRatioString = string.sub(cellRatioString, (0) + 1, 4)
-            end
-            self.cellRatioJTextField:setText(cellRatioString)
-            self:updateImage()
-        end
-end
-
-
-function ImageUnifierJPanel:initComponents()
-        local commonPhoneStrings = CommonPhoneStrings.getInstance()
-        self.jScrollPane1 = JScrollPane.new()
-        self.imageJList = JList.new()
-        self.jScrollPane2 = JScrollPane.new()
-        self.jPanel1 = JPanel.new()
-        self.jButton1 = JButton.new()
-        self.upJButton = JButton.new()
-        self.downJButton = JButton.new()
-        self.fudgeItJButton = JButton.new()
-        self.jLabel2 = JLabel.new()
-        self.columnsJTextField = JTextField.new()
-        self.jLabel1 = JLabel.new()
-        self.rowsJTextField = JTextField.new()
-        self.jLabel3 = JLabel.new()
-        self.cellWidthJTextField = JTextField.new()
-        self.jLabel4 = JLabel.new()
-        self.cellHeightJTextField = JTextField.new()
-        self.jLabel5 = JLabel.new()
-        self.cellRatioJTextField = JTextField.new()
-        self.jLabel6 = JLabel.new()
-        self.avgRatioJTextField = JTextField.new()
-        self.jButton2 = JButton.new()
-        self.jButtonOrder = JButton.new()
-        self:setMinimumSize(Dimension.new(500, 375))
-        self:setPreferredSize(Dimension.new(0, 0))
-        self.imageJList:setMinimumSize(Dimension.new(50, 0))
-        self.jScrollPane1:setViewportView(self.imageJList)
-        self.jButton1:setText("Save")
-        self.jButton1:addActionListener((function()
-            local o = ActionListener.new and ActionListener.new() or setmetatable({}, {__index = ActionListener})
-            
-
-            function o:actionPerformed(evt)
-                self:jButton1ActionPerformed(evt)
-            end
-            return o
-        end)())
-        self.upJButton:setText("Up")
-        self.upJButton:addActionListener((function()
-            local o = ActionListener.new and ActionListener.new() or setmetatable({}, {__index = ActionListener})
-            
-
-            function o:actionPerformed(evt)
-                self:upJButtonActionPerformed(evt)
-            end
-            return o
-        end)())
-        self.downJButton:setText("Down")
-        self.downJButton:addActionListener((function()
-            local o = ActionListener.new and ActionListener.new() or setmetatable({}, {__index = ActionListener})
-            
-
-            function o:actionPerformed(evt)
-                self:downJButtonActionPerformed(evt)
-            end
-            return o
-        end)())
-        self.fudgeItJButton:setText("Fudge It!")
-        self.fudgeItJButton:addActionListener((function()
-            local o = ActionListener.new and ActionListener.new() or setmetatable({}, {__index = ActionListener})
-            
-
-            function o:actionPerformed(evt)
-                self:fudgeItJButtonActionPerformed(evt)
-            end
-            return o
-        end)())
-        self.jLabel2:setText("Columns:")
-        self.columnsJTextField:setText(commonPhoneStrings.TWO)
-        self.columnsJTextField:addActionListener((function()
-            local o = ActionListener.new and ActionListener.new() or setmetatable({}, {__index = ActionListener})
-            
-
-            function o:actionPerformed(evt)
-                self:columnsJTextFieldActionPerformed(evt)
-            end
-            return o
-        end)())
-        self.columnsJTextField:addPropertyChangeListener((function()
-            local o = PropertyChangeListener.new and PropertyChangeListener.new() or setmetatable({}, {__index = PropertyChangeListener})
-            
-
-            function o:propertyChange(evt)
-                self:columnsJTextFieldPropertyChange(evt)
-            end
-            return o
-        end)())
-        self.columnsJTextField:addKeyListener((function()
-            local o = KeyAdapter.new and KeyAdapter.new() or setmetatable({}, {__index = KeyAdapter})
-            
-
-            function o:keyPressed(evt)
-                self:columnsJTextFieldKeyPressed(evt)
-            end
-            
-
-            function o:keyTyped(evt)
-                self:columnsJTextFieldKeyTyped(evt)
-            end
-            return o
-        end)())
-        self.jLabel1:setText("Rows:")
-        self.rowsJTextField:setText(commonPhoneStrings.TWO)
-        self.rowsJTextField:addActionListener((function()
-            local o = ActionListener.new and ActionListener.new() or setmetatable({}, {__index = ActionListener})
-            
-
-            function o:actionPerformed(evt)
-                self:rowsJTextFieldActionPerformed(evt)
-            end
-            return o
-        end)())
-        self.jLabel3:setText("Cell Width:")
-        self.cellWidthJTextField:setText("200")
-        self.cellWidthJTextField:addActionListener((function()
-            local o = ActionListener.new and ActionListener.new() or setmetatable({}, {__index = ActionListener})
-            
-
-            function o:actionPerformed(evt)
-                self:cellWidthJTextFieldActionPerformed(evt)
-            end
-            return o
-        end)())
-        self.jLabel4:setText("Cell Height:")
-        self.cellHeightJTextField:setText("150")
-        self.cellHeightJTextField:addActionListener((function()
-            local o = ActionListener.new and ActionListener.new() or setmetatable({}, {__index = ActionListener})
-            
-
-            function o:actionPerformed(evt)
-                self:cellHeightJTextFieldActionPerformed(evt)
-            end
-            return o
-        end)())
-        self.jLabel5:setText("Cell Ratio:")
-        self.cellRatioJTextField:setEditable(false)
-        self.jLabel6:setText("Avg Image Ratio:")
-        self.avgRatioJTextField:setEditable(false)
-        self.jButton2:setText(self.commonStrings.UPDATE)
-        self.jButton2:addActionListener((function()
-            local o = ActionListener.new and ActionListener.new() or setmetatable({}, {__index = ActionListener})
-            
-
-            function o:actionPerformed(evt)
-                self:jButton2ActionPerformed(evt)
-            end
-            return o
-        end)())
-        self.jButtonOrder:setText("Order")
-        self.jButtonOrder:addActionListener((function()
-            local o = ActionListener.new and ActionListener.new() or setmetatable({}, {__index = ActionListener})
-            
-
-            function o:actionPerformed(evt)
-                self:jButtonOrderActionPerformed(evt)
-            end
-            return o
-        end)())
-        local jPanel1Layout = GroupLayout.new(self.jPanel1)
-        self.jPanel1:setLayout(jPanel1Layout)
-        jPanel1Layout:setHorizontalGroup(jPanel1Layout:createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING):addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout:createSequentialGroup():addContainerGap():addGroup(jPanel1Layout:createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING):addComponent(self.jButton1, javax.swing.GroupLayout.DEFAULT_SIZE, 151, Short.MAX_VALUE):addGroup(jPanel1Layout:createSequentialGroup():addComponent(self.upJButton, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE):addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 10, Short.MAX_VALUE):addComponent(self.downJButton, javax.swing.GroupLayout.PREFERRED_SIZE, 70, javax.swing.GroupLayout.PREFERRED_SIZE)):addComponent(self.fudgeItJButton, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 151, Short.MAX_VALUE):addGroup(javax.swing.GroupLayout.Alignment.LEADING, jPanel1Layout:createSequentialGroup():addComponent(self.jLabel3):addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 99, javax.swing.GroupLayout.PREFERRED_SIZE)):addGroup(javax.swing.GroupLayout.Alignment.LEADING, jPanel1Layout:createSequentialGroup():addComponent(self.jLabel4):addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 96, javax.swing.GroupLayout.PREFERRED_SIZE)):addComponent(self.avgRatioJTextField, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 151, Short.MAX_VALUE):addComponent(self.jLabel6, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 151, Short.MAX_VALUE):addComponent(self.cellRatioJTextField, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 151, Short.MAX_VALUE):addComponent(self.jLabel5, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 151, Short.MAX_VALUE):addComponent(self.cellHeightJTextField, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 151, Short.MAX_VALUE):addComponent(self.cellWidthJTextField, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 151, Short.MAX_VALUE):addComponent(self.jButton2, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 151, Short.MAX_VALUE):addGroup(javax.swing.GroupLayout.Alignment.LEADING, jPanel1Layout:createSequentialGroup():addGroup(jPanel1Layout:createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING):addComponent(self.jLabel2):addComponent(self.jLabel1)):addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED):addGroup(jPanel1Layout:createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING):addComponent(self.rowsJTextField, javax.swing.GroupLayout.DEFAULT_SIZE, 103, Short.MAX_VALUE):addGroup(jPanel1Layout:createSequentialGroup():addComponent(self.columnsJTextField, javax.swing.GroupLayout.DEFAULT_SIZE, 102, Short.MAX_VALUE):addGap(1, 1, 1)))):addComponent(self.jButtonOrder, javax.swing.GroupLayout.DEFAULT_SIZE, 151, Short.MAX_VALUE)):addContainerGap()))
-        jPanel1Layout:setVerticalGroup(jPanel1Layout:createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING):addGroup(jPanel1Layout:createSequentialGroup():addContainerGap():addComponent(self.jButton1):addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED):addGroup(jPanel1Layout:createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE):addComponent(self.upJButton):addComponent(self.downJButton)):addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED):addComponent(self.jButtonOrder):addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED):addComponent(self.fudgeItJButton):addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED):addGroup(jPanel1Layout:createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE):addComponent(self.jLabel2):addComponent(self.columnsJTextField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)):addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED):addGroup(jPanel1Layout:createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE):addComponent(self.jLabel1):addComponent(self.rowsJTextField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)):addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED):addComponent(self.jLabel3):addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED):addComponent(self.cellWidthJTextField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE):addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED):addComponent(self.jLabel4):addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED):addComponent(self.cellHeightJTextField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE):addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED):addComponent(self.jButton2):addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED):addComponent(self.jLabel5):addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE):addComponent(self.cellRatioJTextField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE):addGap(7, 7, 7):addComponent(self.jLabel6):addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED):addComponent(self.avgRatioJTextField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE):addGap(66, 66, 66)))
-        local layout = GroupLayout.new(self)
-        self:setLayout(layout)
-        layout:setHorizontalGroup(layout:createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING):addGroup(layout:createSequentialGroup():addComponent(self.jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 84, javax.swing.GroupLayout.PREFERRED_SIZE):addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED):addComponent(self.jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE):addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED):addComponent(self.jScrollPane2, javax.swing.GroupLayout.DEFAULT_SIZE, 527, Short.MAX_VALUE)))
-        layout:setVerticalGroup(layout:createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING):addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout:createSequentialGroup():addGroup(layout:createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING):addComponent(self.jPanel1, javax.swing.GroupLayout.Alignment.LEADING, 0, 445, Short.MAX_VALUE):addComponent(self.jScrollPane2, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 445, Short.MAX_VALUE):addComponent(self.jScrollPane1, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 445, Short.MAX_VALUE)):addContainerGap()))
-end
-
-
-function ImageUnifierJPanel:jButton2ActionPerformed(evt)
-        self:updateOnPropertiesChange()
-end
-
-
-function ImageUnifierJPanel:columnsJTextFieldKeyPressed(evt)
-end
-
-
-function ImageUnifierJPanel:columnsJTextFieldKeyTyped(evt)
-end
-
-
-function ImageUnifierJPanel:columnsJTextFieldPropertyChange(evt)
-end
-
-
-function ImageUnifierJPanel:fudgeItJButtonActionPerformed(evt)
-        self:updateImageWithFudgedImages()
-end
-
-
-function ImageUnifierJPanel:cellHeightJTextFieldActionPerformed(evt)
-        self:updateOnPropertiesChange()
-end
-
-
-function ImageUnifierJPanel:cellWidthJTextFieldActionPerformed(evt)
-        self:updateOnPropertiesChange()
-end
-
-
-function ImageUnifierJPanel:columnsJTextFieldActionPerformed(evt)
-        self:updateOnPropertiesChange()
-end
-
-
-function ImageUnifierJPanel:rowsJTextFieldActionPerformed(evt)
-        self:updateOnPropertiesChange()
-end
-
-
-function ImageUnifierJPanel:jButton1ActionPerformed(evt)
-        local try_ok, try_error = pcall(function()
-            local fileArray = self.imageProcessorInput:getFiles()
-            local file = fileArray[1]
-            local filePath = file:getAbsolutePath()
-            local extensionIndex = ((string.find(filePath, self.imageStrings.PNG_EXTENSION, 1, true) or 0) - 1)
-            filePath = tostring(StringMaker.new():append(string.sub(filePath, (0) + 1, extensionIndex)):append(CommonSeps.getInstance().UNDERSCORE):appendint(java_int(self.imageUnifierProperties:getColumns())):append("_By_"):appendint(java_int(self.imageUnifierProperties:getRows())):append("_Unified"):append(self.imageStrings.PNG_EXTENSION))
-            self.logUtil:putF("New File Path: " .. filePath, self, StringUtil.getInstance().EMPTY_STRING)
-            local outputFile = File.new(filePath)
-            ImagePersistanceUtil.getInstance():saveWithBatik(FileWrapperUtil.wrapFile(outputFile), self.result)
-        end)
-        if not try_ok then
-            local e = try_error
-            self.logUtil:put(self.commonStrings.EXCEPTION, self, "jButton1ActionPerformed", e)
-        end
-end
-
-
-function ImageUnifierJPanel:downJButtonActionPerformed(evt)
-        local index = self.imageJList:getSelectedIndex()
-        local defaultListModel = self.imageJList:getModel()
-        if index >= 0 and index + 1 < defaultListModel:size() then
-            local indexedImageIcon = defaultListModel:remove(index)
-            defaultListModel:insertElementAt(indexedImageIcon, index + 1)
-            self.imageJList:setSelectedIndex(index + 1)
-            self:updateImage()
-        end
-end
-
-
-function ImageUnifierJPanel:upJButtonActionPerformed(evt)
-        local index = self.imageJList:getSelectedIndex()
-        if index > 0 then
-            local defaultListModel = self.imageJList:getModel()
-            local indexedImageIcon = defaultListModel:remove(index)
-            defaultListModel:insertElementAt(indexedImageIcon, index - 1)
-            self.imageJList:setSelectedIndex(index - 1)
-            self:updateImage()
-        end
-end
-
-
-function ImageUnifierJPanel:jButtonOrderActionPerformed(evt)
-        local defaultListModel = self.imageJList:getModel()
-        local size = defaultListModel:size()
-        local last = size - 1
-        for index = last, 0, -1 do
-            local indexedImageIcon = defaultListModel:remove(last)
-            defaultListModel:insertElementAt(indexedImageIcon, last - index)
-        end
-        if size > 0 then
-            self.imageJList:setSelectedIndex(0)
-            self:updateImage()
-        end
-end
-
-
-function ImageUnifierJPanel:getImageProcessorInput()
-        return self.imageProcessorInput
-end
-
-
-function ImageUnifierJPanel:setImageProcessorInput(imageProcessorInput)
-        self.imageProcessorInput = imageProcessorInput
-        self:init()
-end
-
-return ImageUnifierJPanel
 

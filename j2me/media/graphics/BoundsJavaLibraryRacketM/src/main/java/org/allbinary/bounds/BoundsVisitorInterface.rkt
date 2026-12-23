@@ -21,6 +21,7 @@
 (define BoundsVisitorInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.bounds.BoundsVisitorInterface")
     (define/public (jm_getX_0)
       (raise (JR.newException "AbstractMethodError" "getX")))
     (define/public (jm_getY_0)
@@ -34,6 +35,7 @@
     (define/public (jm_minY_0)
       (raise (JR.newException "AbstractMethodError" "minY")))))
 (define (BoundsVisitorInterface.jclassValue) BoundsVisitorInterface%)
+(JR.registerType "BoundsVisitorInterface" BoundsVisitorInterface%)
 
 (define (BoundsVisitorInterface.jinit_0 this)
   (void))

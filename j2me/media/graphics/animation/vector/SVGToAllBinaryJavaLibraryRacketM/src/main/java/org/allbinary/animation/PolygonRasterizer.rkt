@@ -11,6 +11,7 @@
 (define PolygonRasterizer%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.animation.PolygonRasterizer")
     (define/public (jm_getPixelBuffer_6 _svgPath _pathX _pathY _pixelBuffer _width _height)
     (let ([_pointCount JR.null][_i JR.null])
       (let/ec jreturn
@@ -19,9 +20,9 @@
             (set! _i 0)
             (let/ec jbreak (let jloop () (when (< _i (JR.length _pixelBuffer))
                 (let/ec jcontinue
-            (vector-set! _pixelBuffer _i #xFFFFFFFF))
+            (vector-set! _pixelBuffer _i (JR.i32 #xFFFFFFFF)))
                 (set! _i (JR.i32 (+ _i 1))) (jloop)))))
-        (send (PolygonRasterizer.jm_getInstance_0) jm_fillPolygon_7 _pathX _pathY _pointCount _pixelBuffer _width _height #xFFFF00FF)
+        (JR.send (PolygonRasterizer.jm_getInstance_0) jm_fillPolygon_7 _pathX _pathY _pointCount _pixelBuffer _width _height (JR.i32 #xFFFF00FF))
         (jreturn _pixelBuffer))))
     (define/public (jm_fillPolygon_7 _polyX _polyY _numPoints _buffer _width _height _colorRGB)
     (let ([_fixedPoint JR.null][_x JR.null][_y JR.null][_minY JR.null][_maxY JR.null][_i JR.null][_scanlineX JR.null][_intersectCount JR.null][_next JR.null][_x1 JR.null][_y1 JR.null][_x2 JR.null][_y2 JR.null][_interX JR.null][_temp JR.null][_j JR.null][_startX JR.null][_endX JR.null][_rowOffset JR.null][_pixelX JR.null][_scanY JR.null])
@@ -38,8 +39,8 @@
             (set! _i 0)
             (let/ec jbreak (let jloop () (when (< _i _numPoints)
                 (let/ec jcontinue
-            (vector-set! _x _i (send _fixedPoint jm_toInt_1 (vector-ref _polyX _i)))
-            (vector-set! _y _i (send _fixedPoint jm_toInt_1 (vector-ref _polyY _i)))
+            (vector-set! _x _i (JR.send _fixedPoint jm_toInt_1 (vector-ref _polyX _i)))
+            (vector-set! _y _i (JR.send _fixedPoint jm_toInt_1 (vector-ref _polyY _i)))
             (when (< (vector-ref _y _i) _minY)
                 (begin
                 (set! _minY (vector-ref _y _i))))
@@ -63,7 +64,7 @@
                 (set! _i 0)
                 (let/ec jbreak (let jloop () (when (< _i _numPoints)
                     (let/ec jcontinue
-                (set! _next (remainder (JR.i32 (+ _i 1)) _numPoints))
+                (set! _next (JR.irem (JR.i32 (+ _i 1)) _numPoints))
                 (set! _x1 (vector-ref _x _i))
                 (set! _y1 (vector-ref _y _i))
                 (set! _x2 (vector-ref _x _next))
@@ -123,8 +124,9 @@
         (set! _pathY (JR.newTypedArray #\I 0 200))
         (set! _pixelBuffer (JR.newTypedArray #\I 0 (JR.i32 (* _width _height))))
         (set! _svgPath "M 32.139812,81.554575 14.450128,74.294372 V 50.000034 25.705697 l 17.73231,-7.268329 C 41.935209,14.439788 49.953112,11.168898 50,11.168723 c 0.04689,-1.74e-4 8.064791,3.270238 17.817562,7.267583 l 17.73231,7.267899 V 50 74.295795 l -17.73231,7.2679 c -9.752771,3.997344 -17.789855,7.264116 -17.860188,7.259492 -0.07033,-0.0046 -8.088235,-3.275499 -17.817562,-7.268612 z")
-        (send (PolygonRasterizer.jm_getInstance_0) jm_getPixelBuffer_6 _svgPath _pathX _pathY _pixelBuffer _width _height))))))
+        (JR.send (PolygonRasterizer.jm_getInstance_0) jm_getPixelBuffer_6 _svgPath _pathX _pathY _pixelBuffer _width _height))))))
 (define (PolygonRasterizer.jclassValue) PolygonRasterizer%)
+(JR.registerType "PolygonRasterizer" PolygonRasterizer%)
 
 (define PolygonRasterizer.jcell_instance 'jnone)
 (define (PolygonRasterizer.jstatic_instance)

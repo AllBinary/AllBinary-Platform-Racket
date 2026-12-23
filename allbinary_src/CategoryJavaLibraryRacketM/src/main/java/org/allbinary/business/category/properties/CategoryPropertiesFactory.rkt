@@ -1,90 +1,78 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.business.category.properties
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.business.category.properties
 
--- local HashMap = require("java.util.HashMap")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
-local Node = require("org.w3c.dom.Node")
-local CategoryPropertiesFactoryInterface = require("org.allbinary.business.category.properties.CategoryPropertiesFactoryInterface")
+(require racket/class racket/lazy-require
+  "../../../../../allbinary_java.rkt"
+  "../../../../../java/util/HashMap.rkt"
+  "./CategoryPropertiesFactoryInterface.rkt")
+(lazy-require ["../../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.rkt" (LogConfigTypeFactory.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.rkt" (LogConfigTypes.jstatic_LOGGING)])
+(lazy-require ["./CategoryProperties.rkt" (CategoryProperties.jnew_1)])
+(provide (all-defined-out))
+(provide (all-from-out "./CategoryPropertiesFactoryInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define CategoryPropertiesFactory%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.business.category.properties.CategoryPropertiesFactory")
+    (field [f_logUtil JR.null])
+    (field [f_categoryPropertiesInterface JR.null])
+    (define/public (jm_getInstance_0)
+    (let ([_commonStrings JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (set! _commonStrings (CommonStrings.jm_getInstance_0))
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_ENTITYFACTORYERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION _commonStrings) this (JR.get-field f_GET_INSTANCE _commonStrings) _e)))
+            (jreturn JR.null)))])
+            (jreturn (JR.get-field f_categoryPropertiesInterface this))))))))
+(define (CategoryPropertiesFactory.jclassValue) CategoryPropertiesFactory%)
+(JR.registerType "CategoryPropertiesFactory" CategoryPropertiesFactory%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define (CategoryPropertiesFactory.jinit_1 this jp1)
+      (cond
+        [(and (or (JR.null? jp1) (string? jp1)))
+         ((lambda (_name)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_categoryPropertiesInterface this (CategoryProperties.jnew_1 _name))))) jp1)]
+        [(and (JR.namedInstance? jp1 "Node"))
+         ((lambda (_node)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_categoryPropertiesInterface this (CategoryProperties.jnew_1 _node))))) jp1)]
+        [else
+         ((lambda (_categoryPropertiesHashMap)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_categoryPropertiesInterface this (CategoryProperties.jnew_1 _categoryPropertiesHashMap))))) jp1)]))
 
-local CategoryPropertiesFactory = {}
-CategoryPropertiesFactory.__index = CategoryPropertiesFactory
-CategoryPropertiesFactory.className = "CategoryPropertiesFactory"
-
-function CategoryPropertiesFactory:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.categoryPropertiesInterface = nil
-end
-
-function CategoryPropertiesFactory.new(...)
-    local count = select("#", ...)
-    if count == 1 then return CategoryPropertiesFactory._new1(...)
-    elseif count == 1 then return CategoryPropertiesFactory._new1(...)
-    elseif count == 1 then return CategoryPropertiesFactory._new1(...)
-    end
-end
-
-
-function CategoryPropertiesFactory._new1(name)
-    local self = setmetatable({}, CategoryPropertiesFactory)
-    self:_init_fields()
-        self.categoryPropertiesInterface = CategoryProperties.new(name)
-    return self
-end
-
-
-function CategoryPropertiesFactory._new1(node)
-    local self = setmetatable({}, CategoryPropertiesFactory)
-    self:_init_fields()
-        self.categoryPropertiesInterface = CategoryProperties.new(node)
-    return self
-end
-
-
-function CategoryPropertiesFactory._new1(categoryPropertiesHashMap)
-    local self = setmetatable({}, CategoryPropertiesFactory)
-    self:_init_fields()
-        self.categoryPropertiesInterface = CategoryProperties.new(categoryPropertiesHashMap)
-    return self
-end
+(define (CategoryPropertiesFactory.jnew_1 jp1)
+  (define this (new CategoryPropertiesFactory% [jclass "CategoryPropertiesFactory"]))
+  (CategoryPropertiesFactory.jinit_1 this jp1)
+  this)
 
 
-function CategoryPropertiesFactory:getInstance()
-        local try_ok, try_error = pcall(function()
-            return self.categoryPropertiesInterface
-        end)
-        if not try_ok then
-            local e = try_error
-            local commonStrings = CommonStrings.getInstance()
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().ENTITYFACTORYERROR) then
-                self.logUtil:put(commonStrings.EXCEPTION, self, commonStrings.GET_INSTANCE, e)
-            end
-            return nil
-        end
-end
-
-return CategoryPropertiesFactory
 

@@ -1,71 +1,60 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.logic.control.workflow
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.control.workflow
 
--- local HashMap = require("java.util.HashMap")
--- local ServletConfig = require("javax.servlet.ServletConfig")
--- local ServletContext = require("javax.servlet.ServletContext")
--- local ServletRequest = require("javax.servlet.ServletRequest")
--- local ServletResponse = require("javax.servlet.ServletResponse")
--- local HttpServletRequest = require("javax.servlet.http.HttpServletRequest")
--- local PageContext = require("javax.servlet.jsp.PageContext")
-local WorkFlowEntityFactory = require("org.allbinary.data.tables.workflow.WorkFlowEntityFactory")
-local WeblisketSession = require("org.allbinary.logic.communication.http.request.session.WeblisketSession")
-local AbPathData = require("org.allbinary.logic.io.path.AbPathData")
-local LicensingException = require("org.allbinary.logic.system.security.licensing.LicensingException")
+(require racket/class racket/lazy-require
+  "../../../../../allbinary_java.rkt"
+  "../../../../../java/util/HashMap.rkt")
+(lazy-require ["../../../../../org/allbinary/data/tables/workflow/WorkFlowEntityFactory.rkt" (WorkFlowEntityFactory.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/logic/communication/http/request/session/WeblisketSession.rkt" (WeblisketSession.jnew_2)])
+(lazy-require ["../../../../../org/allbinary/logic/io/path/AbPathData.rkt" (AbPathData.jm_getInstance_0)])
+(lazy-require ["./WorkFlowData.rkt" (WorkFlowData.jm_getInstance_0)])
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define RequestWorkFlowFactory%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.control.workflow.RequestWorkFlowFactory")))
+(define (RequestWorkFlowFactory.jclassValue) RequestWorkFlowFactory%)
+(JR.registerType "RequestWorkFlowFactory" RequestWorkFlowFactory%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define (RequestWorkFlowFactory.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
+(define (RequestWorkFlowFactory.jnew_0)
+  (define this (new RequestWorkFlowFactory% [jclass "RequestWorkFlowFactory"]))
+  (RequestWorkFlowFactory.jinit_0 this)
+  this)
 
-local RequestWorkFlowFactory = {}
-RequestWorkFlowFactory.__index = RequestWorkFlowFactory
-RequestWorkFlowFactory.className = "RequestWorkFlowFactory"
+(define (RequestWorkFlowFactory.jm_getInstance_4 _request _response _servletConfig _servletContext)
+    (let ([_httpRequest JR.null][_requestCommand JR.null][_index JR.null][_storeName JR.null][_requestName JR.null])
+      (let/ec jreturn
+        (set! _httpRequest _request)
+        (set! _requestCommand (JR.send _httpRequest jm_getPathInfo_0))
+        (set! _index (JR.indexOf _requestCommand (JR.get-field f_SEPARATOR (AbPathData.jm_getInstance_0))))
+        (set! _storeName (JR.substring _requestCommand 0 _index))
+        (set! _requestName (JR.substring _requestCommand _index (string-length _requestCommand)))
+        (jreturn (JR.send (JR.send (WorkFlowEntityFactory.jm_getInstance_0) jm_create2_0) jm_get_2 _requestName _storeName)))))
 
-
-function RequestWorkFlowFactory.new()
-    local self = setmetatable({}, RequestWorkFlowFactory)
-    return self
-end
-
-
--- throws Exception, LicensingException
-function RequestWorkFlowFactory.getInstance(request, response, servletConfig, servletContext)
-        local httpRequest = request
-        local requestCommand = httpRequest:getPathInfo()
-        local index = ((string.find(requestCommand, AbPathData.getInstance().SEPARATOR, 1, true) or 0) - 1)
-        local storeName = string.sub(requestCommand, (0) + 1, index)
-        local requestName = string.sub(requestCommand, (index) + 1, #requestCommand)
-        return WorkFlowEntityFactory.getInstance():create2():get(requestName, storeName)
-end
+(define (RequestWorkFlowFactory.jm_getInstance_2 _hashMap _pageContext)
+    (let ([_workFlowName JR.null][_weblisketSession JR.null][_storeName JR.null])
+      (let/ec jreturn
+        (set! _workFlowName (JR.send (JR.send _pageContext jm_getRequest_0) jm_getParameter_1 (JR.get-field f_NAME (WorkFlowData.jm_getInstance_0))))
+        (set! _weblisketSession (WeblisketSession.jnew_2 _hashMap _pageContext))
+        (set! _storeName (JR.send _weblisketSession jm_getStoreName_0))
+        (jreturn (JR.send (JR.send (WorkFlowEntityFactory.jm_getInstance_0) jm_create2_0) jm_get_2 _workFlowName _storeName)))))
 
 
--- throws Exception, LicensingException
--- Java overloaded method: Lua keeps the last definition
-function RequestWorkFlowFactory.getInstance(hashMap, pageContext)
-        local workFlowName = pageContext:getRequest():getParameter(WorkFlowData.getInstance().NAME)
-        local weblisketSession = WeblisketSession.new(hashMap, pageContext)
-        local storeName = weblisketSession:getStoreName()
-        return WorkFlowEntityFactory.getInstance():create2():get(workFlowName, storeName)
-end
-
-return RequestWorkFlowFactory
 

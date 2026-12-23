@@ -1,65 +1,48 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.data.tables.user.commerce.money.payment.gateway
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.data.tables.user.commerce.money.payment.gateway
 
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
-local PaymentGatewayInterface = require("org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayInterface")
-local BasicPaymentType = require("org.allbinary.business.user.commerce.money.payment.types.BasicPaymentType")
-local BasicDataTableInterface = require("org.allbinary.data.tables.BasicDataTableInterface")
+(require racket/class racket/lazy-require
+  "../../../../../../../../../allbinary_java.rkt"
+  "../../../../../../../../../org/allbinary/data/tables/BasicDataTableInterface.rkt")
+(provide (all-defined-out))
+(provide (all-from-out "../../../../../../../../../org/allbinary/data/tables/BasicDataTableInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define PaymentGatewayEntityInterface%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.data.tables.user.commerce.money.payment.gateway.PaymentGatewayEntityInterface")
+    (define/public (jm_getPaymentGatewayInterface_2 _storeName _paymentType)
+      (raise (JR.newException "AbstractMethodError" "getPaymentGatewayInterface")))
+    (define/public (jm_findPaymentTypeVectorByStore_1 _storeName)
+      (raise (JR.newException "AbstractMethodError" "findPaymentTypeVectorByStore")))
+    (define/public (jm_remove_2 _storeName _paymentType)
+      (raise (JR.newException "AbstractMethodError" "remove")))
+    (define/public (jm_add_1 _paymentGatewayInterface)
+      (raise (JR.newException "AbstractMethodError" "add")))
+    (define/public (jm_update_1 _paymentGatewayInterface)
+      (raise (JR.newException "AbstractMethodError" "update")))))
+(define (PaymentGatewayEntityInterface.jclassValue) PaymentGatewayEntityInterface%)
+(JR.registerType "PaymentGatewayEntityInterface" PaymentGatewayEntityInterface%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
--- Java interface
-local PaymentGatewayEntityInterface = {}
-PaymentGatewayEntityInterface.__index = PaymentGatewayEntityInterface
-PaymentGatewayEntityInterface.className = "PaymentGatewayEntityInterface"
-setmetatable(PaymentGatewayEntityInterface, {__index = BasicDataTableInterface})
-
-
-function PaymentGatewayEntityInterface:getPaymentGatewayInterface(storeName, paymentType)
-    error("abstract method getPaymentGatewayInterface")
-end
-
-
-function PaymentGatewayEntityInterface:findPaymentTypeVectorByStore(storeName)
-    error("abstract method findPaymentTypeVectorByStore")
-end
+(define (PaymentGatewayEntityInterface.jinit_0 this)
+  (void))
+(define (PaymentGatewayEntityInterface.jnew_0)
+  (define this (new PaymentGatewayEntityInterface% [jclass "PaymentGatewayEntityInterface"]))
+  (PaymentGatewayEntityInterface.jinit_0 this)
+  this)
 
 
-function PaymentGatewayEntityInterface:remove(storeName, paymentType)
-    error("abstract method remove")
-end
-
-
-function PaymentGatewayEntityInterface:add(paymentGatewayInterface)
-    error("abstract method add")
-end
-
-
-function PaymentGatewayEntityInterface:update(paymentGatewayInterface)
-    error("abstract method update")
-end
-
-return PaymentGatewayEntityInterface
 

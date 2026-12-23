@@ -1,60 +1,68 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.graphics.j2me.workarea.tools
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.graphics.j2me.workarea.tools
 
-local CommonSeps = require("org.allbinary.string.CommonSeps")
+(require racket/class racket/lazy-require
+  "../../../../../../allbinary_java.rkt")
+(lazy-require ["../../../../../../org/allbinary/string/CommonSeps.rkt" (CommonSeps.jm_getInstance_0)])
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define MouseStrings%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.j2me.workarea.tools.MouseStrings")
+    (field [f_MOUSE_PRESSED JR.null])
+    (field [f_MOUSE_RELEASED JR.null])
+    (field [f_MOUSE_CLICKED JR.null])
+    (field [f_MOUSE_DRAGGED JR.null])
+    (field [f_MOUSE_MOVED JR.null])
+    (field [f_MOUSE_PRESSED_LABEL JR.null])
+    (field [f_MOUSE_RELEASED_LABEL JR.null])
+    (field [f_MOUSE_CLICKED_LABEL JR.null])
+    (field [f_MOUSE_DRAGGED_LABEL JR.null])
+    (field [f_MOUSE_MOVED_LABEL JR.null])))
+(define (MouseStrings.jclassValue) MouseStrings%)
+(JR.registerType "MouseStrings" MouseStrings%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define MouseStrings.jcell_instance 'jnone)
+(define (MouseStrings.jstatic_instance)
+  (when (eq? MouseStrings.jcell_instance 'jnone) (set! MouseStrings.jcell_instance (MouseStrings.jnew_0)))
+  MouseStrings.jcell_instance)
+(define (MouseStrings.jsetstatic_instance value) (set! MouseStrings.jcell_instance value))
 
-local MouseStrings = {}
-MouseStrings.__index = MouseStrings
-MouseStrings.className = "MouseStrings"
+(define (MouseStrings.jinit_0 this)
+    (set-field! f_MOUSE_PRESSED this "mousePressed")
+    (set-field! f_MOUSE_RELEASED this "mouseReleased")
+    (set-field! f_MOUSE_CLICKED this "mouseClicked")
+    (set-field! f_MOUSE_DRAGGED this "mouseDragged")
+    (set-field! f_MOUSE_MOVED this "mouseMoved")
+    (set-field! f_MOUSE_PRESSED_LABEL this (JR.concat "MousePressed" (JR.get-field f_COLON_SEP (CommonSeps.jm_getInstance_0))))
+    (set-field! f_MOUSE_RELEASED_LABEL this (JR.concat "MouseReleased" (JR.get-field f_COLON_SEP (CommonSeps.jm_getInstance_0))))
+    (set-field! f_MOUSE_CLICKED_LABEL this (JR.concat "MouseClicked" (JR.get-field f_COLON_SEP (CommonSeps.jm_getInstance_0))))
+    (set-field! f_MOUSE_DRAGGED_LABEL this (JR.concat "MouseDragged" (JR.get-field f_COLON_SEP (CommonSeps.jm_getInstance_0))))
+    (set-field! f_MOUSE_MOVED_LABEL this (JR.concat "MouseMoved" (JR.get-field f_COLON_SEP (CommonSeps.jm_getInstance_0))))
+  (void))
+(define (MouseStrings.jnew_0)
+  (define this (new MouseStrings% [jclass "MouseStrings"]))
+  (MouseStrings.jinit_0 this)
+  this)
 
-function MouseStrings:_init_fields()
-    self.MOUSE_PRESSED = "mousePressed"
-    self.MOUSE_RELEASED = "mouseReleased"
-    self.MOUSE_CLICKED = "mouseClicked"
-    self.MOUSE_DRAGGED = "mouseDragged"
-    self.MOUSE_MOVED = "mouseMoved"
-    self.MOUSE_PRESSED_LABEL = "MousePressed" .. tostring(CommonSeps.getInstance().COLON_SEP)
-    self.MOUSE_RELEASED_LABEL = "MouseReleased" .. tostring(CommonSeps.getInstance().COLON_SEP)
-    self.MOUSE_CLICKED_LABEL = "MouseClicked" .. tostring(CommonSeps.getInstance().COLON_SEP)
-    self.MOUSE_DRAGGED_LABEL = "MouseDragged" .. tostring(CommonSeps.getInstance().COLON_SEP)
-    self.MOUSE_MOVED_LABEL = "MouseMoved" .. tostring(CommonSeps.getInstance().COLON_SEP)
-end
-
-function MouseStrings.new()
-    local self = setmetatable({}, MouseStrings)
-    self:_init_fields()
-    return self
-end
+(define (MouseStrings.jm_getInstance_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (MouseStrings.jstatic_instance)))))
 
 
-function MouseStrings.getInstance()
-        return MouseStrings.instance
-end
-
-MouseStrings.instance = MouseStrings.new()
-
-return MouseStrings
 

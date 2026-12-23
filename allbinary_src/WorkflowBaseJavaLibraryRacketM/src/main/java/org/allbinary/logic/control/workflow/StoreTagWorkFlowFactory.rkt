@@ -1,107 +1,101 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.logic.control.workflow
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.control.workflow
 
--- local HashMap = require("java.util.HashMap")
--- local PageContext = require("javax.servlet.jsp.PageContext")
-local DynamicObjectData = require("org.allbinary.business.DynamicObjectData")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local AbeFactory = require("org.allbinary.logic.system.loader.AbeFactory")
-local AbeClientInformationInterface = require("org.allbinary.logic.system.security.licensing.AbeClientInformationInterface")
-local LicensingException = require("org.allbinary.logic.system.security.licensing.LicensingException")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
+(require racket/class racket/lazy-require
+  "../../../../../allbinary_java.rkt"
+  "../../../../../java/util/HashMap.rkt")
+(lazy-require ["../../../../../org/allbinary/business/DynamicObjectData.rkt" (DynamicObjectData.jstatic_NAME)])
+(lazy-require ["../../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/logic/string/StringMaker.rkt" (StringMaker.jnew_0)])
+(lazy-require ["../../../../../org/allbinary/logic/system/loader/AbeFactory.rkt" (AbeFactory.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.rkt" (LogConfigTypeFactory.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.rkt" (LogConfigTypes.jstatic_LOGGING)])
+(provide (all-defined-out))
 
-local function java_new_array(default, size, ...)
-    local array = {n = size}
-    for index = 1, size do
-        if select("#", ...) > 0 then array[index] = java_new_array(default, ...) else array[index] = default end
-    end
-    return array
-end
+(define StoreTagWorkFlowFactory%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.control.workflow.StoreTagWorkFlowFactory")
+    (field [f_logUtil JR.null])
+    (define/public (jm_getInstance_3 _abeClientInformation _propertiesHashMap _pageContext)
+    (let ([_workFlowClassName JR.null][_stringBuffer JR.null][_commonStrings JR.null][_params JR.null][_classes JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "LicensingException")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_TAGHELPERFACTORYERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (set! _workFlowClassName (JR.send _propertiesHashMap jm_get_1 (DynamicObjectData.jstatic_NAME)))
+                (set! _stringBuffer (StringMaker.jnew_0))
+                (JR.send _stringBuffer jm_append_1 "Error Creating WorkFlow: ")
+                (JR.send _stringBuffer jm_append_1 _workFlowClassName)
+                (JR.send _stringBuffer jm_append_1 "->")
+                (JR.send _stringBuffer jm_append_1 (JR.javaClass (StoreTagWorkFlowFactory.jstatic_instance)))
+                (set! _commonStrings (CommonStrings.jm_getInstance_0))
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.send _stringBuffer jm_toString_0) this (JR.get-field f_GET_INSTANCE _commonStrings) _e)))
+            (raise _e)))][(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_TAGHELPERFACTORYERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (set! _workFlowClassName (JR.send _propertiesHashMap jm_get_1 (DynamicObjectData.jstatic_NAME)))
+                (set! _stringBuffer (StringMaker.jnew_0))
+                (JR.send _stringBuffer jm_append_1 "Error Creating WorkFlow: ")
+                (JR.send _stringBuffer jm_append_1 _workFlowClassName)
+                (JR.send _stringBuffer jm_append_1 "->")
+                (JR.send _stringBuffer jm_append_1 (JR.javaClass (StoreTagWorkFlowFactory.jstatic_instance)))
+                (set! _commonStrings (CommonStrings.jm_getInstance_0))
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.send _stringBuffer jm_toString_0) this (JR.get-field f_GET_INSTANCE _commonStrings) _e)))
+            (raise _e)))])
+            (set! _workFlowClassName (JR.send _propertiesHashMap jm_get_1 (DynamicObjectData.jstatic_NAME)))
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_TAGHELPERFACTORY (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (set! _stringBuffer (StringMaker.jnew_0))
+                (JR.send _stringBuffer jm_append_1 "Creating WorkFlow: ")
+                (JR.send _stringBuffer jm_append_1 _workFlowClassName)
+                (JR.send _stringBuffer jm_append_1 "->")
+                (JR.send _stringBuffer jm_append_1 (JR.javaClass (StoreTagWorkFlowFactory.jstatic_instance)))
+                (set! _commonStrings (CommonStrings.jm_getInstance_0))
+                (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.send _stringBuffer jm_toString_0) this (JR.get-field f_GET_INSTANCE _commonStrings))))
+            (set! _params (JR.newArray JR.null 2))
+            (set! _classes (JR.newArray JR.null 2))
+            (vector-set! _classes 0 (JR.javaClass _propertiesHashMap))
+            (vector-set! _classes 1 (JR.send (AbeFactory.jm_getInstance_0) jm_getClass_2 _abeClientInformation "javax.servlet.jsp.PageContext"))
+            (vector-set! _params 0 _propertiesHashMap)
+            (vector-set! _params 1 _pageContext)
+            (jreturn (JR.send (AbeFactory.jm_getInstance_0) jm_getInstance_4 _abeClientInformation _workFlowClassName _classes _params))))))))
+(define (StoreTagWorkFlowFactory.jclassValue) StoreTagWorkFlowFactory%)
+(JR.registerType "StoreTagWorkFlowFactory" StoreTagWorkFlowFactory%)
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define StoreTagWorkFlowFactory.jcell_instance 'jnone)
+(define (StoreTagWorkFlowFactory.jstatic_instance)
+  (when (eq? StoreTagWorkFlowFactory.jcell_instance 'jnone) (set! StoreTagWorkFlowFactory.jcell_instance (StoreTagWorkFlowFactory.jnew_0)))
+  StoreTagWorkFlowFactory.jcell_instance)
+(define (StoreTagWorkFlowFactory.jsetstatic_instance value) (set! StoreTagWorkFlowFactory.jcell_instance value))
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define (StoreTagWorkFlowFactory.jinit_0 this)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (let ()
+      (let/ec jreturn (void))))
+(define (StoreTagWorkFlowFactory.jnew_0)
+  (define this (new StoreTagWorkFlowFactory% [jclass "StoreTagWorkFlowFactory"]))
+  (StoreTagWorkFlowFactory.jinit_0 this)
+  this)
 
-local StoreTagWorkFlowFactory = {}
-StoreTagWorkFlowFactory.__index = StoreTagWorkFlowFactory
-StoreTagWorkFlowFactory.className = "StoreTagWorkFlowFactory"
-
-function StoreTagWorkFlowFactory:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-end
-
-
-function StoreTagWorkFlowFactory.getInstance()
-        return StoreTagWorkFlowFactory.instance
-end
+(define (StoreTagWorkFlowFactory.jm_getInstance_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (StoreTagWorkFlowFactory.jstatic_instance)))))
 
 
-function StoreTagWorkFlowFactory.new()
-    local self = setmetatable({}, StoreTagWorkFlowFactory)
-    self:_init_fields()
-    return self
-end
-
-
--- throws Exception, LicensingException
--- Java overloaded method: Lua keeps the last definition
-function StoreTagWorkFlowFactory:getInstance(abeClientInformation, propertiesHashMap, pageContext)
-        local try_ok, try_error = pcall(function()
-            local workFlowClassName = propertiesHashMap:get(DynamicObjectData.NAME)
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().TAGHELPERFACTORY) then
-                local stringBuffer = StringMaker.new()
-                stringBuffer:append("Creating WorkFlow: ")
-                stringBuffer:append(workFlowClassName)
-                stringBuffer:append("->")
-                stringBuffer:append(getmetatable(StoreTagWorkFlowFactory.instance).className)
-                local commonStrings = CommonStrings.getInstance()
-                self.logUtil:putF(tostring(stringBuffer), self, commonStrings.GET_INSTANCE)
-            end
-            local params = java_new_array(nil, 2)
-            local classes = java_new_array(nil, 2)
-            classes[1] = getmetatable(propertiesHashMap)
-            classes[2] = AbeFactory.getInstance():getClass(abeClientInformation, "javax.servlet.jsp.PageContext")
-            params[1] = propertiesHashMap
-            params[2] = pageContext
-            return AbeFactory.getInstance():getInstance(abeClientInformation, workFlowClassName, classes, params)
-        end)
-        if not try_ok then
-            local e = try_error
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().TAGHELPERFACTORYERROR) then
-                local workFlowClassName = propertiesHashMap:get(DynamicObjectData.NAME)
-                local stringBuffer = StringMaker.new()
-                stringBuffer:append("Error Creating WorkFlow: ")
-                stringBuffer:append(workFlowClassName)
-                stringBuffer:append("->")
-                stringBuffer:append(getmetatable(StoreTagWorkFlowFactory.instance).className)
-                local commonStrings = CommonStrings.getInstance()
-                self.logUtil:put(tostring(stringBuffer), self, commonStrings.GET_INSTANCE, e)
-            end
-            error(e, 0)
-        end
-end
-
-StoreTagWorkFlowFactory.instance = StoreTagWorkFlowFactory.new()
-
-return StoreTagWorkFlowFactory
 

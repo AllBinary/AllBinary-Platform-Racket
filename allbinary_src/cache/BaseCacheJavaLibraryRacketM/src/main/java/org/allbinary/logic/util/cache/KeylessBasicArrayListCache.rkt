@@ -32,13 +32,13 @@
     (define/public (jm_get_0)
     (let ([_list JR.null])
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this (JR.get-field f_GET (JR.get-field f_commonStrings this)) _e)
             (jreturn (JR.send (JR.get-field f_basicArrayListUtil this) jm_getImmutableInstance_0))))])
             (when (>= (JR.get-field f_index this) (JR.send (JR.get-field f_list this) jm_size_0))
                 (begin
                 (JR.send this jm_addDefault_0)))
-            (set! _list (JR.send this jm_getAt_1 (let ([jvalue (JR.get-field f_index this)]) (JR.set-field! f_index this (JR.i32 (+ (JR.get-field f_index this) 1))) jvalue)))
+            (set! _list (JR.send this jm_getAt_1 (JR.update-post! (JR.get-field f_index this) jold (JR.i32 (+ jold 1)))))
             (jreturn _list)))))
     (define/override (jm_clear_0)
     (let ([_basicArrayList JR.null][_index JR.null])

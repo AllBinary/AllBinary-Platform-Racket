@@ -1,132 +1,129 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.logic.visual.dhtml.style.css.property
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.visual.dhtml.style.css.property
 
--- local HashMap = require("java.util.HashMap")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
-local DomData = require("org.allbinary.data.tree.dom.DomData")
-local DomNodeHelper = require("org.allbinary.data.tree.dom.DomNodeHelper")
-local DomNodeInterface = require("org.allbinary.data.tree.dom.DomNodeInterface")
-local DomSearchHelper = require("org.allbinary.data.tree.dom.DomSearchHelper")
-local ModDomHelper = require("org.allbinary.data.tree.dom.ModDomHelper")
-local StdUtil = require("org.allbinary.logic.StdUtil")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local CommonSeps = require("org.allbinary.string.CommonSeps")
-local Document = require("org.w3c.dom.Document")
-local Node = require("org.w3c.dom.Node")
+(require racket/class racket/lazy-require
+  "../../../../../../../../allbinary_java.rkt"
+  "../../../../../../../../java/util/HashMap.rkt"
+  "../../../../../../../../org/allbinary/data/tree/dom/DomNodeInterface.rkt"
+  "../../../../../../../../java/lang/Integer.rkt")
+(lazy-require ["../../../../../../../../org/allbinary/util/BasicArrayListD.rkt" (BasicArrayListD.jnew_0)])
+(lazy-require ["../../../../../../../../org/allbinary/data/tree/dom/DomData.rkt" (DomData.jstatic_VALUE DomData.jstatic_INDEX)])
+(lazy-require ["../../../../../../../../org/allbinary/data/tree/dom/DomNodeHelper.rkt" (DomNodeHelper.jm_getTextNodeValue_1)])
+(lazy-require ["../../../../../../../../org/allbinary/data/tree/dom/DomSearchHelper.rkt" (DomSearchHelper.jm_getAllNodes_2 DomSearchHelper.jm_getNode_2)])
+(lazy-require ["../../../../../../../../org/allbinary/data/tree/dom/ModDomHelper.rkt" (ModDomHelper.jm_createNameValueIndexNodes_4)])
+(lazy-require ["../../../../../../../../org/allbinary/logic/StdUtil.rkt" (StdUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../org/allbinary/logic/string/StringMaker.rkt" (StringMaker.jnew_0)])
+(lazy-require ["../../../../../../../../org/allbinary/string/CommonSeps.rkt" (CommonSeps.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.rkt" (LogConfigTypeFactory.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.rkt" (LogConfigTypes.jstatic_LOGGING)])
+(lazy-require ["./CssPropertyValueData.rkt" (CssPropertyValueData.jm_getInstance_0)])
+(lazy-require ["./CssPropertyData.rkt" (CssPropertyData.jm_getInstance_0)])
+(provide (all-defined-out))
+(provide (all-from-out "../../../../../../../../org/allbinary/data/tree/dom/DomNodeInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define CssPropertyValues%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.visual.dhtml.style.css.property.CssPropertyValues")
+    (field [f_logUtil JR.null])
+    (field [f_propertyValueVector JR.null])
+    (define/public (jm_toHashMap_0)
+    (let ([_commonSeps JR.null][_cssPropertyValueData JR.null][_hashMap JR.null][_stringBuffer JR.null][_size JR.null][_value JR.null][_index JR.null])
+      (let/ec jreturn
+        (set! _commonSeps (CommonSeps.jm_getInstance_0))
+        (set! _cssPropertyValueData (CssPropertyValueData.jm_getInstance_0))
+        (set! _hashMap (JR.send (StdUtil.jm_getInstance_0) jm_createHashMap_0))
+        (set! _stringBuffer (StringMaker.jnew_0))
+        (set! _size (JR.send (JR.get-field f_propertyValueVector this) jm_size_0))
+        (begin
+            (set! _index 0)
+            (let/ec jbreak (let jloop () (when (< _index _size)
+                (let/ec jcontinue
+            (set! _value (JR.send (JR.get-field f_propertyValueVector this) jm_get_1 _index))
+            (JR.send _stringBuffer jm_delete_2 0 (JR.valueCall _stringBuffer 'jm_length_0))
+            (JR.send _stringBuffer jm_append_1 (JR.get-field f_NAME _cssPropertyValueData))
+            (JR.send _stringBuffer jm_append_1 (JR.get-field f_BRACKET_OPEN _commonSeps))
+            (JR.send _stringBuffer jm_appendint_1 _index)
+            (JR.send _stringBuffer jm_append_1 (JR.get-field f_BRACKET_CLOSE _commonSeps))
+            (JR.send _hashMap jm_put_2 (JR.send _stringBuffer jm_toString_0) _value)
+            (set! _index (JR.i32 (+ _index 1))))
+                (set! _index (JR.i32 (+ _index 1))) (jloop)))))
+        (jreturn _hashMap))))
+    (define/public (jm_toXmlNode_1 _document)
+    (let ([_hashMap JR.null])
+      (let/ec jreturn
+        (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_VIEW (LogConfigTypeFactory.jm_getInstance_0)))
+            (begin
+            (set! _hashMap (JR.send this jm_toHashMap_0))
+            (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat "CssPropertyValues HashMap: " (JR.send _hashMap jm_toString_0)) this "toXmlNode()")))
+        (jreturn (ModDomHelper.jm_createNameValueIndexNodes_4 _document (JR.get-field f_VALUES (CssPropertyData.jm_getInstance_0)) (JR.get-field f_NAME (CssPropertyValueData.jm_getInstance_0)) (JR.get-field f_propertyValueVector this))))))))
+(define (CssPropertyValues.jclassValue) CssPropertyValues%)
+(JR.registerType "CssPropertyValues" CssPropertyValues%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define (CssPropertyValues.jinit_0 this)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_propertyValueVector this (BasicArrayListD.jnew_0)))))
+(define (CssPropertyValues.jnew_0)
+  (define this (new CssPropertyValues% [jclass "CssPropertyValues"]))
+  (CssPropertyValues.jinit_0 this)
+  this)
 
-local CssPropertyValues = {}
-CssPropertyValues.__index = CssPropertyValues
-CssPropertyValues.className = "CssPropertyValues"
-
-function CssPropertyValues:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.propertyValueVector = nil
-end
-
-function CssPropertyValues.new(...)
-    local count = select("#", ...)
-    if count == 0 then return CssPropertyValues._new0(...)
-    elseif count == 1 then return CssPropertyValues._new1(...)
-    end
-end
-
-
-function CssPropertyValues._new0()
-    local self = setmetatable({}, CssPropertyValues)
-    self:_init_fields()
-        self.propertyValueVector = BasicArrayListD.new()
-    return self
-end
-
-
-function CssPropertyValues._new1(node)
-    local self = setmetatable({}, CssPropertyValues)
-    self:_init_fields()
-        local indexPropertyValueHashMap = StdUtil.getInstance():createHashMap()
-        self.propertyValueVector = BasicArrayListD.new()
-        local cssPropertyNodeVector = DomSearchHelper.getAllNodes(CssPropertyValueData.getInstance().NAME, node:getChildNodes())
-        if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().STYLE) then
-            self.logUtil:putF("Number Of Properties: " .. tostring(cssPropertyNodeVector:size()), self, "CssProperties()")
-        end
-        local size = cssPropertyNodeVector:size()
-        for index = 0, size - 1 do
-            local cssPropertyValueNode = cssPropertyNodeVector:get(index)
-            local valueNode = DomSearchHelper.getNode(DomData.VALUE, cssPropertyValueNode:getChildNodes())
-            local propertyValue = DomNodeHelper.getTextNodeValue(valueNode)
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().STYLE) then
-                self.logUtil:putF("Property Value: " .. propertyValue, self, "CssProperties()")
-            end
-            local indexNode = DomSearchHelper.getNode(DomData.INDEX, cssPropertyValueNode:getChildNodes())
-            local indexValue = DomNodeHelper.getTextNodeValue(indexNode)
-            indexPropertyValueHashMap:put(indexValue, propertyValue)
-        end
-        local size2 = indexPropertyValueHashMap:keySet():size()
-        for index = 0, size2 - 1 do
-            local indexInt = index
-            local propertyValue = indexPropertyValueHashMap:get(tostring(indexInt))
-            self.propertyValueVector:add(propertyValue)
-        end
-    return self
-end
+(define (CssPropertyValues.jinit_1 this _node)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    
+    (let ([_indexPropertyValueHashMap JR.null][_cssPropertyNodeVector JR.null][_size JR.null][_cssPropertyValueNode JR.null][_valueNode JR.null][_propertyValue JR.null][_indexNode JR.null][_indexValue JR.null][_index JR.null][_size2 JR.null][_indexInt JR.null])
+      (let/ec jreturn
+        (set! _indexPropertyValueHashMap (JR.send (StdUtil.jm_getInstance_0) jm_createHashMap_0))
+        (JR.set-field! f_propertyValueVector this (BasicArrayListD.jnew_0))
+        (set! _cssPropertyNodeVector (DomSearchHelper.jm_getAllNodes_2 (JR.get-field f_NAME (CssPropertyValueData.jm_getInstance_0)) (JR.send _node jm_getChildNodes_0)))
+        (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_STYLE (LogConfigTypeFactory.jm_getInstance_0)))
+            (begin
+            (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat "Number Of Properties: " (JR.str (JR.send _cssPropertyNodeVector jm_size_0))) this "CssProperties()")))
+        (set! _size (JR.send _cssPropertyNodeVector jm_size_0))
+        (begin
+            (set! _index 0)
+            (let/ec jbreak (let jloop () (when (< _index _size)
+                (let/ec jcontinue
+            (set! _cssPropertyValueNode (JR.send _cssPropertyNodeVector jm_get_1 _index))
+            (set! _valueNode (DomSearchHelper.jm_getNode_2 (DomData.jstatic_VALUE) (JR.send _cssPropertyValueNode jm_getChildNodes_0)))
+            (set! _propertyValue (DomNodeHelper.jm_getTextNodeValue_1 _valueNode))
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_STYLE (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat "Property Value: " _propertyValue) this "CssProperties()")))
+            (set! _indexNode (DomSearchHelper.jm_getNode_2 (DomData.jstatic_INDEX) (JR.send _cssPropertyValueNode jm_getChildNodes_0)))
+            (set! _indexValue (DomNodeHelper.jm_getTextNodeValue_1 _indexNode))
+            (JR.send _indexPropertyValueHashMap jm_put_2 _indexValue _propertyValue))
+                (set! _index (JR.i32 (+ _index 1))) (jloop)))))
+        (set! _size2 (JR.send (JR.send _indexPropertyValueHashMap jm_keySet_0) jm_size_0))
+        (begin
+            (set! _index 0)
+            (let/ec jbreak (let jloop () (when (< _index _size2)
+                (let/ec jcontinue
+            (set! _indexInt _index)
+            (set! _propertyValue (JR.send _indexPropertyValueHashMap jm_get_1 (JR.str _indexInt)))
+            (JR.send (JR.get-field f_propertyValueVector this) jm_add_1 _propertyValue))
+                (set! _index (JR.i32 (+ _index 1))) (jloop))))))))
+(define (CssPropertyValues.jnew_1 _node)
+  (define this (new CssPropertyValues% [jclass "CssPropertyValues"]))
+  (CssPropertyValues.jinit_1 this _node)
+  this)
 
 
-function CssPropertyValues:toHashMap()
-        local commonSeps = CommonSeps.getInstance()
-        local cssPropertyValueData = CssPropertyValueData.getInstance()
-        local hashMap = StdUtil.getInstance():createHashMap()
-        local stringBuffer = StringMaker.new()
-        local size = self.propertyValueVector:size()
-        do
-            local index = 0
-            while index < size do
-            local value = self.propertyValueVector:get(index)
-            stringBuffer:delete(0, stringBuffer:length())
-            stringBuffer:append(cssPropertyValueData.NAME)
-            stringBuffer:append(commonSeps.BRACKET_OPEN)
-            stringBuffer:appendint(index)
-            stringBuffer:append(commonSeps.BRACKET_CLOSE)
-            hashMap:put(tostring(stringBuffer), value)
-            index = index + 1
-            index = index + 1
-            end
-        end
-        return hashMap
-end
-
-
--- throws Exception
-function CssPropertyValues:toXmlNode(document)
-        if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().VIEW) then
-            local hashMap = self:toHashMap()
-            self.logUtil:putF("CssPropertyValues HashMap: " .. tostring(hashMap), self, "toXmlNode()")
-        end
-        return ModDomHelper.createNameValueIndexNodes(document, CssPropertyData.getInstance().VALUES, CssPropertyValueData.getInstance().NAME, self.propertyValueVector)
-end
-
-return CssPropertyValues
 

@@ -1,79 +1,72 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2022 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
--- 
--- Generated Code Do Not Modify
--- package org.allbinary.graphics.displayable.screen
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2022 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;; 
+;; Generated Code Do Not Modify
+;; package org.allbinary.graphics.displayable.screen
 
-local Context = require("android.content.Context")
--- local Canvas = require("javax.microedition.lcdui.Canvas")
--- local Command = require("javax.microedition.lcdui.Command")
--- local CommandListener = require("javax.microedition.lcdui.CommandListener")
-local Intent = require("android.content.Intent")
-local TsUtil = require("org.allbinary.TsUtil")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
+(require racket/class racket/lazy-require
+  "../../../../../allbinary_java.rkt")
+(lazy-require ["../../../../../android/content/Intent.rkt" (Intent.jnew_2 Intent.jstatic_FLAG_ACTIVITY_NEW_TASK)])
+(lazy-require ["../../../../../org/allbinary/TsUtil.rkt" (TsUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/util/BasicArrayListD.rkt" (BasicArrayListD.jnew_0)])
+(lazy-require ["./AboutCommandProcessor.rkt" (AboutCommandProcessor.jm_getInstance_0)])
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define WebCommandProcessor%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.displayable.screen.WebCommandProcessor")
+    (field [f_logUtil JR.null])
+    (field [f_aboutCommandProcessor JR.null])
+    (field [f_WEB_VIEW_ACTIVITY JR.null])
+    (field [f_list JR.null])
+    (define/public (jm_process_3 _midletCommandListener _command _canvas)
+    (let ([_context JR.null][_intent JR.null][_commonStrings JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "ClassNotFoundException")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (set! _commonStrings (CommonStrings.jm_getInstance_0))
+            (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION _commonStrings) this "process" _e)))])
+            (set! _context (JR.send (JR.get-field f_aboutCommandProcessor this) jm_getContext_0))
+            (set! _intent (Intent.jnew_2 _context (JR.send (JR.send (TsUtil.jm_getInstance_0) jm_getClassClassLoader_1 this) jm_loadClass_1 (JR.get-field f_WEB_VIEW_ACTIVITY this))))
+            (JR.send _intent jm_putExtra_2 (JR.get-field f_URL (JR.get-field f_aboutCommandProcessor this)) (JR.send (JR.get-field f_list this) jm_removeAt_1 0))
+            (JR.send _intent jm_setFlags_1 (Intent.jstatic_FLAG_ACTIVITY_NEW_TASK))
+            (JR.send _context jm_startActivity_1 _intent)))))))
+(define (WebCommandProcessor.jclassValue) WebCommandProcessor%)
+(JR.registerType "WebCommandProcessor" WebCommandProcessor%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define WebCommandProcessor.jcell_instance 'jnone)
+(define (WebCommandProcessor.jstatic_instance)
+  (when (eq? WebCommandProcessor.jcell_instance 'jnone) (set! WebCommandProcessor.jcell_instance (WebCommandProcessor.jnew_0)))
+  WebCommandProcessor.jcell_instance)
+(define (WebCommandProcessor.jsetstatic_instance value) (set! WebCommandProcessor.jcell_instance value))
 
-local WebCommandProcessor = {}
-WebCommandProcessor.__index = WebCommandProcessor
-WebCommandProcessor.className = "WebCommandProcessor"
+(define (WebCommandProcessor.jinit_0 this)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_aboutCommandProcessor this (AboutCommandProcessor.jm_getInstance_0))
+    (set-field! f_WEB_VIEW_ACTIVITY this "org.allbinary.android.activity.WebViewActivity")
+    (set-field! f_list this (BasicArrayListD.jnew_0))
+  (void))
+(define (WebCommandProcessor.jnew_0)
+  (define this (new WebCommandProcessor% [jclass "WebCommandProcessor"]))
+  (WebCommandProcessor.jinit_0 this)
+  this)
 
-function WebCommandProcessor:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.aboutCommandProcessor = AboutCommandProcessor.getInstance()
-    self.WEB_VIEW_ACTIVITY = "org.allbinary.android.activity.WebViewActivity"
-    self.list = BasicArrayListD.new()
-end
-
-function WebCommandProcessor.new()
-    local self = setmetatable({}, WebCommandProcessor)
-    self:_init_fields()
-    return self
-end
-
-
-function WebCommandProcessor.getInstance()
-        return WebCommandProcessor.instance
-end
+(define (WebCommandProcessor.jm_getInstance_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (WebCommandProcessor.jstatic_instance)))))
 
 
-function WebCommandProcessor:process(midletCommandListener, command, canvas)
-        local try_ok, try_error = pcall(function()
-            local context = self.aboutCommandProcessor:getContext()
-            local intent = Intent.new(context, TsUtil.getInstance():getClassClassLoader(self):loadClass(self.WEB_VIEW_ACTIVITY))
-            intent:putExtra(self.aboutCommandProcessor.URL, self.list:removeAt(0))
-            intent:setFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-            context:startActivity(intent)
-        end)
-        if not try_ok then
-            local e = try_error
-            local commonStrings = CommonStrings.getInstance()
-            self.logUtil:put(commonStrings.EXCEPTION, self, "process", e)
-        end
-end
-
-WebCommandProcessor.instance = WebCommandProcessor.new()
-
-return WebCommandProcessor
 

@@ -1,146 +1,136 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.input.automation.module.configuration
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.input.automation.module.configuration
 
--- local File = require("java.io.File")
--- local FileInputStream = require("java.io.FileInputStream")
--- local HashMap = require("java.util.HashMap")
--- local List = require("java.util.List")
-local DomDocumentHelper = require("org.allbinary.data.tree.dom.document.DomDocumentHelper")
-local InputAutomationModuleData = require("org.allbinary.input.automation.module.InputAutomationModuleData")
-local NewInputAutomationModulesData = require("org.allbinary.input.automation.module.NewInputAutomationModulesData")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local AbeClientInformationInterface = require("org.allbinary.logic.system.security.licensing.AbeClientInformationInterface")
-local Document = require("org.w3c.dom.Document")
-local Node = require("org.w3c.dom.Node")
-local NodeList = require("org.w3c.dom.NodeList")
+(require racket/class racket/lazy-require
+  "../../../../../../allbinary_java.rkt"
+  "../../../../../../java/io/File.rkt"
+  "../../../../../../java/io/FileInputStream.rkt"
+  "../../../../../../java/util/HashMap.rkt"
+  "../../../../../../java/util/List.rkt")
+(lazy-require ["../../../../../../org/allbinary/data/tree/dom/document/DomDocumentHelper.rkt" (DomDocumentHelper.jm_create_1)])
+(lazy-require ["../../../../../../org/allbinary/input/automation/module/InputAutomationModuleData.rkt" (InputAutomationModuleData.jstatic_NAME)])
+(lazy-require ["../../../../../../org/allbinary/input/automation/module/NewInputAutomationModulesData.rkt" (NewInputAutomationModulesData.jstatic_NAME)])
+(lazy-require ["../../../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["./InputAutomationModuleConfiguration.rkt" (InputAutomationModuleConfiguration.jnew_2)])
+(provide (all-defined-out))
 
-local function java_new_array(default, size, ...)
-    local array = {n = size}
-    for index = 1, size do
-        if select("#", ...) > 0 then array[index] = java_new_array(default, ...) else array[index] = default end
-    end
-    return array
-end
+(define InputAutomationModuleConfigurations%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.input.automation.module.configuration.InputAutomationModuleConfigurations")
+    (field [f_logUtil JR.null])
+    (field [f_hashMap JR.null])
+    (define/public (jm_add_1 _inputAutomationModuleConfiguration)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.send this jm_getHashMap_0) jm_put_2 (JR.send _inputAutomationModuleConfiguration jm_getClassName_0) _inputAutomationModuleConfiguration))))
+    (define/public (jm_remove_1 _inputAutomationModuleConfiguration)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.send this jm_getHashMap_0) jm_remove_1 (JR.send _inputAutomationModuleConfiguration jm_getClassName_0)))))
+    (define/public (jm_getHashMap_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_hashMap this)))))
+    (define/public (jm_setHashMap_1 _hashMap)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_hashMap this _hashMap))))))
+(define (InputAutomationModuleConfigurations.jclassValue) InputAutomationModuleConfigurations%)
+(JR.registerType "InputAutomationModuleConfigurations" InputAutomationModuleConfigurations%)
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define (InputAutomationModuleConfigurations.jinit_2 this jp1 jp2)
+      (cond
+        [(and (JR.namedInstance? jp1 "AbeClientInformationInterface") (JR.namedInstance? jp2 "File"))
+         ((lambda (_abeClientInformation _file)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    
+    (let ([_bytes JR.null][_idFile JR.null][_length JR.null][_data JR.null][_endIndex JR.null][_document JR.null][_nodeList JR.null][_nameNodeList JR.null][_node JR.null][_index JR.null])
+      (let/ec jreturn
+        (JR.send this jm_setHashMap_1 (HashMap.jnew_0))
+        (set! _bytes (JR.newTypedArray #\B 0 100000))
+        (set! _idFile (FileInputStream.jnew_1 _file))
+        (set! _length (JR.send _idFile jm_read_1 _bytes))
+        (set! _data (JR.copyString _bytes))
+        (set! _endIndex (JR.lastIndexOf _data (char->integer #\>)))
+        (set! _document (DomDocumentHelper.jm_create_1 (JR.substring _data 0 (JR.i32 (+ _endIndex 1)))))
+        (set! _nodeList (JR.send _document jm_getElementsByTagName_1 (NewInputAutomationModulesData.jstatic_NAME)))
+        (when (> (JR.send _nodeList jm_getLength_0) 0)
+            (begin
+            (set! _nameNodeList (JR.send _document jm_getElementsByTagName_1 (InputAutomationModuleData.jstatic_NAME)))
+            (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat "Number Of Module(s) Specified: " (JR.str (JR.send _nameNodeList jm_getLength_0))) this "Contructor")
+            (begin
+                (set! _index 0)
+                (let/ec jbreak (let jloop () (when (< _index (JR.send _nameNodeList jm_getLength_0))
+                    (let/ec jcontinue
+                (set! _node (JR.send _nameNodeList jm_item_1 _index))
+                (JR.send this jm_add_1 (InputAutomationModuleConfiguration.jnew_2 _abeClientInformation _node)))
+                    (set! _index (JR.i32 (+ _index 1))) (jloop)))))))))) jp1 jp2)]
+        [else
+         ((lambda (_abeClientInformation _document)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    
+    (let ([_nameNodeList JR.null][_node JR.null][_index JR.null])
+      (let/ec jreturn
+        (JR.send this jm_setHashMap_1 (HashMap.jnew_0))
+        (set! _nameNodeList (JR.send _document jm_getElementsByTagName_1 (InputAutomationModuleData.jstatic_NAME)))
+        (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat "Number Of Module(s) Specified: " (JR.str (JR.send _nameNodeList jm_getLength_0))) this "Contructor")
+        (begin
+            (set! _index 0)
+            (let/ec jbreak (let jloop () (when (< _index (JR.send _nameNodeList jm_getLength_0))
+                (let/ec jcontinue
+            (set! _node (JR.send _nameNodeList jm_item_1 _index))
+            (JR.send this jm_add_1 (InputAutomationModuleConfiguration.jnew_2 _abeClientInformation _node)))
+                (set! _index (JR.i32 (+ _index 1))) (jloop)))))))) jp1 jp2)]))
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define (InputAutomationModuleConfigurations.jnew_2 jp1 jp2)
+  (define this (new InputAutomationModuleConfigurations% [jclass "InputAutomationModuleConfigurations"]))
+  (InputAutomationModuleConfigurations.jinit_2 this jp1 jp2)
+  this)
 
-local InputAutomationModuleConfigurations = {}
-InputAutomationModuleConfigurations.__index = InputAutomationModuleConfigurations
-InputAutomationModuleConfigurations.className = "InputAutomationModuleConfigurations"
+(define (InputAutomationModuleConfigurations.jinit_1 this _inputAutomationModuleConfigurationList)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    
+    (let ([_size JR.null][_inputAutomationModuleConfiguration JR.null][_index JR.null])
+      (let/ec jreturn
+        (JR.send this jm_setHashMap_1 (HashMap.jnew_0))
+        (set! _size (JR.send _inputAutomationModuleConfigurationList jm_size_0))
+        (set! _inputAutomationModuleConfiguration JR.null)
+        (begin
+            (set! _index 0)
+            (let/ec jbreak (let jloop () (when (< _index _size)
+                (let/ec jcontinue
+            (set! _inputAutomationModuleConfiguration (JR.send _inputAutomationModuleConfigurationList jm_get_1 _index))
+            (JR.send this jm_add_1 _inputAutomationModuleConfiguration))
+                (set! _index (JR.i32 (+ _index 1))) (jloop))))))))
+(define (InputAutomationModuleConfigurations.jnew_1 _inputAutomationModuleConfigurationList)
+  (define this (new InputAutomationModuleConfigurations% [jclass "InputAutomationModuleConfigurations"]))
+  (InputAutomationModuleConfigurations.jinit_1 this _inputAutomationModuleConfigurationList)
+  this)
 
-function InputAutomationModuleConfigurations:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.hashMap = nil
-end
-
-function InputAutomationModuleConfigurations.new(...)
-    local count = select("#", ...)
-    if count == 2 then return InputAutomationModuleConfigurations._new2(...)
-    elseif count == 2 then return InputAutomationModuleConfigurations._new2(...)
-    elseif count == 1 then return InputAutomationModuleConfigurations._new1(...)
-    elseif count == 0 then return InputAutomationModuleConfigurations._new0(...)
-    end
-end
-
-
-function InputAutomationModuleConfigurations._new2(abeClientInformation, file)
-    local self = setmetatable({}, InputAutomationModuleConfigurations)
-    self:_init_fields()
-        self:setHashMap(HashMap.new())
-        local bytes = java_new_array(0, 100000)
-        local idFile = FileInputStream.new(file)
-        local length = idFile:read(bytes)
-        local data = string.char(table.unpack(bytes))
-        local endIndex = data:lastIndexOf(">")
-        local document = DomDocumentHelper.create(string.sub(data, (0) + 1, endIndex + 1))
-        local nodeList = document:getElementsByTagName(NewInputAutomationModulesData.NAME)
-        if nodeList:getLength() > 0 then
-            local nameNodeList = document:getElementsByTagName(InputAutomationModuleData.NAME)
-            self.logUtil:putF("Number Of Module(s) Specified: " .. tostring(nameNodeList:getLength()), self, "Contructor")
-            for index = 0, nameNodeList:getLength() - 1 do
-                local node = nameNodeList:item(index)
-                self:add(InputAutomationModuleConfiguration.new(abeClientInformation, node))
-            end
-        end
-    return self
-end
-
-
-function InputAutomationModuleConfigurations._new2(abeClientInformation, document)
-    local self = setmetatable({}, InputAutomationModuleConfigurations)
-    self:_init_fields()
-        self:setHashMap(HashMap.new())
-        local nameNodeList = document:getElementsByTagName(InputAutomationModuleData.NAME)
-        self.logUtil:putF("Number Of Module(s) Specified: " .. tostring(nameNodeList:getLength()), self, "Contructor")
-        for index = 0, nameNodeList:getLength() - 1 do
-            local node = nameNodeList:item(index)
-            self:add(InputAutomationModuleConfiguration.new(abeClientInformation, node))
-        end
-    return self
-end
-
-
-function InputAutomationModuleConfigurations._new1(inputAutomationModuleConfigurationList)
-    local self = setmetatable({}, InputAutomationModuleConfigurations)
-    self:_init_fields()
-        self:setHashMap(HashMap.new())
-        local size = inputAutomationModuleConfigurationList:size()
-        local inputAutomationModuleConfiguration = nil
-        for index = 0, size - 1 do
-            inputAutomationModuleConfiguration = inputAutomationModuleConfigurationList:get(index)
-            self:add(inputAutomationModuleConfiguration)
-        end
-    return self
-end
-
-
-function InputAutomationModuleConfigurations._new0()
-    local self = setmetatable({}, InputAutomationModuleConfigurations)
-    self:_init_fields()
-        self:setHashMap(HashMap.new())
-    return self
-end
-
-
-function InputAutomationModuleConfigurations:add(inputAutomationModuleConfiguration)
-        self:getHashMap():put(inputAutomationModuleConfiguration:getClassName(), inputAutomationModuleConfiguration)
-end
-
-
-function InputAutomationModuleConfigurations:remove(inputAutomationModuleConfiguration)
-        self:getHashMap():remove(inputAutomationModuleConfiguration:getClassName())
-end
-
-
-function InputAutomationModuleConfigurations:getHashMap()
-        return self.hashMap
-end
+(define (InputAutomationModuleConfigurations.jinit_0 this)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    
+    (let ()
+      (let/ec jreturn
+        (JR.send this jm_setHashMap_1 (HashMap.jnew_0)))))
+(define (InputAutomationModuleConfigurations.jnew_0)
+  (define this (new InputAutomationModuleConfigurations% [jclass "InputAutomationModuleConfigurations"]))
+  (InputAutomationModuleConfigurations.jinit_0 this)
+  this)
 
 
-function InputAutomationModuleConfigurations:setHashMap(hashMap)
-        self.hashMap = hashMap
-end
-
-return InputAutomationModuleConfigurations
 

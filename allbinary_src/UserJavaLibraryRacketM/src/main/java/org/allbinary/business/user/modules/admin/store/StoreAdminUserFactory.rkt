@@ -1,55 +1,49 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.business.user.modules.admin.store
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.business.user.modules.admin.store
 
--- local HashMap = require("java.util.HashMap")
-local UserFactoryInterface = require("org.allbinary.business.user.UserFactoryInterface")
-local UserInterface = require("org.allbinary.business.user.UserInterface")
+(require racket/class racket/lazy-require
+  "../../../../../../../allbinary_java.rkt"
+  "../../../../../../../java/util/HashMap.rkt"
+  "../../../../../../../org/allbinary/business/user/UserFactoryInterface.rkt")
+(lazy-require ["./StoreAdminUser.rkt" (StoreAdminUser.jnew_0 StoreAdminUser.jnew_1)])
+(provide (all-defined-out))
+(provide (all-from-out "../../../../../../../org/allbinary/business/user/UserFactoryInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define StoreAdminUserFactory%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.business.user.modules.admin.store.StoreAdminUserFactory")
+    (define/public (jm_getInstance_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (StoreAdminUser.jnew_0)))))
+    (define/public (jm_getInstance_1 _hashMap)
+    (let ()
+      (let/ec jreturn
+        (jreturn (StoreAdminUser.jnew_1 _hashMap)))))))
+(define (StoreAdminUserFactory.jclassValue) StoreAdminUserFactory%)
+(JR.registerType "StoreAdminUserFactory" StoreAdminUserFactory%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local StoreAdminUserFactory = {}
-StoreAdminUserFactory.__index = StoreAdminUserFactory
-StoreAdminUserFactory.className = "StoreAdminUserFactory"
-
-
-function StoreAdminUserFactory.new()
-    local self = setmetatable({}, StoreAdminUserFactory)
-    return self
-end
-
-
--- throws Exception
-function StoreAdminUserFactory:getInstance()
-        return StoreAdminUser.new()
-end
+(define (StoreAdminUserFactory.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
+(define (StoreAdminUserFactory.jnew_0)
+  (define this (new StoreAdminUserFactory% [jclass "StoreAdminUserFactory"]))
+  (StoreAdminUserFactory.jinit_0 this)
+  this)
 
 
--- throws Exception
--- Java overloaded method: Lua keeps the last definition
-function StoreAdminUserFactory:getInstance(hashMap)
-        return StoreAdminUser.new(hashMap)
-end
-
-return StoreAdminUserFactory
 

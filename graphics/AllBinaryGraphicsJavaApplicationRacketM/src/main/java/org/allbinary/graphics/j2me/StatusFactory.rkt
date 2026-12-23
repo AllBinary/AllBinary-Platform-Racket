@@ -1,64 +1,64 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.graphics.j2me
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.graphics.j2me
 
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
+(require racket/class racket/lazy-require
+  "../../../../allbinary_java.rkt")
+(lazy-require ["../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["./MyFrame.rkt" (MyFrame.jstatic_statusJLabel)])
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define StatusFactory%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.j2me.StatusFactory")
+    (field [f_logUtil JR.null])
+    (field [f_SETSTATUS JR.null])
+    (field [f_STATUS_LABEL JR.null])
+    (define/public (jm_setStatusNoLog_1 _status)
+    (let ()
+      (let/ec jreturn
+        (JR.send (MyFrame.jstatic_statusJLabel) jm_setText_1 _status))))
+    (define/public (jm_setStatus_1 _status)
+    (let ()
+      (let/ec jreturn
+        (JR.send this jm_setStatusNoLog_1 _status)
+        (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat (JR.get-field f_STATUS_LABEL this) _status) this (JR.get-field f_SETSTATUS this)))))))
+(define (StatusFactory.jclassValue) StatusFactory%)
+(JR.registerType "StatusFactory" StatusFactory%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define StatusFactory.jcell_instance 'jnone)
+(define (StatusFactory.jstatic_instance)
+  (when (eq? StatusFactory.jcell_instance 'jnone) (set! StatusFactory.jcell_instance (StatusFactory.jnew_0)))
+  StatusFactory.jcell_instance)
+(define (StatusFactory.jsetstatic_instance value) (set! StatusFactory.jcell_instance value))
 
-local StatusFactory = {}
-StatusFactory.__index = StatusFactory
-StatusFactory.className = "StatusFactory"
+(define (StatusFactory.jinit_0 this)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_SETSTATUS this "setStatus")
+    (set-field! f_STATUS_LABEL this "Status: ")
+  (void))
+(define (StatusFactory.jnew_0)
+  (define this (new StatusFactory% [jclass "StatusFactory"]))
+  (StatusFactory.jinit_0 this)
+  this)
 
-function StatusFactory:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.SETSTATUS = "setStatus"
-    self.STATUS_LABEL = "Status: "
-end
-
-function StatusFactory.new()
-    local self = setmetatable({}, StatusFactory)
-    self:_init_fields()
-    return self
-end
-
-
-function StatusFactory.getInstance()
-        return StatusFactory.instance
-end
+(define (StatusFactory.jm_getInstance_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (StatusFactory.jstatic_instance)))))
 
 
-function StatusFactory:setStatusNoLog(status)
-        MyFrame.statusJLabel:setText(status)
-end
-
-
-function StatusFactory:setStatus(status)
-        self:setStatusNoLog(status)
-        self.logUtil:putF(self.STATUS_LABEL .. status, self, self.SETSTATUS)
-end
-
-StatusFactory.instance = StatusFactory.new()
-
-return StatusFactory
 

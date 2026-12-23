@@ -1,62 +1,62 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2022 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.graphics.color
+#lang racket/base
+;; 
+;; AllBinary Open License Version 1 
+;; Copyright (c) 2022 AllBinary 
+;;  
+;; By agreeing to this license you and any business entity you represent are 
+;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;  
+;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;  
+;; Created By: Travis Berthelot 
+;;   
+;; Generated Code Do Not Modify
+;; package org.allbinary.graphics.color
 
--- local awt = require("java.awt")
+(require racket/class racket/lazy-require
+  "../../../../allbinary_java.rkt"
+  "../../../../java/awt/Color.rkt")
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define ColorUtil%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.color.ColorUtil")
+    (define/public (jm_isGreyishOrWhiteLike_1 _color)
+    (let ()
+      (let/ec jreturn
+        (when (or (or (> (abs (JR.i32 (- (JR.send _color jm_getRed_0) (JR.send _color jm_getGreen_0)))) 20) (> (abs (JR.i32 (- (JR.send _color jm_getRed_0) (JR.send _color jm_getBlue_0)))) 20)) (> (abs (JR.i32 (- (JR.send _color jm_getGreen_0) (JR.send _color jm_getBlue_0)))) 20))
+            (begin
+            (jreturn #f)))
+        (jreturn #t))))
+    (define/public (jm_isDark_1 _color)
+    (let ()
+      (let/ec jreturn
+        (when (and (and (< (JR.send _color jm_getRed_0) #x77) (< (JR.send _color jm_getRed_0) #x77)) (< (JR.send _color jm_getRed_0) #x77))
+            (begin
+            (jreturn #t)))
+        (jreturn #f))))))
+(define (ColorUtil.jclassValue) ColorUtil%)
+(JR.registerType "ColorUtil" ColorUtil%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define ColorUtil.jcell_instance 'jnone)
+(define (ColorUtil.jstatic_instance)
+  (when (eq? ColorUtil.jcell_instance 'jnone) (set! ColorUtil.jcell_instance (ColorUtil.jnew_0)))
+  ColorUtil.jcell_instance)
+(define (ColorUtil.jsetstatic_instance value) (set! ColorUtil.jcell_instance value))
 
-local ColorUtil = {}
-ColorUtil.__index = ColorUtil
-ColorUtil.className = "ColorUtil"
+(define (ColorUtil.jinit_0 this)
+  (void))
+(define (ColorUtil.jnew_0)
+  (define this (new ColorUtil% [jclass "ColorUtil"]))
+  (ColorUtil.jinit_0 this)
+  this)
 
-function ColorUtil.new()
-    local self = setmetatable({}, ColorUtil)
-    return self
-end
-
-
-function ColorUtil.getInstance()
-        return ColorUtil.instance
-end
-
-
-function ColorUtil:isGreyishOrWhiteLike(color)
-        if math.abs(color:getRed() - color:getGreen()) > 20 or math.abs(color:getRed() - color:getBlue()) > 20 or math.abs(color:getGreen() - color:getBlue()) > 20 then
-            return false
-        end
-        return true
-end
+(define (ColorUtil.jm_getInstance_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (ColorUtil.jstatic_instance)))))
 
 
-function ColorUtil:isDark(color)
-        if color:getRed() < 0x77 and color:getRed() < 0x77 and color:getRed() < 0x77 then
-            return true
-        end
-        return false
-end
-
-ColorUtil.instance = ColorUtil.new()
-
-return ColorUtil
 

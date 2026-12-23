@@ -30,7 +30,7 @@
     (define/override (jm_onPressGameKeyEvent_1 _gameKeyEvent)
     (let ()
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this (JR.get-field f_ON_PRESS_GAME_KEY (JR.get-field f_gameInputStrings this)) _e)))])
             (super jm_onPressGameKeyEvent_1 _gameKeyEvent)
             (when (JR.send (JR.get-field f_timeHelper this) jm_isTimeTNT_0)
@@ -40,7 +40,7 @@
     (define/override (jm_onDownGameKeyEvent_1 _gameKeyEvent)
     (let ()
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this (JR.get-field f_ON_DOWN_GAME_KEY (JR.get-field f_gameInputStrings this)) _e)))])
             (super jm_onDownGameKeyEvent_1 _gameKeyEvent)
             (when (JR.send (JR.get-field f_timeHelper this) jm_isTimeTNT_0)
@@ -50,7 +50,7 @@
     (define/override (jm_onUpGameKeyEvent_1 _gameKeyEvent)
     (let ()
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this (JR.get-field f_ON_UP_GAME_KEY (JR.get-field f_gameInputStrings this)) _e)))])
             (super jm_onUpGameKeyEvent_1 _gameKeyEvent)
             (when (JR.send (JR.get-field f_timeHelper this) jm_isTimeTNT_0)
@@ -60,7 +60,7 @@
     (define/override (jm_onMotionGestureEvent_1 _motionGestureEvent)
     (let ()
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this "onMotionGestureEvent" _e)))])
             (super jm_onMotionGestureEvent_1 _motionGestureEvent)
             (when (JR.send (JR.get-field f_timeHelper this) jm_isTimeTNT_0)

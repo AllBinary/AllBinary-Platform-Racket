@@ -1,75 +1,59 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.input.automation.module.generic
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.input.automation.module.generic
 
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
-local GenericProfile = require("org.allbinary.input.automation.module.generic.configuration.profile.GenericProfile")
-local GenericProfileDataWorkerType = require("org.allbinary.input.automation.module.generic.configuration.profile.GenericProfileDataWorkerType")
-local SavedCaptureGenericProfileDataWorkerType = require("org.allbinary.input.automation.module.generic.configuration.profile.SavedCaptureGenericProfileDataWorkerType")
-local CaptureWorkerInterface = require("org.allbinary.input.media.image.capture.CaptureWorkerInterface")
-local ScreenCaptureImagesWorker = require("org.allbinary.input.media.image.capture.ScreenCaptureImagesWorker")
+(require racket/class racket/lazy-require
+  "../../../../../../allbinary_java.rkt")
+(lazy-require ["../../../../../../org/allbinary/input/automation/module/generic/configuration/profile/GenericProfileDataWorkerType.rkt" (GenericProfileDataWorkerType.jstatic_SCREEN_CAPTURE GenericProfileDataWorkerType.jstatic_SAVED_CAPTURE)])
+(lazy-require ["../../../../../../org/allbinary/input/media/image/capture/ScreenCaptureImagesWorker.rkt" (ScreenCaptureImagesWorker.jnew_0)])
+(lazy-require ["./SavedCaptureImagesWorker.rkt" (SavedCaptureImagesWorker.jnew_1)])
+(provide (all-defined-out))
 
--- Java library Throwable. tostring gives the message like Java getMessage.
-local function java_exception(className, message, cause)
-    if cause == nil and type(message) == "table" then
-        cause = message
-        message = tostring(message)
-    end
-    local exception = {className = className, message = message, cause = cause}
-    function exception:getMessage() return self.message end
-    function exception:getCause() return self.cause end
-    function exception:printStackTrace() print(debug.traceback(tostring(self))) end
-    return setmetatable(exception, {__tostring = function(self) if self.message ~= nil then return tostring(self.message) end return self.className end})
-end
+(define GenericProfileCaptureWorkerFactory%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.input.automation.module.generic.GenericProfileCaptureWorkerFactory")))
+(define (GenericProfileCaptureWorkerFactory.jclassValue) GenericProfileCaptureWorkerFactory%)
+(JR.registerType "GenericProfileCaptureWorkerFactory" GenericProfileCaptureWorkerFactory%)
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define (GenericProfileCaptureWorkerFactory.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
+(define (GenericProfileCaptureWorkerFactory.jnew_0)
+  (define this (new GenericProfileCaptureWorkerFactory% [jclass "GenericProfileCaptureWorkerFactory"]))
+  (GenericProfileCaptureWorkerFactory.jinit_0 this)
+  this)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define (GenericProfileCaptureWorkerFactory.jm_getInstance_1 _genericProfile)
+    (let ([_vector JR.null][_size JR.null][_genericProfileDataWorkerType JR.null][_index JR.null])
+      (let/ec jreturn
+        (set! _vector (JR.send _genericProfile jm_getGenericProfileDataWorkerTypeVector_0))
+        (set! _size (JR.send _vector jm_size_0))
+        (begin
+            (set! _index 0)
+            (let/ec jbreak (let jloop () (when (< _index _size)
+                (let/ec jcontinue
+            (set! _genericProfileDataWorkerType (JR.send _vector jm_get_1 _index))
+            (if (eq? _genericProfileDataWorkerType (GenericProfileDataWorkerType.jstatic_SCREEN_CAPTURE))
+                (begin
+                (jreturn (ScreenCaptureImagesWorker.jnew_0)))
+                (when (eq? _genericProfileDataWorkerType (GenericProfileDataWorkerType.jstatic_SAVED_CAPTURE))
+                (begin
+                (jreturn (SavedCaptureImagesWorker.jnew_1 _genericProfileDataWorkerType))))))
+                (set! _index (JR.i32 (+ _index 1))) (jloop)))))
+        (raise (JR.newException "Exception" "No CaptureWorkerInterface specified in GenericProfile")))))
 
-local GenericProfileCaptureWorkerFactory = {}
-GenericProfileCaptureWorkerFactory.__index = GenericProfileCaptureWorkerFactory
-GenericProfileCaptureWorkerFactory.className = "GenericProfileCaptureWorkerFactory"
 
-
-function GenericProfileCaptureWorkerFactory.new()
-    local self = setmetatable({}, GenericProfileCaptureWorkerFactory)
-    return self
-end
-
-
--- throws Exception
-function GenericProfileCaptureWorkerFactory.getInstance(genericProfile)
-        local vector = genericProfile:getGenericProfileDataWorkerTypeVector()
-        local size = vector:size()
-        for index = 0, size - 1 do
-            local genericProfileDataWorkerType = vector:get(index)
-            if genericProfileDataWorkerType == GenericProfileDataWorkerType.SCREEN_CAPTURE then
-                return ScreenCaptureImagesWorker.new()
-            elseif genericProfileDataWorkerType == GenericProfileDataWorkerType.SAVED_CAPTURE then
-                return SavedCaptureImagesWorker.new(genericProfileDataWorkerType)
-            end
-        end
-        error(java_exception("Exception", "No CaptureWorkerInterface specified in GenericProfile"), 0)
-end
-
-return GenericProfileCaptureWorkerFactory
 

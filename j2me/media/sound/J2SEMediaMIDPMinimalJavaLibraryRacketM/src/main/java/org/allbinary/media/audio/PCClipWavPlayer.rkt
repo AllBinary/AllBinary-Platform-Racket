@@ -52,7 +52,7 @@
       [janon_m1 (lambda (janonSelf)
     (let ()
       (let/ec jreturn
-                (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+                (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
                     (PreLogUtil.jm_putOE_4 (get-field f_EXCEPTION (get-field f_commonStrings this)) janonSelf (get-field f_PROCESS (get-field f_commonStrings this)) _e)))])
                     (send this jm_close2_0)))))]
       [janon (new (class (ARunnable.jclassValue) (super-new)
@@ -77,7 +77,7 @@
       [janon_m1 (lambda (janonSelf)
     (let ()
       (let/ec jreturn
-                (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+                (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
                     (PreLogUtil.jm_putOE_4 (get-field f_EXCEPTION (get-field f_commonStrings this)) janonSelf (get-field f_PROCESS (get-field f_commonStrings this)) _e)))])
                     (send this jm_start2_0)))))]
       [janon (new (class (ARunnable.jclassValue) (super-new)
@@ -106,7 +106,7 @@
       [janon_m1 (lambda (janonSelf)
     (let ()
       (let/ec jreturn
-                (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+                (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
                     (PreLogUtil.jm_putOE_4 (get-field f_EXCEPTION (get-field f_commonStrings this)) janonSelf (get-field f_PROCESS (get-field f_commonStrings this)) _e)))])
                     (send this jm_stop2_0)))))]
       [janon (new (class (ARunnable.jclassValue) (super-new)
@@ -130,20 +130,20 @@
     (define/override (jm_setVolume_2 _leftVolume _rightVolume)
     (let ()
       (let/ec jreturn
-        (JR.send this jm_setVolumeF_1 (/ (JR.toDouble _leftVolume) 100.0)))))
+        (JR.send this jm_setVolumeF_1 (JR.f32 (JR.fdiv (JR.f32 _leftVolume) (JR.f32 100.0)))))))
     (define/public (jm_getVolume_0)
     (let ([_masterGainFloatControl JR.null])
       (let/ec jreturn
         (set! _masterGainFloatControl (JR.send (JR.get-field f_clip this) jm_getControl_1 (JR.get-field f_MASTER_GAIN (FloatControl.jstatic_Type))))
-        (jreturn (JR.toDouble (pow 10.0 (/ (JR.send _masterGainFloatControl jm_getValue_0) 20.0)))))))
+        (jreturn (JR.f32 (pow (JR.f32 10.0) (JR.fdiv (JR.send _masterGainFloatControl jm_getValue_0) (JR.f32 20.0))))))))
     (define/public (jm_setVolumeF_1 _volume)
     (let ([_masterGainFloatControl JR.null])
       (let/ec jreturn
-        (when (or (< _volume 0.0) (> _volume 1.0))
+        (when (or (< _volume (JR.f32 0.0)) (> _volume (JR.f32 1.0)))
             (begin
-            (raise (JR.newException "IllegalArgumentException" (JR.concat "Volume: " (JR.float _volume))))))
+            (raise (JR.newException "IllegalArgumentException" (JR.concat "Volume: " (JR.floatString _volume))))))
         (set! _masterGainFloatControl (JR.send (JR.get-field f_clip this) jm_getControl_1 (JR.get-field f_MASTER_GAIN (FloatControl.jstatic_Type))))
-        (JR.send _masterGainFloatControl jm_setValue_1 (* 20.0 (JR.toDouble (log10 _volume)))))))
+        (JR.send _masterGainFloatControl jm_setValue_1 (JR.f32 (* (JR.f32 20.0) (JR.f32 (log10 _volume))))))))
     (define/override (jm_getDuration_0)
     (let ()
       (let/ec jreturn
@@ -175,7 +175,7 @@
       (let/ec jreturn
         (set! _audioInputStream (AudioInputStream.jnew_3 (ByteArrayInputStream.jnew_1 (JR.get-field f_NULL_BYTE_ARRAY (NullUtil.jm_getInstance_0))) (NullAudioFormat.jstatic_NULL_AUDIO_FORMAT) 0))
         (set! _clip (NullClip.jnew_0))
-        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this (JR.get-field f_CONSTRUCTOR (JR.get-field f_commonStrings this)) _e)))])
             (set! _audioInputStream (AudioSystem.jm_getAudioInputStream_1 _inputStream))
             (set! _clip (JR.send this jm_create_1 _audioInputStream))

@@ -21,20 +21,22 @@
 (define Capital%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.layer.capital.Capital")
     (field [f_value 0])
     (define/public (jm_getTotalMoney_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_value this)))))
+        (jreturn (JR.get-field f_value this)))))
     (define/public (jm_removeMoney_1 _points)
     (let ()
       (let/ec jreturn
-        (set-field! f_value this (JR.i32 (- (get-field f_value this) _points))))))
+        (JR.update! (JR.get-field f_value this) jold (JR.i32 (- jold _points))))))
     (define/public (jm_addMoney_1 _points)
     (let ()
       (let/ec jreturn
-        (set-field! f_value this (JR.i32 (+ (get-field f_value this) _points))))))))
+        (JR.update! (JR.get-field f_value this) jold (JR.i32 (+ jold _points))))))))
 (define (Capital.jclassValue) Capital%)
+(JR.registerType "Capital" Capital%)
 
 (define (Capital.jinit_0 this)
     

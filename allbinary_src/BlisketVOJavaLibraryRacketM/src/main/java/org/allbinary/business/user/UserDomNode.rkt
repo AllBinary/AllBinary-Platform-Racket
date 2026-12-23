@@ -1,76 +1,64 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.business.user
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.business.user
 
--- local HashMap = require("java.util.HashMap")
-local EntryData = require("org.allbinary.business.entry.EntryData")
-local TableMappingInterface = require("org.allbinary.data.tables.TableMappingInterface")
-local DomNodeInterface = require("org.allbinary.data.tree.dom.DomNodeInterface")
-local ModDomHelper = require("org.allbinary.data.tree.dom.ModDomHelper")
-local StringUtil = require("org.allbinary.logic.string.StringUtil")
-local Document = require("org.w3c.dom.Document")
-local Node = require("org.w3c.dom.Node")
+(require racket/class racket/lazy-require
+  "../../../../allbinary_java.rkt"
+  "../../../../java/util/HashMap.rkt"
+  "../../../../org/allbinary/data/tree/dom/DomNodeInterface.rkt")
+(lazy-require ["../../../../org/allbinary/business/entry/EntryData.rkt" (EntryData.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/data/tree/dom/ModDomHelper.rkt" (ModDomHelper.jm_createNameValueNodes_3)])
+(lazy-require ["../../../../org/allbinary/logic/string/StringUtil.rkt" (StringUtil.jm_getInstance_0)])
+(lazy-require ["./UserData.rkt" (UserData.jstatic_PASSWORD UserData.jstatic_NAME)])
+(provide (all-defined-out))
+(provide (all-from-out "../../../../org/allbinary/data/tree/dom/DomNodeInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define UserDomNode%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.business.user.UserDomNode")
+    (field [f_dataMappingInterface JR.null])
+    (define/public (jm_toXmlNode_1 _document)
+    (let ([_EMPTY_STRING JR.null][_hashMap JR.null])
+      (let/ec jreturn
+        (set! _EMPTY_STRING (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
+        (set! _hashMap (JR.send (JR.get-field f_dataMappingInterface this) jm_toHashMap_0))
+        (JR.send _hashMap jm_put_2 (JR.get-field f_LASTMODIFIED (EntryData.jm_getInstance_0)) _EMPTY_STRING)
+        (JR.send _hashMap jm_put_2 (JR.get-field f_ENCRYPTION (EntryData.jm_getInstance_0)) _EMPTY_STRING)
+        (JR.send _hashMap jm_put_2 (UserData.jstatic_PASSWORD) _EMPTY_STRING)
+        (jreturn (ModDomHelper.jm_createNameValueNodes_3 _document (UserData.jstatic_NAME) _hashMap)))))
+    (define/public (jm_toXmlDoc_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn JR.null))))
+    (define/public (jm_view_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn JR.null))))))
+(define (UserDomNode.jclassValue) UserDomNode%)
+(JR.registerType "UserDomNode" UserDomNode%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local UserDomNode = {}
-UserDomNode.__index = UserDomNode
-UserDomNode.className = "UserDomNode"
-
-function UserDomNode:_init_fields()
-    self.dataMappingInterface = nil
-end
-
-
-function UserDomNode.new(dataMappingInterface)
-    local self = setmetatable({}, UserDomNode)
-    self:_init_fields()
-        self.dataMappingInterface = dataMappingInterface
-    return self
-end
-
-
--- throws Exception
-function UserDomNode:toXmlNode(document)
-        local EMPTY_STRING = StringUtil.getInstance().EMPTY_STRING
-        local hashMap = self.dataMappingInterface:toHashMap()
-        hashMap:put(EntryData.getInstance().LASTMODIFIED, EMPTY_STRING)
-        hashMap:put(EntryData.getInstance().ENCRYPTION, EMPTY_STRING)
-        hashMap:put(UserData.PASSWORD, EMPTY_STRING)
-        return ModDomHelper.createNameValueNodes(document, UserData.NAME, hashMap)
-end
-
-
--- throws Exception
-function UserDomNode:toXmlDoc()
-        return nil
-end
+(define (UserDomNode.jinit_1 this _dataMappingInterface)
+    
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_dataMappingInterface this _dataMappingInterface))))
+(define (UserDomNode.jnew_1 _dataMappingInterface)
+  (define this (new UserDomNode% [jclass "UserDomNode"]))
+  (UserDomNode.jinit_1 this _dataMappingInterface)
+  this)
 
 
--- throws Exception
-function UserDomNode:view()
-        return nil
-end
-
-return UserDomNode
 

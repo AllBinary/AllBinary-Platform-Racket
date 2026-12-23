@@ -1,69 +1,55 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.media.image.comparison
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.media.image.comparison
 
--- local awt = require("java.awt")
--- local BufferedImage = require("java.awt.image.BufferedImage")
-local GPoint = require("org.allbinary.graphics.GPoint")
+(require racket/class racket/lazy-require
+  "../../../../../allbinary_java.rkt"
+  "../../../../../java/awt/Rectangle.rkt"
+  "../../../../../java/awt/Color.rkt"
+  "../../../../../java/awt/image/BufferedImage.rkt")
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define ImageComparatorConstraintsInterface%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.image.comparison.ImageComparatorConstraintsInterface")
+    (define/public (jm_getMaxNonMatchingPixelDeltas_0)
+      (raise (JR.newException "AbstractMethodError" "getMaxNonMatchingPixelDeltas")))
+    (define/public (jm_isCollisionWithAvoidRectangles_1 jp1)
+      (cond
+        [(and (JR.namedInstance? jp1 "Rectangle"))
+         ((lambda (_rectangle)
+      (raise (JR.newException "AbstractMethodError" "isCollisionWithAvoidRectangles"))) jp1)]
+        [else
+         ((lambda (_point)
+      (raise (JR.newException "AbstractMethodError" "isCollisionWithAvoidRectangles"))) jp1)]))
+    (define/public (jm_isColorAllowed_3 _frame _point _color)
+      (raise (JR.newException "AbstractMethodError" "isColorAllowed")))
+    (define/public (jm_isImageValid_1 _bufferedImage)
+      (raise (JR.newException "AbstractMethodError" "isImageValid")))
+    (define/public (jm_isFrameAllowed_1 _frame)
+      (raise (JR.newException "AbstractMethodError" "isFrameAllowed")))))
+(define (ImageComparatorConstraintsInterface.jclassValue) ImageComparatorConstraintsInterface%)
+(JR.registerType "ImageComparatorConstraintsInterface" ImageComparatorConstraintsInterface%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
--- Java interface
-local ImageComparatorConstraintsInterface = {}
-ImageComparatorConstraintsInterface.__index = ImageComparatorConstraintsInterface
-ImageComparatorConstraintsInterface.className = "ImageComparatorConstraintsInterface"
-
-
-function ImageComparatorConstraintsInterface:getMaxNonMatchingPixelDeltas()
-    error("abstract method getMaxNonMatchingPixelDeltas")
-end
-
-
-function ImageComparatorConstraintsInterface:isCollisionWithAvoidRectangles(rectangle)
-    error("abstract method isCollisionWithAvoidRectangles")
-end
-
-
--- Java overloaded method: Lua keeps the last definition
-function ImageComparatorConstraintsInterface:isCollisionWithAvoidRectangles(point)
-    error("abstract method isCollisionWithAvoidRectangles")
-end
-
-
-function ImageComparatorConstraintsInterface:isColorAllowed(frame, point, color)
-    error("abstract method isColorAllowed")
-end
+(define (ImageComparatorConstraintsInterface.jinit_0 this)
+  (void))
+(define (ImageComparatorConstraintsInterface.jnew_0)
+  (define this (new ImageComparatorConstraintsInterface% [jclass "ImageComparatorConstraintsInterface"]))
+  (ImageComparatorConstraintsInterface.jinit_0 this)
+  this)
 
 
--- throws Exception
-function ImageComparatorConstraintsInterface:isImageValid(bufferedImage)
-    error("abstract method isImageValid")
-end
-
-
-function ImageComparatorConstraintsInterface:isFrameAllowed(frame)
-    error("abstract method isFrameAllowed")
-end
-
-return ImageComparatorConstraintsInterface
 

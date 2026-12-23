@@ -25,50 +25,52 @@
 (define RTSLayer2SelectedLogHelper%
   (class RTSLayer2LogHelper%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.layer.RTSLayer2SelectedLogHelper")
     (field [f_logUtil JR.null])
     (field [f_TRACK_TO_FIRE_OR_MOVE JR.null])
     (field [f_BUILDING_CHASE JR.null])
     (define/override (jm_steeringUp_1 _pathFindingLayerInterface)
     (let ()
       (let/ec jreturn
-        (send (get-field f_logUtil this) jm_putF_3 (send (send (send (StringMaker.jnew_0) jm_append_1 (send _pathFindingLayerInterface jm_getName_0)) jm_append_1 " steering - Up") jm_toString_0) this (get-field f_TRACK_TO_FIRE_OR_MOVE this)))))
+        (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.send (JR.send (JR.send (StringMaker.jnew_0) jm_append_1 (JR.send _pathFindingLayerInterface jm_getName_0)) jm_append_1 " steering - Up") jm_toString_0) this (JR.get-field f_TRACK_TO_FIRE_OR_MOVE this)))))
     (define/override (jm_steeringFireOrStop_1 _pathFindingLayerInterface)
     (let ()
       (let/ec jreturn
-        (send (get-field f_logUtil this) jm_putF_3 (send (send (send (StringMaker.jnew_0) jm_append_1 (send _pathFindingLayerInterface jm_getName_0)) jm_append_1 " steering - Fire/All Stop") jm_toString_0) this (get-field f_TRACK_TO_FIRE_OR_MOVE this)))))
+        (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.send (JR.send (JR.send (StringMaker.jnew_0) jm_append_1 (JR.send _pathFindingLayerInterface jm_getName_0)) jm_append_1 " steering - Fire/All Stop") jm_toString_0) this (JR.get-field f_TRACK_TO_FIRE_OR_MOVE this)))))
     (define/override (jm_buildingAbove_1 _pathFindingLayerInterface)
     (let ()
       (let/ec jreturn
-        (send (get-field f_logUtil this) jm_putF_3 (send (send (send (StringMaker.jnew_0) jm_append_1 (send _pathFindingLayerInterface jm_getName_0)) jm_append_1 " Building Above") jm_toString_0) this (get-field f_BUILDING_CHASE this)))))
+        (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.send (JR.send (JR.send (StringMaker.jnew_0) jm_append_1 (JR.send _pathFindingLayerInterface jm_getName_0)) jm_append_1 " Building Above") jm_toString_0) this (JR.get-field f_BUILDING_CHASE this)))))
     (define/override (jm_buildingChaseLeft_2 _pathFindingLayerInterface _angle)
     (let ()
       (let/ec jreturn
-        (send (get-field f_logUtil this) jm_putF_3 (send (send (send (send (StringMaker.jnew_0) jm_append_1 (send _pathFindingLayerInterface jm_getName_0)) jm_append_1 " steering - Going Left: ") jm_appendint_1 _angle) jm_toString_0) this (get-field f_BUILDING_CHASE this)))))
+        (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.send (JR.send (JR.send (JR.send (StringMaker.jnew_0) jm_append_1 (JR.send _pathFindingLayerInterface jm_getName_0)) jm_append_1 " steering - Going Left: ") jm_appendint_1 _angle) jm_toString_0) this (JR.get-field f_BUILDING_CHASE this)))))
     (define/override (jm_buildingChaseRight_2 _pathFindingLayerInterface _angle)
     (let ()
       (let/ec jreturn
-        (send (get-field f_logUtil this) jm_putF_3 (send (send (send (send (StringMaker.jnew_0) jm_append_1 (send _pathFindingLayerInterface jm_getName_0)) jm_append_1 " steering - Going Right: ") jm_appendint_1 _angle) jm_toString_0) this (get-field f_BUILDING_CHASE this)))))
+        (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.send (JR.send (JR.send (JR.send (StringMaker.jnew_0) jm_append_1 (JR.send _pathFindingLayerInterface jm_getName_0)) jm_append_1 " steering - Going Right: ") jm_appendint_1 _angle) jm_toString_0) this (JR.get-field f_BUILDING_CHASE this)))))
     (define/override (jm_buildingDown_1 _pathFindingLayerInterface)
     (let ()
       (let/ec jreturn
-        (send (get-field f_logUtil this) jm_putF_3 (send (send (send (StringMaker.jnew_0) jm_append_1 (send _pathFindingLayerInterface jm_getName_0)) jm_append_1 " Building Below") jm_toString_0) this (get-field f_BUILDING_CHASE this)))))
+        (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.send (JR.send (JR.send (StringMaker.jnew_0) jm_append_1 (JR.send _pathFindingLayerInterface jm_getName_0)) jm_append_1 " Building Below") jm_toString_0) this (JR.get-field f_BUILDING_CHASE this)))))
     (define/override (jm_buildingChaseDown_2 _pathFindingLayerInterface _angle)
     (let ()
       (let/ec jreturn
-        (send (get-field f_logUtil this) jm_putF_3 (send (send (send (send (StringMaker.jnew_0) jm_append_1 (send _pathFindingLayerInterface jm_getName_0)) jm_append_1 " steering - Going Down: ") jm_appendint_1 _angle) jm_toString_0) this (get-field f_BUILDING_CHASE this)))))
+        (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.send (JR.send (JR.send (JR.send (StringMaker.jnew_0) jm_append_1 (JR.send _pathFindingLayerInterface jm_getName_0)) jm_append_1 " steering - Going Down: ") jm_appendint_1 _angle) jm_toString_0) this (JR.get-field f_BUILDING_CHASE this)))))
     (define/override (jm_buildingChaseUp_2 _pathFindingLayerInterface _angle)
     (let ()
       (let/ec jreturn
-        (send (get-field f_logUtil this) jm_putF_3 (send (send (send (send (StringMaker.jnew_0) jm_append_1 (send _pathFindingLayerInterface jm_getName_0)) jm_append_1 " steering - Going Up: ") jm_appendint_1 _angle) jm_toString_0) this (get-field f_BUILDING_CHASE this)))))
+        (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.send (JR.send (JR.send (JR.send (StringMaker.jnew_0) jm_append_1 (JR.send _pathFindingLayerInterface jm_getName_0)) jm_append_1 " steering - Going Up: ") jm_appendint_1 _angle) jm_toString_0) this (JR.get-field f_BUILDING_CHASE this)))))
     (define/public (jm_buildingLeft_1 _pathFindingLayerInterface)
     (let ()
       (let/ec jreturn
-        (send (get-field f_logUtil this) jm_putF_3 (send (send (send (StringMaker.jnew_0) jm_append_1 (send _pathFindingLayerInterface jm_getName_0)) jm_append_1 " Building Left") jm_toString_0) this (get-field f_BUILDING_CHASE this)))))
+        (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.send (JR.send (JR.send (StringMaker.jnew_0) jm_append_1 (JR.send _pathFindingLayerInterface jm_getName_0)) jm_append_1 " Building Left") jm_toString_0) this (JR.get-field f_BUILDING_CHASE this)))))
     (define/public (jm_buildingRight_1 _pathFindingLayerInterface)
     (let ()
       (let/ec jreturn
-        (send (get-field f_logUtil this) jm_putF_3 (send (send (send (StringMaker.jnew_0) jm_append_1 (send _pathFindingLayerInterface jm_getName_0)) jm_append_1 " Building Right") jm_toString_0) this (get-field f_BUILDING_CHASE this)))))))
+        (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.send (JR.send (JR.send (StringMaker.jnew_0) jm_append_1 (JR.send _pathFindingLayerInterface jm_getName_0)) jm_append_1 " Building Right") jm_toString_0) this (JR.get-field f_BUILDING_CHASE this)))))))
 (define (RTSLayer2SelectedLogHelper.jclassValue) RTSLayer2SelectedLogHelper%)
+(JR.registerType "RTSLayer2SelectedLogHelper" RTSLayer2SelectedLogHelper%)
 
 (JR.registerClass! RTSLayer2SelectedLogHelper% RTSLayer2LogHelper% #f)
 

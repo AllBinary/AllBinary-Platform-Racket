@@ -22,6 +22,7 @@
 (define ImageToRotationImageArrayUtil%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.image.ImageToRotationImageArrayUtil")
     (define/public (jm_generate_3 _image _angleIncrement _totalAngle)
     (let ([_imageRotationUtil JR.null][_totalFrames JR.null][_imageArray JR.null][_index JR.null])
       (let/ec jreturn
@@ -33,10 +34,11 @@
             (set! _index 1)
             (let/ec jbreak (let jloop () (when (< _index _totalFrames)
                 (let/ec jcontinue
-            (vector-set! _imageArray _index (send _imageRotationUtil jm_createRotatedImage_2 _image (JR.i32 (* _index _angleIncrement)))))
+            (vector-set! _imageArray _index (JR.send _imageRotationUtil jm_createRotatedImage_2 _image (JR.i32 (* _index _angleIncrement)))))
                 (set! _index (JR.i32 (+ _index 1))) (jloop)))))
         (jreturn _imageArray))))))
 (define (ImageToRotationImageArrayUtil.jclassValue) ImageToRotationImageArrayUtil%)
+(JR.registerType "ImageToRotationImageArrayUtil" ImageToRotationImageArrayUtil%)
 
 (define ImageToRotationImageArrayUtil.jcell_instance 'jnone)
 (define (ImageToRotationImageArrayUtil.jstatic_instance)

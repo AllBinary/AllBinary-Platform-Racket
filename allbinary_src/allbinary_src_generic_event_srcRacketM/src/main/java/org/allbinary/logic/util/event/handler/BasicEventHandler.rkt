@@ -29,6 +29,7 @@
 (define BasicEventHandler%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.util.event.handler.BasicEventHandler")
     (field [f_logUtil JR.null])
     (field [f_eventListenerInterfaceList JR.null])
     (define/override (jm_toString_0)
@@ -36,66 +37,67 @@
       (let/ec jreturn
         (set! _stringBuffer (StringMaker.jnew_0))
         (set! _LISTENER " Listener: ")
-        (send _stringBuffer jm_append_1 "Total Listeners: ")
-        (send _stringBuffer jm_appendint_1 (send (get-field f_eventListenerInterfaceList this) jm_size_0))
+        (JR.send _stringBuffer jm_append_1 "Total Listeners: ")
+        (JR.send _stringBuffer jm_appendint_1 (JR.send (JR.get-field f_eventListenerInterfaceList this) jm_size_0))
         (set! _eventListenerInterface JR.null)
         (set! _index 0)
-        (let/ec jbreak (let jloop () (when (< _index (send (get-field f_eventListenerInterfaceList this) jm_size_0))
+        (let/ec jbreak (let jloop () (when (< _index (JR.send (JR.get-field f_eventListenerInterfaceList this) jm_size_0))
                 (let/ec jcontinue
-            (with-handlers ([(lambda (jerror) #t) (lambda (_e)
+            (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
                 (set! _commonStrings (CommonStrings.jm_getInstance_0))
-                (send (get-field f_logUtil this) jm_put_4 (get-field f_EXCEPTION _commonStrings) this (get-field f_TOSTRING _commonStrings) _e))])
-                (set! _eventListenerInterface (vector-ref (get-field f_objectArray (get-field f_eventListenerInterfaceList this)) _index))
-                (send _stringBuffer jm_append_1 _LISTENER)
-                (send _stringBuffer jm_append_1 (send (StringUtil.jm_getInstance_0) jm_toString_1 _eventListenerInterface)))
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION _commonStrings) this (JR.get-field f_TOSTRING _commonStrings) _e)))])
+                (set! _eventListenerInterface (vector-ref (JR.get-field f_objectArray (JR.get-field f_eventListenerInterfaceList this)) _index))
+                (JR.send _stringBuffer jm_append_1 _LISTENER)
+                (JR.send _stringBuffer jm_append_1 (JR.send (StringUtil.jm_getInstance_0) jm_toString_1 _eventListenerInterface)))
             (set! _index (JR.i32 (+ _index 1)))) (jloop))))
-        (jreturn (send _stringBuffer jm_toString_0)))))
+        (jreturn (JR.send _stringBuffer jm_toString_0)))))
     (define/public (jm_removeAllListeners_0)
     (let ()
       (let/ec jreturn
-        (set-field! f_eventListenerInterfaceList this (BasicArrayListD.jnew_0)))))
+        (JR.set-field! f_eventListenerInterfaceList this (BasicArrayListD.jnew_0)))))
     (define/public (jm_addListenerSingleThreaded_1 _eventListenerInterface)
     (let ()
       (let/ec jreturn
-        (when (not (send (get-field f_eventListenerInterfaceList this) jm_contains_1 _eventListenerInterface))
+        (when (not (JR.send (JR.get-field f_eventListenerInterfaceList this) jm_contains_1 _eventListenerInterface))
             (begin
-            (send (get-field f_eventListenerInterfaceList this) jm_add_1 _eventListenerInterface))))))
+            (JR.send (JR.get-field f_eventListenerInterfaceList this) jm_add_1 _eventListenerInterface))))))
     (define/public (jm_addListenerInterface_1 _eventListenerInterface)
     (let ()
       (let/ec jreturn
-        (when (not (send (get-field f_eventListenerInterfaceList this) jm_contains_1 _eventListenerInterface))
+        (when (not (JR.send (JR.get-field f_eventListenerInterfaceList this) jm_contains_1 _eventListenerInterface))
             (begin
-            (send (get-field f_eventListenerInterfaceList this) jm_add_1 _eventListenerInterface))))))
+            (JR.send (JR.get-field f_eventListenerInterfaceList this) jm_add_1 _eventListenerInterface))))))
     (define/public (jm_removeListenerSingleThreaded_1 _eventListenerInterface)
     (let ()
       (let/ec jreturn
-        (send (get-field f_eventListenerInterfaceList this) jm_remove_1 _eventListenerInterface))))
+        (JR.send (JR.get-field f_eventListenerInterfaceList this) jm_remove_1 _eventListenerInterface))))
     (define/public (jm_removeListener_1 _eventListenerInterface)
     (let ()
       (let/ec jreturn
-        (send (get-field f_eventListenerInterfaceList this) jm_remove_1 _eventListenerInterface))))
+        (JR.send (JR.get-field f_eventListenerInterfaceList this) jm_remove_1 _eventListenerInterface))))
     (define/public (jm_fireEvent_1 _eventObject)
     (let ([_index JR.null][_eventListenerInterface JR.null][_commonStrings JR.null])
       (let/ec jreturn
         (set! _index 0)
         (set! _eventListenerInterface JR.null)
-        (let/ec jbreak (let jloop () (when (< _index (send (get-field f_eventListenerInterfaceList this) jm_size_0))
+        (let/ec jbreak (let jloop () (when (< _index (JR.send (JR.get-field f_eventListenerInterfaceList this) jm_size_0))
                 (let/ec jcontinue
-            (with-handlers ([(lambda (jerror) #t) (lambda (_e)
+            (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
                 (set! _commonStrings (CommonStrings.jm_getInstance_0))
-                (send (get-field f_logUtil this) jm_put_4 (get-field f_EXCEPTION _commonStrings) this (get-field f_FIRE_EVENT (EventStrings.jm_getInstance_0)) _e))])
-                (set! _eventListenerInterface (vector-ref (get-field f_objectArray (get-field f_eventListenerInterfaceList this)) _index))
-                (send this jm_process_2 _eventObject _eventListenerInterface))
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION _commonStrings) this (JR.get-field f_FIRE_EVENT (EventStrings.jm_getInstance_0)) _e)))])
+                (set! _eventListenerInterface (vector-ref (JR.get-field f_objectArray (JR.get-field f_eventListenerInterfaceList this)) _index))
+                (JR.send this jm_process_2 _eventObject _eventListenerInterface))
             (set! _index (JR.i32 (+ _index 1)))) (jloop)))))))
     (define/public (jm_process_2 _eventObject _eventListenerInterface)
     (let ()
       (let/ec jreturn
-        (send _eventListenerInterface jm_onEvent_1 _eventObject))))
+        (JR.send _eventListenerInterface jm_onEvent_1 _eventObject))))
     (define/public (jm_getEventListenerInterfaceListP_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_eventListenerInterfaceList this)))))))
+        (jreturn (JR.get-field f_eventListenerInterfaceList this)))))))
 (define (BasicEventHandler.jclassValue) BasicEventHandler%)
+(JR.registerType "BasicEventHandler" BasicEventHandler%)
 
 (define BasicEventHandler.jcell_PERFORMANCE_MESSAGE 'jnone)
 (define (BasicEventHandler.jstatic_PERFORMANCE_MESSAGE)
@@ -108,7 +110,7 @@
     
     (let ()
       (let/ec jreturn
-        (set-field! f_eventListenerInterfaceList this (BasicArrayListD.jnew_0)))))
+        (JR.set-field! f_eventListenerInterfaceList this (BasicArrayListD.jnew_0)))))
 (define (BasicEventHandler.jnew_0)
   (define this (new BasicEventHandler% [jclass "BasicEventHandler"]))
   (BasicEventHandler.jinit_0 this)

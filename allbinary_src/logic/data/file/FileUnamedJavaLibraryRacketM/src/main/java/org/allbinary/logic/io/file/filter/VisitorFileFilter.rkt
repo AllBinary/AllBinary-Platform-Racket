@@ -1,64 +1,59 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.logic.io.file.filter
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.io.file.filter
 
--- local File = require("java.io.File")
--- local FileFilter = require("java.io.FileFilter")
-local AbFile = require("org.allbinary.logic.io.file.AbFile")
-local FileWrapperUtil = require("org.allbinary.logic.io.file.FileWrapperUtil")
-local VisitorInterface = require("org.allbinary.logic.util.visitor.VisitorInterface")
+(require racket/class racket/lazy-require
+  "../../../../../../allbinary_java.rkt"
+  "../../../../../../java/io/File.rkt"
+  "../../../../../../java/io/FileFilter.rkt"
+  "../../../../../../java/lang/Boolean.rkt")
+(lazy-require ["../../../../../../org/allbinary/logic/io/file/FileWrapperUtil.rkt" (FileWrapperUtil.jm_wrapFile_1)])
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define VisitorFileFilter%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.io.file.filter.VisitorFileFilter")
+    (field [f_booleanVisitorInterface JR.null])
+    (define/public (jm_accept_1 jp1)
+      (cond
+        [(and (JR.namedInstance? jp1 "File"))
+         ((lambda (_file)
+    (let ([_abFile JR.null][_isFileAcceptable JR.null])
+      (let/ec jreturn
+        (set! _abFile (FileWrapperUtil.jm_wrapFile_1 _file))
+        (set! _isFileAcceptable (JR.send (JR.get-field f_booleanVisitorInterface this) jm_visit_1 _abFile))
+        (jreturn (or _isFileAcceptable (JR.send _file jm_isDirectory_0)))))) jp1)]
+        [else
+         ((lambda (_file)
+    (let ([_isFileAcceptable JR.null])
+      (let/ec jreturn
+        (set! _isFileAcceptable (JR.send (JR.get-field f_booleanVisitorInterface this) jm_visit_1 _file))
+        (jreturn (or _isFileAcceptable (JR.send _file jm_isDirectory_0)))))) jp1)]))))
+(define (VisitorFileFilter.jclassValue) VisitorFileFilter%)
+(JR.registerType "VisitorFileFilter" VisitorFileFilter%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local VisitorFileFilter = {}
-VisitorFileFilter.__index = VisitorFileFilter
-VisitorFileFilter.className = "VisitorFileFilter"
-
-function VisitorFileFilter:_init_fields()
-    self.booleanVisitorInterface = nil
-end
+(define (VisitorFileFilter.jinit_1 this _booleanVisitorInterface)
+    
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_booleanVisitorInterface this _booleanVisitorInterface))))
+(define (VisitorFileFilter.jnew_1 _booleanVisitorInterface)
+  (define this (new VisitorFileFilter% [jclass "VisitorFileFilter"]))
+  (VisitorFileFilter.jinit_1 this _booleanVisitorInterface)
+  this)
 
 
-function VisitorFileFilter.new(booleanVisitorInterface)
-    local self = setmetatable({}, VisitorFileFilter)
-    self:_init_fields()
-        self.booleanVisitorInterface = booleanVisitorInterface
-    return self
-end
-
-
-function VisitorFileFilter:accept(file)
-        local abFile = FileWrapperUtil.wrapFile(file)
-        local isFileAcceptable = (self.booleanVisitorInterface:visit(abFile))
-        return isFileAcceptable or file:isDirectory()
-end
-
-
--- Java overloaded method: Lua keeps the last definition
-function VisitorFileFilter:accept(file)
-        local isFileAcceptable = (self.booleanVisitorInterface:visit(file))
-        return isFileAcceptable or file:isDirectory()
-end
-
-return VisitorFileFilter
 

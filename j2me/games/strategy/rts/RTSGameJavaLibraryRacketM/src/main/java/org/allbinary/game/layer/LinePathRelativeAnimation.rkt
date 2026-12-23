@@ -23,11 +23,13 @@
 (define LinePathRelativeAnimation%
   (class LinePathAnimation%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.layer.LinePathRelativeAnimation")
     (define/override (jm_paint_4 _graphics _point _nextPoint _tiledLayer)
     (let ()
       (let/ec jreturn
-        (send _graphics jm_drawLine_4 (JR.i32 (- (send _nextPoint jm_getX_0) (send _tiledLayer jm_getXP_0))) (JR.i32 (- (send _nextPoint jm_getY_0) (send _tiledLayer jm_getYP_0))) (JR.i32 (- (send _point jm_getX_0) (send _tiledLayer jm_getXP_0))) (JR.i32 (- (send _point jm_getY_0) (send _tiledLayer jm_getYP_0)))))))))
+        (JR.send _graphics jm_drawLine_4 (JR.i32 (- (JR.send _nextPoint jm_getX_0) (JR.send _tiledLayer jm_getXP_0))) (JR.i32 (- (JR.send _nextPoint jm_getY_0) (JR.send _tiledLayer jm_getYP_0))) (JR.i32 (- (JR.send _point jm_getX_0) (JR.send _tiledLayer jm_getXP_0))) (JR.i32 (- (JR.send _point jm_getY_0) (JR.send _tiledLayer jm_getYP_0)))))))))
 (define (LinePathRelativeAnimation.jclassValue) LinePathRelativeAnimation%)
+(JR.registerType "LinePathRelativeAnimation" LinePathRelativeAnimation%)
 
 (JR.registerClass! LinePathRelativeAnimation% LinePathAnimation% #f)
 

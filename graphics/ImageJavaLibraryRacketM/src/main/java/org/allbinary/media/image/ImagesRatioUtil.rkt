@@ -1,147 +1,149 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.media.image
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.media.image
 
--- local awt = require("java.awt")
--- local BufferedImage = require("java.awt.image.BufferedImage")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local CommonLabels = require("org.allbinary.string.CommonLabels")
+(require racket/class racket/lazy-require
+  "../../../../allbinary_java.rkt"
+  "../../../../java/awt/Point.rkt"
+  "../../../../java/awt/Graphics2D.rkt"
+  "../../../../java/awt/image/BufferedImage.rkt")
+(lazy-require ["../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/string/CommonLabels.rkt" (CommonLabels.jm_getInstance_0)])
+(lazy-require ["./ImageUtil.rkt" (ImageUtil.jm_getInstance_0)])
+(provide (all-defined-out))
 
-local function java_new_array(default, size, ...)
-    local array = {n = size}
-    for index = 1, size do
-        if select("#", ...) > 0 then array[index] = java_new_array(default, ...) else array[index] = default end
-    end
-    return array
-end
+(define ImagesRatioUtil%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.image.ImagesRatioUtil")
+    (field [f_logUtil JR.null])
+    (field [f_imageUtil JR.null])
+    (define/public (jm_isEqual_2 _bufferedImageArray _totalImages)
+    (let ([_end JR.null][_ratio JR.null][_index JR.null])
+      (let/ec jreturn
+        (set! _end _totalImages)
+        (when (< (JR.length _bufferedImageArray) _totalImages)
+            (begin
+            (set! _end (JR.length _bufferedImageArray))))
+        (set! _ratio (JR.fdiv (JR.toDouble (JR.send (vector-ref _bufferedImageArray 0) jm_getWidth_0)) (JR.toDouble (JR.send (vector-ref _bufferedImageArray 0) jm_getHeight_0))))
+        (begin
+            (set! _index 1)
+            (let/ec jbreak (let jloop () (when (< _index _end)
+                (let/ec jcontinue
+            (when (not (= _ratio (JR.fdiv (JR.toDouble (JR.send (vector-ref _bufferedImageArray _index) jm_getWidth_0)) (JR.toDouble (JR.send (vector-ref _bufferedImageArray _index) jm_getHeight_0)))))
+                (begin
+                (jreturn #f))))
+                (set! _index (JR.i32 (+ _index 1))) (jloop)))))
+        (jreturn #t))))
+    (define/public (jm_getAverage_2 _bufferedImageArray _totalImages)
+    (let ([_ratio JR.null][_end JR.null][_index JR.null])
+      (let/ec jreturn
+        (set! _ratio 0.0)
+        (set! _end _totalImages)
+        (when (< (JR.length _bufferedImageArray) _totalImages)
+            (begin
+            (set! _end (JR.length _bufferedImageArray))))
+        (begin
+            (set! _index 0)
+            (let/ec jbreak (let jloop () (when (< _index _end)
+                (let/ec jcontinue
+            (set! _ratio (+ _ratio (JR.fdiv (JR.toDouble (JR.send (vector-ref _bufferedImageArray _index) jm_getWidth_0)) (JR.toDouble (JR.send (vector-ref _bufferedImageArray _index) jm_getHeight_0))))))
+                (set! _index (JR.i32 (+ _index 1))) (jloop)))))
+        (jreturn (JR.fdiv (JR.toDouble _ratio) (JR.toDouble _end))))))
+    (define/public (jm_fudge_2 _bufferedImage _ratio)
+    (let ([_imageRatio JR.null][_point JR.null][_newHeight JR.null][_newWidth JR.null][_commonLabels JR.null][_newBufferedImage JR.null][_g JR.null][_firstColumnBufferedImage JR.null][_lastColumnBufferedImage JR.null][_index JR.null][_firstRowBufferedImage JR.null][_lastRowBufferedImage JR.null])
+      (let/ec jreturn
+        (set! _imageRatio (JR.fdiv (JR.toDouble (JR.send _bufferedImage jm_getWidth_0)) (JR.toDouble (JR.send _bufferedImage jm_getHeight_0))))
+        (set! _point (Point.jnew_0))
+        (set! _newHeight (JR.send _bufferedImage jm_getHeight_0))
+        (set! _newWidth (JR.send _bufferedImage jm_getWidth_0))
+        (if (> _ratio _imageRatio)
+            (begin
+            (set! _newWidth (JR.castIntegral 'INT (* (JR.toDouble (JR.send _bufferedImage jm_getHeight_0)) _ratio)))
+            (JR.set-field! f_x _point (JR.idiv (JR.i32 (- _newWidth (JR.send _bufferedImage jm_getWidth_0))) 2)))
+            (begin
+            (set! _newHeight (JR.castIntegral 'INT (JR.fdiv (JR.toDouble (JR.send _bufferedImage jm_getWidth_0)) _ratio)))
+            (JR.set-field! f_y _point (JR.idiv (JR.i32 (- _newHeight (JR.send _bufferedImage jm_getHeight_0))) 2))))
+        (set! _commonLabels (CommonLabels.jm_getInstance_0))
+        (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat (JR.concat (JR.concat (JR.concat (JR.concat (JR.concat (JR.concat (JR.concat (JR.concat (JR.get-field f_WIDTH_LABEL _commonLabels) (JR.str (JR.send _bufferedImage jm_getWidth_0))) " newWidth: ") (JR.str _newWidth)) (JR.get-field f_HEIGHT_LABEL _commonLabels)) (JR.str (JR.send _bufferedImage jm_getHeight_0))) " newHeight: ") (JR.str _newHeight)) " needed ratio: ") (JR.float (JR.fdiv (JR.toDouble _newWidth) (JR.toDouble _newHeight)))) this "fudge")
+        (set! _newBufferedImage (JR.send (JR.get-field f_imageUtil this) jm_create_2 _newWidth _newHeight))
+        (set! _g (JR.send _newBufferedImage jm_createGraphics_0))
+        (when (> (JR.get-field f_x _point) 0)
+            (begin
+            (set! _firstColumnBufferedImage (JR.send _bufferedImage jm_getSubimage_4 0 0 1 (JR.send _bufferedImage jm_getHeight_0)))
+            (set! _lastColumnBufferedImage (JR.send _bufferedImage jm_getSubimage_4 (JR.i32 (- (JR.send _bufferedImage jm_getWidth_0) 1)) 0 1 (JR.send _bufferedImage jm_getHeight_0)))
+            (JR.send (JR.get-field f_logUtil this) jm_putF_3 "Draw some columns to fill in gap" this "fudge")
+            (begin
+                (set! _index 0)
+                (let/ec jbreak (let jloop () (when (< _index (JR.get-field f_x _point))
+                    (let/ec jcontinue
+                (JR.send _g jm_drawImage_4 _firstColumnBufferedImage _index 0 JR.null)
+                (JR.send _g jm_drawImage_4 _lastColumnBufferedImage (JR.i32 (- _newWidth _index)) 0 JR.null))
+                    (set! _index (JR.i32 (+ _index 1))) (jloop)))))))
+        (when (> (JR.get-field f_y _point) 0)
+            (begin
+            (set! _firstRowBufferedImage (JR.send _bufferedImage jm_getSubimage_4 0 0 (JR.send _bufferedImage jm_getWidth_0) 1))
+            (set! _lastRowBufferedImage (JR.send _bufferedImage jm_getSubimage_4 0 (JR.i32 (- (JR.send _bufferedImage jm_getHeight_0) 1)) (JR.send _bufferedImage jm_getWidth_0) 1))
+            (JR.send (JR.get-field f_logUtil this) jm_putF_3 "Draw some rows to fill in gap" this "fudge")
+            (begin
+                (set! _index 0)
+                (let/ec jbreak (let jloop () (when (< _index (JR.get-field f_y _point))
+                    (let/ec jcontinue
+                (JR.send _g jm_drawImage_4 _firstRowBufferedImage 0 _index JR.null)
+                (JR.send _g jm_drawImage_4 _lastRowBufferedImage 0 (JR.i32 (- _newHeight _index)) JR.null))
+                    (set! _index (JR.i32 (+ _index 1))) (jloop)))))))
+        (JR.send _g jm_drawImage_6 _bufferedImage (JR.get-field f_x _point) (JR.get-field f_y _point) (JR.send _bufferedImage jm_getWidth_0) (JR.send _bufferedImage jm_getHeight_0) JR.null)
+        (jreturn _newBufferedImage))))
+    (define/public (jm_fudge_3 _bufferedImageArray _totalImages _ratio)
+    (let ([_end JR.null][_fudgedBufferedImageArray JR.null][_index JR.null])
+      (let/ec jreturn
+        (set! _end _totalImages)
+        (when (< (JR.length _bufferedImageArray) _totalImages)
+            (begin
+            (set! _end (JR.length _bufferedImageArray))))
+        (set! _fudgedBufferedImageArray (JR.newArray JR.null _end))
+        (begin
+            (set! _index 0)
+            (let/ec jbreak (let jloop () (when (< _index _end)
+                (let/ec jcontinue
+            (vector-set! _fudgedBufferedImageArray _index (JR.send this jm_fudge_2 (vector-ref _bufferedImageArray _index) _ratio)))
+                (set! _index (JR.i32 (+ _index 1))) (jloop)))))
+        (jreturn _fudgedBufferedImageArray))))))
+(define (ImagesRatioUtil.jclassValue) ImagesRatioUtil%)
+(JR.registerType "ImagesRatioUtil" ImagesRatioUtil%)
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define ImagesRatioUtil.jcell_instance 'jnone)
+(define (ImagesRatioUtil.jstatic_instance)
+  (when (eq? ImagesRatioUtil.jcell_instance 'jnone) (set! ImagesRatioUtil.jcell_instance (ImagesRatioUtil.jnew_0)))
+  ImagesRatioUtil.jcell_instance)
+(define (ImagesRatioUtil.jsetstatic_instance value) (set! ImagesRatioUtil.jcell_instance value))
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define (ImagesRatioUtil.jinit_0 this)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_imageUtil this (ImageUtil.jm_getInstance_0))
+    (let ()
+      (let/ec jreturn (void))))
+(define (ImagesRatioUtil.jnew_0)
+  (define this (new ImagesRatioUtil% [jclass "ImagesRatioUtil"]))
+  (ImagesRatioUtil.jinit_0 this)
+  this)
 
-local ImagesRatioUtil = {}
-ImagesRatioUtil.__index = ImagesRatioUtil
-ImagesRatioUtil.className = "ImagesRatioUtil"
-
-function ImagesRatioUtil:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.imageUtil = ImageUtil.getInstance()
-end
-
-
-function ImagesRatioUtil.getInstance()
-        return ImagesRatioUtil.instance
-end
+(define (ImagesRatioUtil.jm_getInstance_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (ImagesRatioUtil.jstatic_instance)))))
 
 
-function ImagesRatioUtil.new()
-    local self = setmetatable({}, ImagesRatioUtil)
-    self:_init_fields()
-    return self
-end
-
-
-function ImagesRatioUtil:isEqual(bufferedImageArray, totalImages)
-        local end_ = totalImages
-        if (bufferedImageArray.n or #bufferedImageArray) < totalImages then
-            end_ = (bufferedImageArray.n or #bufferedImageArray)
-        end
-        local ratio = ((bufferedImageArray[1]:getWidth() + 0.0) / bufferedImageArray[1]:getHeight())
-        for index = 1, end_ - 1 do
-            if ratio ~= ((bufferedImageArray[index + 1]:getWidth() + 0.0) / bufferedImageArray[index + 1]:getHeight()) then
-                return false
-            end
-        end
-        return true
-end
-
-
-function ImagesRatioUtil:getAverage(bufferedImageArray, totalImages)
-        local ratio = 0.0
-        local end_ = totalImages
-        if (bufferedImageArray.n or #bufferedImageArray) < totalImages then
-            end_ = (bufferedImageArray.n or #bufferedImageArray)
-        end
-        for index = 0, end_ - 1 do
-            ratio = ratio + (((bufferedImageArray[index + 1]:getWidth() + 0.0) / bufferedImageArray[index + 1]:getHeight()))
-        end
-        return (ratio / (end_ + 0.0))
-end
-
-
--- throws Exception
-function ImagesRatioUtil:fudge(bufferedImage, ratio)
-        local imageRatio = ((bufferedImage:getWidth() + 0.0) / bufferedImage:getHeight())
-        local point = Point.new()
-        local newHeight = bufferedImage:getHeight()
-        local newWidth = bufferedImage:getWidth()
-        if ratio > imageRatio then
-            newWidth = java_int(((bufferedImage:getHeight() + 0.0) * ratio))
-            point.x = (newWidth - bufferedImage:getWidth()) / 2
-        else
-            newHeight = java_int(((bufferedImage:getWidth() + 0.0) / ratio))
-            point.y = (newHeight - bufferedImage:getHeight()) / 2
-        end
-        local commonLabels = CommonLabels.getInstance()
-        self.logUtil:putF(tostring(commonLabels.WIDTH_LABEL + bufferedImage:getWidth()) .. " newWidth: " .. tostring(newWidth) .. tostring(commonLabels.HEIGHT_LABEL) .. tostring(bufferedImage:getHeight()) .. " newHeight: " .. tostring(newHeight) .. " needed ratio: " .. tostring(((newWidth + 0.0) / (newHeight + 0.0))), self, "fudge")
-        local newBufferedImage = self.imageUtil:create(newWidth, newHeight)
-        local g = newBufferedImage:createGraphics()
-        if point.x > 0 then
-            local firstColumnBufferedImage = bufferedImage:getSubimage(0, 0, 1, bufferedImage:getHeight())
-            local lastColumnBufferedImage = bufferedImage:getSubimage(bufferedImage:getWidth() - 1, 0, 1, bufferedImage:getHeight())
-            self.logUtil:putF("Draw some columns to fill in gap", self, "fudge")
-            for index = 0, point.x - 1 do
-                g:drawImage(firstColumnBufferedImage, index, 0, nil)
-                g:drawImage(lastColumnBufferedImage, newWidth - index, 0, nil)
-            end
-        end
-        if point.y > 0 then
-            local firstRowBufferedImage = bufferedImage:getSubimage(0, 0, bufferedImage:getWidth(), 1)
-            local lastRowBufferedImage = bufferedImage:getSubimage(0, bufferedImage:getHeight() - 1, bufferedImage:getWidth(), 1)
-            self.logUtil:putF("Draw some rows to fill in gap", self, "fudge")
-            for index = 0, point.y - 1 do
-                g:drawImage(firstRowBufferedImage, 0, index, nil)
-                g:drawImage(lastRowBufferedImage, 0, newHeight - index, nil)
-            end
-        end
-        g:drawImage(bufferedImage, point.x, point.y, bufferedImage:getWidth(), bufferedImage:getHeight(), nil)
-        return newBufferedImage
-end
-
-
--- throws Exception
--- Java overloaded method: Lua keeps the last definition
-function ImagesRatioUtil:fudge(bufferedImageArray, totalImages, ratio)
-        local end_ = totalImages
-        if (bufferedImageArray.n or #bufferedImageArray) < totalImages then
-            end_ = (bufferedImageArray.n or #bufferedImageArray)
-        end
-        local fudgedBufferedImageArray = java_new_array(nil, end_)
-        for index = 0, end_ - 1 do
-            fudgedBufferedImageArray[index + 1] = self:fudge(bufferedImageArray[index + 1], ratio)
-        end
-        return fudgedBufferedImageArray
-end
-
-ImagesRatioUtil.instance = ImagesRatioUtil.new()
-
-return ImagesRatioUtil
 

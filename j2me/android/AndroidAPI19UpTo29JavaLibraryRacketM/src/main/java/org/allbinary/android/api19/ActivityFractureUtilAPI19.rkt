@@ -1,56 +1,63 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.android.api19
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.android.api19
 
-local Activity = require("android.app.Activity")
-local View = require("android.view.View")
-local ActivityFractureUtilAPI5 = require("org.allbinary.android.api5.ActivityFractureUtilAPI5")
+(require racket/class racket/lazy-require
+  "../../../../allbinary_java.rkt"
+  "../../../../org/allbinary/android/api5/ActivityFractureUtilAPI5.rkt")
+(lazy-require ["../../../../android/view/View.rkt" (View.jstatic_SYSTEM_UI_FLAG_IMMERSIVE_STICKY View.jstatic_SYSTEM_UI_FLAG_HIDE_NAVIGATION View.jstatic_SYSTEM_UI_FLAG_FULLSCREEN)])
+(provide (all-defined-out))
+(provide (all-from-out "../../../../org/allbinary/android/api5/ActivityFractureUtilAPI5.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define ActivityFractureUtilAPI19%
+  (class ActivityFractureUtilAPI5%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.android.api19.ActivityFractureUtilAPI19")
+    (define/override (jm_setFullScreen_1 _activity)
+    (let ([_decorView JR.null][_visibility JR.null])
+      (let/ec jreturn
+        (set! _decorView (JR.send (JR.send _activity jm_getWindow_0) jm_getDecorView_0))
+        (set! _visibility (JR.bitor (JR.bitor (View.jstatic_SYSTEM_UI_FLAG_IMMERSIVE_STICKY) (View.jstatic_SYSTEM_UI_FLAG_HIDE_NAVIGATION)) (View.jstatic_SYSTEM_UI_FLAG_FULLSCREEN)))
+        (JR.send _decorView jm_setSystemUiVisibility_1 _visibility))))))
+(define (ActivityFractureUtilAPI19.jclassValue) ActivityFractureUtilAPI19%)
+(JR.registerType "ActivityFractureUtilAPI19" ActivityFractureUtilAPI19%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! ActivityFractureUtilAPI19% ActivityFractureUtilAPI5% #f)
 
-local ActivityFractureUtilAPI19 = {}
-ActivityFractureUtilAPI19.__index = ActivityFractureUtilAPI19
-ActivityFractureUtilAPI19.className = "ActivityFractureUtilAPI19"
-setmetatable(ActivityFractureUtilAPI19, {__index = ActivityFractureUtilAPI5})
+(define ActivityFractureUtilAPI19.jcell_instance19 'jnone)
+(define (ActivityFractureUtilAPI19.jstatic_instance19)
+  (JR.clinitChain ActivityFractureUtilAPI5%)
+  (when (eq? ActivityFractureUtilAPI19.jcell_instance19 'jnone) (set! ActivityFractureUtilAPI19.jcell_instance19 (ActivityFractureUtilAPI19.jnew_0)))
+  ActivityFractureUtilAPI19.jcell_instance19)
+(define (ActivityFractureUtilAPI19.jsetstatic_instance19 value)
+  (JR.clinitChain ActivityFractureUtilAPI5%) (set! ActivityFractureUtilAPI19.jcell_instance19 value))
 
-function ActivityFractureUtilAPI19.new()
-    local self = setmetatable(ActivityFractureUtilAPI5.new(), ActivityFractureUtilAPI19)
-    return self
-end
+(define (ActivityFractureUtilAPI19.jinit_0 this)
+  (ActivityFractureUtilAPI5.jinit_0 this)
+  (void))
+(define (ActivityFractureUtilAPI19.jnew_0)
+  (JR.clinitChain ActivityFractureUtilAPI5%)
+  (define this (new ActivityFractureUtilAPI19% [jclass "ActivityFractureUtilAPI19"]))
+  (ActivityFractureUtilAPI19.jinit_0 this)
+  this)
+
+(define (ActivityFractureUtilAPI19.jm_getInstance_0)
+  (JR.clinitChain ActivityFractureUtilAPI5%)
+    (let ()
+      (let/ec jreturn
+        (jreturn (ActivityFractureUtilAPI19.jstatic_instance19)))))
 
 
-function ActivityFractureUtilAPI19.getInstance()
-        return ActivityFractureUtilAPI19.instance19
-end
-
-
-function ActivityFractureUtilAPI19:setFullScreen(activity)
-        local decorView = activity:getWindow():getDecorView()
-        local visibility = View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_FULLSCREEN
-        decorView:setSystemUiVisibility(visibility)
-end
-
-ActivityFractureUtilAPI19.instance19 = ActivityFractureUtilAPI19.new()
-
-return ActivityFractureUtilAPI19
 

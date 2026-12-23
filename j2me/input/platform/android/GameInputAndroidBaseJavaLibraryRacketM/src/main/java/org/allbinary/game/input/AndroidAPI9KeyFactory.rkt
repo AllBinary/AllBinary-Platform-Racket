@@ -1,56 +1,66 @@
--- Generated Code Do Not Modify
--- package org.allbinary.game.input
+#lang racket/base
+;; Generated Code Do Not Modify
+;; package org.allbinary.game.input
 
-local KeyEvent = require("android.view.KeyEvent")
-local NullUtil = require("org.allbinary.logic.NullUtil")
-local AndroidKeyFactory = require("org.allbinary.game.input.AndroidKeyFactory")
+(require racket/class racket/lazy-require
+  "../../../../allbinary_java.rkt"
+  "./AndroidKeyFactory.rkt")
+(lazy-require ["../../../../android/view/KeyEvent.rkt" (KeyEvent.jstatic_KEYCODE_BUTTON_L1 KeyEvent.jstatic_KEYCODE_BUTTON_R1 KeyEvent.jstatic_KEYCODE_BUTTON_THUMBR KeyEvent.jstatic_KEYCODE_BUTTON_THUMBL KeyEvent.jstatic_KEYCODE_BUTTON_START KeyEvent.jstatic_KEYCODE_BUTTON_MODE KeyEvent.jstatic_KEYCODE_BUTTON_B KeyEvent.jstatic_KEYCODE_BUTTON_A KeyEvent.jstatic_KEYCODE_BUTTON_X KeyEvent.jstatic_KEYCODE_BUTTON_Y KeyEvent.jstatic_KEYCODE_BUTTON_L2 KeyEvent.jstatic_KEYCODE_BUTTON_R2 KeyEvent.jstatic_KEYCODE_BUTTON_SELECT KeyEvent.jstatic_KEYCODE_BUTTON_C KeyEvent.jstatic_KEYCODE_BUTTON_Z)])
+(lazy-require ["../../../../org/allbinary/logic/NullUtil.rkt" (NullUtil.jm_getInstance_0)])
+(lazy-require ["./AndroidGameKey.rkt" (AndroidGameKey.jnew_2)])
+(provide (all-defined-out))
+(provide (all-from-out "./AndroidKeyFactory.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define AndroidAPI9KeyFactory%
+  (class AndroidKeyFactory%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.input.AndroidAPI9KeyFactory")))
+(define (AndroidAPI9KeyFactory.jclassValue) AndroidAPI9KeyFactory%)
+(JR.registerType "AndroidAPI9KeyFactory" AndroidAPI9KeyFactory%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! AndroidAPI9KeyFactory% AndroidKeyFactory% #f)
 
-local AndroidAPI9KeyFactory = {}
-AndroidAPI9KeyFactory.__index = AndroidAPI9KeyFactory
-AndroidAPI9KeyFactory.className = "AndroidAPI9KeyFactory"
-setmetatable(AndroidAPI9KeyFactory, {__index = AndroidKeyFactory})
+(define AndroidAPI9KeyFactory.jcell_instance 'jnone)
+(define (AndroidAPI9KeyFactory.jstatic_instance)
+  (JR.clinitChain AndroidKeyFactory%)
+  (when (eq? AndroidAPI9KeyFactory.jcell_instance 'jnone) (set! AndroidAPI9KeyFactory.jcell_instance (JR.get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0))))
+  AndroidAPI9KeyFactory.jcell_instance)
+(define (AndroidAPI9KeyFactory.jsetstatic_instance value)
+  (JR.clinitChain AndroidKeyFactory%) (set! AndroidAPI9KeyFactory.jcell_instance value))
+
+(define (AndroidAPI9KeyFactory.jinit_0 this)
+  (AndroidKeyFactory.jinit_0 this)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_KEYCODE_BUTTON_L1 this (AndroidGameKey.jnew_2 (KeyEvent.jstatic_KEYCODE_BUTTON_L1) "BUTTON L1"))
+        (JR.set-field! f_KEYCODE_BUTTON_R1 this (AndroidGameKey.jnew_2 (KeyEvent.jstatic_KEYCODE_BUTTON_R1) "BUTTON R1"))
+        (JR.set-field! f_KEYCODE_BUTTON_THUMBR this (AndroidGameKey.jnew_2 (KeyEvent.jstatic_KEYCODE_BUTTON_THUMBR) "BUTTON THUMBR"))
+        (JR.set-field! f_KEYCODE_BUTTON_THUMBL this (AndroidGameKey.jnew_2 (KeyEvent.jstatic_KEYCODE_BUTTON_THUMBL) "BUTTON THUMBL"))
+        (JR.set-field! f_KEYCODE_BUTTON_START this (AndroidGameKey.jnew_2 (KeyEvent.jstatic_KEYCODE_BUTTON_START) "BUTTON START"))
+        (JR.set-field! f_KEYCODE_BUTTON_MODE this (AndroidGameKey.jnew_2 (KeyEvent.jstatic_KEYCODE_BUTTON_MODE) "BUTTON MODE"))
+        (JR.set-field! f_KEYCODE_BUTTON_B this (AndroidGameKey.jnew_2 (KeyEvent.jstatic_KEYCODE_BUTTON_B) "BUTTON B"))
+        (JR.set-field! f_KEYCODE_BUTTON_A this (AndroidGameKey.jnew_2 (KeyEvent.jstatic_KEYCODE_BUTTON_A) "BUTTON A"))
+        (JR.set-field! f_KEYCODE_BUTTON_X this (AndroidGameKey.jnew_2 (KeyEvent.jstatic_KEYCODE_BUTTON_X) "BUTTON X"))
+        (JR.set-field! f_KEYCODE_BUTTON_Y this (AndroidGameKey.jnew_2 (KeyEvent.jstatic_KEYCODE_BUTTON_Y) "BUTTON Y"))
+        (JR.set-field! f_KEYCODE_BUTTON_L2 this (AndroidGameKey.jnew_2 (KeyEvent.jstatic_KEYCODE_BUTTON_L2) "BUTTON L2"))
+        (JR.set-field! f_KEYCODE_BUTTON_R2 this (AndroidGameKey.jnew_2 (KeyEvent.jstatic_KEYCODE_BUTTON_R2) "BUTTON R2"))
+        (JR.set-field! f_KEYCODE_BUTTON_SELECT this (AndroidGameKey.jnew_2 (KeyEvent.jstatic_KEYCODE_BUTTON_SELECT) "BUTTON SELECT"))
+        (JR.set-field! f_KEYCODE_BUTTON_C this (AndroidGameKey.jnew_2 (KeyEvent.jstatic_KEYCODE_BUTTON_C) "BUTTON C"))
+        (JR.set-field! f_KEYCODE_BUTTON_Z this (AndroidGameKey.jnew_2 (KeyEvent.jstatic_KEYCODE_BUTTON_Z) "BUTTON Z")))))
+(define (AndroidAPI9KeyFactory.jnew_0)
+  (JR.clinitChain AndroidKeyFactory%)
+  (define this (new AndroidAPI9KeyFactory% [jclass "AndroidAPI9KeyFactory"]))
+  (AndroidAPI9KeyFactory.jinit_0 this)
+  this)
+
+(define (AndroidAPI9KeyFactory.jm_getInstance_0)
+  (JR.clinitChain AndroidKeyFactory%)
+    (let ()
+      (let/ec jreturn
+        (when (eq? (AndroidAPI9KeyFactory.jstatic_instance) (JR.get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0)))
+            (begin
+            (set! AndroidAPI9KeyFactory.jcell_instance (AndroidAPI9KeyFactory.jnew_0))))
+        (jreturn (AndroidAPI9KeyFactory.jstatic_instance)))))
 
 
-function AndroidAPI9KeyFactory.getInstance()
-        if AndroidAPI9KeyFactory.instance == NullUtil.getInstance().NULL_OBJECT then
-            AndroidAPI9KeyFactory.instance = AndroidAPI9KeyFactory.new()
-        end
-        return AndroidAPI9KeyFactory.instance
-end
-
-
-function AndroidAPI9KeyFactory.new()
-    local self = setmetatable(AndroidKeyFactory.new(), AndroidAPI9KeyFactory)
-        self.KEYCODE_BUTTON_L1 = AndroidGameKey.new(KeyEvent.KEYCODE_BUTTON_L1, "BUTTON L1")
-        self.KEYCODE_BUTTON_R1 = AndroidGameKey.new(KeyEvent.KEYCODE_BUTTON_R1, "BUTTON R1")
-        self.KEYCODE_BUTTON_THUMBR = AndroidGameKey.new(KeyEvent.KEYCODE_BUTTON_THUMBR, "BUTTON THUMBR")
-        self.KEYCODE_BUTTON_THUMBL = AndroidGameKey.new(KeyEvent.KEYCODE_BUTTON_THUMBL, "BUTTON THUMBL")
-        self.KEYCODE_BUTTON_START = AndroidGameKey.new(KeyEvent.KEYCODE_BUTTON_START, "BUTTON START")
-        self.KEYCODE_BUTTON_MODE = AndroidGameKey.new(KeyEvent.KEYCODE_BUTTON_MODE, "BUTTON MODE")
-        self.KEYCODE_BUTTON_B = AndroidGameKey.new(KeyEvent.KEYCODE_BUTTON_B, "BUTTON B")
-        self.KEYCODE_BUTTON_A = AndroidGameKey.new(KeyEvent.KEYCODE_BUTTON_A, "BUTTON A")
-        self.KEYCODE_BUTTON_X = AndroidGameKey.new(KeyEvent.KEYCODE_BUTTON_X, "BUTTON X")
-        self.KEYCODE_BUTTON_Y = AndroidGameKey.new(KeyEvent.KEYCODE_BUTTON_Y, "BUTTON Y")
-        self.KEYCODE_BUTTON_L2 = AndroidGameKey.new(KeyEvent.KEYCODE_BUTTON_L2, "BUTTON L2")
-        self.KEYCODE_BUTTON_R2 = AndroidGameKey.new(KeyEvent.KEYCODE_BUTTON_R2, "BUTTON R2")
-        self.KEYCODE_BUTTON_SELECT = AndroidGameKey.new(KeyEvent.KEYCODE_BUTTON_SELECT, "BUTTON SELECT")
-        self.KEYCODE_BUTTON_C = AndroidGameKey.new(KeyEvent.KEYCODE_BUTTON_C, "BUTTON C")
-        self.KEYCODE_BUTTON_Z = AndroidGameKey.new(KeyEvent.KEYCODE_BUTTON_Z, "BUTTON Z")
-    return self
-end
-
-AndroidAPI9KeyFactory.instance = NullUtil.getInstance().NULL_OBJECT
-
-return AndroidAPI9KeyFactory
 

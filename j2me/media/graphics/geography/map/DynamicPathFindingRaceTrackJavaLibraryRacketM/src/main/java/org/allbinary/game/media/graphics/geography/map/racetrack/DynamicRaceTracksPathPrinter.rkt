@@ -29,23 +29,25 @@
 (define DynamicRaceTracksPathPrinter%
   (class RaceTracksPathPrinter%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.media.graphics.geography.map.racetrack.DynamicRaceTracksPathPrinter")
     (field [f_logUtil JR.null])
     (define/public (jm_printAllPaths_3 _raceTrackGeographicMapInterfaceFactoryInterface _pathFindingInfo _size)
     (let ([_geographicMapInterface JR.null][_list JR.null][_index JR.null][_commonStrings JR.null])
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (_e)
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (set! _commonStrings (CommonStrings.jm_getInstance_0))
-            (send (get-field f_logUtil this) jm_put_4 (get-field f_EXCEPTION _commonStrings) this (get-field f_PROCESS _commonStrings) _e))])
+            (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION _commonStrings) this (JR.get-field f_PROCESS _commonStrings) _e)))])
             (begin
                 (set! _index 0)
                 (let/ec jbreak (let jloop () (when (< _index _size)
                     (let/ec jcontinue
-                (set! _geographicMapInterface (send _raceTrackGeographicMapInterfaceFactoryInterface jm_getTrackInstance_1 (send (SmallIntegerSingletonFactory.jm_getInstance_0) jm_getAt_1 _index)))
-                (set! _list (send (PathGenerator.jm_getInstance_0) jm_createList_4 _geographicMapInterface (RaceTrackRoadsGeographicMapCellHistoryFactory.jm_getInstance_0) _pathFindingInfo 10))
+                (set! _geographicMapInterface (JR.send _raceTrackGeographicMapInterfaceFactoryInterface jm_getTrackInstance_1 (JR.send (SmallIntegerSingletonFactory.jm_getInstance_0) jm_getAt_1 _index)))
+                (set! _list (JR.send (PathGenerator.jm_getInstance_0) jm_createList_4 _geographicMapInterface (RaceTrackRoadsGeographicMapCellHistoryFactory.jm_getInstance_0) _pathFindingInfo 10))
                 (JR.println (JR.concat "Track " (JR.str _index)))
-                (send this jm_printPaths_1 _list))
+                (JR.send this jm_printPaths_1 _list))
                     (set! _index (JR.i32 (+ _index 1))) (jloop)))))))))))
 (define (DynamicRaceTracksPathPrinter.jclassValue) DynamicRaceTracksPathPrinter%)
+(JR.registerType "DynamicRaceTracksPathPrinter" DynamicRaceTracksPathPrinter%)
 
 (JR.registerClass! DynamicRaceTracksPathPrinter% RaceTracksPathPrinter% #f)
 

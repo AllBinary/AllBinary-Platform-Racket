@@ -22,8 +22,10 @@
 ;ActualPlatform
 (define Memory%
   (class JObject%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.system.Memory")))
 (define (Memory.jclassValue) Memory%)
+(JR.registerType "Memory" Memory%)
 
 (define (Memory.jinit_0 this)
   (void))
@@ -35,7 +37,7 @@
 (define (Memory.jm_getInfo_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0))))))
+        (jreturn (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0))))))
 
 
 

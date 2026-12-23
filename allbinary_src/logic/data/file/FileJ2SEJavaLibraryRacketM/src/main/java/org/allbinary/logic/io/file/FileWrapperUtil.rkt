@@ -38,7 +38,7 @@
 (define (FileWrapperUtil.jm_wrapFiles_1 _files)
     (let ([_abFileArray JR.null][_index JR.null])
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (PreLogUtil.jm_putSE_4 "Exception Wrapping Files" "FileWrapperUtil" "wrapFiles" _e)
             (jreturn (JR.newArray JR.null 0))))])
             (set! _abFileArray (JR.newArray JR.null (JR.length _files)))
@@ -53,7 +53,7 @@
 (define (FileWrapperUtil.jm_wrapFile_1 _file)
     (let ()
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (PreLogUtil.jm_putSE_4 "Exception Wrapping File" "FileWrapperUtil" "wrapFile" _e)
             (jreturn (AbFile.jstatic_NULL_FILE))))])
             (jreturn (AbFile.jnew_1 _file))))))

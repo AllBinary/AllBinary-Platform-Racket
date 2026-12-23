@@ -32,7 +32,7 @@
     (define/public (jm_createGameState_1 _name)
     (let ()
       (let/ec jreturn
-        (jreturn (GameState.jnew_2 _name (let ([jvalue (JR.get-field f_index this)]) (JR.set-field! f_index this (JR.i32 (+ (JR.get-field f_index this) 1))) jvalue))))))))
+        (jreturn (GameState.jnew_2 _name (JR.update-post! (JR.get-field f_index this) jold (JR.i32 (+ jold 1))))))))))
 (define (GameStateFactory.jclassValue) GameStateFactory%)
 (JR.registerType "GameStateFactory" GameStateFactory%)
 

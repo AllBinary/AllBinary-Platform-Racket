@@ -25,66 +25,68 @@
 (define GeographicMapCellPositionEventHandler%
   (class BasicEventHandler%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.graphics.geography.map.event.GeographicMapCellPositionEventHandler")
     (field [f_list JR.null])
     (define/public (jm_addListener_1 _miniMapLayer)
     (let ()
       (let/ec jreturn
-        (when (not (send (get-field f_list this) jm_contains_1 _miniMapLayer))
+        (when (not (JR.send (JR.get-field f_list this) jm_contains_1 _miniMapLayer))
             (begin
-            (send (get-field f_list this) jm_add_1 _miniMapLayer))))))
+            (JR.send (JR.get-field f_list this) jm_add_1 _miniMapLayer))))))
     (define/override (jm_removeAllListeners_0)
     (let ()
       (let/ec jreturn
-        (send (get-field f_list this) jm_clear_0)
+        (JR.send (JR.get-field f_list this) jm_clear_0)
         (super jm_removeAllListeners_0))))
     (define/override (jm_removeListener_1 _eventListenerInterface)
     (let ()
       (let/ec jreturn
-        (send (get-field f_list this) jm_remove_1 _eventListenerInterface)
+        (JR.send (JR.get-field f_list this) jm_remove_1 _eventListenerInterface)
         (super jm_removeListener_1 _eventListenerInterface))))
     (define/override (jm_fireEvent_1 _eventObject)
     (let ([_miniMapLayer JR.null][_index JR.null])
       (let/ec jreturn
         (begin
-            (set! _index (send (get-field f_list this) jm_size_0))
+            (set! _index (JR.send (JR.get-field f_list this) jm_size_0))
             (let/ec jbreak (let jloop () (when (>= (let ([jvalue (JR.i32 (- _index 1))]) (set! _index jvalue) jvalue) 0)
                 (let/ec jcontinue
-            (with-handlers ([(lambda (jerror) #t) (lambda (_e)
-                (JR.className (get-field f_logUtil this)))])
-                (set! _miniMapLayer (send (get-field f_list this) jm_get_1 _index))
-                (send _miniMapLayer jm_onGeographicMapCellPositionEvent_1 _eventObject))) (jloop)))))
+            (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this (JR.get-field f_FIRE_EVENT (EventStrings.jm_getInstance_0)) _e)))])
+                (set! _miniMapLayer (JR.send (JR.get-field f_list this) jm_get_1 _index))
+                (JR.send _miniMapLayer jm_onGeographicMapCellPositionEvent_1 _eventObject))) (jloop)))))
         (super jm_fireEvent_1 _eventObject))))
     (define/public (jm_fireRemoveEvent_1 _eventObject)
     (let ([_list JR.null][_miniMapLayer JR.null][_index JR.null][_eventListenerInterface JR.null][_geographicMapCellPositionEventListenerInterface JR.null][_size JR.null])
       (let/ec jreturn
-        (set! _list (get-field f_eventListenerInterfaceList this))
+        (set! _list (JR.get-field f_eventListenerInterfaceList this))
         (begin
-            (set! _index (send (get-field f_list this) jm_size_0))
+            (set! _index (JR.send (JR.get-field f_list this) jm_size_0))
             (let/ec jbreak (let jloop () (when (>= (let ([jvalue (JR.i32 (- _index 1))]) (set! _index jvalue) jvalue) 0)
                 (let/ec jcontinue
-            (with-handlers ([(lambda (jerror) #t) (lambda (_e)
-                (JR.className (get-field f_logUtil this)))])
-                (set! _miniMapLayer (send (get-field f_list this) jm_get_1 _index))
-                (send _miniMapLayer jm_onRemoveGeographicMapCellPositionEvent_1 _eventObject))) (jloop)))))
+            (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this (JR.get-field f_FIRE_EVENT (EventStrings.jm_getInstance_0)) _e)))])
+                (set! _miniMapLayer (JR.send (JR.get-field f_list this) jm_get_1 _index))
+                (JR.send _miniMapLayer jm_onRemoveGeographicMapCellPositionEvent_1 _eventObject))) (jloop)))))
         (set! _eventListenerInterface JR.null)
         (set! _geographicMapCellPositionEventListenerInterface JR.null)
-        (set! _size (send _list jm_size_0))
+        (set! _size (JR.send _list jm_size_0))
         (begin
             (set! _index 0)
             (let/ec jbreak (let jloop () (when (< _index _size)
                 (let/ec jcontinue
-            (with-handlers ([(lambda (jerror) #t) (lambda (_e)
-                (JR.className (get-field f_logUtil this)))])
-                (set! _eventListenerInterface (send _list jm_get_1 _index))
+            (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this (JR.get-field f_FIRE_EVENT (EventStrings.jm_getInstance_0)) _e)))])
+                (set! _eventListenerInterface (JR.send _list jm_get_1 _index))
                 (set! _geographicMapCellPositionEventListenerInterface _eventListenerInterface)
-                (send _geographicMapCellPositionEventListenerInterface jm_onRemoveGeographicMapCellPositionEvent_1 _eventObject)))
+                (JR.send _geographicMapCellPositionEventListenerInterface jm_onRemoveGeographicMapCellPositionEvent_1 _eventObject)))
                 (set! _index (JR.i32 (+ _index 1))) (jloop))))))))
     (define/override (jm_process_2 _eventObject _eventListenerInterface)
     (let ([_geographicMapCellPositionEventListenerInterface JR.null])
       (let/ec jreturn
         (set! _geographicMapCellPositionEventListenerInterface _eventListenerInterface)
-        (send _geographicMapCellPositionEventListenerInterface jm_onGeographicMapCellPositionEvent_1 _eventObject))))))
+        (JR.send _geographicMapCellPositionEventListenerInterface jm_onGeographicMapCellPositionEvent_1 _eventObject))))))
 (define (GeographicMapCellPositionEventHandler.jclassValue) GeographicMapCellPositionEventHandler%)
+(JR.registerType "GeographicMapCellPositionEventHandler" GeographicMapCellPositionEventHandler%)
 
 (JR.registerClass! GeographicMapCellPositionEventHandler% BasicEventHandler% #f)
 

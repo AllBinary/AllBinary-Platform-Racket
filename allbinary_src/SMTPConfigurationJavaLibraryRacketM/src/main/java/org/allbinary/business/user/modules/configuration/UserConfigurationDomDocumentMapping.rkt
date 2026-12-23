@@ -1,65 +1,56 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.business.user.modules.configuration
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.business.user.modules.configuration
 
-local DomDocumentHelper = require("org.allbinary.data.tree.dom.document.DomDocumentHelper")
-local XmlDocumentHelper = require("org.allbinary.data.tree.dom.document.XmlDocumentHelper")
-local DomDocumentMappingInterface = require("org.allbinary.data.tree.dom.document.mapping.DomDocumentMappingInterface")
-local Document = require("org.w3c.dom.Document")
-local Node = require("org.w3c.dom.Node")
+(require racket/class racket/lazy-require
+  "../../../../../../allbinary_java.rkt"
+  "../../../../../../org/allbinary/data/tree/dom/document/mapping/DomDocumentMappingInterface.rkt")
+(lazy-require ["../../../../../../org/allbinary/data/tree/dom/document/DomDocumentHelper.rkt" (DomDocumentHelper.jm_create_0)])
+(lazy-require ["../../../../../../org/allbinary/data/tree/dom/document/XmlDocumentHelper.rkt" (XmlDocumentHelper.jm_toString_1)])
+(lazy-require ["./UserConfigurationView.rkt" (UserConfigurationView.jnew_1)])
+(provide (all-defined-out))
+(provide (all-from-out "../../../../../../org/allbinary/data/tree/dom/document/mapping/DomDocumentMappingInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define UserConfigurationDomDocumentMapping%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.business.user.modules.configuration.UserConfigurationDomDocumentMapping")
+    (field [f_userConfigurationInterface JR.null])
+    (define/public (jm_toXmlDoc_0)
+    (let ([_document JR.null][_node JR.null])
+      (let/ec jreturn
+        (set! _document (DomDocumentHelper.jm_create_0))
+        (set! _node (JR.send (UserConfigurationView.jnew_1 (JR.get-field f_userConfigurationInterface this)) jm_toXmlNode_1 _document))
+        (JR.send _document jm_appendChild_1 _node)
+        (jreturn _document))))
+    (define/public (jm_toDomDocumentString_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (XmlDocumentHelper.jm_toString_1 (JR.send this jm_toXmlDoc_0))))))))
+(define (UserConfigurationDomDocumentMapping.jclassValue) UserConfigurationDomDocumentMapping%)
+(JR.registerType "UserConfigurationDomDocumentMapping" UserConfigurationDomDocumentMapping%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local UserConfigurationDomDocumentMapping = {}
-UserConfigurationDomDocumentMapping.__index = UserConfigurationDomDocumentMapping
-UserConfigurationDomDocumentMapping.className = "UserConfigurationDomDocumentMapping"
-
-function UserConfigurationDomDocumentMapping:_init_fields()
-    self.userConfigurationInterface = nil
-end
-
-
-function UserConfigurationDomDocumentMapping.new(userConfigurationInterface)
-    local self = setmetatable({}, UserConfigurationDomDocumentMapping)
-    self:_init_fields()
-        self.userConfigurationInterface = userConfigurationInterface
-    return self
-end
-
-
--- throws Exception
-function UserConfigurationDomDocumentMapping:toXmlDoc()
-        local document = DomDocumentHelper.create()
-        local node = UserConfigurationView.new(self.userConfigurationInterface):toXmlNode(document)
-        document:appendChild(node)
-        return document
-end
+(define (UserConfigurationDomDocumentMapping.jinit_1 this _userConfigurationInterface)
+    
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_userConfigurationInterface this _userConfigurationInterface))))
+(define (UserConfigurationDomDocumentMapping.jnew_1 _userConfigurationInterface)
+  (define this (new UserConfigurationDomDocumentMapping% [jclass "UserConfigurationDomDocumentMapping"]))
+  (UserConfigurationDomDocumentMapping.jinit_1 this _userConfigurationInterface)
+  this)
 
 
--- throws Exception
-function UserConfigurationDomDocumentMapping:toDomDocumentString()
-        return XmlDocumentHelper.toString(self:toXmlDoc())
-end
-
-return UserConfigurationDomDocumentMapping
 

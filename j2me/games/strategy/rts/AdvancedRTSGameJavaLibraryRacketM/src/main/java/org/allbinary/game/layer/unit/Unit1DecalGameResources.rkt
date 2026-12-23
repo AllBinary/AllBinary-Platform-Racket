@@ -27,6 +27,7 @@
 (define Unit1DecalGameResources%
   (class BasicGameResources%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.layer.unit.Unit1DecalGameResources")
     (define/override (jm_append_2 _ROOT _sizeString)
     (let ()
       (let/ec jreturn
@@ -36,17 +37,18 @@
       (let/ec jreturn
         (if (AndroidUtil.jm_isAndroid_0)
             (begin
-            (jreturn (send (GameGraphicsResourceUtil.jm_getInstance_0) jm_getStringForFeature_1 (get-field f_SPRITE_QUARTER_ROTATION_GRAPHICS (GraphicsFeatureFactory.jm_getInstance_0)))))
+            (jreturn (JR.send (GameGraphicsResourceUtil.jm_getInstance_0) jm_getStringForFeature_1 (JR.get-field f_SPRITE_QUARTER_ROTATION_GRAPHICS (GraphicsFeatureFactory.jm_getInstance_0)))))
             (begin
             (jreturn (super jm_getString_0)))))))))
 (define (Unit1DecalGameResources.jclassValue) Unit1DecalGameResources%)
+(JR.registerType "Unit1DecalGameResources" Unit1DecalGameResources%)
 
 (JR.registerClass! Unit1DecalGameResources% BasicGameResources% #f)
 
 (define Unit1DecalGameResources.jcell_instance 'jnone)
 (define (Unit1DecalGameResources.jstatic_instance)
   (JR.clinitChain BasicGameResources%)
-  (when (eq? Unit1DecalGameResources.jcell_instance 'jnone) (set! Unit1DecalGameResources.jcell_instance (get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0))))
+  (when (eq? Unit1DecalGameResources.jcell_instance 'jnone) (set! Unit1DecalGameResources.jcell_instance (JR.get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0))))
   Unit1DecalGameResources.jcell_instance)
 (define (Unit1DecalGameResources.jsetstatic_instance value)
   (JR.clinitChain BasicGameResources%) (set! Unit1DecalGameResources.jcell_instance value))
@@ -73,7 +75,7 @@
   (JR.clinitChain BasicGameResources%)
     (let ()
       (let/ec jreturn
-        (when (eq? (Unit1DecalGameResources.jstatic_instance) (get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0)))
+        (when (eq? (Unit1DecalGameResources.jstatic_instance) (JR.get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0)))
             (begin
             (set! Unit1DecalGameResources.jcell_instance (Unit1DecalGameResources.jnew_0))))
         (jreturn (Unit1DecalGameResources.jstatic_instance)))))

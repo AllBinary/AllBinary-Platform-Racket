@@ -1,44 +1,46 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package admin.tags
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package admin.tags
 
-local UpdateOrderHelperFactory = require("admin.taghelpers.UpdateOrderHelperFactory")
-local TableTag = require("admin.tags.TableTag")
+(require racket/class racket/lazy-require
+  "../../allbinary_java.rkt"
+  "./TableTag.rkt")
+(lazy-require ["../../admin/taghelpers/UpdateOrderHelperFactory.rkt" (UpdateOrderHelperFactory.jnew_0)])
+(provide (all-defined-out))
+(provide (all-from-out "./TableTag.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define UpdateOrderTag%
+  (class TableTag%
+    (super-new)
+    (define/override (jm_getClass_0) "admin.tags.UpdateOrderTag")))
+(define (UpdateOrderTag.jclassValue) UpdateOrderTag%)
+(JR.registerType "UpdateOrderTag" UpdateOrderTag%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! UpdateOrderTag% TableTag% #f)
 
-local UpdateOrderTag = {}
-UpdateOrderTag.__index = UpdateOrderTag
-UpdateOrderTag.className = "UpdateOrderTag"
-setmetatable(UpdateOrderTag, {__index = TableTag})
+(define (UpdateOrderTag.jinit_0 this)
+  (TableTag.jinit_0 this)
+    (let ()
+      (let/ec jreturn
+        (JR.send this jm_setTagHelperFactory_1 (UpdateOrderHelperFactory.jnew_0))
+        (JR.send this jm_setTagRequestHelperFactory_1 (UpdateOrderHelperFactory.jnew_0)))))
+(define (UpdateOrderTag.jnew_0)
+  (JR.clinitChain TableTag%)
+  (define this (new UpdateOrderTag% [jclass "UpdateOrderTag"]))
+  (UpdateOrderTag.jinit_0 this)
+  this)
 
 
-function UpdateOrderTag.new()
-    local self = setmetatable(TableTag.new(), UpdateOrderTag)
-        self:setTagHelperFactory(UpdateOrderHelperFactory.new())
-        self:setTagRequestHelperFactory(UpdateOrderHelperFactory.new())
-    return self
-end
-
-return UpdateOrderTag
 

@@ -1,41 +1,38 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.business.user.commerce.money.payment.gateway.modules.gateway
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.business.user.commerce.money.payment.gateway.modules.gateway
 
-local PaymentGatewayInterface = require("org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayInterface")
-local DomNodeInterface = require("org.allbinary.data.tree.dom.DomNodeInterface")
+(require racket/class racket/lazy-require
+  "../../../../../../../../../../allbinary_java.rkt")
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define PaymentGatewayDomNodeFactoryInterface%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.business.user.commerce.money.payment.gateway.modules.gateway.PaymentGatewayDomNodeFactoryInterface")
+    (define/public (jm_getInstance_1 _paymentGatewayInterface)
+      (raise (JR.newException "AbstractMethodError" "getInstance")))))
+(define (PaymentGatewayDomNodeFactoryInterface.jclassValue) PaymentGatewayDomNodeFactoryInterface%)
+(JR.registerType "PaymentGatewayDomNodeFactoryInterface" PaymentGatewayDomNodeFactoryInterface%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
--- Java interface
-local PaymentGatewayDomNodeFactoryInterface = {}
-PaymentGatewayDomNodeFactoryInterface.__index = PaymentGatewayDomNodeFactoryInterface
-PaymentGatewayDomNodeFactoryInterface.className = "PaymentGatewayDomNodeFactoryInterface"
+(define (PaymentGatewayDomNodeFactoryInterface.jinit_0 this)
+  (void))
+(define (PaymentGatewayDomNodeFactoryInterface.jnew_0)
+  (define this (new PaymentGatewayDomNodeFactoryInterface% [jclass "PaymentGatewayDomNodeFactoryInterface"]))
+  (PaymentGatewayDomNodeFactoryInterface.jinit_0 this)
+  this)
 
 
-function PaymentGatewayDomNodeFactoryInterface:getInstance(paymentGatewayInterface)
-    error("abstract method getInstance")
-end
-
-return PaymentGatewayDomNodeFactoryInterface
 

@@ -58,7 +58,7 @@
     (define/public (jm_getInstanceStartFrame_4 _points _howMuch _type _startFrame)
     (let ([_pointsBasicArrayList JR.null][_frameIndex JR.null][_tempBasicArrayList JR.null][_pointBasicArrayList JR.null])
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (raise _e)))])
             (set! _pointsBasicArrayList (BasicArrayListS.jnew_1 _howMuch))
             (JR.send _pointsBasicArrayList jm_add_1 (JR.send this jm_createPointsBasicArrayList_1 _points))

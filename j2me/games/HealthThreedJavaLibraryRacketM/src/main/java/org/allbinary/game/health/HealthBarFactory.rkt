@@ -1,53 +1,51 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.game.health
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.game.health
 
-local OpenGLFeatureUtil = require("org.allbinary.graphics.opengles.OpenGLFeatureUtil")
-local FeaturedAnimationInterfaceFactoryInterfaceFactory = require("org.allbinary.animation.FeaturedAnimationInterfaceFactoryInterfaceFactory")
-local AllBinaryLayer = require("org.allbinary.layer.AllBinaryLayer")
+(require racket/class racket/lazy-require
+  "../../../../allbinary_java.rkt")
+(lazy-require ["../../../../org/allbinary/graphics/opengles/OpenGLFeatureUtil.rkt" (OpenGLFeatureUtil.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/animation/FeaturedAnimationInterfaceFactoryInterfaceFactory.rkt" (FeaturedAnimationInterfaceFactoryInterfaceFactory.jm_getInstance_0)])
+(lazy-require ["./HealthBar.rkt" (HealthBar.jnew_4)])
+(lazy-require ["./HealthBarTwodAnimation.rkt" (HealthBarTwodAnimation.jnew_2)])
+(lazy-require ["./Health.rkt" (Health.jstatic_NAME)])
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define HealthBarFactory%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.health.HealthBarFactory")
+    (define/public (jm_getInstance_4 _layerInterface _healthInterface _location _direction)
+    (let ([_featuredAnimationInterfaceFactoryInterfaceFactory JR.null][_healthBarAnimationInterfaceFactory JR.null])
+      (let/ec jreturn
+        (if (JR.send (OpenGLFeatureUtil.jm_getInstance_0) jm_isAnyThreed_0)
+            (begin
+            (set! _featuredAnimationInterfaceFactoryInterfaceFactory (FeaturedAnimationInterfaceFactoryInterfaceFactory.jm_getInstance_0))
+            (set! _healthBarAnimationInterfaceFactory (JR.send _featuredAnimationInterfaceFactoryInterfaceFactory jm_get_1 (Health.jstatic_NAME)))
+            (jreturn (HealthBar.jnew_4 _layerInterface _healthInterface (JR.send _healthBarAnimationInterfaceFactory jm_getInstanceByLocation_2 _layerInterface _location) _direction)))
+            (begin
+            (jreturn (HealthBar.jnew_4 _layerInterface _healthInterface (HealthBarTwodAnimation.jnew_2 _layerInterface _location) _direction)))))))))
+(define (HealthBarFactory.jclassValue) HealthBarFactory%)
+(JR.registerType "HealthBarFactory" HealthBarFactory%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local HealthBarFactory = {}
-HealthBarFactory.__index = HealthBarFactory
-HealthBarFactory.className = "HealthBarFactory"
-
-function HealthBarFactory.new()
-    local self = setmetatable({}, HealthBarFactory)
-    return self
-end
+(define (HealthBarFactory.jinit_0 this)
+  (void))
+(define (HealthBarFactory.jnew_0)
+  (define this (new HealthBarFactory% [jclass "HealthBarFactory"]))
+  (HealthBarFactory.jinit_0 this)
+  this)
 
 
--- throws Exception
-function HealthBarFactory:getInstance(layerInterface, healthInterface, location, direction)
-        if OpenGLFeatureUtil.getInstance():isAnyThreed() then
-            local featuredAnimationInterfaceFactoryInterfaceFactory = FeaturedAnimationInterfaceFactoryInterfaceFactory.getInstance()
-            local healthBarAnimationInterfaceFactory = featuredAnimationInterfaceFactoryInterfaceFactory:get(Health.NAME)
-            return HealthBar.new(layerInterface, healthInterface, healthBarAnimationInterfaceFactory:getInstanceByLocation(layerInterface, location), direction)
-        else
-            return HealthBar.new(layerInterface, healthInterface, HealthBarTwodAnimation.new(layerInterface, location), direction)
-        end
-end
-
-return HealthBarFactory
 

@@ -1,73 +1,56 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.business.user
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.business.user
 
--- local HashMap = require("java.util.HashMap")
-local UserRole = require("org.allbinary.business.user.role.UserRole")
-local UserRoleB = require("org.allbinary.business.user.role.UserRoleB")
-local UserRoleData = require("org.allbinary.business.user.role.UserRoleData")
-local StringValidationUtil = require("org.allbinary.logic.string.StringValidationUtil")
+(require racket/class racket/lazy-require
+  "../../../../allbinary_java.rkt"
+  "../../../../java/util/HashMap.rkt")
+(lazy-require ["../../../../org/allbinary/business/user/role/UserRoleB.rkt" (UserRoleB.jm_getRole_1)])
+(lazy-require ["../../../../org/allbinary/business/user/role/UserRoleData.rkt" (UserRoleData.jstatic_NAME)])
+(lazy-require ["../../../../org/allbinary/logic/string/StringValidationUtil.rkt" (StringValidationUtil.jm_getInstance_0)])
+(provide (all-defined-out))
 
--- Java library Throwable. tostring gives the message like Java getMessage.
-local function java_exception(className, message, cause)
-    if cause == nil and type(message) == "table" then
-        cause = message
-        message = tostring(message)
-    end
-    local exception = {className = className, message = message, cause = cause}
-    function exception:getMessage() return self.message end
-    function exception:getCause() return self.cause end
-    function exception:printStackTrace() print(debug.traceback(tostring(self))) end
-    return setmetatable(exception, {__tostring = function(self) if self.message ~= nil then return tostring(self.message) end return self.className end})
-end
+(define CreateUserFactory%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.business.user.CreateUserFactory")))
+(define (CreateUserFactory.jclassValue) CreateUserFactory%)
+(JR.registerType "CreateUserFactory" CreateUserFactory%)
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define (CreateUserFactory.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
+(define (CreateUserFactory.jnew_0)
+  (define this (new CreateUserFactory% [jclass "CreateUserFactory"]))
+  (CreateUserFactory.jinit_0 this)
+  this)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local CreateUserFactory = {}
-CreateUserFactory.__index = CreateUserFactory
-CreateUserFactory.className = "CreateUserFactory"
-
-
-function CreateUserFactory.new()
-    local self = setmetatable({}, CreateUserFactory)
-    return self
-end
+(define (CreateUserFactory.jm_getInstance_1 _hashMap)
+    (let ([_roleString JR.null][_role JR.null])
+      (let/ec jreturn
+        (if (not (JR.null? _hashMap))
+            (begin
+            (set! _roleString (JR.send _hashMap jm_get_1 (JR.toString (UserRoleData.jstatic_NAME))))
+            (if (not (JR.send (StringValidationUtil.jm_getInstance_0) jm_isEmpty_1 _roleString))
+                (begin
+                (set! _role (UserRoleB.jm_getRole_1 _roleString))
+                (jreturn (JR.send (JR.send _role jm_getUserFactory_0) jm_getInstance_1 _hashMap)))
+                (begin
+                (raise (JR.newException "Exception" "No Role Specified")))))
+            (begin
+            (raise (JR.newException "Exception" "Null HashMap")))))))
 
 
--- throws Exception
-function CreateUserFactory.getInstance(hashMap)
-        if hashMap ~= nil then
-            local roleString = hashMap:get(tostring(UserRoleData.NAME))
-            if not StringValidationUtil.getInstance():isEmpty(roleString) then
-                local role = UserRoleB.getRole(roleString)
-                return role:getUserFactory():getInstance(hashMap)
-            else
-                error(java_exception("Exception", "No Role Specified"), 0)
-            end
-        else
-            error(java_exception("Exception", "Null HashMap"), 0)
-        end
-end
-
-return CreateUserFactory
 

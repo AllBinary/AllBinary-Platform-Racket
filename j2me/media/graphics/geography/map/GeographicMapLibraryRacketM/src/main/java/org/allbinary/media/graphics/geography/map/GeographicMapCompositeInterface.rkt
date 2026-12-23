@@ -21,6 +21,7 @@
 (define GeographicMapCompositeInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.graphics.geography.map.GeographicMapCompositeInterface")
     (define/public (jm_geographicMapCellTypeArray_0)
       (raise (JR.newException "AbstractMethodError" "geographicMapCellTypeArray")))
     (define/public (jm_getGeographicMapInterface_0)
@@ -28,6 +29,7 @@
     (define/public (jm_setGeographicMapInterface_1 _geographicMapInterface)
       (raise (JR.newException "AbstractMethodError" "setGeographicMapInterface")))))
 (define (GeographicMapCompositeInterface.jclassValue) GeographicMapCompositeInterface%)
+(JR.registerType "GeographicMapCompositeInterface" GeographicMapCompositeInterface%)
 
 (define (GeographicMapCompositeInterface.jinit_0 this)
   (void))

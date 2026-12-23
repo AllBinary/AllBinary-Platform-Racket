@@ -21,8 +21,10 @@
 
 (define GeologicalResourceInfoHudPaintableSingleton%
   (class JObject%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.layer.geological.resources.GeologicalResourceInfoHudPaintableSingleton")))
 (define (GeologicalResourceInfoHudPaintableSingleton.jclassValue) GeologicalResourceInfoHudPaintableSingleton%)
+(JR.registerType "GeologicalResourceInfoHudPaintableSingleton" GeologicalResourceInfoHudPaintableSingleton%)
 
 (define GeologicalResourceInfoHudPaintableSingleton.jcell_instance 'jnone)
 (define (GeologicalResourceInfoHudPaintableSingleton.jstatic_instance)

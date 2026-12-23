@@ -1,132 +1,122 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package taghelpers
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package taghelpers
 
--- local HashMap = require("java.util.HashMap")
--- local HttpServletRequest = require("javax.servlet.http.HttpServletRequest")
--- local HttpServletResponse = require("javax.servlet.http.HttpServletResponse")
--- local PageContext = require("javax.servlet.jsp.PageContext")
-local TagHelper = require("admin.taghelpers.TagHelper")
-local StoreFrontData = require("org.allbinary.business.context.modules.storefront.StoreFrontData")
-local StoreFrontFactory = require("org.allbinary.business.context.modules.storefront.StoreFrontFactory")
-local StoreFrontInterface = require("org.allbinary.business.context.modules.storefront.StoreFrontInterface")
-local StreetAddress = require("org.allbinary.business.user.address.StreetAddress")
-local BasicItemData = require("org.allbinary.business.user.commerce.inventory.item.BasicItemData")
-local AcceptableResponseGenerator = require("org.allbinary.logic.communication.http.AcceptableResponseGenerator")
-local WeblisketSession = require("org.allbinary.logic.communication.http.request.session.WeblisketSession")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local SearchParams = require("org.allbinary.logic.control.search.SearchParams")
-local SearchRequest = require("org.allbinary.logic.control.search.SearchRequest")
-local StringUtil = require("org.allbinary.logic.string.StringUtil")
-local TransformInfoData = require("org.allbinary.logic.visual.transform.info.TransformInfoData")
-local InventoryViewFactory = require("views.admin.inventory.listings.InventoryViewFactory")
-local InventoryViewSearchInterface = require("views.admin.inventory.listings.InventoryViewSearchInterface")
+(require racket/class racket/lazy-require
+  "../allbinary_java.rkt"
+  "../java/util/HashMap.rkt"
+  "../admin/taghelpers/TagHelper.rkt")
+(lazy-require ["../org/allbinary/business/context/modules/storefront/StoreFrontData.rkt" (StoreFrontData.jm_getInstance_0)])
+(lazy-require ["../org/allbinary/business/context/modules/storefront/StoreFrontFactory.rkt" (StoreFrontFactory.jm_getInstance_1)])
+(lazy-require ["../org/allbinary/business/user/commerce/inventory/item/BasicItemData.rkt" (BasicItemData.jm_getInstance_0)])
+(lazy-require ["../org/allbinary/logic/communication/http/AcceptableResponseGenerator.rkt" (AcceptableResponseGenerator.jm_getInstance_0)])
+(lazy-require ["../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../org/allbinary/logic/control/search/SearchParams.rkt" (SearchParams.jnew_1)])
+(lazy-require ["../org/allbinary/logic/control/search/SearchRequest.rkt" (SearchRequest.jnew_6)])
+(lazy-require ["../org/allbinary/logic/string/StringUtil.rkt" (StringUtil.jm_getInstance_0)])
+(lazy-require ["../org/allbinary/logic/visual/transform/info/TransformInfoData.rkt" (TransformInfoData.jm_getInstance_0)])
+(lazy-require ["../views/admin/inventory/listings/InventoryViewFactory.rkt" (InventoryViewFactory.jm_getInstance_1)])
+(lazy-require ["../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.rkt" (LogConfigTypeFactory.jm_getInstance_0)])
+(lazy-require ["../org/allbinary/logic/communication/log/config/type/LogConfigTypes.rkt" (LogConfigTypes.jstatic_LOGGING)])
+(provide (all-defined-out))
+(provide (all-from-out "../admin/taghelpers/TagHelper.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define InventoryHelper%
+  (class TagHelper%
+    (super-new)
+    (define/override (jm_getClass_0) "taghelpers.InventoryHelper")
+    (field [f_logUtil JR.null])
+    (field [f_basicItemData JR.null])
+    (field [f_weblisketSession JR.null])
+    (field [f_response JR.null])
+    (field [f_request JR.null])
+    (field [f_streetAddress JR.null])
+    (field [f_id JR.null])
+    (field [f_searchRequest JR.null])
+    (define/public (jm_getFormData_0)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_id this (JR.send (JR.get-field f_request this) jm_getParameter_1 (JR.get-field f_ID (JR.get-field f_basicItemData this)))))))
+    (define/public (jm_viewSummary_0)
+    (let ([_inventoryViewSearchInterface JR.null][_result JR.null][_error JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (set! _error "Failed to View Summary")
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLTAGSERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this "viewSummary()" _e)))
+            (jreturn (JR.concat (JR.concat (JR.concat (JR.concat _error "<br>") "Exception: ") (JR.str _e)) "<br>"))))])
+            (set! _inventoryViewSearchInterface (InventoryViewFactory.jm_getInstance_1 (JR.get-field f_searchRequest this)))
+            (set! _result (JR.send _inventoryViewSearchInterface jm_getProduct_1 (JR.get-field f_id this)))
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLTAGS (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_putF_3 "Successfull Inventory View Summary" this "viewSummary()")))
+            (jreturn _result)))))
+    (define/public (jm_search_0)
+    (let ([_stringUtil JR.null][_keywords JR.null][_inventoryViewSearchInterface JR.null][_result JR.null][_error JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (set! _error "Failed to search Inventory by keyword")
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLTAGSERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this "searchSingleDynamicPage()" _e)))
+            (jreturn (JR.concat (JR.concat (JR.concat (JR.concat _error "<br>") "Exception: ") (JR.str _e)) "<br>"))))])
+            (set! _stringUtil (StringUtil.jm_getInstance_0))
+            (set! _keywords (JR.send (JR.send (JR.send (JR.get-field f_searchRequest this) jm_getParams_0) jm_get_0) jm_get_1 (JR.get-field f_KEYWORDS (JR.get-field f_basicItemData this))))
+            (when (or (JR.null? _keywords) (eq? (JR.compareTo _keywords (JR.get-field f_EMPTY_STRING _stringUtil)) 0))
+                (begin
+                (jreturn "Please enter a keyword in the search field above the Search button.")))
+            (set! _inventoryViewSearchInterface (InventoryViewFactory.jm_getInstance_1 (JR.get-field f_searchRequest this)))
+            (set! _result (JR.send _inventoryViewSearchInterface jm_searchSingleDynamicPage_0))
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLTAGS (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_putF_3 "Successful Inventory Dynamic Search" this "searchSingleDynamicPage()")))
+            (jreturn _result)))))))
+(define (InventoryHelper.jclassValue) InventoryHelper%)
+(JR.registerType "InventoryHelper" InventoryHelper%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! InventoryHelper% TagHelper% #f)
 
-local InventoryHelper = {}
-InventoryHelper.__index = InventoryHelper
-InventoryHelper.className = "InventoryHelper"
-setmetatable(InventoryHelper, {__index = TagHelper})
-
-function InventoryHelper:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.basicItemData = BasicItemData.getInstance()
-    self.weblisketSession = nil
-    self.response = nil
-    self.request = nil
-    self.streetAddress = nil
-    self.id = nil
-    self.searchRequest = nil
-end
-
-
-function InventoryHelper.new(propertiesHashMap, pageContext)
-    local self = setmetatable(TagHelper.new(), InventoryHelper)
-    self:_init_fields()
-        self.response = pageContext:getResponse()
-        self.request = pageContext:getRequest()
-        local storeName = propertiesHashMap:get(StoreFrontData.getInstance().NAME)
-        local xslFile = propertiesHashMap:get(TransformInfoData.getInstance().TEMPLATEFILENAME)
-        if storeName ~= nil then
-            local storeFrontInterface = StoreFrontFactory.getInstance(storeName)
-            local contentType = AcceptableResponseGenerator.getInstance():get(self.request)
-            local searchParams = SearchParams.new(self.request)
-            self.searchRequest = SearchRequest.new(storeFrontInterface, searchParams, xslFile, contentType, propertiesHashMap, pageContext)
-        end
-        self:getFormData()
-    return self
-end
+(define (InventoryHelper.jinit_2 this _propertiesHashMap _pageContext)
+  (TagHelper.jinit_0 this)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_basicItemData this (BasicItemData.jm_getInstance_0))
+    
+    
+    
+    
+    
+    
+    (let ([_storeName JR.null][_xslFile JR.null][_storeFrontInterface JR.null][_contentType JR.null][_searchParams JR.null])
+      (let/ec jreturn
+        (JR.set-field! f_response this (JR.send _pageContext jm_getResponse_0))
+        (JR.set-field! f_request this (JR.send _pageContext jm_getRequest_0))
+        (set! _storeName (JR.send _propertiesHashMap jm_get_1 (JR.get-field f_NAME (StoreFrontData.jm_getInstance_0))))
+        (set! _xslFile (JR.send _propertiesHashMap jm_get_1 (JR.get-field f_TEMPLATEFILENAME (TransformInfoData.jm_getInstance_0))))
+        (when (not (JR.null? _storeName))
+            (begin
+            (set! _storeFrontInterface (StoreFrontFactory.jm_getInstance_1 _storeName))
+            (set! _contentType (JR.send (AcceptableResponseGenerator.jm_getInstance_0) jm_get_1 (JR.get-field f_request this)))
+            (set! _searchParams (SearchParams.jnew_1 (JR.get-field f_request this)))
+            (JR.set-field! f_searchRequest this (SearchRequest.jnew_6 _storeFrontInterface _searchParams _xslFile _contentType _propertiesHashMap _pageContext))))
+        (JR.send this jm_getFormData_0))))
+(define (InventoryHelper.jnew_2 _propertiesHashMap _pageContext)
+  (JR.clinitChain TagHelper%)
+  (define this (new InventoryHelper% [jclass "InventoryHelper"]))
+  (InventoryHelper.jinit_2 this _propertiesHashMap _pageContext)
+  this)
 
 
-function InventoryHelper:getFormData()
-        self.id = self.request:getParameter(self.basicItemData.ID)
-end
-
-
-function InventoryHelper:viewSummary()
-        local try_ok, try_error = pcall(function()
-            local inventoryViewSearchInterface = InventoryViewFactory.getInstance(self.searchRequest)
-            local result = inventoryViewSearchInterface:getProduct(self.id)
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLTAGS) then
-                self.logUtil:putF("Successfull Inventory View Summary", self, "viewSummary()")
-            end
-            return result
-        end)
-        if not try_ok then
-            local e = try_error
-            local error = "Failed to View Summary"
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLTAGSERROR) then
-                self.logUtil:put(self.commonStrings.EXCEPTION, self, "viewSummary()", e)
-            end
-            return error .. "<br>" .. "Exception: " .. tostring(e) .. "<br>"
-        end
-end
-
-
-function InventoryHelper:search()
-        local try_ok, try_error = pcall(function()
-            local stringUtil = StringUtil.getInstance()
-            local keywords = self.searchRequest:getParams():get():get(self.basicItemData.KEYWORDS)
-            if keywords == nil or ((keywords < stringUtil.EMPTY_STRING and -1) or (keywords > stringUtil.EMPTY_STRING and 1) or 0) == 0 then
-                return "Please enter a keyword in the search field above the Search button."
-            end
-            local inventoryViewSearchInterface = InventoryViewFactory.getInstance(self.searchRequest)
-            local result = inventoryViewSearchInterface:searchSingleDynamicPage()
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLTAGS) then
-                self.logUtil:putF("Successful Inventory Dynamic Search", self, "searchSingleDynamicPage()")
-            end
-            return result
-        end)
-        if not try_ok then
-            local e = try_error
-            local error = "Failed to search Inventory by keyword"
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLTAGSERROR) then
-                self.logUtil:put(self.commonStrings.EXCEPTION, self, "searchSingleDynamicPage()", e)
-            end
-            return error .. "<br>" .. "Exception: " .. tostring(e) .. "<br>"
-        end
-end
-
-return InventoryHelper
 

@@ -1,138 +1,133 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.logic.communication.smtp.configuration.server
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.communication.smtp.configuration.server
 
--- local HashMap = require("java.util.HashMap")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local StringUtil = require("org.allbinary.logic.string.StringUtil")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
-local EmailServerConfigurationInterface = require("org.allbinary.logic.communication.smtp.configuration.server.EmailServerConfigurationInterface")
+(require racket/class racket/lazy-require
+  "../../../../../../../allbinary_java.rkt"
+  "../../../../../../../java/util/HashMap.rkt"
+  "./EmailServerConfigurationInterface.rkt")
+(lazy-require ["../../../../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../../org/allbinary/logic/string/StringUtil.rkt" (StringUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
+(lazy-require ["../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.rkt" (LogConfigTypeFactory.jm_getInstance_0)])
+(lazy-require ["../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.rkt" (LogConfigTypes.jstatic_LOGGING)])
+(lazy-require ["./EmailServerConfigurationData.rkt" (EmailServerConfigurationData.jstatic_ACCOUNT EmailServerConfigurationData.jstatic_PASSWORD EmailServerConfigurationData.jstatic_SERVER)])
+(provide (all-defined-out))
+(provide (all-from-out "./EmailServerConfigurationInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define EmailServerConfiguration%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.communication.smtp.configuration.server.EmailServerConfiguration")
+    (field [f_logUtil JR.null])
+    (field [f_accountName JR.null])
+    (field [f_password JR.null])
+    (field [f_smtpServer JR.null])
+    (define/public (jm_setSmtpServer_1 _value)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_smtpServer this _value))))
+    (define/public (jm_getSmtpServer_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_smtpServer this)))))
+    (define/public (jm_getAccountName_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_accountName this)))))
+    (define/public (jm_setAccountName_1 _accountName)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_accountName this _accountName))))
+    (define/public (jm_getPassword_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_password this)))))
+    (define/public (jm_setPassword_1 _password)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_password this _password))))
+    (define/public (jm_log_0)
+    (let ()
+      (let/ec jreturn
+        (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_EMAILLOGGING (LogConfigTypeFactory.jm_getInstance_0)))
+            (begin
+            (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.send this jm_toString_0) this "EmailServerConfiguration"))))))
+    (define/override (jm_toString_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.concat (JR.concat (JR.concat (JR.concat (JR.concat (JR.concat "Email Server Configuration:\n" "Smtp Server: \n") (JR.str (JR.send this jm_getSmtpServer_0))) "\nAccount Name: ") (JR.str (JR.send this jm_getAccountName_0))) "\nPassword: ") (JR.str (JR.send this jm_getPassword_0)))))))))
+(define (EmailServerConfiguration.jclassValue) EmailServerConfiguration%)
+(JR.registerType "EmailServerConfiguration" EmailServerConfiguration%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define (EmailServerConfiguration.jinit_0 this)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    
+    
+    
+    (let ([_commonStrings JR.null])
+      (let/ec jreturn
+        (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_EMAILLOGGING (LogConfigTypeFactory.jm_getInstance_0)))
+            (begin
+            (set! _commonStrings (CommonStrings.jm_getInstance_0))
+            (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.get-field f_START _commonStrings) this (JR.get-field f_CONSTRUCTOR _commonStrings))))
+        (JR.send this jm_setSmtpServer_1 (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0))))))
+(define (EmailServerConfiguration.jnew_0)
+  (define this (new EmailServerConfiguration% [jclass "EmailServerConfiguration"]))
+  (EmailServerConfiguration.jinit_0 this)
+  this)
 
-local EmailServerConfiguration = {}
-EmailServerConfiguration.__index = EmailServerConfiguration
-EmailServerConfiguration.className = "EmailServerConfiguration"
+(define (EmailServerConfiguration.jinit_1 this _hashMap)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    
+    
+    
+    (let ([_commonStrings JR.null])
+      (let/ec jreturn
+        (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_EMAILLOGGING (LogConfigTypeFactory.jm_getInstance_0)))
+            (begin
+            (set! _commonStrings (CommonStrings.jm_getInstance_0))
+            (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.get-field f_START _commonStrings) this "EmailServerConfiguration(HashMap)")))
+        (JR.send this jm_setAccountName_1 (JR.send _hashMap jm_get_1 (EmailServerConfigurationData.jstatic_ACCOUNT)))
+        (JR.send this jm_setPassword_1 (JR.send _hashMap jm_get_1 (EmailServerConfigurationData.jstatic_PASSWORD)))
+        (JR.send this jm_setSmtpServer_1 (JR.send _hashMap jm_get_1 (EmailServerConfigurationData.jstatic_SERVER)))
+        (JR.send this jm_log_0))))
+(define (EmailServerConfiguration.jnew_1 _hashMap)
+  (define this (new EmailServerConfiguration% [jclass "EmailServerConfiguration"]))
+  (EmailServerConfiguration.jinit_1 this _hashMap)
+  this)
 
-function EmailServerConfiguration:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.accountName = nil
-    self.password = nil
-    self.smtpServer = nil
-end
-
-function EmailServerConfiguration.new(...)
-    local count = select("#", ...)
-    if count == 0 then return EmailServerConfiguration._new0(...)
-    elseif count == 1 then return EmailServerConfiguration._new1(...)
-    elseif count == 3 then return EmailServerConfiguration._new3(...)
-    end
-end
-
-
-function EmailServerConfiguration._new0()
-    local self = setmetatable({}, EmailServerConfiguration)
-    self:_init_fields()
-        if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().EMAILLOGGING) then
-            local commonStrings = CommonStrings.getInstance()
-            self.logUtil:putF(commonStrings.START, self, commonStrings.CONSTRUCTOR)
-        end
-        self:setSmtpServer(StringUtil.getInstance().EMPTY_STRING)
-    return self
-end
-
-
-function EmailServerConfiguration._new1(hashMap)
-    local self = setmetatable({}, EmailServerConfiguration)
-    self:_init_fields()
-        if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().EMAILLOGGING) then
-            local commonStrings = CommonStrings.getInstance()
-            self.logUtil:putF(commonStrings.START, self, "EmailServerConfiguration(HashMap)")
-        end
-        self:setAccountName(hashMap:get(EmailServerConfigurationData.ACCOUNT))
-        self:setPassword(hashMap:get(EmailServerConfigurationData.PASSWORD))
-        self:setSmtpServer(hashMap:get(EmailServerConfigurationData.SERVER))
-        self:log()
-    return self
-end
-
-
-function EmailServerConfiguration._new3(account, password, server)
-    local self = setmetatable({}, EmailServerConfiguration)
-    self:_init_fields()
-        if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().EMAILLOGGING) then
-            local commonStrings = CommonStrings.getInstance()
-            self.logUtil:putF(commonStrings.START, self, "EmailServerConfiguration(HashMap)")
-        end
-        self:setAccountName(account)
-        self:setPassword(password)
-        self:setSmtpServer(server)
-        self:log()
-    return self
-end
-
-
-function EmailServerConfiguration:setSmtpServer(value)
-        self.smtpServer = value
-end
-
-
-function EmailServerConfiguration:getSmtpServer()
-        return self.smtpServer
-end
-
-
-function EmailServerConfiguration:getAccountName()
-        return self.accountName
-end
-
-
-function EmailServerConfiguration:setAccountName(accountName)
-        self.accountName = accountName
-end
-
-
-function EmailServerConfiguration:getPassword()
-        return self.password
-end
-
-
-function EmailServerConfiguration:setPassword(password)
-        self.password = password
-end
-
-
-function EmailServerConfiguration:log()
-        if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().EMAILLOGGING) then
-            self.logUtil:putF(tostring(self), self, "EmailServerConfiguration")
-        end
-end
+(define (EmailServerConfiguration.jinit_3 this _account _password _server)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    
+    
+    
+    (let ([_commonStrings JR.null])
+      (let/ec jreturn
+        (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_EMAILLOGGING (LogConfigTypeFactory.jm_getInstance_0)))
+            (begin
+            (set! _commonStrings (CommonStrings.jm_getInstance_0))
+            (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.get-field f_START _commonStrings) this "EmailServerConfiguration(HashMap)")))
+        (JR.send this jm_setAccountName_1 _account)
+        (JR.send this jm_setPassword_1 _password)
+        (JR.send this jm_setSmtpServer_1 _server)
+        (JR.send this jm_log_0))))
+(define (EmailServerConfiguration.jnew_3 _account _password _server)
+  (define this (new EmailServerConfiguration% [jclass "EmailServerConfiguration"]))
+  (EmailServerConfiguration.jinit_3 this _account _password _server)
+  this)
 
 
-function EmailServerConfiguration:toString()
-        return "Email Server Configuration:\n" .. "Smtp Server: \n" .. tostring(self:getSmtpServer()) .. "\nAccount Name: " .. tostring(self:getAccountName()) .. "\nPassword: " .. tostring(self:getPassword())
-end
-EmailServerConfiguration.__tostring = function(self) return self:toString() end
-
-return EmailServerConfiguration
 

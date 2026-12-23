@@ -1,52 +1,49 @@
--- 
--- To change this license header, choose License Headers in Project Properties. 
--- To change this template file, choose Tools | Templates 
--- and open the template in the editor.  
--- Generated Code Do Not Modify
--- package org.allbinary.input.automation.actions.script
+#lang racket/base
+;; 
+;; To change this license header, choose License Headers in Project Properties. 
+;; To change this template file, choose Tools | Templates 
+;; and open the template in the editor.  
+;; Generated Code Do Not Modify
+;; package org.allbinary.input.automation.actions.script
+
+(require racket/class racket/lazy-require
+  "../../../../../../allbinary_java.rkt")
+(provide (all-defined-out))
+
+(define JTreeInterfaceFactory%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.input.automation.actions.script.JTreeInterfaceFactory")
+    (field [f_jTreeInterface JR.null])
+    (define/public (jm_set_1 _jTreeInterface)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_jTreeInterface this _jTreeInterface))))
+    (define/public (jm_getJTreeInterface_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_jTreeInterface this)))))))
+(define (JTreeInterfaceFactory.jclassValue) JTreeInterfaceFactory%)
+(JR.registerType "JTreeInterfaceFactory" JTreeInterfaceFactory%)
+
+(define JTreeInterfaceFactory.jcell_instance 'jnone)
+(define (JTreeInterfaceFactory.jstatic_instance)
+  (when (eq? JTreeInterfaceFactory.jcell_instance 'jnone) (set! JTreeInterfaceFactory.jcell_instance (JTreeInterfaceFactory.jnew_0)))
+  JTreeInterfaceFactory.jcell_instance)
+(define (JTreeInterfaceFactory.jsetstatic_instance value) (set! JTreeInterfaceFactory.jcell_instance value))
+
+(define (JTreeInterfaceFactory.jinit_0 this)
+    
+  (void))
+(define (JTreeInterfaceFactory.jnew_0)
+  (define this (new JTreeInterfaceFactory% [jclass "JTreeInterfaceFactory"]))
+  (JTreeInterfaceFactory.jinit_0 this)
+  this)
+
+(define (JTreeInterfaceFactory.jm_getInstance_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JTreeInterfaceFactory.jstatic_instance)))))
 
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
-
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local JTreeInterfaceFactory = {}
-JTreeInterfaceFactory.__index = JTreeInterfaceFactory
-JTreeInterfaceFactory.className = "JTreeInterfaceFactory"
-
-function JTreeInterfaceFactory:_init_fields()
-    self.jTreeInterface = nil
-end
-
-function JTreeInterfaceFactory.new()
-    local self = setmetatable({}, JTreeInterfaceFactory)
-    self:_init_fields()
-    return self
-end
-
-
-function JTreeInterfaceFactory.getInstance()
-        return JTreeInterfaceFactory.instance
-end
-
-
-function JTreeInterfaceFactory:set(jTreeInterface)
-        self.jTreeInterface = jTreeInterface
-end
-
-
-function JTreeInterfaceFactory:getJTreeInterface()
-        return self.jTreeInterface
-end
-
-JTreeInterfaceFactory.instance = JTreeInterfaceFactory.new()
-
-return JTreeInterfaceFactory
 

@@ -83,7 +83,6 @@
 
 (define MotionGestureEvent.jcell_PREVIOUS 'jnone)
 (define (MotionGestureEvent.jstatic_PREVIOUS)
-  (JR.clinitChain AllBinaryEventObject%)
   (when (eq? MotionGestureEvent.jcell_PREVIOUS 'jnone) (set! MotionGestureEvent.jcell_PREVIOUS " Previous: "))
   MotionGestureEvent.jcell_PREVIOUS)
 (define (MotionGestureEvent.jsetstatic_PREVIOUS value)
@@ -91,7 +90,6 @@
 
 (define MotionGestureEvent.jcell_HASHCODE 'jnone)
 (define (MotionGestureEvent.jstatic_HASHCODE)
-  (JR.clinitChain AllBinaryEventObject%)
   (when (eq? MotionGestureEvent.jcell_HASHCODE 'jnone) (set! MotionGestureEvent.jcell_HASHCODE " hashcode: "))
   MotionGestureEvent.jcell_HASHCODE)
 (define (MotionGestureEvent.jsetstatic_HASHCODE value)

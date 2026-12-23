@@ -61,7 +61,7 @@
     (define/override (jm_updateMeasurement_1 _graphics)
     (let ([_font JR.null][_logUtil JR.null][_commonStrings JR.null])
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (set! _logUtil (LogUtil.jm_getInstance_0))
             (set! _commonStrings (CommonStrings.jm_getInstance_0))
             (JR.send _logUtil jm_put_4 (JR.get-field f_EXCEPTION _commonStrings) this (JR.get-field f_UPDATE _commonStrings) _e)))])
@@ -113,7 +113,8 @@
     (let ()
       (let/ec jreturn
         (JR.set-field! f_string this (JR.send (JR.get-field f_stringList (JR.get-field f_gameNotification this)) jm_removeAt_1 0))
-        (JR.set-field! f_processor this (JR.get-field f_setAndRemoveProcessor this)))))
+        (JR.set-field! f_processor this (JR.get-field f_setAndRemoveProcessor this))
+        (JR.set-field! f_myFontProcessor this (JR.get-field f_updateMyFontProcessor this)))))
     (define/public (jm_setAndRemoveProcess_0)
     (let ([_time JR.null][_iTime JR.null])
       (let/ec jreturn
@@ -132,7 +133,8 @@
       (let/ec jreturn
         (set! _index (JR.send (JR.get-field f_circularIndexUtil this) jm_getIndex_0))
         (JR.set-field! f_string this (vector-ref (JR.get-field f_objectArray (JR.get-field f_stringList (JR.get-field f_permanentGameNotification this))) _index))
-        (JR.set-field! f_processor this (JR.get-field f_nextUnremoveableProcessor this)))))
+        (JR.set-field! f_processor this (JR.get-field f_nextUnremoveableProcessor this))
+        (JR.set-field! f_myFontProcessor this (JR.get-field f_updateMyFontProcessor this)))))
     (define/public (jm_setNextUnremoveableProcess_0)
     (let ([_index JR.null][_time JR.null])
       (let/ec jreturn

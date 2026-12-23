@@ -24,11 +24,13 @@
 (define SelectRTSLayerVisitorFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.input.SelectRTSLayerVisitorFactory")
     (define/public (jm_create_1 _selectedRTSLayersPlayerGameInput)
     (let ()
       (let/ec jreturn
         (jreturn (SelectRTSLayerVisitor.jnew_0)))))))
 (define (SelectRTSLayerVisitorFactory.jclassValue) SelectRTSLayerVisitorFactory%)
+(JR.registerType "SelectRTSLayerVisitorFactory" SelectRTSLayerVisitorFactory%)
 
 (define SelectRTSLayerVisitorFactory.jcell_instance 'jnone)
 (define (SelectRTSLayerVisitorFactory.jstatic_instance)

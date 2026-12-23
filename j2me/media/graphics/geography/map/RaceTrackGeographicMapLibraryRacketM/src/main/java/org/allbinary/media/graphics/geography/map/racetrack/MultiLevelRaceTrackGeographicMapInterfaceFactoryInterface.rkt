@@ -23,6 +23,7 @@
 (define MultiLevelRaceTrackGeographicMapInterfaceFactoryInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.graphics.geography.map.racetrack.MultiLevelRaceTrackGeographicMapInterfaceFactoryInterface")
     (define/public (jm_getFirstWaveWithTrack_1 _track)
       (raise (JR.newException "AbstractMethodError" "getFirstWaveWithTrack")))
     (define/public (jm_getTotalTracks_0)
@@ -30,6 +31,7 @@
     (define/public (jm_getTotalLevels_0)
       (raise (JR.newException "AbstractMethodError" "getTotalLevels")))))
 (define (MultiLevelRaceTrackGeographicMapInterfaceFactoryInterface.jclassValue) MultiLevelRaceTrackGeographicMapInterfaceFactoryInterface%)
+(JR.registerType "MultiLevelRaceTrackGeographicMapInterfaceFactoryInterface" MultiLevelRaceTrackGeographicMapInterfaceFactoryInterface%)
 
 (define (MultiLevelRaceTrackGeographicMapInterfaceFactoryInterface.jinit_0 this)
   (void))

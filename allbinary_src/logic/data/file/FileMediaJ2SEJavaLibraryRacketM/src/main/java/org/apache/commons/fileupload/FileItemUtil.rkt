@@ -1,124 +1,85 @@
--- Generated Code Do Not Modify
--- package org.apache.commons.fileupload
+#lang racket/base
+;; Generated Code Do Not Modify
+;; package org.apache.commons.fileupload
 
--- local ByteArrayOutputStream = require("java.io.ByteArrayOutputStream")
--- local InputStream = require("java.io.InputStream")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local StreamUtil = require("org.allbinary.logic.io.StreamUtil")
-local AbFile = require("org.allbinary.logic.io.file.AbFile")
-local AbFileNativeUtil = require("org.allbinary.logic.io.file.AbFileNativeUtil")
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
+(require racket/class racket/lazy-require
+  "../../../../allbinary_java.rkt"
+  "../../../../java/io/ByteArrayOutputStream.rkt"
+  "../../../../java/io/InputStream.rkt")
+(lazy-require ["../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/logic/io/StreamUtil.rkt" (StreamUtil.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/logic/io/file/AbFileNativeUtil.rkt" (AbFileNativeUtil.jm_get_1)])
+(lazy-require ["../../../../org/allbinary/logic/string/StringMaker.rkt" (StringMaker.jnew_0)])
+(provide (all-defined-out))
 
--- Java library java.io.ByteArrayOutputStream
-local function java_byte_array_output_stream()
-    local stream = {buffer = {}}
-    function stream:write(value, offset, length)
-        if type(value) == "table" then
-            local first = (offset or 0) + 1
-            local last = first + (length or #value) - 1
-            for index = first, last do self.buffer[#self.buffer + 1] = string.char(value[index] % 256) end
-        elseif type(value) == "number" then
-            self.buffer[#self.buffer + 1] = string.char(value % 256)
-        else
-            self.buffer[#self.buffer + 1] = tostring(value)
-        end
-    end
-    function stream:toString() return table.concat(self.buffer) end
-    function stream:size() return #table.concat(self.buffer) end
-    function stream:reset() self.buffer = {} end
-    function stream:flush() end
-    function stream:close() end
-    return setmetatable(stream, {__tostring = function(self) return table.concat(self.buffer) end})
-end
+(define FileItemUtil%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.apache.commons.fileupload.FileItemUtil")
+    (field [f_logUtil JR.null])
+    (field [f_DEFAULT_CHARSET JR.null])
+    (define/public (jm_getString_1 jp1)
+      (cond
+        [(and (or (JR.null? jp1) (JR.arrayOf? jp1 #\B)))
+         ((lambda (_byteArray)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.fromChars _byteArray (JR.get-field f_DEFAULT_CHARSET this)))))) jp1)]
+        [else
+         ((lambda (_fileItem)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.fromChars (JR.send this jm_getBytes_1 _fileItem) (JR.get-field f_DEFAULT_CHARSET this)))))) jp1)]))
+    (define/public (jm_getBytes_1 _fileItem)
+    (let ([_streamUtil JR.null][_inputStream JR.null][_outputStream JR.null][_stringBuffer JR.null])
+      (let/ec jreturn
+        (set! _streamUtil (StreamUtil.jm_getInstance_0))
+        (set! _inputStream JR.null)
+        (set! _outputStream JR.null)
+        (dynamic-wind void (lambda () (begin
+            (set! _inputStream (JR.send _fileItem jm_openStream_0))
+            (set! _outputStream (ByteArrayOutputStream.jnew_0))
+            (if (JR.send _fileItem jm_isFormField_0)
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat "FileItemStream FieldName: " (JR.str (JR.send _fileItem jm_getFieldName_0))) this "write()"))
+                (begin
+                (set! _stringBuffer (StringMaker.jnew_0))
+                (JR.send _stringBuffer jm_append_1 "Uploaded File FieldName: ")
+                (JR.send _stringBuffer jm_append_1 (JR.send _fileItem jm_getFieldName_0))
+                (JR.send _stringBuffer jm_append_1 " name = ")
+                (JR.send _stringBuffer jm_append_1 (JR.send _fileItem jm_getName_0))
+                (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.send _stringBuffer jm_toString_0) this "write()")))
+            (set! _outputStream (JR.send _streamUtil jm_get_3 _inputStream _outputStream (JR.newTypedArray #\B 0 16384)))
+            (jreturn (JR.send _outputStream jm_toByteArray_0))))
+            (lambda ()
+            (JR.send _streamUtil jm_close_1 _outputStream)
+            (JR.send _streamUtil jm_close_1 _inputStream))))))
+    (define/public (jm_write_2 _fileItem _file)
+    (let ()
+      (let/ec jreturn
+        (JR.send _fileItem jm_write_1 (AbFileNativeUtil.jm_get_1 _file)))))))
+(define (FileItemUtil.jclassValue) FileItemUtil%)
+(JR.registerType "FileItemUtil" FileItemUtil%)
 
-local function java_new_array(default, size, ...)
-    local array = {n = size}
-    for index = 1, size do
-        if select("#", ...) > 0 then array[index] = java_new_array(default, ...) else array[index] = default end
-    end
-    return array
-end
+(define FileItemUtil.jcell_instance 'jnone)
+(define (FileItemUtil.jstatic_instance)
+  (when (eq? FileItemUtil.jcell_instance 'jnone) (set! FileItemUtil.jcell_instance (FileItemUtil.jnew_0)))
+  FileItemUtil.jcell_instance)
+(define (FileItemUtil.jsetstatic_instance value) (set! FileItemUtil.jcell_instance value))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define (FileItemUtil.jinit_0 this)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_DEFAULT_CHARSET this "ISO-8859-1")
+  (void))
+(define (FileItemUtil.jnew_0)
+  (define this (new FileItemUtil% [jclass "FileItemUtil"]))
+  (FileItemUtil.jinit_0 this)
+  this)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local FileItemUtil = {}
-FileItemUtil.__index = FileItemUtil
-FileItemUtil.className = "FileItemUtil"
-
-function FileItemUtil:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.DEFAULT_CHARSET = "ISO-8859-1"
-end
-
-function FileItemUtil.new()
-    local self = setmetatable({}, FileItemUtil)
-    self:_init_fields()
-    return self
-end
-
-
-function FileItemUtil.getInstance()
-        return FileItemUtil.instance
-end
-
-
--- throws Exception
-function FileItemUtil:getString(byteArray)
-        return string.char(table.unpack(byteArray, self.DEFAULT_CHARSET))
-end
-
-
--- throws Exception
--- Java overloaded method: Lua keeps the last definition
-function FileItemUtil:getString(fileItem)
-        return String.new(self:getBytes(fileItem), self.DEFAULT_CHARSET)
-end
+(define (FileItemUtil.jm_getInstance_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (FileItemUtil.jstatic_instance)))))
 
 
--- throws Exception
-function FileItemUtil:getBytes(fileItem)
-        local streamUtil = StreamUtil.getInstance()
-        local inputStream = nil
-        local outputStream = nil
-        local try_ok, try_error = pcall(function()
-            inputStream = fileItem:openStream()
-            outputStream = java_byte_array_output_stream()
-            if fileItem:isFormField() then
-                self.logUtil:putF("FileItemStream FieldName: " .. tostring(fileItem:getFieldName()), self, "write()")
-            else
-                local stringBuffer = StringMaker.new()
-                stringBuffer:append("Uploaded File FieldName: ")
-                stringBuffer:append(fileItem:getFieldName())
-                stringBuffer:append(" name = ")
-                stringBuffer:append(fileItem:getName())
-                self.logUtil:putF(tostring(stringBuffer), self, "write()")
-            end
-            outputStream = streamUtil:get(inputStream, outputStream, java_new_array(0, 16384))
-            return outputStream:toByteArray()
-        end)
-        do -- finally
-            streamUtil:close(outputStream)
-            streamUtil:close(inputStream)
-        end
-        if not try_ok then error(try_error, 0) end
-end
-
-
--- throws Exception
-function FileItemUtil:write(fileItem, file)
-        fileItem:write(AbFileNativeUtil.get(file))
-end
-
-FileItemUtil.instance = FileItemUtil.new()
-
-return FileItemUtil
 

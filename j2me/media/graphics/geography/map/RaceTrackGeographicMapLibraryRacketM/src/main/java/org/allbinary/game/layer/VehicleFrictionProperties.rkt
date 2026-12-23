@@ -24,6 +24,7 @@
 (define VehicleFrictionProperties%
   (class FrictionProperties%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.layer.VehicleFrictionProperties")
     (field [f_TIRE_FRICTION_NOMINATOR 0])
     (field [f_BRAKE_FRICTION_NOMINATOR 0])
     (field [f_AIR_FRICTION_NOMINATOR 0])
@@ -31,20 +32,21 @@
     (define/public (jm_getTireFrictionNominator_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_TIRE_FRICTION_NOMINATOR this)))))
+        (jreturn (JR.get-field f_TIRE_FRICTION_NOMINATOR this)))))
     (define/public (jm_getBrakeFrictionNominator_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_BRAKE_FRICTION_NOMINATOR this)))))
+        (jreturn (JR.get-field f_BRAKE_FRICTION_NOMINATOR this)))))
     (define/public (jm_getAirFrictionNominator_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_AIR_FRICTION_NOMINATOR this)))))
+        (jreturn (JR.get-field f_AIR_FRICTION_NOMINATOR this)))))
     (define/public (jm_getCrashFrictionNominator_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_CRASH_FRICTION_NOMINATOR this)))))))
+        (jreturn (JR.get-field f_CRASH_FRICTION_NOMINATOR this)))))))
 (define (VehicleFrictionProperties.jclassValue) VehicleFrictionProperties%)
+(JR.registerType "VehicleFrictionProperties" VehicleFrictionProperties%)
 
 (JR.registerClass! VehicleFrictionProperties% FrictionProperties% #f)
 
@@ -56,10 +58,10 @@
     
     (let ()
       (let/ec jreturn
-        (set-field! f_TIRE_FRICTION_NOMINATOR this (JR.i32 (- (FrictionData.jm_getFrictionDenominator_0) _tireFriction)))
-        (set-field! f_BRAKE_FRICTION_NOMINATOR this (JR.i32 (- (FrictionData.jm_getFrictionDenominator_0) _brakeFriction)))
-        (set-field! f_AIR_FRICTION_NOMINATOR this (JR.i32 (- (FrictionData.jm_getFrictionDenominator_0) _airFriction)))
-        (set-field! f_CRASH_FRICTION_NOMINATOR this (JR.i32 (- (FrictionData.jm_getFrictionDenominator_0) _crashFriction))))))
+        (JR.set-field! f_TIRE_FRICTION_NOMINATOR this (JR.i32 (- (FrictionData.jm_getFrictionDenominator_0) _tireFriction)))
+        (JR.set-field! f_BRAKE_FRICTION_NOMINATOR this (JR.i32 (- (FrictionData.jm_getFrictionDenominator_0) _brakeFriction)))
+        (JR.set-field! f_AIR_FRICTION_NOMINATOR this (JR.i32 (- (FrictionData.jm_getFrictionDenominator_0) _airFriction)))
+        (JR.set-field! f_CRASH_FRICTION_NOMINATOR this (JR.i32 (- (FrictionData.jm_getFrictionDenominator_0) _crashFriction))))))
 (define (VehicleFrictionProperties.jnew_4 _tireFriction _brakeFriction _airFriction _crashFriction)
   (JR.clinitChain FrictionProperties%)
   (define this (new VehicleFrictionProperties% [jclass "VehicleFrictionProperties"]))

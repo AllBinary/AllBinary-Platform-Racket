@@ -1,74 +1,51 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.data.tables.user.commerce.inventory.item
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.data.tables.user.commerce.inventory.item
 
--- local HashMap = require("java.util.HashMap")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
-local StoreFrontInterface = require("org.allbinary.business.context.modules.storefront.StoreFrontInterface")
-local ItemInterface = require("org.allbinary.business.user.commerce.inventory.item.ItemInterface")
-local MoneyException = require("org.allbinary.business.user.commerce.money.MoneyException")
-local BasicDataTableInterface = require("org.allbinary.data.tables.BasicDataTableInterface")
+(require racket/class racket/lazy-require
+  "../../../../../../../../allbinary_java.rkt"
+  "../../../../../../../../java/util/HashMap.rkt"
+  "../../../../../../../../org/allbinary/data/tables/BasicDataTableInterface.rkt")
+(provide (all-defined-out))
+(provide (all-from-out "../../../../../../../../org/allbinary/data/tables/BasicDataTableInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define InventoryEntityInterface%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.data.tables.user.commerce.inventory.item.InventoryEntityInterface")
+    (define/public (jm_getItem_1 _id)
+      (raise (JR.newException "AbstractMethodError" "getItem")))
+    (define/public (jm_getItems_1 _storeFrontInterface)
+      (raise (JR.newException "AbstractMethodError" "getItems")))
+    (define/public (jm_getWeight_1 _id)
+      (raise (JR.newException "AbstractMethodError" "getWeight")))
+    (define/public (jm_deleteWhere_2 _key _value)
+      (raise (JR.newException "AbstractMethodError" "deleteWhere")))
+    (define/public (jm_insert_1 _values)
+      (raise (JR.newException "AbstractMethodError" "insert")))
+    (define/public (jm_update_1 _updatedValues)
+      (raise (JR.newException "AbstractMethodError" "update")))))
+(define (InventoryEntityInterface.jclassValue) InventoryEntityInterface%)
+(JR.registerType "InventoryEntityInterface" InventoryEntityInterface%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
--- Java interface
-local InventoryEntityInterface = {}
-InventoryEntityInterface.__index = InventoryEntityInterface
-InventoryEntityInterface.className = "InventoryEntityInterface"
-setmetatable(InventoryEntityInterface, {__index = BasicDataTableInterface})
-
-
--- throws MoneyException
-function InventoryEntityInterface:getItem(id)
-    error("abstract method getItem")
-end
-
-
--- throws Exception
-function InventoryEntityInterface:getItems(storeFrontInterface)
-    error("abstract method getItems")
-end
+(define (InventoryEntityInterface.jinit_0 this)
+  (void))
+(define (InventoryEntityInterface.jnew_0)
+  (define this (new InventoryEntityInterface% [jclass "InventoryEntityInterface"]))
+  (InventoryEntityInterface.jinit_0 this)
+  this)
 
 
-function InventoryEntityInterface:getWeight(id)
-    error("abstract method getWeight")
-end
-
-
-function InventoryEntityInterface:deleteWhere(key, value)
-    error("abstract method deleteWhere")
-end
-
-
-function InventoryEntityInterface:insert(values)
-    error("abstract method insert")
-end
-
-
-function InventoryEntityInterface:update(updatedValues)
-    error("abstract method update")
-end
-
-return InventoryEntityInterface
 

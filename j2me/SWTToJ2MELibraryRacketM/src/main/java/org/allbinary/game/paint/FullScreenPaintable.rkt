@@ -30,6 +30,7 @@
 (define FullScreenPaintable%
   (class Paintable%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.paint.FullScreenPaintable")
     (field [f_displayInfo JR.null])
     (field [f_myFontProcessor JR.null])
     (field [f_FULLSCREEN_TEXT JR.null])
@@ -39,18 +40,19 @@
     (define/public (jm_updateMeasurement_1 _graphics)
     (let ([_font JR.null])
       (let/ec jreturn
-        (set! _font (send _graphics jm_getFont_0))
-        (set-field! f_Y this (JR.i32 (* 4 (send _font jm_getHeight_0))))
-        (set-field! f_beginWidth this (arithmetic-shift (send _font jm_stringWidth_1 (get-field f_FULLSCREEN_TEXT this)) (- (bitwise-and 1 31))))
-        (set-field! f_myFontProcessor this (MyFontProcessor.jm_getInstance_0)))))
+        (set! _font (JR.send _graphics jm_getFont_0))
+        (JR.set-field! f_Y this (JR.i32 (* 4 (JR.send _font jm_getHeight_0))))
+        (JR.set-field! f_beginWidth this (arithmetic-shift (JR.send _font jm_stringWidth_1 (JR.get-field f_FULLSCREEN_TEXT this)) (- (bitwise-and 1 31))))
+        (JR.set-field! f_myFontProcessor this (MyFontProcessor.jm_getInstance_0)))))
     (define/override (jm_paint_1 _graphics)
     (let ([_halfWidth JR.null][_height JR.null])
       (let/ec jreturn
-        (send (get-field f_myFontProcessor this) jm_process_1 _graphics)
-        (set! _halfWidth (send (get-field f_displayInfo this) jm_getLastHalfWidth_0))
-        (set! _height (send (get-field f_displayInfo this) jm_getLastHeight_0))
-        (send _graphics jm_drawString_4 (get-field f_FULLSCREEN_TEXT this) (JR.i32 (- _halfWidth (get-field f_beginWidth this))) (JR.i32 (- _height (get-field f_Y this))) (get-field f_anchor this)))))))
+        (JR.send (JR.get-field f_myFontProcessor this) jm_process_1 _graphics)
+        (set! _halfWidth (JR.send (JR.get-field f_displayInfo this) jm_getLastHalfWidth_0))
+        (set! _height (JR.send (JR.get-field f_displayInfo this) jm_getLastHeight_0))
+        (JR.send _graphics jm_drawString_4 (JR.get-field f_FULLSCREEN_TEXT this) (JR.i32 (- _halfWidth (JR.get-field f_beginWidth this))) (JR.i32 (- _height (JR.get-field f_Y this))) (JR.get-field f_anchor this)))))))
 (define (FullScreenPaintable.jclassValue) FullScreenPaintable%)
+(JR.registerType "FullScreenPaintable" FullScreenPaintable%)
 
 (JR.registerClass! FullScreenPaintable% Paintable% #f)
 

@@ -26,6 +26,7 @@
 (define OrderedObjectArrayPermutationUtil%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.math.permutations.OrderedObjectArrayPermutationUtil")
     (field [f_TOTAL_ITERATIONS_TABLE JR.null])
     (field [f_FINISHED JR.null])
     (define/public (jm_getNext_1 _data)
@@ -34,19 +35,19 @@
         (set! _length (JR.length _data))
         (set! _i (JR.i32 (- _length 1)))
         (set! _tsUtil (TsUtil.jm_getInstance_0))
-        (let/ec jbreak (let jloop () (when (>= (send _tsUtil jm_hashCode_1 (vector-ref _data (JR.i32 (- _i 1)))) (send _tsUtil jm_hashCode_1 (vector-ref _data _i)))
+        (let/ec jbreak (let jloop () (when (>= (JR.send _tsUtil jm_hashCode_1 (vector-ref _data (JR.i32 (- _i 1)))) (JR.send _tsUtil jm_hashCode_1 (vector-ref _data _i)))
                 (let/ec jcontinue
             (set! _i (JR.i32 (- _i 1)))) (jloop))))
         (set! _j _length)
-        (let/ec jbreak (let jloop () (when (<= (send _tsUtil jm_hashCode_1 (vector-ref _data (JR.i32 (- _j 1)))) (send _tsUtil jm_hashCode_1 (vector-ref _data (JR.i32 (- _i 1)))))
+        (let/ec jbreak (let jloop () (when (<= (JR.send _tsUtil jm_hashCode_1 (vector-ref _data (JR.i32 (- _j 1)))) (JR.send _tsUtil jm_hashCode_1 (vector-ref _data (JR.i32 (- _i 1)))))
                 (let/ec jcontinue
             (set! _j (JR.i32 (- _j 1)))) (jloop))))
-        (send this jm_swap_3 _data (JR.i32 (- _i 1)) (JR.i32 (- _j 1)))
+        (JR.send this jm_swap_3 _data (JR.i32 (- _i 1)) (JR.i32 (- _j 1)))
         (set! _i (JR.i32 (+ _i 1)))
         (set! _j _length)
         (let/ec jbreak (let jloop () (when (< _i _j)
                 (let/ec jcontinue
-            (send this jm_swap_3 _data (JR.i32 (- _i 1)) (JR.i32 (- _j 1)))
+            (JR.send this jm_swap_3 _data (JR.i32 (- _i 1)) (JR.i32 (- _j 1)))
             (set! _i (JR.i32 (+ _i 1)))
             (set! _j (JR.i32 (- _j 1)))) (jloop)))))))
     (define/public (jm_swap_3 _data _a _b)
@@ -71,18 +72,19 @@
     (define/public (jm_generate_2 _data _visitor)
     (let ([_iterations JR.null][_count JR.null])
       (let/ec jreturn
-        (set! _iterations (send this jm_factorial_1 (JR.length _data)))
-        (JR.print (get-field f_TOTAL_ITERATIONS_TABLE this))
+        (set! _iterations (JR.send this jm_factorial_1 (JR.length _data)))
+        (JR.print (JR.get-field f_TOTAL_ITERATIONS_TABLE this))
         (JR.println (JR.str _iterations))
         (begin
             (set! _count 0)
             (let/ec jbreak (let jloop () (when (< _count (JR.i64 (- _iterations 1)))
                 (let/ec jcontinue
-            (send this jm_getNext_1 _data)
-            (send _visitor jm_visit_1 this))
+            (JR.send this jm_getNext_1 _data)
+            (JR.send _visitor jm_visit_1 this))
                 (set! _count (JR.i64 (+ _count 1))) (jloop)))))
-        (JR.println (get-field f_FINISHED this)))))))
+        (JR.println (JR.get-field f_FINISHED this)))))))
 (define (OrderedObjectArrayPermutationUtil.jclassValue) OrderedObjectArrayPermutationUtil%)
+(JR.registerType "OrderedObjectArrayPermutationUtil" OrderedObjectArrayPermutationUtil%)
 
 (define OrderedObjectArrayPermutationUtil.jcell_instance 'jnone)
 (define (OrderedObjectArrayPermutationUtil.jstatic_instance)
@@ -120,8 +122,8 @@
         (set! _permutationVisitor (ObjectPermutationVisitor.jnew_1 _data))
         (set! _ORIGINAL_DATA_LABEL "Original Data: ")
         (JR.print _ORIGINAL_DATA_LABEL)
-        (send _permutationVisitor jm_visit_1 _data)
-        (send (OrderedObjectArrayPermutationUtil.jm_getInstance_0) jm_generate_2 _data _permutationVisitor))))
+        (JR.send _permutationVisitor jm_visit_1 _data)
+        (JR.send (OrderedObjectArrayPermutationUtil.jm_getInstance_0) jm_generate_2 _data _permutationVisitor))))
 
 
 

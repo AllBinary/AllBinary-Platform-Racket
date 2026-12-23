@@ -24,11 +24,13 @@
 (define RaceTrackPickupLayerFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.layer.pickup.RaceTrackPickupLayerFactory")
     (define/public (jm_getInstance_0)
     (let ()
       (let/ec jreturn
         (jreturn (RaceTrackPickupLayer.jnew_0)))))))
 (define (RaceTrackPickupLayerFactory.jclassValue) RaceTrackPickupLayerFactory%)
+(JR.registerType "RaceTrackPickupLayerFactory" RaceTrackPickupLayerFactory%)
 
 (define (RaceTrackPickupLayerFactory.jinit_0 this)
   (void))

@@ -25,6 +25,7 @@
 (define VehicleLayerInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.layer.VehicleLayerInterface")
     (define/public (jm_getGameKeyEventList_0)
       (raise (JR.newException "AbstractMethodError" "getGameKeyEventList")))
     (define/public (jm_getSpeedBasicDecimal_0)
@@ -50,6 +51,7 @@
     (define/public (jm_setGeographicMapCellHistoryArray_1 _geographicMapCellHistory)
       (raise (JR.newException "AbstractMethodError" "setGeographicMapCellHistoryArray")))))
 (define (VehicleLayerInterface.jclassValue) VehicleLayerInterface%)
+(JR.registerType "VehicleLayerInterface" VehicleLayerInterface%)
 
 (define (VehicleLayerInterface.jinit_0 this)
   (void))

@@ -20,8 +20,10 @@
 
 (define FrictionData%
   (class JObject%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.physics.friction.FrictionData")))
 (define (FrictionData.jclassValue) FrictionData%)
+(JR.registerType "FrictionData" FrictionData%)
 
 (define FrictionData.jcell_FRICTION_DENOMINATOR 'jnone)
 (define (FrictionData.jstatic_FRICTION_DENOMINATOR)

@@ -1,70 +1,65 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.data.tables.user.address.shipping
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.data.tables.user.address.shipping
 
-local StreetAddressesEntity = require("org.allbinary.data.tables.user.address.StreetAddressesEntity")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
+(require racket/class racket/lazy-require
+  "../../../../../../../allbinary_java.rkt")
+(lazy-require ["../../../../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
+(lazy-require ["../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.rkt" (LogConfigTypeFactory.jm_getInstance_0)])
+(lazy-require ["../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.rkt" (LogConfigTypes.jstatic_LOGGING)])
+(lazy-require ["./ShippingAddressesEntity.rkt" (ShippingAddressesEntity.jnew_1)])
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define ShippingAddressesEntityFactory%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.data.tables.user.address.shipping.ShippingAddressesEntityFactory")
+    (field [f_logUtil JR.null])
+    (define/public (jm_getInstance_1 _userName)
+    (let ([_commonStrings JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (set! _commonStrings (CommonStrings.jm_getInstance_0))
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_ENTITYFACTORYERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION _commonStrings) this "getShippingAddressesEntityInstance()" _e)))
+            (jreturn JR.null)))])
+            (jreturn (ShippingAddressesEntity.jnew_1 _userName))))))))
+(define (ShippingAddressesEntityFactory.jclassValue) ShippingAddressesEntityFactory%)
+(JR.registerType "ShippingAddressesEntityFactory" ShippingAddressesEntityFactory%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define ShippingAddressesEntityFactory.jcell_instance 'jnone)
+(define (ShippingAddressesEntityFactory.jstatic_instance)
+  (when (eq? ShippingAddressesEntityFactory.jcell_instance 'jnone) (set! ShippingAddressesEntityFactory.jcell_instance (ShippingAddressesEntityFactory.jnew_0)))
+  ShippingAddressesEntityFactory.jcell_instance)
+(define (ShippingAddressesEntityFactory.jsetstatic_instance value) (set! ShippingAddressesEntityFactory.jcell_instance value))
 
-local ShippingAddressesEntityFactory = {}
-ShippingAddressesEntityFactory.__index = ShippingAddressesEntityFactory
-ShippingAddressesEntityFactory.className = "ShippingAddressesEntityFactory"
+(define (ShippingAddressesEntityFactory.jinit_0 this)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (let ()
+      (let/ec jreturn (void))))
+(define (ShippingAddressesEntityFactory.jnew_0)
+  (define this (new ShippingAddressesEntityFactory% [jclass "ShippingAddressesEntityFactory"]))
+  (ShippingAddressesEntityFactory.jinit_0 this)
+  this)
 
-function ShippingAddressesEntityFactory:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-end
-
-
-function ShippingAddressesEntityFactory.getInstance()
-        return ShippingAddressesEntityFactory.instance
-end
-
-
-function ShippingAddressesEntityFactory.new()
-    local self = setmetatable({}, ShippingAddressesEntityFactory)
-    self:_init_fields()
-    return self
-end
+(define (ShippingAddressesEntityFactory.jm_getInstance_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (ShippingAddressesEntityFactory.jstatic_instance)))))
 
 
--- Java overloaded method: Lua keeps the last definition
-function ShippingAddressesEntityFactory:getInstance(userName)
-        local try_ok, try_error = pcall(function()
-            return ShippingAddressesEntity.new(userName)
-        end)
-        if not try_ok then
-            local e = try_error
-            local commonStrings = CommonStrings.getInstance()
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().ENTITYFACTORYERROR) then
-                self.logUtil:put(commonStrings.EXCEPTION, self, "getShippingAddressesEntityInstance()", e)
-            end
-            return nil
-        end
-end
-
-ShippingAddressesEntityFactory.instance = ShippingAddressesEntityFactory.new()
-
-return ShippingAddressesEntityFactory
 

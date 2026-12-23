@@ -152,7 +152,7 @@
     (define/public (jm_onDisplayChangeEvent_1 _displayChangeEvent)
     (let ([_scrollSelectionForm JR.null][_formType JR.null][_rectangle JR.null])
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this (JR.get-field f_ON_DISPLAY_CHANGE_EVENT (JR.get-field f_canvasStrings this)) _e)))])
             (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.send (JR.send (JR.send (StringMaker.jnew_0) jm_append_1 (JR.get-field f_START_LABEL (JR.get-field f_commonLabels this))) jm_append_1 (JR.toString (JR.get-field f_displayInfo this))) jm_toString_0) this (JR.get-field f_ON_DISPLAY_CHANGE_EVENT (JR.get-field f_canvasStrings this)))
             (set! _scrollSelectionForm (JR.send this jm_getMenuForm_0))
@@ -181,7 +181,7 @@
                     (begin
                     (JR.send _commandList jm_add_1 (JR.get-field f_BUY_COMMAND _gameCommandsFactory))))))
             (JR.send _commandList jm_add_1 (JR.get-field f_DISPLAY (HighScoreCommands.jm_getInstance_0)))
-            (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
                 (void)))])
                 (set! _isOverScan (JR.send (JR.send (OperatingSystemFactory.jm_getInstance_0) jm_getOperatingSystemInstance_0) jm_isOverScan_0))
                 (if (SWTUtil.jstatic_isSWT)
@@ -281,7 +281,7 @@
     (define/public (jm_addGameKeyEvent_2 _keyCode _repeated)
     (let ([_gameKey JR.null][_gameKeyEvent JR.null])
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (JR.send (JR.get-field f_logUtil this) jm_put_4 "Key Event Error" this (JR.get-field f_ADD_KEY_EVENT (JR.get-field f_gameInputStrings this)) _e)))])
             (set! _gameKey (JR.send (JR.get-field f_inputToGameKeyMapping this) jm_getInstanceForCanvas_2 this _keyCode))
             (if (not (eq? _gameKey (JR.get-field f_NONE this)))
@@ -296,7 +296,7 @@
     (define/public (jm_removeGameKeyEvent_2 _keyCode _repeated)
     (let ([_gameKey JR.null][_gameKeyEvent JR.null])
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (JR.send (JR.get-field f_logUtil this) jm_put_4 "Key Event Error" this (JR.get-field f_REMOVE_KEY_EVENT (JR.get-field f_gameInputStrings this)) _e)))])
             (set! _gameKey (JR.send (JR.get-field f_inputToGameKeyMapping this) jm_getInstanceForCanvas_2 this _keyCode))
             (if (not (eq? _gameKey (JR.get-field f_NONE this)))
@@ -359,7 +359,7 @@
         (JR.send (JR.get-field f_overlayPaintable this) jm_paint_1 _graphics)
         (JR.send (JR.get-field f_fullscreenPaintable this) jm_paint_1 _graphics)
         (JR.send (JR.get-field f_progressPaintable this) jm_paint_1 _graphics))))
-    (define/override (jm_paintThreed_1 _graphics)
+    (define/public (jm_paintThreed_1 _graphics)
     (let ()
       (let/ec jreturn
         (JR.send (JR.get-field f_paintableInterface this) jm_paintThreed_1 _graphics)
@@ -532,7 +532,7 @@
     (let ([_progressCanvas JR.null][_features JR.null][_openGLFeatureFactory JR.null][_demoGameRunnable JR.null][_currentDisplayableFactory JR.null])
       (let/ec jreturn
         (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.get-field f_START_RUNNABLE (JR.get-field f_commonStrings this)) this (JR.get-field f_RUN (JR.get-field f_commonStrings this)))
-        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this (JR.get-field f_RUN (JR.get-field f_commonStrings this)) _e)))])
             (set! _progressCanvas (ProgressCanvasFactory.jm_getInstance_0))
             (set! _features (Features.jm_getInstance_0))
@@ -568,11 +568,15 @@
                 (JR.send _currentDisplayableFactory jm_setRunnable_1 _demoGameRunnable)
                 (JR.send _currentDisplayableFactory jm_setMyCanvas_1 this))
                 (begin
-                (let/ec jbreak (let jloop () (when (JR.send this jm_isRunning_0)
-                        (let/ec jcontinue
-                    (JR.send this jm_run3_0)) (jloop))))
-                (JR.send this jm_end_0))))
+                (JR.send this jm_runCanvasLoop_0))))
         (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.get-field f_END_RUNNABLE (JR.get-field f_commonStrings this)) this (JR.get-field f_RUN (JR.get-field f_commonStrings this))))))
+    (define/public (jm_runCanvasLoop_0)
+    (let ()
+      (let/ec jreturn
+        (let/ec jbreak (let jloop () (when (JR.send this jm_isRunning_0)
+                (let/ec jcontinue
+            (JR.send this jm_run3_0)) (jloop))))
+        (JR.send this jm_end_0))))
     (define/public (jm_run3_0)
     (let ()
       (let/ec jreturn
@@ -583,7 +587,7 @@
     (let ([_features JR.null][_openGLFeatureFactory JR.null][_currentDisplayableFactory JR.null])
       (let/ec jreturn
         (super jm_setRunning_1 _running)
-        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this (JR.get-field f_SET_RUNNING this) _e)))])
             (set! _features (Features.jm_getInstance_0))
             (set! _openGLFeatureFactory (OpenGLFeatureFactory.jm_getInstance_0))
@@ -755,7 +759,6 @@
 
 (define DemoCanvas.jcell_id 'jnone)
 (define (DemoCanvas.jstatic_id)
-  (JR.clinitChain RunnableCanvas%)
   (when (eq? DemoCanvas.jcell_id 'jnone) (set! DemoCanvas.jcell_id 0))
   DemoCanvas.jcell_id)
 (define (DemoCanvas.jsetstatic_id value)
@@ -763,7 +766,6 @@
 
 (define DemoCanvas.jcell_BOT_GAME_STATS 'jnone)
 (define (DemoCanvas.jstatic_BOT_GAME_STATS)
-  (JR.clinitChain RunnableCanvas%)
   (when (eq? DemoCanvas.jcell_BOT_GAME_STATS 'jnone) (set! DemoCanvas.jcell_BOT_GAME_STATS "Bot Game Statistics: "))
   DemoCanvas.jcell_BOT_GAME_STATS)
 (define (DemoCanvas.jsetstatic_BOT_GAME_STATS value)
@@ -771,7 +773,6 @@
 
 (define DemoCanvas.jcell_TYPE 'jnone)
 (define (DemoCanvas.jstatic_TYPE)
-  (JR.clinitChain RunnableCanvas%)
   (when (eq? DemoCanvas.jcell_TYPE 'jnone) (set! DemoCanvas.jcell_TYPE 3))
   DemoCanvas.jcell_TYPE)
 (define (DemoCanvas.jsetstatic_TYPE value)

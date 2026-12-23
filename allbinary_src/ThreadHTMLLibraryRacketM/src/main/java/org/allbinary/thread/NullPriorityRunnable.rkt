@@ -1,57 +1,52 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2025 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.thread
+#lang racket/base
+;; 
+;; AllBinary Open License Version 1 
+;; Copyright (c) 2025 AllBinary 
+;;  
+;; By agreeing to this license you and any business entity you represent are 
+;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;  
+;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;  
+;; Created By: Travis Berthelot 
+;;   
+;; Generated Code Do Not Modify
+;; package org.allbinary.thread
 
-local PriorityRunnable = require("org.allbinary.thread.PriorityRunnable")
+(require racket/class racket/lazy-require
+  "../../../allbinary_java.rkt"
+  "./PriorityRunnable.rkt")
+(provide (all-defined-out))
+(provide (all-from-out "./PriorityRunnable.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define NullPriorityRunnable%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.thread.NullPriorityRunnable")
+    (define/public (jm_getPriority_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn 0))))
+    (define/public (jm_isDone_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn #t))))
+    (define/public (jm_reset_0)
+    (let ()
+      (let/ec jreturn (void))))
+    (define/public (jm_run_0)
+    (let ()
+      (let/ec jreturn (void))))))
+(define (NullPriorityRunnable.jclassValue) NullPriorityRunnable%)
+(JR.registerType "NullPriorityRunnable" NullPriorityRunnable%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local NullPriorityRunnable = {}
-NullPriorityRunnable.__index = NullPriorityRunnable
-NullPriorityRunnable.className = "NullPriorityRunnable"
-
-function NullPriorityRunnable.new()
-    local self = setmetatable({}, NullPriorityRunnable)
-    return self
-end
-
-
-function NullPriorityRunnable:getPriority()
-        return 0
-end
-
-
-function NullPriorityRunnable:isDone()
-        return true
-end
-
-
-function NullPriorityRunnable:reset()
-end
+(define (NullPriorityRunnable.jinit_0 this)
+  (void))
+(define (NullPriorityRunnable.jnew_0)
+  (define this (new NullPriorityRunnable% [jclass "NullPriorityRunnable"]))
+  (NullPriorityRunnable.jinit_0 this)
+  this)
 
 
-function NullPriorityRunnable:run()
-end
-
-return NullPriorityRunnable
 

@@ -1,64 +1,61 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2011 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.business.user.commerce.inventory.order
+#lang racket/base
+;; 
+;; AllBinary Open License Version 1 
+;; Copyright (c) 2011 AllBinary 
+;;  
+;; By agreeing to this license you and any business entity you represent are 
+;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;  
+;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;  
+;; Created By: Travis Berthelot 
+;;   
+;; Generated Code Do Not Modify
+;; package org.allbinary.business.user.commerce.inventory.order
 
-local OrderIdGenerator = require("org.allbinary.data.generator.OrderIdGenerator")
-local OrderHistoryEntity = require("org.allbinary.data.tables.user.commerce.inventory.order.OrderHistoryEntity")
-local OrderItemsEntity = require("org.allbinary.data.tables.user.commerce.inventory.order.OrderItemsEntity")
+(require racket/class racket/lazy-require
+  "../../../../../../../allbinary_java.rkt")
+(lazy-require ["../../../../../../../org/allbinary/data/generator/OrderIdGenerator.rkt" (OrderIdGenerator.jnew_0)])
+(lazy-require ["../../../../../../../org/allbinary/data/tables/user/commerce/inventory/order/OrderHistoryEntity.rkt" (OrderHistoryEntity.jnew_0)])
+(lazy-require ["../../../../../../../org/allbinary/data/tables/user/commerce/inventory/order/OrderItemsEntity.rkt" (OrderItemsEntity.jnew_0)])
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define OrderProcessorUtil%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.business.user.commerce.inventory.order.OrderProcessorUtil")
+    (field [f_ORDER_PROCESSED JR.null])
+    (define/public (jm_process_2 _userName _order)
+    (let ([_orderItems JR.null][_orderHistory JR.null])
+      (let/ec jreturn
+        (set! _orderItems (OrderItemsEntity.jnew_0))
+        (set! _orderHistory (OrderHistoryEntity.jnew_0))
+        (JR.send _order jm_setId_1 (JR.send (OrderIdGenerator.jnew_0) jm_getNext_0))
+        (JR.send _orderItems jm_insert_2 _userName _order)
+        (JR.send _orderHistory jm_insert_2 _userName _order)
+        (jreturn (JR.get-field f_ORDER_PROCESSED this)))))))
+(define (OrderProcessorUtil.jclassValue) OrderProcessorUtil%)
+(JR.registerType "OrderProcessorUtil" OrderProcessorUtil%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define OrderProcessorUtil.jcell_instance 'jnone)
+(define (OrderProcessorUtil.jstatic_instance)
+  (when (eq? OrderProcessorUtil.jcell_instance 'jnone) (set! OrderProcessorUtil.jcell_instance (OrderProcessorUtil.jnew_0)))
+  OrderProcessorUtil.jcell_instance)
+(define (OrderProcessorUtil.jsetstatic_instance value) (set! OrderProcessorUtil.jcell_instance value))
 
-local OrderProcessorUtil = {}
-OrderProcessorUtil.__index = OrderProcessorUtil
-OrderProcessorUtil.className = "OrderProcessorUtil"
+(define (OrderProcessorUtil.jinit_0 this)
+    (set-field! f_ORDER_PROCESSED this "Order Processed")
+  (void))
+(define (OrderProcessorUtil.jnew_0)
+  (define this (new OrderProcessorUtil% [jclass "OrderProcessorUtil"]))
+  (OrderProcessorUtil.jinit_0 this)
+  this)
 
-function OrderProcessorUtil:_init_fields()
-    self.ORDER_PROCESSED = "Order Processed"
-end
-
-function OrderProcessorUtil.new()
-    local self = setmetatable({}, OrderProcessorUtil)
-    self:_init_fields()
-    return self
-end
-
-
-function OrderProcessorUtil.getInstance()
-        return OrderProcessorUtil.instance
-end
+(define (OrderProcessorUtil.jm_getInstance_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (OrderProcessorUtil.jstatic_instance)))))
 
 
--- throws Exception
-function OrderProcessorUtil:process(userName, order)
-        local orderItems = OrderItemsEntity.new()
-        local orderHistory = OrderHistoryEntity.new()
-        order:setId(OrderIdGenerator.new():getNext())
-        orderItems:insert(userName, order)
-        orderHistory:insert(userName, order)
-        return self.ORDER_PROCESSED
-end
-
-OrderProcessorUtil.instance = OrderProcessorUtil.new()
-
-return OrderProcessorUtil
 

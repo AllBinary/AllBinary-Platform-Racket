@@ -23,6 +23,7 @@
 (define GeographicMapCellPositionAreaBase%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.layer.GeographicMapCellPositionAreaBase")
     (define/public (jm_getNextSurroundingGeographicMapCellPosition_0)
     (let ()
       (let/ec jreturn
@@ -40,6 +41,7 @@
       (let/ec jreturn
         (raise (JR.newException "RuntimeException")))))))
 (define (GeographicMapCellPositionAreaBase.jclassValue) GeographicMapCellPositionAreaBase%)
+(JR.registerType "GeographicMapCellPositionAreaBase" GeographicMapCellPositionAreaBase%)
 
 (define GeographicMapCellPositionAreaBase.jcell_NULL_GEOGRPAHIC_MAP_POSITION_AREA_BASE 'jnone)
 (define (GeographicMapCellPositionAreaBase.jstatic_NULL_GEOGRPAHIC_MAP_POSITION_AREA_BASE)

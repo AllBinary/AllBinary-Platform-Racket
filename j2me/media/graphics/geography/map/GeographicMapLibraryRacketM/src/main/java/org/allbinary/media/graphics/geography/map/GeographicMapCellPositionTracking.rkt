@@ -23,6 +23,7 @@
 (define GeographicMapCellPositionTracking%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.graphics.geography.map.GeographicMapCellPositionTracking")
     (field [f_currentGeographicMapCellPosition JR.null])
     (field [f_previousGeographicMapCellPosition JR.null])
     (field [f_newGeographicMapCellPosition JR.null])
@@ -30,41 +31,42 @@
     (define/public (jm_getCurrentOverCellType_1 _geographicMap)
     (let ([_geographicMapCellPosition JR.null])
       (let/ec jreturn
-        (set! _geographicMapCellPosition (get-field f_currentGeographicMapCellPosition this))
-        (when (not (eq? _geographicMapCellPosition (get-field f_previousGeographicMapCellPosition this)))
+        (set! _geographicMapCellPosition (JR.get-field f_currentGeographicMapCellPosition this))
+        (when (not (eq? _geographicMapCellPosition (JR.get-field f_previousGeographicMapCellPosition this)))
             (begin
-            (set-field! f_currentCellType this (send _geographicMap jm_getCellTypeAt_1 _geographicMapCellPosition))))
-        (jreturn (get-field f_currentCellType this)))))
+            (JR.set-field! f_currentCellType this (JR.send _geographicMap jm_getCellTypeAt_1 _geographicMapCellPosition))))
+        (jreturn (JR.get-field f_currentCellType this)))))
     (define/public (jm_updateStart_2 _gameCanvasInterface _layer)
     (let ([_geographicMapCompositeInterface JR.null][_geographicMapInterface JR.null])
       (let/ec jreturn
         (when (not (eq? _gameCanvasInterface (SimpleGeographicMapCellPositionFactory.jstatic_NULL_GEOGRAPHIC_MAP_CELL_POSITION)))
             (begin
-            (set! _geographicMapCompositeInterface (send _gameCanvasInterface jm_getLayerManager_0))
-            (set! _geographicMapInterface (vector-ref (send _geographicMapCompositeInterface jm_getGeographicMapInterface_0) 0))
-            (set-field! f_newGeographicMapCellPosition this (send _geographicMapInterface jm_getCellPositionAtXY_2 (JR.i32 (+ (send _layer jm_getXP_0) (send _layer jm_getHalfWidth_0))) (JR.i32 (+ (send _layer jm_getYP_0) (send _layer jm_getHalfHeight_0)))))
-            (when (not (eq? (get-field f_newGeographicMapCellPosition this) (get-field f_currentGeographicMapCellPosition this)))
+            (set! _geographicMapCompositeInterface (JR.send _gameCanvasInterface jm_getLayerManager_0))
+            (set! _geographicMapInterface (vector-ref (JR.send _geographicMapCompositeInterface jm_getGeographicMapInterface_0) 0))
+            (JR.set-field! f_newGeographicMapCellPosition this (JR.send _geographicMapInterface jm_getCellPositionAtXY_2 (JR.i32 (+ (JR.send _layer jm_getXP_0) (JR.send _layer jm_getHalfWidth_0))) (JR.i32 (+ (JR.send _layer jm_getYP_0) (JR.send _layer jm_getHalfHeight_0)))))
+            (when (not (eq? (JR.get-field f_newGeographicMapCellPosition this) (JR.get-field f_currentGeographicMapCellPosition this)))
                 (begin
-                (set-field! f_currentGeographicMapCellPosition this (get-field f_newGeographicMapCellPosition this))
+                (JR.set-field! f_currentGeographicMapCellPosition this (JR.get-field f_newGeographicMapCellPosition this))
                 (jreturn #t)))))
         (jreturn #f))))
     (define/public (jm_updateEnd_0)
     (let ()
       (let/ec jreturn
-        (when (not (eq? (get-field f_currentGeographicMapCellPosition this) (get-field f_previousGeographicMapCellPosition this)))
+        (when (not (eq? (JR.get-field f_currentGeographicMapCellPosition this) (JR.get-field f_previousGeographicMapCellPosition this)))
             (begin
-            (set-field! f_previousGeographicMapCellPosition this (get-field f_currentGeographicMapCellPosition this))
+            (JR.set-field! f_previousGeographicMapCellPosition this (JR.get-field f_currentGeographicMapCellPosition this))
             (jreturn #t)))
         (jreturn #f))))
     (define/public (jm_getPreviousGeographicMapCellPosition_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_previousGeographicMapCellPosition this)))))
+        (jreturn (JR.get-field f_previousGeographicMapCellPosition this)))))
     (define/public (jm_getCurrentGeographicMapCellPosition_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_currentGeographicMapCellPosition this)))))))
+        (jreturn (JR.get-field f_currentGeographicMapCellPosition this)))))))
 (define (GeographicMapCellPositionTracking.jclassValue) GeographicMapCellPositionTracking%)
+(JR.registerType "GeographicMapCellPositionTracking" GeographicMapCellPositionTracking%)
 
 (define (GeographicMapCellPositionTracking.jinit_0 this)
     (set-field! f_currentGeographicMapCellPosition this (SimpleGeographicMapCellPositionFactory.jstatic_NULL_GEOGRAPHIC_MAP_CELL_POSITION))

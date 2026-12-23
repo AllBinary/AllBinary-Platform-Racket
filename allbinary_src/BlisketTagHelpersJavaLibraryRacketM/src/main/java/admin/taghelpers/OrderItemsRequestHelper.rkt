@@ -1,111 +1,102 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package admin.taghelpers
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package admin.taghelpers
 
--- local HashMap = require("java.util.HashMap")
--- local HttpServletRequest = require("javax.servlet.http.HttpServletRequest")
--- local PageContext = require("javax.servlet.jsp.PageContext")
-local OrderData = require("org.allbinary.business.user.commerce.inventory.order.OrderData")
-local OrderHistoryData = require("org.allbinary.business.user.commerce.inventory.order.OrderHistoryData")
-local ShippingMethodData = require("org.allbinary.business.user.commerce.shipping.ShippingMethodData")
-local OrderItemsEntityFactory = require("org.allbinary.data.tables.user.commerce.inventory.order.OrderItemsEntityFactory")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local TagHelper = require("admin.taghelpers.TagHelper")
+(require racket/class racket/lazy-require
+  "../../allbinary_java.rkt"
+  "../../java/util/HashMap.rkt"
+  "./TagHelper.rkt")
+(lazy-require ["../../org/allbinary/business/user/commerce/inventory/order/OrderData.rkt" (OrderData.jstatic_ID)])
+(lazy-require ["../../org/allbinary/business/user/commerce/inventory/order/OrderHistoryData.rkt" (OrderHistoryData.jstatic_STATUS)])
+(lazy-require ["../../org/allbinary/business/user/commerce/shipping/ShippingMethodData.rkt" (ShippingMethodData.jstatic_GROUP)])
+(lazy-require ["../../org/allbinary/data/tables/user/commerce/inventory/order/OrderItemsEntityFactory.rkt" (OrderItemsEntityFactory.jm_getInstance_0)])
+(lazy-require ["../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.rkt" (LogConfigTypeFactory.jm_getInstance_0)])
+(lazy-require ["../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.rkt" (LogConfigTypes.jstatic_LOGGING)])
+(provide (all-defined-out))
+(provide (all-from-out "./TagHelper.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define OrderItemsRequestHelper%
+  (class TagHelper%
+    (super-new)
+    (define/override (jm_getClass_0) "admin.taghelpers.OrderItemsRequestHelper")
+    (field [f_logUtil JR.null])
+    (field [f_request JR.null])
+    (field [f_id JR.null])
+    (field [f_groupId JR.null])
+    (field [f_status JR.null])
+    (define/public (jm_getFormData_0)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_id this (JR.send (JR.get-field f_request this) jm_getParameter_1 (OrderData.jstatic_ID)))
+        (JR.set-field! f_groupId this (JR.send (JR.get-field f_request this) jm_getParameter_1 (ShippingMethodData.jstatic_GROUP)))
+        (JR.set-field! f_status this (JR.send (JR.get-field f_request this) jm_getParameter_1 (OrderHistoryData.jstatic_STATUS))))))
+    (define/public (jm_setOrderStatus_1 _newStatus)
+    (let ([_success JR.null][_error JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (set! _error "Failed to view order table")
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLTAGSERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this "setOrderStatus(newStatus)" _e)))
+            (jreturn _error)))])
+            (when (JR.null? _newStatus)
+                (begin
+                (set! _newStatus (JR.get-field f_status this))))
+            (set! _success (JR.concat "Status successfully set to: " _newStatus))
+            (JR.send (OrderItemsEntityFactory.jm_getInstance_0) jm_setStatus_3 (JR.get-field f_id this) (JR.get-field f_groupId this) _newStatus)
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLTAGS (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_putF_3 _success this "setOrderStatus(newStatus)")))
+            (jreturn _success)))))
+    (define/public (jm_setOrderStatus_0)
+    (let ([_success JR.null][_error JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (set! _error "Failed to view order table")
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLTAGSERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this "setOrderStatus(newStatus)" _e)))
+            (jreturn _error)))])
+            (set! _success (JR.concat "Status successfully set to: " (JR.get-field f_status this)))
+            (JR.send (OrderItemsEntityFactory.jm_getInstance_0) jm_setStatus_3 (JR.get-field f_id this) (JR.get-field f_groupId this) (JR.get-field f_status this))
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLTAGS (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_putF_3 _success this "setOrderStatus(newStatus)")))
+            (jreturn _success)))))))
+(define (OrderItemsRequestHelper.jclassValue) OrderItemsRequestHelper%)
+(JR.registerType "OrderItemsRequestHelper" OrderItemsRequestHelper%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! OrderItemsRequestHelper% TagHelper% #f)
 
-local OrderItemsRequestHelper = {}
-OrderItemsRequestHelper.__index = OrderItemsRequestHelper
-OrderItemsRequestHelper.className = "OrderItemsRequestHelper"
-setmetatable(OrderItemsRequestHelper, {__index = TagHelper})
-
-function OrderItemsRequestHelper:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.request = nil
-    self.id = nil
-    self.groupId = nil
-    self.status = nil
-end
-
-
-function OrderItemsRequestHelper.new(hashMap, pageContext)
-    local self = setmetatable(TagHelper.new(), OrderItemsRequestHelper)
-    self:_init_fields()
-        self.request = pageContext:getRequest()
-        self:getFormData()
-    return self
-end
+(define (OrderItemsRequestHelper.jinit_2 this _hashMap _pageContext)
+  (TagHelper.jinit_0 this)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    
+    
+    
+    
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_request this (JR.send _pageContext jm_getRequest_0))
+        (JR.send this jm_getFormData_0))))
+(define (OrderItemsRequestHelper.jnew_2 _hashMap _pageContext)
+  (JR.clinitChain TagHelper%)
+  (define this (new OrderItemsRequestHelper% [jclass "OrderItemsRequestHelper"]))
+  (OrderItemsRequestHelper.jinit_2 this _hashMap _pageContext)
+  this)
 
 
-function OrderItemsRequestHelper:getFormData()
-        self.id = self.request:getParameter(OrderData.ID)
-        self.groupId = self.request:getParameter(ShippingMethodData.GROUP)
-        self.status = self.request:getParameter(OrderHistoryData.STATUS)
-end
-
-
-function OrderItemsRequestHelper:setOrderStatus(newStatus)
-        local try_ok, try_error = pcall(function()
-            if newStatus == nil then
-                newStatus = self.status
-            end
-            local success = "Status successfully set to: " .. newStatus
-            OrderItemsEntityFactory.getInstance():setStatus(self.id, self.groupId, newStatus)
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLTAGS) then
-                self.logUtil:putF(success, self, "setOrderStatus(newStatus)")
-            end
-            return success
-        end)
-        if not try_ok then
-            local e = try_error
-            local error = "Failed to view order table"
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLTAGSERROR) then
-                self.logUtil:put(self.commonStrings.EXCEPTION, self, "setOrderStatus(newStatus)", e)
-            end
-            return error
-        end
-end
-
-
--- Java overloaded method: Lua keeps the last definition
-function OrderItemsRequestHelper:setOrderStatus()
-        local try_ok, try_error = pcall(function()
-            local success = "Status successfully set to: " .. self.status
-            OrderItemsEntityFactory.getInstance():setStatus(self.id, self.groupId, self.status)
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLTAGS) then
-                self.logUtil:putF(success, self, "setOrderStatus(newStatus)")
-            end
-            return success
-        end)
-        if not try_ok then
-            local e = try_error
-            local error = "Failed to view order table"
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLTAGSERROR) then
-                self.logUtil:put(self.commonStrings.EXCEPTION, self, "setOrderStatus(newStatus)", e)
-            end
-            return error
-        end
-end
-
-return OrderItemsRequestHelper
 

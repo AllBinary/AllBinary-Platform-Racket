@@ -1,167 +1,140 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.logic.communication.http.request.session
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.communication.http.request.session
 
--- local HttpServletRequest = require("javax.servlet.http.HttpServletRequest")
--- local HttpSession = require("javax.servlet.http.HttpSession")
--- local PageContext = require("javax.servlet.jsp.PageContext")
-local StoreFrontData = require("org.allbinary.business.context.modules.storefront.StoreFrontData")
-local UserData = require("org.allbinary.business.user.UserData")
-local PaymentGatewayData = require("org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayData")
-local BasicUserRole = require("org.allbinary.business.user.role.BasicUserRole")
-local BasicUserRoleData = require("org.allbinary.business.user.role.BasicUserRoleData")
-local BooleanFactory = require("org.allbinary.logic.java.bool.BooleanFactory")
+(require racket/class racket/lazy-require
+  "../../../../../../../allbinary_java.rkt"
+  "../../../../../../../java/lang/Integer.rkt")
+(lazy-require ["../../../../../../../org/allbinary/business/context/modules/storefront/StoreFrontData.rkt" (StoreFrontData.jm_getInstance_0)])
+(lazy-require ["../../../../../../../org/allbinary/business/user/UserData.rkt" (UserData.jstatic_PASSWORD UserData.jstatic_USERNAME)])
+(lazy-require ["../../../../../../../org/allbinary/business/user/commerce/money/payment/gateway/PaymentGatewayData.rkt" (PaymentGatewayData.jstatic_NAME)])
+(lazy-require ["../../../../../../../org/allbinary/business/user/role/BasicUserRoleData.rkt" (BasicUserRoleData.jstatic_NAME)])
+(lazy-require ["../../../../../../../org/allbinary/logic/java/bool/BooleanFactory.rkt" (BooleanFactory.jm_getInstance_0)])
+(lazy-require ["../../../../../../../org/allbinary/globals/GLOBALS2.rkt" (GLOBALS2.jstatic_WEBAPPPATH)])
+(lazy-require ["./WeblisketSessionData.rkt" (WeblisketSessionData.jstatic_ATTEMPTS WeblisketSessionData.jstatic_AUTHENTICATED WeblisketSessionData.jstatic_TIMEOUT)])
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define BasicWeblisketSession%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.communication.http.request.session.BasicWeblisketSession")
+    (field [f_session JR.null])
+    (field [f_pageContext JR.null])
+    (define/public (jm_setRole_1 _aRole)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_session this) jm_setAttribute_2 (JR.toString (BasicUserRoleData.jstatic_NAME)) _aRole))))
+    (define/public (jm_getRole_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.send (JR.get-field f_session this) jm_getAttribute_1 (JR.toString (BasicUserRoleData.jstatic_NAME)))))))
+    (define/public (jm_setPassword_1 _password)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_session this) jm_setAttribute_2 (UserData.jstatic_PASSWORD) _password))))
+    (define/public (jm_setUserName_1 _userName)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_session this) jm_setAttribute_2 (UserData.jstatic_USERNAME) _userName))))
+    (define/public (jm_setPaymentMethod_1 _value)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_session this) jm_setAttribute_2 (JR.toString (PaymentGatewayData.jstatic_NAME)) _value))))
+    (define/public (jm_setAuthenticated_0)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_session this) jm_setAttribute_2 (WeblisketSessionData.jstatic_AUTHENTICATED) (JR.get-field f_TRUE_STRING (BooleanFactory.jm_getInstance_0))))))
+    (define/public (jm_setAttempts_1 _value)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_session this) jm_setAttribute_2 (WeblisketSessionData.jstatic_ATTEMPTS) _value))))
+    (define/public (jm_setTimeout_1 _value)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_session this) jm_setAttribute_2 (WeblisketSessionData.jstatic_TIMEOUT) _value))))
+    (define/public (jm_setStoreName_1 _value)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_session this) jm_setAttribute_2 (JR.get-field f_NAME (StoreFrontData.jm_getInstance_0)) _value))))
+    (define/public (jm_getWebAppPath_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.send (JR.get-field f_session this) jm_getAttribute_1 (GLOBALS2.jstatic_WEBAPPPATH))))))
+    (define/public (jm_getUserName_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.send (JR.get-field f_session this) jm_getAttribute_1 (UserData.jstatic_USERNAME))))))
+    (define/public (jm_getPassword_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.send (JR.get-field f_session this) jm_getAttribute_1 (UserData.jstatic_PASSWORD))))))
+    (define/public (jm_getPaymentMethod_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.send (JR.get-field f_session this) jm_getAttribute_1 (JR.toString (PaymentGatewayData.jstatic_NAME)))))))
+    (define/public (jm_getAuthentication_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.send (JR.get-field f_session this) jm_getAttribute_1 (WeblisketSessionData.jstatic_AUTHENTICATED))))))
+    (define/public (jm_getAttempts_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.send (JR.get-field f_session this) jm_getAttribute_1 (WeblisketSessionData.jstatic_ATTEMPTS))))))
+    (define/public (jm_getTimeout_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.send (JR.get-field f_session this) jm_getAttribute_1 (WeblisketSessionData.jstatic_TIMEOUT))))))
+    (define/public (jm_getStoreName_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.send (JR.get-field f_session this) jm_getAttribute_1 (JR.get-field f_NAME (StoreFrontData.jm_getInstance_0)))))))
+    (define/public (jm_setAuthenticated_1 _value)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_session this) jm_setAttribute_2 (WeblisketSessionData.jstatic_AUTHENTICATED) (JR.get-field f_FALSE_STRING (BooleanFactory.jm_getInstance_0))))))
+    (define/public (jm_clear_0)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_session this) jm_removeAttribute_1 (WeblisketSessionData.jstatic_AUTHENTICATED))
+        (JR.send (JR.get-field f_session this) jm_removeAttribute_1 (WeblisketSessionData.jstatic_TIMEOUT))
+        (JR.send (JR.get-field f_session this) jm_removeAttribute_1 (JR.toString (BasicUserRoleData.jstatic_NAME)))
+        (JR.send (JR.get-field f_session this) jm_removeAttribute_1 (UserData.jstatic_USERNAME)))))
+    (define/public (jm_getCreationTime_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.send (JR.get-field f_session this) jm_getCreationTime_0)))))
+    (define/public (jm_getLastAccessedTime_0)
+    (let ([_lastAccessedTime JR.null])
+      (let/ec jreturn
+        (set! _lastAccessedTime (JR.send (JR.get-field f_session this) jm_getLastAccessedTime_0))
+        (jreturn _lastAccessedTime))))))
+(define (BasicWeblisketSession.jclassValue) BasicWeblisketSession%)
+(JR.registerType "BasicWeblisketSession" BasicWeblisketSession%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local BasicWeblisketSession = {}
-BasicWeblisketSession.__index = BasicWeblisketSession
-BasicWeblisketSession.className = "BasicWeblisketSession"
-
-function BasicWeblisketSession:_init_fields()
-    self.session = nil
-    self.pageContext = nil
-end
-
-
-function BasicWeblisketSession.new(pageContext)
-    local self = setmetatable({}, BasicWeblisketSession)
-    self:_init_fields()
-        self.pageContext = pageContext
-        local request = pageContext:getRequest()
-        self.session = request:getSession(true)
-    return self
-end
-
-
-function BasicWeblisketSession:setRole(aRole)
-        self.session:setAttribute(tostring(BasicUserRoleData.NAME), aRole)
-end
-
-
-function BasicWeblisketSession:getRole()
-        return self.session:getAttribute(tostring(BasicUserRoleData.NAME))
-end
-
-
-function BasicWeblisketSession:setPassword(password)
-        self.session:setAttribute(UserData.PASSWORD, password)
-end
-
-
-function BasicWeblisketSession:setUserName(userName)
-        self.session:setAttribute(UserData.USERNAME, userName)
-end
-
-
-function BasicWeblisketSession:setPaymentMethod(value)
-        self.session:setAttribute(tostring(PaymentGatewayData.NAME), value)
-end
-
-
-function BasicWeblisketSession:setAuthenticated()
-        self.session:setAttribute(WeblisketSessionData.AUTHENTICATED, BooleanFactory.getInstance().TRUE_STRING)
-end
-
-
-function BasicWeblisketSession:setAttempts(value)
-        self.session:setAttribute(WeblisketSessionData.ATTEMPTS, value)
-end
-
-
-function BasicWeblisketSession:setTimeout(value)
-        self.session:setAttribute(WeblisketSessionData.TIMEOUT, value)
-end
-
-
-function BasicWeblisketSession:setStoreName(value)
-        self.session:setAttribute(StoreFrontData.getInstance().NAME, value)
-end
-
-
-function BasicWeblisketSession:getWebAppPath()
-        return self.session:getAttribute(org.allbinary.globals.GLOBALS2.WEBAPPPATH)
-end
-
-
-function BasicWeblisketSession:getUserName()
-        return self.session:getAttribute(UserData.USERNAME)
-end
-
-
-function BasicWeblisketSession:getPassword()
-        return self.session:getAttribute(UserData.PASSWORD)
-end
-
-
-function BasicWeblisketSession:getPaymentMethod()
-        return self.session:getAttribute(tostring(PaymentGatewayData.NAME))
-end
-
-
-function BasicWeblisketSession:getAuthentication()
-        return self.session:getAttribute(WeblisketSessionData.AUTHENTICATED)
-end
-
-
-function BasicWeblisketSession:getAttempts()
-        return self.session:getAttribute(WeblisketSessionData.ATTEMPTS)
-end
-
-
-function BasicWeblisketSession:getTimeout()
-        return self.session:getAttribute(WeblisketSessionData.TIMEOUT)
-end
-
-
-function BasicWeblisketSession:getStoreName()
-        return self.session:getAttribute(StoreFrontData.getInstance().NAME)
-end
+(define (BasicWeblisketSession.jinit_1 this _pageContext)
+    
+    
+    (let ([_request JR.null])
+      (let/ec jreturn
+        (JR.set-field! f_pageContext this _pageContext)
+        (set! _request (JR.send _pageContext jm_getRequest_0))
+        (JR.set-field! f_session this (JR.send _request jm_getSession_1 #t)))))
+(define (BasicWeblisketSession.jnew_1 _pageContext)
+  (define this (new BasicWeblisketSession% [jclass "BasicWeblisketSession"]))
+  (BasicWeblisketSession.jinit_1 this _pageContext)
+  this)
 
 
--- Java overloaded method: Lua keeps the last definition
-function BasicWeblisketSession:setAuthenticated(value)
-        self.session:setAttribute(WeblisketSessionData.AUTHENTICATED, BooleanFactory.getInstance().FALSE_STRING)
-end
-
-
-function BasicWeblisketSession:clear()
-        self.session:removeAttribute(WeblisketSessionData.AUTHENTICATED)
-        self.session:removeAttribute(WeblisketSessionData.TIMEOUT)
-        self.session:removeAttribute(tostring(BasicUserRoleData.NAME))
-        self.session:removeAttribute(UserData.USERNAME)
-end
-
-
-function BasicWeblisketSession:getCreationTime()
-        return self.session:getCreationTime()
-end
-
-
-function BasicWeblisketSession:getLastAccessedTime()
-        local lastAccessedTime = self.session:getLastAccessedTime()
-        return lastAccessedTime
-end
-
-return BasicWeblisketSession
 

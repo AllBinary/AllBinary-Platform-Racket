@@ -1,106 +1,100 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.business.init
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.business.init
 
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local LogConfigTypeFactory = require("org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory")
-local LogConfigTypes = require("org.allbinary.logic.communication.log.config.type.LogConfigTypes")
-local AbFile = require("org.allbinary.logic.io.file.AbFile")
-local SubDirectory = require("org.allbinary.logic.io.file.directory.SubDirectory")
-local StringUtil = require("org.allbinary.logic.string.StringUtil")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
+(require racket/class racket/lazy-require
+  "../../../../allbinary_java.rkt"
+  "../../../../java/lang/System.rkt")
+(lazy-require ["../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.rkt" (LogConfigTypeFactory.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.rkt" (LogConfigTypes.jstatic_LOGGING)])
+(lazy-require ["../../../../org/allbinary/logic/io/file/AbFile.rkt" (AbFile.jm_createAbFile_1)])
+(lazy-require ["../../../../org/allbinary/logic/io/file/directory/SubDirectory.rkt" (SubDirectory.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/logic/string/StringUtil.rkt" (StringUtil.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define WeblisketFinder%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.business.init.WeblisketFinder")
+    (field [f_logUtil JR.null])
+    (field [f_commonStrings JR.null])
+    (field [f_subDirectory JR.null])
+    (define/public (jm_findAll_1 _path)
+    (let ()
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this "findAll" _e)
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_PRELOADERERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this "findAll" _e)))
+            (jreturn JR.null)))])
+            (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.get-field f_START (JR.get-field f_commonStrings this)) this "findAll")
+            (jreturn (JR.send (JR.get-field f_subDirectory this) jm_search_2 (WeblisketFinder.jstatic_KEY) (AbFile.jm_createAbFile_1 _path)))))))
+    (define/public (jm_getInstallationPath_1 _file)
+    (let ([_filePath JR.null][_end JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_PRELOADERERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this "getInstallationPath" _e)))
+            (jreturn JR.null)))])
+            (set! _filePath (JR.send _file jm_getPath_0))
+            (set! _end (JR.indexOf _filePath (WeblisketFinder.jstatic_KEY)))
+            (when (< _end 0)
+                (begin
+                (jreturn JR.null)))
+            (jreturn (JR.substring _filePath 0 _end))))))))
+(define (WeblisketFinder.jclassValue) WeblisketFinder%)
+(JR.registerType "WeblisketFinder" WeblisketFinder%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define WeblisketFinder.jcell_instance 'jnone)
+(define (WeblisketFinder.jstatic_instance)
+  (when (eq? WeblisketFinder.jcell_instance 'jnone) (set! WeblisketFinder.jcell_instance (WeblisketFinder.jnew_0)))
+  WeblisketFinder.jcell_instance)
+(define (WeblisketFinder.jsetstatic_instance value) (set! WeblisketFinder.jcell_instance value))
 
-local WeblisketFinder = {}
-WeblisketFinder.__index = WeblisketFinder
-WeblisketFinder.className = "WeblisketFinder"
+(define WeblisketFinder.jcell_KEY 'jnone)
+(define (WeblisketFinder.jstatic_KEY)
+  (when (eq? WeblisketFinder.jcell_KEY 'jnone) (set! WeblisketFinder.jcell_KEY "installerdata.dat"))
+  WeblisketFinder.jcell_KEY)
+(define (WeblisketFinder.jsetstatic_KEY value) (set! WeblisketFinder.jcell_KEY value))
 
-function WeblisketFinder:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.commonStrings = CommonStrings.getInstance()
-    self.subDirectory = SubDirectory.getInstance()
-end
+(define (WeblisketFinder.jinit_0 this)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    (set-field! f_subDirectory this (SubDirectory.jm_getInstance_0))
+    (let ()
+      (let/ec jreturn (void))))
+(define (WeblisketFinder.jnew_0)
+  (define this (new WeblisketFinder% [jclass "WeblisketFinder"]))
+  (WeblisketFinder.jinit_0 this)
+  this)
 
+(define (WeblisketFinder.jm_getInstance_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (WeblisketFinder.jstatic_instance)))))
 
-function WeblisketFinder.getInstance()
-        return WeblisketFinder.instance
-end
-
-
-function WeblisketFinder.new()
-    local self = setmetatable({}, WeblisketFinder)
-    self:_init_fields()
-    return self
-end
-
-
-function WeblisketFinder:findAll(path)
-        local try_ok, try_error = pcall(function()
-            self.logUtil:putF(self.commonStrings.START, self, "findAll")
-            return self.subDirectory:search(WeblisketFinder.KEY, AbFile.createAbFile(path))
-        end)
-        if not try_ok then
-            local e = try_error
-            self.logUtil:put(self.commonStrings.EXCEPTION, self, "findAll", e)
-            if LogConfigTypes.LOGGING:contains(LogConfigTypeFactory.getInstance().PRELOADERERROR) then
-                self.logUtil:put(self.commonStrings.EXCEPTION, self, "findAll", e)
-            end
-            return nil
-        end
-end
+(define (WeblisketFinder.jm_main_1 _args)
+    (let ([_stringUtil JR.null][_vector JR.null])
+      (let/ec jreturn
+        (set! _stringUtil (StringUtil.jm_getInstance_0))
+        (set! _vector (JR.send (WeblisketFinder.jm_getInstance_0) jm_findAll_1 (JR.get-field f_EMPTY_STRING _stringUtil)))
+        (JR.println (JR.str (JR.send _vector jm_size_0))))))
 
 
-function WeblisketFinder:getInstallationPath(file)
-        local try_ok, try_error = pcall(function()
-            local filePath = file:getPath()
-            local end_ = ((string.find(filePath, WeblisketFinder.KEY, 1, true) or 0) - 1)
-            if end_ < 0 then
-                return nil
-            end
-            return string.sub(filePath, (0) + 1, end_)
-        end)
-        if not try_ok then
-            local e = try_error
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().PRELOADERERROR) then
-                self.logUtil:put(self.commonStrings.EXCEPTION, self, "getInstallationPath", e)
-            end
-            return nil
-        end
-end
-
-
--- throws Exception
-function WeblisketFinder.main(args)
-        local stringUtil = StringUtil.getInstance()
-        local vector = WeblisketFinder.getInstance():findAll(stringUtil.EMPTY_STRING)
-        print(vector:size())
-end
-
-WeblisketFinder.instance = WeblisketFinder.new()
-WeblisketFinder.KEY = "installerdata.dat"
-
-return WeblisketFinder
 

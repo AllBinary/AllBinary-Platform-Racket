@@ -1,97 +1,93 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.android.input.motion.button
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.android.input.motion.button
 
-local AndroidResources = require("org.allbinary.AndroidResources")
-local ResourceUtil = require("org.allbinary.data.resource.ResourceUtil")
-local Init = require("org.allbinary.init.Init")
-local CommonButtons = require("org.allbinary.input.motion.button.CommonButtons")
-local TouchButtonBlankResource = require("org.allbinary.input.motion.button.TouchButtonBlankResource")
-local TouchButtonDownResource = require("org.allbinary.input.motion.button.TouchButtonDownResource")
-local TouchButtonGenericActionResource = require("org.allbinary.input.motion.button.TouchButtonGenericActionResource")
-local TouchButtonResource = require("org.allbinary.input.motion.button.TouchButtonResource")
-local TouchButtonStartResource = require("org.allbinary.input.motion.button.TouchButtonStartResource")
-local TouchButtonStrafeLeftResource = require("org.allbinary.input.motion.button.TouchButtonStrafeLeftResource")
-local TouchButtonStrafeRightResource = require("org.allbinary.input.motion.button.TouchButtonStrafeRightResource")
-local TouchButtonTurnLeftResource = require("org.allbinary.input.motion.button.TouchButtonTurnLeftResource")
-local TouchButtonTurnRightResource = require("org.allbinary.input.motion.button.TouchButtonTurnRightResource")
-local TouchButtonUpResource = require("org.allbinary.input.motion.button.TouchButtonUpResource")
-local OperatingSystemFactory = require("org.allbinary.logic.system.os.OperatingSystemFactory")
+(require racket/class racket/lazy-require
+  "../../../../../../allbinary_java.rkt"
+  "../../../../../../org/allbinary/init/Init.rkt"
+  "../../../../../../java/lang/Integer.rkt")
+(lazy-require ["../../../../../../org/allbinary/AndroidResources.rkt" (AndroidResources.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/data/resource/ResourceUtil.rkt" (ResourceUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/input/motion/button/CommonButtons.rkt" (CommonButtons.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/input/motion/button/TouchButtonBlankResource.rkt" (TouchButtonBlankResource.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/input/motion/button/TouchButtonDownResource.rkt" (TouchButtonDownResource.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/input/motion/button/TouchButtonGenericActionResource.rkt" (TouchButtonGenericActionResource.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/input/motion/button/TouchButtonStartResource.rkt" (TouchButtonStartResource.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/input/motion/button/TouchButtonStrafeLeftResource.rkt" (TouchButtonStrafeLeftResource.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/input/motion/button/TouchButtonStrafeRightResource.rkt" (TouchButtonStrafeRightResource.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/input/motion/button/TouchButtonTurnLeftResource.rkt" (TouchButtonTurnLeftResource.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/input/motion/button/TouchButtonTurnRightResource.rkt" (TouchButtonTurnRightResource.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/input/motion/button/TouchButtonUpResource.rkt" (TouchButtonUpResource.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/logic/system/os/OperatingSystemFactory.rkt" (OperatingSystemFactory.jm_getInstance_0)])
+(provide (all-defined-out))
+(provide (all-from-out "../../../../../../org/allbinary/init/Init.rkt"))
 
-local function java_new_array(default, size, ...)
-    local array = {n = size}
-    for index = 1, size do
-        if select("#", ...) > 0 then array[index] = java_new_array(default, ...) else array[index] = default end
-    end
-    return array
-end
+(define TouchButtonAndroidResources%
+  (class Init%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.android.input.motion.button.TouchButtonAndroidResources")
+    (define/override (jm_init_0)
+    (let ([_resourceUtil JR.null][_androidResources JR.null][_RESOURCE_STRING_ARRAY JR.null][_RESOURCE_ARRAY JR.null][_index JR.null])
+      (let/ec jreturn
+        (set! _resourceUtil (ResourceUtil.jm_getInstance_0))
+        (set! _androidResources (AndroidResources.jm_getInstance_0))
+        (set! _RESOURCE_STRING_ARRAY (vector (TouchButtonBlankResource.jm_getInstance_0) (TouchButtonGenericActionResource.jm_getInstance_0) (TouchButtonStartResource.jm_getInstance_0) (TouchButtonUpResource.jm_getInstance_0) (TouchButtonDownResource.jm_getInstance_0) (TouchButtonTurnLeftResource.jm_getInstance_0) (TouchButtonTurnRightResource.jm_getInstance_0) (TouchButtonStrafeLeftResource.jm_getInstance_0) (TouchButtonStrafeRightResource.jm_getInstance_0)))
+        (set! _RESOURCE_ARRAY (JR.newTypedArray #\I 0 (JR.length _RESOURCE_STRING_ARRAY)))
+        (if (= (JR.get-field f_STANDARD_BUTTON_SIZE (CommonButtons.jm_getInstance_0)) 128)
+            (begin
+            (vector-set! _RESOURCE_ARRAY 0 (JR.get-field f_touch_button_128_by_128 (JR.get-field f_raw _androidResources)))
+            (vector-set! _RESOURCE_ARRAY 1 (JR.get-field f_touch_button_generic_action_128_by_128 (JR.get-field f_raw _androidResources)))
+            (vector-set! _RESOURCE_ARRAY 2 (JR.get-field f_touch_button_start_128_by_128 (JR.get-field f_raw _androidResources)))
+            (vector-set! _RESOURCE_ARRAY 3 (JR.get-field f_touch_button_up_arrow_128_by_128 (JR.get-field f_raw _androidResources)))
+            (vector-set! _RESOURCE_ARRAY 4 (JR.get-field f_touch_button_down_arrow_128_by_128 (JR.get-field f_raw _androidResources)))
+            (vector-set! _RESOURCE_ARRAY 5 (JR.get-field f_touch_button_turn_left_arrow_128_by_128 (JR.get-field f_raw _androidResources)))
+            (vector-set! _RESOURCE_ARRAY 6 (JR.get-field f_touch_button_turn_right_arrow_128_by_128 (JR.get-field f_raw _androidResources)))
+            (vector-set! _RESOURCE_ARRAY 7 (JR.get-field f_touch_button_strafe_left_arrow_128_by_128 (JR.get-field f_raw _androidResources)))
+            (vector-set! _RESOURCE_ARRAY 8 (JR.get-field f_touch_button_strafe_right_arrow_128_by_128 (JR.get-field f_raw _androidResources)))
+            (when (JR.send (JR.send (OperatingSystemFactory.jm_getInstance_0) jm_getOperatingSystemInstance_0) jm_isOverScan_0)
+                (begin
+                (JR.send _resourceUtil jm_addResource_2 (JR.get-field f_HINT (vector-ref _RESOURCE_STRING_ARRAY 2)) (Integer.jm_valueOf_1 (JR.get-field f_ouya_o (JR.get-field f_raw _androidResources)))))))
+            (begin
+            (vector-set! _RESOURCE_ARRAY 0 (JR.get-field f_touch_button_64_by_64 (JR.get-field f_raw _androidResources)))
+            (vector-set! _RESOURCE_ARRAY 1 (JR.get-field f_touch_button_generic_action_64_by_64 (JR.get-field f_raw _androidResources)))
+            (vector-set! _RESOURCE_ARRAY 2 (JR.get-field f_touch_button_start_64_by_64 (JR.get-field f_raw _androidResources)))
+            (vector-set! _RESOURCE_ARRAY 3 (JR.get-field f_touch_button_up_arrow_64_by_64 (JR.get-field f_raw _androidResources)))
+            (vector-set! _RESOURCE_ARRAY 4 (JR.get-field f_touch_button_down_arrow_64_by_64 (JR.get-field f_raw _androidResources)))
+            (vector-set! _RESOURCE_ARRAY 5 (JR.get-field f_touch_button_turn_left_arrow_64_by_64 (JR.get-field f_raw _androidResources)))
+            (vector-set! _RESOURCE_ARRAY 6 (JR.get-field f_touch_button_turn_right_arrow_64_by_64 (JR.get-field f_raw _androidResources)))
+            (vector-set! _RESOURCE_ARRAY 7 (JR.get-field f_touch_button_strafe_left_arrow_64_by_64 (JR.get-field f_raw _androidResources)))
+            (vector-set! _RESOURCE_ARRAY 8 (JR.get-field f_touch_button_strafe_right_arrow_64_by_64 (JR.get-field f_raw _androidResources)))))
+        (begin
+            (set! _index 0)
+            (let/ec jbreak (let jloop () (when (< _index (JR.length _RESOURCE_ARRAY))
+                (let/ec jcontinue
+            (JR.send _resourceUtil jm_addResource_2 (JR.get-field f_RESOURCE (vector-ref _RESOURCE_STRING_ARRAY _index)) (Integer.jm_valueOf_1 (vector-ref _RESOURCE_ARRAY _index))))
+                (set! _index (JR.i32 (+ _index 1))) (jloop))))))))))
+(define (TouchButtonAndroidResources.jclassValue) TouchButtonAndroidResources%)
+(JR.registerType "TouchButtonAndroidResources" TouchButtonAndroidResources%)
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(JR.registerClass! TouchButtonAndroidResources% Init% #f)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local TouchButtonAndroidResources = {}
-TouchButtonAndroidResources.__index = TouchButtonAndroidResources
-TouchButtonAndroidResources.className = "TouchButtonAndroidResources"
-setmetatable(TouchButtonAndroidResources, {__index = Init})
-
-function TouchButtonAndroidResources.new()
-    local self = setmetatable(Init.new(), TouchButtonAndroidResources)
-    return self
-end
+(define (TouchButtonAndroidResources.jinit_0 this)
+  (Init.jinit_0 this)
+  (void))
+(define (TouchButtonAndroidResources.jnew_0)
+  (JR.clinitChain Init%)
+  (define this (new TouchButtonAndroidResources% [jclass "TouchButtonAndroidResources"]))
+  (TouchButtonAndroidResources.jinit_0 this)
+  this)
 
 
-function TouchButtonAndroidResources:init()
-        local resourceUtil = ResourceUtil.getInstance()
-        local androidResources = AndroidResources.getInstance()
-        local RESOURCE_STRING_ARRAY = {TouchButtonBlankResource.getInstance(), TouchButtonGenericActionResource.getInstance(), TouchButtonStartResource.getInstance(), TouchButtonUpResource.getInstance(), TouchButtonDownResource.getInstance(), TouchButtonTurnLeftResource.getInstance(), TouchButtonTurnRightResource.getInstance(), TouchButtonStrafeLeftResource.getInstance(), TouchButtonStrafeRightResource.getInstance()}
-        local RESOURCE_ARRAY = java_new_array(0, (RESOURCE_STRING_ARRAY.n or #RESOURCE_STRING_ARRAY))
-        if CommonButtons.getInstance().STANDARD_BUTTON_SIZE == 128 then
-            RESOURCE_ARRAY[1] = androidResources.raw.touch_button_128_by_128
-            RESOURCE_ARRAY[2] = androidResources.raw.touch_button_generic_action_128_by_128
-            RESOURCE_ARRAY[3] = androidResources.raw.touch_button_start_128_by_128
-            RESOURCE_ARRAY[4] = androidResources.raw.touch_button_up_arrow_128_by_128
-            RESOURCE_ARRAY[5] = androidResources.raw.touch_button_down_arrow_128_by_128
-            RESOURCE_ARRAY[6] = androidResources.raw.touch_button_turn_left_arrow_128_by_128
-            RESOURCE_ARRAY[7] = androidResources.raw.touch_button_turn_right_arrow_128_by_128
-            RESOURCE_ARRAY[8] = androidResources.raw.touch_button_strafe_left_arrow_128_by_128
-            RESOURCE_ARRAY[9] = androidResources.raw.touch_button_strafe_right_arrow_128_by_128
-            if OperatingSystemFactory.getInstance():getOperatingSystemInstance():isOverScan() then
-                resourceUtil:addResource(RESOURCE_STRING_ARRAY[3].HINT, tostring(androidResources.raw.ouya_o))
-            end
-        else
-            RESOURCE_ARRAY[1] = androidResources.raw.touch_button_64_by_64
-            RESOURCE_ARRAY[2] = androidResources.raw.touch_button_generic_action_64_by_64
-            RESOURCE_ARRAY[3] = androidResources.raw.touch_button_start_64_by_64
-            RESOURCE_ARRAY[4] = androidResources.raw.touch_button_up_arrow_64_by_64
-            RESOURCE_ARRAY[5] = androidResources.raw.touch_button_down_arrow_64_by_64
-            RESOURCE_ARRAY[6] = androidResources.raw.touch_button_turn_left_arrow_64_by_64
-            RESOURCE_ARRAY[7] = androidResources.raw.touch_button_turn_right_arrow_64_by_64
-            RESOURCE_ARRAY[8] = androidResources.raw.touch_button_strafe_left_arrow_64_by_64
-            RESOURCE_ARRAY[9] = androidResources.raw.touch_button_strafe_right_arrow_64_by_64
-        end
-        for index = 0, (RESOURCE_ARRAY.n or #RESOURCE_ARRAY) - 1 do
-            resourceUtil:addResource(RESOURCE_STRING_ARRAY[index + 1].RESOURCE, tostring(RESOURCE_ARRAY[index + 1]))
-        end
-end
-
-return TouchButtonAndroidResources
 

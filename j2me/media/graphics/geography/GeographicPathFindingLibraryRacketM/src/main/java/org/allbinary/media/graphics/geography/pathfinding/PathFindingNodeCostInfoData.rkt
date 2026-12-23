@@ -22,9 +22,11 @@
 (define PathFindingNodeCostInfoData%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.graphics.geography.pathfinding.PathFindingNodeCostInfoData")
     (field [f_MAX_TOTAL_COST 0])
     (field [f_MAX_NODE_COST 0])))
 (define (PathFindingNodeCostInfoData.jclassValue) PathFindingNodeCostInfoData%)
+(JR.registerType "PathFindingNodeCostInfoData" PathFindingNodeCostInfoData%)
 
 (define PathFindingNodeCostInfoData.jcell_instance 'jnone)
 (define (PathFindingNodeCostInfoData.jstatic_instance)

@@ -12,6 +12,7 @@
 (define ABCustomItem%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.form.item.ABCustomItem")
     (define/public (jm_setOwner_1 _owner)
     (let ()
       (let/ec jreturn (void))))
@@ -28,7 +29,7 @@
     (define/public (jm_getLabel_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0))))))
+        (jreturn (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0))))))
     (define/public (jm_setLabel_1 _label)
     (let ()
       (let/ec jreturn (void))))
@@ -42,7 +43,7 @@
     (define/public (jm_getValue_0)
     (let ()
       (let/ec jreturn
-        (jreturn 0.0))))
+        (jreturn (JR.f32 0.0)))))
     (define/public (jm_setValue_1 _value)
     (let ()
       (let/ec jreturn (void))))
@@ -58,10 +59,11 @@
     (let ()
       (let/ec jreturn (void))))))
 (define (ABCustomItem.jclassValue) ABCustomItem%)
+(JR.registerType "ABCustomItem" ABCustomItem%)
 
 (define ABCustomItem.jcell_NULL_CUSTOM_ITEM 'jnone)
 (define (ABCustomItem.jstatic_NULL_CUSTOM_ITEM)
-  (when (eq? ABCustomItem.jcell_NULL_CUSTOM_ITEM 'jnone) (set! ABCustomItem.jcell_NULL_CUSTOM_ITEM (get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0))))
+  (when (eq? ABCustomItem.jcell_NULL_CUSTOM_ITEM 'jnone) (set! ABCustomItem.jcell_NULL_CUSTOM_ITEM (JR.get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0))))
   ABCustomItem.jcell_NULL_CUSTOM_ITEM)
 (define (ABCustomItem.jsetstatic_NULL_CUSTOM_ITEM value) (set! ABCustomItem.jcell_NULL_CUSTOM_ITEM value))
 
@@ -76,9 +78,9 @@
 (define (ABCustomItem.jm_getNullInstance_0)
     (let ()
       (let/ec jreturn
-        (when (eq? (ABCustomItem.jstatic_NULL_CUSTOM_ITEM) (get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0)))
+        (when (eq? (ABCustomItem.jstatic_NULL_CUSTOM_ITEM) (JR.get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0)))
             (begin
-            (set! ABCustomItem.jcell_NULL_CUSTOM_ITEM (ABCustomItem.jnew_3 (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)) (get-field f_BLACK (BasicColorFactory.jm_getInstance_0)) (get-field f_WHITE (BasicColorFactory.jm_getInstance_0))))))
+            (set! ABCustomItem.jcell_NULL_CUSTOM_ITEM (ABCustomItem.jnew_3 (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)) (JR.get-field f_BLACK (BasicColorFactory.jm_getInstance_0)) (JR.get-field f_WHITE (BasicColorFactory.jm_getInstance_0))))))
         (jreturn (ABCustomItem.jstatic_NULL_CUSTOM_ITEM)))))
 
 

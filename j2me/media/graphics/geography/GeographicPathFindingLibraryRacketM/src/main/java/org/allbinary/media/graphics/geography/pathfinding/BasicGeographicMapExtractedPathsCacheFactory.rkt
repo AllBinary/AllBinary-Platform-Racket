@@ -13,41 +13,43 @@
 (define BasicGeographicMapExtractedPathsCacheFactory%
   (class BaseBasicArrayListCache%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.graphics.geography.pathfinding.BasicGeographicMapExtractedPathsCacheFactory")
     (field [f_maxConcurrentPaths 0])
     (field [f_maxPaths 0])
     (define/public (jm_init_2 _maxConcurrentPaths _maxPaths)
     (let ([_index JR.null])
       (let/ec jreturn
-        (when (not (= _maxConcurrentPaths (get-field f_maxConcurrentPaths this)))
+        (when (not (= _maxConcurrentPaths (JR.get-field f_maxConcurrentPaths this)))
             (begin
             (begin
                 (set! _index _maxConcurrentPaths)
-                (let/ec jbreak (let jloop () (when (>= _index (get-field f_maxConcurrentPaths this))
+                (let/ec jbreak (let jloop () (when (>= _index (JR.get-field f_maxConcurrentPaths this))
                     (let/ec jcontinue
-                (JR.className (get-field f_list this)))
+                (JR.send (JR.get-field f_list this) jm_add_1 (BasicArrayListS.jnew_1 _maxPaths)))
                     (set! _index (JR.i32 (- _index 1))) (jloop)))))
-            (set-field! f_maxConcurrentPaths this _maxConcurrentPaths)))
-        (set-field! f_maxPaths this _maxPaths))))
+            (JR.set-field! f_maxConcurrentPaths this _maxConcurrentPaths)))
+        (JR.set-field! f_maxPaths this _maxPaths))))
     (define/public (jm_getPaths_0)
     (let ()
       (let/ec jreturn
-        (if (> (JR.className (get-field f_list this)) 0)
+        (if (> (JR.send (JR.get-field f_list this) jm_size_0) 0)
             (begin
-            (jreturn (JR.className (get-field f_list this))))
+            (jreturn (JR.send (JR.get-field f_list this) jm_removeAt_1 0)))
             (begin
-            (jreturn (BasicArrayListS.jnew_1 (get-field f_maxPaths this))))))))
+            (jreturn (BasicArrayListS.jnew_1 (JR.get-field f_maxPaths this))))))))
     (define/public (jm_release_1 _list)
     (let ([_index JR.null])
       (let/ec jreturn
         (begin
-            (set! _index (JR.i32 (- (send _list jm_size_0) 1)))
+            (set! _index (JR.i32 (- (JR.send _list jm_size_0) 1)))
             (let/ec jbreak (let jloop () (when (>= _index 0)
                 (let/ec jcontinue
-            (send (BasicGeographicMapExtractedPathCacheFactory.jm_getInstance_0) jm_release_1 (send _list jm_get_1 _index)))
+            (JR.send (BasicGeographicMapExtractedPathCacheFactory.jm_getInstance_0) jm_release_1 (JR.send _list jm_get_1 _index)))
                 (set! _index (JR.i32 (- _index 1))) (jloop)))))
-        (send _list jm_clear_0)
-        (JR.className (get-field f_list this)))))))
+        (JR.send _list jm_clear_0)
+        (JR.send (JR.get-field f_list this) jm_add_1 _list))))))
 (define (BasicGeographicMapExtractedPathsCacheFactory.jclassValue) BasicGeographicMapExtractedPathsCacheFactory%)
+(JR.registerType "BasicGeographicMapExtractedPathsCacheFactory" BasicGeographicMapExtractedPathsCacheFactory%)
 
 (JR.registerClass! BasicGeographicMapExtractedPathsCacheFactory% BaseBasicArrayListCache% #f)
 

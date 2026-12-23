@@ -23,21 +23,23 @@
 (define ImageArrayRotationAnimation%
   (class ImageArrayBaseRotationAnimation%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.animation.image.ImageArrayRotationAnimation")
     (field [f_expectedTotalFrames 0])
     (define/public (jm_initImageArray_3 _imageArray _angleInfo _totalAngle)
     (let ()
       (let/ec jreturn
-        (set-field! f_expectedTotalFrames this (JR.idiv _totalAngle (JR.className (JR.className (get-field f_angleInfo this)))))
-        (JR.className (get-field f_angleInfo this))
-        (when (not (= (get-field f_expectedTotalFrames this) (send this jm_getSize_0)))
+        (JR.set-field! f_expectedTotalFrames this (JR.idiv _totalAngle (JR.send (JR.send (JR.get-field f_angleInfo this) jm_getAngleIncrementInfo_0) jm_getAngleIncrement_0)))
+        (JR.send (JR.get-field f_angleInfo this) jm_adjustAngle_1 0)
+        (when (not (= (JR.get-field f_expectedTotalFrames this) (JR.send this jm_getSize_0)))
             (begin
             (raise (JR.newException "Exception" "Wrong Number of Frames")))))))
     (define/override (jm_setImageArray_1 _imageArray)
     (let ()
       (let/ec jreturn
         (super jm_setImageArray_1 _imageArray)
-        (JR.className (get-field f_angleInfo this)))))))
+        (JR.send (JR.get-field f_angleInfo this) jm_adjustAngle_1 0))))))
 (define (ImageArrayRotationAnimation.jclassValue) ImageArrayRotationAnimation%)
+(JR.registerType "ImageArrayRotationAnimation" ImageArrayRotationAnimation%)
 
 (JR.registerClass! ImageArrayRotationAnimation% ImageArrayBaseRotationAnimation% #f)
 
@@ -47,7 +49,7 @@
     (let ()
       (let/ec jreturn
         (void)
-        (send this jm_initImageArray_3 _imageArray _angleInfo _totalAngle))))
+        (JR.send this jm_initImageArray_3 _imageArray _angleInfo _totalAngle))))
 (define (ImageArrayRotationAnimation.jnew_4 _imageArray _angleInfo _totalAngle _animationBehavior)
   (JR.clinitChain ImageArrayBaseRotationAnimation%)
   (define this (new ImageArrayRotationAnimation% [jclass "ImageArrayRotationAnimation"]))
@@ -59,7 +61,7 @@
     (let ([_imageRotationAnimationInfo JR.null])
       (let/ec jreturn
         (set! _imageRotationAnimationInfo _anyType)
-        (jreturn (ImageArrayRotationAnimation.jnew_4 (send _imageRotationAnimationInfo jm_getImageArray_0) (send _imageRotationAnimationInfo jm_getAngleInfoP_0) (send _imageRotationAnimationInfo jm_getTotalAngle_0) _animationBehavior)))))
+        (jreturn (ImageArrayRotationAnimation.jnew_4 (JR.send _imageRotationAnimationInfo jm_getImageArray_0) (JR.send _imageRotationAnimationInfo jm_getAngleInfoP_0) (JR.send _imageRotationAnimationInfo jm_getTotalAngle_0) _animationBehavior)))))
 
 
 

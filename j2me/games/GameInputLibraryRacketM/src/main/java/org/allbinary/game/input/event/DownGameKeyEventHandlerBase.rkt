@@ -56,7 +56,7 @@
             (set! _index (JR.send (JR.get-field f_list this) jm_size_0))
             (let/ec jbreak (let jloop () (when (>= (let ([jvalue (JR.i32 (- _index 1))]) (set! _index jvalue) jvalue) 0)
                 (let/ec jcontinue
-            (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
                 (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this (JR.get-field f_FIRE_EVENT (EventStrings.jm_getInstance_0)) _e)))])
                 (set! _playerGameInput (vector-ref (JR.get-field f_objectArray (JR.get-field f_list this)) _index))
                 (JR.send _playerGameInput jm_onDownGameKeyEvent_1 _eventObject))) (jloop)))))
@@ -78,7 +78,7 @@
         (set! _index 0)
         (let/ec jbreak (let jloop () (when (< _index _size)
                 (let/ec jcontinue
-            (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
                 (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this (JR.get-field f_TOSTRING (JR.get-field f_commonStrings this)) _e)))])
                 (set! _eventListenerInterface (JR.send (JR.get-field f_list this) jm_get_1 _index))
                 (JR.send _stringBuffer jm_append_1 (DownGameKeyEventHandlerBase.jstatic_LISTENER_LABEL))
@@ -92,7 +92,6 @@
 
 (define DownGameKeyEventHandlerBase.jcell_TOTAL_LISTENERS 'jnone)
 (define (DownGameKeyEventHandlerBase.jstatic_TOTAL_LISTENERS)
-  (JR.clinitChain BasicEventHandler%)
   (when (eq? DownGameKeyEventHandlerBase.jcell_TOTAL_LISTENERS 'jnone) (set! DownGameKeyEventHandlerBase.jcell_TOTAL_LISTENERS " Total PlayerGameInput Listeners: "))
   DownGameKeyEventHandlerBase.jcell_TOTAL_LISTENERS)
 (define (DownGameKeyEventHandlerBase.jsetstatic_TOTAL_LISTENERS value)
@@ -100,7 +99,6 @@
 
 (define DownGameKeyEventHandlerBase.jcell_LISTENER_LABEL 'jnone)
 (define (DownGameKeyEventHandlerBase.jstatic_LISTENER_LABEL)
-  (JR.clinitChain BasicEventHandler%)
   (when (eq? DownGameKeyEventHandlerBase.jcell_LISTENER_LABEL 'jnone) (set! DownGameKeyEventHandlerBase.jcell_LISTENER_LABEL " PlayerGameInput Listener: "))
   DownGameKeyEventHandlerBase.jcell_LISTENER_LABEL)
 (define (DownGameKeyEventHandlerBase.jsetstatic_LISTENER_LABEL value)

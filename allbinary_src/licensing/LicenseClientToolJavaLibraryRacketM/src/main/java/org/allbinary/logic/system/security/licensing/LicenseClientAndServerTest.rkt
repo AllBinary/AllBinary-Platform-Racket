@@ -1,123 +1,114 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.logic.system.security.licensing
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.system.security.licensing
 
--- local File = require("java.io.File")
--- local FileReader = require("java.io.FileReader")
--- local LineNumberReader = require("java.io.LineNumberReader")
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local LicenseInitInfo = require("org.allbinary.business.init.LicenseInitInfo")
-local LicenseInitInfoUtil = require("org.allbinary.business.init.LicenseInitInfoUtil")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local XmlRpcAbeLicenseRetrievalClient = require("org.allbinary.logic.system.security.licensing.client.XmlRpcAbeLicenseRetrievalClient")
-local PATH_GLOBALS = require("org.allbinary.globals.PATH_GLOBALS")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
+(require racket/class racket/lazy-require
+  "../../../../../../allbinary_java.rkt"
+  "../../../../../../java/io/File.rkt"
+  "../../../../../../java/io/FileReader.rkt"
+  "../../../../../../java/io/LineNumberReader.rkt")
+(lazy-require ["../../../../../../org/allbinary/logic/string/StringMaker.rkt" (StringMaker.jnew_0)])
+(lazy-require ["../../../../../../org/allbinary/business/init/LicenseInitInfo.rkt" (LicenseInitInfo.jnew_0)])
+(lazy-require ["../../../../../../org/allbinary/business/init/LicenseInitInfoUtil.rkt" (LicenseInitInfoUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/logic/system/security/licensing/client/XmlRpcAbeLicenseRetrievalClient.rkt" (XmlRpcAbeLicenseRetrievalClient.jnew_1)])
+(lazy-require ["../../../../../../org/allbinary/globals/PATH_GLOBALS.rkt" (PATH_GLOBALS.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
+(lazy-require ["./BasicArrayListD.rkt" (BasicArrayListD.jnew_0)])
+(lazy-require ["./PrintLicenseInitInfo.rkt" (PrintLicenseInitInfo.jstatic_PATH)])
+(lazy-require ["./AbeClientInformationInterfaceFactory.rkt" (AbeClientInformationInterfaceFactory.jm_getInstance_0)])
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define LicenseClientAndServerTest%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.system.security.licensing.LicenseClientAndServerTest")
+    (field [f_logUtil JR.null])
+    (field [f_vector JR.null])
+    (define/public (jm_test_0)
+    (let ([_stringBuffer JR.null][_list JR.null][_TESTING JR.null][_PROCESSING JR.null][_END JR.null][_RESULT JR.null][_size JR.null][_serverName JR.null][_licenseInitInfo JR.null][_abeClientInformation JR.null][_xmlRpcAbeLicenseClient JR.null][_abeLicenseInterface JR.null][_index JR.null])
+      (let/ec jreturn
+        (set! _stringBuffer (StringMaker.jnew_0))
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.concat "Test Error: " (JR.send _stringBuffer jm_toString_0)) this "test" _e)))])
+            (set! _list (BasicArrayListD.jnew_0))
+            (set! _TESTING "Testing with new licence:<br/>")
+            (set! _PROCESSING "Processing: <br/>")
+            (set! _END "<br/>End<br/>")
+            (set! _RESULT "Test Result: ")
+            (set! _size (JR.send (JR.get-field f_vector this) jm_size_0))
+            (begin
+                (set! _index 0)
+                (let/ec jbreak (let jloop () (when (< _index _size)
+                    (let/ec jcontinue
+                (JR.send _stringBuffer jm_append_1 _TESTING)
+                (set! _serverName (JR.send (JR.get-field f_vector this) jm_get_1 _index))
+                (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+                    (JR.send _list jm_add_1 _serverName)
+                    (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.concat "Test Error: " (JR.send _stringBuffer jm_toString_0)) this "test" _e)))])
+                    (set! _licenseInitInfo (LicenseInitInfo.jnew_0))
+                    (JR.send _licenseInitInfo jm_addServer_1 _serverName)
+                    (JR.send (LicenseInitInfoUtil.jm_getInstance_0) jm_write_1 _licenseInitInfo)
+                    (set! _abeClientInformation (AbeClientInformationInterfaceFactory.jm_getInstance_0))
+                    (set! _xmlRpcAbeLicenseClient (XmlRpcAbeLicenseRetrievalClient.jnew_1 _abeClientInformation))
+                    (set! _abeLicenseInterface (JR.send _xmlRpcAbeLicenseClient jm_get_1 JR.null))
+                    (when (not (JR.null? _abeLicenseInterface))
+                        (begin
+                        (JR.send _stringBuffer jm_append_1 _PROCESSING)
+                        (JR.send _stringBuffer jm_append_1 (JR.send _abeLicenseInterface jm_toString_0))))
+                    (JR.send _stringBuffer jm_append_1 _END)
+                    (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat _RESULT (JR.send _stringBuffer jm_toString_0)) this "test")
+                    (JR.send _stringBuffer jm_delete_2 0 (JR.valueCall _stringBuffer 'jm_length_0))))
+                    (set! _index (JR.i32 (+ _index 1))) (jloop)))))
+            (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat (JR.concat (JR.concat "Total Servers Failed: " (JR.str (JR.send _list jm_size_0))) " Failed Servers: ") (JR.send _list jm_toString_0)) this "test")))))))
+(define (LicenseClientAndServerTest.jclassValue) LicenseClientAndServerTest%)
+(JR.registerType "LicenseClientAndServerTest" LicenseClientAndServerTest%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define (LicenseClientAndServerTest.jinit_1 this _options)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_vector this (BasicArrayListD.jnew_0))
+    (let ([_index JR.null][_file JR.null][_reader JR.null][_lineNumberReader JR.null])
+      (let/ec jreturn
+        (JR.send (LicenseInitInfoUtil.jm_getInstance_0) jm_setFilePath_1 (JR.concat (PrintLicenseInitInfo.jstatic_PATH) (JR.get-field f_INIT_PATH (PATH_GLOBALS.jm_getInstance_0))))
+        (begin
+            (set! _index 1)
+            (let/ec jbreak (let jloop () (when (< _index (JR.length _options))
+                (let/ec jcontinue
+            (JR.send (JR.get-field f_vector this) jm_add_1 (vector-ref _options _index)))
+                (set! _index (JR.i32 (+ _index 1))) (jloop)))))
+        (when (< (JR.length _options) 2)
+            (begin
+            (set! _file (File.jnew_1 (JR.concat (PrintLicenseInitInfo.jstatic_PATH) "testlicenseservers.txt")))
+            (set! _reader (FileReader.jnew_1 _file))
+            (set! _lineNumberReader (LineNumberReader.jnew_1 _reader))
+            (let/ec jbreak (let jloop () (when (JR.send _lineNumberReader jm_ready_0)
+                    (let/ec jcontinue
+                (JR.send (JR.get-field f_vector this) jm_add_1 (JR.send _lineNumberReader jm_readLine_0))) (jloop)))))))))
+(define (LicenseClientAndServerTest.jnew_1 _options)
+  (define this (new LicenseClientAndServerTest% [jclass "LicenseClientAndServerTest"]))
+  (LicenseClientAndServerTest.jinit_1 this _options)
+  this)
 
-local LicenseClientAndServerTest = {}
-LicenseClientAndServerTest.__index = LicenseClientAndServerTest
-LicenseClientAndServerTest.className = "LicenseClientAndServerTest"
-
-function LicenseClientAndServerTest:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.vector = BasicArrayListD.new()
-end
-
-
-function LicenseClientAndServerTest.new(options)
-    local self = setmetatable({}, LicenseClientAndServerTest)
-    self:_init_fields()
-        LicenseInitInfoUtil.getInstance():setFilePath(PrintLicenseInitInfo.PATH + self.PATH_GLOBALS:getInstance().INIT_PATH)
-        for index = 1, (options.n or #options) - 1 do
-            self.vector:add(options[index + 1])
-        end
-        if (options.n or #options) < 2 then
-            local file = File.new(tostring(PrintLicenseInitInfo.PATH) .. "testlicenseservers.txt")
-            local reader = FileReader.new(file)
-            local lineNumberReader = LineNumberReader.new(reader)
-            while lineNumberReader:ready() do
-                self.vector:add(lineNumberReader:readLine())
-            end
-        end
-    return self
-end
-
-
-function LicenseClientAndServerTest:test()
-        local stringBuffer = StringMaker.new()
-        local try_ok, try_error = pcall(function()
-            local list = BasicArrayListD.new()
-            local TESTING = "Testing with new licence:<br/>"
-            local PROCESSING = "Processing: <br/>"
-            local END = "<br/>End<br/>"
-            local RESULT = "Test Result: "
-            local size = self.vector:size()
-            for index = 0, size - 1 do
-                stringBuffer:append(TESTING)
-                local serverName = self.vector:get(index)
-                local try_ok, try_error = pcall(function()
-                    local licenseInitInfo = LicenseInitInfo.new()
-                    licenseInitInfo:addServer(serverName)
-                    LicenseInitInfoUtil.getInstance():write(licenseInitInfo)
-                    local abeClientInformation = AbeClientInformationInterfaceFactory.getInstance()
-                    local xmlRpcAbeLicenseClient = XmlRpcAbeLicenseRetrievalClient.new(abeClientInformation)
-                    local abeLicenseInterface = xmlRpcAbeLicenseClient:get(nil)
-                    if abeLicenseInterface ~= nil then
-                        stringBuffer:append(PROCESSING)
-                        stringBuffer:append(tostring(abeLicenseInterface))
-                    end
-                    stringBuffer:append(END)
-                    self.logUtil:putF(RESULT .. tostring(stringBuffer), self, "test")
-                    stringBuffer:delete(0, stringBuffer:length())
-                end)
-                if not try_ok then
-                    local e = try_error
-                    list:add(serverName)
-                    self.logUtil:put("Test Error: " .. tostring(stringBuffer), self, "test", e)
-                end
-            end
-            self.logUtil:putF("Total Servers Failed: " .. tostring(list:size()) .. " Failed Servers: " .. tostring(list), self, "test")
-        end)
-        if not try_ok then
-            local e = try_error
-            self.logUtil:put("Test Error: " .. tostring(stringBuffer), self, "test", e)
-        end
-end
+(define (LicenseClientAndServerTest.jm_main_1 _args)
+    (let ([_licensingTest JR.null][_logUtil JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (set! _logUtil (LogUtil.jm_getInstance_0))
+            (JR.send _logUtil jm_put_4 (JR.get-field f_EXCEPTION (CommonStrings.jm_getInstance_0)) "main()" "main()" _e)))])
+            (set! _licensingTest (LicenseClientAndServerTest.jnew_1 _args))
+            (JR.send _licensingTest jm_test_0)))))
 
 
-function LicenseClientAndServerTest.main(args)
-        local try_ok, try_error = pcall(function()
-            local licensingTest = LicenseClientAndServerTest.new(args)
-            licensingTest:test()
-        end)
-        if not try_ok then
-            local e = try_error
-            local logUtil = LogUtil.getInstance()
-            logUtil:put(CommonStrings.getInstance().EXCEPTION, "main()", "main()", e)
-        end
-end
-
-return LicenseClientAndServerTest
 

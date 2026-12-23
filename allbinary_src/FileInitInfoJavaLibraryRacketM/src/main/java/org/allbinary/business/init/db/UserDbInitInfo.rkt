@@ -1,58 +1,62 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.business.init.db
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.business.init.db
 
-local DbInitInfo = require("org.allbinary.business.init.db.DbInitInfo")
+(require racket/class racket/lazy-require
+  "../../../../../allbinary_java.rkt"
+  "./DbInitInfo.rkt")
+(provide (all-defined-out))
+(provide (all-from-out "./DbInitInfo.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define UserDbInitInfo%
+  (class DbInitInfo%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.business.init.db.UserDbInitInfo")))
+(define (UserDbInitInfo.jclassValue) UserDbInitInfo%)
+(JR.registerType "UserDbInitInfo" UserDbInitInfo%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! UserDbInitInfo% DbInitInfo% #f)
 
-local UserDbInitInfo = {}
-UserDbInitInfo.__index = UserDbInitInfo
-UserDbInitInfo.className = "UserDbInitInfo"
-setmetatable(UserDbInitInfo, {__index = DbInitInfo})
+(define UserDbInitInfo.jcell_INITFILE 'jnone)
+(define (UserDbInitInfo.jstatic_INITFILE)
+  (when (eq? UserDbInitInfo.jcell_INITFILE 'jnone) (set! UserDbInitInfo.jcell_INITFILE "userdbinitdata.dat"))
+  UserDbInitInfo.jcell_INITFILE)
+(define (UserDbInitInfo.jsetstatic_INITFILE value)
+  (JR.clinitChain DbInitInfo%) (set! UserDbInitInfo.jcell_INITFILE value))
 
-function UserDbInitInfo.new(...)
-    local count = select("#", ...)
-    if count == 0 then return UserDbInitInfo._new0(...)
-    elseif count == 1 then return UserDbInitInfo._new1(...)
-    end
-end
+(define (UserDbInitInfo.jinit_0 this)
+  (DbInitInfo.jinit_2 this (UserDbInitInfo.jstatic_INITFILE) #t)
+    (let ()
+      (let/ec jreturn
+        (void))))
+(define (UserDbInitInfo.jnew_0)
+  (JR.clinitChain DbInitInfo%)
+  (define this (new UserDbInitInfo% [jclass "UserDbInitInfo"]))
+  (UserDbInitInfo.jinit_0 this)
+  this)
+
+(define (UserDbInitInfo.jinit_1 this _read)
+  (DbInitInfo.jinit_2 this (UserDbInitInfo.jstatic_INITFILE) _read)
+    (let ()
+      (let/ec jreturn
+        (void))))
+(define (UserDbInitInfo.jnew_1 _read)
+  (JR.clinitChain DbInitInfo%)
+  (define this (new UserDbInitInfo% [jclass "UserDbInitInfo"]))
+  (UserDbInitInfo.jinit_1 this _read)
+  this)
 
 
-function UserDbInitInfo._new0()
-    local self = setmetatable(DbInitInfo.new(UserDbInitInfo.INITFILE, true), UserDbInitInfo)
-        -- super(...) made self above
-    return self
-end
-
-
-function UserDbInitInfo._new1(read)
-    local self = setmetatable(DbInitInfo.new(UserDbInitInfo.INITFILE, read), UserDbInitInfo)
-        -- super(...) made self above
-    return self
-end
-
-UserDbInitInfo.INITFILE = "userdbinitdata.dat"
-
-return UserDbInitInfo
 

@@ -1,129 +1,123 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.animation.image
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.animation.image
 
--- local Image = require("javax.microedition.lcdui.Image")
-local Animation = require("org.allbinary.animation.Animation")
-local AnimationBehaviorFactory = require("org.allbinary.animation.AnimationBehaviorFactory")
-local GameConfigurationCentral = require("org.allbinary.game.configuration.GameConfigurationCentral")
-local Features = require("org.allbinary.game.configuration.feature.Features")
-local OpenGLFeatureFactory = require("org.allbinary.graphics.opengles.OpenGLFeatureFactory")
-local PrimitiveIntUtil = require("org.allbinary.logic.math.PrimitiveIntUtil")
-local ImageCopyUtil = require("org.allbinary.media.image.ImageCopyUtil")
-local AngleFactory = require("org.allbinary.math.AngleFactory")
-local AngleInfo = require("org.allbinary.math.AngleInfo")
-local BaseImageAnimationFactory = require("org.allbinary.animation.image.BaseImageAnimationFactory")
+(require racket/class racket/lazy-require
+  "../../../../allbinary_java.rkt"
+  "./BaseImageAnimationFactory.rkt")
+(lazy-require ["../../../../org/allbinary/game/configuration/GameConfigurationCentral.rkt" (GameConfigurationCentral.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/game/configuration/feature/Features.rkt" (Features.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/graphics/opengles/OpenGLFeatureFactory.rkt" (OpenGLFeatureFactory.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/logic/math/PrimitiveIntUtil.rkt" (PrimitiveIntUtil.jm_getArrayInstance_0)])
+(lazy-require ["../../../../org/allbinary/media/image/ImageCopyUtil.rkt" (ImageCopyUtil.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/math/AngleFactory.rkt" (AngleFactory.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/math/AngleInfo.rkt" (AngleInfo.jm_getInstance_1)])
+(lazy-require ["./AllBinaryFlickerAndroidImageRotationAnimation.rkt" (AllBinaryFlickerAndroidImageRotationAnimation.jnew_5)])
+(lazy-require ["./AllBinaryAdjustedAndroidImageRotationAnimation.rkt" (AllBinaryAdjustedAndroidImageRotationAnimation.jnew_7)])
+(provide (all-defined-out))
+(provide (all-from-out "./BaseImageAnimationFactory.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define AllBinaryAndroidImageRotationAnimationFactory%
+  (class BaseImageAnimationFactory%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.animation.image.AllBinaryAndroidImageRotationAnimationFactory")
+    (field [f_angleIncrement 0])
+    (field [f_resizeCanvasForRotation #f])
+    (define/public (jm_init_2 _dx _dy)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_dx (JR.get-field f_animationFactoryInitializationVisitor this) _dx)
+        (JR.set-field! f_dy (JR.get-field f_animationFactoryInitializationVisitor this) _dy)
+        (JR.set-field! f_originalDx (JR.get-field f_animationFactoryInitializationVisitor this) _dx)
+        (JR.set-field! f_originalDy (JR.get-field f_animationFactoryInitializationVisitor this) _dy))))
+    (define/public (jm_getCanvasImage_0)
+    (let ([_features JR.null])
+      (let/ec jreturn
+        (set! _features (Features.jm_getInstance_0))
+        (if (and (JR.get-field f_resizeCanvasForRotation this) (not (JR.send _features jm_isDefault_1 (JR.get-field f_OPENGL (OpenGLFeatureFactory.jm_getInstance_0)))))
+            (begin
+            (jreturn (JR.send (ImageCopyUtil.jm_getInstance_0) jm_createImageScale_3 (JR.send this jm_getImage_0) (JR.f32 1.44) #f)))
+            (begin
+            (jreturn (JR.send this jm_getImage_0)))))))
+    (define/override (jm_getInstance_1 _instanceId)
+    (let ([_canvasImage JR.null][_scaledImage JR.null][_copyOfScaledImage JR.null])
+      (let/ec jreturn
+        (set! _canvasImage (JR.send this jm_getCanvasImage_0))
+        (set! _scaledImage (JR.send (JR.get-field f_animationFactoryImageScaleUtil this) jm_createImage_5 _canvasImage (JR.get-field f_width (JR.get-field f_animationFactoryInitializationVisitor this)) (JR.get-field f_height (JR.get-field f_animationFactoryInitializationVisitor this)) (JR.get-field f_scaleWidth (JR.get-field f_scaleProperties this)) (JR.get-field f_scaleHeight (JR.get-field f_scaleProperties this))))
+        (set! _copyOfScaledImage (JR.send (ImageCopyUtil.jm_getInstance_0) jm_createImage_1 _scaledImage))
+        (if (or (not (= (JR.get-field f_dx (JR.get-field f_animationFactoryInitializationVisitor this)) 0)) (not (= (JR.get-field f_dy (JR.get-field f_animationFactoryInitializationVisitor this)) 0)))
+            (begin
+            (JR.send (JR.get-field f_animationFactoryImageScaleUtil this) jm_processAdjust_1 this)
+            (jreturn (AllBinaryAdjustedAndroidImageRotationAnimation.jnew_7 _scaledImage _copyOfScaledImage (AngleInfo.jm_getInstance_1 (JR.get-field f_angleIncrement this)) (JR.get-field f_TOTAL_ANGLE (AngleFactory.jm_getInstance_0)) (JR.get-field f_dx (JR.get-field f_animationFactoryInitializationVisitor this)) (JR.get-field f_dy (JR.get-field f_animationFactoryInitializationVisitor this)) (JR.send (JR.get-field f_animationBehaviorFactory this) jm_getOrCreateInstance_0))))
+            (begin
+            (jreturn (AllBinaryFlickerAndroidImageRotationAnimation.jnew_5 _scaledImage _copyOfScaledImage (AngleInfo.jm_getInstance_1 (JR.get-field f_angleIncrement this)) (JR.get-field f_TOTAL_ANGLE (AngleFactory.jm_getInstance_0)) (JR.send (JR.get-field f_animationBehaviorFactory this) jm_getOrCreateInstance_0))))))))))
+(define (AllBinaryAndroidImageRotationAnimationFactory.jclassValue) AllBinaryAndroidImageRotationAnimationFactory%)
+(JR.registerType "AllBinaryAndroidImageRotationAnimationFactory" AllBinaryAndroidImageRotationAnimationFactory%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! AllBinaryAndroidImageRotationAnimationFactory% BaseImageAnimationFactory% #f)
 
-local AllBinaryAndroidImageRotationAnimationFactory = {}
-AllBinaryAndroidImageRotationAnimationFactory.__index = AllBinaryAndroidImageRotationAnimationFactory
-AllBinaryAndroidImageRotationAnimationFactory.className = "AllBinaryAndroidImageRotationAnimationFactory"
-setmetatable(AllBinaryAndroidImageRotationAnimationFactory, {__index = BaseImageAnimationFactory})
+(define (AllBinaryAndroidImageRotationAnimationFactory.jinit_6 this _image _width _height _angleIncrement _animationBehaviorFactory _resizeCanvasForRotation)
+  (BaseImageAnimationFactory.jinit_7 this _image (PrimitiveIntUtil.jm_getArrayInstance_0) _width _height 0 0 _animationBehaviorFactory)
+    
+    
+    (let ()
+      (let/ec jreturn
+        (void)
+        (JR.set-field! f_angleIncrement this _angleIncrement)
+        (JR.set-field! f_resizeCanvasForRotation this _resizeCanvasForRotation))))
+(define (AllBinaryAndroidImageRotationAnimationFactory.jnew_6 _image _width _height _angleIncrement _animationBehaviorFactory _resizeCanvasForRotation)
+  (JR.clinitChain BaseImageAnimationFactory%)
+  (define this (new AllBinaryAndroidImageRotationAnimationFactory% [jclass "AllBinaryAndroidImageRotationAnimationFactory"]))
+  (AllBinaryAndroidImageRotationAnimationFactory.jinit_6 this _image _width _height _angleIncrement _animationBehaviorFactory _resizeCanvasForRotation)
+  this)
 
-function AllBinaryAndroidImageRotationAnimationFactory:_init_fields()
-    self.angleIncrement = nil
-    self.resizeCanvasForRotation = nil
-end
+(define (AllBinaryAndroidImageRotationAnimationFactory.jm_createFactory_4 _image _width _height _animationBehaviorFactory)
+  (JR.clinitChain BaseImageAnimationFactory%)
+    (let ()
+      (let/ec jreturn
+        (jreturn (AllBinaryAndroidImageRotationAnimationFactory.jnew_6 _image _width _height (JR.castIntegral 'SHORT (JR.idiv (JR.get-field f_TOTAL_ANGLE (AngleFactory.jm_getInstance_0)) (JR.send (GameConfigurationCentral.jm_getInstance_0) jm_getGameControlFidelity_0))) _animationBehaviorFactory #f)))))
 
+(define (AllBinaryAndroidImageRotationAnimationFactory.jm_createFactoryA_5 _image _width _height _angleIncrement _animationBehaviorFactory)
+  (JR.clinitChain BaseImageAnimationFactory%)
+    (let ()
+      (let/ec jreturn
+        (jreturn (AllBinaryAndroidImageRotationAnimationFactory.jnew_6 _image _width _height _angleIncrement _animationBehaviorFactory #f)))))
 
--- throws Exception
-function AllBinaryAndroidImageRotationAnimationFactory.createFactory(image, width, height, animationBehaviorFactory)
-        return AllBinaryAndroidImageRotationAnimationFactory.new(image, width, height, java_int((AngleFactory.getInstance().TOTAL_ANGLE / GameConfigurationCentral.getInstance():getGameControlFidelity())), animationBehaviorFactory, false)
-end
+(define (AllBinaryAndroidImageRotationAnimationFactory.jm_createFactoryU_2 _image _animationBehaviorFactory)
+  (JR.clinitChain BaseImageAnimationFactory%)
+    (let ([_androidImageRotationAnimationFactory JR.null])
+      (let/ec jreturn
+        (set! _androidImageRotationAnimationFactory (AllBinaryAndroidImageRotationAnimationFactory.jnew_6 _image (JR.send _image jm_getWidth_0) (JR.send _image jm_getHeight_0) (JR.castIntegral 'SHORT (JR.idiv (JR.get-field f_TOTAL_ANGLE (AngleFactory.jm_getInstance_0)) (JR.send (GameConfigurationCentral.jm_getInstance_0) jm_getGameControlFidelity_0))) _animationBehaviorFactory #f))
+        (JR.send _androidImageRotationAnimationFactory jm_init_2 (JR.i32 (- (arithmetic-shift (JR.send _image jm_getWidth_0) (- (bitwise-and 2 31))))) (JR.i32 (- (arithmetic-shift (JR.send _image jm_getHeight_0) (- (bitwise-and 2 31))))))
+        (jreturn _androidImageRotationAnimationFactory))))
 
+(define (AllBinaryAndroidImageRotationAnimationFactory.jm_createFactoryDXYU_4 _image _dx _dy _animationBehaviorFactory)
+  (JR.clinitChain BaseImageAnimationFactory%)
+    (let ([_androidImageRotationAnimationFactory JR.null])
+      (let/ec jreturn
+        (set! _androidImageRotationAnimationFactory (AllBinaryAndroidImageRotationAnimationFactory.jnew_6 _image (JR.send _image jm_getWidth_0) (JR.send _image jm_getHeight_0) (JR.castIntegral 'SHORT (JR.idiv (JR.get-field f_TOTAL_ANGLE (AngleFactory.jm_getInstance_0)) (JR.send (GameConfigurationCentral.jm_getInstance_0) jm_getGameControlFidelity_0))) _animationBehaviorFactory #f))
+        (JR.send _androidImageRotationAnimationFactory jm_init_2 _dx _dy)
+        (jreturn _androidImageRotationAnimationFactory))))
 
--- throws Exception
-function AllBinaryAndroidImageRotationAnimationFactory.createFactoryA(image, width, height, angleIncrement, animationBehaviorFactory)
-        return AllBinaryAndroidImageRotationAnimationFactory.new(image, width, height, angleIncrement, animationBehaviorFactory, false)
-end
-
-
--- throws Exception
-function AllBinaryAndroidImageRotationAnimationFactory.createFactoryU(image, animationBehaviorFactory)
-        local androidImageRotationAnimationFactory = AllBinaryAndroidImageRotationAnimationFactory.new(image, image:getWidth(), image:getHeight(), java_int((AngleFactory.getInstance().TOTAL_ANGLE / GameConfigurationCentral.getInstance():getGameControlFidelity())), animationBehaviorFactory, false)
-        androidImageRotationAnimationFactory:init(-(((image:getWidth()) // (1 << (2)))), -(((image:getHeight()) // (1 << (2)))))
-        return androidImageRotationAnimationFactory
-end
-
-
--- throws Exception
-function AllBinaryAndroidImageRotationAnimationFactory.createFactoryDXYU(image, dx, dy, animationBehaviorFactory)
-        local androidImageRotationAnimationFactory = AllBinaryAndroidImageRotationAnimationFactory.new(image, image:getWidth(), image:getHeight(), java_int((AngleFactory.getInstance().TOTAL_ANGLE / GameConfigurationCentral.getInstance():getGameControlFidelity())), animationBehaviorFactory, false)
-        androidImageRotationAnimationFactory:init(dx, dy)
-        return androidImageRotationAnimationFactory
-end
-
-
--- throws Exception
-function AllBinaryAndroidImageRotationAnimationFactory.createFactoryADXY(image, width, height, dx, dy, angleIncrement, animationBehaviorFactory, resizeCanvasForRotation)
-        local androidImageRotationAnimationFactory = AllBinaryAndroidImageRotationAnimationFactory.new(image, width, height, angleIncrement, animationBehaviorFactory, resizeCanvasForRotation)
-        androidImageRotationAnimationFactory:init(dx, dy)
-        return androidImageRotationAnimationFactory
-end
-
-
-function AllBinaryAndroidImageRotationAnimationFactory:init(dx, dy)
-        self.animationFactoryInitializationVisitor.dx = dx
-        self.animationFactoryInitializationVisitor.dy = dy
-        self.animationFactoryInitializationVisitor.originalDx = dx
-        self.animationFactoryInitializationVisitor.originalDy = dy
-end
+(define (AllBinaryAndroidImageRotationAnimationFactory.jm_createFactoryADXY_8 _image _width _height _dx _dy _angleIncrement _animationBehaviorFactory _resizeCanvasForRotation)
+  (JR.clinitChain BaseImageAnimationFactory%)
+    (let ([_androidImageRotationAnimationFactory JR.null])
+      (let/ec jreturn
+        (set! _androidImageRotationAnimationFactory (AllBinaryAndroidImageRotationAnimationFactory.jnew_6 _image _width _height _angleIncrement _animationBehaviorFactory _resizeCanvasForRotation))
+        (JR.send _androidImageRotationAnimationFactory jm_init_2 _dx _dy)
+        (jreturn _androidImageRotationAnimationFactory))))
 
 
-function AllBinaryAndroidImageRotationAnimationFactory.new(image, width, height, angleIncrement, animationBehaviorFactory, resizeCanvasForRotation)
-    local self = setmetatable(BaseImageAnimationFactory.new(image, PrimitiveIntUtil.getArrayInstance(), width, height, 0, 0, animationBehaviorFactory), AllBinaryAndroidImageRotationAnimationFactory)
-    self:_init_fields()
-        -- super(...) made self above
-        self.angleIncrement = angleIncrement
-        self.resizeCanvasForRotation = resizeCanvasForRotation
-    return self
-end
-
-
--- throws Exception
-function AllBinaryAndroidImageRotationAnimationFactory:getCanvasImage()
-        local features = Features.getInstance()
-        if self.resizeCanvasForRotation and not features:isDefault(OpenGLFeatureFactory.getInstance().OPENGL) then
-            return ImageCopyUtil.getInstance():createImageScale(self:getImage(), 1.44, false)
-        else
-            return self:getImage()
-        end
-end
-
-
--- throws Exception
-function AllBinaryAndroidImageRotationAnimationFactory:getInstance(instanceId)
-        local canvasImage = self:getCanvasImage()
-        local scaledImage = self.animationFactoryImageScaleUtil:createImage(canvasImage, self.animationFactoryInitializationVisitor.width, self.animationFactoryInitializationVisitor.height, self.scaleProperties.scaleWidth, self.scaleProperties.scaleHeight)
-        local copyOfScaledImage = ImageCopyUtil.getInstance():createImage(scaledImage)
-        if self.animationFactoryInitializationVisitor.dx ~= 0 or self.animationFactoryInitializationVisitor.dy ~= 0 then
-            self.animationFactoryImageScaleUtil:processAdjust(self)
-            return AllBinaryAdjustedAndroidImageRotationAnimation.new(scaledImage, copyOfScaledImage, AngleInfo.getInstance(self.angleIncrement), AngleFactory.getInstance().TOTAL_ANGLE, self.animationFactoryInitializationVisitor.dx, self.animationFactoryInitializationVisitor.dy, self.animationBehaviorFactory:getOrCreateInstance())
-        else
-            return AllBinaryFlickerAndroidImageRotationAnimation.new(scaledImage, copyOfScaledImage, AngleInfo.getInstance(self.angleIncrement), AngleFactory.getInstance().TOTAL_ANGLE, self.animationBehaviorFactory:getOrCreateInstance())
-        end
-end
-
-return AllBinaryAndroidImageRotationAnimationFactory
 

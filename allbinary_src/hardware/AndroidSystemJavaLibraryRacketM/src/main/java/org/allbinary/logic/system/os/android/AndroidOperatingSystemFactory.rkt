@@ -1,98 +1,79 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.logic.system.os.android
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.system.os.android
 
-local TsUtil = require("org.allbinary.TsUtil")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local GenericOperatingSystem = require("org.allbinary.logic.system.os.GenericOperatingSystem")
-local NoOperatingSystem = require("org.allbinary.logic.system.os.NoOperatingSystem")
-local OperatingSystems = require("org.allbinary.logic.system.os.OperatingSystems")
-local SystemProperties = require("org.allbinary.logic.system.os.SystemProperties")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
+(require racket/class racket/lazy-require
+  "../../../../../../allbinary_java.rkt")
+(lazy-require ["../../../../../../org/allbinary/TsUtil.rkt" (TsUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/logic/system/os/NoOperatingSystem.rkt" (NoOperatingSystem.jstatic_NO_OPERATING_SYSTEM)])
+(lazy-require ["../../../../../../org/allbinary/logic/system/os/OperatingSystems.rkt" (OperatingSystems.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/logic/system/os/SystemProperties.rkt" (SystemProperties.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
+(lazy-require ["./AndroidOS.rkt" (AndroidOS.jnew_0)])
+(provide (all-defined-out))
 
--- Java library Throwable. tostring gives the message like Java getMessage.
-local function java_exception(className, message, cause)
-    if cause == nil and type(message) == "table" then
-        cause = message
-        message = tostring(message)
-    end
-    local exception = {className = className, message = message, cause = cause}
-    function exception:getMessage() return self.message end
-    function exception:getCause() return self.cause end
-    function exception:printStackTrace() print(debug.traceback(tostring(self))) end
-    return setmetatable(exception, {__tostring = function(self) if self.message ~= nil then return tostring(self.message) end return self.className end})
-end
+(define AndroidOperatingSystemFactory%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.system.os.android.AndroidOperatingSystemFactory")
+    (field [f_logUtil JR.null])
+    (field [f_tsUtil JR.null])
+    (define/public (jm_getOperatingSystemInstance_0)
+    (let ([_GenericOperatingSystem JR.null][_systemProperties JR.null][_osName JR.null][_commonStrings JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (set! _commonStrings (CommonStrings.jm_getInstance_0))
+            (JR.send (JR.get-field f_logUtil this) jm_put_4 "Failed to get OperatingSystem returning NoOperatingSystem" this (JR.get-field f_GET_INSTANCE _commonStrings) _e)
+            (jreturn (NoOperatingSystem.jstatic_NO_OPERATING_SYSTEM))))])
+            (set! _GenericOperatingSystem JR.null)
+            (set! _systemProperties (SystemProperties.jm_getInstance_0))
+            (set! _osName (JR.send _systemProperties jm_getName_0))
+            (if (= (JR.send (JR.get-field f_tsUtil this) jm_compareTo_2 _osName (JR.get-field f_ANDROID (OperatingSystems.jm_getInstance_0))) 0)
+                (begin
+                (set! _GenericOperatingSystem (AndroidOS.jnew_0)))
+                (begin
+                (if (JR.send (OperatingSystems.jm_getInstance_0) jm_isUnknownSpecificOSAllowed_0)
+                    (begin
+                    (set! _GenericOperatingSystem (AndroidOS.jnew_0)))
+                    (begin
+                    (raise (JR.newException "Exception" (JR.concat "Specific Android OS Not Supported: " _osName)))))))
+            (jreturn _GenericOperatingSystem)))))))
+(define (AndroidOperatingSystemFactory.jclassValue) AndroidOperatingSystemFactory%)
+(JR.registerType "AndroidOperatingSystemFactory" AndroidOperatingSystemFactory%)
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define AndroidOperatingSystemFactory.jcell_instance 'jnone)
+(define (AndroidOperatingSystemFactory.jstatic_instance)
+  (when (eq? AndroidOperatingSystemFactory.jcell_instance 'jnone) (set! AndroidOperatingSystemFactory.jcell_instance (AndroidOperatingSystemFactory.jnew_0)))
+  AndroidOperatingSystemFactory.jcell_instance)
+(define (AndroidOperatingSystemFactory.jsetstatic_instance value) (set! AndroidOperatingSystemFactory.jcell_instance value))
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define (AndroidOperatingSystemFactory.jinit_0 this)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_tsUtil this (TsUtil.jm_getInstance_0))
+    (let ()
+      (let/ec jreturn (void))))
+(define (AndroidOperatingSystemFactory.jnew_0)
+  (define this (new AndroidOperatingSystemFactory% [jclass "AndroidOperatingSystemFactory"]))
+  (AndroidOperatingSystemFactory.jinit_0 this)
+  this)
 
-local AndroidOperatingSystemFactory = {}
-AndroidOperatingSystemFactory.__index = AndroidOperatingSystemFactory
-AndroidOperatingSystemFactory.className = "AndroidOperatingSystemFactory"
-
-function AndroidOperatingSystemFactory:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.tsUtil = TsUtil.getInstance()
-end
-
-
-function AndroidOperatingSystemFactory.getInstance()
-        return AndroidOperatingSystemFactory.instance
-end
+(define (AndroidOperatingSystemFactory.jm_getInstance_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (AndroidOperatingSystemFactory.jstatic_instance)))))
 
 
-function AndroidOperatingSystemFactory.new()
-    local self = setmetatable({}, AndroidOperatingSystemFactory)
-    self:_init_fields()
-    return self
-end
-
-
--- throws Exception
-function AndroidOperatingSystemFactory:getOperatingSystemInstance()
-        local try_ok, try_error = pcall(function()
-            local GenericOperatingSystem = nil
-            local systemProperties = SystemProperties.getInstance()
-            local osName = systemProperties:getName()
-            if self.tsUtil:compareTo(osName, OperatingSystems.getInstance().ANDROID) == 0 then
-                GenericOperatingSystem = AndroidOS.new()
-            else
-                if OperatingSystems.getInstance():isUnknownSpecificOSAllowed() then
-                    GenericOperatingSystem = AndroidOS.new()
-                else
-                    error(java_exception("Exception", "Specific Android OS Not Supported: " .. osName), 0)
-                end
-            end
-            return GenericOperatingSystem
-        end)
-        if not try_ok then
-            local e = try_error
-            local commonStrings = CommonStrings.getInstance()
-            self.logUtil:put("Failed to get OperatingSystem returning NoOperatingSystem", self, commonStrings.GET_INSTANCE, e)
-            return NoOperatingSystem.NO_OPERATING_SYSTEM
-        end
-end
-
-AndroidOperatingSystemFactory.instance = AndroidOperatingSystemFactory.new()
-
-return AndroidOperatingSystemFactory
 

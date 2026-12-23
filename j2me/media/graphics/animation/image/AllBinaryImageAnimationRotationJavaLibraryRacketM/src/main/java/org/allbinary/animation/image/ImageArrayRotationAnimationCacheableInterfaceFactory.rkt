@@ -25,11 +25,13 @@
 (define ImageArrayRotationAnimationCacheableInterfaceFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.animation.image.ImageArrayRotationAnimationCacheableInterfaceFactory")
     (define/public (jm_getInstance_1 _key)
     (let ()
       (let/ec jreturn
         (jreturn (ImageArrayRotationAnimationCacheable.jnew_2 _key (AnimationBehavior.jm_getInstance_0))))))))
 (define (ImageArrayRotationAnimationCacheableInterfaceFactory.jclassValue) ImageArrayRotationAnimationCacheableInterfaceFactory%)
+(JR.registerType "ImageArrayRotationAnimationCacheableInterfaceFactory" ImageArrayRotationAnimationCacheableInterfaceFactory%)
 
 (define (ImageArrayRotationAnimationCacheableInterfaceFactory.jinit_0 this)
   (void))

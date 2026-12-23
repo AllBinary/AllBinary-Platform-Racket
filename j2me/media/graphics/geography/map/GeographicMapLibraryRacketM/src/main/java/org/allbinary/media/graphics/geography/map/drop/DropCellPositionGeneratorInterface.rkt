@@ -21,6 +21,7 @@
 (define DropCellPositionGeneratorInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.graphics.geography.map.drop.DropCellPositionGeneratorInterface")
     (define/public (jm_getName_0)
       (raise (JR.newException "AbstractMethodError" "getName")))
     (define/public (jm_update_2 _allBinaryGameLayerManager _geographicMapInterface)
@@ -30,6 +31,7 @@
     (define/public (jm_isDropAllowedAt_1 _geographicMapCellPosition)
       (raise (JR.newException "AbstractMethodError" "isDropAllowedAt")))))
 (define (DropCellPositionGeneratorInterface.jclassValue) DropCellPositionGeneratorInterface%)
+(JR.registerType "DropCellPositionGeneratorInterface" DropCellPositionGeneratorInterface%)
 
 (define (DropCellPositionGeneratorInterface.jinit_0 this)
   (void))

@@ -1,78 +1,62 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.input.automation.actions.script.condition.processors.input
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.input.automation.actions.script.condition.processors.input
 
-local JPanel = require("org.allbinary.input.automation.actions.script.condition.processors.input.JPanel")
+(require racket/class racket/lazy-require
+  "../../../../../../../../../allbinary_java.rkt"
+  "../../../../../../../../../java/lang/Short.rkt")
+(provide (all-defined-out))
 
-local function java_new_array(default, size, ...)
-    local array = {n = size}
-    for index = 1, size do
-        if select("#", ...) > 0 then array[index] = java_new_array(default, ...) else array[index] = default end
-    end
-    return array
-end
+(define InputAutomationTypeJPanel%
+  (class JPanel%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.input.automation.actions.script.condition.processors.input.InputAutomationTypeJPanel")
+    (field [f_inputAutomationTypeJComboBox JR.null])
+    (field [f_jLabel1 JR.null])
+    (define/public (jm_getInputAutomationTypeJComboBox_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_inputAutomationTypeJComboBox this)))))
+    (define/public (jm_setInputAutomationTypeJComboBox_1 _inputAutomationTypeJComboBox)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_inputAutomationTypeJComboBox this _inputAutomationTypeJComboBox))))
+    (define/public (jm_initComponents_0)
+    (let ([_layout JR.null])
+      (let/ec jreturn
+        (JR.set-field! f_inputAutomationTypeJComboBox this (JComboBox.jnew_0))
+        (JR.set-field! f_jLabel1 this (JLabel.jnew_0))
+        (JR.send (JR.get-field f_inputAutomationTypeJComboBox this) jm_setModel_1 (DefaultComboBoxModel.jnew_1 (vector "DirectX" "DirectX 8" "Low Level" "Java Robot")))
+        (JR.send (JR.get-field f_jLabel1 this) jm_setText_1 "Input Type:")
+        (set! _layout (GroupLayout.jnew_1 this))
+        (JR.send this jm_setLayout_1 _layout)
+        (JR.send _layout jm_setHorizontalGroup_1 (JR.send (JR.send _layout jm_createParallelGroup_1 (JR.get-field f_LEADING (GroupLayout.jstatic_Alignment))) jm_addGroup_1 (JR.send (JR.send (JR.send (JR.send _layout jm_createSequentialGroup_0) jm_addComponent_1 (JR.get-field f_jLabel1 this)) jm_addPreferredGap_1 (JR.get-field f_RELATED (LayoutStyle.jstatic_ComponentPlacement))) jm_addComponent_4 (JR.get-field f_inputAutomationTypeJComboBox this) 0 98 (Short.jstatic_MAX_VALUE))))
+        (JR.send _layout jm_setVerticalGroup_1 (JR.send (JR.send _layout jm_createParallelGroup_1 (JR.get-field f_LEADING (GroupLayout.jstatic_Alignment))) jm_addGroup_1 (JR.send (JR.send (JR.send _layout jm_createParallelGroup_1 (JR.get-field f_BASELINE (GroupLayout.jstatic_Alignment))) jm_addComponent_1 (JR.get-field f_jLabel1 this)) jm_addComponent_4 (JR.get-field f_inputAutomationTypeJComboBox this) (GroupLayout.jstatic_PREFERRED_SIZE) (GroupLayout.jstatic_DEFAULT_SIZE) (GroupLayout.jstatic_PREFERRED_SIZE)))))))))
+(define (InputAutomationTypeJPanel.jclassValue) InputAutomationTypeJPanel%)
+(JR.registerType "InputAutomationTypeJPanel" InputAutomationTypeJPanel%)
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
-
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local InputAutomationTypeJPanel = {}
-InputAutomationTypeJPanel.__index = InputAutomationTypeJPanel
-InputAutomationTypeJPanel.className = "InputAutomationTypeJPanel"
-setmetatable(InputAutomationTypeJPanel, {__index = JPanel})
-
-function InputAutomationTypeJPanel:_init_fields()
-    self.inputAutomationTypeJComboBox = nil
-    self.jLabel1 = nil
-end
-
-
-function InputAutomationTypeJPanel.new()
-    local self = setmetatable(JPanel.new(), InputAutomationTypeJPanel)
-    self:_init_fields()
-        self:initComponents()
-    return self
-end
-
-
-function InputAutomationTypeJPanel:getInputAutomationTypeJComboBox()
-        return self.inputAutomationTypeJComboBox
-end
-
-
-function InputAutomationTypeJPanel:setInputAutomationTypeJComboBox(inputAutomationTypeJComboBox)
-        self.inputAutomationTypeJComboBox = inputAutomationTypeJComboBox
-end
+(define (InputAutomationTypeJPanel.jinit_0 this)
+    
+    
+    (let ()
+      (let/ec jreturn
+        (JR.send this jm_initComponents_0))))
+(define (InputAutomationTypeJPanel.jnew_0)
+  (define this (new InputAutomationTypeJPanel% [jclass "InputAutomationTypeJPanel"]))
+  (InputAutomationTypeJPanel.jinit_0 this)
+  this)
 
 
-function InputAutomationTypeJPanel:initComponents()
-        self.inputAutomationTypeJComboBox = JComboBox.new()
-        self.jLabel1 = JLabel.new()
-        self.inputAutomationTypeJComboBox:setModel(DefaultComboBoxModel.new({"DirectX", "DirectX 8", "Low Level", "Java Robot"}))
-        self.jLabel1:setText("Input Type:")
-        local layout = GroupLayout.new(self)
-        self:setLayout(layout)
-        layout:setHorizontalGroup(layout:createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING):addGroup(layout:createSequentialGroup():addComponent(self.jLabel1):addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED):addComponent(self.inputAutomationTypeJComboBox, 0, 98, Short.MAX_VALUE)))
-        layout:setVerticalGroup(layout:createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING):addGroup(layout:createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE):addComponent(self.jLabel1):addComponent(self.inputAutomationTypeJComboBox, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
-end
-
-return InputAutomationTypeJPanel
 

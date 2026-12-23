@@ -1,287 +1,273 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.logic.visual.theme
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.visual.theme
 
--- local HashMap = require("java.util.HashMap")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
-local CategoryData = require("org.allbinary.business.category.CategoryData")
-local CategoryFactoryInterface = require("org.allbinary.business.category.CategoryFactoryInterface")
-local StoreThemeCategoryFactory = require("org.allbinary.business.category.store.theme.StoreThemeCategoryFactory")
-local StoreThemeCategoryInterface = require("org.allbinary.business.category.store.theme.StoreThemeCategoryInterface")
-local CategoryLoaderFactory = require("org.allbinary.data.tree.category.CategoryLoaderFactory")
-local CategoryLoaderInterface = require("org.allbinary.data.tree.category.CategoryLoaderInterface")
-local DomData = require("org.allbinary.data.tree.dom.DomData")
-local DomNodeHelper = require("org.allbinary.data.tree.dom.DomNodeHelper")
-local DomNodeInterface = require("org.allbinary.data.tree.dom.DomNodeInterface")
-local DomSearchHelper = require("org.allbinary.data.tree.dom.DomSearchHelper")
-local ModDomHelper = require("org.allbinary.data.tree.dom.ModDomHelper")
-local DomDocumentHelper = require("org.allbinary.data.tree.dom.document.DomDocumentHelper")
-local StdUtil = require("org.allbinary.logic.StdUtil")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local AbSqlData = require("org.allbinary.logic.communication.sql.AbSqlData")
-local CryptFileReader = require("org.allbinary.logic.control.crypt.file.CryptFileReader")
-local ValidationInterface = require("org.allbinary.logic.control.validate.ValidationInterface")
-local AbPath = require("org.allbinary.logic.io.path.AbPath")
-local AbPathData = require("org.allbinary.logic.io.path.AbPathData")
-local PathUtil = require("org.allbinary.logic.io.path.PathUtil")
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local StringUtil = require("org.allbinary.logic.string.StringUtil")
-local StringValidationUtil = require("org.allbinary.logic.string.StringValidationUtil")
-local CompositeTransformInfoInterface = require("org.allbinary.logic.visual.transform.info.CompositeTransformInfoInterface")
-local TransformInfoInterface = require("org.allbinary.logic.visual.transform.info.TransformInfoInterface")
-local CssStyleValidation = require("org.allbinary.logic.visual.transform.template.customizer.includes.style.css.template.retail.CssStyleValidation")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
-local Document = require("org.w3c.dom.Document")
-local Node = require("org.w3c.dom.Node")
-local ThemeInterface = require("org.allbinary.logic.visual.theme.ThemeInterface")
+(require racket/class racket/lazy-require
+  "../../../../../allbinary_java.rkt"
+  "../../../../../java/util/HashMap.rkt"
+  "../../../../../org/allbinary/data/tree/dom/DomNodeInterface.rkt"
+  "../../../../../org/allbinary/logic/control/validate/ValidationInterface.rkt"
+  "../../../../../org/allbinary/logic/visual/transform/info/CompositeTransformInfoInterface.rkt"
+  "../../../../../java/lang/Boolean.rkt"
+  "./ThemeInterface.rkt")
+(lazy-require ["../../../../../org/allbinary/util/BasicArrayListD.rkt" (BasicArrayListD.jnew_0)])
+(lazy-require ["../../../../../org/allbinary/business/category/CategoryData.rkt" (CategoryData.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/business/category/store/theme/StoreThemeCategoryFactory.rkt" (StoreThemeCategoryFactory.jnew_1)])
+(lazy-require ["../../../../../org/allbinary/data/tree/category/CategoryLoaderFactory.rkt" (CategoryLoaderFactory.jm_getInstance_1)])
+(lazy-require ["../../../../../org/allbinary/data/tree/dom/DomData.rkt" (DomData.jstatic_VALUE)])
+(lazy-require ["../../../../../org/allbinary/data/tree/dom/DomNodeHelper.rkt" (DomNodeHelper.jm_getTextNodeValue_1)])
+(lazy-require ["../../../../../org/allbinary/data/tree/dom/DomSearchHelper.rkt" (DomSearchHelper.jm_getNode_2)])
+(lazy-require ["../../../../../org/allbinary/data/tree/dom/ModDomHelper.rkt" (ModDomHelper.jm_createNameValueNodes_3)])
+(lazy-require ["../../../../../org/allbinary/data/tree/dom/document/DomDocumentHelper.rkt" (DomDocumentHelper.jm_create_1)])
+(lazy-require ["../../../../../org/allbinary/logic/StdUtil.rkt" (StdUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/logic/communication/sql/AbSqlData.rkt" (AbSqlData.jstatic_MINSTRING AbSqlData.jstatic_MAXSTRING)])
+(lazy-require ["../../../../../org/allbinary/logic/control/crypt/file/CryptFileReader.rkt" (CryptFileReader.jnew_2)])
+(lazy-require ["../../../../../org/allbinary/logic/io/path/AbPath.rkt" (AbPath.jnew_2)])
+(lazy-require ["../../../../../org/allbinary/logic/io/path/AbPathData.rkt" (AbPathData.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/logic/io/path/PathUtil.rkt" (PathUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/logic/string/StringMaker.rkt" (StringMaker.jnew_0)])
+(lazy-require ["../../../../../org/allbinary/logic/string/StringUtil.rkt" (StringUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/logic/string/StringValidationUtil.rkt" (StringValidationUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/logic/visual/transform/template/customizer/includes/style/css/template/retail/CssStyleValidation.rkt" (CssStyleValidation.jnew_1)])
+(lazy-require ["../../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.rkt" (LogConfigTypeFactory.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.rkt" (LogConfigTypes.jstatic_LOGGING)])
+(lazy-require ["./ThemeData.rkt" (ThemeData.jm_getInstance_0)])
+(provide (all-defined-out))
+(provide (all-from-out "./ThemeInterface.rkt"))
+(provide (all-from-out "../../../../../org/allbinary/logic/control/validate/ValidationInterface.rkt"))
+(provide (all-from-out "../../../../../org/allbinary/data/tree/dom/DomNodeInterface.rkt"))
+(provide (all-from-out "../../../../../org/allbinary/logic/visual/transform/info/CompositeTransformInfoInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define ThemeValidation%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.visual.theme.ThemeValidation")
+    (field [f_logUtil JR.null])
+    (field [f_commonStrings JR.null])
+    (field [f_transformInfoInterface JR.null])
+    (field [f_styleValidationInterface JR.null])
+    (field [f_themeName JR.null])
+    (field [f_themePreviewImageName JR.null])
+    (field [f_webAppAbPath JR.null])
+    (field [f_categoryAbPath JR.null])
+    (field [f_fileAbPath JR.null])
+    (define/public (jm_init_0)
+    (let ([_categoryFactoryInterface JR.null][_categoryLoaderInterface JR.null][_rootStoreThemeCategoryInterface JR.null])
+      (let/ec jreturn
+        (set! _categoryFactoryInterface (StoreThemeCategoryFactory.jnew_1 (JR.send this jm_getTransformInfoInterface_0)))
+        (set! _categoryLoaderInterface (CategoryLoaderFactory.jm_getInstance_1 _categoryFactoryInterface))
+        (set! _rootStoreThemeCategoryInterface (JR.send _categoryFactoryInterface jm_getRootInstance_0))
+        (JR.send this jm_init_1 _rootStoreThemeCategoryInterface))))
+    (define/public (jm_init_1 _storeThemeCategoryInterface)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_fileAbPath this (AbPath.jnew_2 (JR.concat (JR.toString (JR.send _storeThemeCategoryInterface jm_getRootFilePath_0)) (JR.send (JR.get-field f_categoryAbPath this) jm_toString_0)) (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0))))
+        (JR.set-field! f_webAppAbPath this (JR.send _storeThemeCategoryInterface jm_getWebAppPath_0)))))
+    (define/public (jm_getTransformInfoInterface_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_transformInfoInterface this)))))
+    (define/public (jm_getName_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_themeName this)))))
+    (define/public (jm_getPreviewImageName_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_themePreviewImageName this)))))
+    (define/public (jm_getPreviewImagePath_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.concat (JR.send (JR.get-field f_webAppAbPath this) jm_toString_0) (JR.send (JR.get-field f_categoryAbPath this) jm_toString_0))))))
+    (define/public (jm_getPath_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.send (JR.get-field f_categoryAbPath this) jm_toString_0)))))
+    (define/public (jm_getCssStyleValidation_0)
+    (let ([_cssStyleFileAbPath JR.null][_cryptFileReader JR.null][_document JR.null])
+      (let/ec jreturn
+        (when (JR.null? (JR.get-field f_styleValidationInterface this))
+            (begin
+            (set! _cssStyleFileAbPath (AbPath.jnew_2 (JR.send (JR.get-field f_fileAbPath this) jm_toString_0) (JR.concat (JR.concat (JR.get-field f_themeName this) (JR.get-field f_EXTENSION_SEP (AbPathData.jm_getInstance_0))) (JR.get-field f_UNCRYPTED_EXTENSION (CategoryData.jm_getInstance_0)))))
+            (set! _cryptFileReader (CryptFileReader.jnew_2 (JR.get-field f_UNCRYPTED_EXTENSION (CategoryData.jm_getInstance_0)) (JR.get-field f_ENCRYPTED_EXTENSION (CategoryData.jm_getInstance_0))))
+            (set! _document (DomDocumentHelper.jm_create_1 (JR.send _cryptFileReader jm_get_1 _cssStyleFileAbPath)))
+            (JR.set-field! f_styleValidationInterface this (CssStyleValidation.jnew_1 _document))))
+        (jreturn (JR.get-field f_styleValidationInterface this)))))
+    (define/public (jm_isValid_0)
+    (let ([_isValid JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLTAGSERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 "Failed to validate form" this (JR.get-field f_IS_VALID (JR.get-field f_commonStrings this)) _e)))
+            (jreturn #f)))])
+            (set! _isValid #t)
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_VIEW (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.get-field f_START (JR.get-field f_commonStrings this)) this (JR.get-field f_IS_VALID (JR.get-field f_commonStrings this)))))
+            (when (not (JR.send (StringValidationUtil.jm_getInstance_0) jm_isValidRequired_3 (JR.send (JR.get-field f_categoryAbPath this) jm_toString_0) (AbSqlData.jstatic_MINSTRING) (AbSqlData.jstatic_MAXSTRING)))
+                (begin
+                (set! _isValid #f)))
+            (when (not (JR.send (StringValidationUtil.jm_getInstance_0) jm_isValidRequired_3 (JR.get-field f_themeName this) (AbSqlData.jstatic_MINSTRING) (AbSqlData.jstatic_MAXSTRING)))
+                (begin
+                (set! _isValid #f)))
+            (when (not (JR.valueCall (JR.send (JR.send this jm_getCssStyleValidation_0) jm_isValid_0) 'jm_booleanValue_0))
+                (begin
+                (set! _isValid #f)))
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_VIEW (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat "End: " (JR.str _isValid)) this (JR.get-field f_IS_VALID (JR.get-field f_commonStrings this)))))
+            (jreturn _isValid)))))
+    (define/public (jm_validationInfo_0)
+    (let ([_stringBuffer JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_VIEWERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 "Failed to generate validation error info" this "validationInfo()" _e)))
+            (jreturn "Error Validating Form")))])
+            (set! _stringBuffer (StringMaker.jnew_0))
+            (JR.send _stringBuffer jm_append_1 "Theme Validation Error")
+            (jreturn (JR.send _stringBuffer jm_toString_0))))))
+    (define/public (jm_toValidationInfoDoc_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn JR.null))))
+    (define/public (jm_toValidationInfoNode_1 _document)
+    (let ()
+      (let/ec jreturn
+        (jreturn JR.null))))
+    (define/public (jm_getKey_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.send this jm_getName_0)))))
+    (define/public (jm_toVector_0)
+    (let ([_vector JR.null])
+      (let/ec jreturn
+        (set! _vector (BasicArrayListD.jnew_0))
+        (JR.send _vector jm_add_1 (JR.send this jm_getName_0))
+        (JR.send _vector jm_add_1 (JR.send this jm_getPath_0))
+        (JR.send _vector jm_add_1 (JR.send this jm_getPreviewImageName_0))
+        (JR.send _vector jm_add_1 (JR.send this jm_getPreviewImagePath_0))
+        (jreturn _vector))))
+    (define/public (jm_toHashMap_0)
+    (let ([_themeData JR.null][_hashMap JR.null])
+      (let/ec jreturn
+        (set! _themeData (ThemeData.jm_getInstance_0))
+        (set! _hashMap (JR.send (StdUtil.jm_getInstance_0) jm_createHashMap_0))
+        (JR.send _hashMap jm_put_2 (JR.get-field f_NAME _themeData) (JR.send this jm_getName_0))
+        (JR.send _hashMap jm_put_2 (JR.get-field f_PATH _themeData) (JR.send this jm_getPath_0))
+        (JR.send _hashMap jm_put_2 (JR.get-field f_PREVIEW_IMAGE_NAME _themeData) (JR.send this jm_getPreviewImageName_0))
+        (JR.send _hashMap jm_put_2 (JR.get-field f_PREVIEW_IMAGE_PATH _themeData) (JR.send this jm_getPreviewImagePath_0))
+        (jreturn _hashMap))))
+    (define/public (jm_toXmlNode_1 _document)
+    (let ([_node JR.null][_domNodeInterface JR.null])
+      (let/ec jreturn
+        (set! _node (ModDomHelper.jm_createNameValueNodes_3 _document (JR.get-field f_NAME (ThemeData.jm_getInstance_0)) (JR.send this jm_toHashMap_0)))
+        (set! _domNodeInterface (JR.send this jm_getCssStyleValidation_0))
+        (JR.send _node jm_appendChild_1 (JR.send _domNodeInterface jm_toXmlNode_1 _document))
+        (jreturn _node))))))
+(define (ThemeValidation.jclassValue) ThemeValidation%)
+(JR.registerType "ThemeValidation" ThemeValidation%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define (ThemeValidation.jinit_3 this _transformInfoInterface _cssStyleValidation _categoryThemePath)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    
+    
+    
+    
+    
+    
+    
+    (let ([_pathData JR.null][_pathUtil JR.null])
+      (let/ec jreturn
+        (JR.set-field! f_transformInfoInterface this _transformInfoInterface)
+        (set! _pathData (AbPathData.jm_getInstance_0))
+        (set! _pathUtil (PathUtil.jm_getInstance_0))
+        (JR.set-field! f_categoryAbPath this (JR.send _pathUtil jm_removeNameFromPath_1 _categoryThemePath))
+        (JR.set-field! f_themeName this (JR.send _pathData jm_getNameFromPath_1 _categoryThemePath))
+        (JR.set-field! f_styleValidationInterface this _cssStyleValidation)
+        (JR.send this jm_init_0))))
+(define (ThemeValidation.jnew_3 _transformInfoInterface _cssStyleValidation _categoryThemePath)
+  (define this (new ThemeValidation% [jclass "ThemeValidation"]))
+  (ThemeValidation.jinit_3 this _transformInfoInterface _cssStyleValidation _categoryThemePath)
+  this)
 
-local ThemeValidation = {}
-ThemeValidation.__index = ThemeValidation
-ThemeValidation.className = "ThemeValidation"
+(define (ThemeValidation.jinit_2 this jp1 jp2)
+      (cond
+        [(and (JR.namedInstance? jp1 "TransformInfoInterface") (JR.namedInstance? jp2 "HashMap"))
+         ((lambda (_transformInfoInterface _hashMap)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    
+    
+    
+    
+    
+    
+    
+    (let ([_categoryThemeAbPath JR.null][_pathData JR.null][_pathUtil JR.null][_stringBuffer JR.null])
+      (let/ec jreturn
+        (JR.set-field! f_transformInfoInterface this _transformInfoInterface)
+        (set! _categoryThemeAbPath (AbPath.jnew_2 (JR.send _hashMap jm_get_1 (JR.get-field f_PATH (ThemeData.jm_getInstance_0))) (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0))))
+        (set! _pathData (AbPathData.jm_getInstance_0))
+        (set! _pathUtil (PathUtil.jm_getInstance_0))
+        (JR.set-field! f_categoryAbPath this (JR.send _pathUtil jm_removeNameFromPath_1 (JR.send _categoryThemeAbPath jm_toString_0)))
+        (JR.set-field! f_themeName this (JR.send _pathData jm_getNameFromPath_1 (JR.send _categoryThemeAbPath jm_toString_0)))
+        (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_VIEW (LogConfigTypeFactory.jm_getInstance_0)))
+            (begin
+            (set! _stringBuffer (StringMaker.jnew_0))
+            (JR.send _stringBuffer jm_append_1 "CategoryThemePath: ")
+            (JR.send _stringBuffer jm_append_1 (JR.send _categoryThemeAbPath jm_toString_0))
+            (JR.send _stringBuffer jm_append_1 " & CategoryPath: ")
+            (JR.send _stringBuffer jm_append_1 (JR.send (JR.get-field f_categoryAbPath this) jm_toString_0))
+            (JR.send _stringBuffer jm_append_1 " & ThemeName: ")
+            (JR.send _stringBuffer jm_append_1 (JR.get-field f_themeName this))
+            (JR.send (JR.get-field f_logUtil this) jm_putF_3 "Http Request Constructor" this (JR.send _stringBuffer jm_toString_0))))
+        (JR.send this jm_init_0)))) jp1 jp2)]
+        [else
+         ((lambda (_storeThemeCategoryInterface _node)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    
+    
+    
+    
+    
+    
+    
+    (let ([_themeNameNode JR.null][_valueNode JR.null][_previewImageNameNode JR.null][_previewImageNameValueNode JR.null])
+      (let/ec jreturn
+        (JR.set-field! f_transformInfoInterface this (JR.send _storeThemeCategoryInterface jm_getTransformInfoInterface_0))
+        (JR.set-field! f_categoryAbPath this (JR.send _storeThemeCategoryInterface jm_getPath_0))
+        (set! _themeNameNode (DomSearchHelper.jm_getNode_2 (JR.get-field f_NAME (ThemeData.jm_getInstance_0)) (JR.send _node jm_getChildNodes_0)))
+        (set! _valueNode (DomSearchHelper.jm_getNode_2 (DomData.jstatic_VALUE) (JR.send _themeNameNode jm_getChildNodes_0)))
+        (JR.set-field! f_themeName this (DomNodeHelper.jm_getTextNodeValue_1 _valueNode))
+        (set! _previewImageNameNode (DomSearchHelper.jm_getNode_2 (JR.get-field f_PREVIEW_IMAGE_NAME (ThemeData.jm_getInstance_0)) (JR.send _node jm_getChildNodes_0)))
+        (set! _previewImageNameValueNode (DomSearchHelper.jm_getNode_2 (DomData.jstatic_VALUE) (JR.send _previewImageNameNode jm_getChildNodes_0)))
+        (JR.set-field! f_themePreviewImageName this (DomNodeHelper.jm_getTextNodeValue_1 _previewImageNameValueNode))
+        (JR.set-field! f_webAppAbPath this (JR.send _storeThemeCategoryInterface jm_getWebAppPath_0))
+        (JR.send this jm_init_1 _storeThemeCategoryInterface)))) jp1 jp2)]))
 
-function ThemeValidation:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.commonStrings = CommonStrings.getInstance()
-    self.transformInfoInterface = nil
-    self.styleValidationInterface = nil
-    self.themeName = nil
-    self.themePreviewImageName = nil
-    self.webAppAbPath = nil
-    self.categoryAbPath = nil
-    self.fileAbPath = nil
-end
-
-function ThemeValidation.new(...)
-    local count = select("#", ...)
-    if count == 3 then return ThemeValidation._new3(...)
-    elseif count == 2 then return ThemeValidation._new2(...)
-    elseif count == 2 then return ThemeValidation._new2(...)
-    end
-end
-
-
-function ThemeValidation._new3(transformInfoInterface, cssStyleValidation, categoryThemePath)
-    local self = setmetatable({}, ThemeValidation)
-    self:_init_fields()
-        self.transformInfoInterface = transformInfoInterface
-        local pathData = AbPathData.getInstance()
-        local pathUtil = PathUtil.getInstance()
-        self.categoryAbPath = pathUtil:removeNameFromPath(categoryThemePath)
-        self.themeName = pathData:getNameFromPath(categoryThemePath)
-        self.styleValidationInterface = cssStyleValidation
-        self:init()
-    return self
-end
-
-
-function ThemeValidation._new2(transformInfoInterface, hashMap)
-    local self = setmetatable({}, ThemeValidation)
-    self:_init_fields()
-        self.transformInfoInterface = transformInfoInterface
-        local categoryThemeAbPath = AbPath.new(hashMap:get(ThemeData.getInstance().PATH), StringUtil.getInstance().EMPTY_STRING)
-        local pathData = AbPathData.getInstance()
-        local pathUtil = PathUtil.getInstance()
-        self.categoryAbPath = pathUtil:removeNameFromPath(tostring(categoryThemeAbPath))
-        self.themeName = pathData:getNameFromPath(tostring(categoryThemeAbPath))
-        if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().VIEW) then
-            local stringBuffer = StringMaker.new()
-            stringBuffer:append("CategoryThemePath: ")
-            stringBuffer:append(tostring(categoryThemeAbPath))
-            stringBuffer:append(" & CategoryPath: ")
-            stringBuffer:append(tostring(self.categoryAbPath))
-            stringBuffer:append(" & ThemeName: ")
-            stringBuffer:append(self.themeName)
-            self.logUtil:putF("Http Request Constructor", self, tostring(stringBuffer))
-        end
-        self:init()
-    return self
-end
-
-
-function ThemeValidation._new2(storeThemeCategoryInterface, node)
-    local self = setmetatable({}, ThemeValidation)
-    self:_init_fields()
-        self.transformInfoInterface = storeThemeCategoryInterface:getTransformInfoInterface()
-        self.categoryAbPath = storeThemeCategoryInterface:getPath()
-        local themeNameNode = DomSearchHelper.getNode(ThemeData.getInstance().NAME, node:getChildNodes())
-        local valueNode = DomSearchHelper.getNode(DomData.VALUE, themeNameNode:getChildNodes())
-        self.themeName = DomNodeHelper.getTextNodeValue(valueNode)
-        local previewImageNameNode = DomSearchHelper.getNode(ThemeData.getInstance().PREVIEW_IMAGE_NAME, node:getChildNodes())
-        local previewImageNameValueNode = DomSearchHelper.getNode(DomData.VALUE, previewImageNameNode:getChildNodes())
-        self.themePreviewImageName = DomNodeHelper.getTextNodeValue(previewImageNameValueNode)
-        self.webAppAbPath = storeThemeCategoryInterface:getWebAppPath()
-        self:init(storeThemeCategoryInterface)
-    return self
-end
-
-
--- throws Exception
-function ThemeValidation:init()
-        local categoryFactoryInterface = StoreThemeCategoryFactory.new(self:getTransformInfoInterface())
-        local categoryLoaderInterface = CategoryLoaderFactory.getInstance(categoryFactoryInterface)
-        local rootStoreThemeCategoryInterface = categoryFactoryInterface:getRootInstance()
-        self:init(rootStoreThemeCategoryInterface)
-end
-
-
--- throws Exception
--- Java overloaded method: Lua keeps the last definition
-function ThemeValidation:init(storeThemeCategoryInterface)
-        self.fileAbPath = AbPath.new(tostring(storeThemeCategoryInterface:getRootFilePath()) .. tostring(self.categoryAbPath), StringUtil.getInstance().EMPTY_STRING)
-        self.webAppAbPath = storeThemeCategoryInterface:getWebAppPath()
-end
-
-
--- throws Exception
-function ThemeValidation:getTransformInfoInterface()
-        return self.transformInfoInterface
-end
-
-
-function ThemeValidation:getName()
-        return self.themeName
-end
-
-
-function ThemeValidation:getPreviewImageName()
-        return self.themePreviewImageName
-end
-
-
-function ThemeValidation:getPreviewImagePath()
-        return tostring(self.webAppAbPath) .. tostring(self.categoryAbPath)
-end
-
-
-function ThemeValidation:getPath()
-        return tostring(self.categoryAbPath)
-end
-
-
--- throws Exception
-function ThemeValidation:getCssStyleValidation()
-        if self.styleValidationInterface == nil then
-            local cssStyleFileAbPath = AbPath.new(tostring(self.fileAbPath), self.themeName .. tostring(AbPathData.getInstance().EXTENSION_SEP) .. tostring(CategoryData.getInstance().UNCRYPTED_EXTENSION))
-            local cryptFileReader = CryptFileReader.new(CategoryData.getInstance().UNCRYPTED_EXTENSION, CategoryData.getInstance().ENCRYPTED_EXTENSION)
-            local document = DomDocumentHelper.create(cryptFileReader:get(cssStyleFileAbPath))
-            self.styleValidationInterface = CssStyleValidation.new(document)
-        end
-        return self.styleValidationInterface
-end
-
-
-function ThemeValidation:isValid()
-        local try_ok, try_error = pcall(function()
-            local isValid = true
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().VIEW) then
-                self.logUtil:putF(self.commonStrings.START, self, self.commonStrings.IS_VALID)
-            end
-            if not StringValidationUtil.getInstance():isValidRequired(tostring(self.categoryAbPath), AbSqlData.MINSTRING, AbSqlData.MAXSTRING) then
-                isValid = false
-            end
-            if not StringValidationUtil.getInstance():isValidRequired(self.themeName, AbSqlData.MINSTRING, AbSqlData.MAXSTRING) then
-                isValid = false
-            end
-            if not self:getCssStyleValidation():isValid() then
-                isValid = false
-            end
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().VIEW) then
-                self.logUtil:putF("End: " .. tostring(isValid), self, self.commonStrings.IS_VALID)
-            end
-            return isValid
-        end)
-        if not try_ok then
-            local e = try_error
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLTAGSERROR) then
-                self.logUtil:put("Failed to validate form", self, self.commonStrings.IS_VALID, e)
-            end
-            return false
-        end
-end
-
-
-function ThemeValidation:validationInfo()
-        local try_ok, try_error = pcall(function()
-            local stringBuffer = StringMaker.new()
-            stringBuffer:append("Theme Validation Error")
-            return tostring(stringBuffer)
-        end)
-        if not try_ok then
-            local e = try_error
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().VIEWERROR) then
-                self.logUtil:put("Failed to generate validation error info", self, "validationInfo()", e)
-            end
-            return "Error Validating Form"
-        end
-end
-
-
-function ThemeValidation:toValidationInfoDoc()
-        return nil
-end
-
-
-function ThemeValidation:toValidationInfoNode(document)
-        return nil
-end
-
-
-function ThemeValidation:getKey()
-        return self:getName()
-end
-
-
-function ThemeValidation:toVector()
-        local vector = BasicArrayListD.new()
-        vector:add(self:getName())
-        vector:add(self:getPath())
-        vector:add(self:getPreviewImageName())
-        vector:add(self:getPreviewImagePath())
-        return vector
-end
-
-
-function ThemeValidation:toHashMap()
-        local themeData = ThemeData.getInstance()
-        local hashMap = StdUtil.getInstance():createHashMap()
-        hashMap:put(themeData.NAME, self:getName())
-        hashMap:put(themeData.PATH, self:getPath())
-        hashMap:put(themeData.PREVIEW_IMAGE_NAME, self:getPreviewImageName())
-        hashMap:put(themeData.PREVIEW_IMAGE_PATH, self:getPreviewImagePath())
-        return hashMap
-end
+(define (ThemeValidation.jnew_2 jp1 jp2)
+  (define this (new ThemeValidation% [jclass "ThemeValidation"]))
+  (ThemeValidation.jinit_2 this jp1 jp2)
+  this)
 
 
--- throws Exception
-function ThemeValidation:toXmlNode(document)
-        local node = ModDomHelper.createNameValueNodes(document, ThemeData.getInstance().NAME, self:toHashMap())
-        local domNodeInterface = self:getCssStyleValidation()
-        node:appendChild(domNodeInterface:toXmlNode(document))
-        return node
-end
-
-return ThemeValidation
 

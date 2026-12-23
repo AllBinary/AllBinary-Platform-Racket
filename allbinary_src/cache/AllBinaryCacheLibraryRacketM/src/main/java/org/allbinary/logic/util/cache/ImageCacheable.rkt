@@ -22,19 +22,21 @@
 (define ImageCacheable%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.util.cache.ImageCacheable")
     (field [f_name JR.null])
     (define/public (jm_getKey_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_name this)))))
+        (jreturn (JR.get-field f_name this)))))
     (define/override (jm_toString_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_name this)))))))
+        (jreturn (JR.get-field f_name this)))))))
 (define (ImageCacheable.jclassValue) ImageCacheable%)
+(JR.registerType "ImageCacheable" ImageCacheable%)
 
 (define (ImageCacheable.jinit_2 this _name _anyType)
-    (set-field! f_name this (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
+    (set-field! f_name this (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
     (let ()
       (let/ec jreturn (void))))
 (define (ImageCacheable.jnew_2 _name _anyType)

@@ -32,6 +32,7 @@
 (define OwnershipPaintable%
   (class Paintable%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.paint.OwnershipPaintable")
     (field [f_logUtil JR.null])
     (field [f_displayInfo JR.null])
     (field [f_myFontProcessor JR.null])
@@ -44,28 +45,29 @@
     (define/public (jm_updateMeasurement_1 _graphics)
     (let ([_font JR.null])
       (let/ec jreturn
-        (set! _font (send _graphics jm_getFont_0))
-        (set-field! f_COPYRIGHT_Y this (JR.i32 (* 2 (send _font jm_getHeight_0))))
-        (set-field! f_beginWidth this (arithmetic-shift (send _font jm_stringWidth_1 (get-field f_COPYRIGHT this)) (- (bitwise-and 1 31))))
-        (set-field! f_myFontProcessor this (MyFontProcessor.jm_getInstance_0)))))
+        (set! _font (JR.send _graphics jm_getFont_0))
+        (JR.set-field! f_COPYRIGHT_Y this (JR.i32 (* 2 (JR.send _font jm_getHeight_0))))
+        (JR.set-field! f_beginWidth this (arithmetic-shift (JR.send _font jm_stringWidth_1 (JR.get-field f_COPYRIGHT this)) (- (bitwise-and 1 31))))
+        (JR.set-field! f_myFontProcessor this (MyFontProcessor.jm_getInstance_0)))))
     (define/override (jm_setBasicColorP_1 _basicColor)
     (let ()
       (let/ec jreturn
-        (set-field! f_basicColor this _basicColor)
-        (set-field! f_color this (send _basicColor jm_intValue_0)))))
+        (JR.set-field! f_basicColor this _basicColor)
+        (JR.set-field! f_color this (JR.valueCall _basicColor 'jm_intValue_0)))))
     (define/public (jm_getBasicColorP_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_basicColor this)))))
+        (jreturn (JR.get-field f_basicColor this)))))
     (define/override (jm_paint_1 _graphics)
     (let ([_halfWidth JR.null][_height JR.null])
       (let/ec jreturn
-        (send (get-field f_myFontProcessor this) jm_process_1 _graphics)
-        (send _graphics jm_setColor_1 (get-field f_color this))
-        (set! _halfWidth (send (get-field f_displayInfo this) jm_getLastHalfWidth_0))
-        (set! _height (send (get-field f_displayInfo this) jm_getLastHeight_0))
-        (send _graphics jm_drawString_4 (get-field f_COPYRIGHT this) (JR.i32 (- _halfWidth (get-field f_beginWidth this))) (JR.i32 (- _height (get-field f_COPYRIGHT_Y this))) (get-field f_anchor this)))))))
+        (JR.send (JR.get-field f_myFontProcessor this) jm_process_1 _graphics)
+        (JR.send _graphics jm_setColor_1 (JR.get-field f_color this))
+        (set! _halfWidth (JR.send (JR.get-field f_displayInfo this) jm_getLastHalfWidth_0))
+        (set! _height (JR.send (JR.get-field f_displayInfo this) jm_getLastHeight_0))
+        (JR.send _graphics jm_drawString_4 (JR.get-field f_COPYRIGHT this) (JR.i32 (- _halfWidth (JR.get-field f_beginWidth this))) (JR.i32 (- _height (JR.get-field f_COPYRIGHT_Y this))) (JR.get-field f_anchor this)))))))
 (define (OwnershipPaintable.jclassValue) OwnershipPaintable%)
+(JR.registerType "OwnershipPaintable" OwnershipPaintable%)
 
 (JR.registerClass! OwnershipPaintable% Paintable% #f)
 
@@ -75,8 +77,8 @@
     (set-field! f_displayInfo this (DisplayInfoSingleton.jm_getInstance_0))
     (set-field! f_myFontProcessor this (UpdateMyFontProcessor.jnew_1 this))
     (set-field! f_COPYRIGHT this "AllBinary Copyright (c) 2011")
-    (set-field! f_basicColor this (get-field f_WHITE (BasicColorFactory.jm_getInstance_0)))
-    (set-field! f_color this (send (get-field f_basicColor this) jm_intValue_0))
+    (set-field! f_basicColor this (JR.get-field f_WHITE (BasicColorFactory.jm_getInstance_0)))
+    (set-field! f_color this (JR.valueCall (JR.get-field f_basicColor this) 'jm_intValue_0))
     (set-field! f_anchor this (Anchor.jstatic_TOP_LEFT))
     
     

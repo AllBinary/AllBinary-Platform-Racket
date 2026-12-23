@@ -83,7 +83,7 @@
     (define/override (jm_processInputList_0)
     (let ([_motionInputsIndex JR.null][_list JR.null][_size JR.null][_key JR.null][_gameKeyEvent JR.null][_index JR.null])
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this (JR.get-field f_PROCESS_INPUT (JR.get-field f_gameInputStrings this)) _e)
             (jreturn (JR.i32 (- 1)))))])
             (set! _motionInputsIndex (JR.send this jm_processMotionInputs_0))

@@ -1,75 +1,72 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.logic.communication.http.file.upload
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.communication.http.file.upload
 
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
-local BasicUserRoleFactory = require("org.allbinary.business.user.role.BasicUserRoleFactory")
-local StdUtil = require("org.allbinary.logic.StdUtil")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local AbFile = require("org.allbinary.logic.io.file.AbFile")
-local AbPath = require("org.allbinary.logic.io.path.AbPath")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
+(require racket/class racket/lazy-require
+  "../../../../../../../allbinary_java.rkt")
+(lazy-require ["../../../../../../../org/allbinary/util/BasicArrayListD.rkt" (BasicArrayListD.jnew_0)])
+(lazy-require ["../../../../../../../org/allbinary/business/user/role/BasicUserRoleFactory.rkt" (BasicUserRoleFactory.jm_getInstance_0)])
+(lazy-require ["../../../../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../../org/allbinary/logic/io/file/AbFile.rkt" (AbFile.jm_createAbFileFromAbPath_1)])
+(lazy-require ["../../../../../../../org/allbinary/logic/io/path/AbPath.rkt" (AbPath.jnew_2)])
+(lazy-require ["../../../../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
+(lazy-require ["../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.rkt" (LogConfigTypeFactory.jm_getInstance_0)])
+(lazy-require ["../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.rkt" (LogConfigTypes.jstatic_LOGGING)])
+(lazy-require ["./FileUploadData.rkt" (FileUploadData.jm_getInstance_0)])
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define HttpFilePermissions%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.communication.http.file.upload.HttpFilePermissions")
+    (field [f_logUtil JR.null])
+    (field [f_commonStrings JR.null])
+    (field [f_file JR.null])
+    (field [f_userRoles JR.null])
+    (define/public (jm_isFile_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.send (JR.get-field f_file this) jm_isFile_0)))))
+    (define/public (jm_getUserRoles_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_userRoles this)))))))
+(define (HttpFilePermissions.jclassValue) HttpFilePermissions%)
+(JR.registerType "HttpFilePermissions" HttpFilePermissions%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local HttpFilePermissions = {}
-HttpFilePermissions.__index = HttpFilePermissions
-HttpFilePermissions.className = "HttpFilePermissions"
-
-function HttpFilePermissions:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.commonStrings = CommonStrings.getInstance()
-    self.file = nil
-    self.userRoles = BasicArrayListD.new()
-end
-
-
-function HttpFilePermissions.new(fullPath)
-    local self = setmetatable({}, HttpFilePermissions)
-    self:_init_fields()
-        self.file = AbFile.createAbFileFromAbPath(AbPath.new(fullPath:toFileSystemString(), FileUploadData.getInstance().FILE))
-        if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().VIEWERROR) then
-            self.logUtil:putF("Loading Privileges: " .. tostring(fullPath:toFileSystemString()), self, self.commonStrings.CONSTRUCTOR)
-        end
-        if self:isFile() then
-            self.userRoles:add(BasicUserRoleFactory.getInstance().ADMINISTRATOR)
-        end
-        if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().VIEWERROR) then
-            self.logUtil:putF("User Roles: " .. tostring(self.userRoles), self, self.commonStrings.CONSTRUCTOR)
-        end
-    return self
-end
-
-
-function HttpFilePermissions:isFile()
-        return self.file:isFile()
-end
+(define (HttpFilePermissions.jinit_1 this _fullPath)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    
+    (set-field! f_userRoles this (BasicArrayListD.jnew_0))
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_file this (AbFile.jm_createAbFileFromAbPath_1 (AbPath.jnew_2 (JR.send _fullPath jm_toFileSystemString_0) (JR.get-field f_FILE (FileUploadData.jm_getInstance_0)))))
+        (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_VIEWERROR (LogConfigTypeFactory.jm_getInstance_0)))
+            (begin
+            (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat "Loading Privileges: " (JR.send _fullPath jm_toFileSystemString_0)) this (JR.get-field f_CONSTRUCTOR (JR.get-field f_commonStrings this)))))
+        (when (JR.send this jm_isFile_0)
+            (begin
+            (JR.send (JR.get-field f_userRoles this) jm_add_1 (JR.get-field f_ADMINISTRATOR (BasicUserRoleFactory.jm_getInstance_0)))))
+        (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_VIEWERROR (LogConfigTypeFactory.jm_getInstance_0)))
+            (begin
+            (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat "User Roles: " (JR.str (JR.get-field f_userRoles this))) this (JR.get-field f_CONSTRUCTOR (JR.get-field f_commonStrings this))))))))
+(define (HttpFilePermissions.jnew_1 _fullPath)
+  (define this (new HttpFilePermissions% [jclass "HttpFilePermissions"]))
+  (HttpFilePermissions.jinit_1 this _fullPath)
+  this)
 
 
-function HttpFilePermissions:getUserRoles()
-        return self.userRoles
-end
-
-return HttpFilePermissions
 

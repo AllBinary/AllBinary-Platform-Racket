@@ -1,90 +1,81 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.data.tree.category
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.data.tree.category
 
-local CategoryComponent = require("org.allbinary.business.category.CategoryComponent")
-local CategoryData = require("org.allbinary.business.category.CategoryData")
-local CategoryFactoryInterface = require("org.allbinary.business.category.CategoryFactoryInterface")
-local CategoryInterface = require("org.allbinary.business.category.CategoryInterface")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local CryptFileWriter = require("org.allbinary.logic.control.crypt.file.CryptFileWriter")
-local AbFile = require("org.allbinary.logic.io.file.AbFile")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
-local Document = require("org.w3c.dom.Document")
+(require racket/class racket/lazy-require
+  "../../../../../allbinary_java.rkt")
+(lazy-require ["../../../../../org/allbinary/business/category/CategoryComponent.rkt" (CategoryComponent.jnew_1)])
+(lazy-require ["../../../../../org/allbinary/business/category/CategoryData.rkt" (CategoryData.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/logic/control/crypt/file/CryptFileWriter.rkt" (CryptFileWriter.jnew_2)])
+(lazy-require ["../../../../../org/allbinary/logic/io/file/AbFile.rkt" (AbFile.jm_createAbFileFromAbPath_1)])
+(lazy-require ["../../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.rkt" (LogConfigTypeFactory.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.rkt" (LogConfigTypes.jstatic_LOGGING)])
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define CategoryPrivateTree%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.data.tree.category.CategoryPrivateTree")
+    (field [f_logUtil JR.null])
+    (field [f_categoryFactoryInterface JR.null])
+    (define/public (jm_save_1 _categoryInterface)
+    (let ([_document JR.null][_cryptFileWriter JR.null])
+      (let/ec jreturn
+        (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLLOGGING (LogConfigTypeFactory.jm_getInstance_0)))
+            (begin
+            (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat "Saving Category File: " (JR.str (JR.send _categoryInterface jm_getFilePath_0))) this "save()")))
+        (set! _document (JR.send (CategoryComponent.jnew_1 _categoryInterface) jm_toXmlDoc_0))
+        (set! _cryptFileWriter (CryptFileWriter.jnew_2 (JR.get-field f_UNCRYPTED_EXTENSION (CategoryData.jm_getInstance_0)) (JR.get-field f_ENCRYPTED_EXTENSION (CategoryData.jm_getInstance_0))))
+        (JR.send _cryptFileWriter jm_write_2 (JR.send _categoryInterface jm_getFilePath_0) _document)
+        (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLLOGGING (LogConfigTypeFactory.jm_getInstance_0)))
+            (begin
+            (JR.send (JR.get-field f_logUtil this) jm_putF_3 "end" this "save()"))))))
+    (define/public (jm_delete_1 _categoryInterface)
+    (let ([_categoryFile JR.null])
+      (let/ec jreturn
+        (if (JR.send _categoryInterface jm_isLeaf_0)
+            (begin
+            (set! _categoryFile (AbFile.jm_createAbFileFromAbPath_1 (JR.send _categoryInterface jm_getFilePath_0)))
+            (when (JR.send _categoryFile jm_delete_0)
+                (begin
+                (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLLOGGING (LogConfigTypeFactory.jm_getInstance_0)))
+                    (begin
+                    (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat "Removed: " (JR.str (JR.send _categoryInterface jm_getFilePath_0))) this "delete(CategoryInterface)"))))))
+            (begin
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLLOGGING (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_putF_3 "Not a leaf unable to remove" this "delete(CategoryInterface)"))))))))))
+(define (CategoryPrivateTree.jclassValue) CategoryPrivateTree%)
+(JR.registerType "CategoryPrivateTree" CategoryPrivateTree%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local CategoryPrivateTree = {}
-CategoryPrivateTree.__index = CategoryPrivateTree
-CategoryPrivateTree.className = "CategoryPrivateTree"
-
-function CategoryPrivateTree:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.categoryFactoryInterface = nil
-end
-
-
-function CategoryPrivateTree.new(categoryFactoryInterface)
-    local self = setmetatable({}, CategoryPrivateTree)
-    self:_init_fields()
-        if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().CATEGORY) then
-            local commonStrings = CommonStrings.getInstance()
-            self.logUtil:putF(commonStrings.START, self, "CategoryPrivateTree(CategoryFactoryInterface categoryFactoryInterface)")
-        end
-        self.categoryFactoryInterface = categoryFactoryInterface
-    return self
-end
+(define (CategoryPrivateTree.jinit_1 this _categoryFactoryInterface)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    
+    (let ([_commonStrings JR.null])
+      (let/ec jreturn
+        (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_CATEGORY (LogConfigTypeFactory.jm_getInstance_0)))
+            (begin
+            (set! _commonStrings (CommonStrings.jm_getInstance_0))
+            (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.get-field f_START _commonStrings) this "CategoryPrivateTree(CategoryFactoryInterface categoryFactoryInterface)")))
+        (JR.set-field! f_categoryFactoryInterface this _categoryFactoryInterface))))
+(define (CategoryPrivateTree.jnew_1 _categoryFactoryInterface)
+  (define this (new CategoryPrivateTree% [jclass "CategoryPrivateTree"]))
+  (CategoryPrivateTree.jinit_1 this _categoryFactoryInterface)
+  this)
 
 
--- throws Exception
-function CategoryPrivateTree:save(categoryInterface)
-        if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLLOGGING) then
-            self.logUtil:putF("Saving Category File: " .. tostring(categoryInterface:getFilePath()), self, "save()")
-        end
-        local document = CategoryComponent.new(categoryInterface):toXmlDoc()
-        local cryptFileWriter = CryptFileWriter.new(CategoryData.getInstance().UNCRYPTED_EXTENSION, CategoryData.getInstance().ENCRYPTED_EXTENSION)
-        cryptFileWriter:write(categoryInterface:getFilePath(), document)
-        if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLLOGGING) then
-            self.logUtil:putF("end", self, "save()")
-        end
-end
-
-
--- throws Exception
-function CategoryPrivateTree:delete(categoryInterface)
-        if categoryInterface:isLeaf() then
-            local categoryFile = AbFile.createAbFileFromAbPath(categoryInterface:getFilePath())
-            if categoryFile:delete() then
-                if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLLOGGING) then
-                    self.logUtil:putF("Removed: " .. tostring(categoryInterface:getFilePath()), self, "delete(CategoryInterface)")
-                end
-            end
-        else
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLLOGGING) then
-                self.logUtil:putF("Not a leaf unable to remove", self, "delete(CategoryInterface)")
-            end
-        end
-end
-
-return CategoryPrivateTree
 

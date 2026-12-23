@@ -1,52 +1,52 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.logic.visual.dhtml.style.css.property.font
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.visual.dhtml.style.css.property.font
+
+(require racket/class racket/lazy-require
+  "../../../../../../../../../allbinary_java.rkt")
+(provide (all-defined-out))
+
+(define FontFamilyData%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.visual.dhtml.style.css.property.font.FontFamilyData")
+    (field [f_NAME JR.null])
+    (field [f_VALUE JR.null])))
+(define (FontFamilyData.jclassValue) FontFamilyData%)
+(JR.registerType "FontFamilyData" FontFamilyData%)
+
+(define FontFamilyData.jcell_instance 'jnone)
+(define (FontFamilyData.jstatic_instance)
+  (when (eq? FontFamilyData.jcell_instance 'jnone) (set! FontFamilyData.jcell_instance (FontFamilyData.jnew_0)))
+  FontFamilyData.jcell_instance)
+(define (FontFamilyData.jsetstatic_instance value) (set! FontFamilyData.jcell_instance value))
+
+(define (FontFamilyData.jinit_0 this)
+    (set-field! f_NAME this "FONT_FAMILY_NAME")
+    (set-field! f_VALUE this "font-family")
+    (let ()
+      (let/ec jreturn (void))))
+(define (FontFamilyData.jnew_0)
+  (define this (new FontFamilyData% [jclass "FontFamilyData"]))
+  (FontFamilyData.jinit_0 this)
+  this)
+
+(define (FontFamilyData.jm_getInstance_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (FontFamilyData.jstatic_instance)))))
 
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
-
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local FontFamilyData = {}
-FontFamilyData.__index = FontFamilyData
-FontFamilyData.className = "FontFamilyData"
-
-function FontFamilyData:_init_fields()
-    self.NAME = "FONT_FAMILY_NAME"
-    self.VALUE = "font-family"
-end
-
-
-function FontFamilyData.getInstance()
-        return FontFamilyData.instance
-end
-
-
-function FontFamilyData.new()
-    local self = setmetatable({}, FontFamilyData)
-    self:_init_fields()
-    return self
-end
-
-FontFamilyData.instance = FontFamilyData.new()
-
-return FontFamilyData
 

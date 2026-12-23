@@ -1,64 +1,56 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.data.tree.dom
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.data.tree.dom
 
--- local StringBufferInputStream = require("java.io.StringBufferInputStream")
--- local StreamSource = require("javax.xml.transform.stream.StreamSource")
-local DomDocumentHelper = require("org.allbinary.data.tree.dom.document.DomDocumentHelper")
-local XmlDocumentHelper = require("org.allbinary.data.tree.dom.document.XmlDocumentHelper")
-local AbFileLocalInputStream = require("org.allbinary.logic.io.AbFileLocalInputStream")
-local AbFile = require("org.allbinary.logic.io.file.AbFile")
-local AbPath = require("org.allbinary.logic.io.path.AbPath")
-local Document = require("org.w3c.dom.Document")
+(require racket/class racket/lazy-require
+  "../../../../../allbinary_java.rkt"
+  "../../../../../java/io/StringBufferInputStream.rkt")
+(lazy-require ["../../../../../org/allbinary/data/tree/dom/document/DomDocumentHelper.rkt" (DomDocumentHelper.jm_create_1)])
+(lazy-require ["../../../../../org/allbinary/data/tree/dom/document/XmlDocumentHelper.rkt" (XmlDocumentHelper.jm_toString_1)])
+(lazy-require ["../../../../../org/allbinary/logic/io/AbFileLocalInputStream.rkt" (AbFileLocalInputStream.jnew_1)])
+(lazy-require ["../../../../../org/allbinary/logic/io/file/AbFile.rkt" (AbFile.jm_createAbFileFromAbPath_1)])
+(lazy-require ["./XslHelper.rkt" (XslHelper.jm_getInstance_0)])
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define SimpleTransform%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.data.tree.dom.SimpleTransform")
+    (field [f_xsltFilePath JR.null])
+    (field [f_dataFilePath JR.null])
+    (define/public (jm_transform_0)
+    (let ([_inputStream JR.null][_document JR.null][_result JR.null])
+      (let/ec jreturn
+        (set! _inputStream (AbFileLocalInputStream.jnew_1 (AbFile.jm_createAbFileFromAbPath_1 (JR.get-field f_xsltFilePath this))))
+        (set! _document (DomDocumentHelper.jm_create_1 (AbFileLocalInputStream.jnew_1 (AbFile.jm_createAbFileFromAbPath_1 (JR.get-field f_dataFilePath this)))))
+        (set! _result (JR.send (XslHelper.jm_getInstance_0) jm_translate_2 (StreamSource.jnew_1 _inputStream) (StreamSource.jnew_1 (StringBufferInputStream.jnew_1 (XmlDocumentHelper.jm_toString_1 _document)))))
+        (jreturn _result))))))
+(define (SimpleTransform.jclassValue) SimpleTransform%)
+(JR.registerType "SimpleTransform" SimpleTransform%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local SimpleTransform = {}
-SimpleTransform.__index = SimpleTransform
-SimpleTransform.className = "SimpleTransform"
-
-function SimpleTransform:_init_fields()
-    self.xsltFilePath = nil
-    self.dataFilePath = nil
-end
+(define (SimpleTransform.jinit_2 this _xsltFilePath _dataFilePath)
+    
+    
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_xsltFilePath this _xsltFilePath)
+        (JR.set-field! f_dataFilePath this _dataFilePath))))
+(define (SimpleTransform.jnew_2 _xsltFilePath _dataFilePath)
+  (define this (new SimpleTransform% [jclass "SimpleTransform"]))
+  (SimpleTransform.jinit_2 this _xsltFilePath _dataFilePath)
+  this)
 
 
-function SimpleTransform.new(xsltFilePath, dataFilePath)
-    local self = setmetatable({}, SimpleTransform)
-    self:_init_fields()
-        self.xsltFilePath = xsltFilePath
-        self.dataFilePath = dataFilePath
-    return self
-end
-
-
--- throws Exception
-function SimpleTransform:transform()
-        local inputStream = AbFileLocalInputStream.new(AbFile.createAbFileFromAbPath(self.xsltFilePath))
-        local document = DomDocumentHelper.create(AbFileLocalInputStream.new(AbFile.createAbFileFromAbPath(self.dataFilePath)))
-        local result = XslHelper.getInstance():translate(StreamSource.new(inputStream), StreamSource.new(StringBufferInputStream.new(XmlDocumentHelper.toString(document))))
-        return result
-end
-
-return SimpleTransform
 

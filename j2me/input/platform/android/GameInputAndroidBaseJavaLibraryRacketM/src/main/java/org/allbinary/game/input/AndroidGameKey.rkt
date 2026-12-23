@@ -1,49 +1,51 @@
--- Generated Code Do Not Modify
--- package org.allbinary.game.input
+#lang racket/base
+;; Generated Code Do Not Modify
+;; package org.allbinary.game.input
 
-local StringUtil = require("org.allbinary.logic.string.StringUtil")
-local Input = require("org.allbinary.game.input.Input")
+(require racket/class racket/lazy-require
+  "../../../../allbinary_java.rkt"
+  "./Input.rkt")
+(lazy-require ["../../../../org/allbinary/logic/string/StringUtil.rkt" (StringUtil.jm_getInstance_0)])
+(lazy-require ["./InputFactory.rkt" (InputFactory.jm_getInstance_0)])
+(provide (all-defined-out))
+(provide (all-from-out "./Input.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define AndroidGameKey%
+  (class Input%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.input.AndroidGameKey")
+    (define/override (jm_toString_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.concat "AndroidGameKey: " (super jm_toString_0))))))))
+(define (AndroidGameKey.jclassValue) AndroidGameKey%)
+(JR.registerType "AndroidGameKey" AndroidGameKey%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! AndroidGameKey% Input% #f)
 
-local AndroidGameKey = {}
-AndroidGameKey.__index = AndroidGameKey
-AndroidGameKey.className = "AndroidGameKey"
-setmetatable(AndroidGameKey, {__index = Input})
+(define (AndroidGameKey.jinit_2 this _keyCode _name)
+  (Input.jinit_2 this _keyCode _name)
+    (let ([_inputFactory JR.null])
+      (let/ec jreturn
+        (void)
+        (set! _inputFactory (InputFactory.jm_getInstance_0))
+        (vector-set! (JR.get-field f_inputIntegerArray _inputFactory) (JR.send this jm_getId_0) this))))
+(define (AndroidGameKey.jnew_2 _keyCode _name)
+  (JR.clinitChain Input%)
+  (define this (new AndroidGameKey% [jclass "AndroidGameKey"]))
+  (AndroidGameKey.jinit_2 this _keyCode _name)
+  this)
+
+(define (AndroidGameKey.jm_getString_1 _keyCode)
+  (JR.clinitChain Input%)
+    (let ([_input JR.null])
+      (let/ec jreturn
+        (set! _input (JR.send (InputFactory.jm_getInstance_0) jm_getInstanceById_1 _keyCode))
+        (if (not (JR.null? _input))
+            (begin
+            (jreturn (JR.send _input jm_getName_0)))
+            (begin
+            (jreturn (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0))))))))
 
 
-function AndroidGameKey.new(keyCode, name)
-    local self = setmetatable(Input.new(keyCode, name), AndroidGameKey)
-        -- super(...) made self above
-        local inputFactory = InputFactory.getInstance()
-        inputFactory.inputIntegerArray[self:getId() + 1] = self
-    return self
-end
-
-
-function AndroidGameKey:toString()
-        return "AndroidGameKey: " .. tostring(Input)
-end
-AndroidGameKey.__tostring = function(self) return self:toString() end
-
-
-function AndroidGameKey.getString(keyCode)
-        local input = InputFactory.getInstance():getInstanceById(keyCode)
-        if input ~= nil then
-            return input:getName()
-        else
-            return StringUtil.getInstance().EMPTY_STRING
-        end
-end
-
-return AndroidGameKey
 

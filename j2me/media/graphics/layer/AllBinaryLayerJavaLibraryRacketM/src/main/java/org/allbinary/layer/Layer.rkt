@@ -43,14 +43,14 @@
     (define/public (jm_moveDXY_2 _dx _dy)
     (let ()
       (let/ec jreturn
-        (JR.set-field! f_x this (JR.i32 (+ (JR.get-field f_x this) _dx)))
-        (JR.set-field! f_y this (JR.i32 (+ (JR.get-field f_y this) _dy))))))
+        (JR.update! (JR.get-field f_x this) jold (JR.i32 (+ jold _dx)))
+        (JR.update! (JR.get-field f_y this) jold (JR.i32 (+ jold _dy))))))
     (define/public (jm_moveDXYZ_3 _dx _dy _dz)
     (let ()
       (let/ec jreturn
-        (JR.set-field! f_x this (JR.i32 (+ (JR.get-field f_x this) _dx)))
-        (JR.set-field! f_y this (JR.i32 (+ (JR.get-field f_y this) _dy)))
-        (JR.set-field! f_z this (JR.i32 (+ (JR.get-field f_z this) _dz))))))
+        (JR.update! (JR.get-field f_x this) jold (JR.i32 (+ jold _dx)))
+        (JR.update! (JR.get-field f_y this) jold (JR.i32 (+ jold _dy)))
+        (JR.update! (JR.get-field f_z this) jold (JR.i32 (+ jold _dz))))))
     (define/public (jm_getXP_0)
     (let ()
       (let/ec jreturn

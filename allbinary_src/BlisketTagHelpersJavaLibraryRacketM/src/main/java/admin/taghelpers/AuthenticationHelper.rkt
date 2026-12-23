@@ -1,361 +1,315 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package admin.taghelpers
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package admin.taghelpers
 
--- local Calendar = require("java.util.Calendar")
--- local HashMap = require("java.util.HashMap")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
--- local HttpServletRequest = require("javax.servlet.http.HttpServletRequest")
--- local PageContext = require("javax.servlet.jsp.PageContext")
--- local TagSupport = require("javax.servlet.jsp.tagext.TagSupport")
-local UserInterface = require("org.allbinary.business.user.UserInterface")
-local BasicUserRole = require("org.allbinary.business.user.role.BasicUserRole")
-local UserRole = require("org.allbinary.business.user.role.UserRole")
-local UserRoleFactory = require("org.allbinary.business.user.role.UserRoleFactory")
-local UserEntityFactory = require("org.allbinary.data.tables.user.UserEntityFactory")
-local UserEntityInterface = require("org.allbinary.data.tables.user.UserEntityInterface")
-local GLOBALS2 = require("org.allbinary.globals.GLOBALS2")
-local WeblisketSession = require("org.allbinary.logic.communication.http.request.session.WeblisketSession")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local BooleanFactory = require("org.allbinary.logic.java.bool.BooleanFactory")
-local BooleanUtil = require("org.allbinary.logic.java.bool.BooleanUtil")
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local StringUtil = require("org.allbinary.logic.string.StringUtil")
-local TagHelper = require("admin.taghelpers.TagHelper")
+(require racket/class racket/lazy-require
+  "../../allbinary_java.rkt"
+  "../../java/util/Calendar.rkt"
+  "../../java/util/HashMap.rkt"
+  "../../java/lang/Integer.rkt"
+  "../../java/lang/Boolean.rkt"
+  "./TagHelper.rkt")
+(lazy-require ["../../org/allbinary/business/user/role/UserRoleFactory.rkt" (UserRoleFactory.jm_getInstance_0)])
+(lazy-require ["../../org/allbinary/data/tables/user/UserEntityFactory.rkt" (UserEntityFactory.jm_getInstance_0)])
+(lazy-require ["../../org/allbinary/globals/GLOBALS2.rkt" (GLOBALS2.jstatic_LOGINSUCCESS)])
+(lazy-require ["../../org/allbinary/logic/communication/http/request/session/WeblisketSession.rkt" (WeblisketSession.jnew_2)])
+(lazy-require ["../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../org/allbinary/logic/java/bool/BooleanFactory.rkt" (BooleanFactory.jm_getInstance_0)])
+(lazy-require ["../../org/allbinary/logic/java/bool/BooleanUtil.rkt" (BooleanUtil.jm_getInstance_0)])
+(lazy-require ["../../org/allbinary/logic/string/StringMaker.rkt" (StringMaker.jnew_0)])
+(lazy-require ["../../org/allbinary/logic/string/StringUtil.rkt" (StringUtil.jm_getInstance_0)])
+(lazy-require ["../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.rkt" (LogConfigTypeFactory.jm_getInstance_0)])
+(lazy-require ["../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.rkt" (LogConfigTypes.jstatic_LOGGING)])
+(provide (all-defined-out))
+(provide (all-from-out "./TagHelper.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define AuthenticationHelper%
+  (class TagHelper%
+    (super-new)
+    (define/override (jm_getClass_0) "admin.taghelpers.AuthenticationHelper")
+    (field [f_logUtil JR.null])
+    (field [f_weblisketSession JR.null])
+    (field [f_authenticated JR.null])
+    (field [f_sessionUserName JR.null])
+    (field [f_role JR.null])
+    (field [f_timeout JR.null])
+    (field [f_attemptsInteger JR.null])
+    (define/public (jm_getFormData_0)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_authenticated this (JR.send (JR.get-field f_weblisketSession this) jm_getAuthentication_0))
+        (JR.set-field! f_sessionUserName this (JR.send (JR.get-field f_weblisketSession this) jm_getUserName_0))
+        (JR.set-field! f_role this (JR.send (JR.get-field f_weblisketSession this) jm_getRole_0))
+        (JR.set-field! f_attemptsInteger this (JR.send (JR.get-field f_weblisketSession this) jm_getAttempts_0))
+        (JR.set-field! f_timeout this (JR.send (JR.get-field f_weblisketSession this) jm_getTimeout_0)))))
+    (define/public (jm_invalidateSession_0)
+    (let ()
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_AUTHENTICATIONERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this "invalidateSession()" _e)))
+            (jreturn JR.null)))])
+            (JR.send (JR.get-field f_weblisketSession this) jm_clear_0)
+            (jreturn (TagSupport.jstatic_EVAL_BODY_INCLUDE))))))
+    (define/public (jm_isSessionOld_0)
+    (let ([_timeCreated JR.null][_sessionTimout JR.null][_calendar JR.null][_timeFirst JR.null][_stringBuffer JR.null])
+      (let/ec jreturn
+        (if (not (JR.null? (JR.get-field f_role this)))
+            (begin
+            (set! _timeCreated (JR.send (JR.get-field f_weblisketSession this) jm_getCreationTime_0))
+            (set! _sessionTimout (JR.send (JR.get-field f_role this) jm_getSessionTimeout_0))
+            (set! _calendar (Calendar.jm_getInstance_0))
+            (set! _timeFirst (JR.i64 (- (JR.send _calendar jm_getTimeInMillis_0) _sessionTimout)))
+            (when (> _timeFirst _timeCreated)
+                (begin
+                (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_AUTHENTICATION (LogConfigTypeFactory.jm_getInstance_0)))
+                    (begin
+                    (set! _stringBuffer (StringMaker.jnew_0))
+                    (JR.send _stringBuffer jm_append_1 "Session Is Old - Timeout: ")
+                    (JR.send _stringBuffer jm_appendlong_1 _sessionTimout)
+                    (JR.send _stringBuffer jm_append_1 " Eval: ")
+                    (JR.send _stringBuffer jm_appendlong_1 _timeFirst)
+                    (JR.send _stringBuffer jm_append_1 " > ")
+                    (JR.send _stringBuffer jm_appendlong_1 _timeCreated)
+                    (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.send _stringBuffer jm_toString_0) this "isSessionOld()")))
+                (jreturn #t))))
+            (begin
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_AUTHENTICATION (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_putF_3 "Role Is Not In Session" this "isSessionOld()")))))
+        (jreturn (JR.send this jm_isRarelyUsedSession_0)))))
+    (define/public (jm_isRarelyUsedSession_0)
+    (let ([_timeCreated JR.null][_lastAccess JR.null][_inactivityAllowed JR.null][_calendar JR.null][_timeFirst JR.null][_stringBuffer JR.null])
+      (let/ec jreturn
+        (if (not (JR.null? (JR.get-field f_role this)))
+            (begin
+            (set! _timeCreated (JR.send (JR.get-field f_weblisketSession this) jm_getCreationTime_0))
+            (set! _lastAccess (JR.send (JR.get-field f_weblisketSession this) jm_getLastAccessedTime_0))
+            (set! _inactivityAllowed (JR.send (JR.get-field f_role this) jm_getSessionInactivityTimeout_0))
+            (set! _calendar (Calendar.jm_getInstance_0))
+            (set! _timeFirst (JR.i64 (- (JR.send _calendar jm_getTimeInMillis_0) _lastAccess)))
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_AUTHENTICATION (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (set! _stringBuffer (StringMaker.jnew_0))
+                (JR.send _stringBuffer jm_append_1 "Session Is Rarely Used - Timeout: ")
+                (JR.send _stringBuffer jm_appendlong_1 _lastAccess)
+                (JR.send _stringBuffer jm_append_1 " Eval: ")
+                (JR.send _stringBuffer jm_appendlong_1 _timeFirst)
+                (JR.send _stringBuffer jm_append_1 " > ")
+                (JR.send _stringBuffer jm_appendlong_1 _inactivityAllowed)
+                (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.send _stringBuffer jm_toString_0) this "isRarelyUsedSession()"))))
+            (begin
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_AUTHENTICATION (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_putF_3 "Role Is Not In Session" this "isRarelyUsedSession()")))))
+        (jreturn #f))))
+    (define/public (jm_validRole_0)
+    (let ([_stringBuffer JR.null][_error JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (set! _error "Failed to set valid role")
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_AUTHENTICATIONERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this "validRole()" _e)))
+            (jreturn _error)))])
+            (set! _stringBuffer (StringMaker.jnew_0))
+            (JR.send _stringBuffer jm_append_1 "Trying New login<p/>")
+            (jreturn (JR.send _stringBuffer jm_toString_0))))))
+    (define/public (jm_invalidRole_0)
+    (let ([_stringBuffer JR.null][_error JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (set! _error "Failed to set role invalid")
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_AUTHENTICATIONERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this "invalidRole()" _e)))
+            (jreturn _error)))])
+            (JR.send (JR.get-field f_weblisketSession this) jm_setAuthenticated_1 #f)
+            (set! _stringBuffer (StringMaker.jnew_0))
+            (JR.send _stringBuffer jm_append_1 "Sorry your username and password is invalid on this page. ")
+            (JR.send _stringBuffer jm_append_1 "Trying New login<p/>")
+            (jreturn (JR.send _stringBuffer jm_toString_0))))))
+    (define/public (jm_isAuthenticated_0)
+    (let ()
+      (let/ec jreturn
+        (if (JR.send (BooleanUtil.jm_getInstance_0) jm_getFromString_1 (JR.get-field f_authenticated this))
+            (begin
+            (jreturn #t))
+            (begin
+            (jreturn #f))))))
+    (define/public (jm_isAuthenticationSessionValid_1 _roles)
+    (let ([_basicUserRole JR.null][_basicUserRoleArray JR.null][_size JR.null][_mustBeOfRole JR.null][_userEntityInterface JR.null][_userInterface JR.null][_index JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_AUTHENTICATIONERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this "isAuthenticatedSessionValid()" _e)))
+            (jreturn #f)))])
+            (if (not (JR.null? (JR.get-field f_role this)))
+                (begin
+                (when (JR.send this jm_isAuthenticated_0)
+                    (begin
+                    (when (not (JR.null? (JR.get-field f_sessionUserName this)))
+                        (begin
+                        (set! _basicUserRole (JR.send (JR.get-field f_role this) jm_getBasicUserRole_0))
+                        (set! _basicUserRoleArray (JR.send _roles jm_toArray_0))
+                        (set! _size (JR.length _basicUserRoleArray))
+                        (begin
+                            (set! _index 0)
+                            (let/ec jbreak (let jloop () (when (< _index _size)
+                                (let/ec jcontinue
+                            (set! _mustBeOfRole (vector-ref _basicUserRoleArray _index))
+                            (when (JR.send _basicUserRole jm_equals_1 _mustBeOfRole)
+                                (begin
+                                (when (JR.send _basicUserRole jm_equals_1 (JR.get-field f_CUSTOMER (UserRoleFactory.jm_getInstance_0)))
+                                    (begin
+                                    (set! _userEntityInterface (UserEntityFactory.jm_getInstance_0))
+                                    (set! _userInterface (JR.send _userEntityInterface jm_getUser_1 (JR.get-field f_sessionUserName this)))
+                                    (when (not (JR.valueCall (JR.send _userInterface jm_isSessionValid_0) 'jm_booleanValue_0))
+                                        (begin
+                                        (jreturn #f)))))
+                                (jreturn #t))))
+                                (set! _index (JR.i32 (+ _index 1))) (jloop)))))))
+                    (jreturn #f))))
+                (begin
+                (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_AUTHENTICATION (LogConfigTypeFactory.jm_getInstance_0)))
+                    (begin
+                    (JR.send (JR.get-field f_logUtil this) jm_putF_3 "Role Is Not In Session" this "isAuthenticationSessionValid()")))))
+            (jreturn #f)))))
+    (define/public (jm_nextAttempt_0)
+    (let ()
+      (let/ec jreturn
+        (if (and (not (JR.null? (JR.get-field f_attemptsInteger this))) (> (JR.i32 (JR.toIntegral (JR.get-field f_attemptsInteger this))) 0))
+            (begin
+            (JR.send (JR.get-field f_weblisketSession this) jm_setAttempts_1 (JR.i32 (+ (JR.i32 (JR.toIntegral (JR.get-field f_attemptsInteger this))) 1))))
+            (begin
+            (JR.send (JR.get-field f_weblisketSession this) jm_setAttempts_1 1))))))
+    (define/public (jm_processIfNewLogin_2 _userName _password)
+    (let ([_login JR.null][_userEntityInterface JR.null][_userInterface JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_AUTHENTICATIONERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this "processIfNewLogin()" _e)))
+            (jreturn #f)))])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_AUTHENTICATIONERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat "Starting: " _userName) this "processIfNewLogin()")))
+            (when (and (and (and (not (JR.null? _userName)) (not (eq? (JR.compareTo _userName (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0))) 0))) (not (JR.null? _password))) (not (eq? (JR.compareTo _password (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0))) 0)))
+                (begin
+                (set! _login JR.null)
+                (set! _userEntityInterface (UserEntityFactory.jm_getInstance_0))
+                (set! _login (JR.send _userEntityInterface jm_login_2 _userName _password))
+                (when (eq? (JR.compareTo _login (GLOBALS2.jstatic_LOGINSUCCESS)) 0)
+                    (begin
+                    (set! _userInterface (JR.send _userEntityInterface jm_getUser_1 _userName))
+                    (when (JR.valueCall (JR.send _userInterface jm_isSessionValid_0) 'jm_booleanValue_0)
+                        (begin
+                        (JR.send (JR.get-field f_weblisketSession this) jm_setAttempts_1 0)
+                        (jreturn #t)))))
+                (JR.send this jm_nextAttempt_0)
+                (jreturn #f)))
+            (JR.send this jm_nextAttempt_0)
+            (jreturn #f)))))
+    (define/public (jm_processInvalidation_0)
+    (let ()
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_AUTHENTICATIONERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this "processInvalidation()" _e)))
+            (jreturn #f)))])
+            (when (JR.send (BooleanUtil.jm_getInstance_0) jm_getFromString_1 (JR.get-field f_timeout this))
+                (begin
+                (JR.send this jm_invalidateSession_0)
+                (jreturn #t)))
+            (begin
+                (JR.send (JR.get-field f_weblisketSession this) jm_setTimeout_1 (JR.get-field f_TRUE_STRING (BooleanFactory.jm_getInstance_0)))
+                (jreturn #f))))))
+    (define/public (jm_outputSessionInfo_0)
+    (let ([_calendar JR.null][_timeCreated JR.null][_stringBuffer JR.null][_lastAccess JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (jreturn "Error")))])
+            (set! _calendar (Calendar.jm_getInstance_0))
+            (set! _timeCreated (JR.send (JR.get-field f_weblisketSession this) jm_getCreationTime_0))
+            (set! _stringBuffer (StringMaker.jnew_0))
+            (set! _lastAccess (JR.send (JR.get-field f_weblisketSession this) jm_getLastAccessedTime_0))
+            (JR.send _stringBuffer jm_append_1 (JR.concat (JR.concat "Time Since Last Access: " (JR.str (JR.i64 (- (JR.send _calendar jm_getTimeInMillis_0) _lastAccess)))) "<br/>\n"))
+            (if (not (JR.null? (JR.get-field f_role this)))
+                (begin
+                (JR.send _stringBuffer jm_append_1 "Auth: ")
+                (JR.send _stringBuffer jm_append_1 (JR.get-field f_authenticated this))
+                (JR.send _stringBuffer jm_append_1 " UserName: ")
+                (JR.send _stringBuffer jm_append_1 (JR.get-field f_sessionUserName this))
+                (JR.send _stringBuffer jm_append_1 " Role: ")
+                (JR.send _stringBuffer jm_append_1 (JR.send (JR.get-field f_role this) jm_toString_0))
+                (JR.send _stringBuffer jm_append_1 "<br/>\n")
+                (JR.send _stringBuffer jm_append_1 "Time Left: ")
+                (JR.send _stringBuffer jm_appendlong_1 (JR.i64 (- (JR.send (JR.get-field f_role this) jm_getSessionTimeout_0) (JR.i64 (- (JR.send _calendar jm_getTimeInMillis_0) _timeCreated)))))
+                (JR.send _stringBuffer jm_append_1 "<br/>\n")
+                (JR.send _stringBuffer jm_append_1 "Inactivity Time Allowed: ")
+                (JR.send _stringBuffer jm_appendlong_1 (JR.send (JR.get-field f_role this) jm_getSessionTimeout_0))
+                (JR.send _stringBuffer jm_append_1 "<br/>\n")
+                (JR.send _stringBuffer jm_append_1 "Inactivity Time Allowed: ")
+                (JR.send _stringBuffer jm_appendlong_1 (JR.send (JR.get-field f_role this) jm_getSessionInactivityTimeout_0))
+                (JR.send _stringBuffer jm_append_1 "<br/>\n"))
+                (begin
+                (JR.send _stringBuffer jm_append_1 "Role Is Not Set<br/>\n")))
+            (jreturn (JR.send _stringBuffer jm_toString_0))))))
+    (define/public (jm_getRole_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_role this)))))))
+(define (AuthenticationHelper.jclassValue) AuthenticationHelper%)
+(JR.registerType "AuthenticationHelper" AuthenticationHelper%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! AuthenticationHelper% TagHelper% #f)
 
-local AuthenticationHelper = {}
-AuthenticationHelper.__index = AuthenticationHelper
-AuthenticationHelper.className = "AuthenticationHelper"
-setmetatable(AuthenticationHelper, {__index = TagHelper})
+(define (AuthenticationHelper.jinit_2 this jp1 jp2)
+      (cond
+        [(and (JR.namedInstance? jp1 "HashMap") (JR.namedInstance? jp2 "PageContext"))
+         ((lambda (_hashMap _pageContext)
+  (AuthenticationHelper.jinit_2 this _hashMap (JR.send _pageContext jm_getRequest_0))
+    (let ()
+      (let/ec jreturn
+        (void)))) jp1 jp2)]
+        [else
+         ((lambda (_hashMap _httpServletRequest)
+  (TagHelper.jinit_0 this)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    
+    
+    
+    
+    
+    
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_weblisketSession this (WeblisketSession.jnew_2 _hashMap _httpServletRequest))
+        (JR.send this jm_getFormData_0)
+        (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_AUTHENTICATION (LogConfigTypeFactory.jm_getInstance_0)))
+            (begin
+            (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.send this jm_outputSessionInfo_0) this (JR.get-field f_CONSTRUCTOR (JR.get-field f_commonStrings this)))))))) jp1 jp2)]))
 
-function AuthenticationHelper:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.weblisketSession = nil
-    self.authenticated = nil
-    self.sessionUserName = nil
-    self.role = nil
-    self.timeout = nil
-    self.attemptsInteger = nil
-end
-
-function AuthenticationHelper.new(...)
-    local count = select("#", ...)
-    if count == 2 then return AuthenticationHelper._new2(...)
-    elseif count == 2 then return AuthenticationHelper._new2(...)
-    end
-end
-
-
-function AuthenticationHelper._new2(hashMap, pageContext)
-    local self = AuthenticationHelper._new2(hashMap, pageContext:getRequest())
-        -- this(...) made self above
-    return self
-end
-
-
-function AuthenticationHelper._new2(hashMap, httpServletRequest)
-    local self = setmetatable(TagHelper.new(), AuthenticationHelper)
-    self:_init_fields()
-        self.weblisketSession = WeblisketSession.new(hashMap, httpServletRequest)
-        self:getFormData()
-        if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().AUTHENTICATION) then
-            self.logUtil:putF(self:outputSessionInfo(), self, self.commonStrings.CONSTRUCTOR)
-        end
-    return self
-end
-
-
--- throws Exception
-function AuthenticationHelper:getFormData()
-        self.authenticated = self.weblisketSession:getAuthentication()
-        self.sessionUserName = self.weblisketSession:getUserName()
-        self.role = self.weblisketSession:getRole()
-        self.attemptsInteger = self.weblisketSession:getAttempts()
-        self.timeout = self.weblisketSession:getTimeout()
-end
-
-
--- throws Exception
-function AuthenticationHelper:invalidateSession()
-        local try_ok, try_error = pcall(function()
-            self.weblisketSession:clear()
-            return TagSupport.EVAL_BODY_INCLUDE
-        end)
-        if not try_ok then
-            local e = try_error
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().AUTHENTICATIONERROR) then
-                self.logUtil:put(self.commonStrings.EXCEPTION, self, "invalidateSession()", e)
-            end
-            return nil
-        end
-end
-
-
-function AuthenticationHelper:isSessionOld()
-        if self.role ~= nil then
-            local timeCreated = self.weblisketSession:getCreationTime()
-            local sessionTimout = self.role:getSessionTimeout()
-            local calendar = Calendar.getInstance()
-            local timeFirst = calendar:getTimeInMillis() - sessionTimout
-            if timeFirst > timeCreated then
-                if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().AUTHENTICATION) then
-                    local stringBuffer = StringMaker.new()
-                    stringBuffer:append("Session Is Old - Timeout: ")
-                    stringBuffer:appendlong(sessionTimout)
-                    stringBuffer:append(" Eval: ")
-                    stringBuffer:appendlong(timeFirst)
-                    stringBuffer:append(" > ")
-                    stringBuffer:appendlong(timeCreated)
-                    self.logUtil:putF(tostring(stringBuffer), self, "isSessionOld()")
-                end
-                return true
-            end
-        else
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().AUTHENTICATION) then
-                self.logUtil:putF("Role Is Not In Session", self, "isSessionOld()")
-            end
-        end
-        return self:isRarelyUsedSession()
-end
-
-
-function AuthenticationHelper:isRarelyUsedSession()
-        if self.role ~= nil then
-            local timeCreated = self.weblisketSession:getCreationTime()
-            local lastAccess = self.weblisketSession:getLastAccessedTime()
-            local inactivityAllowed = self.role:getSessionInactivityTimeout()
-            local calendar = Calendar.getInstance()
-            local timeFirst = calendar:getTimeInMillis() - lastAccess
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().AUTHENTICATION) then
-                local stringBuffer = StringMaker.new()
-                stringBuffer:append("Session Is Rarely Used - Timeout: ")
-                stringBuffer:appendlong(lastAccess)
-                stringBuffer:append(" Eval: ")
-                stringBuffer:appendlong(timeFirst)
-                stringBuffer:append(" > ")
-                stringBuffer:appendlong(inactivityAllowed)
-                self.logUtil:putF(tostring(stringBuffer), self, "isRarelyUsedSession()")
-            end
-        else
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().AUTHENTICATION) then
-                self.logUtil:putF("Role Is Not In Session", self, "isRarelyUsedSession()")
-            end
-        end
-        return false
-end
-
-
-function AuthenticationHelper:validRole()
-        local try_ok, try_error = pcall(function()
-            local stringBuffer = StringMaker.new()
-            stringBuffer:append("Trying New login<p/>")
-            return tostring(stringBuffer)
-        end)
-        if not try_ok then
-            local e = try_error
-            local error = "Failed to set valid role"
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().AUTHENTICATIONERROR) then
-                self.logUtil:put(self.commonStrings.EXCEPTION, self, "validRole()", e)
-            end
-            return error
-        end
-end
-
-
-function AuthenticationHelper:invalidRole()
-        local try_ok, try_error = pcall(function()
-            self.weblisketSession:setAuthenticated(false)
-            local stringBuffer = StringMaker.new()
-            stringBuffer:append("Sorry your username and password is invalid on this page. ")
-            stringBuffer:append("Trying New login<p/>")
-            return tostring(stringBuffer)
-        end)
-        if not try_ok then
-            local e = try_error
-            local error = "Failed to set role invalid"
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().AUTHENTICATIONERROR) then
-                self.logUtil:put(self.commonStrings.EXCEPTION, self, "invalidRole()", e)
-            end
-            return error
-        end
-end
-
-
--- throws Exception
-function AuthenticationHelper:isAuthenticated()
-        if BooleanUtil.getInstance():getFromString(self.authenticated) then
-            return true
-        else
-            return false
-        end
-end
-
-
-function AuthenticationHelper:isAuthenticationSessionValid(roles)
-        local try_ok, try_error = pcall(function()
-            if self.role ~= nil then
-                if self:isAuthenticated() then
-                    if self.sessionUserName ~= nil then
-                        local basicUserRole = self.role:getBasicUserRole()
-                        local basicUserRoleArray = roles:toArray()
-                        local size = (basicUserRoleArray.n or #basicUserRoleArray)
-                        for index = 0, size - 1 do
-                            local mustBeOfRole = basicUserRoleArray[index + 1]
-                            if basicUserRole:equals(mustBeOfRole) then
-                                if basicUserRole:equals(UserRoleFactory.getInstance().CUSTOMER) then
-                                    local userEntityInterface = UserEntityFactory.getInstance()
-                                    local userInterface = userEntityInterface:getUser(self.sessionUserName)
-                                    if not userInterface:isSessionValid() then
-                                        return false
-                                    end
-                                end
-                                return true
-                            end
-                        end
-                    end
-                    return false
-                end
-            else
-                if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().AUTHENTICATION) then
-                    self.logUtil:putF("Role Is Not In Session", self, "isAuthenticationSessionValid()")
-                end
-            end
-            return false
-        end)
-        if not try_ok then
-            local e = try_error
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().AUTHENTICATIONERROR) then
-                self.logUtil:put(self.commonStrings.EXCEPTION, self, "isAuthenticatedSessionValid()", e)
-            end
-            return false
-        end
-end
-
-
-function AuthenticationHelper:nextAttempt()
-        if self.attemptsInteger ~= nil and math.tointeger(self.attemptsInteger // 1) > 0 then
-            self.weblisketSession:setAttempts(math.tointeger(self.attemptsInteger // 1) + 1)
-        else
-            self.weblisketSession:setAttempts(1)
-        end
-end
-
-
-function AuthenticationHelper:processIfNewLogin(userName, password)
-        local try_ok, try_error = pcall(function()
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().AUTHENTICATIONERROR) then
-                self.logUtil:putF("Starting: " .. userName, self, "processIfNewLogin()")
-            end
-            if userName ~= nil and ((userName < StringUtil.getInstance().EMPTY_STRING and -1) or (userName > StringUtil.getInstance().EMPTY_STRING and 1) or 0) ~= 0 and password ~= nil and ((password < StringUtil.getInstance().EMPTY_STRING and -1) or (password > StringUtil.getInstance().EMPTY_STRING and 1) or 0) ~= 0 then
-                local login = nil
-                local userEntityInterface = UserEntityFactory.getInstance()
-                login = userEntityInterface:login(userName, password)
-                if ((login < self.GLOBALS2.LOGINSUCCESS and -1) or (login > self.GLOBALS2.LOGINSUCCESS and 1) or 0) == 0 then
-                    local userInterface = userEntityInterface:getUser(userName)
-                    if userInterface:isSessionValid() then
-                        self.weblisketSession:setAttempts(0)
-                        return true
-                    end
-                end
-                self:nextAttempt()
-                return false
-            end
-            self:nextAttempt()
-            return false
-        end)
-        if not try_ok then
-            local e = try_error
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().AUTHENTICATIONERROR) then
-                self.logUtil:put(self.commonStrings.EXCEPTION, self, "processIfNewLogin()", e)
-            end
-            return false
-        end
-end
-
-
-function AuthenticationHelper:processInvalidation()
-        local try_ok, try_error = pcall(function()
-            if BooleanUtil.getInstance():getFromString(self.timeout) then
-                self:invalidateSession()
-                return true
-            end
-            do
-                self.weblisketSession:setTimeout(BooleanFactory.getInstance().TRUE_STRING)
-                return false
-            end
-        end)
-        if not try_ok then
-            local e = try_error
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().AUTHENTICATIONERROR) then
-                self.logUtil:put(self.commonStrings.EXCEPTION, self, "processInvalidation()", e)
-            end
-            return false
-        end
-end
+(define (AuthenticationHelper.jnew_2 jp1 jp2)
+  (JR.clinitChain TagHelper%)
+  (define this (new AuthenticationHelper% [jclass "AuthenticationHelper"]))
+  (AuthenticationHelper.jinit_2 this jp1 jp2)
+  this)
 
 
-function AuthenticationHelper:outputSessionInfo()
-        local try_ok, try_error = pcall(function()
-            local calendar = Calendar.getInstance()
-            local timeCreated = self.weblisketSession:getCreationTime()
-            local stringBuffer = StringMaker.new()
-            local lastAccess = self.weblisketSession:getLastAccessedTime()
-            stringBuffer:append("Time Since Last Access: " .. tostring((calendar:getTimeInMillis() - lastAccess)) .. "<br/>\n")
-            if self.role ~= nil then
-                stringBuffer:append("Auth: ")
-                stringBuffer:append(self.authenticated)
-                stringBuffer:append(" UserName: ")
-                stringBuffer:append(self.sessionUserName)
-                stringBuffer:append(" Role: ")
-                stringBuffer:append(tostring(self.role))
-                stringBuffer:append("<br/>\n")
-                stringBuffer:append("Time Left: ")
-                stringBuffer:appendlong(java_int((self.role:getSessionTimeout() - (calendar:getTimeInMillis() - timeCreated))))
-                stringBuffer:append("<br/>\n")
-                stringBuffer:append("Inactivity Time Allowed: ")
-                stringBuffer:appendlong(java_int(self.role:getSessionTimeout()))
-                stringBuffer:append("<br/>\n")
-                stringBuffer:append("Inactivity Time Allowed: ")
-                stringBuffer:appendlong(java_int(self.role:getSessionInactivityTimeout()))
-                stringBuffer:append("<br/>\n")
-            else
-                stringBuffer:append("Role Is Not Set<br/>\n")
-            end
-            return tostring(stringBuffer)
-        end)
-        if not try_ok then
-            local e = try_error
-            return "Error"
-        end
-end
-
-
-function AuthenticationHelper:getRole()
-        return self.role
-end
-
-return AuthenticationHelper
 

@@ -1,69 +1,63 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.business.advertisement.product
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.business.advertisement.product
 
-local TwoDimensionalConstraintInterface = require("org.allbinary.logic.control.contraints.size.TwoDimensionalConstraintInterface")
-local AdvertisementProductInterface = require("org.allbinary.business.advertisement.product.AdvertisementProductInterface")
+(require racket/class racket/lazy-require
+  "../../../../../allbinary_java.rkt"
+  "./AdvertisementProductInterface.rkt")
+(provide (all-defined-out))
+(provide (all-from-out "./AdvertisementProductInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define AdvertisementProduct%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.business.advertisement.product.AdvertisementProduct")
+    (field [f_type JR.null])
+    (field [f_link JR.null])
+    (field [f_number 0])
+    (field [f_constraint JR.null])
+    (define/public (jm_getType_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_type this)))))
+    (define/public (jm_getLink_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_link this)))))
+    (define/public (jm_getNumber_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_number this)))))
+    (define/public (jm_getTwoDimensionalConstraint_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_constraint this)))))))
+(define (AdvertisementProduct.jclassValue) AdvertisementProduct%)
+(JR.registerType "AdvertisementProduct" AdvertisementProduct%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local AdvertisementProduct = {}
-AdvertisementProduct.__index = AdvertisementProduct
-AdvertisementProduct.className = "AdvertisementProduct"
-
-function AdvertisementProduct:_init_fields()
-    self.type = nil
-    self.link = nil
-    self.number = 0
-    self.constraint = nil
-end
-
-
-function AdvertisementProduct.new()
-    local self = setmetatable({}, AdvertisementProduct)
-    self:_init_fields()
-    return self
-end
-
-
-function AdvertisementProduct:getType()
-        return self.type
-end
-
-
-function AdvertisementProduct:getLink()
-        return self.link
-end
-
-
-function AdvertisementProduct:getNumber()
-        return self.number
-end
+(define (AdvertisementProduct.jinit_0 this)
+    
+    
+    
+    
+    (let ()
+      (let/ec jreturn (void))))
+(define (AdvertisementProduct.jnew_0)
+  (define this (new AdvertisementProduct% [jclass "AdvertisementProduct"]))
+  (AdvertisementProduct.jinit_0 this)
+  this)
 
 
-function AdvertisementProduct:getTwoDimensionalConstraint()
-        return self.constraint
-end
-
-return AdvertisementProduct
 

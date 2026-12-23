@@ -1,230 +1,195 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package admin.taghelpers
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package admin.taghelpers
 
--- local HashMap = require("java.util.HashMap")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
--- local HttpServletRequest = require("javax.servlet.http.HttpServletRequest")
--- local PageContext = require("javax.servlet.jsp.PageContext")
-local EntryData = require("org.allbinary.business.entry.EntryData")
-local Portion = require("org.allbinary.business.installer.Portion")
-local NewUserFactory = require("org.allbinary.business.user.NewUserFactory")
-local UserData = require("org.allbinary.business.user.UserData")
-local UserInterface = require("org.allbinary.business.user.UserInterface")
-local UserName = require("org.allbinary.business.user.username.UserName")
-local UserEntityFactory = require("org.allbinary.data.tables.user.UserEntityFactory")
-local FREEBLISKET_PATH_GLOBALS = require("org.allbinary.globals.FREEBLISKET_PATH_GLOBALS")
-local URLGLOBALS = require("org.allbinary.globals.URLGLOBALS")
-local RequestParams = require("org.allbinary.logic.communication.http.request.RequestParams")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local AbSqlTableUtil = require("org.allbinary.logic.communication.sql.AbSqlTableUtil")
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local StringValidationUtil = require("org.allbinary.logic.string.StringValidationUtil")
-local Table = require("admin.taghelpers.Table")
+(require racket/class racket/lazy-require
+  "../../allbinary_java.rkt"
+  "../../java/util/HashMap.rkt"
+  "./Table.rkt")
+(lazy-require ["../../org/allbinary/business/entry/EntryData.rkt" (EntryData.jm_getInstance_0)])
+(lazy-require ["../../org/allbinary/business/installer/Portion.rkt" (Portion.jnew_1)])
+(lazy-require ["../../org/allbinary/business/user/NewUserFactory.rkt" (NewUserFactory.jm_getInstance_2)])
+(lazy-require ["../../org/allbinary/business/user/UserData.rkt" (UserData.jstatic_USERNAME)])
+(lazy-require ["../../org/allbinary/business/user/username/UserName.rkt" (UserName.jnew_1)])
+(lazy-require ["../../org/allbinary/data/tables/user/UserEntityFactory.rkt" (UserEntityFactory.jm_getInstance_0)])
+(lazy-require ["../../org/allbinary/globals/FREEBLISKET_PATH_GLOBALS.rkt" (FREEBLISKET_PATH_GLOBALS.jm_getInstance_0)])
+(lazy-require ["../../org/allbinary/globals/URLGLOBALS.rkt" (URLGLOBALS.jm_getMainPath_0)])
+(lazy-require ["../../org/allbinary/logic/communication/http/request/RequestParams.rkt" (RequestParams.jnew_1)])
+(lazy-require ["../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../org/allbinary/logic/communication/sql/AbSqlTableUtil.rkt" (AbSqlTableUtil.jm_getInstance_0)])
+(lazy-require ["../../org/allbinary/logic/string/StringMaker.rkt" (StringMaker.jnew_0)])
+(lazy-require ["../../org/allbinary/logic/string/StringValidationUtil.rkt" (StringValidationUtil.jm_getInstance_0)])
+(lazy-require ["../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.rkt" (LogConfigTypeFactory.jm_getInstance_0)])
+(lazy-require ["../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.rkt" (LogConfigTypes.jstatic_LOGGING)])
+(provide (all-defined-out))
+(provide (all-from-out "./Table.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define UserHelper%
+  (class Table%
+    (super-new)
+    (define/override (jm_getClass_0) "admin.taghelpers.UserHelper")
+    (field [f_logUtil JR.null])
+    (field [f_hashMap JR.null])
+    (field [f_pageContext JR.null])
+    (field [f_request JR.null])
+    (field [f_path JR.null])
+    (field [f_portion JR.null])
+    (define/override (jm_delete_0)
+    (let ([_requestHashMap JR.null][_userName JR.null][_stringBuffer JR.null][_success JR.null][_error JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (set! _error (JR.concat (JR.concat "Failed to remove user with " (UserData.jstatic_USERNAME)) " from User table"))
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLTAGSERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this "delete()" _e)))
+            (jreturn _error)))])
+            (set! _requestHashMap (JR.send (RequestParams.jnew_1 (JR.get-field f_request this)) jm_toHashMap_0))
+            (set! _userName (UserName.jnew_1 _requestHashMap))
+            (JR.send (UserEntityFactory.jm_getInstance_0) jm_deleteWhere_2 (UserData.jstatic_USERNAME) (JR.send _userName jm_get_0))
+            (set! _stringBuffer (StringMaker.jnew_0))
+            (JR.send _stringBuffer jm_append_1 "Successfully Removed the user with ")
+            (JR.send _stringBuffer jm_append_1 (UserData.jstatic_USERNAME))
+            (JR.send _stringBuffer jm_append_1 "=")
+            (JR.send _stringBuffer jm_append_1 (JR.send _userName jm_get_0))
+            (JR.send _stringBuffer jm_append_1 " from to the user table")
+            (set! _success (JR.send _stringBuffer jm_toString_0))
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLTAGS (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_putF_3 _success this "delete()")))
+            (jreturn _success)))))
+    (define/override (jm_insert_0)
+    (let ([_userInterface JR.null][_enable JR.null][_values JR.null][_success JR.null][_error JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (set! _error "Failed to add User")
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLTAGSERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this "add()" _e)))
+            (jreturn _error)))])
+            (set! _userInterface (NewUserFactory.jm_getInstance_2 (JR.get-field f_request this) (JR.get-field f_hashMap this)))
+            (set! _enable (JR.send (JR.get-field f_hashMap this) jm_get_1 (JR.get-field f_ENABLE (EntryData.jm_getInstance_0))))
+            (when (not (JR.send (StringValidationUtil.jm_getInstance_0) jm_isEmpty_1 _enable))
+                (begin
+                (JR.send _userInterface jm_setEnable_1 _enable)))
+            (set! _values (JR.send _userInterface jm_toVector_0))
+            (JR.send (UserEntityFactory.jm_getInstance_0) jm_insert_1 _values)
+            (set! _success "New User Successfully added to the Users Table")
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLTAGS (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_putF_3 _success this "add()")))
+            (jreturn _success)))))
+    (define/override (jm_update_0)
+    (let ([_user JR.null][_values JR.null][_success JR.null][_error JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (set! _error "Failed to add User")
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLTAGSERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this "update()" _e)))
+            (jreturn _error)))])
+            (set! _user (NewUserFactory.jm_getInstance_2 (JR.get-field f_request this) (JR.get-field f_hashMap this)))
+            (set! _values (JR.send _user jm_toHashMap_0))
+            (JR.send (UserEntityFactory.jm_getInstance_0) jm_update_2 (JR.send _user jm_getUserName_0) _values)
+            (set! _success "New User Successfully added to the Users Table")
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLTAGS (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_putF_3 _success this "update()")))
+            (jreturn _success)))))
+    (define/override (jm_drop_0)
+    (let ([_success JR.null][_error JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (set! _error "Failed to drop user table")
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_TAGHELPERERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this (JR.get-field f_DROP (JR.get-field f_commonStrings this)) _e)))
+            (jreturn _error)))])
+            (set! _success (JR.send (UserEntityFactory.jm_getInstance_0) jm_dropTable_0))
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_TAGHELPER (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_putF_3 _success this (JR.get-field f_DROP (JR.get-field f_commonStrings this)))))
+            (jreturn _success)))))
+    (define/override (jm_create_0)
+    (let ([_success JR.null][_error JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (set! _error "Failed to create user table")
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_TAGHELPERERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this "create()" _e)))
+            (jreturn _error)))])
+            (set! _success (JR.send (UserEntityFactory.jm_getInstance_0) jm_createTable_0))
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_TAGHELPER (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_putF_3 _success this "create()")))
+            (jreturn _success)))))
+    (define/override (jm_restore_0)
+    (let ([_success JR.null][_result JR.null][_error JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (set! _error "Failed to restore backup")
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_TAGHELPERERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this "restore()" _e)))
+            (jreturn _error)))])
+            (set! _success "Restore Successful")
+            (set! _result (JR.send (AbSqlTableUtil.jm_getInstance_0) jm_restoreTable_2 (UserEntityFactory.jm_getInstance_0) (JR.get-field f_portion this)))
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLTAGS (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_putF_3 _success this "restore()")))
+            (jreturn _result)))))
+    (define/override (jm_backup_0)
+    (let ([_success JR.null][_result JR.null][_error JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (set! _error "Failed to make backup")
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_TAGHELPERERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this "backup()" _e)))
+            (jreturn _error)))])
+            (set! _success "Restore Successful")
+            (set! _result (JR.send (AbSqlTableUtil.jm_getInstance_0) jm_backupTable_1 (UserEntityFactory.jm_getInstance_0)))
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_TAGHELPER (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_putF_3 _success this "backup()")))
+            (jreturn _result)))))))
+(define (UserHelper.jclassValue) UserHelper%)
+(JR.registerType "UserHelper" UserHelper%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! UserHelper% Table% #f)
 
-local UserHelper = {}
-UserHelper.__index = UserHelper
-UserHelper.className = "UserHelper"
-setmetatable(UserHelper, {__index = Table})
-
-function UserHelper:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.hashMap = nil
-    self.pageContext = nil
-    self.request = nil
-    self.path = nil
-    self.portion = nil
-end
-
-
-function UserHelper.new(hashMap, pageContext)
-    local self = setmetatable(Table.new(), UserHelper)
-    self:_init_fields()
-        self.hashMap = hashMap
-        self.pageContext = pageContext
-        self.request = pageContext:getRequest()
-        self.path = self.URLGLOBALS:getMainPath() + self.FREEBLISKET_PATH_GLOBALS:getInstance().XSLPATH
-        self.portion = Portion.new(hashMap)
-    return self
-end
-
-
-function UserHelper:delete()
-        local try_ok, try_error = pcall(function()
-            local requestHashMap = RequestParams.new(self.request):toHashMap()
-            local userName = UserName.new(requestHashMap)
-            UserEntityFactory.getInstance():deleteWhere(UserData.USERNAME, userName:get())
-            local stringBuffer = StringMaker.new()
-            stringBuffer:append("Successfully Removed the user with ")
-            stringBuffer:append(UserData.USERNAME)
-            stringBuffer:append("=")
-            stringBuffer:append(userName:get())
-            stringBuffer:append(" from to the user table")
-            local success = tostring(stringBuffer)
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLTAGS) then
-                self.logUtil:putF(success, self, "delete()")
-            end
-            return success
-        end)
-        if not try_ok then
-            local e = try_error
-            local error = "Failed to remove user with " .. tostring(UserData.USERNAME) .. " from User table"
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLTAGSERROR) then
-                self.logUtil:put(self.commonStrings.EXCEPTION, self, "delete()", e)
-            end
-            return error
-        end
-end
-
-
--- throws Exception
-function UserHelper:insert()
-        local try_ok, try_error = pcall(function()
-            local userInterface = NewUserFactory.getInstance(self.request, self.hashMap)
-            local enable = self.hashMap:get(EntryData.getInstance().ENABLE)
-            if not StringValidationUtil.getInstance():isEmpty(enable) then
-                userInterface:setEnable(enable)
-            end
-            local values = userInterface:toVector()
-            UserEntityFactory.getInstance():insert(values)
-            local success = "New User Successfully added to the Users Table"
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLTAGS) then
-                self.logUtil:putF(success, self, "add()")
-            end
-            return success
-        end)
-        if not try_ok then
-            local e = try_error
-            local error = "Failed to add User"
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLTAGSERROR) then
-                self.logUtil:put(self.commonStrings.EXCEPTION, self, "add()", e)
-            end
-            return error
-        end
-end
-
-
-function UserHelper:update()
-        local try_ok, try_error = pcall(function()
-            local user = NewUserFactory.getInstance(self.request, self.hashMap)
-            local values = user:toHashMap()
-            UserEntityFactory.getInstance():update(user:getUserName(), values)
-            local success = "New User Successfully added to the Users Table"
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLTAGS) then
-                self.logUtil:putF(success, self, "update()")
-            end
-            return success
-        end)
-        if not try_ok then
-            local e = try_error
-            local error = "Failed to add User"
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLTAGSERROR) then
-                self.logUtil:put(self.commonStrings.EXCEPTION, self, "update()", e)
-            end
-            return error
-        end
-end
-
-
-function UserHelper:drop()
-        local try_ok, try_error = pcall(function()
-            local success = UserEntityFactory.getInstance():dropTable()
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().TAGHELPER) then
-                self.logUtil:putF(success, self, self.commonStrings.DROP)
-            end
-            return success
-        end)
-        if not try_ok then
-            local e = try_error
-            local error = "Failed to drop user table"
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().TAGHELPERERROR) then
-                self.logUtil:put(self.commonStrings.EXCEPTION, self, self.commonStrings.DROP, e)
-            end
-            return error
-        end
-end
-
-
-function UserHelper:create()
-        local try_ok, try_error = pcall(function()
-            local success = UserEntityFactory.getInstance():createTable()
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().TAGHELPER) then
-                self.logUtil:putF(success, self, "create()")
-            end
-            return success
-        end)
-        if not try_ok then
-            local e = try_error
-            local error = "Failed to create user table"
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().TAGHELPERERROR) then
-                self.logUtil:put(self.commonStrings.EXCEPTION, self, "create()", e)
-            end
-            return error
-        end
-end
-
-
-function UserHelper:restore()
-        local try_ok, try_error = pcall(function()
-            local success = "Restore Successful"
-            local result = AbSqlTableUtil.getInstance():restoreTable(UserEntityFactory.getInstance(), self.portion)
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLTAGS) then
-                self.logUtil:putF(success, self, "restore()")
-            end
-            return result
-        end)
-        if not try_ok then
-            local e = try_error
-            local error = "Failed to restore backup"
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().TAGHELPERERROR) then
-                self.logUtil:put(self.commonStrings.EXCEPTION, self, "restore()", e)
-            end
-            return error
-        end
-end
+(define (UserHelper.jinit_2 this _hashMap _pageContext)
+  (Table.jinit_0 this)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    
+    
+    
+    
+    
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_hashMap this _hashMap)
+        (JR.set-field! f_pageContext this _pageContext)
+        (JR.set-field! f_request this (JR.send _pageContext jm_getRequest_0))
+        (JR.set-field! f_path this (JR.concat (URLGLOBALS.jm_getMainPath_0) (JR.get-field f_XSLPATH (FREEBLISKET_PATH_GLOBALS.jm_getInstance_0))))
+        (JR.set-field! f_portion this (Portion.jnew_1 _hashMap)))))
+(define (UserHelper.jnew_2 _hashMap _pageContext)
+  (JR.clinitChain Table%)
+  (define this (new UserHelper% [jclass "UserHelper"]))
+  (UserHelper.jinit_2 this _hashMap _pageContext)
+  this)
 
 
-function UserHelper:backup()
-        local try_ok, try_error = pcall(function()
-            local success = "Restore Successful"
-            local result = AbSqlTableUtil.getInstance():backupTable(UserEntityFactory.getInstance())
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().TAGHELPER) then
-                self.logUtil:putF(success, self, "backup()")
-            end
-            return result
-        end)
-        if not try_ok then
-            local e = try_error
-            local error = "Failed to make backup"
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().TAGHELPERERROR) then
-                self.logUtil:put(self.commonStrings.EXCEPTION, self, "backup()", e)
-            end
-            return error
-        end
-end
-
-return UserHelper
 

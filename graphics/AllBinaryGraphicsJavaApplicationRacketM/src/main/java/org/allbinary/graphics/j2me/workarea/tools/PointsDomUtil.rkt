@@ -1,113 +1,113 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.graphics.j2me.workarea.tools
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.graphics.j2me.workarea.tools
 
-local GPoint = require("org.allbinary.graphics.GPoint")
-local PointFactory = require("org.allbinary.graphics.PointFactory")
-local WorkAreaJPanel = require("org.allbinary.graphics.j2me.workarea.WorkAreaJPanel")
-local CanvasDom = require("org.allbinary.graphics.j2me.workarea.canvas.CanvasDom")
-local PositionStrings = require("org.allbinary.math.PositionStrings")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local Node = require("org.w3c.dom.Node")
+(require racket/class racket/lazy-require
+  "../../../../../../allbinary_java.rkt"
+  "../../../../../../java/lang/Integer.rkt"
+  "../../../../../../java/lang/Double.rkt")
+(lazy-require ["../../../../../../org/allbinary/graphics/PointFactory.rkt" (PointFactory.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/graphics/j2me/workarea/WorkAreaJPanel.rkt" (WorkAreaJPanel.jm_getDocument_0)])
+(lazy-require ["../../../../../../org/allbinary/math/PositionStrings.rkt" (PositionStrings.jm_getInstance_0)])
+(lazy-require ["./PointsUtil.rkt" (PointsUtil.jm_getInstance_0)])
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define PointsDomUtil%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.j2me.workarea.tools.PointsDomUtil")
+    (field [f_LINES JR.null])
+    (field [f_POINTONE JR.null])
+    (field [f_POINTTWO JR.null])
+    (field [f_ROTATEDPOINTONE JR.null])
+    (field [f_ROTATEDPOINTTWO JR.null])
+    (field [f_LINE JR.null])
+    (define/public (jm_toDom_2 _canvasDom _pointVector)
+    (let ([_tempPointVector JR.null][_document JR.null][_linesNode JR.null][_size2 JR.null][_size JR.null][_firstPoint JR.null][_rotatedFirstPoint JR.null][_index JR.null][_lineNode JR.null][_rotatedSecondPoint JR.null][_secondPoint JR.null][_pointOneNode JR.null][_pointTwoNode JR.null][_rotatedPointOneNode JR.null][_rotatedPointTwoNode JR.null])
+      (let/ec jreturn
+        (set! _tempPointVector (JR.send (PointsUtil.jm_getInstance_0) jm_doTransforms_3 _pointVector (JR.send _canvasDom jm_getAngle_0) (JR.send (PointFactory.jm_getInstance_0) jm_createXY_2 (JR.send (JR.send _canvasDom jm_getDimension_0) jm_getWidth_0) (JR.send (JR.send _canvasDom jm_getDimension_0) jm_getHeight_0))))
+        (set! _document (WorkAreaJPanel.jm_getDocument_0))
+        (set! _linesNode (JR.send _document jm_createElement_1 (JR.get-field f_LINES this)))
+        (set! _size2 (JR.send _tempPointVector jm_size_0))
+        (set! _size (JR.send _pointVector jm_size_0))
+        (set! _firstPoint JR.null)
+        (set! _rotatedFirstPoint JR.null)
+        (set! _index 0)
+        (when (and (< _index _size) (< _index _size2))
+            (begin
+            (set! _rotatedFirstPoint (JR.send _tempPointVector jm_get_1 _index))
+            (set! _firstPoint (JR.send _pointVector jm_get_1 _index))
+            (set! _index (JR.i32 (+ _index 1)))))
+        (let/ec jbreak (let jloop () (when (and (< _index _size) (< _index _size2))
+                (let/ec jcontinue
+            (set! _lineNode (JR.send _document jm_createElement_1 (JR.get-field f_LINE this)))
+            (set! _rotatedSecondPoint (JR.send _tempPointVector jm_get_1 _index))
+            (set! _secondPoint (JR.send _pointVector jm_get_1 _index))
+            (set! _pointOneNode (JR.send this jm_getPointNode_2 _firstPoint (JR.get-field f_POINTONE this)))
+            (set! _pointTwoNode (JR.send this jm_getPointNode_2 _secondPoint (JR.get-field f_POINTTWO this)))
+            (set! _rotatedPointOneNode (JR.send this jm_getPointNode_2 _rotatedFirstPoint (JR.get-field f_ROTATEDPOINTONE this)))
+            (set! _rotatedPointTwoNode (JR.send this jm_getPointNode_2 _rotatedSecondPoint (JR.get-field f_ROTATEDPOINTTWO this)))
+            (JR.send _lineNode jm_appendChild_1 _pointOneNode)
+            (JR.send _lineNode jm_appendChild_1 _pointTwoNode)
+            (JR.send _lineNode jm_appendChild_1 _rotatedPointOneNode)
+            (JR.send _lineNode jm_appendChild_1 _rotatedPointTwoNode)
+            (set! _firstPoint _secondPoint)
+            (set! _rotatedFirstPoint _rotatedSecondPoint)
+            (JR.send _linesNode jm_appendChild_1 _lineNode)
+            (set! _index (JR.i32 (+ _index 1)))) (jloop))))
+        (jreturn _linesNode))))
+    (define/public (jm_getPointNode_2 _point _pointName)
+    (let ([_document JR.null][_pointNode JR.null][_xNode JR.null][_xTextNode JR.null][_yNode JR.null][_yTextNode JR.null])
+      (let/ec jreturn
+        (set! _document (WorkAreaJPanel.jm_getDocument_0))
+        (set! _pointNode (JR.send _document jm_createElement_1 _pointName))
+        (set! _xNode (JR.send _document jm_createElement_1 (JR.get-field f_X (PositionStrings.jm_getInstance_0))))
+        (set! _xTextNode (JR.send _document jm_createTextNode_1 (JR.str (JR.send _point jm_getX_0))))
+        (JR.send _xNode jm_appendChild_1 _xTextNode)
+        (set! _yNode (JR.send _document jm_createElement_1 (JR.get-field f_Y (PositionStrings.jm_getInstance_0))))
+        (set! _yTextNode (JR.send _document jm_createTextNode_1 (JR.str (JR.send _point jm_getY_0))))
+        (JR.send _yNode jm_appendChild_1 _yTextNode)
+        (JR.send _pointNode jm_appendChild_1 _xNode)
+        (JR.send _pointNode jm_appendChild_1 _yNode)
+        (jreturn _pointNode))))))
+(define (PointsDomUtil.jclassValue) PointsDomUtil%)
+(JR.registerType "PointsDomUtil" PointsDomUtil%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define PointsDomUtil.jcell_instance 'jnone)
+(define (PointsDomUtil.jstatic_instance)
+  (when (eq? PointsDomUtil.jcell_instance 'jnone) (set! PointsDomUtil.jcell_instance (PointsDomUtil.jnew_0)))
+  PointsDomUtil.jcell_instance)
+(define (PointsDomUtil.jsetstatic_instance value) (set! PointsDomUtil.jcell_instance value))
 
-local PointsDomUtil = {}
-PointsDomUtil.__index = PointsDomUtil
-PointsDomUtil.className = "PointsDomUtil"
+(define (PointsDomUtil.jinit_0 this)
+    (set-field! f_LINES this "lines")
+    (set-field! f_POINTONE this "pointOne")
+    (set-field! f_POINTTWO this "pointTwo")
+    (set-field! f_ROTATEDPOINTONE this "rotatedPointOne")
+    (set-field! f_ROTATEDPOINTTWO this "rotatedPointTwo")
+    (set-field! f_LINE this "line")
+  (void))
+(define (PointsDomUtil.jnew_0)
+  (define this (new PointsDomUtil% [jclass "PointsDomUtil"]))
+  (PointsDomUtil.jinit_0 this)
+  this)
 
-function PointsDomUtil:_init_fields()
-    self.LINES = "lines"
-    self.POINTONE = "pointOne"
-    self.POINTTWO = "pointTwo"
-    self.ROTATEDPOINTONE = "rotatedPointOne"
-    self.ROTATEDPOINTTWO = "rotatedPointTwo"
-    self.LINE = "line"
-end
-
-function PointsDomUtil.new()
-    local self = setmetatable({}, PointsDomUtil)
-    self:_init_fields()
-    return self
-end
-
-
-function PointsDomUtil.getInstance()
-        return PointsDomUtil.instance
-end
+(define (PointsDomUtil.jm_getInstance_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (PointsDomUtil.jstatic_instance)))))
 
 
--- throws Exception
-function PointsDomUtil:toDom(canvasDom, pointVector)
-        local tempPointVector = PointsUtil.getInstance():doTransforms(pointVector, canvasDom:getAngle(), PointFactory.getInstance():createXY(canvasDom:getDimension():getWidth(), canvasDom:getDimension():getHeight()))
-        local document = WorkAreaJPanel.getDocument()
-        local linesNode = document:createElement(self.LINES)
-        local size2 = tempPointVector:size()
-        local size = pointVector:size()
-        local firstPoint = nil
-        local rotatedFirstPoint = nil
-        local index = 0
-        if index < size and index < size2 then
-            rotatedFirstPoint = tempPointVector:get(index)
-            firstPoint = pointVector:get(index)
-            index = index + 1
-        end
-        while index < size and index < size2 do
-            local lineNode = document:createElement(self.LINE)
-            local rotatedSecondPoint = tempPointVector:get(index)
-            local secondPoint = pointVector:get(index)
-            local pointOneNode = self:getPointNode(firstPoint, self.POINTONE)
-            local pointTwoNode = self:getPointNode(secondPoint, self.POINTTWO)
-            local rotatedPointOneNode = self:getPointNode(rotatedFirstPoint, self.ROTATEDPOINTONE)
-            local rotatedPointTwoNode = self:getPointNode(rotatedSecondPoint, self.ROTATEDPOINTTWO)
-            lineNode:appendChild(pointOneNode)
-            lineNode:appendChild(pointTwoNode)
-            lineNode:appendChild(rotatedPointOneNode)
-            lineNode:appendChild(rotatedPointTwoNode)
-            firstPoint = secondPoint
-            rotatedFirstPoint = rotatedSecondPoint
-            linesNode:appendChild(lineNode)
-            index = index + 1
-        end
-        return linesNode
-end
-
-
-function PointsDomUtil:getPointNode(point, pointName)
-        local document = WorkAreaJPanel.getDocument()
-        local pointNode = document:createElement(pointName)
-        local xNode = document:createElement(PositionStrings.getInstance().X)
-        local xTextNode = document:createTextNode(tostring(point:getX()))
-        xNode:appendChild(xTextNode)
-        local yNode = document:createElement(PositionStrings.getInstance().Y)
-        local yTextNode = document:createTextNode(tostring(point:getY()))
-        yNode:appendChild(yTextNode)
-        pointNode:appendChild(xNode)
-        pointNode:appendChild(yNode)
-        return pointNode
-end
-
-PointsDomUtil.instance = PointsDomUtil.new()
-
-return PointsDomUtil
 

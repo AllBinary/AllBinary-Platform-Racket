@@ -1,112 +1,91 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.logic.system.security.licensing.registration
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.system.security.licensing.registration
 
-local StringUtil = require("org.allbinary.logic.string.StringUtil")
--- local IOException = require("java.io.IOException")
-local XmlRpcClient = require("org.apache.xmlrpc.XmlRpcClient")
-local XmlRpcException = require("org.apache.xmlrpc.XmlRpcException")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
-local CryptInterface = require("org.allbinary.init.crypt.jcehelper.CryptInterface")
-local CommonLabels = require("org.allbinary.string.CommonLabels")
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local XmlRpcAbeClient = require("org.allbinary.logic.communication.xmlrpc.XmlRpcAbeClient")
-local ExceptionUtil = require("org.allbinary.logic.java.exception.ExceptionUtil")
-local AbeClientInformationInterface = require("org.allbinary.logic.system.security.licensing.AbeClientInformationInterface")
-local ABHashtable = require("org.allbinary.util.ABHashtable")
+(require racket/class racket/lazy-require
+  "../../../../../../../allbinary_java.rkt"
+  "../../../../../../../java/io/IOException.rkt"
+  "../../../../../../../org/allbinary/logic/communication/xmlrpc/XmlRpcAbeClient.rkt")
+(lazy-require ["../../../../../../../org/allbinary/logic/string/StringUtil.rkt" (StringUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../../org/apache/xmlrpc/XmlRpcClient.rkt" (XmlRpcClient.jnew_1)])
+(lazy-require ["../../../../../../../org/allbinary/util/BasicArrayListD.rkt" (BasicArrayListD.jnew_0)])
+(lazy-require ["../../../../../../../org/allbinary/string/CommonLabels.rkt" (CommonLabels.jm_getInstance_0)])
+(lazy-require ["../../../../../../../org/allbinary/logic/string/StringMaker.rkt" (StringMaker.jnew_0)])
+(lazy-require ["../../../../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../../org/allbinary/logic/java/exception/ExceptionUtil.rkt" (ExceptionUtil.jm_getInstance_0)])
+(provide (all-defined-out))
+(provide (all-from-out "../../../../../../../org/allbinary/logic/communication/xmlrpc/XmlRpcAbeClient.rkt"))
 
--- Java library Throwable. tostring gives the message like Java getMessage.
-local function java_exception(className, message, cause)
-    if cause == nil and type(message) == "table" then
-        cause = message
-        message = tostring(message)
-    end
-    local exception = {className = className, message = message, cause = cause}
-    function exception:getMessage() return self.message end
-    function exception:getCause() return self.cause end
-    function exception:printStackTrace() print(debug.traceback(tostring(self))) end
-    return setmetatable(exception, {__tostring = function(self) if self.message ~= nil then return tostring(self.message) end return self.className end})
-end
+(define XmlRpcRemoteLicenseRegistrationClient%
+  (class XmlRpcAbeClient%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.system.security.licensing.registration.XmlRpcRemoteLicenseRegistrationClient")
+    (field [f_PAGE JR.null])
+    (define/public (jm_get_2 _anyType _cryptInterface)
+    (let ([_server JR.null][_stringBuffer JR.null][_param JR.null][_serverUrl JR.null][_index JR.null][_xmlRpcClient JR.null][_hashtable JR.null][_result JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "IOException")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat (JR.str (JR.get-field f_TRYING_OTHER_SERVERS this)) (JR.send (ExceptionUtil.jm_getInstance_0) jm_getStackTrace_1 _e)) this (JR.get-field f_GET (JR.get-field f_commonStrings this)))
+            (if (not (JR.send (JR.send _e jm_getMessage_0) jm_startsWith_1 (JR.get-field f_HOST_NOT_RESOLVED this)))
+                (begin
+                (jreturn (JR.send this jm_tryAnother_1 _anyType)))
+                (begin
+                (raise (JR.newException "Exception" (JR.get-field f_HOST_NOT_RESOLVED_MSG this)))))))][(lambda (jerror) (JR.catches? jerror "XmlRpcException")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_SERVER_REPORTED_ERROR this) this (JR.get-field f_GET (JR.get-field f_commonStrings this)) _e)
+            (jreturn (JR.send this jm_tryAnother_1 _anyType))))][(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_UNKNOWN_ERROR this) this (JR.get-field f_GET (JR.get-field f_commonStrings this)) _e)
+            (jreturn (JR.send this jm_tryAnother_1 _anyType))))])
+            (set! _server (JR.send (JR.send this jm_getClientInfo_0) jm_getLicenseServer_1 (JR.send this jm_getServer_0)))
+            (set! _stringBuffer (StringMaker.jnew_0))
+            (JR.send _stringBuffer jm_append_1 (JR.get-field f_TRYING this))
+            (JR.send _stringBuffer jm_appendint_1 (JR.send this jm_getServer_0))
+            (JR.send _stringBuffer jm_append_1 (JR.get-field f_SEP this))
+            (JR.send _stringBuffer jm_append_1 _server)
+            (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat (JR.get-field f_START_LABEL (CommonLabels.jm_getInstance_0)) (JR.send _stringBuffer jm_toString_0)) this (JR.get-field f_GET (JR.get-field f_commonStrings this)))
+            (set! _param (BasicArrayListD.jnew_0))
+            (set! _serverUrl (JR.send (JR.send this jm_getClientInfo_0) jm_getLicenseServer_1 (JR.send this jm_getServer_0)))
+            (set! _index (JR.lastIndexOf _serverUrl "/"))
+            (set! _serverUrl (JR.concat (JR.substring _serverUrl 0 (JR.i32 (+ _index 1))) (JR.get-field f_PAGE this)))
+            (set! _xmlRpcClient (XmlRpcClient.jnew_1 _serverUrl))
+            (JR.send this jm_setClient_1 _xmlRpcClient)
+            (JR.send _xmlRpcClient jm_setBasicAuthentication_2 (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)) (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
+            (set! _hashtable _anyType)
+            (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat (JR.str (JR.get-field f_CLIENT_INFO this)) (JR.send _hashtable jm_toString_0)) this (JR.get-field f_GET (JR.get-field f_commonStrings this)))
+            (JR.send _param jm_add_1 _hashtable)
+            (set! _result (JR.send _xmlRpcClient jm_executeWithCrypt_3 (JR.send this jm_getRemoteMethod_0) _param _cryptInterface))
+            (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat (JR.str (JR.get-field f_RESULT this)) (JR.toString _result)) this (JR.get-field f_GET (JR.get-field f_commonStrings this)))
+            (XmlRpcAbeClient.jsetstatic_isOnline #t)
+            (jreturn _result)))))))
+(define (XmlRpcRemoteLicenseRegistrationClient.jclassValue) XmlRpcRemoteLicenseRegistrationClient%)
+(JR.registerType "XmlRpcRemoteLicenseRegistrationClient" XmlRpcRemoteLicenseRegistrationClient%)
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(JR.registerClass! XmlRpcRemoteLicenseRegistrationClient% XmlRpcAbeClient% #f)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local XmlRpcRemoteLicenseRegistrationClient = {}
-XmlRpcRemoteLicenseRegistrationClient.__index = XmlRpcRemoteLicenseRegistrationClient
-XmlRpcRemoteLicenseRegistrationClient.className = "XmlRpcRemoteLicenseRegistrationClient"
-setmetatable(XmlRpcRemoteLicenseRegistrationClient, {__index = XmlRpcAbeClient})
-
-function XmlRpcRemoteLicenseRegistrationClient:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.PAGE = "licenseregistrationserverssl.php"
-end
+(define (XmlRpcRemoteLicenseRegistrationClient.jinit_1 this _clientInfo)
+  (XmlRpcAbeClient.jinit_2 this _clientInfo "LicenseRegistrationServer.process")
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_PAGE this "licenseregistrationserverssl.php")
+    (let ()
+      (let/ec jreturn
+        (void)
+        (JR.send this jm_setServer_1 0))))
+(define (XmlRpcRemoteLicenseRegistrationClient.jnew_1 _clientInfo)
+  (JR.clinitChain XmlRpcAbeClient%)
+  (define this (new XmlRpcRemoteLicenseRegistrationClient% [jclass "XmlRpcRemoteLicenseRegistrationClient"]))
+  (XmlRpcRemoteLicenseRegistrationClient.jinit_1 this _clientInfo)
+  this)
 
 
-function XmlRpcRemoteLicenseRegistrationClient.new(clientInfo)
-    local self = setmetatable(XmlRpcAbeClient.new(clientInfo, "LicenseRegistrationServer.process"), XmlRpcRemoteLicenseRegistrationClient)
-    self:_init_fields()
-        -- super(...) made self above
-        self:setServer(0)
-    return self
-end
-
-
--- throws Exception
-function XmlRpcRemoteLicenseRegistrationClient:get(anyType, cryptInterface)
-        local try_ok, try_error = pcall(function()
-            local server = self:getClientInfo():getLicenseServer(self:getServer())
-            local stringBuffer = StringMaker.new()
-            stringBuffer:append(self.TRYING)
-            stringBuffer:appendint(java_int(self:getServer()))
-            stringBuffer:append(SEP)
-            stringBuffer:append(server)
-            self.logUtil:putF(tostring(CommonLabels.getInstance().START_LABEL) .. tostring(stringBuffer), self, self.commonStrings.GET)
-            local param = BasicArrayListD.new()
-            local serverUrl = self:getClientInfo():getLicenseServer(self:getServer())
-            local index = serverUrl:lastIndexOf("/")
-            serverUrl = string.sub(serverUrl, (0) + 1, index + 1) .. self.PAGE
-            local xmlRpcClient = XmlRpcClient.new(serverUrl)
-            self:setClient(xmlRpcClient)
-            xmlRpcClient:setBasicAuthentication(StringUtil.getInstance().EMPTY_STRING, StringUtil.getInstance().EMPTY_STRING)
-            local hashtable = anyType
-            self.logUtil:putF(tostring(self.CLIENT_INFO) .. tostring(hashtable), self, self.commonStrings.GET)
-            param:add(hashtable)
-            local result = xmlRpcClient:executeWithCrypt(self:getRemoteMethod(), param, cryptInterface)
-            self.logUtil:putF(tostring(self.RESULT) .. tostring(result), self, self.commonStrings.GET)
-            self.isOnline = true
-            return result
-        end)
-        if not try_ok then
-            local e = try_error
-            self.logUtil:putF(self.TRYING_OTHER_SERVERS + ExceptionUtil.getInstance():getStackTrace(e), self, self.commonStrings.GET)
-            if not tostring(e):startsWith(self.HOST_NOT_RESOLVED) then
-                return self:tryAnother(anyType)
-            else
-                error(java_exception("Exception", self.HOST_NOT_RESOLVED_MSG), 0)
-            end
-        end
-end
-
-return XmlRpcRemoteLicenseRegistrationClient
 

@@ -1,52 +1,46 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.logic.visual.dhtml.html
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.visual.dhtml.html
 
--- local HashMap = require("java.util.HashMap")
-local StdUtil = require("org.allbinary.logic.StdUtil")
+(require racket/class racket/lazy-require
+  "../../../../../../allbinary_java.rkt"
+  "../../../../../../java/util/HashMap.rkt")
+(lazy-require ["../../../../../../org/allbinary/logic/StdUtil.rkt" (StdUtil.jm_getInstance_0)])
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define HtmlTag%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.visual.dhtml.html.HtmlTag")
+    (field [f_otherAttributes JR.null])
+    (define/public (jm_addAttribute_2 _key _value)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_otherAttributes this) jm_put_2 _key _value))))))
+(define (HtmlTag.jclassValue) HtmlTag%)
+(JR.registerType "HtmlTag" HtmlTag%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local HtmlTag = {}
-HtmlTag.__index = HtmlTag
-HtmlTag.className = "HtmlTag"
-
-function HtmlTag:_init_fields()
-    self.otherAttributes = nil
-end
-
-
-function HtmlTag.new()
-    local self = setmetatable({}, HtmlTag)
-    self:_init_fields()
-        self.otherAttributes = StdUtil.getInstance():createHashMap()
-    return self
-end
+(define (HtmlTag.jinit_0 this)
+    
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_otherAttributes this (JR.send (StdUtil.jm_getInstance_0) jm_createHashMap_0)))))
+(define (HtmlTag.jnew_0)
+  (define this (new HtmlTag% [jclass "HtmlTag"]))
+  (HtmlTag.jinit_0 this)
+  this)
 
 
-function HtmlTag:addAttribute(key, value)
-        self.otherAttributes:put(key, value)
-end
-
-return HtmlTag
 

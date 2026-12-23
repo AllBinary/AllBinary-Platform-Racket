@@ -31,7 +31,7 @@
     (let ([_indexedAnimationBehavior JR.null])
       (let/ec jreturn
         (set! _indexedAnimationBehavior (JR.get-field f_animationBehaviorP this))
-        (JR.set-field! f_loopIndex _indexedAnimationBehavior (JR.i32 (+ (JR.get-field f_loopIndex _indexedAnimationBehavior) 1))))))
+        (JR.update! (JR.get-field f_loopIndex _indexedAnimationBehavior) jold (JR.i32 (+ jold 1))))))
     (define/public (jm_setLastFrame_0)
     (let ()
       (let/ec jreturn (void))))

@@ -1,67 +1,60 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.media.image
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.media.image
+
+(require racket/class racket/lazy-require
+  "../../../../allbinary_java.rkt"
+  "../../../../java/lang/Integer.rkt")
+(provide (all-defined-out))
+
+(define ImageUnifierCell%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.image.ImageUnifierCell")
+    (field [f_width JR.null])
+    (field [f_height JR.null])
+    (define/public (jm_getWidth_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_width this)))))
+    (define/public (jm_setWidth_1 _width)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_width this _width))))
+    (define/public (jm_getHeight_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_height this)))))
+    (define/public (jm_setHeight_1 _height)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_height this _height))))))
+(define (ImageUnifierCell.jclassValue) ImageUnifierCell%)
+(JR.registerType "ImageUnifierCell" ImageUnifierCell%)
+
+(define (ImageUnifierCell.jinit_2 this _width _height)
+    
+    
+    (let ()
+      (let/ec jreturn
+        (JR.send this jm_setWidth_1 _width)
+        (JR.send this jm_setHeight_1 _height))))
+(define (ImageUnifierCell.jnew_2 _width _height)
+  (define this (new ImageUnifierCell% [jclass "ImageUnifierCell"]))
+  (ImageUnifierCell.jinit_2 this _width _height)
+  this)
 
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
-
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local ImageUnifierCell = {}
-ImageUnifierCell.__index = ImageUnifierCell
-ImageUnifierCell.className = "ImageUnifierCell"
-
-function ImageUnifierCell:_init_fields()
-    self.width = nil
-    self.height = nil
-end
-
-
-function ImageUnifierCell.new(width, height)
-    local self = setmetatable({}, ImageUnifierCell)
-    self:_init_fields()
-        self:setWidth(width)
-        self:setHeight(height)
-    return self
-end
-
-
-function ImageUnifierCell:getWidth()
-        return self.width
-end
-
-
-function ImageUnifierCell:setWidth(width)
-        self.width = width
-end
-
-
-function ImageUnifierCell:getHeight()
-        return self.height
-end
-
-
-function ImageUnifierCell:setHeight(height)
-        self.height = height
-end
-
-return ImageUnifierCell
 

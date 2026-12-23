@@ -1,42 +1,44 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---   
--- Generated Code Do Not Modify
--- package org.allbinary.logic.system.security.licensing
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;   
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.system.security.licensing
 
-local AbeClientInformation = require("org.allbinary.logic.system.security.licensing.AbeClientInformation")
+(require racket/class racket/lazy-require
+  "../../../../../../allbinary_java.rkt"
+  "./AbeClientInformation.rkt")
+(provide (all-defined-out))
+(provide (all-from-out "./AbeClientInformation.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define TestClientInformation%
+  (class AbeClientInformation%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.system.security.licensing.TestClientInformation")))
+(define (TestClientInformation.jclassValue) TestClientInformation%)
+(JR.registerType "TestClientInformation" TestClientInformation%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! TestClientInformation% AbeClientInformation% #f)
 
-local TestClientInformation = {}
-TestClientInformation.__index = TestClientInformation
-TestClientInformation.className = "TestClientInformation"
-setmetatable(TestClientInformation, {__index = AbeClientInformation})
+(define (TestClientInformation.jinit_0 this)
+  (AbeClientInformation.jinit_4 this "Test App Name" "0.0.1" "Test App Name 0.0.1" "TA")
+    (let ()
+      (let/ec jreturn
+        (void))))
+(define (TestClientInformation.jnew_0)
+  (JR.clinitChain AbeClientInformation%)
+  (define this (new TestClientInformation% [jclass "TestClientInformation"]))
+  (TestClientInformation.jinit_0 this)
+  this)
 
 
-function TestClientInformation.new()
-    local self = setmetatable(AbeClientInformation.new("Test App Name", "0.0.1", "Test App Name 0.0.1", "TA"), TestClientInformation)
-        -- super(...) made self above
-    return self
-end
-
-return TestClientInformation
 

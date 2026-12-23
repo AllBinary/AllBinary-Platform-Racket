@@ -47,7 +47,7 @@
     (let ([_outputStream JR.null])
       (let/ec jreturn
         (set! _outputStream _outputStream2)
-        (dynamic-wind void (lambda () (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+        (dynamic-wind void (lambda () (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (raise _e)))])
             (JR.send this jm_get_3 _inputStream _outputStream _byteArray)
             (jreturn (JR.send _outputStream jm_toByteArray_0))))
@@ -56,7 +56,7 @@
     (define/public (jm_close_1 _closeable)
     (let ([_commonStrings JR.null])
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (set! _commonStrings (CommonStrings.jm_getInstance_0))
             (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION _commonStrings) this (JR.get-field f_CLOSE _commonStrings) _e)
             (jreturn #f)))])

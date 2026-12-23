@@ -131,7 +131,7 @@
     (define/override (jm_showNotify_0)
     (let ()
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this "showNotify" _e)))])
             (JR.send this jm_stopWaiting_0)))))
     (define/public (jm_stopWaiting_0)
@@ -141,8 +141,7 @@
         (JR.synchronized this (lambda () (void)
             (JR.send (JR.get-field f_threadObjectUtil this) jm_notifyObject_1 this)))
         (JR.send this jm_repaint_0))))
-    (define/override (jm_waitOnNotify_1 _wait)
-      (if (and (exact-integer? _wait)) (let () 
+    (define/public (jm_waitOnNotify_1 _wait)
     (let ()
       (let/ec jreturn
         (when (not (JR.get-field f_notified this))
@@ -151,7 +150,7 @@
                 (begin
                 (JR.send (JR.get-field f_threadObjectUtil this) jm_waitObjectFor_2 this (JR.castIntegral 'LONG _wait)))
                 (begin
-                (JR.send (JR.get-field f_threadObjectUtil this) jm_waitObject_1 this)))))))) (super jm_waitOnNotify_1 _wait)))
+                (JR.send (JR.get-field f_threadObjectUtil this) jm_waitObject_1 this))))))))
     (define/public (jm_processSleep_0)
     (let ()
       (let/ec jreturn

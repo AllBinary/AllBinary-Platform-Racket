@@ -53,7 +53,6 @@
 
 (define BufferedGameCanvasPaintHelper.jcell_MAX_IMAGES 'jnone)
 (define (BufferedGameCanvasPaintHelper.jstatic_MAX_IMAGES)
-  (JR.clinitChain ProcessPaintable%)
   (when (eq? BufferedGameCanvasPaintHelper.jcell_MAX_IMAGES 'jnone) (set! BufferedGameCanvasPaintHelper.jcell_MAX_IMAGES 4))
   BufferedGameCanvasPaintHelper.jcell_MAX_IMAGES)
 (define (BufferedGameCanvasPaintHelper.jsetstatic_MAX_IMAGES value)

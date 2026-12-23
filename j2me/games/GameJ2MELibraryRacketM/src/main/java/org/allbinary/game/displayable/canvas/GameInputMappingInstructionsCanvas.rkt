@@ -74,7 +74,6 @@
 
 (define GameInputMappingInstructionsCanvas.jcell_NAME 'jnone)
 (define (GameInputMappingInstructionsCanvas.jstatic_NAME)
-  (JR.clinitChain GameCommandCanvas%)
   (when (eq? GameInputMappingInstructionsCanvas.jcell_NAME 'jnone) (set! GameInputMappingInstructionsCanvas.jcell_NAME "GameInputMappingInstructionsCanvas"))
   GameInputMappingInstructionsCanvas.jcell_NAME)
 (define (GameInputMappingInstructionsCanvas.jsetstatic_NAME value)

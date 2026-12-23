@@ -1,127 +1,115 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2011 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.data.tables.user.commerce.money.payment.transaction
+#lang racket/base
+;; 
+;; AllBinary Open License Version 1 
+;; Copyright (c) 2011 AllBinary 
+;;  
+;; By agreeing to this license you and any business entity you represent are 
+;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;  
+;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;  
+;; Created By: Travis Berthelot 
+;;   
+;; Generated Code Do Not Modify
+;; package org.allbinary.data.tables.user.commerce.money.payment.transaction
 
--- local Calendar = require("java.util.Calendar")
--- local HashMap = require("java.util.HashMap")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
-local EntryData = require("org.allbinary.business.entry.EntryData")
-local UserDbInitInfo = require("org.allbinary.business.init.db.UserDbInitInfo")
-local UserData = require("org.allbinary.business.user.UserData")
-local OrderData = require("org.allbinary.business.user.commerce.inventory.order.OrderData")
-local PaymentTransactionInterface = require("org.allbinary.business.user.commerce.money.payment.gateway.transaction.PaymentTransactionInterface")
-local PaymentTransactionKeysFactory = require("org.allbinary.business.user.commerce.money.payment.gateway.transaction.PaymentTransactionKeysFactory")
-local StdUtil = require("org.allbinary.logic.StdUtil")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local AbSqlBean = require("org.allbinary.logic.communication.sql.AbSqlBean")
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local TransactionEntityInterface = require("org.allbinary.data.tables.user.commerce.money.payment.transaction.TransactionEntityInterface")
+(require racket/class racket/lazy-require
+  "../../../../../../../../../allbinary_java.rkt"
+  "../../../../../../../../../java/util/Calendar.rkt"
+  "../../../../../../../../../java/util/HashMap.rkt"
+  "../../../../../../../../../org/allbinary/logic/communication/sql/AbSqlBean.rkt"
+  "../../../../../../../../../java/lang/Long.rkt"
+  "./TransactionEntityInterface.rkt")
+(lazy-require ["../../../../../../../../../org/allbinary/util/BasicArrayListD.rkt" (BasicArrayListD.jnew_0)])
+(lazy-require ["../../../../../../../../../org/allbinary/business/entry/EntryData.rkt" (EntryData.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../../org/allbinary/business/init/db/UserDbInitInfo.rkt" (UserDbInitInfo.jnew_0)])
+(lazy-require ["../../../../../../../../../org/allbinary/business/user/UserData.rkt" (UserData.jstatic_USERNAME)])
+(lazy-require ["../../../../../../../../../org/allbinary/business/user/commerce/inventory/order/OrderData.rkt" (OrderData.jstatic_ID)])
+(lazy-require ["../../../../../../../../../org/allbinary/business/user/commerce/money/payment/gateway/transaction/PaymentTransactionKeysFactory.rkt" (PaymentTransactionKeysFactory.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../../org/allbinary/logic/StdUtil.rkt" (StdUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../../org/allbinary/logic/string/StringMaker.rkt" (StringMaker.jnew_0)])
+(lazy-require ["../../../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.rkt" (LogConfigTypeFactory.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.rkt" (LogConfigTypes.jstatic_LOGGING)])
+(provide (all-defined-out))
+(provide (all-from-out "../../../../../../../../../org/allbinary/logic/communication/sql/AbSqlBean.rkt"))
+(provide (all-from-out "./TransactionEntityInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define TransactionEntity%
+  (class AbSqlBean%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.data.tables.user.commerce.money.payment.transaction.TransactionEntity")
+    (inherit/super jm_deleteWhere_1 jm_insert_1 jm_createTable_1)
+    (define/public (jm_remove_2 _userName _orderNumber)
+    (let ([_whereHashMap JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLLOGGING (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_FAILURE (JR.get-field f_commonStrings this)) this "remove" _e)))))])
+            (set! _whereHashMap (JR.send (StdUtil.jm_getInstance_0) jm_createHashMap_0))
+            (JR.send _whereHashMap jm_put_2 (OrderData.jstatic_ID) _orderNumber)
+            (JR.send _whereHashMap jm_put_2 (UserData.jstatic_USERNAME) _userName)
+            (super jm_deleteWhere_1 _whereHashMap)
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLLOGGING (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.get-field f_SUCCESS (JR.get-field f_commonStrings this)) this "remove")))))))
+    (define/public (jm_add_3 _userName _orderNumber _paymentTransactionInterface)
+    (let ([_values JR.null][_calendar JR.null][_time JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLLOGGING (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_FAILURE (JR.get-field f_commonStrings this)) this "add" _e)))))])
+            (set! _values (BasicArrayListD.jnew_0))
+            (JR.send _values jm_add_1 _orderNumber)
+            (JR.send _values jm_add_1 _userName)
+            (JR.send _values jm_addAllList_1 (JR.send _paymentTransactionInterface jm_toVector_0))
+            (set! _calendar (Calendar.jm_getInstance_0))
+            (set! _time (JR.copyString (JR.str (JR.send _calendar jm_getTimeInMillis_0))))
+            (JR.send _values jm_add_1 _time)
+            (JR.send _values jm_add_1 _time)
+            (super jm_insert_1 _values)
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLLOGGING (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.get-field f_SUCCESS (JR.get-field f_commonStrings this)) this "add")))))))
+    (define/public (jm_createTableStatement_0)
+    (let ([_paymentTransactionKeysFactory JR.null][_stringBuffer JR.null])
+      (let/ec jreturn
+        (set! _paymentTransactionKeysFactory (PaymentTransactionKeysFactory.jm_getInstance_0))
+        (set! _stringBuffer (StringMaker.jnew_0))
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_CREATE_TABLE (JR.get-field f_sqlStrings this)))
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_tableName this))
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_START (JR.get-field f_sqlStrings this)))
+        (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send _stringBuffer jm_append_1 (OrderData.jstatic_ID)) jm_append_1 (JR.get-field f_MAX_CHAR_COLUMN_NOT_NULL (JR.get-field f_sqlTypeStrings this))) jm_append_1 (UserData.jstatic_USERNAME)) jm_append_1 (JR.get-field f_MAX_CHAR_COLUMN_NOT_NULL (JR.get-field f_sqlTypeStrings this))) jm_append_1 (JR.toString (JR.get-field f_TRXTYPE _paymentTransactionKeysFactory))) jm_append_1 (JR.get-field f_MAX_CHAR_COLUMN_NOT_NULL (JR.get-field f_sqlTypeStrings this))) jm_append_1 (JR.toString (JR.get-field f_TENDER _paymentTransactionKeysFactory))) jm_append_1 (JR.get-field f_MAX_CHAR_COLUMN_NOT_NULL (JR.get-field f_sqlTypeStrings this))) jm_append_1 (JR.toString (JR.get-field f_ACCT _paymentTransactionKeysFactory))) jm_append_1 (JR.get-field f_MAX_CHAR_COLUMN_NOT_NULL (JR.get-field f_sqlTypeStrings this))) jm_append_1 (JR.toString (JR.get-field f_EXPDATE _paymentTransactionKeysFactory))) jm_append_1 (JR.get-field f_MAX_CHAR_COLUMN_NOT_NULL (JR.get-field f_sqlTypeStrings this))) jm_append_1 (JR.toString (JR.get-field f_AMT _paymentTransactionKeysFactory))) jm_append_1 (JR.get-field f_MAX_CHAR_COLUMN_NOT_NULL (JR.get-field f_sqlTypeStrings this))) jm_append_1 (JR.toString (JR.get-field f_AUTHCODE _paymentTransactionKeysFactory))) jm_append_1 (JR.get-field f_MAX_CHAR_COLUMN_NOT_NULL (JR.get-field f_sqlTypeStrings this))) jm_append_1 (JR.toString (JR.get-field f_MICR _paymentTransactionKeysFactory))) jm_append_1 (JR.get-field f_MAX_CHAR_COLUMN_NOT_NULL (JR.get-field f_sqlTypeStrings this))) jm_append_1 (JR.toString (JR.get-field f_CHECKNUM _paymentTransactionKeysFactory))) jm_append_1 (JR.get-field f_MAX_CHAR_COLUMN_NOT_NULL (JR.get-field f_sqlTypeStrings this))) jm_append_1 (JR.toString (JR.get-field f_NAME _paymentTransactionKeysFactory))) jm_append_1 (JR.get-field f_MAX_CHAR_COLUMN_NOT_NULL (JR.get-field f_sqlTypeStrings this))) jm_append_1 (JR.toString (JR.get-field f_STREET _paymentTransactionKeysFactory))) jm_append_1 (JR.get-field f_MAX_CHAR_COLUMN_NOT_NULL (JR.get-field f_sqlTypeStrings this))) jm_append_1 (JR.toString (JR.get-field f_CITY _paymentTransactionKeysFactory))) jm_append_1 (JR.get-field f_MAX_CHAR_COLUMN_NOT_NULL (JR.get-field f_sqlTypeStrings this))) jm_append_1 (JR.toString (JR.get-field f_STATE _paymentTransactionKeysFactory))) jm_append_1 (JR.get-field f_MAX_CHAR_COLUMN_NOT_NULL (JR.get-field f_sqlTypeStrings this))) jm_append_1 (JR.toString (JR.get-field f_ZIP _paymentTransactionKeysFactory))) jm_append_1 (JR.get-field f_MAX_CHAR_COLUMN_NOT_NULL (JR.get-field f_sqlTypeStrings this))) jm_append_1 (JR.toString (JR.get-field f_DL _paymentTransactionKeysFactory))) jm_append_1 (JR.get-field f_MAX_CHAR_COLUMN_NOT_NULL (JR.get-field f_sqlTypeStrings this))) jm_append_1 (JR.toString (JR.get-field f_EMAIL _paymentTransactionKeysFactory))) jm_append_1 (JR.get-field f_MAX_CHAR_COLUMN_NOT_NULL (JR.get-field f_sqlTypeStrings this))) jm_append_1 (JR.toString (JR.get-field f_COMMENT1 _paymentTransactionKeysFactory))) jm_append_1 (JR.get-field f_MAX_CHAR_COLUMN_NOT_NULL (JR.get-field f_sqlTypeStrings this))) jm_append_1 (JR.toString (JR.get-field f_COMMENT2 _paymentTransactionKeysFactory))) jm_append_1 (JR.get-field f_MAX_CHAR_COLUMN_NOT_NULL (JR.get-field f_sqlTypeStrings this))) jm_append_1 (JR.toString (JR.get-field f_ORIGID _paymentTransactionKeysFactory))) jm_append_1 (JR.get-field f_MAX_CHAR_COLUMN_NOT_NULL (JR.get-field f_sqlTypeStrings this))) jm_append_1 (JR.toString (JR.get-field f_PONUM _paymentTransactionKeysFactory))) jm_append_1 (JR.get-field f_MAX_CHAR_COLUMN_NOT_NULL (JR.get-field f_sqlTypeStrings this))) jm_append_1 (JR.toString (JR.get-field f_DESC _paymentTransactionKeysFactory))) jm_append_1 (JR.get-field f_MAX_CHAR_COLUMN_NOT_NULL (JR.get-field f_sqlTypeStrings this))) jm_append_1 (JR.toString (JR.get-field f_DESC1TO4 _paymentTransactionKeysFactory))) jm_append_1 (JR.get-field f_MAX_CHAR_COLUMN_NOT_NULL (JR.get-field f_sqlTypeStrings this))) jm_append_1 (JR.toString (JR.get-field f_INVNUM _paymentTransactionKeysFactory))) jm_append_1 (JR.get-field f_MAX_CHAR_COLUMN_NOT_NULL (JR.get-field f_sqlTypeStrings this))) jm_append_1 (JR.toString (JR.get-field f_SHIPTOZIP _paymentTransactionKeysFactory))) jm_append_1 (JR.get-field f_MAX_CHAR_COLUMN_NOT_NULL (JR.get-field f_sqlTypeStrings this))) jm_append_1 (JR.toString (JR.get-field f_SWIPE _paymentTransactionKeysFactory))) jm_append_1 (JR.get-field f_MAX_CHAR_COLUMN_NOT_NULL (JR.get-field f_sqlTypeStrings this))) jm_append_1 (JR.toString (JR.get-field f_TAXAMT _paymentTransactionKeysFactory))) jm_append_1 (JR.get-field f_MAX_CHAR_COLUMN_NOT_NULL (JR.get-field f_sqlTypeStrings this))) jm_append_1 (JR.toString (JR.get-field f_COMMCARD _paymentTransactionKeysFactory))) jm_append_1 (JR.get-field f_MAX_CHAR_COLUMN_NOT_NULL (JR.get-field f_sqlTypeStrings this))) jm_append_1 (JR.toString (JR.get-field f_DUTYAMT _paymentTransactionKeysFactory))) jm_append_1 (JR.get-field f_MAX_CHAR_COLUMN_NOT_NULL (JR.get-field f_sqlTypeStrings this))) jm_append_1 (JR.toString (JR.get-field f_FREIGHTAMT _paymentTransactionKeysFactory))) jm_append_1 (JR.get-field f_MAX_CHAR_COLUMN_NOT_NULL (JR.get-field f_sqlTypeStrings this))) jm_append_1 (JR.toString (JR.get-field f_ORDERDATE _paymentTransactionKeysFactory))) jm_append_1 (JR.get-field f_MAX_CHAR_COLUMN_NOT_NULL (JR.get-field f_sqlTypeStrings this))) jm_append_1 (JR.toString (JR.get-field f_TAXEXEMPT _paymentTransactionKeysFactory))) jm_append_1 (JR.get-field f_MAX_CHAR_COLUMN_NOT_NULL (JR.get-field f_sqlTypeStrings this))) jm_append_1 (JR.toString (JR.get-field f_COUNTRYCODE _paymentTransactionKeysFactory))) jm_append_1 (JR.get-field f_MAX_CHAR_COLUMN_NOT_NULL (JR.get-field f_sqlTypeStrings this))) jm_append_1 (JR.toString (JR.get-field f_CUSTCODE _paymentTransactionKeysFactory))) jm_append_1 (JR.get-field f_MAX_CHAR_COLUMN_NOT_NULL (JR.get-field f_sqlTypeStrings this))) jm_append_1 (JR.toString (JR.get-field f_CVV2 _paymentTransactionKeysFactory))) jm_append_1 (JR.get-field f_MAX_CHAR_COLUMN_NOT_NULL (JR.get-field f_sqlTypeStrings this))) jm_append_1 (JR.toString (JR.get-field f_ABA _paymentTransactionKeysFactory))) jm_append_1 (JR.get-field f_MAX_CHAR_COLUMN_NOT_NULL (JR.get-field f_sqlTypeStrings this))) jm_append_1 (JR.toString (JR.get-field f_ACCTTYPE _paymentTransactionKeysFactory))) jm_append_1 (JR.get-field f_MAX_CHAR_COLUMN_NOT_NULL (JR.get-field f_sqlTypeStrings this))) jm_append_1 (JR.toString (JR.get-field f_DISCOUNT _paymentTransactionKeysFactory))) jm_append_1 (JR.get-field f_MAX_CHAR_COLUMN_NOT_NULL (JR.get-field f_sqlTypeStrings this))) jm_append_1 (JR.toString (JR.get-field f_FIRSTNAME _paymentTransactionKeysFactory))) jm_append_1 (JR.get-field f_MAX_CHAR_COLUMN_NOT_NULL (JR.get-field f_sqlTypeStrings this))) jm_append_1 (JR.toString (JR.get-field f_LASTNAME _paymentTransactionKeysFactory))) jm_append_1 (JR.get-field f_MAX_CHAR_COLUMN_NOT_NULL (JR.get-field f_sqlTypeStrings this))) jm_append_1 (JR.toString (JR.get-field f_SHIPFROMZIP _paymentTransactionKeysFactory))) jm_append_1 (JR.get-field f_MAX_CHAR_COLUMN_NOT_NULL (JR.get-field f_sqlTypeStrings this))) jm_append_1 (JR.toString (JR.get-field f_PRENOTE _paymentTransactionKeysFactory))) jm_append_1 (JR.get-field f_MAX_CHAR_COLUMN_NOT_NULL (JR.get-field f_sqlTypeStrings this))) jm_append_1 (JR.toString (JR.get-field f_CHKTYPE _paymentTransactionKeysFactory))) jm_append_1 (JR.get-field f_MAX_CHAR_COLUMN_NOT_NULL (JR.get-field f_sqlTypeStrings this))) jm_append_1 (JR.toString (JR.get-field f_DOB _paymentTransactionKeysFactory))) jm_append_1 (JR.get-field f_MAX_CHAR_COLUMN_NOT_NULL (JR.get-field f_sqlTypeStrings this))) jm_append_1 (JR.toString (JR.get-field f_PHONENUM _paymentTransactionKeysFactory))) jm_append_1 (JR.get-field f_MAX_CHAR_COLUMN_NOT_NULL (JR.get-field f_sqlTypeStrings this))) jm_append_1 (JR.toString (JR.get-field f_SS _paymentTransactionKeysFactory))) jm_append_1 " VARCHAR(30) NOT NULL,") jm_append_1 (JR.toString (JR.get-field f_COMPANYNAME _paymentTransactionKeysFactory))) jm_append_1 (JR.get-field f_MAX_CHAR_COLUMN_NOT_NULL (JR.get-field f_sqlTypeStrings this))) jm_append_1 (JR.toString (JR.get-field f_COUNTRY _paymentTransactionKeysFactory))) jm_append_1 (JR.get-field f_MAX_CHAR_COLUMN_NOT_NULL (JR.get-field f_sqlTypeStrings this))) jm_append_1 (JR.toString (JR.get-field f_SHIPTOCITY _paymentTransactionKeysFactory))) jm_append_1 (JR.get-field f_MAX_CHAR_COLUMN_NOT_NULL (JR.get-field f_sqlTypeStrings this))) jm_append_1 (JR.toString (JR.get-field f_SHIPTOFIRSTNAME _paymentTransactionKeysFactory))) jm_append_1 (JR.get-field f_MAX_CHAR_COLUMN_NOT_NULL (JR.get-field f_sqlTypeStrings this))) jm_append_1 (JR.toString (JR.get-field f_SHIPTOLASTNAME _paymentTransactionKeysFactory))) jm_append_1 (JR.get-field f_MAX_CHAR_COLUMN_NOT_NULL (JR.get-field f_sqlTypeStrings this))) jm_append_1 (JR.toString (JR.get-field f_SHIPTOSTATE _paymentTransactionKeysFactory))) jm_append_1 (JR.get-field f_MAX_CHAR_COLUMN_NOT_NULL (JR.get-field f_sqlTypeStrings this))) jm_append_1 (JR.toString (JR.get-field f_SHIPTOSTREET _paymentTransactionKeysFactory))) jm_append_1 (JR.get-field f_MAX_CHAR_COLUMN_NOT_NULL (JR.get-field f_sqlTypeStrings this))) jm_append_1 (JR.toString (JR.get-field f_SPECIAL1 _paymentTransactionKeysFactory))) jm_append_1 (JR.get-field f_MAX_CHAR_COLUMN_NOT_NULL (JR.get-field f_sqlTypeStrings this))) jm_append_1 (JR.toString (JR.get-field f_SPECIAL2 _paymentTransactionKeysFactory))) jm_append_1 (JR.get-field f_MAX_CHAR_COLUMN_NOT_NULL (JR.get-field f_sqlTypeStrings this))) jm_append_1 (JR.toString (JR.get-field f_SPECIAL3 _paymentTransactionKeysFactory))) jm_append_1 (JR.get-field f_MAX_CHAR_COLUMN_NOT_NULL (JR.get-field f_sqlTypeStrings this))) jm_append_1 (JR.get-field f_LASTMODIFIED (EntryData.jm_getInstance_0))) jm_append_1 (JR.get-field f_MAX_BIG_INT_UNSIGNED_NOT_NULL (JR.get-field f_sqlTypeStrings this))) jm_append_1 (JR.get-field f_TIMECREATED (EntryData.jm_getInstance_0))) jm_append_1 (JR.get-field f_MAX_BIG_INT_UNSIGNED_NOT_NULL (JR.get-field f_sqlTypeStrings this))) jm_append_1 (JR.get-field f_PRIMARY_KEY (JR.get-field f_sqlStrings this))) jm_append_1 (OrderData.jstatic_ID)) jm_append_1 (JR.get-field f_END (JR.get-field f_sqlStrings this)))
+        (jreturn (JR.send _stringBuffer jm_toString_0)))))
+    (define/public (jm_createTable_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (super jm_createTable_1 (JR.send this jm_createTableStatement_0))))))
+    (define/override (jm_dropTable_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (super jm_dropTable_0)))))))
+(define (TransactionEntity.jclassValue) TransactionEntity%)
+(JR.registerType "TransactionEntity" TransactionEntity%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! TransactionEntity% AbSqlBean% #f)
 
-local TransactionEntity = {}
-TransactionEntity.__index = TransactionEntity
-TransactionEntity.className = "TransactionEntity"
-setmetatable(TransactionEntity, {__index = AbSqlBean})
-
-function TransactionEntity:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.tableName = "vtrans"
-end
-
-
-function TransactionEntity.new()
-    local self = setmetatable(AbSqlBean.new(UserDbInitInfo.new()), TransactionEntity)
-    self:_init_fields()
-        -- super(...) made self above
-        self:setTableName(self.tableName)
-    return self
-end
-
-
-function TransactionEntity:remove(userName, orderNumber)
-        local try_ok, try_error = pcall(function()
-            local whereHashMap = StdUtil.getInstance():createHashMap()
-            whereHashMap:put(OrderData.ID, orderNumber)
-            whereHashMap:put(UserData.USERNAME, userName)
-            AbSqlBean.deleteWhere(self, whereHashMap)
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLLOGGING) then
-                self.logUtil:putF(self.commonStrings.SUCCESS, self, "remove")
-            end
-        end)
-        if not try_ok then
-            local e = try_error
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLLOGGING) then
-                self.logUtil:put(self.commonStrings.FAILURE, self, "remove", e)
-            end
-        end
-end
-
-
-function TransactionEntity:add(userName, orderNumber, paymentTransactionInterface)
-        local try_ok, try_error = pcall(function()
-            local values = BasicArrayListD.new()
-            values:add(orderNumber)
-            values:add(userName)
-            values:addAllList(paymentTransactionInterface:toVector())
-            local calendar = Calendar.getInstance()
-            local time = tostring(tostring(calendar:getTimeInMillis()))
-            values:add(time)
-            values:add(time)
-            AbSqlBean.insert(self, values)
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLLOGGING) then
-                self.logUtil:putF(self.commonStrings.SUCCESS, self, "add")
-            end
-        end)
-        if not try_ok then
-            local e = try_error
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLLOGGING) then
-                self.logUtil:put(self.commonStrings.FAILURE, self, "add", e)
-            end
-        end
-end
-
-
-function TransactionEntity:createTableStatement()
-        local paymentTransactionKeysFactory = PaymentTransactionKeysFactory.getInstance()
-        local stringBuffer = StringMaker.new()
-        stringBuffer:append(self.sqlStrings.CREATE_TABLE)
-        stringBuffer:append(self.tableName)
-        stringBuffer:append(self.sqlStrings.START)
-        stringBuffer:append(OrderData.ID):append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL):append(UserData.USERNAME):append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL):append(tostring(paymentTransactionKeysFactory.TRXTYPE)):append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL):append(tostring(paymentTransactionKeysFactory.TENDER)):append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL):append(tostring(paymentTransactionKeysFactory.ACCT)):append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL):append(tostring(paymentTransactionKeysFactory.EXPDATE)):append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL):append(tostring(paymentTransactionKeysFactory.AMT)):append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL):append(tostring(paymentTransactionKeysFactory.AUTHCODE)):append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL):append(tostring(paymentTransactionKeysFactory.MICR)):append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL):append(tostring(paymentTransactionKeysFactory.CHECKNUM)):append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL):append(tostring(paymentTransactionKeysFactory.NAME)):append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL):append(tostring(paymentTransactionKeysFactory.STREET)):append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL):append(tostring(paymentTransactionKeysFactory.CITY)):append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL):append(tostring(paymentTransactionKeysFactory.STATE)):append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL):append(tostring(paymentTransactionKeysFactory.ZIP)):append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL):append(tostring(paymentTransactionKeysFactory.DL)):append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL):append(tostring(paymentTransactionKeysFactory.EMAIL)):append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL):append(tostring(paymentTransactionKeysFactory.COMMENT1)):append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL):append(tostring(paymentTransactionKeysFactory.COMMENT2)):append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL):append(tostring(paymentTransactionKeysFactory.ORIGID)):append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL):append(tostring(paymentTransactionKeysFactory.PONUM)):append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL):append(tostring(paymentTransactionKeysFactory.DESC)):append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL):append(tostring(paymentTransactionKeysFactory.DESC1TO4)):append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL):append(tostring(paymentTransactionKeysFactory.INVNUM)):append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL):append(tostring(paymentTransactionKeysFactory.SHIPTOZIP)):append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL):append(tostring(paymentTransactionKeysFactory.SWIPE)):append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL):append(tostring(paymentTransactionKeysFactory.TAXAMT)):append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL):append(tostring(paymentTransactionKeysFactory.COMMCARD)):append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL):append(tostring(paymentTransactionKeysFactory.DUTYAMT)):append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL):append(tostring(paymentTransactionKeysFactory.FREIGHTAMT)):append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL):append(tostring(paymentTransactionKeysFactory.ORDERDATE)):append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL):append(tostring(paymentTransactionKeysFactory.TAXEXEMPT)):append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL):append(tostring(paymentTransactionKeysFactory.COUNTRYCODE)):append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL):append(tostring(paymentTransactionKeysFactory.CUSTCODE)):append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL):append(tostring(paymentTransactionKeysFactory.CVV2)):append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL):append(tostring(paymentTransactionKeysFactory.ABA)):append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL):append(tostring(paymentTransactionKeysFactory.ACCTTYPE)):append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL):append(tostring(paymentTransactionKeysFactory.DISCOUNT)):append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL):append(tostring(paymentTransactionKeysFactory.FIRSTNAME)):append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL):append(tostring(paymentTransactionKeysFactory.LASTNAME)):append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL):append(tostring(paymentTransactionKeysFactory.SHIPFROMZIP)):append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL):append(tostring(paymentTransactionKeysFactory.PRENOTE)):append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL):append(tostring(paymentTransactionKeysFactory.CHKTYPE)):append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL):append(tostring(paymentTransactionKeysFactory.DOB)):append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL):append(tostring(paymentTransactionKeysFactory.PHONENUM)):append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL):append(tostring(paymentTransactionKeysFactory.SS)):append(" VARCHAR(30) NOT NULL,"):append(tostring(paymentTransactionKeysFactory.COMPANYNAME)):append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL):append(tostring(paymentTransactionKeysFactory.COUNTRY)):append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL):append(tostring(paymentTransactionKeysFactory.SHIPTOCITY)):append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL):append(tostring(paymentTransactionKeysFactory.SHIPTOFIRSTNAME)):append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL):append(tostring(paymentTransactionKeysFactory.SHIPTOLASTNAME)):append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL):append(tostring(paymentTransactionKeysFactory.SHIPTOSTATE)):append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL):append(tostring(paymentTransactionKeysFactory.SHIPTOSTREET)):append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL):append(tostring(paymentTransactionKeysFactory.SPECIAL1)):append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL):append(tostring(paymentTransactionKeysFactory.SPECIAL2)):append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL):append(tostring(paymentTransactionKeysFactory.SPECIAL3)):append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL):append(EntryData.getInstance().LASTMODIFIED):append(self.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL):append(EntryData.getInstance().TIMECREATED):append(self.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL):append(self.sqlStrings.PRIMARY_KEY):append(OrderData.ID):append(self.sqlStrings.END)
-        return tostring(stringBuffer)
-end
+(define (TransactionEntity.jinit_0 this)
+  (AbSqlBean.jinit_1 this (UserDbInitInfo.jnew_0))
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_tableName this "vtrans")
+    (let ()
+      (let/ec jreturn
+        (void)
+        (JR.send this jm_setTableName_1 (JR.get-field f_tableName this)))))
+(define (TransactionEntity.jnew_0)
+  (JR.clinitChain AbSqlBean%)
+  (define this (new TransactionEntity% [jclass "TransactionEntity"]))
+  (TransactionEntity.jinit_0 this)
+  this)
 
 
-function TransactionEntity:createTable()
-        return AbSqlBean.createTable(self, self:createTableStatement())
-end
-
-
-function TransactionEntity:dropTable()
-        return AbSqlBean.dropTable(self)
-end
-
-return TransactionEntity
 

@@ -1,67 +1,59 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.input.automation.actions.script.condition.processors.input
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.input.automation.actions.script.condition.processors.input
 
-local InputRobotInterface = require("org.allbinary.input.automation.robot.InputRobotInterface")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
+(require racket/class racket/lazy-require
+  "../../../../../../../../../allbinary_java.rkt"
+  "../../../../../../../../../java/lang/Thread.rkt")
+(lazy-require ["../../../../../../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../../org/allbinary/logic/string/StringMaker.rkt" (StringMaker.jnew_0)])
+(lazy-require ["../../../../../../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define MouseInputAutomationProcessor%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.input.automation.actions.script.condition.processors.input.MouseInputAutomationProcessor")))
+(define (MouseInputAutomationProcessor.jclassValue) MouseInputAutomationProcessor%)
+(JR.registerType "MouseInputAutomationProcessor" MouseInputAutomationProcessor%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define (MouseInputAutomationProcessor.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
+(define (MouseInputAutomationProcessor.jnew_0)
+  (define this (new MouseInputAutomationProcessor% [jclass "MouseInputAutomationProcessor"]))
+  (MouseInputAutomationProcessor.jinit_0 this)
+  this)
 
-local function java_sleep(milliseconds)
-    local finish = os.clock() + milliseconds / 1000
-    while os.clock() < finish do end
-end
+(define (MouseInputAutomationProcessor.jm_process_1 _mouseActionScriptInputInterface)
+    (let ([_logUtil JR.null][_commonStrings JR.null][_inputRobotInterface JR.null])
+      (let/ec jreturn
+        (set! _logUtil (LogUtil.jm_getInstance_0))
+        (set! _commonStrings (CommonStrings.jm_getInstance_0))
+        (JR.send _logUtil jm_putF_3 (JR.send (JR.send (JR.send (JR.send (JR.send (StringMaker.jnew_0) jm_append_1 "Start - Processing Mouse Input at: ") jm_append_1 (JR.toString (JR.send _mouseActionScriptInputInterface jm_getPoint_0))) jm_append_1 " clicks: ") jm_appendint_1 (JR.send _mouseActionScriptInputInterface jm_getButtonClicks_0)) jm_toString_0) "MouseInputAutomationProcessor" (JR.get-field f_PROCESS _commonStrings))
+        (set! _inputRobotInterface (JR.send _mouseActionScriptInputInterface jm_getInputRobotInterface_0))
+        (when (and (not (eq? (JR.get-field f_x (JR.send _mouseActionScriptInputInterface jm_getPoint_0)) (JR.i32 (- 1)))) (not (eq? (JR.get-field f_y (JR.send _mouseActionScriptInputInterface jm_getPoint_0)) (JR.i32 (- 1)))))
+            (begin
+            (JR.send _inputRobotInterface jm_mouseMove_1 (JR.send _mouseActionScriptInputInterface jm_getPoint_0))))
+        (Thread.jm_sleep_1 (JR.send _mouseActionScriptInputInterface jm_getTime_0))
+        (when (not (= (JR.send _mouseActionScriptInputInterface jm_getButtonClicks_0) 0))
+            (begin
+            (JR.send _inputRobotInterface jm_mousePress_1 (JR.send _mouseActionScriptInputInterface jm_getButtonClicks_0))
+            (Thread.jm_sleep_1 (JR.send _mouseActionScriptInputInterface jm_getTime_0))
+            (JR.send _inputRobotInterface jm_mouseRelease_1 (JR.send _mouseActionScriptInputInterface jm_getButtonClicks_0))))
+        (Thread.jm_sleep_1 (JR.send _mouseActionScriptInputInterface jm_getTime_0)))))
 
-local MouseInputAutomationProcessor = {}
-MouseInputAutomationProcessor.__index = MouseInputAutomationProcessor
-MouseInputAutomationProcessor.className = "MouseInputAutomationProcessor"
 
-
-function MouseInputAutomationProcessor.new()
-    local self = setmetatable({}, MouseInputAutomationProcessor)
-    return self
-end
-
-
--- throws Exception
-function MouseInputAutomationProcessor.process(mouseActionScriptInputInterface)
-        local logUtil = LogUtil.getInstance()
-        local commonStrings = CommonStrings.getInstance()
-        logUtil:putF(tostring(StringMaker.new():append("Start - Processing Mouse Input at: "):append(tostring(mouseActionScriptInputInterface:getPoint())):append(" clicks: "):appendint(java_int(mouseActionScriptInputInterface:getButtonClicks()))), "MouseInputAutomationProcessor", commonStrings.PROCESS)
-        local inputRobotInterface = mouseActionScriptInputInterface:getInputRobotInterface()
-        if mouseActionScriptInputInterface:getPoint().x ~= -1 and mouseActionScriptInputInterface:getPoint().y ~= -1 then
-            inputRobotInterface:mouseMove(mouseActionScriptInputInterface:getPoint())
-        end
-        java_sleep(mouseActionScriptInputInterface:getTime())
-        if mouseActionScriptInputInterface:getButtonClicks() ~= 0 then
-            inputRobotInterface:mousePress(mouseActionScriptInputInterface:getButtonClicks())
-            java_sleep(mouseActionScriptInputInterface:getTime())
-            inputRobotInterface:mouseRelease(mouseActionScriptInputInterface:getButtonClicks())
-        end
-        java_sleep(mouseActionScriptInputInterface:getTime())
-end
-
-return MouseInputAutomationProcessor
 

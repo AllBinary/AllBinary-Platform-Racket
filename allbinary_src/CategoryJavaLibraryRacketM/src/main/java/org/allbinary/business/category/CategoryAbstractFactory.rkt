@@ -1,176 +1,136 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.business.category
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.business.category
 
--- local HashMap = require("java.util.HashMap")
-local CategoryPropertiesFactory = require("org.allbinary.business.category.properties.CategoryPropertiesFactory")
-local CategoryPropertiesFactoryInterface = require("org.allbinary.business.category.properties.CategoryPropertiesFactoryInterface")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local AbPath = require("org.allbinary.logic.io.path.AbPath")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
-local Node = require("org.w3c.dom.Node")
-local CategoryFactoryInterface = require("org.allbinary.business.category.CategoryFactoryInterface")
+(require racket/class racket/lazy-require
+  "../../../../allbinary_java.rkt"
+  "../../../../java/util/HashMap.rkt"
+  "./CategoryFactoryInterface.rkt")
+(lazy-require ["../../../../org/allbinary/business/category/properties/CategoryPropertiesFactory.rkt" (CategoryPropertiesFactory.jnew_1)])
+(lazy-require ["../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.rkt" (LogConfigTypeFactory.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.rkt" (LogConfigTypes.jstatic_LOGGING)])
+(lazy-require ["./Category.rkt" (Category.jnew_1 Category.jnew_3)])
+(provide (all-defined-out))
+(provide (all-from-out "./CategoryFactoryInterface.rkt"))
 
--- Java library Throwable. tostring gives the message like Java getMessage.
-local function java_exception(className, message, cause)
-    if cause == nil and type(message) == "table" then
-        cause = message
-        message = tostring(message)
-    end
-    local exception = {className = className, message = message, cause = cause}
-    function exception:getMessage() return self.message end
-    function exception:getCause() return self.cause end
-    function exception:printStackTrace() print(debug.traceback(tostring(self))) end
-    return setmetatable(exception, {__tostring = function(self) if self.message ~= nil then return tostring(self.message) end return self.className end})
-end
+(define CategoryAbstractFactory%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.business.category.CategoryAbstractFactory")
+    (field [f_logUtil JR.null])
+    (field [f_commonStrings JR.null])
+    (define/public (jm_getRootInstance_0)
+    (let ()
+      (let/ec jreturn
+        (raise (JR.newException "RuntimeException")))))
+    (define/public (jm_getRootInstance_1 _categoryAbPath)
+    (let ()
+      (let/ec jreturn
+        (raise (JR.newException "RuntimeException")))))
+    (define/public (jm_getRootInstanceFromNode_1 _node)
+    (let ()
+      (let/ec jreturn
+        (raise (JR.newException "RuntimeException")))))
+    (define/public (jm_getInstance_1 jp1)
+      (cond
+        [(and (or (JR.null? jp1) (string? jp1)))
+         ((lambda (_categoryName)
+    (let ([_categoryPropertiesFactoryInterface JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_ENTITYFACTORYERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this "getInstance(String, int)" _e)))
+            (jreturn JR.null)))])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_CATEGORY (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.get-field f_START (JR.get-field f_commonStrings this)) this "getInstance(String)")))
+            (set! _categoryPropertiesFactoryInterface (CategoryPropertiesFactory.jnew_1 _categoryName))
+            (jreturn (Category.jnew_1 _categoryPropertiesFactoryInterface)))))) jp1)]
+        [else
+         ((lambda (_node)
+    (let ([_categoryPropertiesFactoryInterface JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_ENTITYFACTORYERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this "getInstance(Node, int)" _e)))
+            (jreturn JR.null)))])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_CATEGORY (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.get-field f_START (JR.get-field f_commonStrings this)) this "getInstance(Node)")))
+            (set! _categoryPropertiesFactoryInterface (CategoryPropertiesFactory.jnew_1 _node))
+            (jreturn (Category.jnew_1 _categoryPropertiesFactoryInterface)))))) jp1)]))
+    (define/public (jm_getInstance_3 jp1 jp2 jp3)
+      (cond
+        [(and (JR.namedInstance? jp1 "CategoryInterface") (JR.namedInstance? jp2 "CategoryInterface") (or (JR.null? jp3) (string? jp3)))
+         ((lambda (_rootCategoryInterface _parentCategoryInterface _categoryName)
+    (let ([_categoryPropertiesFactoryInterface JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_ENTITYFACTORYERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this "getInstance(CategoryInterface, CategoryInterface , String, int)" _e)))
+            (jreturn JR.null)))])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_CATEGORY (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.get-field f_START (JR.get-field f_commonStrings this)) this "getInstance(CategoryInterface, CategoryInterface, String)")))
+            (set! _categoryPropertiesFactoryInterface (CategoryPropertiesFactory.jnew_1 _categoryName))
+            (jreturn (Category.jnew_3 _rootCategoryInterface _parentCategoryInterface _categoryPropertiesFactoryInterface)))))) jp1 jp2 jp3)]
+        [(and (JR.namedInstance? jp1 "CategoryInterface") (JR.namedInstance? jp2 "CategoryInterface") (JR.namedInstance? jp3 "Node"))
+         ((lambda (_rootCategoryInterface _parentCategoryInterface _node)
+    (let ([_categoryPropertiesFactoryInterface JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_ENTITYFACTORYERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this "getInstance(CategoryInterface, CategoryInterface, Node, int)" _e)))
+            (jreturn JR.null)))])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_CATEGORY (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.get-field f_START (JR.get-field f_commonStrings this)) this "getInstance(CategoryInterface, CategoryInterface, Node)")))
+            (set! _categoryPropertiesFactoryInterface (CategoryPropertiesFactory.jnew_1 _node))
+            (jreturn (Category.jnew_3 _rootCategoryInterface _parentCategoryInterface _categoryPropertiesFactoryInterface)))))) jp1 jp2 jp3)]
+        [else
+         ((lambda (_rootCategoryInterface _parentCategoryInterface _categoryPropertiesHashMap)
+    (let ([_categoryPropertiesFactoryInterface JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_CATEGORYERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this "getInstance(CategoryInterface, CategoryInterface, HashMap)" _e)))
+            (jreturn JR.null)))])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_CATEGORY (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.get-field f_START (JR.get-field f_commonStrings this)) this "getInstance(CategoryInterface, CategoryInterface, HashMap)")))
+            (set! _categoryPropertiesFactoryInterface (CategoryPropertiesFactory.jnew_1 _categoryPropertiesHashMap))
+            (jreturn (Category.jnew_3 _rootCategoryInterface _parentCategoryInterface _categoryPropertiesFactoryInterface)))))) jp1 jp2 jp3)]))))
+(define (CategoryAbstractFactory.jclassValue) CategoryAbstractFactory%)
+(JR.registerType "CategoryAbstractFactory" CategoryAbstractFactory%)
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
-
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local CategoryAbstractFactory = {}
-CategoryAbstractFactory.__index = CategoryAbstractFactory
-CategoryAbstractFactory.className = "CategoryAbstractFactory"
-
-function CategoryAbstractFactory:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.commonStrings = CommonStrings.getInstance()
-end
-
-
-function CategoryAbstractFactory.new()
-    local self = setmetatable({}, CategoryAbstractFactory)
-    self:_init_fields()
-    return self
-end
-
-
-function CategoryAbstractFactory:getRootInstance()
-        error(java_exception("RuntimeException"), 0)
-end
-
-
--- Java overloaded method: Lua keeps the last definition
-function CategoryAbstractFactory:getRootInstance(categoryAbPath)
-        error(java_exception("RuntimeException"), 0)
-end
-
-
-function CategoryAbstractFactory:getRootInstanceFromNode(node)
-        error(java_exception("RuntimeException"), 0)
-end
-
-
-function CategoryAbstractFactory:getInstance(categoryName)
-        local try_ok, try_error = pcall(function()
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().CATEGORY) then
-                self.logUtil:putF(self.commonStrings.START, self, "getInstance(String)")
-            end
-            local categoryPropertiesFactoryInterface = CategoryPropertiesFactory.new(categoryName)
-            return Category.new(categoryPropertiesFactoryInterface)
-        end)
-        if not try_ok then
-            local e = try_error
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().ENTITYFACTORYERROR) then
-                self.logUtil:put(self.commonStrings.EXCEPTION, self, "getInstance(String, int)", e)
-            end
-            return nil
-        end
-end
-
-
--- Java overloaded method: Lua keeps the last definition
-function CategoryAbstractFactory:getInstance(rootCategoryInterface, parentCategoryInterface, categoryName)
-        local try_ok, try_error = pcall(function()
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().CATEGORY) then
-                self.logUtil:putF(self.commonStrings.START, self, "getInstance(CategoryInterface, CategoryInterface, String)")
-            end
-            local categoryPropertiesFactoryInterface = CategoryPropertiesFactory.new(categoryName)
-            return Category.new(rootCategoryInterface, parentCategoryInterface, categoryPropertiesFactoryInterface)
-        end)
-        if not try_ok then
-            local e = try_error
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().ENTITYFACTORYERROR) then
-                self.logUtil:put(self.commonStrings.EXCEPTION, self, "getInstance(CategoryInterface, CategoryInterface , String, int)", e)
-            end
-            return nil
-        end
-end
-
-
--- Java overloaded method: Lua keeps the last definition
-function CategoryAbstractFactory:getInstance(node)
-        local try_ok, try_error = pcall(function()
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().CATEGORY) then
-                self.logUtil:putF(self.commonStrings.START, self, "getInstance(Node)")
-            end
-            local categoryPropertiesFactoryInterface = CategoryPropertiesFactory.new(node)
-            return Category.new(categoryPropertiesFactoryInterface)
-        end)
-        if not try_ok then
-            local e = try_error
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().ENTITYFACTORYERROR) then
-                self.logUtil:put(self.commonStrings.EXCEPTION, self, "getInstance(Node, int)", e)
-            end
-            return nil
-        end
-end
+(define (CategoryAbstractFactory.jinit_0 this)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    (let ()
+      (let/ec jreturn (void))))
+(define (CategoryAbstractFactory.jnew_0)
+  (define this (new CategoryAbstractFactory% [jclass "CategoryAbstractFactory"]))
+  (CategoryAbstractFactory.jinit_0 this)
+  this)
 
 
--- Java overloaded method: Lua keeps the last definition
-function CategoryAbstractFactory:getInstance(rootCategoryInterface, parentCategoryInterface, node)
-        local try_ok, try_error = pcall(function()
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().CATEGORY) then
-                self.logUtil:putF(self.commonStrings.START, self, "getInstance(CategoryInterface, CategoryInterface, Node)")
-            end
-            local categoryPropertiesFactoryInterface = CategoryPropertiesFactory.new(node)
-            return Category.new(rootCategoryInterface, parentCategoryInterface, categoryPropertiesFactoryInterface)
-        end)
-        if not try_ok then
-            local e = try_error
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().ENTITYFACTORYERROR) then
-                self.logUtil:put(self.commonStrings.EXCEPTION, self, "getInstance(CategoryInterface, CategoryInterface, Node, int)", e)
-            end
-            return nil
-        end
-end
-
-
--- Java overloaded method: Lua keeps the last definition
-function CategoryAbstractFactory:getInstance(rootCategoryInterface, parentCategoryInterface, categoryPropertiesHashMap)
-        local try_ok, try_error = pcall(function()
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().CATEGORY) then
-                self.logUtil:putF(self.commonStrings.START, self, "getInstance(CategoryInterface, CategoryInterface, HashMap)")
-            end
-            local categoryPropertiesFactoryInterface = CategoryPropertiesFactory.new(categoryPropertiesHashMap)
-            return Category.new(rootCategoryInterface, parentCategoryInterface, categoryPropertiesFactoryInterface)
-        end)
-        if not try_ok then
-            local e = try_error
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().CATEGORYERROR) then
-                self.logUtil:put(self.commonStrings.EXCEPTION, self, "getInstance(CategoryInterface, CategoryInterface, HashMap)", e)
-            end
-            return nil
-        end
-end
-
-return CategoryAbstractFactory
 

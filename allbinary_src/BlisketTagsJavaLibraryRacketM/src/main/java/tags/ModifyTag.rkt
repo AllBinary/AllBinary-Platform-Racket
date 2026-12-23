@@ -1,160 +1,136 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package tags
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package tags
 
--- local Method = require("java.lang.reflect.Method")
--- local HttpServletRequest = require("javax.servlet.http.HttpServletRequest")
--- local JspTagException = require("javax.servlet.jsp.JspTagException")
-local TagHelperFactoryInterface = require("admin.taghelpers.TagHelperFactoryInterface")
-local AbResponseHandler = require("org.allbinary.logic.communication.http.request.AbResponseHandler")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local LicensingException = require("org.allbinary.logic.system.security.licensing.LicensingException")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
-local HelperTag = require("tags.HelperTag")
+(require racket/class racket/lazy-require
+  "../allbinary_java.rkt"
+  "./HelperTag.rkt")
+(lazy-require ["../org/allbinary/logic/communication/http/request/AbResponseHandler.rkt" (AbResponseHandler.jm_sendJspTagLicensingRedirect_2 AbResponseHandler.jm_sendJspTagRedirect_2)])
+(lazy-require ["../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../org/allbinary/logic/string/StringMaker.rkt" (StringMaker.jnew_0)])
+(lazy-require ["../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
+(lazy-require ["../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.rkt" (LogConfigTypeFactory.jm_getInstance_0)])
+(lazy-require ["../org/allbinary/logic/communication/log/config/type/LogConfigTypes.rkt" (LogConfigTypes.jstatic_LOGGING)])
+(provide (all-defined-out))
+(provide (all-from-out "./HelperTag.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define ModifyTag%
+  (class HelperTag%
+    (super-new)
+    (define/override (jm_getClass_0) "tags.ModifyTag")
+    (define/public (jm_insert_0)
+    (let ([_helperClass JR.null][_method JR.null][_result JR.null][_error JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (set! _error "Failed to insert")
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLTAGSERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this "insert()" _e)))
+            (jreturn _error)))])
+            (set! _helperClass (JR.javaClass (JR.send this jm_getHelper_0)))
+            (set! _method (JR.send _helperClass jm_getMethod_2 "insert" JR.null))
+            (set! _result (JR.send _method jm_invoke_2 (JR.send this jm_getHelper_0) JR.null))
+            (jreturn _result)))))
+    (define/public (jm_delete_0)
+    (let ([_helperClass JR.null][_method JR.null][_result JR.null][_error JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (set! _error "Failed to delete")
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLTAGSERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this "delete()" _e)))
+            (jreturn _error)))])
+            (set! _helperClass (JR.javaClass (JR.send this jm_getHelper_0)))
+            (set! _method (JR.send _helperClass jm_getMethod_2 (JR.get-field f_delete (JR.get-field f_commonStrings this)) JR.null))
+            (set! _result (JR.send _method jm_invoke_2 (JR.send this jm_getHelper_0) JR.null))
+            (jreturn _result)))))
+    (define/public (jm_update_0)
+    (let ([_helperClass JR.null][_method JR.null][_result JR.null][_error JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (set! _error "Failed to update")
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLTAGSERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this "update()" _e)))
+            (jreturn _error)))])
+            (set! _helperClass (JR.javaClass (JR.send this jm_getHelper_0)))
+            (set! _method (JR.send _helperClass jm_getMethod_2 "update" JR.null))
+            (set! _result (JR.send _method jm_invoke_2 (JR.send this jm_getHelper_0) JR.null))
+            (jreturn _result)))))
+    (define/public (jm_doStartTag_0)
+    (let ([_request JR.null][_stringBuffer JR.null][_commonStrings JR.null][_output JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "LicensingException")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (AbResponseHandler.jm_sendJspTagLicensingRedirect_2 (JR.get-field f_pageContext this) _e)
+            (jreturn (HelperTag.jstatic_SKIP_BODY))))][(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (AbResponseHandler.jm_sendJspTagRedirect_2 (JR.get-field f_pageContext this) _e)
+            (jreturn (HelperTag.jstatic_SKIP_BODY))))])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_JSPTAG (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (set! _request (JR.send (JR.get-field f_pageContext this) jm_getRequest_0))
+                (set! _stringBuffer (StringMaker.jnew_0))
+                (JR.send _stringBuffer jm_append_1 "Command: ")
+                (JR.send _stringBuffer jm_append_1 (JR.send this jm_getCommand_0))
+                (JR.send _stringBuffer jm_append_1 " Request URI: ")
+                (JR.send _stringBuffer jm_append_1 (JR.send _request jm_getRequestURI_0))
+                (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.send _stringBuffer jm_toString_0) this (JR.get-field f_DO_START_TAG (JR.get-field f_tagStrings this)))))
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_JSPTAG (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (void)))
+            (when (not (JR.null? (JR.send this jm_getCommand_0)))
+                (begin
+                (JR.send this jm_setHelper_0)
+                (set! _commonStrings (CommonStrings.jm_getInstance_0))
+                (if (eq? (JR.send (JR.send this jm_getCommand_0) jm_compareTo_1 (JR.get-field f_INSERT _commonStrings)) 0)
+                    (begin
+                    (set! _output (JR.send this jm_insert_0))
+                    (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_JSPTAGEXTRAOUTPUT (LogConfigTypeFactory.jm_getInstance_0)))
+                        (begin
+                        (JR.send (JR.send (JR.get-field f_pageContext this) jm_getOut_0) jm_print_1 (JR.concat _output "<br />")))))
+                    (if (eq? (JR.send (JR.send this jm_getCommand_0) jm_compareTo_1 (JR.get-field f_DELETE _commonStrings)) 0)
+                    (begin
+                    (set! _output (JR.send this jm_delete_0))
+                    (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_JSPTAGEXTRAOUTPUT (LogConfigTypeFactory.jm_getInstance_0)))
+                        (begin
+                        (JR.send (JR.send (JR.get-field f_pageContext this) jm_getOut_0) jm_print_1 (JR.concat _output "<br />")))))
+                    (when (eq? (JR.send (JR.send this jm_getCommand_0) jm_compareTo_1 (JR.get-field f_UPDATE _commonStrings)) 0)
+                    (begin
+                    (set! _output (JR.send this jm_update_0))
+                    (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_JSPTAGEXTRAOUTPUT (LogConfigTypeFactory.jm_getInstance_0)))
+                        (begin
+                        (JR.send (JR.send (JR.get-field f_pageContext this) jm_getOut_0) jm_print_1 (JR.concat _output "<br />"))))))))))
+            (jreturn (JR.get-field f_EVAL_BODY_INCLUDE this))))))))
+(define (ModifyTag.jclassValue) ModifyTag%)
+(JR.registerType "ModifyTag" ModifyTag%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! ModifyTag% HelperTag% #f)
 
-local ModifyTag = {}
-ModifyTag.__index = ModifyTag
-ModifyTag.className = "ModifyTag"
-setmetatable(ModifyTag, {__index = HelperTag})
-
-function ModifyTag:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-end
-
-
-function ModifyTag.new(tagHelperFactoryInterface)
-    local self = setmetatable(HelperTag.new(tagHelperFactoryInterface), ModifyTag)
-    self:_init_fields()
-        -- super(...) made self above
-        if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().JSPTAG) then
-            self.logUtil:putF(self.commonStrings.START, self, self.commonStrings.CONSTRUCTOR)
-        end
-    return self
-end
+(define (ModifyTag.jinit_1 this _tagHelperFactoryInterface)
+  (HelperTag.jinit_1 this _tagHelperFactoryInterface)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (let ()
+      (let/ec jreturn
+        (void)
+        (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_JSPTAG (LogConfigTypeFactory.jm_getInstance_0)))
+            (begin
+            (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.get-field f_START (JR.get-field f_commonStrings this)) this (JR.get-field f_CONSTRUCTOR (JR.get-field f_commonStrings this))))))))
+(define (ModifyTag.jnew_1 _tagHelperFactoryInterface)
+  (JR.clinitChain HelperTag%)
+  (define this (new ModifyTag% [jclass "ModifyTag"]))
+  (ModifyTag.jinit_1 this _tagHelperFactoryInterface)
+  this)
 
 
--- throws LicensingException
-function ModifyTag:insert()
-        local try_ok, try_error = pcall(function()
-            local helperClass = getmetatable(self:getHelper())
-            local method = helperClass:getMethod("insert", nil)
-            local result = method:invoke(self:getHelper(), nil)
-            return result
-        end)
-        if not try_ok then
-            local e = try_error
-            local error = "Failed to insert"
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLTAGSERROR) then
-                self.logUtil:put(self.commonStrings.EXCEPTION, self, "insert()", e)
-            end
-            return error
-        end
-end
-
-
--- throws LicensingException
-function ModifyTag:delete()
-        local try_ok, try_error = pcall(function()
-            local helperClass = getmetatable(self:getHelper())
-            local method = helperClass:getMethod(self.commonStrings.delete, nil)
-            local result = method:invoke(self:getHelper(), nil)
-            return result
-        end)
-        if not try_ok then
-            local e = try_error
-            local error = "Failed to delete"
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLTAGSERROR) then
-                self.logUtil:put(self.commonStrings.EXCEPTION, self, "delete()", e)
-            end
-            return error
-        end
-end
-
-
--- throws LicensingException
-function ModifyTag:update()
-        local try_ok, try_error = pcall(function()
-            local helperClass = getmetatable(self:getHelper())
-            local method = helperClass:getMethod("update", nil)
-            local result = method:invoke(self:getHelper(), nil)
-            return result
-        end)
-        if not try_ok then
-            local e = try_error
-            local error = "Failed to update"
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLTAGSERROR) then
-                self.logUtil:put(self.commonStrings.EXCEPTION, self, "update()", e)
-            end
-            return error
-        end
-end
-
-
--- throws JspTagException
-function ModifyTag:doStartTag()
-        local try_ok, try_error = pcall(function()
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().JSPTAG) then
-                local request = self.pageContext:getRequest()
-                local stringBuffer = StringMaker.new()
-                stringBuffer:append("Command: ")
-                stringBuffer:append(self:getCommand())
-                stringBuffer:append(" Request URI: ")
-                stringBuffer:append(request:getRequestURI())
-                self.logUtil:putF(tostring(stringBuffer), self, self.tagStrings.DO_START_TAG)
-            end
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().JSPTAG) then
-            end
-            if self:getCommand() ~= nil then
-                self:setHelper()
-                local commonStrings = CommonStrings.getInstance()
-                if self:getCommand():compareTo(commonStrings.INSERT) == 0 then
-                    local output = self:insert()
-                    if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().JSPTAGEXTRAOUTPUT) then
-                        self.pageContext:getOut():print(output .. "<br />")
-                    end
-                elseif self:getCommand():compareTo(commonStrings.DELETE) == 0 then
-                    local output = self:delete()
-                    if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().JSPTAGEXTRAOUTPUT) then
-                        self.pageContext:getOut():print(output .. "<br />")
-                    end
-                elseif self:getCommand():compareTo(commonStrings.UPDATE) == 0 then
-                    local output = self:update()
-                    if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().JSPTAGEXTRAOUTPUT) then
-                        self.pageContext:getOut():print(output .. "<br />")
-                    end
-                end
-            end
-            return self.EVAL_BODY_INCLUDE
-        end)
-        if not try_ok then
-            local e = try_error
-            AbResponseHandler.sendJspTagLicensingRedirect(self.pageContext, e)
-            return self.SKIP_BODY
-        end
-end
-
-return ModifyTag
 

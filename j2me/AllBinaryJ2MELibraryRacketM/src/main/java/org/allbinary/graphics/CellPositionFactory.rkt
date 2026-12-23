@@ -58,7 +58,7 @@
     (define/public (jm_getInstanceColRow_2 _i_column _i_row)
     (let ([_commonStrings JR.null])
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (set! _commonStrings (CommonStrings.jm_getInstance_0))
             (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (StringMaker.jnew_0) jm_append_1 "columns: ") jm_appendint_1 (JR.send this jm_getColumns_0)) jm_append_1 " rows: ") jm_appendint_1 (JR.send this jm_getRows_0)) jm_append_1 " col: ") jm_appendint_1 _i_column) jm_append_1 " row: ") jm_appendint_1 _i_row) jm_toString_0) this (JR.get-field f_GET_INSTANCE _commonStrings) _e)
             (jreturn (JR.get-field f_NONE this))))])

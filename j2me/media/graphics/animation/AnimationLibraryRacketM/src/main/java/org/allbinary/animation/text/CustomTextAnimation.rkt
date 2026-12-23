@@ -51,7 +51,7 @@
             (begin
             (raise (JR.newException "RuntimeException"))))
         (JR.set-field! f_hasChanged this #t)
-        (JR.set-field! f_font this (Font.jm_getFont_3 (Font.jstatic_FACE_SYSTEM) (Font.jstatic_STYLE_PLAIN) (JR.castIntegral 'INT (* (JR.toDouble (JR.get-field f_fontSize this)) _scaleX)))))))
+        (JR.set-field! f_font this (Font.jm_getFont_3 (Font.jstatic_FACE_SYSTEM) (Font.jstatic_STYLE_PLAIN) (JR.castIntegral 'INT (JR.f32 (* (JR.f32 (JR.get-field f_fontSize this)) _scaleX))))))))
     (define/override (jm_setTextWithOnMeasure_2 _text _textChangeListener)
     (let ()
       (let/ec jreturn

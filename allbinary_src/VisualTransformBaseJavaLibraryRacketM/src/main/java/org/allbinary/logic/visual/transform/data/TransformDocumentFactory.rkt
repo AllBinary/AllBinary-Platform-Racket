@@ -1,45 +1,43 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.logic.visual.transform.data
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.visual.transform.data
+
+(require racket/class racket/lazy-require
+  "../../../../../../allbinary_java.rkt")
+(lazy-require ["./TransformDocument.rkt" (TransformDocument.jnew_0)])
+(provide (all-defined-out))
+
+(define TransformDocumentFactory%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.visual.transform.data.TransformDocumentFactory")))
+(define (TransformDocumentFactory.jclassValue) TransformDocumentFactory%)
+(JR.registerType "TransformDocumentFactory" TransformDocumentFactory%)
+
+(define (TransformDocumentFactory.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
+(define (TransformDocumentFactory.jnew_0)
+  (define this (new TransformDocumentFactory% [jclass "TransformDocumentFactory"]))
+  (TransformDocumentFactory.jinit_0 this)
+  this)
+
+(define (TransformDocumentFactory.jm_getInstance_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (TransformDocument.jnew_0)))))
 
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
-
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local TransformDocumentFactory = {}
-TransformDocumentFactory.__index = TransformDocumentFactory
-TransformDocumentFactory.className = "TransformDocumentFactory"
-
-
-function TransformDocumentFactory.new()
-    local self = setmetatable({}, TransformDocumentFactory)
-    return self
-end
-
-
--- throws Exception
-function TransformDocumentFactory.getInstance()
-        return TransformDocument.new()
-end
-
-return TransformDocumentFactory
 

@@ -25,28 +25,30 @@
 (define TerrainEvent%
   (class AllBinaryEventObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.terrain.TerrainEvent")
     (field [f_basicTerrainInfo JR.null])
     (define/override (jm_toString_0)
     (let ([_stringBuffer JR.null])
       (let/ec jreturn
         (set! _stringBuffer (StringMaker.jnew_0))
-        (send _stringBuffer jm_append_1 "TerrainEvent: \n")
-        (send _stringBuffer jm_append_1 "LayerInterface: ")
-        (send _stringBuffer jm_append_1 (send (get-field f_basicTerrainInfo this) jm_toString_0))
-        (jreturn (send _stringBuffer jm_toString_0)))))
+        (JR.send _stringBuffer jm_append_1 "TerrainEvent: \n")
+        (JR.send _stringBuffer jm_append_1 "LayerInterface: ")
+        (JR.send _stringBuffer jm_append_1 (JR.send (JR.get-field f_basicTerrainInfo this) jm_toString_0))
+        (jreturn (JR.send _stringBuffer jm_toString_0)))))
     (define/public (jm_getBasicTerrainInfo_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_basicTerrainInfo this)))))
+        (jreturn (JR.get-field f_basicTerrainInfo this)))))
     (define/public (jm_setBasicTerrainInfo_1 _basicTerrainInfo)
     (let ()
       (let/ec jreturn
-        (set-field! f_basicTerrainInfo this _basicTerrainInfo))))
+        (JR.set-field! f_basicTerrainInfo this _basicTerrainInfo))))
     (define/public (jm_setBasicTerrainInfoForCircularStaticPool_1 _basicTerrainInfo)
     (let ()
       (let/ec jreturn
-        (set-field! f_basicTerrainInfo this _basicTerrainInfo))))))
+        (JR.set-field! f_basicTerrainInfo this _basicTerrainInfo))))))
 (define (TerrainEvent.jclassValue) TerrainEvent%)
+(JR.registerType "TerrainEvent" TerrainEvent%)
 
 (JR.registerClass! TerrainEvent% AllBinaryEventObject% #f)
 
@@ -56,7 +58,7 @@
     (let ()
       (let/ec jreturn
         (void)
-        (send this jm_setBasicTerrainInfo_1 (get-field f_basicTerrainInfo this)))))
+        (JR.send this jm_setBasicTerrainInfo_1 (JR.get-field f_basicTerrainInfo this)))))
 (define (TerrainEvent.jnew_1 _basicTerrainInfo)
   (JR.clinitChain AllBinaryEventObject%)
   (define this (new TerrainEvent% [jclass "TerrainEvent"]))

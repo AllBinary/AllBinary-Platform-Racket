@@ -8,8 +8,10 @@
 
 (define ABChoiceItemInterface%
   (class JObject%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.form.item.ABChoiceItemInterface")))
 (define (ABChoiceItemInterface.jclassValue) ABChoiceItemInterface%)
+(JR.registerType "ABChoiceItemInterface" ABChoiceItemInterface%)
 
 (define (ABChoiceItemInterface.jinit_0 this)
   (void))

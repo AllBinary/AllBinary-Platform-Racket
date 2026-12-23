@@ -143,7 +143,7 @@
     (define/public (jm_init_1 _canvas)
     (let ([_negativePlatformToGameKeyMapping JR.null][_smallestKey JR.null][_index JR.null])
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_t (JR.caughtThrowable jerror)])
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Throwable")) (lambda (jerror) (let ([_t (JR.caughtThrowable jerror)])
             (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this (JR.get-field f_INIT (JR.get-field f_commonStrings this)) _t)))])
             (set! _negativePlatformToGameKeyMapping (JR.newArray JR.null 0))
             (set! _smallestKey (JR.send this jm_getSmallestCanvasGameKeyCode_1 _canvas))

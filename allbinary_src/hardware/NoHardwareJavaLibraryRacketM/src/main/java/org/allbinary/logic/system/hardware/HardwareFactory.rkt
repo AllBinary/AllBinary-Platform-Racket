@@ -27,7 +27,7 @@
     (define/public (jm_getInstance_1 _os)
     (let ()
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (raise _e)))])
             (jreturn (JR.get-field f_SINGLETON this))))))))
 (define (HardwareFactory.jclassValue) HardwareFactory%)

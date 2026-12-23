@@ -1,150 +1,139 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.input.automation.actions.script.condition.processors.input
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.input.automation.actions.script.condition.processors.input
 
--- local HashMap = require("java.util.HashMap")
--- local Iterator = require("java.util.Iterator")
--- local Set = require("java.util.Set")
-local DomNodeHelper = require("org.allbinary.data.tree.dom.DomNodeHelper")
-local DomSearchHelper = require("org.allbinary.data.tree.dom.DomSearchHelper")
-local ModDomHelper = require("org.allbinary.data.tree.dom.ModDomHelper")
-local BasicProfileActionScriptProcessor = require("org.allbinary.input.automation.actions.script.condition.processors.BasicProfileActionScriptProcessor")
-local InputRobotFactory = require("org.allbinary.input.automation.robot.InputRobotFactory")
-local InputRobotInterface = require("org.allbinary.input.automation.robot.InputRobotInterface")
-local StdUtil = require("org.allbinary.logic.StdUtil")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local StringUtil = require("org.allbinary.logic.string.StringUtil")
-local ABHashtable = require("org.allbinary.util.ABHashtable")
-local Document = require("org.w3c.dom.Document")
-local Node = require("org.w3c.dom.Node")
-local ProfileActionScriptInputInterface = require("org.allbinary.input.automation.actions.script.condition.processors.input.ProfileActionScriptInputInterface")
+(require racket/class racket/lazy-require
+  "../../../../../../../../../allbinary_java.rkt"
+  "../../../../../../../../../java/util/HashMap.rkt"
+  "../../../../../../../../../java/util/Iterator.rkt"
+  "../../../../../../../../../java/util/Set.rkt"
+  "../../../../../../../../../org/allbinary/input/automation/actions/script/condition/processors/BasicProfileActionScriptProcessor.rkt"
+  "../../../../../../../../../java/lang/Integer.rkt"
+  "./ProfileActionScriptInputInterface.rkt")
+(lazy-require ["../../../../../../../../../org/allbinary/data/tree/dom/DomNodeHelper.rkt" (DomNodeHelper.jm_getTextNodeValue_1)])
+(lazy-require ["../../../../../../../../../org/allbinary/data/tree/dom/DomSearchHelper.rkt" (DomSearchHelper.jm_getNode_2 DomSearchHelper.jm_getNodeNoThrow_2)])
+(lazy-require ["../../../../../../../../../org/allbinary/data/tree/dom/ModDomHelper.rkt" (ModDomHelper.jm_createNodeWithValueNodes_3)])
+(lazy-require ["../../../../../../../../../org/allbinary/input/automation/robot/InputRobotFactory.rkt" (InputRobotFactory.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../../org/allbinary/logic/StdUtil.rkt" (StdUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../../org/allbinary/logic/string/StringMaker.rkt" (StringMaker.jnew_0)])
+(lazy-require ["../../../../../../../../../org/allbinary/logic/string/StringUtil.rkt" (StringUtil.jm_getInstance_0)])
+(lazy-require ["./GenericProfileActionScriptInputData.rkt" (GenericProfileActionScriptInputData.jstatic_TYPE GenericProfileActionScriptInputData.jstatic_DELAY GenericProfileActionScriptInputData.jstatic_NAME)])
+(provide (all-defined-out))
+(provide (all-from-out "../../../../../../../../../org/allbinary/input/automation/actions/script/condition/processors/BasicProfileActionScriptProcessor.rkt"))
+(provide (all-from-out "./ProfileActionScriptInputInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define BasicProfileActionScriptInput%
+  (class BasicProfileActionScriptProcessor%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.input.automation.actions.script.condition.processors.input.BasicProfileActionScriptInput")
+    (field [f_inputRobotInterface JR.null])
+    (field [f_time 0])
+    (define/public (jm_getTime_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_time this)))))
+    (define/public (jm_setTime_1 _time)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_time this _time))))
+    (define/public (jm_BasicProfileActionScriptInput_toHashMap_0)
+    (let ([_hashMap JR.null])
+      (let/ec jreturn
+        (set! _hashMap (JR.send (StdUtil.jm_getInstance_0) jm_createHashMap_0))
+        (JR.send _hashMap jm_put_2 (GenericProfileActionScriptInputData.jstatic_TYPE) (JR.send (JR.send this jm_getInputRobotInterface_0) jm_getName_0))
+        (JR.send _hashMap jm_put_2 (GenericProfileActionScriptInputData.jstatic_DELAY) (JR.str (JR.send this jm_getTime_0)))
+        (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat "HashMap: " (JR.send _hashMap jm_toString_0)) this "toHashMap()")
+        (jreturn _hashMap))))
+    (define/override (jm_toXmlNode_1 _document)
+    (let ([_node JR.null])
+      (let/ec jreturn
+        (set! _node (ModDomHelper.jm_createNodeWithValueNodes_3 _document (GenericProfileActionScriptInputData.jstatic_NAME) (JR.send this jm_BasicProfileActionScriptInput_toHashMap_0)))
+        (jreturn _node))))
+    (define/public (jm_setInputRobotInterface_1 _inputRobotInterface)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_inputRobotInterface this _inputRobotInterface))))
+    (define/public (jm_getInputRobotInterface_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_inputRobotInterface this)))))
+    (define/override (jm_toString_0)
+    (let ([_stringBuffer JR.null])
+      (let/ec jreturn
+        (set! _stringBuffer (StringMaker.jnew_0))
+        (JR.send _stringBuffer jm_append_1 (super jm_toString_0))
+        (JR.send _stringBuffer jm_append_1 " Input Type: ")
+        (if (not (JR.null? (JR.send this jm_getInputRobotInterface_0)))
+            (begin
+            (JR.send _stringBuffer jm_append_1 (JR.send (JR.send this jm_getInputRobotInterface_0) jm_getName_0)))
+            (begin
+            (JR.send _stringBuffer jm_append_1 (JR.get-field f_NULL_STRING (StringUtil.jm_getInstance_0)))))
+        (JR.send _stringBuffer jm_append_1 " Time: ")
+        (JR.send _stringBuffer jm_appendlong_1 (JR.send this jm_getTime_0))
+        (jreturn (JR.send _stringBuffer jm_toString_0)))))))
+(define (BasicProfileActionScriptInput.jclassValue) BasicProfileActionScriptInput%)
+(JR.registerType "BasicProfileActionScriptInput" BasicProfileActionScriptInput%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! BasicProfileActionScriptInput% BasicProfileActionScriptProcessor% #f)
 
-local BasicProfileActionScriptInput = {}
-BasicProfileActionScriptInput.__index = BasicProfileActionScriptInput
-BasicProfileActionScriptInput.className = "BasicProfileActionScriptInput"
-setmetatable(BasicProfileActionScriptInput, {__index = BasicProfileActionScriptProcessor})
+(define (BasicProfileActionScriptInput.jinit_2 this _label _node)
+  (BasicProfileActionScriptProcessor.jinit_2 this _label _node)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    
+    
+    (let ([_actionNode JR.null][_inputTypeString JR.null][_timeNode JR.null][_delayString JR.null])
+      (let/ec jreturn
+        (void)
+        (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat (JR.get-field f_START (JR.get-field f_commonStrings this)) _label) this (JR.get-field f_CONSTRUCTOR (JR.get-field f_commonStrings this)))
+        (set! _actionNode (DomSearchHelper.jm_getNode_2 (GenericProfileActionScriptInputData.jstatic_TYPE) (JR.send _node jm_getChildNodes_0)))
+        (set! _inputTypeString (DomNodeHelper.jm_getTextNodeValue_1 _actionNode))
+        (set! _timeNode (DomSearchHelper.jm_getNodeNoThrow_2 (GenericProfileActionScriptInputData.jstatic_DELAY) (JR.send _node jm_getChildNodes_0)))
+        (if (not (JR.null? _timeNode))
+            (begin
+            (set! _delayString (DomNodeHelper.jm_getTextNodeValue_1 _timeNode))
+            (JR.send this jm_setTime_1 (JR.valueCall (Integer.jm_valueOf_1 _delayString) 'jm_intValue_0)))
+            (begin
+            (JR.send this jm_setTime_1 0)))
+        (JR.send this jm_setInputRobotInterface_1 (JR.send (InputRobotFactory.jm_getInstance_0) jm_get_1 _inputTypeString)))))
+(define (BasicProfileActionScriptInput.jnew_2 _label _node)
+  (JR.clinitChain BasicProfileActionScriptProcessor%)
+  (define this (new BasicProfileActionScriptInput% [jclass "BasicProfileActionScriptInput"]))
+  (BasicProfileActionScriptInput.jinit_2 this _label _node)
+  this)
 
-function BasicProfileActionScriptInput:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.inputRobotInterface = nil
-    self.time = 0
-end
-
-function BasicProfileActionScriptInput.new(...)
-    local count = select("#", ...)
-    if count == 2 then return BasicProfileActionScriptInput._new2(...)
-    elseif count == 1 then return BasicProfileActionScriptInput._new1(...)
-    end
-end
-
-
-function BasicProfileActionScriptInput._new2(label, node)
-    local self = setmetatable(BasicProfileActionScriptProcessor.new(label, node), BasicProfileActionScriptInput)
-    self:_init_fields()
-        -- super(...) made self above
-        self.logUtil:putF(tostring(self.commonStrings.START) .. label, self, self.commonStrings.CONSTRUCTOR)
-        local actionNode = DomSearchHelper.getNode(GenericProfileActionScriptInputData.TYPE, node:getChildNodes())
-        local inputTypeString = DomNodeHelper.getTextNodeValue(actionNode)
-        local timeNode = DomSearchHelper.getNodeNoThrow(GenericProfileActionScriptInputData.DELAY, node:getChildNodes())
-        if timeNode ~= nil then
-            local delayString = DomNodeHelper.getTextNodeValue(timeNode)
-            self:setTime(math.tointeger(tostring(delayString) // 1))
-        else
-            self:setTime(0)
-        end
-        self:setInputRobotInterface(InputRobotFactory.getInstance():get(inputTypeString))
-    return self
-end
-
-
-function BasicProfileActionScriptInput._new1(label)
-    local self = setmetatable(BasicProfileActionScriptProcessor.new(label), BasicProfileActionScriptInput)
-    self:_init_fields()
-        -- super(...) made self above
-        self.logUtil:putF(tostring(self.commonStrings.START) .. label, self, self.commonStrings.CONSTRUCTOR)
-        local inputRobotFactory = InputRobotFactory.getInstance()
-        local hashtable = inputRobotFactory:get()
-        local set = hashtable:keySet()
-        local iterator = set:iterator()
-        self:setInputRobotInterface(inputRobotFactory:get(iterator:next()))
-        self:setTime(0)
-    return self
-end
+(define (BasicProfileActionScriptInput.jinit_1 this _label)
+  (BasicProfileActionScriptProcessor.jinit_1 this _label)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    
+    
+    (let ([_inputRobotFactory JR.null][_hashtable JR.null][_set JR.null][_iterator JR.null])
+      (let/ec jreturn
+        (void)
+        (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat (JR.get-field f_START (JR.get-field f_commonStrings this)) _label) this (JR.get-field f_CONSTRUCTOR (JR.get-field f_commonStrings this)))
+        (set! _inputRobotFactory (InputRobotFactory.jm_getInstance_0))
+        (set! _hashtable (JR.send _inputRobotFactory jm_get_0))
+        (set! _set (JR.send _hashtable jm_keySet_0))
+        (set! _iterator (JR.send _set jm_iterator_0))
+        (JR.send this jm_setInputRobotInterface_1 (JR.send _inputRobotFactory jm_get_1 (JR.send _iterator jm_next_0)))
+        (JR.send this jm_setTime_1 0))))
+(define (BasicProfileActionScriptInput.jnew_1 _label)
+  (JR.clinitChain BasicProfileActionScriptProcessor%)
+  (define this (new BasicProfileActionScriptInput% [jclass "BasicProfileActionScriptInput"]))
+  (BasicProfileActionScriptInput.jinit_1 this _label)
+  this)
 
 
-function BasicProfileActionScriptInput:getTime()
-        return self.time
-end
-
-
-function BasicProfileActionScriptInput:setTime(time)
-        self.time = time
-end
-
-
-function BasicProfileActionScriptInput:BasicProfileActionScriptInput_toHashMap()
-        local hashMap = StdUtil.getInstance():createHashMap()
-        hashMap:put(GenericProfileActionScriptInputData.TYPE, self:getInputRobotInterface():getName())
-        hashMap:put(GenericProfileActionScriptInputData.DELAY, tostring(self:getTime()))
-        self.logUtil:putF("HashMap: " .. tostring(hashMap), self, "toHashMap()")
-        return hashMap
-end
-
-
--- throws Exception
-function BasicProfileActionScriptInput:toXmlNode(document)
-        local node = ModDomHelper.createNodeWithValueNodes(document, GenericProfileActionScriptInputData.NAME, self:BasicProfileActionScriptInput_toHashMap())
-        return node
-end
-
-
-function BasicProfileActionScriptInput:setInputRobotInterface(inputRobotInterface)
-        self.inputRobotInterface = inputRobotInterface
-end
-
-
-function BasicProfileActionScriptInput:getInputRobotInterface()
-        return self.inputRobotInterface
-end
-
-
-function BasicProfileActionScriptInput:toString()
-        local stringBuffer = StringMaker.new()
-        stringBuffer:append(tostring(BasicProfileActionScriptProcessor))
-        stringBuffer:append(" Input Type: ")
-        if self:getInputRobotInterface() ~= nil then
-            stringBuffer:append(self:getInputRobotInterface():getName())
-        else
-            stringBuffer:append(StringUtil.getInstance().NULL_STRING)
-        end
-        stringBuffer:append(" Time: ")
-        stringBuffer:appendlong(self:getTime())
-        return tostring(stringBuffer)
-end
-BasicProfileActionScriptInput.__tostring = function(self) return self:toString() end
-
-return BasicProfileActionScriptInput
 

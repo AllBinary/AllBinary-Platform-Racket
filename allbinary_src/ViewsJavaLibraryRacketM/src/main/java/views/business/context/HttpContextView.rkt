@@ -1,76 +1,69 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package views.business.context
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package views.business.context
 
-local XmlDocumentHelper = require("org.allbinary.data.tree.dom.document.XmlDocumentHelper")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local ContextTransformer = require("org.allbinary.logic.visual.transform.ContextTransformer")
-local TransformHttpRequestDocumentFactory = require("org.allbinary.logic.visual.transform.data.TransformHttpRequestDocumentFactory")
-local TransformInfoInterface = require("org.allbinary.logic.visual.transform.info.TransformInfoInterface")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
-local HttpComponentView = require("views.HttpComponentView")
+(require racket/class racket/lazy-require
+  "../../../allbinary_java.rkt"
+  "../../../views/HttpComponentView.rkt")
+(lazy-require ["../../../org/allbinary/data/tree/dom/document/XmlDocumentHelper.rkt" (XmlDocumentHelper.jm_toString_1)])
+(lazy-require ["../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../org/allbinary/logic/visual/transform/ContextTransformer.rkt" (ContextTransformer.jnew_2)])
+(lazy-require ["../../../org/allbinary/logic/visual/transform/data/TransformHttpRequestDocumentFactory.rkt" (TransformHttpRequestDocumentFactory.jm_getInstance_2)])
+(lazy-require ["../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
+(lazy-require ["../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.rkt" (LogConfigTypeFactory.jm_getInstance_0)])
+(lazy-require ["../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.rkt" (LogConfigTypes.jstatic_LOGGING)])
+(provide (all-defined-out))
+(provide (all-from-out "../../../views/HttpComponentView.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define HttpContextView%
+  (class HttpComponentView%
+    (super-new)
+    (define/override (jm_getClass_0) "views.business.context.HttpContextView")
+    (define/override (jm_view_0)
+    (let ([_success JR.null][_result JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_VIEWERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this "view" _e)))
+            (raise _e)))])
+            (JR.send this jm_toXmlDoc_0)
+            (set! _success (XmlDocumentHelper.jm_toString_1 (JR.send this jm_getDoc_0)))
+            (set! _result (JR.send (ContextTransformer.jnew_2 (JR.get-field f_abeClientInformation this) (JR.send this jm_getTransformInfoInterface_0)) jm_translate_1 _success))
+            (jreturn _result)))))))
+(define (HttpContextView.jclassValue) HttpContextView%)
+(JR.registerType "HttpContextView" HttpContextView%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! HttpContextView% HttpComponentView% #f)
 
-local HttpContextView = {}
-HttpContextView.__index = HttpContextView
-HttpContextView.className = "HttpContextView"
-setmetatable(HttpContextView, {__index = HttpComponentView})
-
-function HttpContextView:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.commonStrings = CommonStrings.getInstance()
-end
-
-
-function HttpContextView.new(transformInfoInterface)
-    local self = setmetatable(HttpComponentView.new(transformInfoInterface), HttpContextView)
-    self:_init_fields()
-        -- super(...) made self above
-        if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().VIEW) then
-            self.logUtil:putF("View Name: " .. transformInfoInterface:getName(), self, self.commonStrings.CONSTRUCTOR)
-        end
-        self:setTransformDocumentInterface(TransformHttpRequestDocumentFactory.getInstance(self:getPageContext(), self:getWeblisketSession()))
-    return self
-end
+(define (HttpContextView.jinit_1 this _transformInfoInterface)
+  (HttpComponentView.jinit_1 this _transformInfoInterface)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    (let ()
+      (let/ec jreturn
+        (void)
+        (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_VIEW (LogConfigTypeFactory.jm_getInstance_0)))
+            (begin
+            (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat "View Name: " (JR.send _transformInfoInterface jm_getName_0)) this (JR.get-field f_CONSTRUCTOR (JR.get-field f_commonStrings this)))))
+        (JR.send this jm_setTransformDocumentInterface_1 (TransformHttpRequestDocumentFactory.jm_getInstance_2 (JR.send this jm_getPageContext_0) (JR.send this jm_getWeblisketSession_0))))))
+(define (HttpContextView.jnew_1 _transformInfoInterface)
+  (JR.clinitChain HttpComponentView%)
+  (define this (new HttpContextView% [jclass "HttpContextView"]))
+  (HttpContextView.jinit_1 this _transformInfoInterface)
+  this)
 
 
--- throws Exception
-function HttpContextView:view()
-        local try_ok, try_error = pcall(function()
-            self:toXmlDoc()
-            local success = XmlDocumentHelper.toString(self:getDoc())
-            local result = ContextTransformer.new(self.abeClientInformation, self:getTransformInfoInterface()):translate(success)
-            return result
-        end)
-        if not try_ok then
-            local e = try_error
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().VIEWERROR) then
-                self.logUtil:put(self.commonStrings.EXCEPTION, self, "view", e)
-            end
-            error(e, 0)
-        end
-end
-
-return HttpContextView
 

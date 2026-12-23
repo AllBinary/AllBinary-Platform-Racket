@@ -1,104 +1,91 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package views.admin.user
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package views.admin.user
 
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
-local UserDomNode = require("org.allbinary.business.user.UserDomNode")
-local UsersData = require("org.allbinary.business.user.UsersData")
-local User = require("org.allbinary.business.user.modules.User")
-local DomNodeInterface = require("org.allbinary.data.tree.dom.DomNodeInterface")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local TransformInfoInterface = require("org.allbinary.logic.visual.transform.info.TransformInfoInterface")
-local Document = require("org.w3c.dom.Document")
-local Node = require("org.w3c.dom.Node")
-local HttpContextView = require("views.business.context.HttpContextView")
+(require racket/class racket/lazy-require
+  "../../../allbinary_java.rkt"
+  "../../../org/allbinary/data/tree/dom/DomNodeInterface.rkt"
+  "../../../views/business/context/HttpContextView.rkt")
+(lazy-require ["../../../org/allbinary/business/user/UserDomNode.rkt" (UserDomNode.jnew_1)])
+(lazy-require ["../../../org/allbinary/business/user/UsersData.rkt" (UsersData.jstatic_NAME)])
+(lazy-require ["../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.rkt" (LogConfigTypeFactory.jm_getInstance_0)])
+(lazy-require ["../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.rkt" (LogConfigTypes.jstatic_LOGGING)])
+(provide (all-defined-out))
+(provide (all-from-out "../../../views/business/context/HttpContextView.rkt"))
+(provide (all-from-out "../../../org/allbinary/data/tree/dom/DomNodeInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define UsersView%
+  (class HttpContextView%
+    (super-new)
+    (define/override (jm_getClass_0) "views.admin.user.UsersView")
+    (field [f_userVector JR.null])
+    (define/public (jm_toXmlNode_1 _document)
+    (let ([_usersNode JR.null][_size JR.null][_userInterface JR.null][_node JR.null][_index JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_XSLLOGGINGERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_FAILURE (JR.get-field f_commonStrings this)) this "toXmlNode" _e)))
+            (jreturn JR.null)))])
+            (set! _usersNode (JR.send _document jm_createElement_1 (UsersData.jstatic_NAME)))
+            (set! _size (JR.send (JR.get-field f_userVector this) jm_size_0))
+            (begin
+                (set! _index 0)
+                (let/ec jbreak (let jloop () (when (< _index _size)
+                    (let/ec jcontinue
+                (set! _userInterface (JR.send (JR.get-field f_userVector this) jm_get_1 _index))
+                (if (not (JR.null? _userInterface))
+                    (begin
+                    (set! _node (JR.send (UserDomNode.jnew_1 _userInterface) jm_toXmlNode_1 _document))
+                    (JR.send _usersNode jm_appendChild_1 _node))
+                    (begin
+                    (JR.send (JR.get-field f_logUtil this) jm_putF_3 "UserHelper" this "toXmlNode"))))
+                    (set! _index (JR.i32 (+ _index 1))) (jloop)))))
+            (jreturn _usersNode)))))
+    (define/public (jm_addDomNodeInterfaces_0)
+    (let ()
+      (let/ec jreturn
+        (JR.send this jm_addDomNodeInterface_1 this))))
+    (define/override (jm_view_0)
+    (let ()
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_TAGHELPERERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this "view()" _e)))
+            (raise _e)))])
+            (JR.send this jm_addDomNodeInterfaces_0)
+            (jreturn (super jm_view_0))))))))
+(define (UsersView.jclassValue) UsersView%)
+(JR.registerType "UsersView" UsersView%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! UsersView% HttpContextView% #f)
 
-local UsersView = {}
-UsersView.__index = UsersView
-UsersView.className = "UsersView"
-setmetatable(UsersView, {__index = HttpContextView})
-
-function UsersView:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.userVector = nil
-end
-
-
-function UsersView.new(transformInfoInterface)
-    local self = setmetatable(HttpContextView.new(transformInfoInterface), UsersView)
-    self:_init_fields()
-        -- super(...) made self above
-    return self
-end
+(define (UsersView.jinit_1 this _transformInfoInterface)
+  (HttpContextView.jinit_1 this _transformInfoInterface)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    
+    (let ()
+      (let/ec jreturn
+        (void))))
+(define (UsersView.jnew_1 _transformInfoInterface)
+  (JR.clinitChain HttpContextView%)
+  (define this (new UsersView% [jclass "UsersView"]))
+  (UsersView.jinit_1 this _transformInfoInterface)
+  this)
 
 
-function UsersView:toXmlNode(document)
-        local try_ok, try_error = pcall(function()
-            local usersNode = document:createElement(UsersData.NAME)
-            local size = self.userVector:size()
-            for index = 0, size - 1 do
-                local userInterface = self.userVector:get(index)
-                if userInterface ~= nil then
-                    local node = UserDomNode.new(userInterface):toXmlNode(document)
-                    usersNode:appendChild(node)
-                else
-                    self.logUtil:putF("UserHelper", self, "toXmlNode")
-                end
-            end
-            return usersNode
-        end)
-        if not try_ok then
-            local e = try_error
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().XSLLOGGINGERROR) then
-                self.logUtil:put(self.commonStrings.FAILURE, self, "toXmlNode", e)
-            end
-            return nil
-        end
-end
-
-
-function UsersView:addDomNodeInterfaces()
-        self:addDomNodeInterface(self)
-end
-
-
--- throws Exception
-function UsersView:view()
-        local try_ok, try_error = pcall(function()
-            self:addDomNodeInterfaces()
-            return HttpContextView.view(self)
-        end)
-        if not try_ok then
-            local e = try_error
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().TAGHELPERERROR) then
-                self.logUtil:put(self.commonStrings.EXCEPTION, self, "view()", e)
-            end
-            error(e, 0)
-        end
-end
-
-return UsersView
 

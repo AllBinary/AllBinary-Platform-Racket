@@ -1,51 +1,50 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2022 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.animation.image
+#lang racket/base
+;; 
+;; AllBinary Open License Version 1 
+;; Copyright (c) 2022 AllBinary 
+;;  
+;; By agreeing to this license you and any business entity you represent are 
+;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;  
+;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;  
+;; Created By: Travis Berthelot 
+;;   
+;; Generated Code Do Not Modify
+;; package org.allbinary.animation.image
 
--- local Image = require("javax.microedition.lcdui.Image")
-local ImageModifierUtil = require("org.allbinary.media.image.ImageModifierUtil")
+(require racket/class racket/lazy-require
+  "../../../../allbinary_java.rkt")
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define AlphaBaseProcessor%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.animation.image.AlphaBaseProcessor")
+    (define/public (jm_setAlpha_4 _imageModifierUtil _originalImage _imageToShow _alpha)
+    (let ()
+      (let/ec jreturn (void))))))
+(define (AlphaBaseProcessor.jclassValue) AlphaBaseProcessor%)
+(JR.registerType "AlphaBaseProcessor" AlphaBaseProcessor%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define AlphaBaseProcessor.jcell_instance 'jnone)
+(define (AlphaBaseProcessor.jstatic_instance)
+  (when (eq? AlphaBaseProcessor.jcell_instance 'jnone) (set! AlphaBaseProcessor.jcell_instance (AlphaBaseProcessor.jnew_0)))
+  AlphaBaseProcessor.jcell_instance)
+(define (AlphaBaseProcessor.jsetstatic_instance value) (set! AlphaBaseProcessor.jcell_instance value))
 
-local AlphaBaseProcessor = {}
-AlphaBaseProcessor.__index = AlphaBaseProcessor
-AlphaBaseProcessor.className = "AlphaBaseProcessor"
+(define (AlphaBaseProcessor.jinit_0 this)
+  (void))
+(define (AlphaBaseProcessor.jnew_0)
+  (define this (new AlphaBaseProcessor% [jclass "AlphaBaseProcessor"]))
+  (AlphaBaseProcessor.jinit_0 this)
+  this)
 
-function AlphaBaseProcessor.new()
-    local self = setmetatable({}, AlphaBaseProcessor)
-    return self
-end
-
-
-function AlphaBaseProcessor.getInstance()
-        return AlphaBaseProcessor.instance
-end
+(define (AlphaBaseProcessor.jm_getInstance_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (AlphaBaseProcessor.jstatic_instance)))))
 
 
-function AlphaBaseProcessor:setAlpha(imageModifierUtil, originalImage, imageToShow, alpha)
-end
-
-AlphaBaseProcessor.instance = AlphaBaseProcessor.new()
-
-return AlphaBaseProcessor
 

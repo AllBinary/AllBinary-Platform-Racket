@@ -1,54 +1,53 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.logic.communication.log
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.communication.log
+
+(require racket/class racket/lazy-require
+  "../../../../../allbinary_java.rkt")
+(lazy-require ["./Log.rkt" (Log.jnew_4)])
+(provide (all-defined-out))
+
+;ActualPlatform
+(define LogFactory%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.communication.log.LogFactory")))
+(define (LogFactory.jclassValue) LogFactory%)
+(JR.registerType "LogFactory" LogFactory%)
+
+(define (LogFactory.jinit_0 this)
+  (void))
+(define (LogFactory.jnew_0)
+  (define this (new LogFactory% [jclass "LogFactory"]))
+  (LogFactory.jinit_0 this)
+  this)
+
+(define (LogFactory.jm_getInstance_4 _specialMessage _anyType _functionName _exception)
+    (let ()
+      (let/ec jreturn
+        (jreturn (Log.jnew_4 _specialMessage _anyType _functionName _exception)))))
+
+(define (LogFactory.jm_getInstanceF_3 _specialMessage _anyType _functionName)
+    (let ()
+      (let/ec jreturn
+        (jreturn JR.null))))
+
+(define (LogFactory.jm_getInstanceSE_4 _specialMessage _className _functionName _exception)
+    (let ()
+      (let/ec jreturn
+        (jreturn (LogFactory.jm_getInstance_4 _specialMessage _className _functionName _exception)))))
 
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
-
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
---ActualPlatform
-local LogFactory = {}
-LogFactory.__index = LogFactory
-LogFactory.className = "LogFactory"
-
-function LogFactory.new()
-    local self = setmetatable({}, LogFactory)
-    return self
-end
-
-
-function LogFactory.getInstance(specialMessage, anyType, functionName, exception)
-        return Log.new(specialMessage, anyType, functionName, exception)
-end
-
-
-function LogFactory.getInstanceF(specialMessage, anyType, functionName)
-        return nil
-end
-
-
-function LogFactory.getInstanceSE(specialMessage, className, functionName, exception)
-        return LogFactory.getInstance(specialMessage, className, functionName, exception)
-end
-
-return LogFactory
 

@@ -1,99 +1,88 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.logic.communication.smtp.configuration.user.event
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.communication.smtp.configuration.user.event
 
--- local HashMap = require("java.util.HashMap")
-local UserInterface = require("org.allbinary.business.user.UserInterface")
-local StdUtil = require("org.allbinary.logic.StdUtil")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local UserEmailEventListenerInterface = require("org.allbinary.logic.communication.smtp.event.UserEmailEventListenerInterface")
-local UserEmailEventNameData = require("org.allbinary.logic.communication.smtp.event.UserEmailEventNameData")
-local AbeClientInformationInterface = require("org.allbinary.logic.system.security.licensing.AbeClientInformationInterface")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
-local UserEmailEventsConfigurationInterface = require("org.allbinary.logic.communication.smtp.configuration.user.event.UserEmailEventsConfigurationInterface")
+(require racket/class racket/lazy-require
+  "../../../../../../../../allbinary_java.rkt"
+  "../../../../../../../../java/util/HashMap.rkt"
+  "./UserEmailEventsConfigurationInterface.rkt")
+(lazy-require ["../../../../../../../../org/allbinary/logic/StdUtil.rkt" (StdUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.rkt" (LogConfigTypeFactory.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.rkt" (LogConfigTypes.jstatic_LOGGING)])
+(lazy-require ["./UserEmailEventListenerFactory.rkt" (UserEmailEventListenerFactory.jm_getInstance_3)])
+(provide (all-defined-out))
+(provide (all-from-out "./UserEmailEventsConfigurationInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define UserEmailEventsConfiguration%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.communication.smtp.configuration.user.event.UserEmailEventsConfiguration")
+    (field [f_logUtil JR.null])
+    (field [f_commonStrings JR.null])
+    (field [f_emailEventHashMap JR.null])
+    (define/public (jm_init_0)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_emailEventHashMap this (JR.send (StdUtil.jm_getInstance_0) jm_createHashMap_0))
+        (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_EMAILLOGGING (LogConfigTypeFactory.jm_getInstance_0)))
+            (begin
+            (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.get-field f_CONSTRUCTOR (JR.get-field f_commonStrings this)) this " Constructor"))))))
+    (define/public (jm_getEventConfigurationHashMap_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_emailEventHashMap this)))))
+    (define/public (jm_addUserEmailEventConfiguration_1 _userEmailEventConfigurationInterface)
+    (let ()
+      (let/ec jreturn
+        (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_EMAILLOGGING (LogConfigTypeFactory.jm_getInstance_0)))
+            (begin
+            (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat "Adding: " (JR.send _userEmailEventConfigurationInterface jm_log_0)) this "addUserEmailEventConfiguration")))
+        (JR.send (JR.get-field f_emailEventHashMap this) jm_put_2 (JR.send _userEmailEventConfigurationInterface jm_getName_0) _userEmailEventConfigurationInterface))))
+    (define/public (jm_getEventListener_3 _abeClientInformation _userEmailEventNameData _userInterface)
+    (let ([_userEmailEventConfigurationInterface JR.null])
+      (let/ec jreturn
+        (set! _userEmailEventConfigurationInterface (JR.send (JR.get-field f_emailEventHashMap this) jm_get_1 (JR.send _userEmailEventNameData jm_toString_0)))
+        (jreturn (UserEmailEventListenerFactory.jm_getInstance_3 _abeClientInformation _userEmailEventConfigurationInterface _userInterface)))))))
+(define (UserEmailEventsConfiguration.jclassValue) UserEmailEventsConfiguration%)
+(JR.registerType "UserEmailEventsConfiguration" UserEmailEventsConfiguration%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define (UserEmailEventsConfiguration.jinit_0 this)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    
+    (let ()
+      (let/ec jreturn
+        (JR.send this jm_init_0))))
+(define (UserEmailEventsConfiguration.jnew_0)
+  (define this (new UserEmailEventsConfiguration% [jclass "UserEmailEventsConfiguration"]))
+  (UserEmailEventsConfiguration.jinit_0 this)
+  this)
 
-local UserEmailEventsConfiguration = {}
-UserEmailEventsConfiguration.__index = UserEmailEventsConfiguration
-UserEmailEventsConfiguration.className = "UserEmailEventsConfiguration"
-
-function UserEmailEventsConfiguration:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.commonStrings = CommonStrings.getInstance()
-    self.emailEventHashMap = nil
-end
-
-function UserEmailEventsConfiguration.new(...)
-    local count = select("#", ...)
-    if count == 0 then return UserEmailEventsConfiguration._new0(...)
-    elseif count == 1 then return UserEmailEventsConfiguration._new1(...)
-    end
-end
-
-
-function UserEmailEventsConfiguration._new0()
-    local self = setmetatable({}, UserEmailEventsConfiguration)
-    self:_init_fields()
-        self:init()
-    return self
-end
-
-
-function UserEmailEventsConfiguration._new1(hashMap)
-    local self = setmetatable({}, UserEmailEventsConfiguration)
-    self:_init_fields()
-        self:init()
-    return self
-end
-
-
-function UserEmailEventsConfiguration:init()
-        self.emailEventHashMap = StdUtil.getInstance():createHashMap()
-        if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().EMAILLOGGING) then
-            self.logUtil:putF(self.commonStrings.CONSTRUCTOR, self, " Constructor")
-        end
-end
-
-
-function UserEmailEventsConfiguration:getEventConfigurationHashMap()
-        return self.emailEventHashMap
-end
-
-
-function UserEmailEventsConfiguration:addUserEmailEventConfiguration(userEmailEventConfigurationInterface)
-        if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().EMAILLOGGING) then
-            self.logUtil:putF("Adding: " .. tostring(userEmailEventConfigurationInterface:log()), self, "addUserEmailEventConfiguration")
-        end
-        self.emailEventHashMap:put(userEmailEventConfigurationInterface:getName(), userEmailEventConfigurationInterface)
-end
+(define (UserEmailEventsConfiguration.jinit_1 this _hashMap)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    
+    (let ()
+      (let/ec jreturn
+        (JR.send this jm_init_0))))
+(define (UserEmailEventsConfiguration.jnew_1 _hashMap)
+  (define this (new UserEmailEventsConfiguration% [jclass "UserEmailEventsConfiguration"]))
+  (UserEmailEventsConfiguration.jinit_1 this _hashMap)
+  this)
 
 
--- throws Exception
-function UserEmailEventsConfiguration:getEventListener(abeClientInformation, userEmailEventNameData, userInterface)
-        local userEmailEventConfigurationInterface = self.emailEventHashMap:get(tostring(userEmailEventNameData))
-        return UserEmailEventListenerFactory.getInstance(abeClientInformation, userEmailEventConfigurationInterface, userInterface)
-end
-
-return UserEmailEventsConfiguration
 

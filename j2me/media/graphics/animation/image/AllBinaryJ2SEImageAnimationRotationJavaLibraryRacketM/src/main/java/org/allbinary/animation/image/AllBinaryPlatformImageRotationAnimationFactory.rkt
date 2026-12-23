@@ -1,44 +1,44 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2025 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.animation.image
+#lang racket/base
+;; 
+;; AllBinary Open License Version 1 
+;; Copyright (c) 2025 AllBinary 
+;;  
+;; By agreeing to this license you and any business entity you represent are 
+;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;  
+;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;  
+;; Created By: Travis Berthelot 
+;;   
+;; Generated Code Do Not Modify
+;; package org.allbinary.animation.image
 
--- local Image = require("javax.microedition.lcdui.Image")
-local AnimationBehaviorFactory = require("org.allbinary.animation.AnimationBehaviorFactory")
-local AllBinaryJ2SEImageRotationAnimationFactory = require("org.allbinary.animation.image.AllBinaryJ2SEImageRotationAnimationFactory")
+(require racket/class racket/lazy-require
+  "../../../../allbinary_java.rkt"
+  "./AllBinaryJ2SEImageRotationAnimationFactory.rkt")
+(provide (all-defined-out))
+(provide (all-from-out "./AllBinaryJ2SEImageRotationAnimationFactory.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define AllBinaryPlatformImageRotationAnimationFactory%
+  (class AllBinaryJ2SEImageRotationAnimationFactory%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.animation.image.AllBinaryPlatformImageRotationAnimationFactory")))
+(define (AllBinaryPlatformImageRotationAnimationFactory.jclassValue) AllBinaryPlatformImageRotationAnimationFactory%)
+(JR.registerType "AllBinaryPlatformImageRotationAnimationFactory" AllBinaryPlatformImageRotationAnimationFactory%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! AllBinaryPlatformImageRotationAnimationFactory% AllBinaryJ2SEImageRotationAnimationFactory% #f)
 
-local AllBinaryPlatformImageRotationAnimationFactory = {}
-AllBinaryPlatformImageRotationAnimationFactory.__index = AllBinaryPlatformImageRotationAnimationFactory
-AllBinaryPlatformImageRotationAnimationFactory.className = "AllBinaryPlatformImageRotationAnimationFactory"
-setmetatable(AllBinaryPlatformImageRotationAnimationFactory, {__index = AllBinaryJ2SEImageRotationAnimationFactory})
+(define (AllBinaryPlatformImageRotationAnimationFactory.jinit_6 this _image _width _height _angleIncrement _animationBehaviorFactory _resizeCanvasForRotation)
+  (AllBinaryJ2SEImageRotationAnimationFactory.jinit_6 this _image _width _height _angleIncrement _animationBehaviorFactory _resizeCanvasForRotation)
+    (let ()
+      (let/ec jreturn
+        (void))))
+(define (AllBinaryPlatformImageRotationAnimationFactory.jnew_6 _image _width _height _angleIncrement _animationBehaviorFactory _resizeCanvasForRotation)
+  (JR.clinitChain AllBinaryJ2SEImageRotationAnimationFactory%)
+  (define this (new AllBinaryPlatformImageRotationAnimationFactory% [jclass "AllBinaryPlatformImageRotationAnimationFactory"]))
+  (AllBinaryPlatformImageRotationAnimationFactory.jinit_6 this _image _width _height _angleIncrement _animationBehaviorFactory _resizeCanvasForRotation)
+  this)
 
 
-function AllBinaryPlatformImageRotationAnimationFactory.new(image, width, height, angleIncrement, animationBehaviorFactory, resizeCanvasForRotation)
-    local self = setmetatable(AllBinaryJ2SEImageRotationAnimationFactory.new(image, width, height, angleIncrement, animationBehaviorFactory, resizeCanvasForRotation), AllBinaryPlatformImageRotationAnimationFactory)
-        -- super(...) made self above
-    return self
-end
-
-return AllBinaryPlatformImageRotationAnimationFactory
 

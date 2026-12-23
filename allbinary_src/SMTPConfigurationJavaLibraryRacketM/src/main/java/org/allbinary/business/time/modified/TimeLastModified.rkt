@@ -1,56 +1,55 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.business.time.modified
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.business.time.modified
 
-local Time = require("org.allbinary.business.time.Time")
+(require racket/class racket/lazy-require
+  "../../../../../allbinary_java.rkt"
+  "../../../../../org/allbinary/business/time/Time.rkt"
+  "../../../../../java/lang/Long.rkt")
+(provide (all-defined-out))
+(provide (all-from-out "../../../../../org/allbinary/business/time/Time.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define TimeLastModified%
+  (class Time%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.business.time.modified.TimeLastModified")))
+(define (TimeLastModified.jclassValue) TimeLastModified%)
+(JR.registerType "TimeLastModified" TimeLastModified%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! TimeLastModified% Time% #f)
 
-local TimeLastModified = {}
-TimeLastModified.__index = TimeLastModified
-TimeLastModified.className = "TimeLastModified"
-setmetatable(TimeLastModified, {__index = Time})
+(define (TimeLastModified.jinit_1 this jp1)
+      (cond
+        [(and (or (JR.null? jp1) (string? jp1)))
+         ((lambda (_time)
+  (Time.jinit_1 this (Long.jm_parseLong_1 _time))
+    (let ()
+      (let/ec jreturn
+        (void)))) jp1)]
+        [else
+         ((lambda (_time)
+  (Time.jinit_1 this _time)
+    (let ()
+      (let/ec jreturn
+        (void)))) jp1)]))
 
-function TimeLastModified.new(...)
-    local count = select("#", ...)
-    if count == 1 then return TimeLastModified._new1(...)
-    elseif count == 1 then return TimeLastModified._new1(...)
-    end
-end
+(define (TimeLastModified.jnew_1 jp1)
+  (JR.clinitChain Time%)
+  (define this (new TimeLastModified% [jclass "TimeLastModified"]))
+  (TimeLastModified.jinit_1 this jp1)
+  this)
 
 
-function TimeLastModified._new1(time)
-    local self = setmetatable(Time.new(time), TimeLastModified)
-        -- super(...) made self above
-    return self
-end
-
-
-function TimeLastModified._new1(time)
-    local self = setmetatable(Time.new(time), TimeLastModified)
-        -- super(...) made self above
-    return self
-end
-
-return TimeLastModified
 

@@ -24,24 +24,26 @@
 (define TileLayerPositionIntoViewPosition%
   (class ViewPosition%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.view.TileLayerPositionIntoViewPosition")
     (field [f_tiledLayer JR.null])
     (define/override (jm_getX_0)
     (let ()
       (let/ec jreturn
-        (jreturn (JR.i32 (- (super jm_getX_0) (send (get-field f_tiledLayer this) jm_getXP_0)))))))
+        (jreturn (JR.i32 (- (super jm_getX_0) (JR.send (JR.get-field f_tiledLayer this) jm_getXP_0)))))))
     (define/override (jm_getY_0)
     (let ()
       (let/ec jreturn
-        (jreturn (JR.i32 (- (super jm_getY_0) (send (get-field f_tiledLayer this) jm_getYP_0)))))))
+        (jreturn (JR.i32 (- (super jm_getY_0) (JR.send (JR.get-field f_tiledLayer this) jm_getYP_0)))))))
     (define/override (jm_getZ_0)
     (let ()
       (let/ec jreturn
-        (jreturn (JR.i32 (- (super jm_getZ_0) (send (get-field f_tiledLayer this) jm_getZP_0)))))))
+        (jreturn (JR.i32 (- (super jm_getZ_0) (JR.send (JR.get-field f_tiledLayer this) jm_getZP_0)))))))
     (define/public (jm_setTiledLayer_1 _tiledLayer)
     (let ()
       (let/ec jreturn
-        (set-field! f_tiledLayer this _tiledLayer))))))
+        (JR.set-field! f_tiledLayer this _tiledLayer))))))
 (define (TileLayerPositionIntoViewPosition.jclassValue) TileLayerPositionIntoViewPosition%)
+(JR.registerType "TileLayerPositionIntoViewPosition" TileLayerPositionIntoViewPosition%)
 
 (JR.registerClass! TileLayerPositionIntoViewPosition% ViewPosition% #f)
 

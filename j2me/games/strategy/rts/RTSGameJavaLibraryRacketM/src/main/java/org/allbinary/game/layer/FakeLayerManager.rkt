@@ -27,27 +27,29 @@
 (define FakeLayerManager%
   (class AllBinaryGameLayerManager%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.layer.FakeLayerManager")
     (field [f_geographicMapInterfaceArray JR.null])
     (field [f_cachedGeographicMapCellTypes JR.null])
     (define/public (jm_getGeographicMapInterface_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_geographicMapInterfaceArray this)))))
+        (jreturn (JR.get-field f_geographicMapInterfaceArray this)))))
     (define/public (jm_setGeographicMapInterface_1 _geographicMapInterfaceArray)
     (let ()
       (let/ec jreturn
-        (set-field! f_geographicMapInterfaceArray this _geographicMapInterfaceArray)
-        (set-field! f_cachedGeographicMapCellTypes this (JR.newArray JR.null (JR.length (get-field f_geographicMapInterfaceArray this)))))))
+        (JR.set-field! f_geographicMapInterfaceArray this _geographicMapInterfaceArray)
+        (JR.set-field! f_cachedGeographicMapCellTypes this (JR.newArray JR.null (JR.length (JR.get-field f_geographicMapInterfaceArray this)))))))
     (define/public (jm_geographicMapCellTypeArray_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_cachedGeographicMapCellTypes this)))))))
+        (jreturn (JR.get-field f_cachedGeographicMapCellTypes this)))))))
 (define (FakeLayerManager.jclassValue) FakeLayerManager%)
+(JR.registerType "FakeLayerManager" FakeLayerManager%)
 
 (JR.registerClass! FakeLayerManager% AllBinaryGameLayerManager% #f)
 
 (define (FakeLayerManager.jinit_1 this _gameInfo)
-  (AllBinaryGameLayerManager.jinit_3 this (get-field f_BLACK (BasicColorFactory.jm_getInstance_0)) (get-field f_WHITE (BasicColorFactory.jm_getInstance_0)) _gameInfo)
+  (AllBinaryGameLayerManager.jinit_3 this (JR.get-field f_BLACK (BasicColorFactory.jm_getInstance_0)) (JR.get-field f_WHITE (BasicColorFactory.jm_getInstance_0)) _gameInfo)
     (set-field! f_geographicMapInterfaceArray this (BasicGeographicMap.jstatic_NULL_BASIC_GEOGRAPHIC_MAP_ARRAY))
     (set-field! f_cachedGeographicMapCellTypes this (GeographicMapCellType.jstatic_NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY))
     (let ()

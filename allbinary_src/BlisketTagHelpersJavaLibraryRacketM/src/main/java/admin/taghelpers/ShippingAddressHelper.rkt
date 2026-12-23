@@ -1,258 +1,218 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package admin.taghelpers
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package admin.taghelpers
 
--- local HashMap = require("java.util.HashMap")
--- local HttpServletRequest = require("javax.servlet.http.HttpServletRequest")
--- local PageContext = require("javax.servlet.jsp.PageContext")
-local Portion = require("org.allbinary.business.installer.Portion")
-local UserData = require("org.allbinary.business.user.UserData")
-local StreetAddress = require("org.allbinary.business.user.address.StreetAddress")
-local BillingAddressesEntityFactory = require("org.allbinary.data.tables.user.address.billing.BillingAddressesEntityFactory")
-local ShippingAddressesEntity = require("org.allbinary.data.tables.user.address.shipping.ShippingAddressesEntity")
-local ShippingAddressesEntityFactory = require("org.allbinary.data.tables.user.address.shipping.ShippingAddressesEntityFactory")
-local WeblisketSession = require("org.allbinary.logic.communication.http.request.session.WeblisketSession")
-local WeblisketSessionData = require("org.allbinary.logic.communication.http.request.session.WeblisketSessionData")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local AbSqlTableUtil = require("org.allbinary.logic.communication.sql.AbSqlTableUtil")
-local StringUtil = require("org.allbinary.logic.string.StringUtil")
-local BasicTable = require("admin.taghelpers.BasicTable")
+(require racket/class racket/lazy-require
+  "../../allbinary_java.rkt"
+  "../../java/util/HashMap.rkt"
+  "../../java/lang/Integer.rkt"
+  "./BasicTable.rkt")
+(lazy-require ["../../org/allbinary/business/installer/Portion.rkt" (Portion.jnew_1)])
+(lazy-require ["../../org/allbinary/business/user/UserData.rkt" (UserData.jstatic_USERNAME)])
+(lazy-require ["../../org/allbinary/business/user/address/StreetAddress.rkt" (StreetAddress.jnew_1)])
+(lazy-require ["../../org/allbinary/data/tables/user/address/billing/BillingAddressesEntityFactory.rkt" (BillingAddressesEntityFactory.jm_getInstance_0)])
+(lazy-require ["../../org/allbinary/data/tables/user/address/shipping/ShippingAddressesEntity.rkt" (ShippingAddressesEntity.jnew_1)])
+(lazy-require ["../../org/allbinary/data/tables/user/address/shipping/ShippingAddressesEntityFactory.rkt" (ShippingAddressesEntityFactory.jm_getInstance_0)])
+(lazy-require ["../../org/allbinary/logic/communication/http/request/session/WeblisketSession.rkt" (WeblisketSession.jnew_2)])
+(lazy-require ["../../org/allbinary/logic/communication/http/request/session/WeblisketSessionData.rkt" (WeblisketSessionData.jstatic_REMOVABLEUSERNAME)])
+(lazy-require ["../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../org/allbinary/logic/communication/sql/AbSqlTableUtil.rkt" (AbSqlTableUtil.jm_getInstance_0)])
+(lazy-require ["../../org/allbinary/logic/string/StringUtil.rkt" (StringUtil.jm_getInstance_0)])
+(lazy-require ["../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.rkt" (LogConfigTypeFactory.jm_getInstance_0)])
+(lazy-require ["../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.rkt" (LogConfigTypes.jstatic_LOGGING)])
+(provide (all-defined-out))
+(provide (all-from-out "./BasicTable.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define ShippingAddressHelper%
+  (class BasicTable%
+    (super-new)
+    (define/override (jm_getClass_0) "admin.taghelpers.ShippingAddressHelper")
+    (field [f_logUtil JR.null])
+    (field [f_stringUtil JR.null])
+    (field [f_weblisketSession JR.null])
+    (field [f_request JR.null])
+    (field [f_userName JR.null])
+    (field [f_streetAddress JR.null])
+    (field [f_portion JR.null])
+    (define/public (jm_getAddressForm_0)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_userName this (JR.send (JR.get-field f_request this) jm_getParameter_1 (UserData.jstatic_USERNAME)))
+        (when (JR.null? (JR.get-field f_userName this))
+            (begin
+            (JR.set-field! f_userName this (JR.send (JR.get-field f_request this) jm_getParameter_1 (WeblisketSessionData.jstatic_REMOVABLEUSERNAME)))))
+        (JR.set-field! f_streetAddress this (StreetAddress.jnew_1 (JR.get-field f_request this))))))
+    (define/override (jm_drop_0)
+    (let ([_success JR.null][_error JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (set! _error "Failed to drop Admin table")
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLTAGSERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this (JR.get-field f_DROP (JR.get-field f_commonStrings this)) _e)))
+            (jreturn _error)))])
+            (set! _success (JR.send (ShippingAddressesEntity.jnew_1 (JR.get-field f_EMPTY_STRING (JR.get-field f_stringUtil this))) jm_drop_0))
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLTAGS (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_putF_3 _success this (JR.get-field f_DROP (JR.get-field f_commonStrings this)))))
+            (jreturn _success)))))
+    (define/override (jm_create_0)
+    (let ([_success JR.null][_error JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (set! _error "Failed to create user table")
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLTAGSERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this "create()" _e)))
+            (jreturn _error)))])
+            (set! _success (JR.send (ShippingAddressesEntity.jnew_1 (JR.get-field f_EMPTY_STRING (JR.get-field f_stringUtil this))) jm_createTable_0))
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLTAGS (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_putF_3 _success this "create()")))
+            (jreturn _success)))))
+    (define/override (jm_restore_0)
+    (let ([_success JR.null][_result JR.null][_error JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (set! _error "Failed to restore backup")
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLTAGSERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this "restore()" _e)))
+            (jreturn _error)))])
+            (set! _success "Restore Successful")
+            (set! _result (JR.send (AbSqlTableUtil.jm_getInstance_0) jm_restoreTable_2 (ShippingAddressesEntity.jnew_1 (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0))) (JR.get-field f_portion this)))
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLTAGS (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_putF_3 _success this "restore()")))
+            (jreturn _result)))))
+    (define/override (jm_backup_0)
+    (let ([_success JR.null][_result JR.null][_error JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (set! _error "Failed to make backup")
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLTAGSERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this "backup()" _e)))
+            (jreturn _error)))])
+            (set! _success "Backup Successful")
+            (set! _result (JR.send (AbSqlTableUtil.jm_getInstance_0) jm_backupTable_1 (ShippingAddressesEntity.jnew_1 (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))))
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLTAGS (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_putF_3 _success this "backup()")))
+            (jreturn _result)))))
+    (define/public (jm_insert_0)
+    (let ([_success JR.null][_error JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (set! _error "Failed to add Shipping streetAddress")
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLTAGSERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this "insert" _e)))
+            (jreturn _error)))])
+            (set! _success "Successfully Added Shipping Address")
+            (JR.send (JR.send (ShippingAddressesEntityFactory.jm_getInstance_0) jm_getInstance_1 (JR.send (JR.get-field f_weblisketSession this) jm_getUserName_0)) jm_add_1 (JR.get-field f_streetAddress this))
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLTAGS (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_putF_3 _success this "insert")))
+            (jreturn _success)))))
+    (define/public (jm_update_0)
+    (let ([_success JR.null][_error JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (set! _error "Failed update of a Users Shipping Address Table")
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLTAGSERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this "update" _e)))
+            (jreturn _error)))])
+            (set! _success "Successfully Updated Shipping Address")
+            (JR.send (JR.send (ShippingAddressesEntityFactory.jm_getInstance_0) jm_getInstance_1 (JR.send (JR.get-field f_weblisketSession this) jm_getUserName_0)) jm_update_1 (JR.get-field f_streetAddress this))
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLTAGS (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_putF_3 "Successfull update of a Users Shipping Address table" this "update()")))
+            (jreturn _success)))))
+    (define/public (jm_setToBillingAddress_0)
+    (let ([_streetAddress JR.null][_error JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (set! _error "Failed Setting Shipping address to Billing Address")
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLTAGSERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this "setToBillingAddress()" _e)))
+            (jreturn _error)))])
+            (set! _streetAddress (JR.send (JR.send (BillingAddressesEntityFactory.jm_getInstance_0) jm_getInstance_1 (JR.send (JR.get-field f_weblisketSession this) jm_getUserName_0)) jm_getDefault_0))
+            (if (not (JR.null? _streetAddress))
+                (begin
+                (JR.send (JR.send (ShippingAddressesEntityFactory.jm_getInstance_0) jm_getInstance_1 (JR.send (JR.get-field f_weblisketSession this) jm_getUserName_0)) jm_add_1 _streetAddress))
+                (begin
+                (jreturn "No Billing Address")))
+            (jreturn (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))))))
+    (define/public (jm_delete_0)
+    (let ([_success JR.null][_error JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (set! _error "Failed to remove Shipping Address")
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLTAGSERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this "remove()" _e)))
+            (jreturn _error)))])
+            (set! _success "Successfully Removed Shipping Address")
+            (JR.send (JR.send (ShippingAddressesEntityFactory.jm_getInstance_0) jm_getInstance_1 (JR.send (JR.get-field f_weblisketSession this) jm_getUserName_0)) jm_remove_1 (JR.send (JR.get-field f_streetAddress this) jm_getId_0))
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLTAGS (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_putF_3 _success this "remove()")))
+            (jreturn _success)))))
+    (define/public (jm_set_0)
+    (let ([_success JR.null][_error JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (set! _error "Failed to set Shipping Address")
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLTAGSERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this "set()" _e)))
+            (jreturn _error)))])
+            (set! _success "Successfully Set Shipping Address")
+            (JR.send (JR.send (ShippingAddressesEntityFactory.jm_getInstance_0) jm_getInstance_1 (JR.send (JR.get-field f_weblisketSession this) jm_getUserName_0)) jm_setDefault_1 (JR.send (JR.get-field f_streetAddress this) jm_getId_0))
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLTAGS (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_putF_3 _success this "set()")))
+            (jreturn _success)))))))
+(define (ShippingAddressHelper.jclassValue) ShippingAddressHelper%)
+(JR.registerType "ShippingAddressHelper" ShippingAddressHelper%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! ShippingAddressHelper% BasicTable% #f)
 
-local ShippingAddressHelper = {}
-ShippingAddressHelper.__index = ShippingAddressHelper
-ShippingAddressHelper.className = "ShippingAddressHelper"
-setmetatable(ShippingAddressHelper, {__index = BasicTable})
-
-function ShippingAddressHelper:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.stringUtil = StringUtil.getInstance()
-    self.weblisketSession = nil
-    self.request = nil
-    self.userName = nil
-    self.streetAddress = nil
-    self.portion = nil
-end
-
-
-function ShippingAddressHelper.new(hashMap, pageContext)
-    local self = setmetatable(BasicTable.new(), ShippingAddressHelper)
-    self:_init_fields()
-        self.request = pageContext:getRequest()
-        self.weblisketSession = WeblisketSession.new(hashMap, pageContext)
-        self.portion = Portion.new(hashMap)
-        self:getAddressForm()
-    return self
-end
-
-
-function ShippingAddressHelper:getAddressForm()
-        self.userName = self.request:getParameter(UserData.USERNAME)
-        if self.userName == nil then
-            self.userName = self.request:getParameter(WeblisketSessionData.REMOVABLEUSERNAME)
-        end
-        self.streetAddress = StreetAddress.new(self.request)
-end
-
-
-function ShippingAddressHelper:drop()
-        local try_ok, try_error = pcall(function()
-            local success = ShippingAddressesEntity.new(self.stringUtil.EMPTY_STRING):drop()
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLTAGS) then
-                self.logUtil:putF(success, self, self.commonStrings.DROP)
-            end
-            return success
-        end)
-        if not try_ok then
-            local e = try_error
-            local error = "Failed to drop Admin table"
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLTAGSERROR) then
-                self.logUtil:put(self.commonStrings.EXCEPTION, self, self.commonStrings.DROP, e)
-            end
-            return error
-        end
-end
-
-
-function ShippingAddressHelper:create()
-        local try_ok, try_error = pcall(function()
-            local success = ShippingAddressesEntity.new(self.stringUtil.EMPTY_STRING):createTable()
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLTAGS) then
-                self.logUtil:putF(success, self, "create()")
-            end
-            return success
-        end)
-        if not try_ok then
-            local e = try_error
-            local error = "Failed to create user table"
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLTAGSERROR) then
-                self.logUtil:put(self.commonStrings.EXCEPTION, self, "create()", e)
-            end
-            return error
-        end
-end
-
-
-function ShippingAddressHelper:restore()
-        local try_ok, try_error = pcall(function()
-            local success = "Restore Successful"
-            local result = AbSqlTableUtil.getInstance():restoreTable(ShippingAddressesEntity.new(StringUtil.getInstance().EMPTY_STRING), self.portion)
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLTAGS) then
-                self.logUtil:putF(success, self, "restore()")
-            end
-            return result
-        end)
-        if not try_ok then
-            local e = try_error
-            local error = "Failed to restore backup"
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLTAGSERROR) then
-                self.logUtil:put(self.commonStrings.EXCEPTION, self, "restore()", e)
-            end
-            return error
-        end
-end
-
-
-function ShippingAddressHelper:backup()
-        local try_ok, try_error = pcall(function()
-            local success = "Backup Successful"
-            local result = AbSqlTableUtil.getInstance():backupTable(ShippingAddressesEntity.new(StringUtil.getInstance().EMPTY_STRING))
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLTAGS) then
-                self.logUtil:putF(success, self, "backup()")
-            end
-            return result
-        end)
-        if not try_ok then
-            local e = try_error
-            local error = "Failed to make backup"
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLTAGSERROR) then
-                self.logUtil:put(self.commonStrings.EXCEPTION, self, "backup()", e)
-            end
-            return error
-        end
-end
-
-
-function ShippingAddressHelper:insert()
-        local try_ok, try_error = pcall(function()
-            local success = "Successfully Added Shipping Address"
-            ShippingAddressesEntityFactory.getInstance():getInstance(self.weblisketSession:getUserName()):add(self.streetAddress)
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLTAGS) then
-                self.logUtil:putF(success, self, "insert")
-            end
-            return success
-        end)
-        if not try_ok then
-            local e = try_error
-            local error = "Failed to add Shipping streetAddress"
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLTAGSERROR) then
-                self.logUtil:put(self.commonStrings.EXCEPTION, self, "insert", e)
-            end
-            return error
-        end
-end
-
-
-function ShippingAddressHelper:update()
-        local try_ok, try_error = pcall(function()
-            local success = "Successfully Updated Shipping Address"
-            ShippingAddressesEntityFactory.getInstance():getInstance(self.weblisketSession:getUserName()):update(self.streetAddress)
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLTAGS) then
-                self.logUtil:putF("Successfull update of a Users Shipping Address table", self, "update()")
-            end
-            return success
-        end)
-        if not try_ok then
-            local e = try_error
-            local error = "Failed update of a Users Shipping Address Table"
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLTAGSERROR) then
-                self.logUtil:put(self.commonStrings.EXCEPTION, self, "update", e)
-            end
-            return error
-        end
-end
-
-
-function ShippingAddressHelper:setToBillingAddress()
-        local try_ok, try_error = pcall(function()
-            local streetAddress = BillingAddressesEntityFactory.getInstance():getInstance(self.weblisketSession:getUserName()):getDefault()
-            if streetAddress ~= nil then
-                ShippingAddressesEntityFactory.getInstance():getInstance(self.weblisketSession:getUserName()):add(streetAddress)
-            else
-                return "No Billing Address"
-            end
-            return StringUtil.getInstance().EMPTY_STRING
-        end)
-        if not try_ok then
-            local e = try_error
-            local error = "Failed Setting Shipping address to Billing Address"
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLTAGSERROR) then
-                self.logUtil:put(self.commonStrings.EXCEPTION, self, "setToBillingAddress()", e)
-            end
-            return error
-        end
-end
-
-
-function ShippingAddressHelper:delete()
-        local try_ok, try_error = pcall(function()
-            local success = "Successfully Removed Shipping Address"
-            ShippingAddressesEntityFactory.getInstance():getInstance(self.weblisketSession:getUserName()):remove(self.streetAddress:getId())
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLTAGS) then
-                self.logUtil:putF(success, self, "remove()")
-            end
-            return success
-        end)
-        if not try_ok then
-            local e = try_error
-            local error = "Failed to remove Shipping Address"
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLTAGSERROR) then
-                self.logUtil:put(self.commonStrings.EXCEPTION, self, "remove()", e)
-            end
-            return error
-        end
-end
+(define (ShippingAddressHelper.jinit_2 this _hashMap _pageContext)
+  (BasicTable.jinit_0 this)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_stringUtil this (StringUtil.jm_getInstance_0))
+    
+    
+    
+    
+    
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_request this (JR.send _pageContext jm_getRequest_0))
+        (JR.set-field! f_weblisketSession this (WeblisketSession.jnew_2 _hashMap _pageContext))
+        (JR.set-field! f_portion this (Portion.jnew_1 _hashMap))
+        (JR.send this jm_getAddressForm_0))))
+(define (ShippingAddressHelper.jnew_2 _hashMap _pageContext)
+  (JR.clinitChain BasicTable%)
+  (define this (new ShippingAddressHelper% [jclass "ShippingAddressHelper"]))
+  (ShippingAddressHelper.jinit_2 this _hashMap _pageContext)
+  this)
 
 
-function ShippingAddressHelper:set()
-        local try_ok, try_error = pcall(function()
-            local success = "Successfully Set Shipping Address"
-            ShippingAddressesEntityFactory.getInstance():getInstance(self.weblisketSession:getUserName()):setDefault(self.streetAddress:getId())
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLTAGS) then
-                self.logUtil:putF(success, self, "set()")
-            end
-            return success
-        end)
-        if not try_ok then
-            local e = try_error
-            local error = "Failed to set Shipping Address"
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLTAGSERROR) then
-                self.logUtil:put(self.commonStrings.EXCEPTION, self, "set()", e)
-            end
-            return error
-        end
-end
-
-return ShippingAddressHelper
 

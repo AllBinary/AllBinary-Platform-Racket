@@ -1,124 +1,95 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package views.business.context
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package views.business.context
 
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local StringValidationUtil = require("org.allbinary.logic.string.StringValidationUtil")
-local TransformFactory = require("org.allbinary.logic.visual.transform.TransformFactory")
-local TransformInterface = require("org.allbinary.logic.visual.transform.TransformInterface")
-local TransformInfo = require("org.allbinary.logic.visual.transform.info.TransformInfo")
-local TransformInfoInterface = require("org.allbinary.logic.visual.transform.info.TransformInfoInterface")
-local TransformTemplateInterface = require("org.allbinary.logic.visual.transform.template.TransformTemplateInterface")
-local HttpStoreComponentView = require("views.business.context.modules.storefront.HttpStoreComponentView")
-local NoTemplateTransformInfoObjectConfig = require("views.business.context.modules.storefront.customizer.template.objectConfig.NoTemplateTransformInfoObjectConfig")
+(require racket/class racket/lazy-require
+  "../../../allbinary_java.rkt"
+  "../../../org/allbinary/logic/visual/transform/template/TransformTemplateInterface.rkt"
+  "../../../views/business/context/modules/storefront/HttpStoreComponentView.rkt")
+(lazy-require ["../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../org/allbinary/logic/string/StringValidationUtil.rkt" (StringValidationUtil.jm_getInstance_0)])
+(lazy-require ["../../../org/allbinary/logic/visual/transform/TransformFactory.rkt" (TransformFactory.jm_getInstance_0)])
+(lazy-require ["../../../views/business/context/modules/storefront/customizer/template/objectConfig/NoTemplateTransformInfoObjectConfig.rkt" (NoTemplateTransformInfoObjectConfig.jnew_2)])
+(lazy-require ["../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.rkt" (LogConfigTypeFactory.jm_getInstance_0)])
+(lazy-require ["../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.rkt" (LogConfigTypes.jstatic_LOGGING)])
+(provide (all-defined-out))
+(provide (all-from-out "../../../views/business/context/modules/storefront/HttpStoreComponentView.rkt"))
+(provide (all-from-out "../../../org/allbinary/logic/visual/transform/template/TransformTemplateInterface.rkt"))
 
--- Java library Throwable. tostring gives the message like Java getMessage.
-local function java_exception(className, message, cause)
-    if cause == nil and type(message) == "table" then
-        cause = message
-        message = tostring(message)
-    end
-    local exception = {className = className, message = message, cause = cause}
-    function exception:getMessage() return self.message end
-    function exception:getCause() return self.cause end
-    function exception:printStackTrace() print(debug.traceback(tostring(self))) end
-    return setmetatable(exception, {__tostring = function(self) if self.message ~= nil then return tostring(self.message) end return self.className end})
-end
+(define RootContextView%
+  (class HttpStoreComponentView%
+    (super-new)
+    (define/override (jm_getClass_0) "views.business.context.RootContextView")
+    (define/override (jm_view_0)
+    (let ([_viewName JR.null][_componentInterface JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_TAGHELPERERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this "view()" _e)))
+            (raise _e)))])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_VIEW (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat "View Name: " (JR.send (JR.send this jm_getTransformInfoInterface_0) jm_getName_0)) this "view()")))
+            (set! _viewName (JR.send this jm_getName_0))
+            (set! _componentInterface (JR.send (TransformFactory.jm_getInstance_0) jm_getInstance_3 (JR.get-field f_abeClientInformation this) _viewName (JR.send this jm_getTransformInfoInterface_0)))
+            (jreturn (JR.send _componentInterface jm_view_0))))))
+    (define/public (jm_getName_0)
+    (let ([_objectConfig JR.null][_componentsVector JR.null][_transformInfoInterface JR.null][_viewName JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_VIEWERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this "getName()" _e)))
+            (raise _e)))])
+            (set! _objectConfig (NoTemplateTransformInfoObjectConfig.jnew_2 (JR.send this jm_getTransformInfoInterface_0) (JR.send (JR.send (JR.send this jm_getTransformInfoInterface_0) jm_getObjectConfigInterface_0) jm_toXmlDoc_0)))
+            (set! _componentsVector (JR.send _objectConfig jm_getTransforms_0))
+            (when (= (JR.send _componentsVector jm_size_0) 0)
+                (begin
+                (raise (JR.newException "Exception" "Template View Not Set - No Components"))))
+            (when (> (JR.send _componentsVector jm_size_0) 1)
+                (begin
+                (raise (JR.newException "Exception" (JR.concat "To Many Root Template Views: " (JR.str (JR.send _componentsVector jm_size_0)))))))
+            (set! _transformInfoInterface (JR.send _componentsVector jm_get_1 0))
+            (set! _viewName (JR.send _transformInfoInterface jm_getName_0))
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_VIEW (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat "Root Template With View Name: " _viewName) this "getName()")))
+            (when (JR.send (StringValidationUtil.jm_getInstance_0) jm_isEmpty_1 _viewName)
+                (begin
+                (raise (JR.newException "Exception" "Template View Not Set - No View Name"))))
+            (jreturn _viewName)))))))
+(define (RootContextView.jclassValue) RootContextView%)
+(JR.registerType "RootContextView" RootContextView%)
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(JR.registerClass! RootContextView% HttpStoreComponentView% #f)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local RootContextView = {}
-RootContextView.__index = RootContextView
-RootContextView.className = "RootContextView"
-setmetatable(RootContextView, {__index = HttpStoreComponentView})
-
-function RootContextView:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-end
+(define (RootContextView.jinit_1 this _transformInfoInterface)
+  (HttpStoreComponentView.jinit_1 this _transformInfoInterface)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (let ()
+      (let/ec jreturn
+        (void)
+        (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_VIEW (LogConfigTypeFactory.jm_getInstance_0)))
+            (begin
+            (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat "View Name: " (JR.send _transformInfoInterface jm_getName_0)) this "RootContextView()"))))))
+(define (RootContextView.jnew_1 _transformInfoInterface)
+  (JR.clinitChain HttpStoreComponentView%)
+  (define this (new RootContextView% [jclass "RootContextView"]))
+  (RootContextView.jinit_1 this _transformInfoInterface)
+  this)
 
 
-function RootContextView.new(transformInfoInterface)
-    local self = setmetatable(HttpStoreComponentView.new(transformInfoInterface), RootContextView)
-    self:_init_fields()
-        -- super(...) made self above
-        if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().VIEW) then
-            self.logUtil:putF("View Name: " .. transformInfoInterface:getName(), self, "RootContextView()")
-        end
-    return self
-end
-
-
--- throws Exception
-function RootContextView:view()
-        local try_ok, try_error = pcall(function()
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().VIEW) then
-                self.logUtil:putF("View Name: " .. self:getTransformInfoInterface():getName(), self, "view()")
-            end
-            local viewName = self:getName()
-            local componentInterface = TransformFactory.getInstance():getInstance(self.abeClientInformation, viewName, self:getTransformInfoInterface())
-            return componentInterface:view()
-        end)
-        if not try_ok then
-            local e = try_error
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().TAGHELPERERROR) then
-                self.logUtil:put(self.commonStrings.EXCEPTION, self, "view()", e)
-            end
-            error(e, 0)
-        end
-end
-
-
--- throws Exception
-function RootContextView:getName()
-        local try_ok, try_error = pcall(function()
-            local objectConfig = NoTemplateTransformInfoObjectConfig.new(self:getTransformInfoInterface(), self:getTransformInfoInterface():getObjectConfigInterface():toXmlDoc())
-            local componentsVector = objectConfig:getTransforms()
-            if componentsVector:size() == 0 then
-                error(java_exception("Exception", "Template View Not Set - No Components"), 0)
-            end
-            if componentsVector:size() > 1 then
-                error(java_exception("Exception", "To Many Root Template Views: " .. tostring(componentsVector:size())), 0)
-            end
-            local transformInfoInterface = componentsVector:get(0)
-            local viewName = transformInfoInterface:getName()
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().VIEW) then
-                self.logUtil:putF("Root Template With View Name: " .. viewName, self, "getName()")
-            end
-            if StringValidationUtil.getInstance():isEmpty(viewName) then
-                error(java_exception("Exception", "Template View Not Set - No View Name"), 0)
-            end
-            return viewName
-        end)
-        if not try_ok then
-            local e = try_error
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().VIEWERROR) then
-                self.logUtil:put(self.commonStrings.EXCEPTION, self, "getName()", e)
-            end
-            error(e, 0)
-        end
-end
-
-return RootContextView
 

@@ -1,99 +1,88 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package admin.tags
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package admin.tags
 
--- local Method = require("java.lang.reflect.Method")
--- local JspTagException = require("javax.servlet.jsp.JspTagException")
-local PaymentGatewayHelperFactory = require("admin.taghelpers.PaymentGatewayHelperFactory")
-local AbResponseHandler = require("org.allbinary.logic.communication.http.request.AbResponseHandler")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local LicensingException = require("org.allbinary.logic.system.security.licensing.LicensingException")
-local TableTag = require("admin.tags.TableTag")
+(require racket/class racket/lazy-require
+  "../../allbinary_java.rkt"
+  "./TableTag.rkt")
+(lazy-require ["../../admin/taghelpers/PaymentGatewayHelperFactory.rkt" (PaymentGatewayHelperFactory.jnew_0)])
+(lazy-require ["../../org/allbinary/logic/communication/http/request/AbResponseHandler.rkt" (AbResponseHandler.jm_sendJspTagRedirect_2)])
+(lazy-require ["../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../org/allbinary/globals/GLOBALS2.rkt" (GLOBALS2.jstatic_AUTHORIZEORDERANDEVALBODY GLOBALS2.jstatic_AUTHORIZEFORMEVALBODYONERROR GLOBALS2.jstatic_AUTHORIZEORDEREVALBODYONERROR)])
+(lazy-require ["../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.rkt" (LogConfigTypeFactory.jm_getInstance_0)])
+(lazy-require ["../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.rkt" (LogConfigTypes.jstatic_LOGGING)])
+(provide (all-defined-out))
+(provide (all-from-out "./TableTag.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define PaymentGatewayTag%
+  (class TableTag%
+    (super-new)
+    (define/override (jm_getClass_0) "admin.tags.PaymentGatewayTag")
+    (define/public (jm_process_0)
+    (let ([_anyType JR.null][_helperClass JR.null][_method JR.null][_result JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "LicensingException")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (JR.send (JR.get-field f_logUtil this) jm_put_4 "LicensingException" this (JR.get-field f_PROCESS (JR.get-field f_commonStrings this)) _e)
+            (raise _e)))][(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLTAGSERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this (JR.get-field f_PROCESS (JR.get-field f_commonStrings this)) _e)))
+            (raise _e)))])
+            (set! _anyType (JR.send (PaymentGatewayHelperFactory.jnew_0) jm_getInstance_2 (JR.send this jm_getPropertiesHashMap_0) (JR.get-field f_pageContext this)))
+            (set! _helperClass (JR.javaClass _anyType))
+            (set! _method (JR.send _helperClass jm_getMethod_2 (JR.get-field f_PROCESS (JR.get-field f_commonStrings this)) JR.null))
+            (set! _result (JR.send _method jm_invoke_2 _anyType JR.null))
+            (jreturn _result)))))
+    (define/override (jm_doStartTag_0)
+    (let ([_output JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (AbResponseHandler.jm_sendJspTagRedirect_2 (JR.get-field f_pageContext this) _e)
+            (jreturn (TableTag.jstatic_SKIP_BODY))))])
+            (when (JR.send this jm_isEnabled_0)
+                (begin
+                (if (or (or (eq? (JR.send (JR.send this jm_getCommand_0) jm_compareTo_1 (GLOBALS2.jstatic_AUTHORIZEORDEREVALBODYONERROR)) 0) (eq? (JR.send (JR.send this jm_getCommand_0) jm_compareTo_1 (GLOBALS2.jstatic_AUTHORIZEORDERANDEVALBODY)) 0)) (eq? (JR.send (JR.send this jm_getCommand_0) jm_compareTo_1 (GLOBALS2.jstatic_AUTHORIZEFORMEVALBODYONERROR)) 0))
+                    (begin
+                    (set! _output (JR.send this jm_process_0))
+                    (begin
+                        (JR.send (JR.send (JR.get-field f_pageContext this) jm_getOut_0) jm_print_1 (JR.concat _output "<br />")))
+                    (if (eq? (JR.send (JR.send this jm_getCommand_0) jm_compareTo_1 (GLOBALS2.jstatic_AUTHORIZEORDEREVALBODYONERROR)) 0)
+                        (begin
+                        (jreturn (JR.get-field f_SKIP_BODY this)))
+                        (begin
+                        (jreturn (JR.get-field f_EVAL_BODY_INCLUDE this)))))
+                    (begin
+                    (jreturn (super jm_doStartTag_0))))))
+            (jreturn (TableTag.jstatic_SKIP_BODY))))))))
+(define (PaymentGatewayTag.jclassValue) PaymentGatewayTag%)
+(JR.registerType "PaymentGatewayTag" PaymentGatewayTag%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! PaymentGatewayTag% TableTag% #f)
 
-local PaymentGatewayTag = {}
-PaymentGatewayTag.__index = PaymentGatewayTag
-PaymentGatewayTag.className = "PaymentGatewayTag"
-setmetatable(PaymentGatewayTag, {__index = TableTag})
-
-function PaymentGatewayTag:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-end
-
-
-function PaymentGatewayTag.new()
-    local self = setmetatable(TableTag.new(), PaymentGatewayTag)
-    self:_init_fields()
-        self:setTagHelperFactory(PaymentGatewayHelperFactory.new())
-        self:setTagRequestHelperFactory(PaymentGatewayHelperFactory.new())
-    return self
-end
+(define (PaymentGatewayTag.jinit_0 this)
+  (TableTag.jinit_0 this)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (let ()
+      (let/ec jreturn
+        (JR.send this jm_setTagHelperFactory_1 (PaymentGatewayHelperFactory.jnew_0))
+        (JR.send this jm_setTagRequestHelperFactory_1 (PaymentGatewayHelperFactory.jnew_0)))))
+(define (PaymentGatewayTag.jnew_0)
+  (JR.clinitChain TableTag%)
+  (define this (new PaymentGatewayTag% [jclass "PaymentGatewayTag"]))
+  (PaymentGatewayTag.jinit_0 this)
+  this)
 
 
--- throws LicensingException, Exception
-function PaymentGatewayTag:process()
-        local try_ok, try_error = pcall(function()
-            local anyType = PaymentGatewayHelperFactory.new():getInstance(self:getPropertiesHashMap(), self.pageContext)
-            local helperClass = getmetatable(anyType)
-            local method = helperClass:getMethod(self.commonStrings.PROCESS, nil)
-            local result = method:invoke(anyType, nil)
-            return result
-        end)
-        if not try_ok then
-            local e = try_error
-            self.logUtil:put("LicensingException", self, self.commonStrings.PROCESS, e)
-            error(e, 0)
-        end
-end
-
-
--- throws JspTagException
-function PaymentGatewayTag:doStartTag()
-        local try_ok, try_error = pcall(function()
-            if self:isEnabled() then
-                if self:getCommand():compareTo(org.allbinary.globals.GLOBALS2.AUTHORIZEORDEREVALBODYONERROR) == 0 or self:getCommand():compareTo(org.allbinary.globals.GLOBALS2.AUTHORIZEORDERANDEVALBODY) == 0 or self:getCommand():compareTo(org.allbinary.globals.GLOBALS2.AUTHORIZEFORMEVALBODYONERROR) == 0 then
-                    local output = self:process()
-                    do
-                        self.pageContext:getOut():print(output .. "<br />")
-                    end
-                    if self:getCommand():compareTo(org.allbinary.globals.GLOBALS2.AUTHORIZEORDEREVALBODYONERROR) == 0 then
-                        return self.SKIP_BODY
-                    else
-                        return self.EVAL_BODY_INCLUDE
-                    end
-                else
-                    return TableTag.doStartTag(self)
-                end
-            end
-            return self.SKIP_BODY
-        end)
-        if not try_ok then
-            local e = try_error
-            AbResponseHandler.sendJspTagRedirect(self.pageContext, e)
-            return self.SKIP_BODY
-        end
-end
-
-return PaymentGatewayTag
 

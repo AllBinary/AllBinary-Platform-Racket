@@ -1,57 +1,50 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package bundle.input.automation.robot
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package bundle.input.automation.robot
 
-local InputRobotInterface = require("org.allbinary.input.automation.robot.InputRobotInterface")
-local InputAutomationRobotServiceInterface = require("bundle.input.automation.robot.InputAutomationRobotServiceInterface")
+(require racket/class racket/lazy-require
+  "../../../../allbinary_java.rkt"
+  "./InputAutomationRobotServiceInterface.rkt")
+(provide (all-defined-out))
+(provide (all-from-out "./InputAutomationRobotServiceInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define InputAutomationRobotService%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "bundle.input.automation.robot.InputAutomationRobotService")
+    (field [f_inputRobotInterfaceArray JR.null])
+    (define/public (jm_getInputRobotInterfaceArray_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_inputRobotInterfaceArray this)))))
+    (define/public (jm_setInputRobotInterfaceArray_1 _inputRobotInterfaceArray)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_inputRobotInterfaceArray this _inputRobotInterfaceArray))))))
+(define (InputAutomationRobotService.jclassValue) InputAutomationRobotService%)
+(JR.registerType "InputAutomationRobotService" InputAutomationRobotService%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local InputAutomationRobotService = {}
-InputAutomationRobotService.__index = InputAutomationRobotService
-InputAutomationRobotService.className = "InputAutomationRobotService"
-
-function InputAutomationRobotService:_init_fields()
-    self.inputRobotInterfaceArray = nil
-end
-
-
-function InputAutomationRobotService.new(inputRobotInterfaceArray)
-    local self = setmetatable({}, InputAutomationRobotService)
-    self:_init_fields()
-        self:setInputRobotInterfaceArray(inputRobotInterfaceArray)
-    return self
-end
-
-
-function InputAutomationRobotService:getInputRobotInterfaceArray()
-        return self.inputRobotInterfaceArray
-end
+(define (InputAutomationRobotService.jinit_1 this _inputRobotInterfaceArray)
+    
+    (let ()
+      (let/ec jreturn
+        (JR.send this jm_setInputRobotInterfaceArray_1 _inputRobotInterfaceArray))))
+(define (InputAutomationRobotService.jnew_1 _inputRobotInterfaceArray)
+  (define this (new InputAutomationRobotService% [jclass "InputAutomationRobotService"]))
+  (InputAutomationRobotService.jinit_1 this _inputRobotInterfaceArray)
+  this)
 
 
-function InputAutomationRobotService:setInputRobotInterfaceArray(inputRobotInterfaceArray)
-        self.inputRobotInterfaceArray = inputRobotInterfaceArray
-end
-
-return InputAutomationRobotService
 

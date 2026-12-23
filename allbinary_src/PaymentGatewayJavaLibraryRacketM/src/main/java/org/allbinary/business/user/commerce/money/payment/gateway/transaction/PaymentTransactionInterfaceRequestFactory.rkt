@@ -1,189 +1,173 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2011 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.business.user.commerce.money.payment.gateway.transaction
+#lang racket/base
+;; 
+;; AllBinary Open License Version 1 
+;; Copyright (c) 2011 AllBinary 
+;;  
+;; By agreeing to this license you and any business entity you represent are 
+;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;  
+;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;  
+;; Created By: Travis Berthelot 
+;;   
+;; Generated Code Do Not Modify
+;; package org.allbinary.business.user.commerce.money.payment.gateway.transaction
 
--- local HashMap = require("java.util.HashMap")
--- local HttpServletRequest = require("javax.servlet.http.HttpServletRequest")
--- local PageContext = require("javax.servlet.jsp.PageContext")
-local StoreFrontFactory = require("org.allbinary.business.context.modules.storefront.StoreFrontFactory")
-local StoreFrontInterface = require("org.allbinary.business.context.modules.storefront.StoreFrontInterface")
-local StreetAddress = require("org.allbinary.business.user.address.StreetAddress")
-local Basket = require("org.allbinary.business.user.commerce.inventory.basket.Basket")
-local OrderHistory = require("org.allbinary.business.user.commerce.inventory.order.OrderHistory")
-local OrderInterface = require("org.allbinary.business.user.commerce.inventory.order.OrderInterface")
-local Money = require("org.allbinary.business.user.commerce.money.Money")
-local Payment = require("org.allbinary.business.user.commerce.money.payment.Payment")
-local PaymentData = require("org.allbinary.business.user.commerce.money.payment.PaymentData")
-local PaymentGatewayData = require("org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayData")
-local TenderTypeFactory = require("org.allbinary.business.user.commerce.money.payment.types.TenderTypeFactory")
-local TransactionTypeFactory = require("org.allbinary.business.user.commerce.money.payment.types.TransactionTypeFactory")
-local OrderIdGenerator = require("org.allbinary.data.generator.OrderIdGenerator")
-local OrderHistoryEntityFactory = require("org.allbinary.data.tables.user.commerce.inventory.order.OrderHistoryEntityFactory")
-local OrderHistoryEntityInterface = require("org.allbinary.data.tables.user.commerce.inventory.order.OrderHistoryEntityInterface")
-local WeblisketSession = require("org.allbinary.logic.communication.http.request.session.WeblisketSession")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local StringUtil = require("org.allbinary.logic.string.StringUtil")
-local StringValidationUtil = require("org.allbinary.logic.string.StringValidationUtil")
-local TransformInfoHttpInterface = require("org.allbinary.logic.visual.transform.info.TransformInfoHttpInterface")
-local TransformInfoInterface = require("org.allbinary.logic.visual.transform.info.TransformInfoInterface")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
+(require racket/class racket/lazy-require
+  "../../../../../../../../../allbinary_java.rkt"
+  "../../../../../../../../../java/util/HashMap.rkt")
+(lazy-require ["../../../../../../../../../org/allbinary/business/context/modules/storefront/StoreFrontFactory.rkt" (StoreFrontFactory.jm_getInstance_1)])
+(lazy-require ["../../../../../../../../../org/allbinary/business/user/address/StreetAddress.rkt" (StreetAddress.jnew_0)])
+(lazy-require ["../../../../../../../../../org/allbinary/business/user/commerce/inventory/basket/Basket.rkt" (Basket.jnew_0)])
+(lazy-require ["../../../../../../../../../org/allbinary/business/user/commerce/inventory/order/OrderHistory.rkt" (OrderHistory.jnew_1)])
+(lazy-require ["../../../../../../../../../org/allbinary/business/user/commerce/money/Money.rkt" (Money.jnew_1)])
+(lazy-require ["../../../../../../../../../org/allbinary/business/user/commerce/money/payment/Payment.rkt" (Payment.jnew_0)])
+(lazy-require ["../../../../../../../../../org/allbinary/business/user/commerce/money/payment/PaymentData.rkt" (PaymentData.jstatic_TRANSACTIONTYPE PaymentData.jstatic_TENDERTYPE)])
+(lazy-require ["../../../../../../../../../org/allbinary/business/user/commerce/money/payment/gateway/PaymentGatewayData.rkt" (PaymentGatewayData.jstatic_NAME)])
+(lazy-require ["../../../../../../../../../org/allbinary/business/user/commerce/money/payment/types/TenderTypeFactory.rkt" (TenderTypeFactory.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../../org/allbinary/business/user/commerce/money/payment/types/TransactionTypeFactory.rkt" (TransactionTypeFactory.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../../org/allbinary/data/generator/OrderIdGenerator.rkt" (OrderIdGenerator.jnew_0)])
+(lazy-require ["../../../../../../../../../org/allbinary/data/tables/user/commerce/inventory/order/OrderHistoryEntityFactory.rkt" (OrderHistoryEntityFactory.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../../org/allbinary/logic/communication/http/request/session/WeblisketSession.rkt" (WeblisketSession.jnew_2)])
+(lazy-require ["../../../../../../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../../org/allbinary/logic/string/StringUtil.rkt" (StringUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../../org/allbinary/logic/string/StringValidationUtil.rkt" (StringValidationUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../../org/allbinary/globals/GLOBALS2.rkt" (GLOBALS2.jstatic_ADMINCOMMAND GLOBALS2.jstatic_AUTHORIZEFORMEVALBODYONERROR)])
+(lazy-require ["../../../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.rkt" (LogConfigTypeFactory.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.rkt" (LogConfigTypes.jstatic_LOGGING)])
+(lazy-require ["./PaymentTransactionInterfaceFactory.rkt" (PaymentTransactionInterfaceFactory.jm_getInstance_0)])
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define PaymentTransactionInterfaceRequestFactory%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.business.user.commerce.money.payment.gateway.transaction.PaymentTransactionInterfaceRequestFactory")
+    (field [f_logUtil JR.null])
+    (field [f_commonStrings JR.null])
+    (define/public (jm_getInstance_1 _transformInfoInterface)
+    (let ([_httpTransformInfoInterface JR.null][_pageContext JR.null][_httpServletRequest JR.null][_command JR.null][_propertiesHashMap JR.null][_weblisketSession JR.null][_storeFrontInterface JR.null][_order JR.null][_orderId JR.null][_orderHistoryEntityInterface JR.null][_orderReview JR.null][_orderPaymentInfo JR.null][_paymentTransactionInterface JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_PAYMENTERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this "getPaymentTransactionInterface()" _e)))
+            (raise _e)))])
+            (set! _httpTransformInfoInterface _transformInfoInterface)
+            (set! _pageContext (JR.send _httpTransformInfoInterface jm_getPageContext_0))
+            (set! _httpServletRequest (JR.send _pageContext jm_getRequest_0))
+            (set! _command (JR.send _httpServletRequest jm_getParameter_1 (GLOBALS2.jstatic_ADMINCOMMAND)))
+            (if (and (not (JR.null? _command)) (= (JR.compareTo _command (GLOBALS2.jstatic_AUTHORIZEFORMEVALBODYONERROR)) 0))
+                (begin
+                (jreturn (JR.send this jm_generateFromTestData_1 _transformInfoInterface)))
+                (begin
+                (set! _propertiesHashMap (JR.send _httpTransformInfoInterface jm_getPropertiesHashMap_0))
+                (set! _weblisketSession (WeblisketSession.jnew_2 _propertiesHashMap _pageContext))
+                (set! _storeFrontInterface (StoreFrontFactory.jm_getInstance_1 (JR.send _weblisketSession jm_getStoreName_0)))
+                (set! _order (JR.send _weblisketSession jm_getOrder_0))
+                (set! _orderId (JR.send _order jm_getId_0))
+                (set! _orderHistoryEntityInterface (OrderHistoryEntityFactory.jm_getInstance_0))
+                (set! _orderReview (JR.send _orderHistoryEntityInterface jm_getOrder_1 _orderId))
+                (set! _orderPaymentInfo (JR.send _orderReview jm_getPaymentInfo_0))
+                (JR.send _orderPaymentInfo jm_setTransactionType_1 (JR.toString (JR.get-field f_SALE (TransactionTypeFactory.jm_getInstance_0))))
+                (JR.send _orderPaymentInfo jm_setTenderType_1 (JR.toString (JR.get-field f_CREDITCARD (TenderTypeFactory.jm_getInstance_0))))
+                (JR.send _orderReview jm_setPaymentInfo_1 _orderPaymentInfo)
+                (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_PAYMENT (LogConfigTypeFactory.jm_getInstance_0)))
+                    (begin
+                    (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.send _orderReview jm_getId_0) this "getPaymentTransactionInterface()")))
+                (set! _paymentTransactionInterface (JR.send (PaymentTransactionInterfaceFactory.jm_getInstance_0) jm_getInstance_1 _orderReview))
+                (jreturn _paymentTransactionInterface)))))))
+    (define/public (jm_generateFromTestData_1 _transformInfoInterface)
+    (let ([_httpTransformInfoInterface JR.null][_propertiesHashMap JR.null][_pageContext JR.null][_weblisketSession JR.null][_storeFrontInterface JR.null][_httpServletRequest JR.null][_gatewayName JR.null][_transactionType JR.null][_tenderType JR.null][_payment JR.null][_orderReview JR.null][_orderId JR.null][_account JR.null][_expirationDate JR.null][_checkNumber JR.null][_driversLicense JR.null][_magneticInkCheckReader JR.null][_aba JR.null][_accountType JR.null][_name JR.null][_street JR.null][_city JR.null][_state JR.null][_zip JR.null][_streetAddress JR.null][_email JR.null][_amount JR.null][_paymentTransactionInterface JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_PAYMENTERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this "generatePaymentTransactionInterfaceFromTestData()" _e)))
+            (raise _e)))])
+            (set! _httpTransformInfoInterface _transformInfoInterface)
+            (set! _propertiesHashMap (JR.send _httpTransformInfoInterface jm_getPropertiesHashMap_0))
+            (set! _pageContext (JR.send _httpTransformInfoInterface jm_getPageContext_0))
+            (set! _weblisketSession (WeblisketSession.jnew_2 _propertiesHashMap _pageContext))
+            (set! _storeFrontInterface (StoreFrontFactory.jm_getInstance_1 (JR.send _weblisketSession jm_getStoreName_0)))
+            (set! _httpServletRequest (JR.send _pageContext jm_getRequest_0))
+            (set! _gatewayName (JR.send _weblisketSession jm_getPaymentMethod_0))
+            (when (JR.send (StringValidationUtil.jm_getInstance_0) jm_isEmpty_1 _gatewayName)
+                (begin
+                (set! _gatewayName (JR.send _httpServletRequest jm_getParameter_1 (JR.toString (PaymentGatewayData.jstatic_NAME))))))
+            (set! _transactionType (JR.send _httpServletRequest jm_getParameter_1 (PaymentData.jstatic_TRANSACTIONTYPE)))
+            (set! _tenderType (JR.send _httpServletRequest jm_getParameter_1 (PaymentData.jstatic_TENDERTYPE)))
+            (set! _payment (Payment.jnew_0))
+            (JR.send _payment jm_setTransactionType_1 _transactionType)
+            (JR.send _payment jm_setTenderType_1 _tenderType)
+            (set! _orderReview (OrderHistory.jnew_1 (Basket.jnew_0)))
+            (JR.send _orderReview jm_setStoreName_1 (JR.send _storeFrontInterface jm_getName_0))
+            (JR.send _orderReview jm_setPaymentMethod_1 _gatewayName)
+            (JR.send _orderReview jm_setUserName_1 "testing")
+            (set! _orderId (JR.send _httpServletRequest jm_getParameter_1 "orderNumber"))
+            (if (or (JR.null? _orderId) (= (JR.compareTo _orderId (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0))) 0))
+                (begin
+                (set! _orderId (JR.send (OrderIdGenerator.jnew_0) jm_getNext_0))
+                (JR.send _orderReview jm_setId_1 _orderId)
+                (set! _account (JR.send _httpServletRequest jm_getParameter_1 "account"))
+                (set! _expirationDate (JR.send _httpServletRequest jm_getParameter_1 "expirationDate"))
+                (set! _checkNumber (JR.send _httpServletRequest jm_getParameter_1 "checkNumber"))
+                (set! _driversLicense (JR.send _httpServletRequest jm_getParameter_1 "driversLicense"))
+                (set! _magneticInkCheckReader (JR.send _httpServletRequest jm_getParameter_1 "magneticInkCheckReader"))
+                (set! _aba (JR.send _httpServletRequest jm_getParameter_1 "aba"))
+                (set! _accountType (JR.send _httpServletRequest jm_getParameter_1 "accountType"))
+                (set! _name (JR.send _httpServletRequest jm_getParameter_1 "name"))
+                (JR.send _payment jm_setName_1 _name)
+                (JR.send _payment jm_setNumber_1 _account)
+                (JR.send _payment jm_setExpiration_1 _expirationDate)
+                (JR.send _payment jm_setCheckNumber_1 _checkNumber)
+                (JR.send _payment jm_setDriversLicense_1 _driversLicense)
+                (JR.send _payment jm_setMagneticInkCheckReader_1 _magneticInkCheckReader)
+                (JR.send _payment jm_setAba_1 _aba)
+                (JR.send _payment jm_setAccountType_1 _accountType)
+                (set! _street (JR.send _httpServletRequest jm_getParameter_1 "street"))
+                (set! _city (JR.send _httpServletRequest jm_getParameter_1 "city"))
+                (set! _state (JR.send _httpServletRequest jm_getParameter_1 "state"))
+                (set! _zip (JR.send _httpServletRequest jm_getParameter_1 "zip"))
+                (set! _streetAddress (StreetAddress.jnew_0))
+                (JR.send _streetAddress jm_setName_1 _name)
+                (JR.send _streetAddress jm_setStreet_1 _street)
+                (JR.send _streetAddress jm_setCity_1 _city)
+                (JR.send _streetAddress jm_setState_1 _state)
+                (JR.send _streetAddress jm_setCode_1 _zip)
+                (set! _email (JR.send _httpServletRequest jm_getParameter_1 "email"))
+                (set! _amount (JR.send _httpServletRequest jm_getParameter_1 "amount"))
+                (JR.send _orderReview jm_setTotal_1 (Money.jnew_1 _amount))
+                (JR.send _orderReview jm_setBillingAddress_1 _streetAddress))
+                (begin
+                (JR.send _orderReview jm_setId_1 _orderId)))
+            (JR.send _orderReview jm_setPaymentInfo_1 _payment)
+            (set! _paymentTransactionInterface (JR.send (PaymentTransactionInterfaceFactory.jm_getInstance_0) jm_getInstance_1 _orderReview))
+            (jreturn _paymentTransactionInterface)))))))
+(define (PaymentTransactionInterfaceRequestFactory.jclassValue) PaymentTransactionInterfaceRequestFactory%)
+(JR.registerType "PaymentTransactionInterfaceRequestFactory" PaymentTransactionInterfaceRequestFactory%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define PaymentTransactionInterfaceRequestFactory.jcell_instance 'jnone)
+(define (PaymentTransactionInterfaceRequestFactory.jstatic_instance)
+  (when (eq? PaymentTransactionInterfaceRequestFactory.jcell_instance 'jnone) (set! PaymentTransactionInterfaceRequestFactory.jcell_instance (PaymentTransactionInterfaceRequestFactory.jnew_0)))
+  PaymentTransactionInterfaceRequestFactory.jcell_instance)
+(define (PaymentTransactionInterfaceRequestFactory.jsetstatic_instance value) (set! PaymentTransactionInterfaceRequestFactory.jcell_instance value))
 
-local PaymentTransactionInterfaceRequestFactory = {}
-PaymentTransactionInterfaceRequestFactory.__index = PaymentTransactionInterfaceRequestFactory
-PaymentTransactionInterfaceRequestFactory.className = "PaymentTransactionInterfaceRequestFactory"
+(define (PaymentTransactionInterfaceRequestFactory.jinit_0 this)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    (let ()
+      (let/ec jreturn (void))))
+(define (PaymentTransactionInterfaceRequestFactory.jnew_0)
+  (define this (new PaymentTransactionInterfaceRequestFactory% [jclass "PaymentTransactionInterfaceRequestFactory"]))
+  (PaymentTransactionInterfaceRequestFactory.jinit_0 this)
+  this)
 
-function PaymentTransactionInterfaceRequestFactory:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.commonStrings = CommonStrings.getInstance()
-end
-
-
-function PaymentTransactionInterfaceRequestFactory.getInstance()
-        return PaymentTransactionInterfaceRequestFactory.instance
-end
-
-
-function PaymentTransactionInterfaceRequestFactory.new()
-    local self = setmetatable({}, PaymentTransactionInterfaceRequestFactory)
-    self:_init_fields()
-    return self
-end
+(define (PaymentTransactionInterfaceRequestFactory.jm_getInstance_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (PaymentTransactionInterfaceRequestFactory.jstatic_instance)))))
 
 
--- throws Exception
--- Java overloaded method: Lua keeps the last definition
-function PaymentTransactionInterfaceRequestFactory:getInstance(transformInfoInterface)
-        local try_ok, try_error = pcall(function()
-            local httpTransformInfoInterface = transformInfoInterface
-            local pageContext = httpTransformInfoInterface:getPageContext()
-            local httpServletRequest = pageContext:getRequest()
-            local command = httpServletRequest:getParameter(org.allbinary.globals.GLOBALS2.ADMINCOMMAND)
-            if command ~= nil and ((command < org.allbinary.globals.GLOBALS2.AUTHORIZEFORMEVALBODYONERROR and -1) or (command > org.allbinary.globals.GLOBALS2.AUTHORIZEFORMEVALBODYONERROR and 1) or 0) == 0 then
-                return self:generateFromTestData(transformInfoInterface)
-            else
-                local propertiesHashMap = httpTransformInfoInterface:getPropertiesHashMap()
-                local weblisketSession = WeblisketSession.new(propertiesHashMap, pageContext)
-                local storeFrontInterface = StoreFrontFactory.getInstance(weblisketSession:getStoreName())
-                local order = weblisketSession:getOrder()
-                local orderId = order:getId()
-                local orderHistoryEntityInterface = OrderHistoryEntityFactory.getInstance()
-                local orderReview = orderHistoryEntityInterface:getOrder(orderId)
-                local orderPaymentInfo = orderReview:getPaymentInfo()
-                orderPaymentInfo:setTransactionType(tostring(TransactionTypeFactory.getInstance().SALE))
-                orderPaymentInfo:setTenderType(tostring(TenderTypeFactory.getInstance().CREDITCARD))
-                orderReview:setPaymentInfo(orderPaymentInfo)
-                if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().PAYMENT) then
-                    self.logUtil:putF(orderReview:getId(), self, "getPaymentTransactionInterface()")
-                end
-                local paymentTransactionInterface = PaymentTransactionInterfaceFactory.getInstance():getInstance(orderReview)
-                return paymentTransactionInterface
-            end
-        end)
-        if not try_ok then
-            local e = try_error
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().PAYMENTERROR) then
-                self.logUtil:put(self.commonStrings.EXCEPTION, self, "getPaymentTransactionInterface()", e)
-            end
-            error(e, 0)
-        end
-end
-
-
--- throws Exception
-function PaymentTransactionInterfaceRequestFactory:generateFromTestData(transformInfoInterface)
-        local try_ok, try_error = pcall(function()
-            local httpTransformInfoInterface = transformInfoInterface
-            local propertiesHashMap = httpTransformInfoInterface:getPropertiesHashMap()
-            local pageContext = httpTransformInfoInterface:getPageContext()
-            local weblisketSession = WeblisketSession.new(propertiesHashMap, pageContext)
-            local storeFrontInterface = StoreFrontFactory.getInstance(weblisketSession:getStoreName())
-            local httpServletRequest = pageContext:getRequest()
-            local gatewayName = weblisketSession:getPaymentMethod()
-            if StringValidationUtil.getInstance():isEmpty(gatewayName) then
-                gatewayName = httpServletRequest:getParameter(tostring(PaymentGatewayData.NAME))
-            end
-            local transactionType = httpServletRequest:getParameter(PaymentData.TRANSACTIONTYPE)
-            local tenderType = httpServletRequest:getParameter(PaymentData.TENDERTYPE)
-            local payment = Payment.new()
-            payment:setTransactionType(transactionType)
-            payment:setTenderType(tenderType)
-            local orderReview = OrderHistory.new(Basket.new())
-            orderReview:setStoreName(storeFrontInterface:getName())
-            orderReview:setPaymentMethod(gatewayName)
-            orderReview:setUserName("testing")
-            local orderId = httpServletRequest:getParameter("orderNumber")
-            if orderId == nil or ((orderId < StringUtil.getInstance().EMPTY_STRING and -1) or (orderId > StringUtil.getInstance().EMPTY_STRING and 1) or 0) == 0 then
-                orderId = OrderIdGenerator.new():getNext()
-                orderReview:setId(orderId)
-                local account = httpServletRequest:getParameter("account")
-                local expirationDate = httpServletRequest:getParameter("expirationDate")
-                local checkNumber = httpServletRequest:getParameter("checkNumber")
-                local driversLicense = httpServletRequest:getParameter("driversLicense")
-                local magneticInkCheckReader = httpServletRequest:getParameter("magneticInkCheckReader")
-                local aba = httpServletRequest:getParameter("aba")
-                local accountType = httpServletRequest:getParameter("accountType")
-                local name = httpServletRequest:getParameter("name")
-                payment:setName(name)
-                payment:setNumber(account)
-                payment:setExpiration(expirationDate)
-                payment:setCheckNumber(checkNumber)
-                payment:setDriversLicense(driversLicense)
-                payment:setMagneticInkCheckReader(magneticInkCheckReader)
-                payment:setAba(aba)
-                payment:setAccountType(accountType)
-                local street = httpServletRequest:getParameter("street")
-                local city = httpServletRequest:getParameter("city")
-                local state = httpServletRequest:getParameter("state")
-                local zip = httpServletRequest:getParameter("zip")
-                local streetAddress = StreetAddress.new()
-                streetAddress:setName(name)
-                streetAddress:setStreet(street)
-                streetAddress:setCity(city)
-                streetAddress:setState(state)
-                streetAddress:setCode(zip)
-                local email = httpServletRequest:getParameter("email")
-                local amount = httpServletRequest:getParameter("amount")
-                orderReview:setTotal(Money.new(amount))
-                orderReview:setBillingAddress(streetAddress)
-            else
-                orderReview:setId(orderId)
-            end
-            orderReview:setPaymentInfo(payment)
-            local paymentTransactionInterface = PaymentTransactionInterfaceFactory.getInstance():getInstance(orderReview)
-            return paymentTransactionInterface
-        end)
-        if not try_ok then
-            local e = try_error
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().PAYMENTERROR) then
-                self.logUtil:put(self.commonStrings.EXCEPTION, self, "generatePaymentTransactionInterfaceFromTestData()", e)
-            end
-            error(e, 0)
-        end
-end
-
-PaymentTransactionInterfaceRequestFactory.instance = PaymentTransactionInterfaceRequestFactory.new()
-
-return PaymentTransactionInterfaceRequestFactory
 

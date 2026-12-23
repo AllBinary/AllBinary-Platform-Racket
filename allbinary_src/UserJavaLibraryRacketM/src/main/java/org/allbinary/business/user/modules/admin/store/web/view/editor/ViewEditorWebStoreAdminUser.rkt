@@ -1,69 +1,65 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.business.user.modules.admin.store.web.view.editor
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.business.user.modules.admin.store.web.view.editor
 
--- local HashMap = require("java.util.HashMap")
-local User = require("org.allbinary.business.user.modules.User")
-local WeblisketSessionInterface = require("org.allbinary.logic.communication.http.request.session.WeblisketSessionInterface")
+(require racket/class racket/lazy-require
+  "../../../../../../../../../../allbinary_java.rkt"
+  "../../../../../../../../../../java/util/HashMap.rkt"
+  "../../../../../../../../../../org/allbinary/business/user/modules/User.rkt")
+(provide (all-defined-out))
+(provide (all-from-out "../../../../../../../../../../org/allbinary/business/user/modules/User.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define ViewEditorWebStoreAdminUser%
+  (class User%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.business.user.modules.admin.store.web.view.editor.ViewEditorWebStoreAdminUser")
+    (define/override (jm_validateSession_1 _weblisketSession)
+    (let ()
+      (let/ec jreturn
+        (super jm_validateSession_1 _weblisketSession)
+        (JR.send this jm_updateSession_1 _weblisketSession))))
+    (define/override (jm_updateSession_1 _weblisketSession)
+    (let ()
+      (let/ec jreturn
+        (JR.send _weblisketSession jm_setStoreName_1 (JR.send this jm_getPermissions_0)))))))
+(define (ViewEditorWebStoreAdminUser.jclassValue) ViewEditorWebStoreAdminUser%)
+(JR.registerType "ViewEditorWebStoreAdminUser" ViewEditorWebStoreAdminUser%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! ViewEditorWebStoreAdminUser% User% #f)
 
-local ViewEditorWebStoreAdminUser = {}
-ViewEditorWebStoreAdminUser.__index = ViewEditorWebStoreAdminUser
-ViewEditorWebStoreAdminUser.className = "ViewEditorWebStoreAdminUser"
-setmetatable(ViewEditorWebStoreAdminUser, {__index = User})
+(define (ViewEditorWebStoreAdminUser.jinit_0 this)
+  (User.jinit_0 this)
+    (let ()
+      (let/ec jreturn
+        (void))))
+(define (ViewEditorWebStoreAdminUser.jnew_0)
+  (JR.clinitChain User%)
+  (define this (new ViewEditorWebStoreAdminUser% [jclass "ViewEditorWebStoreAdminUser"]))
+  (ViewEditorWebStoreAdminUser.jinit_0 this)
+  this)
 
-function ViewEditorWebStoreAdminUser.new(...)
-    local count = select("#", ...)
-    if count == 0 then return ViewEditorWebStoreAdminUser._new0(...)
-    elseif count == 1 then return ViewEditorWebStoreAdminUser._new1(...)
-    end
-end
-
-
-function ViewEditorWebStoreAdminUser._new0()
-    local self = setmetatable(User.new(), ViewEditorWebStoreAdminUser)
-        -- super(...) made self above
-    return self
-end
-
-
-function ViewEditorWebStoreAdminUser._new1(userHashMap)
-    local self = setmetatable(User.new(userHashMap), ViewEditorWebStoreAdminUser)
-        -- super(...) made self above
-    return self
-end
-
-
-function ViewEditorWebStoreAdminUser:validateSession(weblisketSession)
-        User.validateSession(self, weblisketSession)
-        self:updateSession(weblisketSession)
-end
+(define (ViewEditorWebStoreAdminUser.jinit_1 this _userHashMap)
+  (User.jinit_1 this _userHashMap)
+    (let ()
+      (let/ec jreturn
+        (void))))
+(define (ViewEditorWebStoreAdminUser.jnew_1 _userHashMap)
+  (JR.clinitChain User%)
+  (define this (new ViewEditorWebStoreAdminUser% [jclass "ViewEditorWebStoreAdminUser"]))
+  (ViewEditorWebStoreAdminUser.jinit_1 this _userHashMap)
+  this)
 
 
-function ViewEditorWebStoreAdminUser:updateSession(weblisketSession)
-        weblisketSession:setStoreName(self:getPermissions())
-end
-
-return ViewEditorWebStoreAdminUser
 

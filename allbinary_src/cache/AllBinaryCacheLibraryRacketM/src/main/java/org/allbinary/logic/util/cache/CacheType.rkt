@@ -22,34 +22,36 @@
 (define CacheType%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.util.cache.CacheType")
     (field [f_vendor JR.null])
     (field [f_type JR.null])
     (define/public (jm_getVendor_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_vendor this)))))
+        (jreturn (JR.get-field f_vendor this)))))
     (define/public (jm_getType_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_type this)))))
+        (jreturn (JR.get-field f_type this)))))
     (define/override (jm_toString_0)
     (let ([_stringBuffer JR.null])
       (let/ec jreturn
         (set! _stringBuffer (StringMaker.jnew_0))
-        (send _stringBuffer jm_append_1 "CacheType: Vendor: ")
-        (send _stringBuffer jm_append_1 (send this jm_getVendor_0))
-        (send _stringBuffer jm_append_1 " Type: ")
-        (send _stringBuffer jm_append_1 (send this jm_getType_0))
-        (jreturn (send _stringBuffer jm_toString_0)))))))
+        (JR.send _stringBuffer jm_append_1 "CacheType: Vendor: ")
+        (JR.send _stringBuffer jm_append_1 (JR.send this jm_getVendor_0))
+        (JR.send _stringBuffer jm_append_1 " Type: ")
+        (JR.send _stringBuffer jm_append_1 (JR.send this jm_getType_0))
+        (jreturn (JR.send _stringBuffer jm_toString_0)))))))
 (define (CacheType.jclassValue) CacheType%)
+(JR.registerType "CacheType" CacheType%)
 
 (define (CacheType.jinit_2 this _vendor _type)
     
     
     (let ()
       (let/ec jreturn
-        (set-field! f_vendor this _vendor)
-        (set-field! f_type this _type))))
+        (JR.set-field! f_vendor this _vendor)
+        (JR.set-field! f_type this _type))))
 (define (CacheType.jnew_2 _vendor _type)
   (define this (new CacheType% [jclass "CacheType"]))
   (CacheType.jinit_2 this _vendor _type)

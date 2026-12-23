@@ -1,57 +1,41 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2026 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.logic.communication.log
+#lang racket/base
+;; 
+;; AllBinary Open License Version 1 
+;; Copyright (c) 2026 AllBinary 
+;;  
+;; By agreeing to this license you and any business entity you represent are 
+;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;  
+;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;  
+;; Created By: Travis Berthelot 
+;;   
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.communication.log
 
-local JsType = require("jsinterop.annotations.JsType")
+(require racket/class racket/lazy-require
+  "../../../../../allbinary_java.rkt")
+(provide (all-defined-out))
 
--- Java library Throwable. tostring gives the message like Java getMessage.
-local function java_exception(className, message, cause)
-    if cause == nil and type(message) == "table" then
-        cause = message
-        message = tostring(message)
-    end
-    local exception = {className = className, message = message, cause = cause}
-    function exception:getMessage() return self.message end
-    function exception:getCause() return self.cause end
-    function exception:printStackTrace() print(debug.traceback(tostring(self))) end
-    return setmetatable(exception, {__tostring = function(self) if self.message ~= nil then return tostring(self.message) end return self.className end})
-end
+(define ExceptionFactory%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.communication.log.ExceptionFactory")))
+(define (ExceptionFactory.jclassValue) ExceptionFactory%)
+(JR.registerType "ExceptionFactory" ExceptionFactory%)
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define (ExceptionFactory.jinit_0 this)
+  (void))
+(define (ExceptionFactory.jnew_0)
+  (define this (new ExceptionFactory% [jclass "ExceptionFactory"]))
+  (ExceptionFactory.jinit_0 this)
+  this)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local ExceptionFactory = {}
-ExceptionFactory.__index = ExceptionFactory
-ExceptionFactory.className = "ExceptionFactory"
-
-function ExceptionFactory.new()
-    local self = setmetatable({}, ExceptionFactory)
-    return self
-end
+(define (ExceptionFactory.jm_createThrowable_1 _message)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.newException "Throwable" _message)))))
 
 
-function ExceptionFactory.createThrowable(message)
-        return java_exception("Throwable", message)
-end
-
-return ExceptionFactory
 

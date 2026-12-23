@@ -1,86 +1,75 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.graphics.j2me.workarea.canvas.event
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.graphics.j2me.workarea.canvas.event
 
--- local MutableTreeNode = require("javax.swing.tree.MutableTreeNode")
+(require racket/class racket/lazy-require
+  "../../../../../../../allbinary_java.rkt")
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define MyCanvasEventSource%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.j2me.workarea.canvas.event.MyCanvasEventSource")
+    (field [f_command JR.null])
+    (field [f_treeNode JR.null])
+    (field [f_angle 0.0])
+    (define/public (jm_getCommand_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_command this)))))
+    (define/public (jm_getTreeNode_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_treeNode this)))))
+    (define/public (jm_getAngle_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_angle this)))))
+    (define/public (jm_setAngle_1 _angle)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_angle this _angle))))))
+(define (MyCanvasEventSource.jclassValue) MyCanvasEventSource%)
+(JR.registerType "MyCanvasEventSource" MyCanvasEventSource%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define (MyCanvasEventSource.jinit_2 this _command _treeNode)
+    
+    
+    (set-field! f_angle this 0.0)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_command this _command)
+        (JR.set-field! f_treeNode this _treeNode))))
+(define (MyCanvasEventSource.jnew_2 _command _treeNode)
+  (define this (new MyCanvasEventSource% [jclass "MyCanvasEventSource"]))
+  (MyCanvasEventSource.jinit_2 this _command _treeNode)
+  this)
 
-local MyCanvasEventSource = {}
-MyCanvasEventSource.__index = MyCanvasEventSource
-MyCanvasEventSource.className = "MyCanvasEventSource"
-
-function MyCanvasEventSource:_init_fields()
-    self.command = nil
-    self.treeNode = nil
-    self.angle = 0.0
-end
-
-function MyCanvasEventSource.new(...)
-    local count = select("#", ...)
-    if count == 2 then return MyCanvasEventSource._new2(...)
-    elseif count == 3 then return MyCanvasEventSource._new3(...)
-    end
-end
-
-
-function MyCanvasEventSource._new2(command, treeNode)
-    local self = setmetatable({}, MyCanvasEventSource)
-    self:_init_fields()
-        self.command = command
-        self.treeNode = treeNode
-    return self
-end
-
-
-function MyCanvasEventSource._new3(command, angle, treeNode)
-    local self = setmetatable({}, MyCanvasEventSource)
-    self:_init_fields()
-        self.command = command
-        self.treeNode = treeNode
-        self:setAngle(angle)
-    return self
-end
-
-
-function MyCanvasEventSource:getCommand()
-        return self.command
-end
-
-
-function MyCanvasEventSource:getTreeNode()
-        return self.treeNode
-end
-
-
-function MyCanvasEventSource:getAngle()
-        return self.angle
-end
+(define (MyCanvasEventSource.jinit_3 this _command _angle _treeNode)
+    
+    
+    (set-field! f_angle this 0.0)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_command this _command)
+        (JR.set-field! f_treeNode this _treeNode)
+        (JR.send this jm_setAngle_1 _angle))))
+(define (MyCanvasEventSource.jnew_3 _command _angle _treeNode)
+  (define this (new MyCanvasEventSource% [jclass "MyCanvasEventSource"]))
+  (MyCanvasEventSource.jinit_3 this _command _angle _treeNode)
+  this)
 
 
-function MyCanvasEventSource:setAngle(angle)
-        self.angle = angle
-end
-
-return MyCanvasEventSource
 

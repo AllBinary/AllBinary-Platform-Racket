@@ -9,9 +9,11 @@
 (define OpenGLSurfaceChangedInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.image.opengles.OpenGLSurfaceChangedInterface")
     (define/public (jm_set_1 _gl)
       (raise (JR.newException "AbstractMethodError" "set")))))
 (define (OpenGLSurfaceChangedInterface.jclassValue) OpenGLSurfaceChangedInterface%)
+(JR.registerType "OpenGLSurfaceChangedInterface" OpenGLSurfaceChangedInterface%)
 
 (define (OpenGLSurfaceChangedInterface.jinit_0 this)
   (void))

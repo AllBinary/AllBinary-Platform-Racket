@@ -70,12 +70,12 @@
         (JR.set-field! f_heightOffset this (JR.i32 (- (JR.send (JR.get-field f_rectangle this) jm_getHeight_0) (JR.i32 (* (JR.send _font jm_getHeight_0) (JR.valueCall (BasicPopupMenuPaintable.jstatic_NAME) 'jm_length_0))))))
         (when (JR.send (OpenGLFeatureUtil.jm_getInstance_0) jm_isAnyThreed_0)
             (begin
-            (JR.set-field! f_heightOffset this (JR.i32 (- (JR.get-field f_heightOffset this) (JR.i32 (+ (JR.send _font jm_getHeight_0) 2)))))
+            (JR.update! (JR.get-field f_heightOffset this) jold (JR.i32 (- jold (JR.i32 (+ (JR.send _font jm_getHeight_0) 2)))))
             (if (AndroidUtil.jm_isAndroid_0)
                 (begin
                 (JR.set-field! f_heightOffset this (JR.send _font jm_getHeight_0)))
                 (begin
-                (JR.set-field! f_heightOffset this (JR.i32 (- (JR.get-field f_heightOffset this) (JR.i32 (+ (JR.send _font jm_getHeight_0) 2)))))))))
+                (JR.update! (JR.get-field f_heightOffset this) jold (JR.i32 (- jold (JR.i32 (+ (JR.send _font jm_getHeight_0) 2)))))))))
         (JR.set-field! f_offset this (JR.i32 (+ (arithmetic-shift (JR.get-field f_heightOffset this) (- (bitwise-and 1 31))) (if (JR.send (SWTJOGLProcessor.jm_getInstance_0) jm_isJOGL_0) 4 0))))
         (JR.set-field! f_myFontProcessor this (MyFontProcessor.jm_getInstance_0)))))
     (define/public (jm_init_1 _rectangle)
@@ -111,7 +111,6 @@
 
 (define BasicPopupMenuPaintable.jcell_NAME 'jnone)
 (define (BasicPopupMenuPaintable.jstatic_NAME)
-  (JR.clinitChain Paintable%)
   (when (eq? BasicPopupMenuPaintable.jcell_NAME 'jnone) (set! BasicPopupMenuPaintable.jcell_NAME "MENU"))
   BasicPopupMenuPaintable.jcell_NAME)
 (define (BasicPopupMenuPaintable.jsetstatic_NAME value)

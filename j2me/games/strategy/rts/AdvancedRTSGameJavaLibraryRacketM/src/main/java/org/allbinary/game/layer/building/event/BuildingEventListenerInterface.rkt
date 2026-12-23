@@ -22,9 +22,11 @@
 (define BuildingEventListenerInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.layer.building.event.BuildingEventListenerInterface")
     (define/public (jm_onBuildingEvent_1 _event)
       (raise (JR.newException "AbstractMethodError" "onBuildingEvent")))))
 (define (BuildingEventListenerInterface.jclassValue) BuildingEventListenerInterface%)
+(JR.registerType "BuildingEventListenerInterface" BuildingEventListenerInterface%)
 
 (define (BuildingEventListenerInterface.jinit_0 this)
   (void))

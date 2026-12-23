@@ -9,9 +9,11 @@
 (define Annotation%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "java.lang.annotation.Annotation")
     (define/public (jm_annotationType_0)
       (raise (JR.newException "AbstractMethodError" "annotationType")))))
 (define (Annotation.jclassValue) Annotation%)
+(JR.registerType "Annotation" Annotation%)
 
 (define (Annotation.jinit_0 this)
   (void))

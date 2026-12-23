@@ -1,77 +1,56 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.media.image.comparison.motion
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.media.image.comparison.motion
 
--- local awt = require("java.awt")
--- local BufferedImage = require("java.awt.image.BufferedImage")
+(require racket/class racket/lazy-require
+  "../../../../../../allbinary_java.rkt"
+  "../../../../../../java/awt/Dimension.rkt"
+  "../../../../../../java/awt/Rectangle.rkt"
+  "../../../../../../java/awt/image/BufferedImage.rkt"
+  "../../../../../../java/lang/Long.rkt")
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define MotionRectangleConstraintsInterface%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.image.comparison.motion.MotionRectangleConstraintsInterface")
+    (define/public (jm_getMaxMotionRectangles_0)
+      (raise (JR.newException "AbstractMethodError" "getMaxMotionRectangles")))
+    (define/public (jm_getMinDimension_0)
+      (raise (JR.newException "AbstractMethodError" "getMinDimension")))
+    (define/public (jm_getMinArea_0)
+      (raise (JR.newException "AbstractMethodError" "getMinArea")))
+    (define/public (jm_getMaxDimension_0)
+      (raise (JR.newException "AbstractMethodError" "getMaxDimension")))
+    (define/public (jm_isTooSmall_1 _rectangle)
+      (raise (JR.newException "AbstractMethodError" "isTooSmall")))
+    (define/public (jm_isAreaTooSmall_1 _rectangle)
+      (raise (JR.newException "AbstractMethodError" "isAreaTooSmall")))
+    (define/public (jm_isTooBig_1 _rectangle)
+      (raise (JR.newException "AbstractMethodError" "isTooBig")))
+    (define/public (jm_isValid_3 _frame _bufferedImage _rectangle)
+      (raise (JR.newException "AbstractMethodError" "isValid")))))
+(define (MotionRectangleConstraintsInterface.jclassValue) MotionRectangleConstraintsInterface%)
+(JR.registerType "MotionRectangleConstraintsInterface" MotionRectangleConstraintsInterface%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
--- Java interface
-local MotionRectangleConstraintsInterface = {}
-MotionRectangleConstraintsInterface.__index = MotionRectangleConstraintsInterface
-MotionRectangleConstraintsInterface.className = "MotionRectangleConstraintsInterface"
-
-
-function MotionRectangleConstraintsInterface:getMaxMotionRectangles()
-    error("abstract method getMaxMotionRectangles")
-end
-
-
-function MotionRectangleConstraintsInterface:getMinDimension()
-    error("abstract method getMinDimension")
-end
-
-
-function MotionRectangleConstraintsInterface:getMinArea()
-    error("abstract method getMinArea")
-end
-
-
-function MotionRectangleConstraintsInterface:getMaxDimension()
-    error("abstract method getMaxDimension")
-end
-
-
-function MotionRectangleConstraintsInterface:isTooSmall(rectangle)
-    error("abstract method isTooSmall")
-end
+(define (MotionRectangleConstraintsInterface.jinit_0 this)
+  (void))
+(define (MotionRectangleConstraintsInterface.jnew_0)
+  (define this (new MotionRectangleConstraintsInterface% [jclass "MotionRectangleConstraintsInterface"]))
+  (MotionRectangleConstraintsInterface.jinit_0 this)
+  this)
 
 
-function MotionRectangleConstraintsInterface:isAreaTooSmall(rectangle)
-    error("abstract method isAreaTooSmall")
-end
-
-
-function MotionRectangleConstraintsInterface:isTooBig(rectangle)
-    error("abstract method isTooBig")
-end
-
-
--- throws Exception
-function MotionRectangleConstraintsInterface:isValid(frame, bufferedImage, rectangle)
-    error("abstract method isValid")
-end
-
-return MotionRectangleConstraintsInterface
 

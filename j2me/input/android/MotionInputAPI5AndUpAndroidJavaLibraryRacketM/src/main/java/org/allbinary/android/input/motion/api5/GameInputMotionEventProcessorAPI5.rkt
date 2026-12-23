@@ -1,142 +1,150 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2009 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.android.input.motion.api5
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2009 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.android.input.motion.api5
 
-local MotionEvent = require("android.view.MotionEvent")
-local BaseGameInputMotionEventProcessor = require("org.allbinary.android.input.motion.BaseGameInputMotionEventProcessor")
-local DisplayInfoSingleton = require("org.allbinary.graphics.displayable.DisplayInfoSingleton")
-local ScalableListener = require("org.allbinary.graphics.displayable.ScalableListener")
-local AllMotionRecognizer = require("org.allbinary.input.motion.AllMotionRecognizer")
-local MotionRecognizer = require("org.allbinary.input.motion.MotionRecognizer")
-local NullUtil = require("org.allbinary.logic.NullUtil")
-local ForcedLogUtil = require("org.allbinary.logic.communication.log.ForcedLogUtil")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
+(require racket/class racket/lazy-require
+  "../../../../../../allbinary_java.rkt"
+  "../../../../../../org/allbinary/android/input/motion/BaseGameInputMotionEventProcessor.rkt")
+(lazy-require ["../../../../../../android/view/MotionEvent.rkt" (MotionEvent.jstatic_ACTION_DOWN MotionEvent.jstatic_ACTION_UP MotionEvent.jstatic_ACTION_CANCEL MotionEvent.jstatic_ACTION_MOVE)])
+(lazy-require ["../../../../../../org/allbinary/graphics/displayable/DisplayInfoSingleton.rkt" (DisplayInfoSingleton.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/input/motion/AllMotionRecognizer.rkt" (AllMotionRecognizer.jnew_0)])
+(lazy-require ["../../../../../../org/allbinary/logic/NullUtil.rkt" (NullUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/logic/communication/log/ForcedLogUtil.rkt" (ForcedLogUtil.jm_log_2)])
+(lazy-require ["../../../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["./GameInputMotionInfoAPI5.rkt" (GameInputMotionInfoAPI5.jm_getInstance_0)])
+(provide (all-defined-out))
+(provide (all-from-out "../../../../../../org/allbinary/android/input/motion/BaseGameInputMotionEventProcessor.rkt"))
 
-local function java_new_array(default, size, ...)
-    local array = {n = size}
-    for index = 1, size do
-        if select("#", ...) > 0 then array[index] = java_new_array(default, ...) else array[index] = default end
-    end
-    return array
-end
+(define GameInputMotionEventProcessorAPI5%
+  (class BaseGameInputMotionEventProcessor%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.android.input.motion.api5.GameInputMotionEventProcessorAPI5")
+    (field [f_logUtil JR.null])
+    (field [f_displayInfo JR.null])
+    (field [f_motionRecognizerArray JR.null])
+    (field [f_TOTAL_MINUS_ONE 0])
+    (define/public (jm_isValid_1 _pointerId)
+    (let ([_message JR.null])
+      (let/ec jreturn
+        (if (> _pointerId (JR.get-field f_TOTAL_MINUS_ONE this))
+            (begin
+            (set! _message "Log that the pointer Ids are not what would be expected or Android has more than what I set my stuff to support pointerId: ")
+            (ForcedLogUtil.jm_log_2 (JR.concat _message (JR.str _pointerId)) this)
+            (jreturn #f))
+            (begin
+            (jreturn #t))))))
+    (define/override (jm_process_1 _motionEvent)
+    (let ([_action JR.null][_total JR.null][_message JR.null][_totalMinusOne JR.null][_pointerId JR.null][_scalableListener JR.null][_x JR.null][_y JR.null][_pointerIndex JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this (JR.get-field f_PROCESS (JR.get-field f_commonStrings this)) _e)))])
+            (set! _action (JR.send _motionEvent jm_getAction_0))
+            (set! _total (JR.length (JR.get-field f_motionRecognizerArray this)))
+            (if (> _total (JR.send _motionEvent jm_getPointerCount_0))
+                (begin
+                (set! _total (JR.send _motionEvent jm_getPointerCount_0)))
+                (begin
+                (set! _message "Log that Android has more pointers than I have expected so increase it motionEvent.getPointerCount(): ")
+                (ForcedLogUtil.jm_log_2 (JR.concat _message (JR.str (JR.send _motionEvent jm_getPointerCount_0))) this)))
+            (set! _totalMinusOne (JR.i32 (- _total 1)))
+            (if (= _action (MotionEvent.jstatic_ACTION_DOWN))
+                (begin
+                (begin
+                    (set! _pointerIndex _totalMinusOne)
+                    (let/ec jbreak (let jloop () (when (>= _pointerIndex 0)
+                        (let/ec jcontinue
+                    (set! _pointerId (JR.send _motionEvent jm_getPointerId_1 _pointerIndex))
+                    (when (JR.send this jm_isValid_1 _pointerId)
+                        (begin
+                        (set! _scalableListener (JR.send (JR.get-field f_displayInfo this) jm_getScalableListener_0))
+                        (set! _x (JR.castIntegral 'INT (JR.fdiv (JR.i32 (- (JR.send _motionEvent jm_getX_1 _pointerIndex) (JR.send (JR.get-field f_displayInfo this) jm_getLeft_0))) (JR.send _scalableListener jm_getRatio_1 (JR.send (JR.get-field f_displayInfo this) jm_getRatio_0)))))
+                        (set! _y (JR.castIntegral 'INT (JR.fdiv (JR.i32 (- (JR.send _motionEvent jm_getY_1 _pointerIndex) (JR.send (JR.get-field f_displayInfo this) jm_getTop_0))) (JR.send _scalableListener jm_getRatio_1 (JR.send (JR.get-field f_displayInfo this) jm_getRatio_0)))))
+                        (JR.send (vector-ref (JR.get-field f_motionRecognizerArray this) _pointerId) jm_processStartMotionEvent_4 _x _y (JR.send _motionEvent jm_getDeviceId_0) 0))))
+                        (set! _pointerIndex (JR.i32 (- _pointerIndex 1))) (jloop))))))
+                (if (or (= _action (MotionEvent.jstatic_ACTION_UP)) (= _action (MotionEvent.jstatic_ACTION_CANCEL)))
+                (begin
+                (begin
+                    (set! _pointerIndex _totalMinusOne)
+                    (let/ec jbreak (let jloop () (when (>= _pointerIndex 0)
+                        (let/ec jcontinue
+                    (set! _pointerId (JR.send _motionEvent jm_getPointerId_1 _pointerIndex))
+                    (when (JR.send this jm_isValid_1 _pointerId)
+                        (begin
+                        (set! _scalableListener (JR.send (JR.get-field f_displayInfo this) jm_getScalableListener_0))
+                        (set! _x (JR.castIntegral 'INT (JR.fdiv (JR.i32 (- (JR.send _motionEvent jm_getX_1 _pointerIndex) (JR.send (JR.get-field f_displayInfo this) jm_getLeft_0))) (JR.send _scalableListener jm_getRatio_1 (JR.send (JR.get-field f_displayInfo this) jm_getRatio_0)))))
+                        (set! _y (JR.castIntegral 'INT (JR.fdiv (JR.i32 (- (JR.send _motionEvent jm_getY_1 _pointerIndex) (JR.send (JR.get-field f_displayInfo this) jm_getTop_0))) (JR.send _scalableListener jm_getRatio_1 (JR.send (JR.get-field f_displayInfo this) jm_getRatio_0)))))
+                        (JR.send (vector-ref (JR.get-field f_motionRecognizerArray this) _pointerId) jm_processEndMotionEvent_4 _x _y (JR.send _motionEvent jm_getDeviceId_0) 0))))
+                        (set! _pointerIndex (JR.i32 (- _pointerIndex 1))) (jloop))))))
+                (when (= _action (MotionEvent.jstatic_ACTION_MOVE))
+                (begin
+                (begin
+                    (set! _pointerIndex _totalMinusOne)
+                    (let/ec jbreak (let jloop () (when (>= _pointerIndex 0)
+                        (let/ec jcontinue
+                    (set! _pointerId (JR.send _motionEvent jm_getPointerId_1 _pointerIndex))
+                    (when (JR.send this jm_isValid_1 _pointerId)
+                        (begin
+                        (set! _scalableListener (JR.send (JR.get-field f_displayInfo this) jm_getScalableListener_0))
+                        (set! _x (JR.castIntegral 'INT (JR.fdiv (JR.i32 (- (JR.send _motionEvent jm_getX_1 _pointerIndex) (JR.send (JR.get-field f_displayInfo this) jm_getLeft_0))) (JR.send _scalableListener jm_getRatio_1 (JR.send (JR.get-field f_displayInfo this) jm_getRatio_0)))))
+                        (set! _y (JR.castIntegral 'INT (JR.fdiv (JR.i32 (- (JR.send _motionEvent jm_getY_1 _pointerIndex) (JR.send (JR.get-field f_displayInfo this) jm_getTop_0))) (JR.send _scalableListener jm_getRatio_1 (JR.send (JR.get-field f_displayInfo this) jm_getRatio_0)))))
+                        (JR.send (vector-ref (JR.get-field f_motionRecognizerArray this) _pointerId) jm_processDraggedMotionEvent_4 _x _y (JR.send _motionEvent jm_getDeviceId_0) 0))))
+                        (set! _pointerIndex (JR.i32 (- _pointerIndex 1))) (jloop)))))))))))))))
+(define (GameInputMotionEventProcessorAPI5.jclassValue) GameInputMotionEventProcessorAPI5%)
+(JR.registerType "GameInputMotionEventProcessorAPI5" GameInputMotionEventProcessorAPI5%)
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(JR.registerClass! GameInputMotionEventProcessorAPI5% BaseGameInputMotionEventProcessor% #f)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define GameInputMotionEventProcessorAPI5.jcell_instance 'jnone)
+(define (GameInputMotionEventProcessorAPI5.jstatic_instance)
+  (JR.clinitChain BaseGameInputMotionEventProcessor%)
+  (when (eq? GameInputMotionEventProcessorAPI5.jcell_instance 'jnone) (set! GameInputMotionEventProcessorAPI5.jcell_instance (JR.get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0))))
+  GameInputMotionEventProcessorAPI5.jcell_instance)
+(define (GameInputMotionEventProcessorAPI5.jsetstatic_instance value)
+  (JR.clinitChain BaseGameInputMotionEventProcessor%) (set! GameInputMotionEventProcessorAPI5.jcell_instance value))
 
-local GameInputMotionEventProcessorAPI5 = {}
-GameInputMotionEventProcessorAPI5.__index = GameInputMotionEventProcessorAPI5
-GameInputMotionEventProcessorAPI5.className = "GameInputMotionEventProcessorAPI5"
-setmetatable(GameInputMotionEventProcessorAPI5, {__index = BaseGameInputMotionEventProcessor})
+(define (GameInputMotionEventProcessorAPI5.jinit_0 this)
+  (BaseGameInputMotionEventProcessor.jinit_0 this)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_displayInfo this (DisplayInfoSingleton.jm_getInstance_0))
+    
+    
+    (let ([_size JR.null][_index JR.null])
+      (let/ec jreturn
+        (set! _size (JR.get-field f_MAX_POINTERS (GameInputMotionInfoAPI5.jm_getInstance_0)))
+        (JR.set-field! f_motionRecognizerArray this (JR.newArray JR.null _size))
+        (JR.set-field! f_TOTAL_MINUS_ONE this _size)
+        (begin
+            (set! _index 0)
+            (let/ec jbreak (let jloop () (when (< _index _size)
+                (let/ec jcontinue
+            (vector-set! (JR.get-field f_motionRecognizerArray this) _index (AllMotionRecognizer.jnew_0)))
+                (set! _index (JR.i32 (+ _index 1))) (jloop))))))))
+(define (GameInputMotionEventProcessorAPI5.jnew_0)
+  (JR.clinitChain BaseGameInputMotionEventProcessor%)
+  (define this (new GameInputMotionEventProcessorAPI5% [jclass "GameInputMotionEventProcessorAPI5"]))
+  (GameInputMotionEventProcessorAPI5.jinit_0 this)
+  this)
 
-function GameInputMotionEventProcessorAPI5:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.displayInfo = DisplayInfoSingleton.getInstance()
-    self.motionRecognizerArray = nil
-    self.TOTAL_MINUS_ONE = nil
-end
-
-
-function GameInputMotionEventProcessorAPI5.getInstance()
-        if GameInputMotionEventProcessorAPI5.instance == NullUtil.getInstance().NULL_OBJECT then
-            GameInputMotionEventProcessorAPI5.instance = GameInputMotionEventProcessorAPI5.new()
-        end
-        return GameInputMotionEventProcessorAPI5.instance
-end
-
-
-function GameInputMotionEventProcessorAPI5.new()
-    local self = setmetatable(BaseGameInputMotionEventProcessor.new(), GameInputMotionEventProcessorAPI5)
-    self:_init_fields()
-        local size = GameInputMotionInfoAPI5.getInstance().MAX_POINTERS
-        self.motionRecognizerArray = java_new_array(nil, size)
-        self.TOTAL_MINUS_ONE = size
-        for index = 0, size - 1 do
-            self.motionRecognizerArray[index + 1] = AllMotionRecognizer.new()
-        end
-    return self
-end
+(define (GameInputMotionEventProcessorAPI5.jm_getInstance_0)
+  (JR.clinitChain BaseGameInputMotionEventProcessor%)
+    (let ()
+      (let/ec jreturn
+        (when (eq? (GameInputMotionEventProcessorAPI5.jstatic_instance) (JR.get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0)))
+            (begin
+            (set! GameInputMotionEventProcessorAPI5.jcell_instance (GameInputMotionEventProcessorAPI5.jnew_0))))
+        (jreturn (GameInputMotionEventProcessorAPI5.jstatic_instance)))))
 
 
-function GameInputMotionEventProcessorAPI5:isValid(pointerId)
-        if pointerId > self.TOTAL_MINUS_ONE then
-            local message = "Log that the pointer Ids are not what would be expected or Android has more than what I set my stuff to support pointerId: "
-            ForcedLogUtil.log(message .. tostring(pointerId), self)
-            return false
-        else
-            return true
-        end
-end
-
-
-function GameInputMotionEventProcessorAPI5:process(motionEvent)
-        local try_ok, try_error = pcall(function()
-            local action = motionEvent:getAction()
-            local total = (self.motionRecognizerArray.n or #self.motionRecognizerArray)
-            if total > motionEvent:getPointerCount() then
-                total = motionEvent:getPointerCount()
-            else
-                local message = "Log that Android has more pointers than I have expected so increase it motionEvent.getPointerCount(): "
-                ForcedLogUtil.log(message .. tostring(motionEvent:getPointerCount()), self)
-            end
-            local totalMinusOne = total - 1
-            if action == MotionEvent.ACTION_DOWN then
-                for pointerIndex = totalMinusOne, 0, -1 do
-                    local pointerId = motionEvent:getPointerId(pointerIndex)
-                    if self:isValid(pointerId) then
-                        local scalableListener = self.displayInfo:getScalableListener()
-                        local x = java_int(((motionEvent:getX(pointerIndex) - self.displayInfo:getLeft()) / scalableListener:getRatio(self.displayInfo:getRatio())))
-                        local y = java_int(((motionEvent:getY(pointerIndex) - self.displayInfo:getTop()) / scalableListener:getRatio(self.displayInfo:getRatio())))
-                        self.motionRecognizerArray[pointerId + 1]:processStartMotionEvent(x, y, motionEvent:getDeviceId(), 0)
-                    end
-                end
-            elseif action == MotionEvent.ACTION_UP or action == MotionEvent.ACTION_CANCEL then
-                for pointerIndex = totalMinusOne, 0, -1 do
-                    local pointerId = motionEvent:getPointerId(pointerIndex)
-                    if self:isValid(pointerId) then
-                        local scalableListener = self.displayInfo:getScalableListener()
-                        local x = java_int(((motionEvent:getX(pointerIndex) - self.displayInfo:getLeft()) / scalableListener:getRatio(self.displayInfo:getRatio())))
-                        local y = java_int(((motionEvent:getY(pointerIndex) - self.displayInfo:getTop()) / scalableListener:getRatio(self.displayInfo:getRatio())))
-                        self.motionRecognizerArray[pointerId + 1]:processEndMotionEvent(x, y, motionEvent:getDeviceId(), 0)
-                    end
-                end
-            elseif action == MotionEvent.ACTION_MOVE then
-                for pointerIndex = totalMinusOne, 0, -1 do
-                    local pointerId = motionEvent:getPointerId(pointerIndex)
-                    if self:isValid(pointerId) then
-                        local scalableListener = self.displayInfo:getScalableListener()
-                        local x = java_int(((motionEvent:getX(pointerIndex) - self.displayInfo:getLeft()) / scalableListener:getRatio(self.displayInfo:getRatio())))
-                        local y = java_int(((motionEvent:getY(pointerIndex) - self.displayInfo:getTop()) / scalableListener:getRatio(self.displayInfo:getRatio())))
-                        self.motionRecognizerArray[pointerId + 1]:processDraggedMotionEvent(x, y, motionEvent:getDeviceId(), 0)
-                    end
-                end
-            end
-        end)
-        if not try_ok then
-            local e = try_error
-            self.logUtil:put(self.commonStrings.EXCEPTION, self, self.commonStrings.PROCESS, e)
-        end
-end
-
-GameInputMotionEventProcessorAPI5.instance = NullUtil.getInstance().NULL_OBJECT
-
-return GameInputMotionEventProcessorAPI5
 

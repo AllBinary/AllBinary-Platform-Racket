@@ -1,389 +1,382 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.input.automation.actions.script.condition.processors.input
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.input.automation.actions.script.condition.processors.input
 
--- local swing = require("javax.swing")
-local KeySingletonFactory = require("org.allbinary.input.KeySingletonFactory")
-local InputRobot = require("org.allbinary.input.automation.robot.InputRobot")
-local InputRobotFactory = require("org.allbinary.input.automation.robot.InputRobotFactory")
-local TempInputRobotNames = require("org.allbinary.input.automation.robot.TempInputRobotNames")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local StringValidationUtil = require("org.allbinary.logic.string.StringValidationUtil")
-local CommonPhoneStrings = require("org.allbinary.string.CommonPhoneStrings")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
-local JPanel = require("org.allbinary.input.automation.actions.script.condition.processors.input.JPanel")
+(require racket/class racket/lazy-require
+  "../../../../../../../../../allbinary_java.rkt"
+  "../../../../../../../../../java/awt/Dimension.rkt"
+  "../../../../../../../../../java/awt/Insets.rkt"
+  "../../../../../../../../../java/awt/event/ActionEvent.rkt"
+  "../../../../../../../../../java/awt/event/ActionListener.rkt"
+  "../../../../../../../../../java/lang/Integer.rkt"
+  "../../../../../../../../../java/lang/Short.rkt")
+(lazy-require ["../../../../../../../../../org/allbinary/input/KeySingletonFactory.rkt" (KeySingletonFactory.jm_getHashtable_0)])
+(lazy-require ["../../../../../../../../../org/allbinary/input/automation/robot/InputRobot.rkt" (InputRobot.jstatic_NAME)])
+(lazy-require ["../../../../../../../../../org/allbinary/input/automation/robot/InputRobotFactory.rkt" (InputRobotFactory.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../../org/allbinary/input/automation/robot/TempInputRobotNames.rkt" (TempInputRobotNames.jstatic_DX_NAME)])
+(lazy-require ["../../../../../../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../../org/allbinary/logic/string/StringValidationUtil.rkt" (StringValidationUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../../org/allbinary/string/CommonPhoneStrings.rkt" (CommonPhoneStrings.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
+(lazy-require ["./KeyNameDefaultComboBoxModelFactory.rkt" (KeyNameDefaultComboBoxModelFactory.jm_getInstance_0)])
+(lazy-require ["./KeyCharDefaultComboBoxModelFactory.rkt" (KeyCharDefaultComboBoxModelFactory.jm_getInstance_0)])
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define KeyboardActionScriptInputJPanel%
+  (class JPanel%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.input.automation.actions.script.condition.processors.input.KeyboardActionScriptInputJPanel")
+    (field [f_logUtil JR.null])
+    (field [f_commonStrings JR.null])
+    (field [f_keyActionScriptInputInterface JR.null])
+    (field [f_addKeyJLabel JR.null])
+    (field [f_delayBetweenJLabel JR.null])
+    (field [f_delayJTextField JR.null])
+    (field [f_holdTimeJLabel JR.null])
+    (field [f_inputAutomationTypeJComboBox JR.null])
+    (field [f_inputTypeJLabel JR.null])
+    (field [f_jLabel1 JR.null])
+    (field [f_jPanel1 JR.null])
+    (field [f_keyActionJButton JR.null])
+    (field [f_keyActionJDialog JR.null])
+    (field [f_keyIntegerJComboBox JR.null])
+    (field [f_keyNameJComboBox JR.null])
+    (field [f_normalJRadioButton JR.null])
+    (field [f_okJButton JR.null])
+    (field [f_pressJRadioButton JR.null])
+    (field [f_releaseJRadioButton JR.null])
+    (field [f_sequenceJRadioButton JR.null])
+    (field [f_simultaneousJRadioButton JR.null])
+    (field [f_testJLabel JR.null])
+    (field [f_textJTextField JR.null])
+    (field [f_timeJTextField JR.null])
+    (field [f_titleJLabel JR.null])
+    (define/public (jm_set_0)
+    (let ([_inputTypeComboBoxModel JR.null])
+      (let/ec jreturn
+        (set! _inputTypeComboBoxModel (JR.send (JR.get-field f_inputAutomationTypeJComboBox this) jm_getModel_0))
+        (JR.send _inputTypeComboBoxModel jm_setSelectedItem_1 (JR.send (JR.send (JR.get-field f_keyActionScriptInputInterface this) jm_getInputRobotInterface_0) jm_getName_0))
+        (JR.send (JR.get-field f_textJTextField this) jm_setText_1 (JR.send (JR.get-field f_keyActionScriptInputInterface this) jm_getText_0))
+        (JR.send (JR.get-field f_delayJTextField this) jm_setText_1 (JR.str (JR.send (JR.get-field f_keyActionScriptInputInterface this) jm_getDelayBetweenKeys_0)))
+        (JR.send (JR.get-field f_timeJTextField this) jm_setText_1 (JR.str (JR.send (JR.get-field f_keyActionScriptInputInterface this) jm_getTime_0)))
+        (JR.send (JR.get-field f_keyActionScriptInputInterface this) jm_log_0))))
+    (define/public (jm_updateInputType_0)
+    (let ([_comboBoxModel JR.null][_selectedItem JR.null])
+      (let/ec jreturn
+        (set! _comboBoxModel (JR.send (JR.get-field f_inputAutomationTypeJComboBox this) jm_getModel_0))
+        (set! _selectedItem (JR.send _comboBoxModel jm_getSelectedItem_0))
+        (when (not (JR.send (StringValidationUtil.jm_getInstance_0) jm_isEmpty_1 _selectedItem))
+            (begin
+            (JR.send (JR.get-field f_keyActionScriptInputInterface this) jm_setInputRobotInterface_1 (JR.send (InputRobotFactory.jm_getInstance_0) jm_get_1 _selectedItem)))))))
+    (define/public (jm_getSelectedKey_0)
+    (let ([_comboBoxModel JR.null][_selectedItem JR.null])
+      (let/ec jreturn
+        (set! _comboBoxModel (JR.send (JR.get-field f_keyNameJComboBox this) jm_getModel_0))
+        (set! _selectedItem (JR.send _comboBoxModel jm_getSelectedItem_0))
+        (when (not (JR.send (StringValidationUtil.jm_getInstance_0) jm_isEmpty_1 _selectedItem))
+            (begin
+            (jreturn (JR.send (KeySingletonFactory.jm_getHashtable_0) jm_get_1 _selectedItem))))
+        (jreturn JR.null))))
+    (define/public (jm_updateKeys_0)
+    (let ([_text JR.null])
+      (let/ec jreturn
+        (set! _text (JR.send (JR.get-field f_textJTextField this) jm_getText_0))
+        (JR.send (JR.get-field f_keyActionScriptInputInterface this) jm_setText_1 _text))))
+    (define/public (jm_update_0)
+    (let ()
+      (let/ec jreturn
+        (JR.send this jm_updateInputType_0)
+        (JR.send this jm_updateKeys_0)
+        (JR.send (JR.get-field f_keyActionScriptInputInterface this) jm_setTime_1 (JR.valueCall (Integer.jm_valueOf_1 (JR.send (JR.get-field f_timeJTextField this) jm_getText_0)) 'jm_intValue_0))
+        (JR.send (JR.get-field f_keyActionScriptInputInterface this) jm_log_0))))
+    (define/public (jm_getKeyActionJDialog_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_keyActionJDialog this)))))
+    (define/public (jm_setKeyActionJDialog_1 _keyActionJDialog)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_keyActionJDialog this _keyActionJDialog))))
+    (define/public (jm_initComponents_0)
+    (let ([_keyActionJDialogLayout JR.null][_layout JR.null])
+      (let/ec jreturn
+        (JR.set-field! f_keyActionJDialog this (JDialog.jnew_0))
+        (JR.set-field! f_titleJLabel this (JLabel.jnew_0))
+        (JR.set-field! f_addKeyJLabel this (JLabel.jnew_0))
+        (JR.set-field! f_keyNameJComboBox this (JComboBox.jnew_0))
+        (JR.set-field! f_timeJTextField this (JTextField.jnew_0))
+        (JR.set-field! f_holdTimeJLabel this (JLabel.jnew_0))
+        (JR.set-field! f_inputAutomationTypeJComboBox this (JComboBox.jnew_0))
+        (JR.set-field! f_inputTypeJLabel this (JLabel.jnew_0))
+        (JR.set-field! f_delayJTextField this (JTextField.jnew_0))
+        (JR.set-field! f_delayBetweenJLabel this (JLabel.jnew_0))
+        (JR.set-field! f_testJLabel this (JLabel.jnew_0))
+        (JR.set-field! f_textJTextField this (JTextField.jnew_0))
+        (JR.set-field! f_pressJRadioButton this (JRadioButton.jnew_0))
+        (JR.set-field! f_releaseJRadioButton this (JRadioButton.jnew_0))
+        (JR.set-field! f_normalJRadioButton this (JRadioButton.jnew_0))
+        (JR.set-field! f_simultaneousJRadioButton this (JRadioButton.jnew_0))
+        (JR.set-field! f_sequenceJRadioButton this (JRadioButton.jnew_0))
+        (JR.set-field! f_jPanel1 this (JPanel.jnew_0))
+        (JR.set-field! f_okJButton this (JButton.jnew_0))
+        (JR.set-field! f_keyIntegerJComboBox this (JComboBox.jnew_0))
+        (JR.set-field! f_keyActionJButton this (JButton.jnew_0))
+        (JR.set-field! f_jLabel1 this (JLabel.jnew_0))
+        (JR.send (JR.get-field f_keyActionJDialog this) jm_setMinimumSize_1 (Dimension.jnew_2 255 280))
+        (JR.send (JR.get-field f_titleJLabel this) jm_setHorizontalAlignment_1 (SwingConstants.jstatic_CENTER))
+        (JR.send (JR.get-field f_titleJLabel this) jm_setText_1 "Keyboard Input Options")
+        (JR.send (JR.get-field f_addKeyJLabel this) jm_setText_1 "Add Key:")
+        (JR.send (JR.get-field f_keyNameJComboBox this) jm_addActionListener_1 (let* (
+      [janon_m1 (lambda (janonSelf _evt)
+    (let ()
+      (let/ec jreturn
+                (send this jm_keyNameJComboBoxActionPerformed_1 _evt))))]
+      [janon (new (class ActionListener% (super-new)
+        (define/public (jm_actionPerformed_1 _evt) (janon_m1 this _evt))) [jclass "ActionListener"])])
+    janon))
+        (JR.send (JR.get-field f_timeJTextField this) jm_setText_1 (JR.get-field f_ZERO (CommonPhoneStrings.jm_getInstance_0)))
+        (JR.send (JR.get-field f_holdTimeJLabel this) jm_setText_1 "Hold Time (ms):")
+        (JR.send (JR.get-field f_inputTypeJLabel this) jm_setText_1 "Input Type:")
+        (JR.send (JR.get-field f_delayJTextField this) jm_setText_1 (JR.get-field f_ZERO (CommonPhoneStrings.jm_getInstance_0)))
+        (JR.send (JR.get-field f_delayBetweenJLabel this) jm_setText_1 "Delay Between Keys (ms):")
+        (JR.send (JR.get-field f_testJLabel this) jm_setText_1 "Text:")
+        (JR.send (JR.get-field f_textJTextField this) jm_setText_1 (JR.get-field f_ZERO (CommonPhoneStrings.jm_getInstance_0)))
+        (JR.send (JR.get-field f_pressJRadioButton this) jm_setText_1 "Press")
+        (JR.send (JR.get-field f_pressJRadioButton this) jm_setBorder_1 (BorderFactory.jm_createEmptyBorder_4 0 0 0 0))
+        (JR.send (JR.get-field f_pressJRadioButton this) jm_setMargin_1 (Insets.jnew_4 0 0 0 0))
+        (JR.send (JR.get-field f_pressJRadioButton this) jm_addActionListener_1 (let* (
+      [janon_m1 (lambda (janonSelf _evt)
+    (let ()
+      (let/ec jreturn
+                (send this jm_pressJRadioButtonActionPerformed_1 _evt))))]
+      [janon (new (class ActionListener% (super-new)
+        (define/public (jm_actionPerformed_1 _evt) (janon_m1 this _evt))) [jclass "ActionListener"])])
+    janon))
+        (JR.send (JR.get-field f_releaseJRadioButton this) jm_setText_1 "Release")
+        (JR.send (JR.get-field f_releaseJRadioButton this) jm_setBorder_1 (BorderFactory.jm_createEmptyBorder_4 0 0 0 0))
+        (JR.send (JR.get-field f_releaseJRadioButton this) jm_setMargin_1 (Insets.jnew_4 0 0 0 0))
+        (JR.send (JR.get-field f_releaseJRadioButton this) jm_addActionListener_1 (let* (
+      [janon_m1 (lambda (janonSelf _evt)
+    (let ()
+      (let/ec jreturn
+                (send this jm_releaseJRadioButtonActionPerformed_1 _evt))))]
+      [janon (new (class ActionListener% (super-new)
+        (define/public (jm_actionPerformed_1 _evt) (janon_m1 this _evt))) [jclass "ActionListener"])])
+    janon))
+        (JR.send (JR.get-field f_normalJRadioButton this) jm_setSelected_1 #t)
+        (JR.send (JR.get-field f_normalJRadioButton this) jm_setText_1 "Normal")
+        (JR.send (JR.get-field f_normalJRadioButton this) jm_setBorder_1 (BorderFactory.jm_createEmptyBorder_4 0 0 0 0))
+        (JR.send (JR.get-field f_normalJRadioButton this) jm_setMargin_1 (Insets.jnew_4 0 0 0 0))
+        (JR.send (JR.get-field f_normalJRadioButton this) jm_addActionListener_1 (let* (
+      [janon_m1 (lambda (janonSelf _evt)
+    (let ()
+      (let/ec jreturn
+                (send this jm_normalJRadioButtonActionPerformed_1 _evt))))]
+      [janon (new (class ActionListener% (super-new)
+        (define/public (jm_actionPerformed_1 _evt) (janon_m1 this _evt))) [jclass "ActionListener"])])
+    janon))
+        (JR.send (JR.get-field f_simultaneousJRadioButton this) jm_setSelected_1 #t)
+        (JR.send (JR.get-field f_simultaneousJRadioButton this) jm_setText_1 "Simultaneous")
+        (JR.send (JR.get-field f_simultaneousJRadioButton this) jm_setBorder_1 (BorderFactory.jm_createEmptyBorder_4 0 0 0 0))
+        (JR.send (JR.get-field f_simultaneousJRadioButton this) jm_setMargin_1 (Insets.jnew_4 0 0 0 0))
+        (JR.send (JR.get-field f_simultaneousJRadioButton this) jm_addActionListener_1 (let* (
+      [janon_m1 (lambda (janonSelf _evt)
+    (let ()
+      (let/ec jreturn
+                (send this jm_simultaneousJRadioButtonActionPerformed_1 _evt))))]
+      [janon (new (class ActionListener% (super-new)
+        (define/public (jm_actionPerformed_1 _evt) (janon_m1 this _evt))) [jclass "ActionListener"])])
+    janon))
+        (JR.send (JR.get-field f_sequenceJRadioButton this) jm_setText_1 "Sequence")
+        (JR.send (JR.get-field f_sequenceJRadioButton this) jm_setBorder_1 (BorderFactory.jm_createEmptyBorder_4 0 0 0 0))
+        (JR.send (JR.get-field f_sequenceJRadioButton this) jm_setMargin_1 (Insets.jnew_4 0 0 0 0))
+        (JR.send (JR.get-field f_sequenceJRadioButton this) jm_addActionListener_1 (let* (
+      [janon_m1 (lambda (janonSelf _evt)
+    (let ()
+      (let/ec jreturn
+                (send this jm_sequenceJRadioButtonActionPerformed_1 _evt))))]
+      [janon (new (class ActionListener% (super-new)
+        (define/public (jm_actionPerformed_1 _evt) (janon_m1 this _evt))) [jclass "ActionListener"])])
+    janon))
+        (JR.send (JR.get-field f_okJButton this) jm_setText_1 "OK")
+        (JR.send (JR.get-field f_okJButton this) jm_setHorizontalTextPosition_1 (SwingConstants.jstatic_CENTER))
+        (JR.send (JR.get-field f_okJButton this) jm_addActionListener_1 (let* (
+      [janon_m1 (lambda (janonSelf _evt)
+    (let ()
+      (let/ec jreturn
+                (send this jm_okJButtonActionPerformed_1 _evt))))]
+      [janon (new (class ActionListener% (super-new)
+        (define/public (jm_actionPerformed_1 _evt) (janon_m1 this _evt))) [jclass "ActionListener"])])
+    janon))
+        (JR.send (JR.get-field f_jPanel1 this) jm_add_1 (JR.get-field f_okJButton this))
+        (JR.send (JR.get-field f_keyIntegerJComboBox this) jm_addActionListener_1 (let* (
+      [janon_m1 (lambda (janonSelf _evt)
+    (let ()
+      (let/ec jreturn
+                (send this jm_keyIntegerJComboBoxActionPerformed_1 _evt))))]
+      [janon (new (class ActionListener% (super-new)
+        (define/public (jm_actionPerformed_1 _evt) (janon_m1 this _evt))) [jclass "ActionListener"])])
+    janon))
+        (set! _keyActionJDialogLayout (GroupLayout.jnew_1 (JR.send (JR.get-field f_keyActionJDialog this) jm_getContentPane_0)))
+        (JR.send (JR.send (JR.get-field f_keyActionJDialog this) jm_getContentPane_0) jm_setLayout_1 _keyActionJDialogLayout)
+        (JR.send _keyActionJDialogLayout jm_setHorizontalGroup_1 (JR.send (JR.send (JR.send (JR.send _keyActionJDialogLayout jm_createParallelGroup_1 (JR.get-field f_LEADING (GroupLayout.jstatic_Alignment))) jm_addGroup_1 (JR.send (JR.send (JR.send (JR.send _keyActionJDialogLayout jm_createSequentialGroup_0) jm_addContainerGap_0) jm_addGroup_1 (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send _keyActionJDialogLayout jm_createParallelGroup_1 (JR.get-field f_LEADING (GroupLayout.jstatic_Alignment))) jm_addGroup_1 (JR.send (JR.send (JR.send (JR.send _keyActionJDialogLayout jm_createSequentialGroup_0) jm_addGroup_1 (JR.send (JR.send (JR.send _keyActionJDialogLayout jm_createParallelGroup_2 (JR.get-field f_LEADING (GroupLayout.jstatic_Alignment)) #f) jm_addComponent_4 (JR.get-field f_addKeyJLabel this) (GroupLayout.jstatic_DEFAULT_SIZE) (GroupLayout.jstatic_DEFAULT_SIZE) (Short.jstatic_MAX_VALUE)) jm_addComponent_4 (JR.get-field f_inputTypeJLabel this) (GroupLayout.jstatic_DEFAULT_SIZE) (GroupLayout.jstatic_DEFAULT_SIZE) (Short.jstatic_MAX_VALUE))) jm_addPreferredGap_1 (JR.get-field f_RELATED (LayoutStyle.jstatic_ComponentPlacement))) jm_addGroup_1 (JR.send (JR.send (JR.send (JR.send _keyActionJDialogLayout jm_createParallelGroup_1 (JR.get-field f_TRAILING (GroupLayout.jstatic_Alignment))) jm_addComponent_4 (JR.get-field f_inputAutomationTypeJComboBox this) 0 148 (Short.jstatic_MAX_VALUE)) jm_addComponent_5 (JR.get-field f_textJTextField this) (JR.get-field f_LEADING (GroupLayout.jstatic_Alignment)) (GroupLayout.jstatic_DEFAULT_SIZE) 148 (Short.jstatic_MAX_VALUE)) jm_addGroup_1 (JR.send (JR.send (JR.send (JR.send _keyActionJDialogLayout jm_createSequentialGroup_0) jm_addComponent_4 (JR.get-field f_keyNameJComboBox this) 0 101 (Short.jstatic_MAX_VALUE)) jm_addPreferredGap_1 (JR.get-field f_RELATED (LayoutStyle.jstatic_ComponentPlacement))) jm_addComponent_4 (JR.get-field f_keyIntegerJComboBox this) (GroupLayout.jstatic_PREFERRED_SIZE) 41 (GroupLayout.jstatic_PREFERRED_SIZE))))) jm_addComponent_4 (JR.get-field f_testJLabel this) (GroupLayout.jstatic_PREFERRED_SIZE) 60 (GroupLayout.jstatic_PREFERRED_SIZE)) jm_addGroup_1 (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send _keyActionJDialogLayout jm_createSequentialGroup_0) jm_addComponent_1 (JR.get-field f_normalJRadioButton this)) jm_addPreferredGap_1 (JR.get-field f_RELATED (LayoutStyle.jstatic_ComponentPlacement))) jm_addComponent_1 (JR.get-field f_pressJRadioButton this)) jm_addPreferredGap_1 (JR.get-field f_RELATED (LayoutStyle.jstatic_ComponentPlacement))) jm_addComponent_1 (JR.get-field f_releaseJRadioButton this)) jm_addPreferredGap_3 (JR.get-field f_RELATED (LayoutStyle.jstatic_ComponentPlacement)) 48 (GroupLayout.jstatic_PREFERRED_SIZE))) jm_addGroup_2 (JR.get-field f_TRAILING (GroupLayout.jstatic_Alignment)) (JR.send (JR.send (JR.send (JR.send _keyActionJDialogLayout jm_createSequentialGroup_0) jm_addComponent_1 (JR.get-field f_holdTimeJLabel this)) jm_addGap_3 22 22 22) jm_addComponent_4 (JR.get-field f_timeJTextField this) (GroupLayout.jstatic_DEFAULT_SIZE) 113 (Short.jstatic_MAX_VALUE))) jm_addGroup_1 (JR.send (JR.send (JR.send (JR.send _keyActionJDialogLayout jm_createSequentialGroup_0) jm_addComponent_1 (JR.get-field f_delayBetweenJLabel this)) jm_addPreferredGap_3 (JR.get-field f_RELATED (LayoutStyle.jstatic_ComponentPlacement)) 15 (Short.jstatic_MAX_VALUE)) jm_addComponent_4 (JR.get-field f_delayJTextField this) (GroupLayout.jstatic_PREFERRED_SIZE) 68 (GroupLayout.jstatic_PREFERRED_SIZE))) jm_addGroup_1 (JR.send (JR.send (JR.send (JR.send _keyActionJDialogLayout jm_createSequentialGroup_0) jm_addComponent_1 (JR.get-field f_simultaneousJRadioButton this)) jm_addPreferredGap_1 (JR.get-field f_RELATED (LayoutStyle.jstatic_ComponentPlacement))) jm_addComponent_1 (JR.get-field f_sequenceJRadioButton this)))) jm_addContainerGap_0)) jm_addComponent_5 (JR.get-field f_titleJLabel this) (JR.get-field f_TRAILING (GroupLayout.jstatic_Alignment)) (GroupLayout.jstatic_DEFAULT_SIZE) 229 (Short.jstatic_MAX_VALUE)) jm_addComponent_4 (JR.get-field f_jPanel1 this) (GroupLayout.jstatic_DEFAULT_SIZE) 229 (Short.jstatic_MAX_VALUE)))
+        (JR.send _keyActionJDialogLayout jm_setVerticalGroup_1 (JR.send (JR.send _keyActionJDialogLayout jm_createParallelGroup_1 (JR.get-field f_LEADING (GroupLayout.jstatic_Alignment))) jm_addGroup_1 (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send _keyActionJDialogLayout jm_createSequentialGroup_0) jm_addComponent_1 (JR.get-field f_titleJLabel this)) jm_addPreferredGap_1 (JR.get-field f_RELATED (LayoutStyle.jstatic_ComponentPlacement))) jm_addGroup_1 (JR.send (JR.send (JR.send _keyActionJDialogLayout jm_createParallelGroup_1 (JR.get-field f_BASELINE (GroupLayout.jstatic_Alignment))) jm_addComponent_1 (JR.get-field f_inputTypeJLabel this)) jm_addComponent_4 (JR.get-field f_inputAutomationTypeJComboBox this) (GroupLayout.jstatic_PREFERRED_SIZE) (GroupLayout.jstatic_DEFAULT_SIZE) (GroupLayout.jstatic_PREFERRED_SIZE))) jm_addPreferredGap_1 (JR.get-field f_RELATED (LayoutStyle.jstatic_ComponentPlacement))) jm_addGroup_1 (JR.send (JR.send (JR.send (JR.send _keyActionJDialogLayout jm_createParallelGroup_1 (JR.get-field f_BASELINE (GroupLayout.jstatic_Alignment))) jm_addComponent_1 (JR.get-field f_addKeyJLabel this)) jm_addComponent_4 (JR.get-field f_keyIntegerJComboBox this) (GroupLayout.jstatic_PREFERRED_SIZE) (GroupLayout.jstatic_DEFAULT_SIZE) (GroupLayout.jstatic_PREFERRED_SIZE)) jm_addComponent_4 (JR.get-field f_keyNameJComboBox this) (GroupLayout.jstatic_PREFERRED_SIZE) (GroupLayout.jstatic_DEFAULT_SIZE) (GroupLayout.jstatic_PREFERRED_SIZE))) jm_addPreferredGap_1 (JR.get-field f_RELATED (LayoutStyle.jstatic_ComponentPlacement))) jm_addGroup_1 (JR.send (JR.send (JR.send _keyActionJDialogLayout jm_createParallelGroup_1 (JR.get-field f_BASELINE (GroupLayout.jstatic_Alignment))) jm_addComponent_1 (JR.get-field f_testJLabel this)) jm_addComponent_4 (JR.get-field f_textJTextField this) (GroupLayout.jstatic_PREFERRED_SIZE) (GroupLayout.jstatic_DEFAULT_SIZE) (GroupLayout.jstatic_PREFERRED_SIZE))) jm_addPreferredGap_1 (JR.get-field f_RELATED (LayoutStyle.jstatic_ComponentPlacement))) jm_addGroup_1 (JR.send (JR.send (JR.send (JR.send _keyActionJDialogLayout jm_createParallelGroup_1 (JR.get-field f_BASELINE (GroupLayout.jstatic_Alignment))) jm_addComponent_1 (JR.get-field f_pressJRadioButton this)) jm_addComponent_1 (JR.get-field f_normalJRadioButton this)) jm_addComponent_1 (JR.get-field f_releaseJRadioButton this))) jm_addPreferredGap_1 (JR.get-field f_RELATED (LayoutStyle.jstatic_ComponentPlacement))) jm_addGroup_1 (JR.send (JR.send (JR.send _keyActionJDialogLayout jm_createParallelGroup_1 (JR.get-field f_BASELINE (GroupLayout.jstatic_Alignment))) jm_addComponent_1 (JR.get-field f_holdTimeJLabel this)) jm_addComponent_4 (JR.get-field f_timeJTextField this) (GroupLayout.jstatic_PREFERRED_SIZE) (GroupLayout.jstatic_DEFAULT_SIZE) (GroupLayout.jstatic_PREFERRED_SIZE))) jm_addPreferredGap_1 (JR.get-field f_RELATED (LayoutStyle.jstatic_ComponentPlacement))) jm_addGroup_1 (JR.send (JR.send (JR.send _keyActionJDialogLayout jm_createParallelGroup_1 (JR.get-field f_BASELINE (GroupLayout.jstatic_Alignment))) jm_addComponent_1 (JR.get-field f_delayBetweenJLabel this)) jm_addComponent_4 (JR.get-field f_delayJTextField this) (GroupLayout.jstatic_PREFERRED_SIZE) (GroupLayout.jstatic_DEFAULT_SIZE) (GroupLayout.jstatic_PREFERRED_SIZE))) jm_addPreferredGap_1 (JR.get-field f_RELATED (LayoutStyle.jstatic_ComponentPlacement))) jm_addGroup_1 (JR.send (JR.send (JR.send _keyActionJDialogLayout jm_createParallelGroup_1 (JR.get-field f_BASELINE (GroupLayout.jstatic_Alignment))) jm_addComponent_1 (JR.get-field f_simultaneousJRadioButton this)) jm_addComponent_1 (JR.get-field f_sequenceJRadioButton this))) jm_addPreferredGap_1 (JR.get-field f_RELATED (LayoutStyle.jstatic_ComponentPlacement))) jm_addComponent_4 (JR.get-field f_jPanel1 this) (GroupLayout.jstatic_PREFERRED_SIZE) (GroupLayout.jstatic_DEFAULT_SIZE) (GroupLayout.jstatic_PREFERRED_SIZE)) jm_addContainerGap_0)))
+        (JR.send this jm_setMinimumSize_1 (Dimension.jnew_2 100 0))
+        (JR.send (JR.get-field f_keyActionJButton this) jm_setText_1 "Edit")
+        (JR.send (JR.get-field f_keyActionJButton this) jm_addActionListener_1 (let* (
+      [janon_m1 (lambda (janonSelf _evt)
+    (let ()
+      (let/ec jreturn
+                (send this jm_keyActionJButtonActionPerformed_1 _evt))))]
+      [janon (new (class ActionListener% (super-new)
+        (define/public (jm_actionPerformed_1 _evt) (janon_m1 this _evt))) [jclass "ActionListener"])])
+    janon))
+        (JR.send (JR.get-field f_jLabel1 this) jm_setText_1 "Key:")
+        (set! _layout (GroupLayout.jnew_1 this))
+        (JR.send this jm_setLayout_1 _layout)
+        (JR.send _layout jm_setHorizontalGroup_1 (JR.send (JR.send _layout jm_createParallelGroup_1 (JR.get-field f_LEADING (GroupLayout.jstatic_Alignment))) jm_addGroup_1 (JR.send (JR.send (JR.send (JR.send _layout jm_createSequentialGroup_0) jm_addComponent_1 (JR.get-field f_jLabel1 this)) jm_addPreferredGap_3 (JR.get-field f_RELATED (LayoutStyle.jstatic_ComponentPlacement)) 49 (Short.jstatic_MAX_VALUE)) jm_addComponent_1 (JR.get-field f_keyActionJButton this))))
+        (JR.send _layout jm_setVerticalGroup_1 (JR.send (JR.send _layout jm_createParallelGroup_1 (JR.get-field f_LEADING (GroupLayout.jstatic_Alignment))) jm_addGroup_1 (JR.send (JR.send (JR.send _layout jm_createParallelGroup_1 (JR.get-field f_BASELINE (GroupLayout.jstatic_Alignment))) jm_addComponent_1 (JR.get-field f_jLabel1 this)) jm_addComponent_1 (JR.get-field f_keyActionJButton this)))))))
+    (define/public (jm_prependText_1 _integer)
+    (let ([_newKey JR.null])
+      (let/ec jreturn
+        (when (not (JR.null? _integer))
+            (begin
+            (set! _newKey (JR.concat (JR.concat "&#" (JR.str _integer)) ";"))
+            (JR.send (JR.get-field f_textJTextField this) jm_setText_1 (JR.concat _newKey (JR.send (JR.get-field f_textJTextField this) jm_getText_0))))))))
+    (define/public (jm_keyIntegerJComboBoxActionPerformed_1 _evt)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_keyIntegerJComboBox this) jm_getSelectedIndex_0)
+        (JR.send (JR.get-field f_keyNameJComboBox this) jm_setSelectedIndex_1 (JR.send (JR.get-field f_keyIntegerJComboBox this) jm_getSelectedIndex_0)))))
+    (define/public (jm_sequenceJRadioButtonActionPerformed_1 _evt)
+    (let ()
+      (let/ec jreturn
+        (when (JR.send (JR.get-field f_sequenceJRadioButton this) jm_isSelected_0)
+            (begin
+            (JR.send (JR.get-field f_delayJTextField this) jm_setText_1 (JR.get-field f_ONE (CommonPhoneStrings.jm_getInstance_0)))
+            (JR.send (JR.get-field f_simultaneousJRadioButton this) jm_setSelected_1 #f))))))
+    (define/public (jm_simultaneousJRadioButtonActionPerformed_1 _evt)
+    (let ()
+      (let/ec jreturn
+        (when (JR.send (JR.get-field f_simultaneousJRadioButton this) jm_isSelected_0)
+            (begin
+            (JR.send (JR.get-field f_delayJTextField this) jm_setText_1 (JR.get-field f_ZERO (CommonPhoneStrings.jm_getInstance_0)))
+            (JR.send (JR.get-field f_sequenceJRadioButton this) jm_setSelected_1 #f))))))
+    (define/public (jm_keyNameJComboBoxActionPerformed_1 _evt)
+    (let ([_integer JR.null])
+      (let/ec jreturn
+        (set! _integer (JR.send this jm_getSelectedKey_0))
+        (JR.send this jm_prependText_1 _integer)
+        (JR.send (JR.get-field f_keyIntegerJComboBox this) jm_setSelectedIndex_1 (JR.send (JR.get-field f_keyNameJComboBox this) jm_getSelectedIndex_0)))))
+    (define/public (jm_okJButtonActionPerformed_1 _evt)
+    (let ()
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this "okButtonActionPerformed" _e)))])
+            (JR.send this jm_update_0)
+            (JR.send (JR.send this jm_getKeyActionJDialog_0) jm_setVisible_1 #f)))))
+    (define/public (jm_keyActionJButtonActionPerformed_1 _evt)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.send this jm_getKeyActionJDialog_0) jm_setVisible_1 #t))))
+    (define/public (jm_normalJRadioButtonActionPerformed_1 _evt)
+    (let ()
+      (let/ec jreturn
+        (when (JR.send (JR.get-field f_normalJRadioButton this) jm_isSelected_0)
+            (begin
+            (JR.send (JR.get-field f_keyActionScriptInputInterface this) jm_setNormal_0)
+            (JR.send (JR.get-field f_pressJRadioButton this) jm_setSelected_1 #f)
+            (JR.send (JR.get-field f_releaseJRadioButton this) jm_setSelected_1 #f))))))
+    (define/public (jm_releaseJRadioButtonActionPerformed_1 _evt)
+    (let ()
+      (let/ec jreturn
+        (when (JR.send (JR.get-field f_releaseJRadioButton this) jm_isSelected_0)
+            (begin
+            (JR.send (JR.get-field f_keyActionScriptInputInterface this) jm_setRelease_1 #t)
+            (JR.send (JR.get-field f_keyActionScriptInputInterface this) jm_setPress_1 #f)
+            (JR.send (JR.get-field f_pressJRadioButton this) jm_setSelected_1 #f)
+            (JR.send (JR.get-field f_normalJRadioButton this) jm_setSelected_1 #f))))))
+    (define/public (jm_pressJRadioButtonActionPerformed_1 _evt)
+    (let ()
+      (let/ec jreturn
+        (when (JR.send (JR.get-field f_pressJRadioButton this) jm_isSelected_0)
+            (begin
+            (JR.send (JR.get-field f_keyActionScriptInputInterface this) jm_setPress_1 #t)
+            (JR.send (JR.get-field f_keyActionScriptInputInterface this) jm_setRelease_1 #f)
+            (JR.send (JR.get-field f_releaseJRadioButton this) jm_setSelected_1 #f)
+            (JR.send (JR.get-field f_normalJRadioButton this) jm_setSelected_1 #f))))))))
+(define (KeyboardActionScriptInputJPanel.jclassValue) KeyboardActionScriptInputJPanel%)
+(JR.registerType "KeyboardActionScriptInputJPanel" KeyboardActionScriptInputJPanel%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local KeyboardActionScriptInputJPanel = {}
-KeyboardActionScriptInputJPanel.__index = KeyboardActionScriptInputJPanel
-KeyboardActionScriptInputJPanel.className = "KeyboardActionScriptInputJPanel"
-setmetatable(KeyboardActionScriptInputJPanel, {__index = JPanel})
-
-function KeyboardActionScriptInputJPanel:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.commonStrings = CommonStrings.getInstance()
-    self.keyActionScriptInputInterface = nil
-    self.addKeyJLabel = nil
-    self.delayBetweenJLabel = nil
-    self.delayJTextField = nil
-    self.holdTimeJLabel = nil
-    self.inputAutomationTypeJComboBox = nil
-    self.inputTypeJLabel = nil
-    self.jLabel1 = nil
-    self.jPanel1 = nil
-    self.keyActionJButton = nil
-    self.keyActionJDialog = nil
-    self.keyIntegerJComboBox = nil
-    self.keyNameJComboBox = nil
-    self.normalJRadioButton = nil
-    self.okJButton = nil
-    self.pressJRadioButton = nil
-    self.releaseJRadioButton = nil
-    self.sequenceJRadioButton = nil
-    self.simultaneousJRadioButton = nil
-    self.testJLabel = nil
-    self.textJTextField = nil
-    self.timeJTextField = nil
-    self.titleJLabel = nil
-end
-
-
-function KeyboardActionScriptInputJPanel.new(keyActionScriptInputInterface)
-    local self = setmetatable(JPanel.new(), KeyboardActionScriptInputJPanel)
-    self:_init_fields()
-        self.logUtil:putF(self.commonStrings.START, self, self.commonStrings.CONSTRUCTOR)
-        self:initComponents()
-        self.keyActionScriptInputInterface = keyActionScriptInputInterface
-        local defaultComboBoxModel = DefaultComboBoxModel.new()
-        defaultComboBoxModel:addElement(TempInputRobotNames.DX_NAME)
-        defaultComboBoxModel:addElement(InputRobot.NAME)
-        self.inputAutomationTypeJComboBox:setModel(defaultComboBoxModel)
-        self.keyNameJComboBox:setModel(KeyNameDefaultComboBoxModelFactory.getInstance())
-        self.keyIntegerJComboBox:setModel(KeyCharDefaultComboBoxModelFactory.getInstance())
-        if self.keyActionScriptInputInterface:isNormal() then
-            self.normalJRadioButton:setSelected(true)
-            self.pressJRadioButton:setSelected(false)
-            self.releaseJRadioButton:setSelected(false)
-        elseif self.keyActionScriptInputInterface:isPress() then
-            self.normalJRadioButton:setSelected(false)
-            self.pressJRadioButton:setSelected(true)
-            self.releaseJRadioButton:setSelected(false)
-        elseif self.keyActionScriptInputInterface:isRelease() then
-            self.normalJRadioButton:setSelected(false)
-            self.pressJRadioButton:setSelected(false)
-            self.releaseJRadioButton:setSelected(true)
-        end
-        self:set()
-    return self
-end
-
-
-function KeyboardActionScriptInputJPanel:set()
-        local inputTypeComboBoxModel = self.inputAutomationTypeJComboBox:getModel()
-        inputTypeComboBoxModel:setSelectedItem(self.keyActionScriptInputInterface:getInputRobotInterface():getName())
-        self.textJTextField:setText(self.keyActionScriptInputInterface:getText())
-        self.delayJTextField:setText(tostring(self.keyActionScriptInputInterface:getDelayBetweenKeys()))
-        self.timeJTextField:setText(tostring(self.keyActionScriptInputInterface:getTime()))
-        self.keyActionScriptInputInterface:log()
-end
-
-
--- throws Exception
-function KeyboardActionScriptInputJPanel:updateInputType()
-        local comboBoxModel = self.inputAutomationTypeJComboBox:getModel()
-        local selectedItem = comboBoxModel:getSelectedItem()
-        if not StringValidationUtil.getInstance():isEmpty(selectedItem) then
-            self.keyActionScriptInputInterface:setInputRobotInterface(InputRobotFactory.getInstance():get(selectedItem))
-        end
-end
-
-
-function KeyboardActionScriptInputJPanel:getSelectedKey()
-        local comboBoxModel = self.keyNameJComboBox:getModel()
-        local selectedItem = comboBoxModel:getSelectedItem()
-        if not StringValidationUtil.getInstance():isEmpty(selectedItem) then
-            return KeySingletonFactory.getHashtable():get(selectedItem)
-        end
-        return nil
-end
-
-
-function KeyboardActionScriptInputJPanel:updateKeys()
-        local text = self.textJTextField:getText()
-        self.keyActionScriptInputInterface:setText(text)
-end
-
-
--- throws Exception
-function KeyboardActionScriptInputJPanel:update()
-        self:updateInputType()
-        self:updateKeys()
-        self.keyActionScriptInputInterface:setTime(math.tointeger(tostring(self.timeJTextField:getText()) // 1))
-        self.keyActionScriptInputInterface:log()
-end
-
-
-function KeyboardActionScriptInputJPanel:getKeyActionJDialog()
-        return self.keyActionJDialog
-end
-
-
-function KeyboardActionScriptInputJPanel:setKeyActionJDialog(keyActionJDialog)
-        self.keyActionJDialog = keyActionJDialog
-end
-
-
-function KeyboardActionScriptInputJPanel:initComponents()
-        self.keyActionJDialog = JDialog.new()
-        self.titleJLabel = JLabel.new()
-        self.addKeyJLabel = JLabel.new()
-        self.keyNameJComboBox = JComboBox.new()
-        self.timeJTextField = JTextField.new()
-        self.holdTimeJLabel = JLabel.new()
-        self.inputAutomationTypeJComboBox = JComboBox.new()
-        self.inputTypeJLabel = JLabel.new()
-        self.delayJTextField = JTextField.new()
-        self.delayBetweenJLabel = JLabel.new()
-        self.testJLabel = JLabel.new()
-        self.textJTextField = JTextField.new()
-        self.pressJRadioButton = JRadioButton.new()
-        self.releaseJRadioButton = JRadioButton.new()
-        self.normalJRadioButton = JRadioButton.new()
-        self.simultaneousJRadioButton = JRadioButton.new()
-        self.sequenceJRadioButton = JRadioButton.new()
-        self.jPanel1 = JPanel.new()
-        self.okJButton = JButton.new()
-        self.keyIntegerJComboBox = JComboBox.new()
-        self.keyActionJButton = JButton.new()
-        self.jLabel1 = JLabel.new()
-        self.keyActionJDialog:setMinimumSize(Dimension.new(255, 280))
-        self.titleJLabel:setHorizontalAlignment(javax.swing.SwingConstants.CENTER)
-        self.titleJLabel:setText("Keyboard Input Options")
-        self.addKeyJLabel:setText("Add Key:")
-        self.keyNameJComboBox:addActionListener((function()
-            local o = ActionListener.new and ActionListener.new() or setmetatable({}, {__index = ActionListener})
-            
-
-            function o:actionPerformed(evt)
-                self:keyNameJComboBoxActionPerformed(evt)
-            end
-            return o
-        end)())
-        self.timeJTextField:setText(CommonPhoneStrings.getInstance().ZERO)
-        self.holdTimeJLabel:setText("Hold Time (ms):")
-        self.inputTypeJLabel:setText("Input Type:")
-        self.delayJTextField:setText(CommonPhoneStrings.getInstance().ZERO)
-        self.delayBetweenJLabel:setText("Delay Between Keys (ms):")
-        self.testJLabel:setText("Text:")
-        self.textJTextField:setText(CommonPhoneStrings.getInstance().ZERO)
-        self.pressJRadioButton:setText("Press")
-        self.pressJRadioButton:setBorder(javax.swing.BorderFactory:createEmptyBorder(0, 0, 0, 0))
-        self.pressJRadioButton:setMargin(Insets.new(0, 0, 0, 0))
-        self.pressJRadioButton:addActionListener((function()
-            local o = ActionListener.new and ActionListener.new() or setmetatable({}, {__index = ActionListener})
-            
-
-            function o:actionPerformed(evt)
-                self:pressJRadioButtonActionPerformed(evt)
-            end
-            return o
-        end)())
-        self.releaseJRadioButton:setText("Release")
-        self.releaseJRadioButton:setBorder(javax.swing.BorderFactory:createEmptyBorder(0, 0, 0, 0))
-        self.releaseJRadioButton:setMargin(Insets.new(0, 0, 0, 0))
-        self.releaseJRadioButton:addActionListener((function()
-            local o = ActionListener.new and ActionListener.new() or setmetatable({}, {__index = ActionListener})
-            
-
-            function o:actionPerformed(evt)
-                self:releaseJRadioButtonActionPerformed(evt)
-            end
-            return o
-        end)())
-        self.normalJRadioButton:setSelected(true)
-        self.normalJRadioButton:setText("Normal")
-        self.normalJRadioButton:setBorder(javax.swing.BorderFactory:createEmptyBorder(0, 0, 0, 0))
-        self.normalJRadioButton:setMargin(Insets.new(0, 0, 0, 0))
-        self.normalJRadioButton:addActionListener((function()
-            local o = ActionListener.new and ActionListener.new() or setmetatable({}, {__index = ActionListener})
-            
-
-            function o:actionPerformed(evt)
-                self:normalJRadioButtonActionPerformed(evt)
-            end
-            return o
-        end)())
-        self.simultaneousJRadioButton:setSelected(true)
-        self.simultaneousJRadioButton:setText("Simultaneous")
-        self.simultaneousJRadioButton:setBorder(javax.swing.BorderFactory:createEmptyBorder(0, 0, 0, 0))
-        self.simultaneousJRadioButton:setMargin(Insets.new(0, 0, 0, 0))
-        self.simultaneousJRadioButton:addActionListener((function()
-            local o = ActionListener.new and ActionListener.new() or setmetatable({}, {__index = ActionListener})
-            
-
-            function o:actionPerformed(evt)
-                self:simultaneousJRadioButtonActionPerformed(evt)
-            end
-            return o
-        end)())
-        self.sequenceJRadioButton:setText("Sequence")
-        self.sequenceJRadioButton:setBorder(javax.swing.BorderFactory:createEmptyBorder(0, 0, 0, 0))
-        self.sequenceJRadioButton:setMargin(Insets.new(0, 0, 0, 0))
-        self.sequenceJRadioButton:addActionListener((function()
-            local o = ActionListener.new and ActionListener.new() or setmetatable({}, {__index = ActionListener})
-            
-
-            function o:actionPerformed(evt)
-                self:sequenceJRadioButtonActionPerformed(evt)
-            end
-            return o
-        end)())
-        self.okJButton:setText("OK")
-        self.okJButton:setHorizontalTextPosition(javax.swing.SwingConstants.CENTER)
-        self.okJButton:addActionListener((function()
-            local o = ActionListener.new and ActionListener.new() or setmetatable({}, {__index = ActionListener})
-            
-
-            function o:actionPerformed(evt)
-                self:okJButtonActionPerformed(evt)
-            end
-            return o
-        end)())
-        self.jPanel1:add(self.okJButton)
-        self.keyIntegerJComboBox:addActionListener((function()
-            local o = ActionListener.new and ActionListener.new() or setmetatable({}, {__index = ActionListener})
-            
-
-            function o:actionPerformed(evt)
-                self:keyIntegerJComboBoxActionPerformed(evt)
-            end
-            return o
-        end)())
-        local keyActionJDialogLayout = GroupLayout.new(self.keyActionJDialog:getContentPane())
-        self.keyActionJDialog:getContentPane():setLayout(keyActionJDialogLayout)
-        keyActionJDialogLayout:setHorizontalGroup(keyActionJDialogLayout:createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING):addGroup(keyActionJDialogLayout:createSequentialGroup():addContainerGap():addGroup(keyActionJDialogLayout:createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING):addGroup(keyActionJDialogLayout:createSequentialGroup():addGroup(keyActionJDialogLayout:createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false):addComponent(self.addKeyJLabel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE):addComponent(self.inputTypeJLabel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)):addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED):addGroup(keyActionJDialogLayout:createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING):addComponent(self.inputAutomationTypeJComboBox, 0, 148, Short.MAX_VALUE):addComponent(self.textJTextField, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 148, Short.MAX_VALUE):addGroup(keyActionJDialogLayout:createSequentialGroup():addComponent(self.keyNameJComboBox, 0, 101, Short.MAX_VALUE):addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED):addComponent(self.keyIntegerJComboBox, javax.swing.GroupLayout.PREFERRED_SIZE, 41, javax.swing.GroupLayout.PREFERRED_SIZE)))):addComponent(self.testJLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 60, javax.swing.GroupLayout.PREFERRED_SIZE):addGroup(keyActionJDialogLayout:createSequentialGroup():addComponent(self.normalJRadioButton):addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED):addComponent(self.pressJRadioButton):addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED):addComponent(self.releaseJRadioButton):addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 48, javax.swing.GroupLayout.PREFERRED_SIZE)):addGroup(javax.swing.GroupLayout.Alignment.TRAILING, keyActionJDialogLayout:createSequentialGroup():addComponent(self.holdTimeJLabel):addGap(22, 22, 22):addComponent(self.timeJTextField, javax.swing.GroupLayout.DEFAULT_SIZE, 113, Short.MAX_VALUE)):addGroup(keyActionJDialogLayout:createSequentialGroup():addComponent(self.delayBetweenJLabel):addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 15, Short.MAX_VALUE):addComponent(self.delayJTextField, javax.swing.GroupLayout.PREFERRED_SIZE, 68, javax.swing.GroupLayout.PREFERRED_SIZE)):addGroup(keyActionJDialogLayout:createSequentialGroup():addComponent(self.simultaneousJRadioButton):addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED):addComponent(self.sequenceJRadioButton))):addContainerGap()):addComponent(self.titleJLabel, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, 229, Short.MAX_VALUE):addComponent(self.jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, 229, Short.MAX_VALUE))
-        keyActionJDialogLayout:setVerticalGroup(keyActionJDialogLayout:createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING):addGroup(keyActionJDialogLayout:createSequentialGroup():addComponent(self.titleJLabel):addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED):addGroup(keyActionJDialogLayout:createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE):addComponent(self.inputTypeJLabel):addComponent(self.inputAutomationTypeJComboBox, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)):addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED):addGroup(keyActionJDialogLayout:createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE):addComponent(self.addKeyJLabel):addComponent(self.keyIntegerJComboBox, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE):addComponent(self.keyNameJComboBox, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)):addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED):addGroup(keyActionJDialogLayout:createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE):addComponent(self.testJLabel):addComponent(self.textJTextField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)):addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED):addGroup(keyActionJDialogLayout:createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE):addComponent(self.pressJRadioButton):addComponent(self.normalJRadioButton):addComponent(self.releaseJRadioButton)):addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED):addGroup(keyActionJDialogLayout:createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE):addComponent(self.holdTimeJLabel):addComponent(self.timeJTextField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)):addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED):addGroup(keyActionJDialogLayout:createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE):addComponent(self.delayBetweenJLabel):addComponent(self.delayJTextField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)):addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED):addGroup(keyActionJDialogLayout:createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE):addComponent(self.simultaneousJRadioButton):addComponent(self.sequenceJRadioButton)):addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED):addComponent(self.jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE):addContainerGap()))
-        self:setMinimumSize(Dimension.new(100, 0))
-        self.keyActionJButton:setText("Edit")
-        self.keyActionJButton:addActionListener((function()
-            local o = ActionListener.new and ActionListener.new() or setmetatable({}, {__index = ActionListener})
-            
-
-            function o:actionPerformed(evt)
-                self:keyActionJButtonActionPerformed(evt)
-            end
-            return o
-        end)())
-        self.jLabel1:setText("Key:")
-        local layout = GroupLayout.new(self)
-        self:setLayout(layout)
-        layout:setHorizontalGroup(layout:createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING):addGroup(layout:createSequentialGroup():addComponent(self.jLabel1):addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 49, Short.MAX_VALUE):addComponent(self.keyActionJButton)))
-        layout:setVerticalGroup(layout:createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING):addGroup(layout:createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE):addComponent(self.jLabel1):addComponent(self.keyActionJButton)))
-end
-
-
-function KeyboardActionScriptInputJPanel:prependText(integer)
-        if integer ~= nil then
-            local newKey = "&#" .. tostring(integer) .. ";"
-            self.textJTextField:setText(newKey .. tostring(self.textJTextField:getText()))
-        end
-end
-
-
-function KeyboardActionScriptInputJPanel:keyIntegerJComboBoxActionPerformed(evt)
-        self.keyIntegerJComboBox:getSelectedIndex()
-        self.keyNameJComboBox:setSelectedIndex(self.keyIntegerJComboBox:getSelectedIndex())
-end
-
-
-function KeyboardActionScriptInputJPanel:sequenceJRadioButtonActionPerformed(evt)
-        if self.sequenceJRadioButton:isSelected() then
-            self.delayJTextField:setText(CommonPhoneStrings.getInstance().ONE)
-            self.simultaneousJRadioButton:setSelected(false)
-        end
-end
-
-
-function KeyboardActionScriptInputJPanel:simultaneousJRadioButtonActionPerformed(evt)
-        if self.simultaneousJRadioButton:isSelected() then
-            self.delayJTextField:setText(CommonPhoneStrings.getInstance().ZERO)
-            self.sequenceJRadioButton:setSelected(false)
-        end
-end
-
-
-function KeyboardActionScriptInputJPanel:keyNameJComboBoxActionPerformed(evt)
-        local integer = self:getSelectedKey()
-        self:prependText(integer)
-        self.keyIntegerJComboBox:setSelectedIndex(self.keyNameJComboBox:getSelectedIndex())
-end
-
-
-function KeyboardActionScriptInputJPanel:okJButtonActionPerformed(evt)
-        local try_ok, try_error = pcall(function()
-            self:update()
-            self:getKeyActionJDialog():setVisible(false)
-        end)
-        if not try_ok then
-            local e = try_error
-            self.logUtil:put(self.commonStrings.EXCEPTION, self, "okButtonActionPerformed", e)
-        end
-end
-
-
-function KeyboardActionScriptInputJPanel:keyActionJButtonActionPerformed(evt)
-        self:getKeyActionJDialog():setVisible(true)
-end
-
-
-function KeyboardActionScriptInputJPanel:normalJRadioButtonActionPerformed(evt)
-        if self.normalJRadioButton:isSelected() then
-            self.keyActionScriptInputInterface:setNormal()
-            self.pressJRadioButton:setSelected(false)
-            self.releaseJRadioButton:setSelected(false)
-        end
-end
-
-
-function KeyboardActionScriptInputJPanel:releaseJRadioButtonActionPerformed(evt)
-        if self.releaseJRadioButton:isSelected() then
-            self.keyActionScriptInputInterface:setRelease(true)
-            self.keyActionScriptInputInterface:setPress(false)
-            self.pressJRadioButton:setSelected(false)
-            self.normalJRadioButton:setSelected(false)
-        end
-end
+(define (KeyboardActionScriptInputJPanel.jinit_1 this _keyActionScriptInputInterface)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    (let ([_defaultComboBoxModel JR.null])
+      (let/ec jreturn
+        (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.get-field f_START (JR.get-field f_commonStrings this)) this (JR.get-field f_CONSTRUCTOR (JR.get-field f_commonStrings this)))
+        (JR.send this jm_initComponents_0)
+        (JR.set-field! f_keyActionScriptInputInterface this _keyActionScriptInputInterface)
+        (set! _defaultComboBoxModel (DefaultComboBoxModel.jnew_0))
+        (JR.send _defaultComboBoxModel jm_addElement_1 (TempInputRobotNames.jstatic_DX_NAME))
+        (JR.send _defaultComboBoxModel jm_addElement_1 (InputRobot.jstatic_NAME))
+        (JR.send (JR.get-field f_inputAutomationTypeJComboBox this) jm_setModel_1 _defaultComboBoxModel)
+        (JR.send (JR.get-field f_keyNameJComboBox this) jm_setModel_1 (KeyNameDefaultComboBoxModelFactory.jm_getInstance_0))
+        (JR.send (JR.get-field f_keyIntegerJComboBox this) jm_setModel_1 (KeyCharDefaultComboBoxModelFactory.jm_getInstance_0))
+        (if (JR.send (JR.get-field f_keyActionScriptInputInterface this) jm_isNormal_0)
+            (begin
+            (JR.send (JR.get-field f_normalJRadioButton this) jm_setSelected_1 #t)
+            (JR.send (JR.get-field f_pressJRadioButton this) jm_setSelected_1 #f)
+            (JR.send (JR.get-field f_releaseJRadioButton this) jm_setSelected_1 #f))
+            (if (JR.send (JR.get-field f_keyActionScriptInputInterface this) jm_isPress_0)
+            (begin
+            (JR.send (JR.get-field f_normalJRadioButton this) jm_setSelected_1 #f)
+            (JR.send (JR.get-field f_pressJRadioButton this) jm_setSelected_1 #t)
+            (JR.send (JR.get-field f_releaseJRadioButton this) jm_setSelected_1 #f))
+            (when (JR.send (JR.get-field f_keyActionScriptInputInterface this) jm_isRelease_0)
+            (begin
+            (JR.send (JR.get-field f_normalJRadioButton this) jm_setSelected_1 #f)
+            (JR.send (JR.get-field f_pressJRadioButton this) jm_setSelected_1 #f)
+            (JR.send (JR.get-field f_releaseJRadioButton this) jm_setSelected_1 #t)))))
+        (JR.send this jm_set_0))))
+(define (KeyboardActionScriptInputJPanel.jnew_1 _keyActionScriptInputInterface)
+  (define this (new KeyboardActionScriptInputJPanel% [jclass "KeyboardActionScriptInputJPanel"]))
+  (KeyboardActionScriptInputJPanel.jinit_1 this _keyActionScriptInputInterface)
+  this)
 
 
-function KeyboardActionScriptInputJPanel:pressJRadioButtonActionPerformed(evt)
-        if self.pressJRadioButton:isSelected() then
-            self.keyActionScriptInputInterface:setPress(true)
-            self.keyActionScriptInputInterface:setRelease(false)
-            self.releaseJRadioButton:setSelected(false)
-            self.normalJRadioButton:setSelected(false)
-        end
-end
-
-return KeyboardActionScriptInputJPanel
 

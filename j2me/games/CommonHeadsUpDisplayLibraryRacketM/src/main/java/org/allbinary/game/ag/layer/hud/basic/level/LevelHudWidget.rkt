@@ -57,12 +57,12 @@
     (define/public (jm_nextLevel_0)
     (let ()
       (let/ec jreturn
-        (JR.set-field! f_level this (JR.i32 (+ (JR.get-field f_level this) 1)))
+        (JR.update! (JR.get-field f_level this) jold (JR.i32 (+ jold 1)))
         (JR.send this jm_update_0))))
     (define/public (jm_previousLevel_0)
     (let ()
       (let/ec jreturn
-        (JR.set-field! f_level this (JR.i32 (- (JR.get-field f_level this) 1)))
+        (JR.update! (JR.get-field f_level this) jold (JR.i32 (- jold 1)))
         (when (< (JR.get-field f_level this) 0)
             (begin
             (JR.set-field! f_level this 0)))

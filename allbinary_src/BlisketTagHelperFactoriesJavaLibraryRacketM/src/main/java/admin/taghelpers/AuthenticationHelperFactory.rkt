@@ -1,82 +1,72 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package admin.taghelpers
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package admin.taghelpers
 
--- local HashMap = require("java.util.HashMap")
--- local HttpServletRequest = require("javax.servlet.http.HttpServletRequest")
--- local PageContext = require("javax.servlet.jsp.PageContext")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local LicensingException = require("org.allbinary.logic.system.security.licensing.LicensingException")
-local TagHelperFactory = require("admin.taghelpers.TagHelperFactory")
+(require racket/class racket/lazy-require
+  "../../allbinary_java.rkt"
+  "../../java/util/HashMap.rkt"
+  "./TagHelperFactory.rkt")
+(lazy-require ["../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.rkt" (LogConfigTypeFactory.jm_getInstance_0)])
+(lazy-require ["../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.rkt" (LogConfigTypes.jstatic_LOGGING)])
+(lazy-require ["./AuthenticationHelper.rkt" (AuthenticationHelper.jnew_2)])
+(provide (all-defined-out))
+(provide (all-from-out "./TagHelperFactory.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define AuthenticationHelperFactory%
+  (class TagHelperFactory%
+    (super-new)
+    (define/override (jm_getClass_0) "admin.taghelpers.AuthenticationHelperFactory")
+    (field [f_logUtil JR.null])
+    (define/override (jm_getInstance_2 jp1 jp2)
+      (cond
+        [(and (JR.namedInstance? jp1 "HashMap") (JR.namedInstance? jp2 "PageContext"))
+         ((lambda (_hashMap _pageContext)
+    (let ()
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_TAGHELPERFACTORYERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this (JR.get-field f_GET_INSTANCE (JR.get-field f_commonStrings this)) _e)))
+            (jreturn JR.null)))])
+            (jreturn (AuthenticationHelper.jnew_2 _hashMap _pageContext)))))) jp1 jp2)]
+        [else
+         ((lambda (_hashMap _httpServletRequest)
+    (let ()
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_TAGHELPERFACTORYERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this (JR.get-field f_GET_INSTANCE (JR.get-field f_commonStrings this)) _e)))
+            (jreturn JR.null)))])
+            (jreturn (AuthenticationHelper.jnew_2 _hashMap _httpServletRequest)))))) jp1 jp2)]))))
+(define (AuthenticationHelperFactory.jclassValue) AuthenticationHelperFactory%)
+(JR.registerType "AuthenticationHelperFactory" AuthenticationHelperFactory%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! AuthenticationHelperFactory% TagHelperFactory% #f)
 
-local AuthenticationHelperFactory = {}
-AuthenticationHelperFactory.__index = AuthenticationHelperFactory
-AuthenticationHelperFactory.className = "AuthenticationHelperFactory"
-setmetatable(AuthenticationHelperFactory, {__index = TagHelperFactory})
-
-function AuthenticationHelperFactory:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-end
-
-
-function AuthenticationHelperFactory.new()
-    local self = setmetatable(TagHelperFactory.new(), AuthenticationHelperFactory)
-    self:_init_fields()
-    return self
-end
+(define (AuthenticationHelperFactory.jinit_0 this)
+  (TagHelperFactory.jinit_0 this)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (let ()
+      (let/ec jreturn (void))))
+(define (AuthenticationHelperFactory.jnew_0)
+  (JR.clinitChain TagHelperFactory%)
+  (define this (new AuthenticationHelperFactory% [jclass "AuthenticationHelperFactory"]))
+  (AuthenticationHelperFactory.jinit_0 this)
+  this)
 
 
--- throws LicensingException
-function AuthenticationHelperFactory:getInstance(hashMap, pageContext)
-        local try_ok, try_error = pcall(function()
-            return AuthenticationHelper.new(hashMap, pageContext)
-        end)
-        if not try_ok then
-            local e = try_error
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().TAGHELPERFACTORYERROR) then
-                self.logUtil:put(self.commonStrings.EXCEPTION, self, self.commonStrings.GET_INSTANCE, e)
-            end
-            return nil
-        end
-end
-
-
--- throws LicensingException
--- Java overloaded method: Lua keeps the last definition
-function AuthenticationHelperFactory:getInstance(hashMap, httpServletRequest)
-        local try_ok, try_error = pcall(function()
-            return AuthenticationHelper.new(hashMap, httpServletRequest)
-        end)
-        if not try_ok then
-            local e = try_error
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().TAGHELPERFACTORYERROR) then
-                self.logUtil:put(self.commonStrings.EXCEPTION, self, self.commonStrings.GET_INSTANCE, e)
-            end
-            return nil
-        end
-end
-
-return AuthenticationHelperFactory
 

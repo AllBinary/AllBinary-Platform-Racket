@@ -1,74 +1,66 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package tags
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package tags
 
--- local JspTagException = require("javax.servlet.jsp.JspTagException")
-local StoreFrontData = require("org.allbinary.business.context.modules.storefront.StoreFrontData")
-local AbResponseHandler = require("org.allbinary.logic.communication.http.request.AbResponseHandler")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local ValidationTransformTag = require("tags.ValidationTransformTag")
+(require racket/class racket/lazy-require
+  "../allbinary_java.rkt"
+  "./ValidationTransformTag.rkt")
+(lazy-require ["../org/allbinary/business/context/modules/storefront/StoreFrontData.rkt" (StoreFrontData.jm_getInstance_0)])
+(lazy-require ["../org/allbinary/logic/communication/http/request/AbResponseHandler.rkt" (AbResponseHandler.jm_sendJspTagRedirect_2)])
+(lazy-require ["../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.rkt" (LogConfigTypeFactory.jm_getInstance_0)])
+(lazy-require ["../org/allbinary/logic/communication/log/config/type/LogConfigTypes.rkt" (LogConfigTypes.jstatic_LOGGING)])
+(provide (all-defined-out))
+(provide (all-from-out "./ValidationTransformTag.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define StoreValidationTransformTag%
+  (class ValidationTransformTag%
+    (super-new)
+    (define/override (jm_getClass_0) "tags.StoreValidationTransformTag")
+    (define/override (jm_setStoreName_1 _value)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_storeName this _value)
+        (JR.send (JR.send this jm_getPropertiesHashMap_0) jm_put_2 (JR.get-field f_NAME (StoreFrontData.jm_getInstance_0)) (JR.get-field f_storeName this)))))
+    (define/override (jm_doStartTag_0)
+    (let ()
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (AbResponseHandler.jm_sendJspTagRedirect_2 (JR.get-field f_pageContext this) _e)
+            (jreturn (ValidationTransformTag.jstatic_SKIP_BODY))))])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_JSPTAG (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_putF_3 "Tag Start" this (JR.get-field f_DO_START_TAG (JR.get-field f_tagStrings this)))))
+            (jreturn (super jm_doStartTag_0))))))))
+(define (StoreValidationTransformTag.jclassValue) StoreValidationTransformTag%)
+(JR.registerType "StoreValidationTransformTag" StoreValidationTransformTag%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! StoreValidationTransformTag% ValidationTransformTag% #f)
 
-local StoreValidationTransformTag = {}
-StoreValidationTransformTag.__index = StoreValidationTransformTag
-StoreValidationTransformTag.className = "StoreValidationTransformTag"
-setmetatable(StoreValidationTransformTag, {__index = ValidationTransformTag})
-
-function StoreValidationTransformTag:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.storeName = nil
-end
-
-
-function StoreValidationTransformTag.new()
-    local self = setmetatable(ValidationTransformTag.new(), StoreValidationTransformTag)
-    self:_init_fields()
-        -- super(...) made self above
-    return self
-end
+(define (StoreValidationTransformTag.jinit_0 this)
+  (ValidationTransformTag.jinit_0 this)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    
+    (let ()
+      (let/ec jreturn
+        (void))))
+(define (StoreValidationTransformTag.jnew_0)
+  (JR.clinitChain ValidationTransformTag%)
+  (define this (new StoreValidationTransformTag% [jclass "StoreValidationTransformTag"]))
+  (StoreValidationTransformTag.jinit_0 this)
+  this)
 
 
-function StoreValidationTransformTag:setStoreName(value)
-        self.storeName = value
-        self:getPropertiesHashMap():put(StoreFrontData.getInstance().NAME, self.storeName)
-end
-
-
--- throws JspTagException
-function StoreValidationTransformTag:doStartTag()
-        local try_ok, try_error = pcall(function()
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().JSPTAG) then
-                self.logUtil:putF("Tag Start", self, self.tagStrings.DO_START_TAG)
-            end
-            return ValidationTransformTag.doStartTag(self)
-        end)
-        if not try_ok then
-            local e = try_error
-            AbResponseHandler.sendJspTagRedirect(self.pageContext, e)
-            return self.SKIP_BODY
-        end
-end
-
-return StoreValidationTransformTag
 

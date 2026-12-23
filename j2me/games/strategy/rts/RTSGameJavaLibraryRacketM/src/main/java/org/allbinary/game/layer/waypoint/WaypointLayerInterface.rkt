@@ -21,6 +21,7 @@
 (define WaypointLayerInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.layer.waypoint.WaypointLayerInterface")
     (define/public (jm_init_2 _geographicMapCellHistory _geographicMapCellPositionBasicArrayList)
       (raise (JR.newException "AbstractMethodError" "init")))
     (define/public (jm_getMoveOutOfBuildAreaPath_1 _geographicMapCellPosition)
@@ -66,6 +67,7 @@
     (define/public (jm_getWaypointRunnableLogHelper_0)
       (raise (JR.newException "AbstractMethodError" "getWaypointRunnableLogHelper")))))
 (define (WaypointLayerInterface.jclassValue) WaypointLayerInterface%)
+(JR.registerType "WaypointLayerInterface" WaypointLayerInterface%)
 
 (define (WaypointLayerInterface.jinit_0 this)
   (void))

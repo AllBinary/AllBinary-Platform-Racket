@@ -25,6 +25,7 @@
 (define MidletExitProcessorFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.midlet.MidletExitProcessorFactory")
     (define/public (jm_getExitInstance_1 _midlet)
     (let ()
       (let/ec jreturn
@@ -34,6 +35,7 @@
             (begin
             (jreturn (MidletExitProcessor.jnew_1 _midlet)))))))))
 (define (MidletExitProcessorFactory.jclassValue) MidletExitProcessorFactory%)
+(JR.registerType "MidletExitProcessorFactory" MidletExitProcessorFactory%)
 
 (define MidletExitProcessorFactory.jcell_instance 'jnone)
 (define (MidletExitProcessorFactory.jstatic_instance)

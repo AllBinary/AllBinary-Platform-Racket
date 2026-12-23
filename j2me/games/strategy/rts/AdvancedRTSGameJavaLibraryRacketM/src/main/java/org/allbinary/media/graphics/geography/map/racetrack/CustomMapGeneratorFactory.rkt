@@ -24,11 +24,13 @@
 (define CustomMapGeneratorFactory%
   (class CustomMapGeneratorBaseFactory%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.graphics.geography.map.racetrack.CustomMapGeneratorFactory")
     (define/override (jm_create_1 _raceTrackGeographicMap)
     (let ()
       (let/ec jreturn
         (jreturn (CustomMapGenerator.jnew_1 _raceTrackGeographicMap)))))))
 (define (CustomMapGeneratorFactory.jclassValue) CustomMapGeneratorFactory%)
+(JR.registerType "CustomMapGeneratorFactory" CustomMapGeneratorFactory%)
 
 (JR.registerClass! CustomMapGeneratorFactory% CustomMapGeneratorBaseFactory% #f)
 

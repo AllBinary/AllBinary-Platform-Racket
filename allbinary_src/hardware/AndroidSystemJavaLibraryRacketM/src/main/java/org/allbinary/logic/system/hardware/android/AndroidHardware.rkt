@@ -1,144 +1,120 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.logic.system.hardware.android
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.system.hardware.android
 
--- local Closeable = require("java.io.Closeable")
--- local FileReader = require("java.io.FileReader")
--- local LineNumberReader = require("java.io.LineNumberReader")
-local NullCloseable = require("org.allbinary.logic.io.NullCloseable")
-local StdUtil = require("org.allbinary.logic.StdUtil")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local HardwareInterface = require("org.allbinary.logic.system.hardware.HardwareInterface")
-local UnknownHardware = require("org.allbinary.logic.system.hardware.components.android.UnknownHardware")
-local HardwareComponentInterface = require("org.allbinary.logic.system.hardware.components.interfaces.HardwareComponentInterface")
-local CommonSeps = require("org.allbinary.string.CommonSeps")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
-local ABHashtable = require("org.allbinary.util.ABHashtable")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
+(require racket/class racket/lazy-require
+  "../../../../../../allbinary_java.rkt"
+  "../../../../../../java/io/Closeable.rkt"
+  "../../../../../../java/io/FileReader.rkt"
+  "../../../../../../java/io/LineNumberReader.rkt"
+  "../../../../../../org/allbinary/logic/system/hardware/HardwareInterface.rkt")
+(lazy-require ["../../../../../../org/allbinary/logic/io/NullCloseable.rkt" (NullCloseable.jstatic_NULL_CLOSEABLE)])
+(lazy-require ["../../../../../../org/allbinary/logic/StdUtil.rkt" (StdUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/logic/string/StringMaker.rkt" (StringMaker.jnew_0)])
+(lazy-require ["../../../../../../org/allbinary/logic/system/hardware/components/android/UnknownHardware.rkt" (UnknownHardware.jnew_1)])
+(lazy-require ["../../../../../../org/allbinary/string/CommonSeps.rkt" (CommonSeps.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/util/BasicArrayListD.rkt" (BasicArrayListD.jnew_0)])
+(provide (all-defined-out))
+(provide (all-from-out "../../../../../../org/allbinary/logic/system/hardware/HardwareInterface.rkt"))
 
--- Java library Throwable. tostring gives the message like Java getMessage.
-local function java_exception(className, message, cause)
-    if cause == nil and type(message) == "table" then
-        cause = message
-        message = tostring(message)
-    end
-    local exception = {className = className, message = message, cause = cause}
-    function exception:getMessage() return self.message end
-    function exception:getCause() return self.cause end
-    function exception:printStackTrace() print(debug.traceback(tostring(self))) end
-    return setmetatable(exception, {__tostring = function(self) if self.message ~= nil then return tostring(self.message) end return self.className end})
-end
+(define AndroidHardware%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.system.hardware.android.AndroidHardware")
+    (field [f_logUtil JR.null])
+    (field [f_commonStrings JR.null])
+    (field [f_componentInterfaceVector JR.null])
+    (field [f_PROC_BUS_INPUT_DIRECTORY JR.null])
+    (field [f_DEVICES JR.null])
+    (field [f_MINHARDWARE 0])
+    (define/public (jm_init_1 _filePath)
+    (let ([_lineNumberReader JR.null])
+      (let/ec jreturn
+        (set! _lineNumberReader (NullCloseable.jstatic_NULL_CLOSEABLE))
+        (dynamic-wind void (lambda () (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.concat "Hardware Data: " (JR.send this jm_toString_0)) this (JR.get-field f_INIT (JR.get-field f_commonStrings this)) _e)
+            (raise _e)))])
+            (set! _lineNumberReader (JR.send this jm_get_1 _filePath))))
+            (lambda ()
+            (when (not (JR.null? _lineNumberReader))
+                (begin
+                (JR.send _lineNumberReader jm_close_0))))))))
+    (define/public (jm_get_1 _filePath)
+    (let ([_pciFile JR.null][_lineNumberReader JR.null][_nextLine JR.null])
+      (let/ec jreturn
+        (JR.set-field! f_componentInterfaceVector this (BasicArrayListD.jnew_0))
+        (set! _pciFile (FileReader.jnew_1 _filePath))
+        (set! _lineNumberReader (LineNumberReader.jnew_1 _pciFile))
+        (JR.send (JR.get-field f_logUtil this) jm_putF_3 "File Found" this (JR.get-field f_CONSTRUCTOR (JR.get-field f_commonStrings this)))
+        (set! _nextLine (JR.send _lineNumberReader jm_readLine_0))
+        (let/ec jbreak (let jloop () (when (not (JR.null? _nextLine))
+                (let/ec jcontinue
+            (set! _nextLine (JR.send _lineNumberReader jm_readLine_0))
+            (when (not (JR.null? _nextLine))
+                (begin
+                (JR.send (JR.get-field f_componentInterfaceVector this) jm_add_1 (UnknownHardware.jnew_1 _nextLine))))) (jloop))))
+        (jreturn _lineNumberReader))))
+    (define/public (jm_getComponent_1 _index)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.send (JR.get-field f_componentInterfaceVector this) jm_get_1 _index)))))
+    (define/override (jm_toString_0)
+    (let ([_stringBuilder JR.null][_size JR.null][_componentInterface JR.null][_index JR.null])
+      (let/ec jreturn
+        (set! _stringBuilder (StringMaker.jnew_0))
+        (set! _size (JR.send (JR.get-field f_componentInterfaceVector this) jm_size_0))
+        (begin
+            (set! _index 0)
+            (let/ec jbreak (let jloop () (when (< _index _size)
+                (let/ec jcontinue
+            (set! _componentInterface (JR.send (JR.get-field f_componentInterfaceVector this) jm_get_1 _index))
+            (JR.send _stringBuilder jm_append_1 (JR.send _componentInterface jm_toString_0))
+            (JR.send _stringBuilder jm_append_1 (JR.get-field f_NEW_LINE (CommonSeps.jm_getInstance_0))))
+                (set! _index (JR.i32 (+ _index 1))) (jloop)))))
+        (jreturn (JR.send _stringBuilder jm_toString_0)))))
+    (define/public (jm_compareTo_1 _hardwareInterface)
+    (let ()
+      (let/ec jreturn
+        (jreturn #t))))
+    (define/public (jm_difference_1 _hardwareInterface)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_NULL_TABLE (StdUtil.jm_getInstance_0))))))))
+(define (AndroidHardware.jclassValue) AndroidHardware%)
+(JR.registerType "AndroidHardware" AndroidHardware%)
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
-
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local AndroidHardware = {}
-AndroidHardware.__index = AndroidHardware
-AndroidHardware.className = "AndroidHardware"
-
-function AndroidHardware:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.commonStrings = CommonStrings.getInstance()
-    self.componentInterfaceVector = BasicArrayListD.new()
-    self.PROC_BUS_INPUT_DIRECTORY = "/proc/bus/input/"
-    self.DEVICES = self.PROC_BUS_INPUT_DIRECTORY .. "devices/"
-    self.MINHARDWARE = 3
-end
-
-
-function AndroidHardware.new()
-    local self = setmetatable({}, AndroidHardware)
-    self:_init_fields()
-        self:init(self.DEVICES)
-        local size = self.componentInterfaceVector:size()
-        if size < self.MINHARDWARE then
-            error(java_exception("Exception", "Not Enough Data For A Valid License On Linux"), 0)
-        end
-    return self
-end
-
-
--- throws Exception
-function AndroidHardware:init(filePath)
-        local lineNumberReader = NullCloseable.NULL_CLOSEABLE
-        local try_ok, try_error = pcall(function()
-            lineNumberReader = self:get(filePath)
-        end)
-        if not try_ok then
-            local e = try_error
-            self.logUtil:put("Hardware Data: " .. tostring(self), self, self.commonStrings.INIT, e)
-            error(e, 0)
-        end
-        do -- finally
-            if lineNumberReader ~= nil then
-                lineNumberReader:close()
-            end
-        end
-end
-
-
--- throws Exception
-function AndroidHardware:get(filePath)
-        self.componentInterfaceVector = BasicArrayListD.new()
-        local pciFile = FileReader.new(filePath)
-        local lineNumberReader = LineNumberReader.new(pciFile)
-        self.logUtil:putF("File Found", self, self.commonStrings.CONSTRUCTOR)
-        local nextLine = lineNumberReader:readLine()
-        while nextLine ~= nil do
-            nextLine = lineNumberReader:readLine()
-            self.componentInterfaceVector:add(UnknownHardware.new(nextLine))
-        end
-        return lineNumberReader
-end
-
-
-function AndroidHardware:getComponent(index)
-        return self.componentInterfaceVector:get(index)
-end
-
-
-function AndroidHardware:toString()
-        local stringBuilder = StringMaker.new()
-        local size = self.componentInterfaceVector:size()
-        for index = 0, size - 1 do
-            local componentInterface = self.componentInterfaceVector:get(index)
-            stringBuilder:append(tostring(componentInterface))
-            stringBuilder:append(CommonSeps.getInstance().NEW_LINE)
-        end
-        return tostring(stringBuilder)
-end
-AndroidHardware.__tostring = function(self) return self:toString() end
+(define (AndroidHardware.jinit_0 this)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    (set-field! f_componentInterfaceVector this (BasicArrayListD.jnew_0))
+    (set-field! f_PROC_BUS_INPUT_DIRECTORY this "/proc/bus/input/")
+    (set-field! f_DEVICES this (JR.concat (JR.get-field f_PROC_BUS_INPUT_DIRECTORY this) "devices/"))
+    (set-field! f_MINHARDWARE this 3)
+    (let ([_size JR.null])
+      (let/ec jreturn
+        (JR.send this jm_init_1 (JR.get-field f_DEVICES this))
+        (set! _size (JR.send (JR.get-field f_componentInterfaceVector this) jm_size_0))
+        (when (< _size (JR.get-field f_MINHARDWARE this))
+            (begin
+            (raise (JR.newException "Exception" "Not Enough Data For A Valid License On Linux")))))))
+(define (AndroidHardware.jnew_0)
+  (define this (new AndroidHardware% [jclass "AndroidHardware"]))
+  (AndroidHardware.jinit_0 this)
+  this)
 
 
-function AndroidHardware:compareTo(hardwareInterface)
-        return true
-end
-
-
-function AndroidHardware:difference(hardwareInterface)
-        return StdUtil.getInstance().NULL_TABLE
-end
-
-return AndroidHardware
 

@@ -1,61 +1,56 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.bundle.logic.system.loader
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.bundle.logic.system.loader
 
-local Bundle = require("org.osgi.framework.Bundle")
-local ServiceFactory = require("org.osgi.framework.ServiceFactory")
-local ServiceRegistration = require("org.osgi.framework.ServiceRegistration")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
+(require racket/class racket/lazy-require
+  "../../../../../../allbinary_java.rkt"
+  "../../../../../../org/osgi/framework/ServiceFactory.rkt")
+(lazy-require ["../../../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
+(lazy-require ["./CryptService.rkt" (CryptService.jnew_0)])
+(provide (all-defined-out))
+(provide (all-from-out "../../../../../../org/osgi/framework/ServiceFactory.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define CryptServiceFactory%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.bundle.logic.system.loader.CryptServiceFactory")
+    (field [f_logUtil JR.null])
+    (field [f_commonStrings JR.null])
+    (field [f_cryptService JR.null])
+    (define/public (jm_getService_2 _bundle _registration)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.get-field f_START (JR.get-field f_commonStrings this)) this "getService")
+        (jreturn (JR.get-field f_cryptService this)))))
+    (define/public (jm_ungetService_3 _bundle _registration _service)
+    (let ()
+      (let/ec jreturn (void))))))
+(define (CryptServiceFactory.jclassValue) CryptServiceFactory%)
+(JR.registerType "CryptServiceFactory" CryptServiceFactory%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local CryptServiceFactory = {}
-CryptServiceFactory.__index = CryptServiceFactory
-CryptServiceFactory.className = "CryptServiceFactory"
-
-function CryptServiceFactory:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.commonStrings = CommonStrings.getInstance()
-    self.cryptService = CryptService.new()
-end
-
-
-function CryptServiceFactory.new()
-    local self = setmetatable({}, CryptServiceFactory)
-    self:_init_fields()
-    return self
-end
-
-
-function CryptServiceFactory:getService(bundle, registration)
-        self.logUtil:putF(self.commonStrings.START, self, "getService")
-        return self.cryptService
-end
+(define (CryptServiceFactory.jinit_0 this)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    (set-field! f_cryptService this (CryptService.jnew_0))
+    (let ()
+      (let/ec jreturn (void))))
+(define (CryptServiceFactory.jnew_0)
+  (define this (new CryptServiceFactory% [jclass "CryptServiceFactory"]))
+  (CryptServiceFactory.jinit_0 this)
+  this)
 
 
-function CryptServiceFactory:ungetService(bundle, registration, service)
-end
-
-return CryptServiceFactory
 

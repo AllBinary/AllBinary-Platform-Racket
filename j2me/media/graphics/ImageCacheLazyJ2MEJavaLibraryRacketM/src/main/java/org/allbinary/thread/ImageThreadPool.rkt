@@ -1,72 +1,72 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.thread
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.thread
 
-local CommonLabels = require("org.allbinary.string.CommonLabels")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local ThreadPool = require("org.allbinary.thread.ThreadPool")
+(require racket/class racket/lazy-require
+  "../../../allbinary_java.rkt"
+  "../../../java/lang/Runnable.rkt"
+  "./ThreadPool.rkt")
+(lazy-require ["../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(provide (all-defined-out))
+(provide (all-from-out "./ThreadPool.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+;This is mainly for network communications.
+(define ImageThreadPool%
+  (class ThreadPool%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.thread.ImageThreadPool")
+    (define/override (jm_runTask_1 _task)
+    (let ()
+      (let/ec jreturn
+        (super jm_runTask_1 _task))))
+    (define/override (jm_startTask_1 _task)
+    (let ()
+      (let/ec jreturn (void))))
+    (define/override (jm_completedTask_1 _task)
+    (let ()
+      (let/ec jreturn (void))))))
+(define (ImageThreadPool.jclassValue) ImageThreadPool%)
+(JR.registerType "ImageThreadPool" ImageThreadPool%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! ImageThreadPool% ThreadPool% #f)
 
---This is mainly for network communications.
-local ImageThreadPool = {}
-ImageThreadPool.__index = ImageThreadPool
-ImageThreadPool.className = "ImageThreadPool"
-setmetatable(ImageThreadPool, {__index = ThreadPool})
+(define ImageThreadPool.jcell_instance 'jnone)
+(define (ImageThreadPool.jstatic_instance)
+  (JR.clinitChain ThreadPool%)
+  (when (eq? ImageThreadPool.jcell_instance 'jnone) (set! ImageThreadPool.jcell_instance (ImageThreadPool.jnew_3 "ImageLoader" 1 (ThreadPool.jstatic_NORMAL_PRIORITY))))
+  ImageThreadPool.jcell_instance)
+(define (ImageThreadPool.jsetstatic_instance value)
+  (JR.clinitChain ThreadPool%) (set! ImageThreadPool.jcell_instance value))
 
-function ImageThreadPool:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-end
+(define (ImageThreadPool.jinit_3 this _poolName _numThreads _priority)
+  (ThreadPool.jinit_3 this _poolName _numThreads _priority)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (let ()
+      (let/ec jreturn
+        (void))))
+(define (ImageThreadPool.jnew_3 _poolName _numThreads _priority)
+  (JR.clinitChain ThreadPool%)
+  (define this (new ImageThreadPool% [jclass "ImageThreadPool"]))
+  (ImageThreadPool.jinit_3 this _poolName _numThreads _priority)
+  this)
 
-
-function ImageThreadPool.getInstance()
-        return ImageThreadPool.instance
-end
-
-
-function ImageThreadPool.new(poolName, numThreads, priority)
-    local self = setmetatable(ThreadPool.new(poolName, numThreads, priority), ImageThreadPool)
-    self:_init_fields()
-        -- super(...) made self above
-    return self
-end
-
-
-function ImageThreadPool:runTask(task)
-        ThreadPool.runTask(self, task)
-end
+(define (ImageThreadPool.jm_getInstance_0)
+  (JR.clinitChain ThreadPool%)
+    (let ()
+      (let/ec jreturn
+        (jreturn (ImageThreadPool.jstatic_instance)))))
 
 
-function ImageThreadPool:startTask(task)
-end
-
-
-function ImageThreadPool:completedTask(task)
-end
-
-ImageThreadPool.instance = ImageThreadPool.new("ImageLoader", 1, ThreadPool.NORMAL_PRIORITY)
-
-return ImageThreadPool
 

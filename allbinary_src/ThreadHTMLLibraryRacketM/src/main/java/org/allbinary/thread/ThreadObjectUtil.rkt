@@ -1,57 +1,52 @@
--- Generated Code Do Not Modify
--- package org.allbinary.thread
+#lang racket/base
+;; Generated Code Do Not Modify
+;; package org.allbinary.thread
+
+(require racket/class racket/lazy-require
+  "../../../allbinary_java.rkt"
+  "../../../java/lang/Runnable.rkt")
+(lazy-require ["./NullPriorityRunnable.rkt" (NullPriorityRunnable.jnew_0)])
+(provide (all-defined-out))
+
+(define ThreadObjectUtil%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.thread.ThreadObjectUtil")
+    (field [f_NULL_PRIORITY_RUNNABLE JR.null])
+    (define/public (jm_notifyObject_1 _anyType)
+    (let ()
+      (let/ec jreturn (void))))
+    (define/public (jm_waitObject_1 _anyType)
+    (let ()
+      (let/ec jreturn (void))))
+    (define/public (jm_waitObjectFor_2 _anyType _delay)
+    (let ()
+      (let/ec jreturn (void))))
+    (define/public (jm_processThread_1 _runnable)
+    (let ()
+      (let/ec jreturn
+        (JR.send _runnable jm_run_0))))))
+(define (ThreadObjectUtil.jclassValue) ThreadObjectUtil%)
+(JR.registerType "ThreadObjectUtil" ThreadObjectUtil%)
+
+(define ThreadObjectUtil.jcell_instance 'jnone)
+(define (ThreadObjectUtil.jstatic_instance)
+  (when (eq? ThreadObjectUtil.jcell_instance 'jnone) (set! ThreadObjectUtil.jcell_instance (ThreadObjectUtil.jnew_0)))
+  ThreadObjectUtil.jcell_instance)
+(define (ThreadObjectUtil.jsetstatic_instance value) (set! ThreadObjectUtil.jcell_instance value))
+
+(define (ThreadObjectUtil.jinit_0 this)
+    (set-field! f_NULL_PRIORITY_RUNNABLE this (NullPriorityRunnable.jnew_0))
+  (void))
+(define (ThreadObjectUtil.jnew_0)
+  (define this (new ThreadObjectUtil% [jclass "ThreadObjectUtil"]))
+  (ThreadObjectUtil.jinit_0 this)
+  this)
+
+(define (ThreadObjectUtil.jm_getInstance_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (ThreadObjectUtil.jstatic_instance)))))
 
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
-
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local ThreadObjectUtil = {}
-ThreadObjectUtil.__index = ThreadObjectUtil
-ThreadObjectUtil.className = "ThreadObjectUtil"
-
-function ThreadObjectUtil:_init_fields()
-    self.NULL_PRIORITY_RUNNABLE = NullPriorityRunnable.new()
-end
-
-function ThreadObjectUtil.new()
-    local self = setmetatable({}, ThreadObjectUtil)
-    self:_init_fields()
-    return self
-end
-
-
-function ThreadObjectUtil.getInstance()
-        return ThreadObjectUtil.instance
-end
-
-
-function ThreadObjectUtil:notifyObject(anyType)
-end
-
-
--- throws Exception
-function ThreadObjectUtil:waitObject(anyType)
-end
-
-
--- throws Exception
-function ThreadObjectUtil:waitObjectFor(anyType, delay)
-end
-
-
-function ThreadObjectUtil:processThread(runnable)
-        runnable:run()
-end
-
-ThreadObjectUtil.instance = ThreadObjectUtil.new()
-
-return ThreadObjectUtil
 

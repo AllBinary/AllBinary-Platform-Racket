@@ -28,8 +28,10 @@
 
 (define RTSScrollSelectionFormFactory%
   (class JObject%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.layer.RTSScrollSelectionFormFactory")))
 (define (RTSScrollSelectionFormFactory.jclassValue) RTSScrollSelectionFormFactory%)
+(JR.registerType "RTSScrollSelectionFormFactory" RTSScrollSelectionFormFactory%)
 
 (define (RTSScrollSelectionFormFactory.jinit_0 this)
   (void))
@@ -44,10 +46,10 @@
         (set! _basicColorFactory (BasicColorFactory.jm_getInstance_0))
         (set! _touchButtonLocationHelper (TouchButtonLocationHelper.jnew_0))
         (set! _displayInfo (DisplayInfoSingleton.jm_getInstance_0))
-        (set! _menuX (JR.i32 (+ (get-field f_STANDARD_BUTTON_SIZE (CommonButtons.jm_getInstance_0)) (send _touchButtonLocationHelper jm_getColumnsRemainderHalf_0))))
-        (set! _width (JR.i32 (- (send _displayInfo jm_getLastWidth_0) (JR.i32 (* _menuX 2)))))
-        (set! _menuRectangle (Rectangle.jnew_3 (send (PointFactory.jm_getInstance_0) jm_createXY_2 _menuX 16) _width (get-field f_STANDARD_BUTTON_SIZE (CommonButtons.jm_getInstance_0))))
-        (jreturn (MultipleScrollSelectionHorizontalForm.jm_createForm_7 _formLabel _items _menuRectangle (get-field f_HORIZONTAL_FORM (FormTypeFactory.jm_getInstance_0)) 0 (get-field f_BLACK _basicColorFactory) (get-field f_WHITE _basicColorFactory))))))
+        (set! _menuX (JR.i32 (+ (JR.get-field f_STANDARD_BUTTON_SIZE (CommonButtons.jm_getInstance_0)) (JR.send _touchButtonLocationHelper jm_getColumnsRemainderHalf_0))))
+        (set! _width (JR.i32 (- (JR.send _displayInfo jm_getLastWidth_0) (JR.i32 (* _menuX 2)))))
+        (set! _menuRectangle (Rectangle.jnew_3 (JR.send (PointFactory.jm_getInstance_0) jm_createXY_2 _menuX 16) _width (JR.get-field f_STANDARD_BUTTON_SIZE (CommonButtons.jm_getInstance_0))))
+        (jreturn (MultipleScrollSelectionHorizontalForm.jm_createForm_7 _formLabel _items _menuRectangle (JR.get-field f_HORIZONTAL_FORM (FormTypeFactory.jm_getInstance_0)) 0 (JR.get-field f_BLACK _basicColorFactory) (JR.get-field f_WHITE _basicColorFactory))))))
 
 
 

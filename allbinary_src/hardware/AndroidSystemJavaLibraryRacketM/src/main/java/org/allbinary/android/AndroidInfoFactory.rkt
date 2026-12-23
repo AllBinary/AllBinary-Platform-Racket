@@ -1,56 +1,55 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.android
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.android
 
-local Build = require("android.os.Build")
+(require racket/class racket/lazy-require
+  "../../../allbinary_java.rkt"
+  "../../../java/lang/Integer.rkt")
+(lazy-require ["../../../android/os/Build.rkt" (Build.jstatic_VERSION)])
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define AndroidInfoFactory%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.android.AndroidInfoFactory")
+    (field [f_version 0])
+    (define/public (jm_getVersion_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_version this)))))))
+(define (AndroidInfoFactory.jclassValue) AndroidInfoFactory%)
+(JR.registerType "AndroidInfoFactory" AndroidInfoFactory%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define AndroidInfoFactory.jcell_instance 'jnone)
+(define (AndroidInfoFactory.jstatic_instance)
+  (when (eq? AndroidInfoFactory.jcell_instance 'jnone) (set! AndroidInfoFactory.jcell_instance (AndroidInfoFactory.jnew_0)))
+  AndroidInfoFactory.jcell_instance)
+(define (AndroidInfoFactory.jsetstatic_instance value) (set! AndroidInfoFactory.jcell_instance value))
 
-local AndroidInfoFactory = {}
-AndroidInfoFactory.__index = AndroidInfoFactory
-AndroidInfoFactory.className = "AndroidInfoFactory"
+(define (AndroidInfoFactory.jinit_0 this)
+    (set-field! f_version this (Integer.jm_parseInt_1 (JR.get-field f_SDK (Build.jstatic_VERSION))))
+  (void))
+(define (AndroidInfoFactory.jnew_0)
+  (define this (new AndroidInfoFactory% [jclass "AndroidInfoFactory"]))
+  (AndroidInfoFactory.jinit_0 this)
+  this)
 
-function AndroidInfoFactory:_init_fields()
-    self.version = math.tointeger(tonumber(Build.VERSION.SDK))
-end
-
-function AndroidInfoFactory.new()
-    local self = setmetatable({}, AndroidInfoFactory)
-    self:_init_fields()
-    return self
-end
-
-
-function AndroidInfoFactory.getInstance()
-        return AndroidInfoFactory.instance
-end
+(define (AndroidInfoFactory.jm_getInstance_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (AndroidInfoFactory.jstatic_instance)))))
 
 
-function AndroidInfoFactory:getVersion()
-        return self.version
-end
-
-AndroidInfoFactory.instance = AndroidInfoFactory.new()
-
-return AndroidInfoFactory
 

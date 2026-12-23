@@ -22,11 +22,13 @@
 (define GeographicMapCellPositionBaseFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.graphics.geography.map.GeographicMapCellPositionBaseFactory")
     (define/public (jm_getInstance_1 _geographicMapInterface)
     (let ()
       (let/ec jreturn
         (jreturn (BasicGeographicMapCellPositionFactory.jnew_1 _geographicMapInterface)))))))
 (define (GeographicMapCellPositionBaseFactory.jclassValue) GeographicMapCellPositionBaseFactory%)
+(JR.registerType "GeographicMapCellPositionBaseFactory" GeographicMapCellPositionBaseFactory%)
 
 (define (GeographicMapCellPositionBaseFactory.jinit_0 this)
   (void))

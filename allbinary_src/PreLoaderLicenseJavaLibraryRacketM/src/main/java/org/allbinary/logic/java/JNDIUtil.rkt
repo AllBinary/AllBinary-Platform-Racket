@@ -1,39 +1,37 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.logic.java
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.java
+
+(require racket/class racket/lazy-require
+  "../../../../allbinary_java.rkt")
+(provide (all-defined-out))
+
+;import org.omg.CosNaming.NamingContext;
+(define JNDIUtil%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.java.JNDIUtil")))
+(define (JNDIUtil.jclassValue) JNDIUtil%)
+(JR.registerType "JNDIUtil" JNDIUtil%)
+
+(define (JNDIUtil.jinit_0 this)
+  (void))
+(define (JNDIUtil.jnew_0)
+  (define this (new JNDIUtil% [jclass "JNDIUtil"]))
+  (JNDIUtil.jinit_0 this)
+  this)
 
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
-
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
---import org.omg.CosNaming.NamingContext;
-local JNDIUtil = {}
-JNDIUtil.__index = JNDIUtil
-JNDIUtil.className = "JNDIUtil"
-
-function JNDIUtil.new()
-    local self = setmetatable({}, JNDIUtil)
-    return self
-end
-
-return JNDIUtil
 

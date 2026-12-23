@@ -1,88 +1,79 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.business.user.commerce.money.payment.gateway
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.business.user.commerce.money.payment.gateway
 
--- local HashMap = require("java.util.HashMap")
-local DomNodeInterface = require("org.allbinary.data.tree.dom.DomNodeInterface")
-local ModDomHelper = require("org.allbinary.data.tree.dom.ModDomHelper")
-local StdUtil = require("org.allbinary.logic.StdUtil")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
-local Document = require("org.w3c.dom.Document")
-local Node = require("org.w3c.dom.Node")
+(require racket/class racket/lazy-require
+  "../../../../../../../../allbinary_java.rkt"
+  "../../../../../../../../java/util/HashMap.rkt"
+  "../../../../../../../../org/allbinary/data/tree/dom/DomNodeInterface.rkt")
+(lazy-require ["../../../../../../../../org/allbinary/data/tree/dom/ModDomHelper.rkt" (ModDomHelper.jm_createNodeWithValueNodes_3)])
+(lazy-require ["../../../../../../../../org/allbinary/logic/StdUtil.rkt" (StdUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.rkt" (LogConfigTypeFactory.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.rkt" (LogConfigTypes.jstatic_LOGGING)])
+(lazy-require ["./PaymentGatewayMapping.rkt" (PaymentGatewayMapping.jnew_1)])
+(lazy-require ["./PaymentGatewayData.rkt" (PaymentGatewayData.jstatic_NAME)])
+(provide (all-defined-out))
+(provide (all-from-out "../../../../../../../../org/allbinary/data/tree/dom/DomNodeInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define PaymentGatewayView%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayView")
+    (field [f_logUtil JR.null])
+    (field [f_commonStrings JR.null])
+    (field [f_paymentGatewayInterface JR.null])
+    (define/public (jm_getPaymentGatewayInterface_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_paymentGatewayInterface this)))))
+    (define/public (jm_toHashMap_0)
+    (let ([_hashMap JR.null])
+      (let/ec jreturn
+        (set! _hashMap (JR.send (StdUtil.jm_getInstance_0) jm_createHashMap_0))
+        (jreturn _hashMap))))
+    (define/public (jm_toXmlNode_1 _document)
+    (let ([_hashMap JR.null][_paymentGatewayNode JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_XSLLOGGINGERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this "toXmlNode" _e)))
+            (raise _e)))])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_VIEW (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.get-field f_START (JR.get-field f_commonStrings this)) this "toXmlNode")))
+            (set! _hashMap (JR.send (PaymentGatewayMapping.jnew_1 (JR.get-field f_paymentGatewayInterface this)) jm_toHashMap_0))
+            (JR.send _hashMap jm_putAll_1 (JR.send this jm_toHashMap_0))
+            (set! _paymentGatewayNode (ModDomHelper.jm_createNodeWithValueNodes_3 _document (JR.toString (PaymentGatewayData.jstatic_NAME)) _hashMap))
+            (jreturn _paymentGatewayNode)))))))
+(define (PaymentGatewayView.jclassValue) PaymentGatewayView%)
+(JR.registerType "PaymentGatewayView" PaymentGatewayView%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local PaymentGatewayView = {}
-PaymentGatewayView.__index = PaymentGatewayView
-PaymentGatewayView.className = "PaymentGatewayView"
-
-function PaymentGatewayView:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.commonStrings = CommonStrings.getInstance()
-    self.paymentGatewayInterface = nil
-end
+(define (PaymentGatewayView.jinit_1 this _paymentGatewayInterface)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_paymentGatewayInterface this _paymentGatewayInterface))))
+(define (PaymentGatewayView.jnew_1 _paymentGatewayInterface)
+  (define this (new PaymentGatewayView% [jclass "PaymentGatewayView"]))
+  (PaymentGatewayView.jinit_1 this _paymentGatewayInterface)
+  this)
 
 
-function PaymentGatewayView.new(paymentGatewayInterface)
-    local self = setmetatable({}, PaymentGatewayView)
-    self:_init_fields()
-        self.paymentGatewayInterface = paymentGatewayInterface
-    return self
-end
-
-
-function PaymentGatewayView:getPaymentGatewayInterface()
-        return self.paymentGatewayInterface
-end
-
-
--- throws Exception
-function PaymentGatewayView:toHashMap()
-        local hashMap = StdUtil.getInstance():createHashMap()
-        return hashMap
-end
-
-
--- throws Exception
-function PaymentGatewayView:toXmlNode(document)
-        local try_ok, try_error = pcall(function()
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().VIEW) then
-                self.logUtil:putF(self.commonStrings.START, self, "toXmlNode")
-            end
-            local hashMap = PaymentGatewayMapping.new(self.paymentGatewayInterface):toHashMap()
-            hashMap:putAll(self:toHashMap())
-            local paymentGatewayNode = ModDomHelper.createNodeWithValueNodes(document, tostring(PaymentGatewayData.NAME), hashMap)
-            return paymentGatewayNode
-        end)
-        if not try_ok then
-            local e = try_error
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().XSLLOGGINGERROR) then
-                self.logUtil:put(self.commonStrings.EXCEPTION, self, "toXmlNode", e)
-            end
-            error(e, 0)
-        end
-end
-
-return PaymentGatewayView
 

@@ -1,67 +1,48 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.business.user.modules.configuration
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.business.user.modules.configuration
 
-local TimeCreated = require("org.allbinary.business.time.created.TimeCreated")
-local TimeLastModified = require("org.allbinary.business.time.modified.TimeLastModified")
-local UserEmailConfigurationInterface = require("org.allbinary.logic.communication.smtp.configuration.user.UserEmailConfigurationInterface")
+(require racket/class racket/lazy-require
+  "../../../../../../allbinary_java.rkt")
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define UserConfigurationInterface%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.business.user.modules.configuration.UserConfigurationInterface")
+    (define/public (jm_getUserEmailConfigurationInterface_0)
+      (raise (JR.newException "AbstractMethodError" "getUserEmailConfigurationInterface")))
+    (define/public (jm_setUserEmailConfigurationInterface_1 _userEmailConfigurationInterface)
+      (raise (JR.newException "AbstractMethodError" "setUserEmailConfigurationInterface")))
+    (define/public (jm_getTimeCreated_0)
+      (raise (JR.newException "AbstractMethodError" "getTimeCreated")))
+    (define/public (jm_getTimeLastModified_0)
+      (raise (JR.newException "AbstractMethodError" "getTimeLastModified")))
+    (define/public (jm_setTimeCreated_1 _timeCreated)
+      (raise (JR.newException "AbstractMethodError" "setTimeCreated")))
+    (define/public (jm_setTimeLastModified_1 _timeLastModified)
+      (raise (JR.newException "AbstractMethodError" "setTimeLastModified")))))
+(define (UserConfigurationInterface.jclassValue) UserConfigurationInterface%)
+(JR.registerType "UserConfigurationInterface" UserConfigurationInterface%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
--- Java interface
-local UserConfigurationInterface = {}
-UserConfigurationInterface.__index = UserConfigurationInterface
-UserConfigurationInterface.className = "UserConfigurationInterface"
-
-
-function UserConfigurationInterface:getUserEmailConfigurationInterface()
-    error("abstract method getUserEmailConfigurationInterface")
-end
-
-
-function UserConfigurationInterface:setUserEmailConfigurationInterface(userEmailConfigurationInterface)
-    error("abstract method setUserEmailConfigurationInterface")
-end
-
-
-function UserConfigurationInterface:getTimeCreated()
-    error("abstract method getTimeCreated")
-end
+(define (UserConfigurationInterface.jinit_0 this)
+  (void))
+(define (UserConfigurationInterface.jnew_0)
+  (define this (new UserConfigurationInterface% [jclass "UserConfigurationInterface"]))
+  (UserConfigurationInterface.jinit_0 this)
+  this)
 
 
-function UserConfigurationInterface:getTimeLastModified()
-    error("abstract method getTimeLastModified")
-end
-
-
-function UserConfigurationInterface:setTimeCreated(timeCreated)
-    error("abstract method setTimeCreated")
-end
-
-
-function UserConfigurationInterface:setTimeLastModified(timeLastModified)
-    error("abstract method setTimeLastModified")
-end
-
-return UserConfigurationInterface
 

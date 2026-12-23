@@ -46,7 +46,7 @@
     (define/override (jm_keyPressedByDevice_2 _keyCode _deviceId)
     (let ([_gameKey JR.null][_gameKeyEvent JR.null][_keyCodeAsInteger JR.null])
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (JR.send (JR.get-field f_logUtil this) jm_put_4 "Key Event Error" this (JR.get-field f_ADD_KEY_EVENT (JR.get-field f_gameInputStrings this)) _e)))])
             (set! _gameKey (JR.send (JR.get-field f_inputToGameKeyMapping this) jm_getInstanceForCanvas_2 (JR.get-field f_allBinaryGameCanvas this) _keyCode))
             (if (not (eq? _gameKey (JR.get-field f_NONE this)))
@@ -66,7 +66,7 @@
     (define/public (jm_removeGameKeyEvent_4 _canvas _keyCode _deviceId _repeated)
     (let ([_gameKey JR.null][_gameKeyEventSourceInterface JR.null][_gameKeyEvent JR.null])
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (JR.send (JR.get-field f_logUtil this) jm_put_4 "Key Event Error" this (JR.get-field f_REMOVE_KEY_EVENT (JR.get-field f_gameInputStrings this)) _e)))])
             (set! _gameKey (JR.send (JR.get-field f_inputToGameKeyMapping this) jm_getInstanceForCanvas_2 _canvas _keyCode))
             (if (not (eq? _gameKey (JR.get-field f_NONE this)))

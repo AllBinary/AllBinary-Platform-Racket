@@ -1,51 +1,50 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.logic.io
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.io
+
+(require racket/class racket/lazy-require
+  "../../../../allbinary_java.rkt")
+(provide (all-defined-out))
+
+(define OutputTypeData%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.io.OutputTypeData")
+    (field [f_NAME JR.null])))
+(define (OutputTypeData.jclassValue) OutputTypeData%)
+(JR.registerType "OutputTypeData" OutputTypeData%)
+
+(define OutputTypeData.jcell_instance 'jnone)
+(define (OutputTypeData.jstatic_instance)
+  (when (eq? OutputTypeData.jcell_instance 'jnone) (set! OutputTypeData.jcell_instance (OutputTypeData.jnew_0)))
+  OutputTypeData.jcell_instance)
+(define (OutputTypeData.jsetstatic_instance value) (set! OutputTypeData.jcell_instance value))
+
+(define (OutputTypeData.jinit_0 this)
+    (set-field! f_NAME this "OUTPUT_TYPE_NAME")
+    (let ()
+      (let/ec jreturn (void))))
+(define (OutputTypeData.jnew_0)
+  (define this (new OutputTypeData% [jclass "OutputTypeData"]))
+  (OutputTypeData.jinit_0 this)
+  this)
+
+(define (OutputTypeData.jm_getInstance_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (OutputTypeData.jstatic_instance)))))
 
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
-
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local OutputTypeData = {}
-OutputTypeData.__index = OutputTypeData
-OutputTypeData.className = "OutputTypeData"
-
-function OutputTypeData:_init_fields()
-    self.NAME = "OUTPUT_TYPE_NAME"
-end
-
-
-function OutputTypeData.new()
-    local self = setmetatable({}, OutputTypeData)
-    self:_init_fields()
-    return self
-end
-
-
-function OutputTypeData.getInstance()
-        return OutputTypeData.instance
-end
-
-OutputTypeData.instance = OutputTypeData.new()
-
-return OutputTypeData
 

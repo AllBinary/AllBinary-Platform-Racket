@@ -1,77 +1,79 @@
--- Generated Code Do Not Modify
--- package org.allbinary.android
+#lang racket/base
+;; Generated Code Do Not Modify
+;; package org.allbinary.android
 
-local Context = require("android.content.Context")
-local View = require("android.view.View")
-local Toast = require("android.widget.Toast")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
+(require racket/class racket/lazy-require
+  "../../../allbinary_java.rkt"
+  "../../../java/lang/Runnable.rkt")
+(lazy-require ["../../../android/widget/Toast.rkt" (Toast.jm_makeText_3)])
+(lazy-require ["../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define ToastUtil%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.android.ToastUtil")
+    (field [f_logUtil JR.null])
+    (define/public (jm_makeToast_4 _view _context _message _time)
+    (let ()
+      (let/ec jreturn
+        (JR.send _view jm_post_1 (ToastUtil_MakeToast.jnew_3 _context _message _time)))))))
+(define (ToastUtil.jclassValue) ToastUtil%)
+(JR.registerType "ToastUtil" ToastUtil%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define ToastUtil.jcell_instance 'jnone)
+(define (ToastUtil.jstatic_instance)
+  (when (eq? ToastUtil.jcell_instance 'jnone) (set! ToastUtil.jcell_instance (ToastUtil.jnew_0)))
+  ToastUtil.jcell_instance)
+(define (ToastUtil.jsetstatic_instance value) (set! ToastUtil.jcell_instance value))
 
-local ToastUtil = {}
-ToastUtil.__index = ToastUtil
-ToastUtil.className = "ToastUtil"
+(define (ToastUtil.jinit_0 this)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+  (void))
+(define (ToastUtil.jnew_0)
+  (define this (new ToastUtil% [jclass "ToastUtil"]))
+  (ToastUtil.jinit_0 this)
+  this)
 
-function ToastUtil:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-end
+(define (ToastUtil.jm_getInstance_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (ToastUtil.jstatic_instance)))))
 
-function ToastUtil.new()
-    local self = setmetatable({}, ToastUtil)
-    self:_init_fields()
-    return self
-end
+;A member class instead of a local class using the method parameters since most of the converted languages do not have local classes.
+(define ToastUtil_MakeToast%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.android.ToastUtil_MakeToast")
+    (field [f_context JR.null])
+    (field [f_string JR.null])
+    (field [f_time 0])
+    (define/public (jm_run_0)
+    (let ([_logUtil JR.null][_commonStrings JR.null])
+      (let/ec jreturn
+            (set! _logUtil (LogUtil.jm_getInstance_0))
+            (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+                (set! _commonStrings (CommonStrings.jm_getInstance_0))
+                (JR.send _logUtil jm_put_4 (JR.get-field f_EXCEPTION _commonStrings) this (JR.get-field f_RUN _commonStrings) _e)))])
+                (JR.send (Toast.jm_makeText_3 (JR.get-field f_context this) (JR.get-field f_string this) (JR.get-field f_time this)) jm_show_0)))))))
+(define (ToastUtil_MakeToast.jclassValue) ToastUtil_MakeToast%)
+(JR.registerType "ToastUtil_MakeToast" ToastUtil_MakeToast%)
 
-
-function ToastUtil.getInstance()
-        return ToastUtil.instance
-end
-
-
-function ToastUtil:makeToast(view, context, message, time)
-        local MakeToast = {}
-        MakeToast.__index = MakeToast
-        MakeToast.className = "MakeToast"
-
-        function MakeToast:_init_fields()
-            self.string = nil
-        end
+(define (ToastUtil_MakeToast.jinit_3 this _context _string _time)
         
-
-        function ToastUtil.new(string)
-            local self = setmetatable({}, ToastUtil)
-            self:_init_fields()
-                self.string = string
-            return self
-        end
         
+        
+    (let ()
+      (let/ec jreturn
+            (JR.set-field! f_context this _context)
+            (JR.set-field! f_string this _string)
+            (JR.set-field! f_time this _time))))
+(define (ToastUtil_MakeToast.jnew_3 _context _string _time)
+  (define this (new ToastUtil_MakeToast% [jclass "ToastUtil_MakeToast"]))
+  (ToastUtil_MakeToast.jinit_3 this _context _string _time)
+  this)
 
-        function ToastUtil:run()
-                local logUtil = LogUtil.getInstance()
-                local try_ok, try_error = pcall(function()
-                    Toast.makeText(self.context, self.string, self.time):show()
-                end)
-                if not try_ok then
-                    local e = try_error
-                    local commonStrings = CommonStrings.getInstance()
-                    logUtil:put(commonStrings.EXCEPTION, self, commonStrings.RUN, e)
-                end
-        end
 
-        view:post(MakeToast.new(message))
-end
 
-ToastUtil.instance = ToastUtil.new()
-
-return ToastUtil
 

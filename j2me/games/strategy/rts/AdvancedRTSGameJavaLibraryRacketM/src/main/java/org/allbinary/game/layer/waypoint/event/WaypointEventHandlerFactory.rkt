@@ -21,8 +21,10 @@
 
 (define WaypointEventHandlerFactory%
   (class JObject%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.layer.waypoint.event.WaypointEventHandlerFactory")))
 (define (WaypointEventHandlerFactory.jclassValue) WaypointEventHandlerFactory%)
+(JR.registerType "WaypointEventHandlerFactory" WaypointEventHandlerFactory%)
 
 (define WaypointEventHandlerFactory.jcell_eventHandlerArray 'jnone)
 (define (WaypointEventHandlerFactory.jstatic_eventHandlerArray)
@@ -40,7 +42,7 @@
 (define (WaypointEventHandlerFactory.jm_getInstance_1 _groupInterface)
     (let ([_groupId JR.null])
       (let/ec jreturn
-        (set! _groupId (send _groupInterface jm_getGroupId_0))
+        (set! _groupId (JR.castIntegral 'INT (JR.send _groupInterface jm_getGroupId_0)))
         (jreturn (vector-ref (WaypointEventHandlerFactory.jstatic_eventHandlerArray) _groupId)))))
 
 (define (WaypointEventHandlerFactory.jm_removeAll_0)
@@ -50,7 +52,7 @@
             (set! _index (JR.i32 (- (JR.length (WaypointEventHandlerFactory.jstatic_eventHandlerArray)) 1)))
             (let/ec jbreak (let jloop () (when (>= _index 0)
                 (let/ec jcontinue
-            (JR.className (vector-ref (WaypointEventHandlerFactory.jstatic_eventHandlerArray) _index)))
+            (JR.send (vector-ref (WaypointEventHandlerFactory.jstatic_eventHandlerArray) _index) jm_removeAllListeners_0))
                 (set! _index (JR.i32 (- _index 1))) (jloop))))))))
 
 

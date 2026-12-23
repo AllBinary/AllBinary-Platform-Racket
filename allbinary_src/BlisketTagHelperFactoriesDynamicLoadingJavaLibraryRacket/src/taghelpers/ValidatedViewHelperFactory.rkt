@@ -1,53 +1,57 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package taghelpers
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package taghelpers
 
--- local HashMap = require("java.util.HashMap")
--- local PageContext = require("javax.servlet.jsp.PageContext")
-local HelperFactory = require("admin.taghelpers.HelperFactory")
-local LicensingException = require("org.allbinary.logic.system.security.licensing.LicensingException")
-local TagHelperFactoryInterface = require("admin.taghelpers.TagHelperFactoryInterface")
+(require racket/class racket/lazy-require
+  "../allbinary_java.rkt"
+  "../java/util/HashMap.rkt"
+  "../admin/taghelpers/TagHelperFactoryInterface.rkt")
+(lazy-require ["../admin/taghelpers/HelperFactory.rkt" (HelperFactory.jm_getInstance_4)])
+(provide (all-defined-out))
+(provide (all-from-out "../admin/taghelpers/TagHelperFactoryInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define ValidatedViewHelperFactory%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "taghelpers.ValidatedViewHelperFactory")
+    (define/public (jm_getInstance_2 _hashMap _pageContext)
+    (let ()
+      (let/ec jreturn
+        (jreturn (HelperFactory.jm_getInstance_4 (ValidatedViewHelperFactory.jstatic_FACTORYNAME) (ValidatedViewHelperFactory.jstatic_CLASSNAME) _hashMap _pageContext)))))))
+(define (ValidatedViewHelperFactory.jclassValue) ValidatedViewHelperFactory%)
+(JR.registerType "ValidatedViewHelperFactory" ValidatedViewHelperFactory%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define ValidatedViewHelperFactory.jcell_CLASSNAME 'jnone)
+(define (ValidatedViewHelperFactory.jstatic_CLASSNAME)
+  (when (eq? ValidatedViewHelperFactory.jcell_CLASSNAME 'jnone) (set! ValidatedViewHelperFactory.jcell_CLASSNAME "taghelpers.ValidationViewHelper"))
+  ValidatedViewHelperFactory.jcell_CLASSNAME)
+(define (ValidatedViewHelperFactory.jsetstatic_CLASSNAME value) (set! ValidatedViewHelperFactory.jcell_CLASSNAME value))
 
-local ValidatedViewHelperFactory = {}
-ValidatedViewHelperFactory.__index = ValidatedViewHelperFactory
-ValidatedViewHelperFactory.className = "ValidatedViewHelperFactory"
+(define ValidatedViewHelperFactory.jcell_FACTORYNAME 'jnone)
+(define (ValidatedViewHelperFactory.jstatic_FACTORYNAME)
+  (when (eq? ValidatedViewHelperFactory.jcell_FACTORYNAME 'jnone) (set! ValidatedViewHelperFactory.jcell_FACTORYNAME "taghelpers.ValidationViewHelperFactory"))
+  ValidatedViewHelperFactory.jcell_FACTORYNAME)
+(define (ValidatedViewHelperFactory.jsetstatic_FACTORYNAME value) (set! ValidatedViewHelperFactory.jcell_FACTORYNAME value))
+
+(define (ValidatedViewHelperFactory.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
+(define (ValidatedViewHelperFactory.jnew_0)
+  (define this (new ValidatedViewHelperFactory% [jclass "ValidatedViewHelperFactory"]))
+  (ValidatedViewHelperFactory.jinit_0 this)
+  this)
 
 
-function ValidatedViewHelperFactory.new()
-    local self = setmetatable({}, ValidatedViewHelperFactory)
-    return self
-end
-
-
--- throws Exception, LicensingException
-function ValidatedViewHelperFactory:getInstance(hashMap, pageContext)
-        return HelperFactory.getInstance(ValidatedViewHelperFactory.FACTORYNAME, ValidatedViewHelperFactory.CLASSNAME, hashMap, pageContext)
-end
-
-ValidatedViewHelperFactory.CLASSNAME = "taghelpers.ValidationViewHelper"
-ValidatedViewHelperFactory.FACTORYNAME = "taghelpers.ValidationViewHelperFactory"
-
-return ValidatedViewHelperFactory
 

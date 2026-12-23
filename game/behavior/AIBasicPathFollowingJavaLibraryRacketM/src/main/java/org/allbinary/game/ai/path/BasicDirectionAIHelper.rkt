@@ -1,111 +1,105 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.game.ai.path
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.game.ai.path
 
--- local Canvas = require("javax.microedition.lcdui.Canvas")
-local Direction = require("org.allbinary.direction.Direction")
-local DirectionFactory = require("org.allbinary.direction.DirectionFactory")
-local AngleIncrementInfo = require("org.allbinary.math.AngleIncrementInfo")
-local AngleInfo = require("org.allbinary.math.AngleInfo")
+(require racket/class racket/lazy-require
+  "../../../../../allbinary_java.rkt"
+  "../../../../../java/lang/Integer.rkt")
+(lazy-require ["../../../../../javax/microedition/lcdui/Canvas.rkt" (Canvas.jstatic_RIGHT Canvas.jstatic_LEFT Canvas.jstatic_UP)])
+(lazy-require ["../../../../../org/allbinary/direction/DirectionFactory.rkt" (DirectionFactory.jm_getInstance_0)])
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define BasicDirectionAIHelper%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.ai.path.BasicDirectionAIHelper")
+    (field [f_name JR.null])
+    (field [f_angleInfo JR.null])
+    (define/public (jm_turnAI_1 _frame)
+    (let ([_keyDirection JR.null][_directionAngle JR.null][_angle JR.null][_degrees JR.null])
+      (let/ec jreturn
+        (set! _keyDirection (JR.i32 (- 1)))
+        (set! _directionAngle (JR.send (JR.send (JR.get-field f_angleInfo this) jm_getAngleIncrementInfo_0) jm_getFrameAngle_1 _frame))
+        (set! _angle (JR.send (JR.get-field f_angleInfo this) jm_getAngle_0))
+        (set! _degrees (JR.i32 (abs (JR.i32 (- _directionAngle _angle)))))
+        (if (< _degrees 180)
+            (begin
+            (if (> _angle _directionAngle)
+                (begin
+                (set! _keyDirection (Canvas.jstatic_LEFT)))
+                (when (< _angle _directionAngle)
+                (begin
+                (set! _keyDirection (Canvas.jstatic_RIGHT))))))
+            (begin
+            (if (> _angle _directionAngle)
+                (begin
+                (set! _keyDirection (Canvas.jstatic_RIGHT)))
+                (when (< _angle _directionAngle)
+                (begin
+                (set! _keyDirection (Canvas.jstatic_LEFT)))))))
+        (jreturn _keyDirection))))
+    (define/public (jm_getAIKeyPressed_1 _frame)
+    (let ([_angle JR.null])
+      (let/ec jreturn
+        (set! _angle (JR.castIntegral 'SHORT (JR.send (JR.send (JR.get-field f_angleInfo this) jm_getAngleIncrementInfo_0) jm_getFrameAngle_1 (JR.i32 (JR.toIntegral _frame)))))
+        (if (not (= (JR.send (JR.get-field f_angleInfo this) jm_getAngle_0) _angle))
+            (begin
+            (jreturn (JR.send this jm_turnAI_1 (JR.i32 (JR.toIntegral _frame)))))
+            (begin
+            (jreturn (Canvas.jstatic_UP)))))))
+    (define/public (jm_getAIKeyPressedFromDirection_1 _geographicMapDirectionData)
+    (let ([_keyDirection JR.null][_angleIncrementInfo JR.null][_directionFactory JR.null])
+      (let/ec jreturn
+        (set! _keyDirection (JR.i32 (- 1)))
+        (set! _angleIncrementInfo (JR.send (JR.get-field f_angleInfo this) jm_getAngleIncrementInfo_0))
+        (set! _directionFactory (DirectionFactory.jm_getInstance_0))
+        (if (eq? _geographicMapDirectionData (JR.get-field f_DOWN _directionFactory))
+            (begin
+            (set! _keyDirection (JR.send this jm_getAIKeyPressed_1 (JR.get-field f_DOWN_FRAME _angleIncrementInfo))))
+            (if (eq? _geographicMapDirectionData (JR.get-field f_UP _directionFactory))
+            (begin
+            (set! _keyDirection (JR.send this jm_getAIKeyPressed_1 (JR.get-field f_UP_FRAME _angleIncrementInfo))))
+            (if (eq? _geographicMapDirectionData (JR.get-field f_LEFT _directionFactory))
+            (begin
+            (set! _keyDirection (JR.send this jm_getAIKeyPressed_1 (JR.get-field f_LEFT_FRAME _angleIncrementInfo))))
+            (when (eq? _geographicMapDirectionData (JR.get-field f_RIGHT _directionFactory))
+            (begin
+            (set! _keyDirection (JR.send this jm_getAIKeyPressed_1 (JR.get-field f_RIGHT_FRAME _angleIncrementInfo))))))))
+        (jreturn _keyDirection))))
+    (define/public (jm_getAngleInfoP_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_angleInfo this)))))
+    (define/public (jm_getName_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_name this)))))))
+(define (BasicDirectionAIHelper.jclassValue) BasicDirectionAIHelper%)
+(JR.registerType "BasicDirectionAIHelper" BasicDirectionAIHelper%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local BasicDirectionAIHelper = {}
-BasicDirectionAIHelper.__index = BasicDirectionAIHelper
-BasicDirectionAIHelper.className = "BasicDirectionAIHelper"
-
-function BasicDirectionAIHelper:_init_fields()
-    self.name = nil
-    self.angleInfo = nil
-end
-
-
-function BasicDirectionAIHelper.new(name, angleInfo)
-    local self = setmetatable({}, BasicDirectionAIHelper)
-    self:_init_fields()
-        self.name = name
-        self.angleInfo = angleInfo
-    return self
-end
-
-
-function BasicDirectionAIHelper:turnAI(frame)
-        local keyDirection = -1
-        local directionAngle = self.angleInfo:getAngleIncrementInfo():getFrameAngle(frame)
-        local angle = self.angleInfo:getAngle()
-        local degrees = math.abs(directionAngle - angle)
-        if degrees < 180 then
-            if angle > directionAngle then
-                keyDirection = Canvas.LEFT
-            elseif angle < directionAngle then
-                keyDirection = Canvas.RIGHT
-            end
-        else
-            if angle > directionAngle then
-                keyDirection = Canvas.RIGHT
-            elseif angle < directionAngle then
-                keyDirection = Canvas.LEFT
-            end
-        end
-        return keyDirection
-end
-
-
-function BasicDirectionAIHelper:getAIKeyPressed(frame)
-        local angle = java_int(self.angleInfo:getAngleIncrementInfo():getFrameAngle(math.tointeger(frame // 1)))
-        if self.angleInfo:getAngle() ~= angle then
-            return self:turnAI(math.tointeger(frame // 1))
-        else
-            return Canvas.UP
-        end
-end
-
-
-function BasicDirectionAIHelper:getAIKeyPressedFromDirection(geographicMapDirectionData)
-        local keyDirection = -1
-        local angleIncrementInfo = self.angleInfo:getAngleIncrementInfo()
-        local directionFactory = DirectionFactory.getInstance()
-        if geographicMapDirectionData == directionFactory.DOWN then
-            keyDirection = self:getAIKeyPressed(angleIncrementInfo.DOWN_FRAME)
-        elseif geographicMapDirectionData == directionFactory.UP then
-            keyDirection = self:getAIKeyPressed(angleIncrementInfo.UP_FRAME)
-        elseif geographicMapDirectionData == directionFactory.LEFT then
-            keyDirection = self:getAIKeyPressed(angleIncrementInfo.LEFT_FRAME)
-        elseif geographicMapDirectionData == directionFactory.RIGHT then
-            keyDirection = self:getAIKeyPressed(angleIncrementInfo.RIGHT_FRAME)
-        end
-        return keyDirection
-end
-
-
-function BasicDirectionAIHelper:getAngleInfoP()
-        return self.angleInfo
-end
+(define (BasicDirectionAIHelper.jinit_2 this _name _angleInfo)
+    
+    
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_name this _name)
+        (JR.set-field! f_angleInfo this _angleInfo))))
+(define (BasicDirectionAIHelper.jnew_2 _name _angleInfo)
+  (define this (new BasicDirectionAIHelper% [jclass "BasicDirectionAIHelper"]))
+  (BasicDirectionAIHelper.jinit_2 this _name _angleInfo)
+  this)
 
 
-function BasicDirectionAIHelper:getName()
-        return self.name
-end
-
-return BasicDirectionAIHelper
 

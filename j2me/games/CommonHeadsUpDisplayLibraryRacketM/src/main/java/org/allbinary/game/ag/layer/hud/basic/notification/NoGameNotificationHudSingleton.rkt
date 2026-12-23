@@ -47,7 +47,7 @@
     (set-field! f_gameNotificationHud this (GameNotificationHud.jstatic_NULL_GAME_NOTIFICATION))
     (let ([_basicHudFactory JR.null][_commonStrings JR.null])
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (set! _commonStrings (CommonStrings.jm_getInstance_0))
             (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION _commonStrings) this (JR.get-field f_CONSTRUCTOR _commonStrings) _e)))])
             (set! _basicHudFactory (BasicHudFactory.jm_getInstance_0))

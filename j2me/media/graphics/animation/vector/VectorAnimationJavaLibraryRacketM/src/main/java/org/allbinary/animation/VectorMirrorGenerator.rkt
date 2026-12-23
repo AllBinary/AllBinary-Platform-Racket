@@ -37,7 +37,7 @@
          ((lambda (_points _width)
     (let ([_pointFactory JR.null][_pointBasicArrayList JR.null][_nextPoints JR.null][_size2 JR.null][_size JR.null][_pointsBasicArrayList JR.null][_index JR.null][_frame JR.null][_newPoints JR.null][_commonStrings JR.null])
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (set! _commonStrings (CommonStrings.jm_getInstance_0))
             (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION _commonStrings) this (JR.get-field f_GET_INSTANCE _commonStrings) _e)
             (jreturn (JR.get-field f_NULL_INT_ARRAY_ARRAY_ARRAY (NullUtil.jm_getInstance_0)))))])

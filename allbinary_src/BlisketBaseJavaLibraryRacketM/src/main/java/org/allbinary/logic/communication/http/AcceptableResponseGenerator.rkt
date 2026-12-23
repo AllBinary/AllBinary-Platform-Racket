@@ -1,87 +1,85 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.logic.communication.http
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.communication.http
 
--- local HttpServletRequest = require("javax.servlet.http.HttpServletRequest")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
+(require racket/class racket/lazy-require
+  "../../../../../allbinary_java.rkt")
+(lazy-require ["../../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.rkt" (LogConfigTypeFactory.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.rkt" (LogConfigTypes.jstatic_LOGGING)])
+(lazy-require ["./AcceptableResponseUtil.rkt" (AcceptableResponseUtil.jm_getInstance_0)])
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define AcceptableResponseGenerator%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.communication.http.AcceptableResponseGenerator")
+    (field [f_logUtil JR.null])
+    (define/public (jm_get_1 _httpServletRequest)
+    (let ([_commonStrings JR.null][_acceptableResponseUtil JR.null][_acceptable JR.null][_result JR.null][_size JR.null][_index JR.null])
+      (let/ec jreturn
+        (set! _commonStrings (CommonStrings.jm_getInstance_0))
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_HTTPERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION _commonStrings) this (JR.get-field f_GET _commonStrings) _e)))
+            (raise _e)))])
+            (set! _acceptableResponseUtil (AcceptableResponseUtil.jm_getInstance_0))
+            (set! _acceptable (JR.send _httpServletRequest jm_getHeader_1 "accept"))
+            (set! _result (JR.send _acceptableResponseUtil jm_getTagName_1 0))
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_HTTP (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat "Request Type: " _acceptable) this (JR.get-field f_GET _commonStrings))))
+            (when (not (JR.null? _acceptable))
+                (begin
+                (set! _size (JR.send _acceptableResponseUtil jm_size_0))
+                (begin
+                    (set! _index 0)
+                    (let/ec jbreak (let jloop () (when (< _index _size)
+                        (let/ec jcontinue
+                    (when (eq? (JR.compareTo _acceptable (JR.send _acceptableResponseUtil jm_get_1 _index)) 0)
+                        (begin
+                        (set! _result (JR.send _acceptableResponseUtil jm_getTagName_1 _index)))))
+                        (set! _index (JR.i32 (+ _index 1))) (jloop)))))))
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_HTTP (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat "Response Type: " _result) this (JR.get-field f_GET _commonStrings))))
+            (jreturn _result)))))))
+(define (AcceptableResponseGenerator.jclassValue) AcceptableResponseGenerator%)
+(JR.registerType "AcceptableResponseGenerator" AcceptableResponseGenerator%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define AcceptableResponseGenerator.jcell_instance 'jnone)
+(define (AcceptableResponseGenerator.jstatic_instance)
+  (when (eq? AcceptableResponseGenerator.jcell_instance 'jnone) (set! AcceptableResponseGenerator.jcell_instance (AcceptableResponseGenerator.jnew_0)))
+  AcceptableResponseGenerator.jcell_instance)
+(define (AcceptableResponseGenerator.jsetstatic_instance value) (set! AcceptableResponseGenerator.jcell_instance value))
 
-local AcceptableResponseGenerator = {}
-AcceptableResponseGenerator.__index = AcceptableResponseGenerator
-AcceptableResponseGenerator.className = "AcceptableResponseGenerator"
+(define (AcceptableResponseGenerator.jinit_0 this)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (let ()
+      (let/ec jreturn (void))))
+(define (AcceptableResponseGenerator.jnew_0)
+  (define this (new AcceptableResponseGenerator% [jclass "AcceptableResponseGenerator"]))
+  (AcceptableResponseGenerator.jinit_0 this)
+  this)
 
-function AcceptableResponseGenerator:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-end
-
-
-function AcceptableResponseGenerator.getInstance()
-        return AcceptableResponseGenerator.instance
-end
-
-
-function AcceptableResponseGenerator.new()
-    local self = setmetatable({}, AcceptableResponseGenerator)
-    self:_init_fields()
-    return self
-end
+(define (AcceptableResponseGenerator.jm_getInstance_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (AcceptableResponseGenerator.jstatic_instance)))))
 
 
--- throws Exception
-function AcceptableResponseGenerator:get(httpServletRequest)
-        local commonStrings = CommonStrings.getInstance()
-        local try_ok, try_error = pcall(function()
-            local acceptableResponseUtil = AcceptableResponseUtil.getInstance()
-            local acceptable = httpServletRequest:getHeader("accept")
-            local result = acceptableResponseUtil:getTagName(0)
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().HTTP) then
-                self.logUtil:putF("Request Type: " .. acceptable, self, commonStrings.GET)
-            end
-            if acceptable ~= nil then
-                local size = acceptableResponseUtil:size()
-                for index = 0, size - 1 do
-                    if ((acceptable < acceptableResponseUtil:get(index) and -1) or (acceptable > acceptableResponseUtil:get(index) and 1) or 0) == 0 then
-                        result = acceptableResponseUtil:getTagName(index)
-                    end
-                end
-            end
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().HTTP) then
-                self.logUtil:putF("Response Type: " .. result, self, commonStrings.GET)
-            end
-            return result
-        end)
-        if not try_ok then
-            local e = try_error
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().HTTPERROR) then
-                self.logUtil:put(commonStrings.EXCEPTION, self, commonStrings.GET, e)
-            end
-            error(e, 0)
-        end
-end
-
-AcceptableResponseGenerator.instance = AcceptableResponseGenerator.new()
-
-return AcceptableResponseGenerator
 

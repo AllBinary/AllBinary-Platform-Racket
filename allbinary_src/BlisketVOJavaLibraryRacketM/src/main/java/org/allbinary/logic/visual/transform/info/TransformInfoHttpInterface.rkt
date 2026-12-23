@@ -1,54 +1,45 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.logic.visual.transform.info
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.visual.transform.info
 
--- local HashMap = require("java.util.HashMap")
--- local PageContext = require("javax.servlet.jsp.PageContext")
-local WeblisketSessionInterface = require("org.allbinary.logic.communication.http.request.session.WeblisketSessionInterface")
-local TransformInfoInterface = require("org.allbinary.logic.visual.transform.info.TransformInfoInterface")
+(require racket/class racket/lazy-require
+  "../../../../../../allbinary_java.rkt"
+  "../../../../../../java/util/HashMap.rkt"
+  "./TransformInfoInterface.rkt")
+(provide (all-defined-out))
+(provide (all-from-out "./TransformInfoInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define TransformInfoHttpInterface%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.visual.transform.info.TransformInfoHttpInterface")
+    (define/public (jm_getWeblisketSession_0)
+      (raise (JR.newException "AbstractMethodError" "getWeblisketSession")))
+    (define/public (jm_getPageContext_0)
+      (raise (JR.newException "AbstractMethodError" "getPageContext")))
+    (define/public (jm_getPropertiesHashMap_0)
+      (raise (JR.newException "AbstractMethodError" "getPropertiesHashMap")))))
+(define (TransformInfoHttpInterface.jclassValue) TransformInfoHttpInterface%)
+(JR.registerType "TransformInfoHttpInterface" TransformInfoHttpInterface%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
--- Java interface
-local TransformInfoHttpInterface = {}
-TransformInfoHttpInterface.__index = TransformInfoHttpInterface
-TransformInfoHttpInterface.className = "TransformInfoHttpInterface"
-setmetatable(TransformInfoHttpInterface, {__index = TransformInfoInterface})
-
-
-function TransformInfoHttpInterface:getWeblisketSession()
-    error("abstract method getWeblisketSession")
-end
-
-
-function TransformInfoHttpInterface:getPageContext()
-    error("abstract method getPageContext")
-end
+(define (TransformInfoHttpInterface.jinit_0 this)
+  (void))
+(define (TransformInfoHttpInterface.jnew_0)
+  (define this (new TransformInfoHttpInterface% [jclass "TransformInfoHttpInterface"]))
+  (TransformInfoHttpInterface.jinit_0 this)
+  this)
 
 
-function TransformInfoHttpInterface:getPropertiesHashMap()
-    error("abstract method getPropertiesHashMap")
-end
-
-return TransformInfoHttpInterface
 

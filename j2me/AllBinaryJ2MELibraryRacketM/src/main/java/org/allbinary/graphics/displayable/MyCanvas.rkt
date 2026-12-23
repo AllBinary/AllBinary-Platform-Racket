@@ -132,10 +132,9 @@
     (define/override (jm_paint_1 _graphics)
     (let ()
       (let/ec jreturn (void))))
-    (define/override (jm_draw_1 _graphics)
-      (if (and (JR.namedInstance? _graphics "Graphics")) (let () 
+    (define/public (jm_draw_1 _graphics)
     (let ()
-      (let/ec jreturn (void)))) (super jm_draw_1 _graphics)))
+      (let/ec jreturn (void))))
     (define/public (jm_hasChild_1 _displayable)
     (let ()
       (let/ec jreturn

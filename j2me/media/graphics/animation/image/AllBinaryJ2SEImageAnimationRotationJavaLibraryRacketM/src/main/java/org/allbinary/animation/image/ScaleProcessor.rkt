@@ -1,69 +1,71 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2022 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.animation.image
+#lang racket/base
+;; 
+;; AllBinary Open License Version 1 
+;; Copyright (c) 2022 AllBinary 
+;;  
+;; By agreeing to this license you and any business entity you represent are 
+;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;  
+;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;  
+;; Created By: Travis Berthelot 
+;;   
+;; Generated Code Do Not Modify
+;; package org.allbinary.animation.image
 
--- local Image = require("javax.microedition.lcdui.Image")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local ImageScaleUtil = require("org.allbinary.media.image.ImageScaleUtil")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
-local ScaleBaseProcessor = require("org.allbinary.animation.image.ScaleBaseProcessor")
+(require racket/class racket/lazy-require
+  "../../../../allbinary_java.rkt"
+  "./ScaleBaseProcessor.rkt")
+(lazy-require ["../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/media/image/ImageScaleUtil.rkt" (ImageScaleUtil.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
+(provide (all-defined-out))
+(provide (all-from-out "./ScaleBaseProcessor.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define ScaleProcessor%
+  (class ScaleBaseProcessor%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.animation.image.ScaleProcessor")
+    (field [f_logUtil JR.null])
+    (field [f_commonStrings JR.null])
+    (field [f_imageScaleUtil JR.null])
+    (define/override (jm_update_8 _originalImage _originalImageArray _ximageToShowArray _unused _scaleX _scaleY _maxScaleX _maxScaleY)
+    (let ()
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this (JR.get-field f_UPDATE (JR.get-field f_commonStrings this)) _e)))])
+            (JR.send (JR.get-field f_imageScaleUtil this) jm_scale2_8 _originalImage _originalImageArray _ximageToShowArray _unused _scaleX _scaleY _maxScaleX _maxScaleY)))))))
+(define (ScaleProcessor.jclassValue) ScaleProcessor%)
+(JR.registerType "ScaleProcessor" ScaleProcessor%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! ScaleProcessor% ScaleBaseProcessor% #f)
 
-local ScaleProcessor = {}
-ScaleProcessor.__index = ScaleProcessor
-ScaleProcessor.className = "ScaleProcessor"
-setmetatable(ScaleProcessor, {__index = ScaleBaseProcessor})
+(define ScaleProcessor.jcell_instanceC 'jnone)
+(define (ScaleProcessor.jstatic_instanceC)
+  (JR.clinitChain ScaleBaseProcessor%)
+  (when (eq? ScaleProcessor.jcell_instanceC 'jnone) (set! ScaleProcessor.jcell_instanceC (ScaleProcessor.jnew_0)))
+  ScaleProcessor.jcell_instanceC)
+(define (ScaleProcessor.jsetstatic_instanceC value)
+  (JR.clinitChain ScaleBaseProcessor%) (set! ScaleProcessor.jcell_instanceC value))
 
-function ScaleProcessor:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.commonStrings = CommonStrings.getInstance()
-    self.imageScaleUtil = ImageScaleUtil.getInstance()
-end
+(define (ScaleProcessor.jinit_0 this)
+  (ScaleBaseProcessor.jinit_0 this)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    (set-field! f_imageScaleUtil this (ImageScaleUtil.jm_getInstance_0))
+  (void))
+(define (ScaleProcessor.jnew_0)
+  (JR.clinitChain ScaleBaseProcessor%)
+  (define this (new ScaleProcessor% [jclass "ScaleProcessor"]))
+  (ScaleProcessor.jinit_0 this)
+  this)
 
-function ScaleProcessor.new()
-    local self = setmetatable(ScaleBaseProcessor.new(), ScaleProcessor)
-    self:_init_fields()
-    return self
-end
+(define (ScaleProcessor.jm_getInstance_0)
+  (JR.clinitChain ScaleBaseProcessor%)
+    (let ()
+      (let/ec jreturn
+        (jreturn (ScaleProcessor.jstatic_instanceC)))))
 
 
-function ScaleProcessor.getInstance()
-        return ScaleProcessor.instanceC
-end
-
-
-function ScaleProcessor:update(originalImage, originalImageArray, ximageToShowArray, unused, scaleX, scaleY, maxScaleX, maxScaleY)
-        local try_ok, try_error = pcall(function()
-            self.imageScaleUtil:scale2(originalImage, originalImageArray, ximageToShowArray, unused, scaleX, scaleY, maxScaleX, maxScaleY)
-        end)
-        if not try_ok then
-            local e = try_error
-            self.logUtil:put(self.commonStrings.EXCEPTION, self, self.commonStrings.UPDATE, e)
-        end
-end
-
-ScaleProcessor.instanceC = ScaleProcessor.new()
-
-return ScaleProcessor
 

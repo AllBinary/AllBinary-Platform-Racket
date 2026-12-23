@@ -1,55 +1,59 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.game.score.remote
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.game.score.remote
+
+(require racket/class racket/lazy-require
+  "../../../../../allbinary_java.rkt")
+(provide (all-defined-out))
+
+(define RemoteHighScoresData%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.score.remote.RemoteHighScoresData")
+    (field [f_HIGH_SCORES JR.null])
+    (field [f_CUSTOMER_USER_NAME JR.null])
+    (field [f_DISPLAY_NAME JR.null])
+    (field [f_SCORE JR.null])
+    (field [f_GAME_INFO JR.null])
+    (field [f_GAME_CONFIGURATION JR.null])))
+(define (RemoteHighScoresData.jclassValue) RemoteHighScoresData%)
+(JR.registerType "RemoteHighScoresData" RemoteHighScoresData%)
+
+(define RemoteHighScoresData.jcell_SINGLETON 'jnone)
+(define (RemoteHighScoresData.jstatic_SINGLETON)
+  (when (eq? RemoteHighScoresData.jcell_SINGLETON 'jnone) (set! RemoteHighScoresData.jcell_SINGLETON (RemoteHighScoresData.jnew_0)))
+  RemoteHighScoresData.jcell_SINGLETON)
+(define (RemoteHighScoresData.jsetstatic_SINGLETON value) (set! RemoteHighScoresData.jcell_SINGLETON value))
+
+(define (RemoteHighScoresData.jinit_0 this)
+    (set-field! f_HIGH_SCORES this "HIGH_SCORES")
+    (set-field! f_CUSTOMER_USER_NAME this "CUSTOMER_USER_NAME")
+    (set-field! f_DISPLAY_NAME this "DISPLAY_NAME")
+    (set-field! f_SCORE this "SCORE")
+    (set-field! f_GAME_INFO this "GAME_INFO")
+    (set-field! f_GAME_CONFIGURATION this "GAME_CONFIGURATION")
+  (void))
+(define (RemoteHighScoresData.jnew_0)
+  (define this (new RemoteHighScoresData% [jclass "RemoteHighScoresData"]))
+  (RemoteHighScoresData.jinit_0 this)
+  this)
+
+(define (RemoteHighScoresData.jm_getInstance_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (RemoteHighScoresData.jstatic_SINGLETON)))))
 
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
-
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local RemoteHighScoresData = {}
-RemoteHighScoresData.__index = RemoteHighScoresData
-RemoteHighScoresData.className = "RemoteHighScoresData"
-
-function RemoteHighScoresData:_init_fields()
-    self.HIGH_SCORES = "HIGH_SCORES"
-    self.CUSTOMER_USER_NAME = "CUSTOMER_USER_NAME"
-    self.DISPLAY_NAME = "DISPLAY_NAME"
-    self.SCORE = "SCORE"
-    self.GAME_INFO = "GAME_INFO"
-    self.GAME_CONFIGURATION = "GAME_CONFIGURATION"
-end
-
-function RemoteHighScoresData.new()
-    local self = setmetatable({}, RemoteHighScoresData)
-    self:_init_fields()
-    return self
-end
-
-
-function RemoteHighScoresData.getInstance()
-        return RemoteHighScoresData.SINGLETON
-end
-
-RemoteHighScoresData.SINGLETON = RemoteHighScoresData.new()
-
-return RemoteHighScoresData
 

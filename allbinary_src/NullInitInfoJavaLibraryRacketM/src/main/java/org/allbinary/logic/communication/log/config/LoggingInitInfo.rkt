@@ -1,154 +1,125 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.logic.communication.log.config
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.communication.log.config
 
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
+(require racket/class racket/lazy-require
+  "../../../../../../allbinary_java.rkt")
+(lazy-require ["../../../../../../org/allbinary/util/BasicArrayListD.rkt" (BasicArrayListD.jnew_0)])
+(provide (all-defined-out))
 
--- Java library Throwable. tostring gives the message like Java getMessage.
-local function java_exception(className, message, cause)
-    if cause == nil and type(message) == "table" then
-        cause = message
-        message = tostring(message)
-    end
-    local exception = {className = className, message = message, cause = cause}
-    function exception:getMessage() return self.message end
-    function exception:getCause() return self.cause end
-    function exception:printStackTrace() print(debug.traceback(tostring(self))) end
-    return setmetatable(exception, {__tostring = function(self) if self.message ~= nil then return tostring(self.message) end return self.className end})
-end
+(define LoggingInitInfo%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.communication.log.config.LoggingInitInfo")
+    (define/public (jm_isValid_0)
+    (let ()
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (jreturn #f)))])
+            (jreturn #t)))))
+    (define/public (jm_getNumberOfLogConfigs_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.send (LoggingInitInfo.jstatic_logConfigInfoList) jm_size_0)))))
+    (define/override (jm_toString_0)
+    (let ()
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (jreturn "Error")))])
+            (jreturn JR.null)))))))
+(define (LoggingInitInfo.jclassValue) LoggingInitInfo%)
+(JR.registerType "LoggingInitInfo" LoggingInitInfo%)
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define LoggingInitInfo.jcell_logConfigInfoList 'jnone)
+(define (LoggingInitInfo.jstatic_logConfigInfoList)
+  (when (eq? LoggingInitInfo.jcell_logConfigInfoList 'jnone) (set! LoggingInitInfo.jcell_logConfigInfoList JR.null))
+  LoggingInitInfo.jcell_logConfigInfoList)
+(define (LoggingInitInfo.jsetstatic_logConfigInfoList value) (set! LoggingInitInfo.jcell_logConfigInfoList value))
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define LoggingInitInfo.jcell_hasRead 'jnone)
+(define (LoggingInitInfo.jstatic_hasRead)
+  (when (eq? LoggingInitInfo.jcell_hasRead 'jnone) (set! LoggingInitInfo.jcell_hasRead #f))
+  LoggingInitInfo.jcell_hasRead)
+(define (LoggingInitInfo.jsetstatic_hasRead value) (set! LoggingInitInfo.jcell_hasRead value))
 
-local LoggingInitInfo = {}
-LoggingInitInfo.__index = LoggingInitInfo
-LoggingInitInfo.className = "LoggingInitInfo"
+(define (LoggingInitInfo.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
+(define (LoggingInitInfo.jnew_0)
+  (define this (new LoggingInitInfo% [jclass "LoggingInitInfo"]))
+  (LoggingInitInfo.jinit_0 this)
+  this)
 
+(define (LoggingInitInfo.jm_write_0)
+    (let ()
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (raise _e)))])
+            (set! LoggingInitInfo.jcell_hasRead #f)))))
 
-function LoggingInitInfo.new()
-    local self = setmetatable({}, LoggingInitInfo)
-    return self
-end
+(define (LoggingInitInfo.jm_read_0)
+    (let ()
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (raise _e)))])
+            (void)))))
 
+(define (LoggingInitInfo.jm_setHasRead_1 _value)
+    (let ()
+      (let/ec jreturn
+        (set! LoggingInitInfo.jcell_hasRead _value))))
 
--- throws Exception
-function LoggingInitInfo.write()
-        local try_ok, try_error = pcall(function()
-            LoggingInitInfo.hasRead = false
-        end)
-        if not try_ok then
-            local e = try_error
-            error(e, 0)
-        end
-end
+(define (LoggingInitInfo.jm_updateIfNeeded_0)
+    (let ()
+      (let/ec jreturn
+        (when (not (LoggingInitInfo.jstatic_hasRead))
+            (begin
+            (LoggingInitInfo.jm_read_0)
+            (set! LoggingInitInfo.jcell_hasRead #t)
+            (when (JR.null? (LoggingInitInfo.jstatic_logConfigInfoList))
+                (begin
+                (raise (JR.newException "Exception" "Read Failed")))))))))
 
+(define (LoggingInitInfo.jm_set_1 _logConfigInfoList)
+    (let ()
+      (let/ec jreturn
+        (set! LoggingInitInfo.jcell_logConfigInfoList _logConfigInfoList))))
 
--- throws Exception
-function LoggingInitInfo.read()
-        local try_ok, try_error = pcall(function()
-        end)
-        if not try_ok then
-            local e = try_error
-            error(e, 0)
-        end
-end
+(define (LoggingInitInfo.jm_get_0)
+    (let ()
+      (let/ec jreturn
+        (LoggingInitInfo.jm_updateIfNeeded_0)
+        (jreturn (LoggingInitInfo.jstatic_logConfigInfoList)))))
 
-
-function LoggingInitInfo.setHasRead(value)
-        LoggingInitInfo.hasRead = value
-end
-
-
--- throws Exception
-function LoggingInitInfo.updateIfNeeded()
-        if not LoggingInitInfo.hasRead then
-            LoggingInitInfo.read()
-            LoggingInitInfo.hasRead = true
-            if LoggingInitInfo.logConfigInfoList == nil then
-                error(java_exception("Exception", "Read Failed"), 0)
-            end
-        end
-end
-
-
-function LoggingInitInfo:isValid()
-        local try_ok, try_error = pcall(function()
-            return true
-        end)
-        if not try_ok then
-            local e = try_error
-            return false
-        end
-end
-
-
-function LoggingInitInfo.set(logConfigInfoList)
-        LoggingInitInfo.logConfigInfoList = logConfigInfoList
-end
-
-
--- throws Exception
-function LoggingInitInfo.get()
-        LoggingInitInfo.updateIfNeeded()
-        return LoggingInitInfo.logConfigInfoList
-end
-
-
--- throws Exception
-function LoggingInitInfo.getTypeList()
-        LoggingInitInfo.updateIfNeeded()
-        local allLogTypeVector = BasicArrayListD.new()
-        local size = LoggingInitInfo.logConfigInfoList:size()
-        for index = 0, size - 1 do
-            local logConfigInfo = LoggingInitInfo.logConfigInfoList.objectArray[index + 1]
-            local logTypeVector = logConfigInfo:getTypeVector()
-            if logConfigInfo:isEnabled() then
-                allLogTypeVector:addAllList(logTypeVector)
-            end
-        end
-        return allLogTypeVector
-end
+(define (LoggingInitInfo.jm_getTypeList_0)
+    (let ([_allLogTypeVector JR.null][_size JR.null][_logConfigInfo JR.null][_logTypeVector JR.null][_index JR.null])
+      (let/ec jreturn
+        (LoggingInitInfo.jm_updateIfNeeded_0)
+        (set! _allLogTypeVector (BasicArrayListD.jnew_0))
+        (set! _size (JR.send (LoggingInitInfo.jstatic_logConfigInfoList) jm_size_0))
+        (begin
+            (set! _index 0)
+            (let/ec jbreak (let jloop () (when (< _index _size)
+                (let/ec jcontinue
+            (set! _logConfigInfo (vector-ref (JR.get-field f_objectArray (LoggingInitInfo.jstatic_logConfigInfoList)) _index))
+            (set! _logTypeVector (JR.send _logConfigInfo jm_getTypeVector_0))
+            (when (JR.send _logConfigInfo jm_isEnabled_0)
+                (begin
+                (JR.send _allLogTypeVector jm_addAllList_1 _logTypeVector))))
+                (set! _index (JR.i32 (+ _index 1))) (jloop)))))
+        (jreturn _allLogTypeVector))))
 
 
--- throws Exception
-function LoggingInitInfo:getNumberOfLogConfigs()
-        return LoggingInitInfo.logConfigInfoList:size()
-end
-
-
-function LoggingInitInfo:toString()
-        local try_ok, try_error = pcall(function()
-            return nil
-        end)
-        if not try_ok then
-            local e = try_error
-            return "Error"
-        end
-end
-LoggingInitInfo.__tostring = function(self) return self:toString() end
-
-LoggingInitInfo.logConfigInfoList = nil
-LoggingInitInfo.hasRead = false
-
-return LoggingInitInfo
 

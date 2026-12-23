@@ -1,114 +1,111 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.media.image.comparison.motion
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.media.image.comparison.motion
 
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
-local StdUtil = require("org.allbinary.logic.StdUtil")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local AllBinaryEventObject = require("org.allbinary.logic.util.event.AllBinaryEventObject")
-local BasicEventHandler = require("org.allbinary.logic.util.event.handler.BasicEventHandler")
-local ImageComparisonResult = require("org.allbinary.media.image.comparison.ImageComparisonResult")
-local ImageComparisonResultsEvent = require("org.allbinary.media.image.comparison.ImageComparisonResultsEvent")
-local ImageComparisonResultsListener = require("org.allbinary.media.image.comparison.ImageComparisonResultsListener")
-local CommonLabels = require("org.allbinary.string.CommonLabels")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
-local TimeDelayHelper = require("org.allbinary.time.TimeDelayHelper")
+(require racket/class racket/lazy-require
+  "../../../../../../allbinary_java.rkt"
+  "../../../../../../org/allbinary/logic/util/event/handler/BasicEventHandler.rkt"
+  "../../../../../../org/allbinary/media/image/comparison/ImageComparisonResultsListener.rkt")
+(lazy-require ["../../../../../../org/allbinary/util/BasicArrayListD.rkt" (BasicArrayListD.jnew_0)])
+(lazy-require ["../../../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/string/CommonLabels.rkt" (CommonLabels.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/time/TimeDelayHelper.rkt" (TimeDelayHelper.jnew_1)])
+(lazy-require ["./AllMotionRectangles.rkt" (AllMotionRectangles.jnew_1)])
+(lazy-require ["./AllMotionRectanglesResultsCacheSingleton.rkt" (AllMotionRectanglesResultsCacheSingleton.jm_getInstance_0)])
+(lazy-require ["./MotionRectanglesResultsFrameCacheable.rkt" (MotionRectanglesResultsFrameCacheable.jnew_2)])
+(lazy-require ["./ConsolidateMotionRectangles.rkt" (ConsolidateMotionRectangles.jnew_1)])
+(lazy-require ["./ConsolidatedMotionRectanglesResultsCacheSingleton.rkt" (ConsolidatedMotionRectanglesResultsCacheSingleton.jm_getInstance_0)])
+(lazy-require ["./ConstrainedMotionRectangles.rkt" (ConstrainedMotionRectangles.jnew_2)])
+(lazy-require ["./ConstrainedMotionRectanglesResultsCacheSingleton.rkt" (ConstrainedMotionRectanglesResultsCacheSingleton.jm_getInstance_0)])
+(lazy-require ["./MotionRectanglesResultsEvent.rkt" (MotionRectanglesResultsEvent.jnew_3)])
+(provide (all-defined-out))
+(provide (all-from-out "../../../../../../org/allbinary/logic/util/event/handler/BasicEventHandler.rkt"))
+(provide (all-from-out "../../../../../../org/allbinary/media/image/comparison/ImageComparisonResultsListener.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define MotionRectanglesWorker%
+  (class BasicEventHandler%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.image.comparison.motion.MotionRectanglesWorker")
+    (field [f_imageComparisonInfoVector JR.null])
+    (field [f_motionRectangleConstraintsInterface JR.null])
+    (field [f_index 0])
+    (field [f_running #f])
+    (define/public (jm_onImageComparisonResultsEvent_1 _imageComparisonResultsEvent)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_imageComparisonInfoVector this) jm_add_1 _imageComparisonResultsEvent)
+        (JR.send this jm_run_0))))
+    (define/public (jm_onEvent_1 _allBinaryEventObject)
+    (let ()
+      (let/ec jreturn
+        (JR.send this jm_onImageComparisonResultsEvent_1 _allBinaryEventObject))))
+    (define/public (jm_isRunning_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_running this)))))
+    (define/public (jm_setRunning_1 _running)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_running this _running))))
+    (define/public (jm_run_0)
+    (let ([_timeHelper JR.null][_imageComparisonResultsEvent JR.null][_imageComparisonInfo JR.null][_allMotionRectangles JR.null][_consolidatedMotionRectangles JR.null][_constrainedMotionRectangles JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this (JR.get-field f_RUN (JR.get-field f_commonStrings this)) _e)))])
+            (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.get-field f_START (JR.get-field f_commonStrings this)) this (JR.get-field f_RUN (JR.get-field f_commonStrings this)))
+            (JR.send this jm_setRunning_1 #t)
+            (set! _timeHelper (TimeDelayHelper.jnew_1 1000))
+            (JR.send _timeHelper jm_setStartTimeTNT_0)
+            (set! _imageComparisonResultsEvent (JR.send (JR.get-field f_imageComparisonInfoVector this) jm_get_1 0))
+            (set! _imageComparisonInfo (JR.send _imageComparisonResultsEvent jm_getImageComparisonResult_0))
+            (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.send _imageComparisonInfo jm_toString_0) this (JR.get-field f_RUN (JR.get-field f_commonStrings this)))
+            (set! _allMotionRectangles (AllMotionRectangles.jnew_1 _imageComparisonInfo))
+            (JR.send (AllMotionRectanglesResultsCacheSingleton.jm_getInstance_0) jm_add_1 (MotionRectanglesResultsFrameCacheable.jnew_2 _allMotionRectangles (JR.send _imageComparisonInfo jm_getFrameTwo_0)))
+            (set! _consolidatedMotionRectangles (ConsolidateMotionRectangles.jnew_1 _allMotionRectangles))
+            (JR.send (ConsolidatedMotionRectanglesResultsCacheSingleton.jm_getInstance_0) jm_add_1 (MotionRectanglesResultsFrameCacheable.jnew_2 _consolidatedMotionRectangles (JR.send _imageComparisonInfo jm_getFrameTwo_0)))
+            (set! _constrainedMotionRectangles (ConstrainedMotionRectangles.jnew_2 (JR.get-field f_motionRectangleConstraintsInterface this) _consolidatedMotionRectangles))
+            (JR.send _constrainedMotionRectangles jm_applyMotionRectangleConstraints_1 _consolidatedMotionRectangles)
+            (JR.send (ConstrainedMotionRectanglesResultsCacheSingleton.jm_getInstance_0) jm_add_1 (MotionRectanglesResultsFrameCacheable.jnew_2 _constrainedMotionRectangles (JR.send _imageComparisonInfo jm_getFrameTwo_0)))
+            (JR.send this jm_fireEvent_1 (MotionRectanglesResultsEvent.jnew_3 this (JR.send _imageComparisonInfo jm_getFrameTwo_0) _constrainedMotionRectangles))
+            (JR.send (JR.get-field f_imageComparisonInfoVector this) jm_remove_1 _imageComparisonResultsEvent)
+            (JR.update! (JR.get-field f_index this) jold (JR.i64 (+ jold 1)))
+            (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat (JR.get-field f_ELAPSED (CommonLabels.jm_getInstance_0)) (JR.str (JR.send _timeHelper jm_getElapsedTNT_0))) this (JR.get-field f_RUN (JR.get-field f_commonStrings this)))
+            (JR.send this jm_setRunning_1 #f)
+            (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.get-field f_END (JR.get-field f_commonStrings this)) this (JR.get-field f_RUN (JR.get-field f_commonStrings this)))))))))
+(define (MotionRectanglesWorker.jclassValue) MotionRectanglesWorker%)
+(JR.registerType "MotionRectanglesWorker" MotionRectanglesWorker%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! MotionRectanglesWorker% BasicEventHandler% #f)
 
-local MotionRectanglesWorker = {}
-MotionRectanglesWorker.__index = MotionRectanglesWorker
-MotionRectanglesWorker.className = "MotionRectanglesWorker"
-setmetatable(MotionRectanglesWorker, {__index = BasicEventHandler})
-
-function MotionRectanglesWorker:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.commonStrings = CommonStrings.getInstance()
-    self.imageComparisonInfoVector = BasicArrayListD.new()
-    self.motionRectangleConstraintsInterface = nil
-    self.index = 0
-    self.running = false
-end
-
-
-function MotionRectanglesWorker.new(motionRectangleConstraintsInterface)
-    local self = setmetatable(BasicEventHandler.new(), MotionRectanglesWorker)
-    self:_init_fields()
-        self.motionRectangleConstraintsInterface = motionRectangleConstraintsInterface
-    return self
-end
+(define (MotionRectanglesWorker.jinit_1 this _motionRectangleConstraintsInterface)
+  (BasicEventHandler.jinit_0 this)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    (set-field! f_imageComparisonInfoVector this (BasicArrayListD.jnew_0))
+    
+    
+    
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_motionRectangleConstraintsInterface this _motionRectangleConstraintsInterface))))
+(define (MotionRectanglesWorker.jnew_1 _motionRectangleConstraintsInterface)
+  (JR.clinitChain BasicEventHandler%)
+  (define this (new MotionRectanglesWorker% [jclass "MotionRectanglesWorker"]))
+  (MotionRectanglesWorker.jinit_1 this _motionRectangleConstraintsInterface)
+  this)
 
 
-function MotionRectanglesWorker:onImageComparisonResultsEvent(imageComparisonResultsEvent)
-        self.imageComparisonInfoVector:add(imageComparisonResultsEvent)
-        self:run()
-end
-
-
-function MotionRectanglesWorker:onEvent(allBinaryEventObject)
-        self:onImageComparisonResultsEvent(allBinaryEventObject)
-end
-
-
-function MotionRectanglesWorker:isRunning()
-        return self.running
-end
-
-
-function MotionRectanglesWorker:setRunning(running)
-        self.running = running
-end
-
-
-function MotionRectanglesWorker:run()
-        local try_ok, try_error = pcall(function()
-            self.logUtil:putF(self.commonStrings.START, self, self.commonStrings.RUN)
-            self:setRunning(true)
-            local timeHelper = TimeDelayHelper.new(1000)
-            timeHelper:setStartTimeTNT()
-            local imageComparisonResultsEvent = self.imageComparisonInfoVector:get(0)
-            local imageComparisonInfo = imageComparisonResultsEvent:getImageComparisonResult()
-            self.logUtil:putF(tostring(imageComparisonInfo), self, self.commonStrings.RUN)
-            local allMotionRectangles = AllMotionRectangles.new(imageComparisonInfo)
-            AllMotionRectanglesResultsCacheSingleton.getInstance():add(MotionRectanglesResultsFrameCacheable.new(allMotionRectangles, imageComparisonInfo:getFrameTwo()))
-            local consolidatedMotionRectangles = ConsolidateMotionRectangles.new(allMotionRectangles)
-            ConsolidatedMotionRectanglesResultsCacheSingleton.getInstance():add(MotionRectanglesResultsFrameCacheable.new(consolidatedMotionRectangles, imageComparisonInfo:getFrameTwo()))
-            local constrainedMotionRectangles = ConstrainedMotionRectangles.new(self.motionRectangleConstraintsInterface, consolidatedMotionRectangles)
-            constrainedMotionRectangles:applyMotionRectangleConstraints(consolidatedMotionRectangles)
-            ConstrainedMotionRectanglesResultsCacheSingleton.getInstance():add(MotionRectanglesResultsFrameCacheable.new(constrainedMotionRectangles, imageComparisonInfo:getFrameTwo()))
-            self:fireEvent(MotionRectanglesResultsEvent.new(self, imageComparisonInfo:getFrameTwo(), constrainedMotionRectangles))
-            self.imageComparisonInfoVector:remove(imageComparisonResultsEvent)
-            self.index = self.index + 1
-            self.logUtil:putF(CommonLabels.getInstance().ELAPSED + timeHelper:getElapsedTNT(), self, self.commonStrings.RUN)
-            self:setRunning(false)
-            self.logUtil:putF(self.commonStrings.END, self, self.commonStrings.RUN)
-        end)
-        if not try_ok then
-            local e = try_error
-            self.logUtil:put(self.commonStrings.EXCEPTION, self, self.commonStrings.RUN, e)
-        end
-end
-
-return MotionRectanglesWorker
 

@@ -1,45 +1,44 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.gui.dialog
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.gui.dialog
 
-local CloseJDialogListenerInterface = require("org.allbinary.gui.dialog.CloseJDialogListenerInterface")
+(require racket/class racket/lazy-require
+  "../../../../allbinary_java.rkt"
+  "../../../../java/lang/System.rkt"
+  "./CloseJDialogListenerInterface.rkt")
+(provide (all-defined-out))
+(provide (all-from-out "./CloseJDialogListenerInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define ExitCloseListener%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.gui.dialog.ExitCloseListener")
+    (define/public (jm_onClose_0)
+    (let ()
+      (let/ec jreturn
+        (System.jm_exit_1 (JR.i32 (- 1))))))))
+(define (ExitCloseListener.jclassValue) ExitCloseListener%)
+(JR.registerType "ExitCloseListener" ExitCloseListener%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local ExitCloseListener = {}
-ExitCloseListener.__index = ExitCloseListener
-ExitCloseListener.className = "ExitCloseListener"
-
-
-function ExitCloseListener.new()
-    local self = setmetatable({}, ExitCloseListener)
-    return self
-end
+(define (ExitCloseListener.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
+(define (ExitCloseListener.jnew_0)
+  (define this (new ExitCloseListener% [jclass "ExitCloseListener"]))
+  (ExitCloseListener.jinit_0 this)
+  this)
 
 
-function ExitCloseListener:onClose()
-        os.exit(-1)
-end
-
-return ExitCloseListener
 

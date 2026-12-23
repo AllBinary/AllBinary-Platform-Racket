@@ -21,10 +21,12 @@
 (define GDLazyResources%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.gd.resource.GDLazyResources")
     (field [f_imageResourceWidthArray JR.null])
     (field [f_imageResourceHeightArray JR.null])
     (field [f_requiredResourcesBeforeLoadingArray JR.null])))
 (define (GDLazyResources.jclassValue) GDLazyResources%)
+(JR.registerType "GDLazyResources" GDLazyResources%)
 
 (define GDLazyResources.jcell_instance 'jnone)
 (define (GDLazyResources.jstatic_instance)

@@ -1,99 +1,81 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.business.user.commerce.shipping
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.business.user.commerce.shipping
 
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
-local StoreFrontInterface = require("org.allbinary.business.context.modules.storefront.StoreFrontInterface")
-local ShippingInterface = require("org.allbinary.business.user.commerce.shipping.modules.ShippingInterface")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local AbeClientInformationInterface = require("org.allbinary.logic.system.security.licensing.AbeClientInformationInterface")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
-local ShippingMethodsInterface = require("org.allbinary.business.user.commerce.shipping.ShippingMethodsInterface")
+(require racket/class racket/lazy-require
+  "../../../../../../allbinary_java.rkt"
+  "./ShippingMethodsInterface.rkt")
+(lazy-require ["../../../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.rkt" (LogConfigTypeFactory.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.rkt" (LogConfigTypes.jstatic_LOGGING)])
+(lazy-require ["./ShippingMethodsFactory.rkt" (ShippingMethodsFactory.jnew_2)])
+(provide (all-defined-out))
+(provide (all-from-out "./ShippingMethodsInterface.rkt"))
 
--- Java library Throwable. tostring gives the message like Java getMessage.
-local function java_exception(className, message, cause)
-    if cause == nil and type(message) == "table" then
-        cause = message
-        message = tostring(message)
-    end
-    local exception = {className = className, message = message, cause = cause}
-    function exception:getMessage() return self.message end
-    function exception:getCause() return self.cause end
-    function exception:printStackTrace() print(debug.traceback(tostring(self))) end
-    return setmetatable(exception, {__tostring = function(self) if self.message ~= nil then return tostring(self.message) end return self.className end})
-end
+(define ShippingMethods%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.business.user.commerce.shipping.ShippingMethods")
+    (field [f_logUtil JR.null])
+    (field [f_commonStrings JR.null])
+    (field [f_shippingVector JR.null])
+    (field [f_defaultShippingMethodInterface JR.null])
+    (define/public (jm_get_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_shippingVector this)))))
+    (define/public (jm_getShippingInterface_1 _name)
+    (let ([_shipping JR.null][_size JR.null][_index JR.null][_error JR.null])
+      (let/ec jreturn
+        (set! _shipping JR.null)
+        (set! _size (JR.send (JR.get-field f_shippingVector this) jm_size_0))
+        (begin
+            (set! _index 0)
+            (let/ec jbreak (let jloop () (when (< _index _size)
+                (let/ec jcontinue
+            (set! _shipping (JR.send (JR.get-field f_shippingVector this) jm_get_1 _index))
+            (when (eq? (JR.compareTo _name (JR.send _shipping jm_getName_0)) 0)
+                (begin
+                (jreturn _shipping))))
+                (set! _index (JR.i32 (+ _index 1))) (jloop)))))
+        (set! _error (JR.concat "Error Finding Shipping: " _name))
+        (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SHIPPINGERROR (LogConfigTypeFactory.jm_getInstance_0)))
+            (begin
+            (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this "getShippingInterface(String name)")))
+        (raise (JR.newException "Exception" _error)))))
+    (define/public (jm_getDefault_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_defaultShippingMethodInterface this)))))))
+(define (ShippingMethods.jclassValue) ShippingMethods%)
+(JR.registerType "ShippingMethods" ShippingMethods%)
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
-
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local ShippingMethods = {}
-ShippingMethods.__index = ShippingMethods
-ShippingMethods.className = "ShippingMethods"
-
-function ShippingMethods:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.commonStrings = CommonStrings.getInstance()
-    self.shippingVector = nil
-    self.defaultShippingMethodInterface = nil
-end
-
-
-function ShippingMethods.new(abeClientInformation, storeFrontInterface)
-    local self = setmetatable({}, ShippingMethods)
-    self:_init_fields()
-        self.defaultShippingMethodInterface = ShippingMethodsFactory.new(abeClientInformation, storeFrontInterface):getDefaultInstance()
-        self.shippingVector = ShippingMethodsFactory.new(abeClientInformation, storeFrontInterface):getInstance()
-    return self
-end
-
-
-function ShippingMethods:get()
-        return self.shippingVector
-end
-
-
--- throws Exception
-function ShippingMethods:getShippingInterface(name)
-        local shipping = nil
-        local size = self.shippingVector:size()
-        for index = 0, size - 1 do
-            shipping = self.shippingVector:get(index)
-            if ((name < shipping:getName() and -1) or (name > shipping:getName() and 1) or 0) == 0 then
-                return shipping
-            end
-        end
-        local error = "Error Finding Shipping: " .. name
-        if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SHIPPINGERROR) then
-            self.logUtil:putF(self.commonStrings.EXCEPTION, self, "getShippingInterface(String name)")
-        end
-        error(java_exception("Exception", error), 0)
-end
+(define (ShippingMethods.jinit_2 this _abeClientInformation _storeFrontInterface)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    
+    
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_defaultShippingMethodInterface this (JR.send (ShippingMethodsFactory.jnew_2 _abeClientInformation _storeFrontInterface) jm_getDefaultInstance_0))
+        (JR.set-field! f_shippingVector this (JR.send (ShippingMethodsFactory.jnew_2 _abeClientInformation _storeFrontInterface) jm_getInstance_0)))))
+(define (ShippingMethods.jnew_2 _abeClientInformation _storeFrontInterface)
+  (define this (new ShippingMethods% [jclass "ShippingMethods"]))
+  (ShippingMethods.jinit_2 this _abeClientInformation _storeFrontInterface)
+  this)
 
 
--- throws Exception
-function ShippingMethods:getDefault()
-        return self.defaultShippingMethodInterface
-end
-
-return ShippingMethods
 

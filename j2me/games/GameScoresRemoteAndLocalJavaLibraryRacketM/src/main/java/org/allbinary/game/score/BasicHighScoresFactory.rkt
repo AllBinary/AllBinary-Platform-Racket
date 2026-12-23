@@ -1,127 +1,122 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.game.score
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.game.score
 
-local ARunnable = require("org.allbinary.thread.ARunnable")
-local BasicHighScoresGameInfoFactory = require("org.allbinary.game.BasicHighScoresGameInfoFactory")
-local GameInfo = require("org.allbinary.game.GameInfo")
-local GameType = require("org.allbinary.game.GameType")
-local GameTypeFactory = require("org.allbinary.game.GameTypeFactory")
-local RemoteHighScores = require("org.allbinary.game.score.remote.RemoteHighScores")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local BooleanFactory = require("org.allbinary.logic.java.bool.BooleanFactory")
-local SoftwareInformation = require("org.allbinary.logic.system.SoftwareInformation")
-local AbeClientInformationInterface = require("org.allbinary.logic.system.security.licensing.AbeClientInformationInterface")
-local SecondaryThreadPool = require("org.allbinary.thread.SecondaryThreadPool")
-local HighScoresBase = require("org.allbinary.game.score.HighScoresBase")
+(require racket/class racket/lazy-require
+  "../../../../allbinary_java.rkt"
+  "./HighScoresBase.rkt")
+(lazy-require ["../../../../org/allbinary/thread/ARunnable.rkt" (ARunnable.jnew_0 ARunnable.jclassValue ARunnable.jinit_0)])
+(lazy-require ["../../../../org/allbinary/game/BasicHighScoresGameInfoFactory.rkt" (BasicHighScoresGameInfoFactory.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/game/GameTypeFactory.rkt" (GameTypeFactory.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/game/score/remote/RemoteHighScores.rkt" (RemoteHighScores.jm_getInstancePreload_7)])
+(lazy-require ["../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/logic/java/bool/BooleanFactory.rkt" (BooleanFactory.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/thread/SecondaryThreadPool.rkt" (SecondaryThreadPool.jm_getInstance_0)])
+(lazy-require ["./RecordStoreHighScores.rkt" (RecordStoreHighScores.jm_getInstance_6)])
+(lazy-require ["./ScoreComparator.rkt" (ScoreComparator.jnew_1)])
+(lazy-require ["./LastFetchHighScoresFactory.rkt" (LastFetchHighScoresFactory.jm_getInstance_0)])
+(lazy-require ["./HighScoresHelper2.rkt" (HighScoresHelper2.jnew_0)])
+(provide (all-defined-out))
+(provide (all-from-out "./HighScoresBase.rkt"))
 
-local function java_new_array(default, size, ...)
-    local array = {n = size}
-    for index = 1, size do
-        if select("#", ...) > 0 then array[index] = java_new_array(default, ...) else array[index] = default end
-    end
-    return array
-end
+(define BasicHighScoresFactory%
+  (class HighScoresBase%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.score.BasicHighScoresFactory")
+    (field [f_logUtil JR.null])
+    (field [f_abeClientInformation JR.null])
+    (field [f_softwareInformation JR.null])
+    (field [f_highScoresArray JR.null])
+    (field [f_TOP JR.null])
+    (field [f_SCORES JR.null])
+    (field [f_PERSONAL_HIGH_SCORES JR.null])
+    (field [f_WORLD_TOP_SCORES JR.null])
+    (field [f_FETCH JR.null])
+    (define/override (jm_fetchHighScores_2 _gameInfo _highScoresResultsListener)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_logUtil this) jm_putF_3 "Getting Remote/Local HighScores" this (JR.get-field f_FETCH this))
+        (JR.send this jm_fetchHighScoresPreload_3 _gameInfo _highScoresResultsListener #t))))
+    (define/override (jm_fetchHighScoresPreload_3 _gameInfo _highScoresResultsListener _preload)
+    (let ([_logUtil JR.null][_gameType JR.null][_gameTypeFactory JR.null][_gameInfo2 JR.null])
+      (let/ec jreturn
+        (JR.send (SecondaryThreadPool.jm_getInstance_0) jm_runTask_1 (let* (
+      [janon_m1 (lambda (janonSelf)
+    (let ([_logUtil JR.null][_gameType JR.null][_gameTypeFactory JR.null][_gameInfo2 JR.null])
+      (let/ec jreturn
+                (set! _logUtil (LogUtil.jm_getInstance_0))
+                (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+                    (send _logUtil jm_put_4 (get-field f_EXCEPTION (get-field f_commonStrings this)) janonSelf (get-field f_FETCH this) _e)))])
+                    (send _logUtil jm_putF_3 (get-field f_START (get-field f_commonStrings this)) janonSelf (get-field f_FETCH this))
+                    (vector-set! (get-field f_highScoresArray this) 0 (RecordStoreHighScores.jm_getInstance_6 (get-field f_abeClientInformation this) _gameInfo (get-field f_TOP this) (get-field f_PERSONAL_HIGH_SCORES this) (get-field f_SCORES this) (ScoreComparator.jnew_1 #t)))
+                    (set! _gameType (send _gameInfo jm_getGameType_0))
+                    (set! _gameTypeFactory (GameTypeFactory.jm_getInstance_0))
+                    (set! _gameInfo2 _gameInfo)
+                    (if (or (eq? _gameType (get-field f_SINGLE_PLAYER _gameTypeFactory)) (eq? _gameType (get-field f_BOT _gameTypeFactory)))
+                        (begin
+                        (set! _gameInfo2 (get-field f_SINGLE_PLAYER_SERVER (BasicHighScoresGameInfoFactory.jm_getInstance_0))))
+                        (when (eq? _gameType (get-field f_MULTI_PLAYER _gameTypeFactory))
+                        (begin
+                        (set! _gameInfo2 (get-field f_MULTI_PLAYER_SERVER (BasicHighScoresGameInfoFactory.jm_getInstance_0))))))
+                    (vector-set! (get-field f_highScoresArray this) 1 (RemoteHighScores.jm_getInstancePreload_7 (get-field f_abeClientInformation this) (get-field f_softwareInformation this) _gameInfo2 (get-field f_WORLD_TOP_SCORES this) (get-field f_SCORES this) (get-field f_FALSE (BooleanFactory.jm_getInstance_0)) _preload))
+                    (send _logUtil jm_putF_3 (get-field f_END (get-field f_commonStrings this)) janonSelf (get-field f_FETCH this))
+                    (set-field! f_highScoresArray (LastFetchHighScoresFactory.jm_getInstance_0) (get-field f_highScoresArray this))
+                    (send _highScoresResultsListener jm_setHighScoresArray_1 (get-field f_highScoresArray this))))))]
+      [janon (new (class (ARunnable.jclassValue) (super-new)
+        (define/override (jm_run_0) (janon_m1 this))) [jclass "ARunnable"])])
+    (JR.clinitChain (ARunnable.jclassValue))
+    (ARunnable.jinit_0 janon)
+    janon)))))
+    (define/override (jm_createHighScoresHelper_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (HighScoresHelper2.jnew_0)))))))
+(define (BasicHighScoresFactory.jclassValue) BasicHighScoresFactory%)
+(JR.registerType "BasicHighScoresFactory" BasicHighScoresFactory%)
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(JR.registerClass! BasicHighScoresFactory% HighScoresBase% #f)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define (BasicHighScoresFactory.jinit_2 this _abeClientInformation _softwareInformation)
+  (HighScoresBase.jinit_0 this)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    
+    
+    (set-field! f_highScoresArray this (JR.newArray JR.null 2))
+    (set-field! f_TOP this "Top")
+    (set-field! f_SCORES this "Scores")
+    (set-field! f_PERSONAL_HIGH_SCORES this "Personal Top Scores")
+    (set-field! f_WORLD_TOP_SCORES this "World Top Scores")
+    (set-field! f_FETCH this "fetchHighScores")
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_abeClientInformation this _abeClientInformation)
+        (JR.set-field! f_softwareInformation this _softwareInformation))))
+(define (BasicHighScoresFactory.jnew_2 _abeClientInformation _softwareInformation)
+  (JR.clinitChain HighScoresBase%)
+  (define this (new BasicHighScoresFactory% [jclass "BasicHighScoresFactory"]))
+  (BasicHighScoresFactory.jinit_2 this _abeClientInformation _softwareInformation)
+  this)
 
-local BasicHighScoresFactory = {}
-BasicHighScoresFactory.__index = BasicHighScoresFactory
-BasicHighScoresFactory.className = "BasicHighScoresFactory"
-setmetatable(BasicHighScoresFactory, {__index = HighScoresBase})
-
-function BasicHighScoresFactory:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.abeClientInformation = nil
-    self.softwareInformation = nil
-    self.highScoresArray = java_new_array(nil, 2)
-    self.TOP = "Top"
-    self.SCORES = "Scores"
-    self.PERSONAL_HIGH_SCORES = "Personal Top Scores"
-    self.WORLD_TOP_SCORES = "World Top Scores"
-    self.FETCH = "fetchHighScores"
-end
-
-
-function BasicHighScoresFactory.new(abeClientInformation, softwareInformation)
-    local self = setmetatable(HighScoresBase.new(), BasicHighScoresFactory)
-    self:_init_fields()
-        self.abeClientInformation = abeClientInformation
-        self.softwareInformation = softwareInformation
-    return self
-end
-
-
-function BasicHighScoresFactory:fetchHighScores(gameInfo, highScoresResultsListener)
-        self.logUtil:putF("Getting Remote/Local HighScores", self, self.FETCH)
-        self:fetchHighScoresPreload(gameInfo, highScoresResultsListener, true)
-end
-
-
-function BasicHighScoresFactory:fetchHighScoresPreload(gameInfo, highScoresResultsListener, preload)
-        SecondaryThreadPool.getInstance():runTask((function()
-            local o = ARunnable.new and ARunnable.new() or setmetatable({}, {__index = ARunnable})
-            
-
-            function o:run()
-                local logUtil = LogUtil.getInstance()
-                local try_ok, try_error = pcall(function()
-                    logUtil:putF(self.commonStrings.START, self, self.FETCH)
-                    self.highScoresArray[1] = RecordStoreHighScores.getInstance(self.abeClientInformation, gameInfo, self.TOP, self.PERSONAL_HIGH_SCORES, self.SCORES, ScoreComparator.new(true))
-                    local gameType = gameInfo:getGameType()
-                    local gameTypeFactory = GameTypeFactory.getInstance()
-                    local gameInfo2 = gameInfo
-                    if gameType == gameTypeFactory.SINGLE_PLAYER or gameType == gameTypeFactory.BOT then
-                        gameInfo2 = BasicHighScoresGameInfoFactory.getInstance().SINGLE_PLAYER_SERVER
-                    elseif gameType == gameTypeFactory.MULTI_PLAYER then
-                        gameInfo2 = BasicHighScoresGameInfoFactory.getInstance().MULTI_PLAYER_SERVER
-                    end
-                    self.highScoresArray[2] = RemoteHighScores.getInstancePreload(self.abeClientInformation, self.softwareInformation, gameInfo2, self.WORLD_TOP_SCORES, self.SCORES, BooleanFactory.getInstance().FALSE, preload)
-                    logUtil:putF(self.commonStrings.END, self, self.FETCH)
-                    LastFetchHighScoresFactory.getInstance().highScoresArray = self.highScoresArray
-                    highScoresResultsListener:setHighScoresArray(self.highScoresArray)
-                end)
-                if not try_ok then
-                    local e = try_error
-                    logUtil:put(self.commonStrings.EXCEPTION, self, self.FETCH, e)
-                end
-            end
-            return o
-        end)())
-end
-
-
-function BasicHighScoresFactory:createHighScoresHelper()
-        return HighScoresHelper2.new()
-end
+(define (BasicHighScoresFactory.jm_loaded_1 _index2)
+  (JR.clinitChain HighScoresBase%)
+    (let ()
+      (let/ec jreturn
+        (when (>= _index2 0)
+            (begin
+            (jreturn #t)))
+        (jreturn #f))))
 
 
-function BasicHighScoresFactory.loaded(index2)
-        if index2 >= 0 then
-            return true
-        end
-        return false
-end
-
-return BasicHighScoresFactory
 

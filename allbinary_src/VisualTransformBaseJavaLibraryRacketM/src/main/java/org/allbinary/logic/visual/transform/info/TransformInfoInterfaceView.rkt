@@ -1,55 +1,48 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.logic.visual.transform.info
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.visual.transform.info
 
-local DomNodeInterface = require("org.allbinary.data.tree.dom.DomNodeInterface")
-local ModDomHelper = require("org.allbinary.data.tree.dom.ModDomHelper")
-local Document = require("org.w3c.dom.Document")
-local Node = require("org.w3c.dom.Node")
+(require racket/class racket/lazy-require
+  "../../../../../../allbinary_java.rkt"
+  "../../../../../../org/allbinary/data/tree/dom/DomNodeInterface.rkt")
+(lazy-require ["../../../../../../org/allbinary/data/tree/dom/ModDomHelper.rkt" (ModDomHelper.jm_createNameValueNodes_3)])
+(lazy-require ["./TransformInfoData.rkt" (TransformInfoData.jm_getInstance_0)])
+(provide (all-defined-out))
+(provide (all-from-out "../../../../../../org/allbinary/data/tree/dom/DomNodeInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define TransformInfoInterfaceView%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.visual.transform.info.TransformInfoInterfaceView")
+    (field [f_transformInfoInterface JR.null])
+    (define/public (jm_toXmlNode_1 _document)
+    (let ()
+      (let/ec jreturn
+        (jreturn (ModDomHelper.jm_createNameValueNodes_3 _document (JR.get-field f_NAME (TransformInfoData.jm_getInstance_0)) (JR.send (JR.get-field f_transformInfoInterface this) jm_toHashMap_0))))))))
+(define (TransformInfoInterfaceView.jclassValue) TransformInfoInterfaceView%)
+(JR.registerType "TransformInfoInterfaceView" TransformInfoInterfaceView%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local TransformInfoInterfaceView = {}
-TransformInfoInterfaceView.__index = TransformInfoInterfaceView
-TransformInfoInterfaceView.className = "TransformInfoInterfaceView"
-
-function TransformInfoInterfaceView:_init_fields()
-    self.transformInfoInterface = nil
-end
-
-
-function TransformInfoInterfaceView.new(transformInfoInterface)
-    local self = setmetatable({}, TransformInfoInterfaceView)
-    self:_init_fields()
-        self.transformInfoInterface = transformInfoInterface
-    return self
-end
+(define (TransformInfoInterfaceView.jinit_1 this _transformInfoInterface)
+    
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_transformInfoInterface this _transformInfoInterface))))
+(define (TransformInfoInterfaceView.jnew_1 _transformInfoInterface)
+  (define this (new TransformInfoInterfaceView% [jclass "TransformInfoInterfaceView"]))
+  (TransformInfoInterfaceView.jinit_1 this _transformInfoInterface)
+  this)
 
 
--- throws Exception
-function TransformInfoInterfaceView:toXmlNode(document)
-        return ModDomHelper.createNameValueNodes(document, TransformInfoData.getInstance().NAME, self.transformInfoInterface:toHashMap())
-end
-
-return TransformInfoInterfaceView
 

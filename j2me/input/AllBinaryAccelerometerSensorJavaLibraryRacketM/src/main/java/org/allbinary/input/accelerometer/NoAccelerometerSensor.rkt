@@ -24,6 +24,7 @@
 (define NoAccelerometerSensor%
   (class AllBinaryOrientationSensor%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.input.accelerometer.NoAccelerometerSensor")
     (define/override (jm_getOrientation_0)
     (let ()
       (let/ec jreturn
@@ -32,6 +33,7 @@
     (let ()
       (let/ec jreturn (void))))))
 (define (NoAccelerometerSensor.jclassValue) NoAccelerometerSensor%)
+(JR.registerType "NoAccelerometerSensor" NoAccelerometerSensor%)
 
 (JR.registerClass! NoAccelerometerSensor% AllBinaryOrientationSensor% #f)
 

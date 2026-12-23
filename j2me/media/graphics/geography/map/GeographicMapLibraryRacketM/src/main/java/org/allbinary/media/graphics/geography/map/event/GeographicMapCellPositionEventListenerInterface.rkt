@@ -23,11 +23,13 @@
 (define GeographicMapCellPositionEventListenerInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.graphics.geography.map.event.GeographicMapCellPositionEventListenerInterface")
     (define/public (jm_onGeographicMapCellPositionEvent_1 _geographicMapCellPositionEvent)
       (raise (JR.newException "AbstractMethodError" "onGeographicMapCellPositionEvent")))
     (define/public (jm_onRemoveGeographicMapCellPositionEvent_1 _geographicMapCellPositionEvent)
       (raise (JR.newException "AbstractMethodError" "onRemoveGeographicMapCellPositionEvent")))))
 (define (GeographicMapCellPositionEventListenerInterface.jclassValue) GeographicMapCellPositionEventListenerInterface%)
+(JR.registerType "GeographicMapCellPositionEventListenerInterface" GeographicMapCellPositionEventListenerInterface%)
 
 (define (GeographicMapCellPositionEventListenerInterface.jinit_0 this)
   (void))

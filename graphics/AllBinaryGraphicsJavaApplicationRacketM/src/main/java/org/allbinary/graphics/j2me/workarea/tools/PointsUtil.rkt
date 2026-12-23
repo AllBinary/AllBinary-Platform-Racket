@@ -1,55 +1,54 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.graphics.j2me.workarea.tools
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.graphics.j2me.workarea.tools
 
-local VectorRotationGenerator = require("org.allbinary.animation.VectorRotationGenerator")
-local GPoint = require("org.allbinary.graphics.GPoint")
-local AngleFactory = require("org.allbinary.math.AngleFactory")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
+(require racket/class racket/lazy-require
+  "../../../../../../allbinary_java.rkt"
+  "../../../../../../java/lang/Double.rkt")
+(lazy-require ["../../../../../../org/allbinary/animation/VectorRotationGenerator.rkt" (VectorRotationGenerator.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/math/AngleFactory.rkt" (AngleFactory.jm_getInstance_0)])
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define PointsUtil%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.j2me.workarea.tools.PointsUtil")
+    (define/public (jm_doTransforms_3 _pointVector _angle _fulcrumPoint)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.send (VectorRotationGenerator.jm_getInstance_0) jm_getListAtAngle_4 (JR.send _fulcrumPoint jm_getX_0) (JR.send _fulcrumPoint jm_getY_0) _pointVector (JR.send (AngleFactory.jm_getInstance_0) jm_getAt_1 (JR.i32 (JR.toIntegral _angle))))))))))
+(define (PointsUtil.jclassValue) PointsUtil%)
+(JR.registerType "PointsUtil" PointsUtil%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define PointsUtil.jcell_instance 'jnone)
+(define (PointsUtil.jstatic_instance)
+  (when (eq? PointsUtil.jcell_instance 'jnone) (set! PointsUtil.jcell_instance (PointsUtil.jnew_0)))
+  PointsUtil.jcell_instance)
+(define (PointsUtil.jsetstatic_instance value) (set! PointsUtil.jcell_instance value))
 
-local PointsUtil = {}
-PointsUtil.__index = PointsUtil
-PointsUtil.className = "PointsUtil"
+(define (PointsUtil.jinit_0 this)
+  (void))
+(define (PointsUtil.jnew_0)
+  (define this (new PointsUtil% [jclass "PointsUtil"]))
+  (PointsUtil.jinit_0 this)
+  this)
 
-function PointsUtil.new()
-    local self = setmetatable({}, PointsUtil)
-    return self
-end
-
-
-function PointsUtil.getInstance()
-        return PointsUtil.instance
-end
+(define (PointsUtil.jm_getInstance_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (PointsUtil.jstatic_instance)))))
 
 
--- throws Exception
-function PointsUtil:doTransforms(pointVector, angle, fulcrumPoint)
-        return VectorRotationGenerator.getInstance():getListAtAngle(fulcrumPoint:getX(), fulcrumPoint:getY(), pointVector, AngleFactory.getInstance():getAt(math.tointeger(angle // 1)))
-end
-
-PointsUtil.instance = PointsUtil.new()
-
-return PointsUtil
 

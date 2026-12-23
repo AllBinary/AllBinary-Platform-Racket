@@ -60,7 +60,7 @@
     (define/public (jm_updateMeasurement_1 _graphics)
     (let ([_commonStrings JR.null])
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (set! _commonStrings (CommonStrings.jm_getInstance_0))
             (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION _commonStrings) this (JR.get-field f_ON_DISPLAY_CHANGE_EVENT (JR.get-field f_canvasStrings this)) _e)))])
             (JR.set-field! f_hudGraphicsPosition this (JR.send this jm_getHudGraphicsPositionWH_4 (JR.send (JR.get-field f_displayInfo this) jm_getLastWidth_0) (JR.send (JR.get-field f_displayInfo this) jm_getLastHeight_0) (JR.get-field f_updateMaxWidth this) (JR.get-field f_updateMaxHeight this)))

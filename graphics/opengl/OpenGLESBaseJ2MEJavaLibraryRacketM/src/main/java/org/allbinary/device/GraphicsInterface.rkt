@@ -21,9 +21,11 @@
 (define GraphicsInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.device.GraphicsInterface")
     (define/public (jm_setFontDebug_2 _font _fontDebug)
       (raise (JR.newException "AbstractMethodError" "setFontDebug")))))
 (define (GraphicsInterface.jclassValue) GraphicsInterface%)
+(JR.registerType "GraphicsInterface" GraphicsInterface%)
 
 (define (GraphicsInterface.jinit_0 this)
   (void))

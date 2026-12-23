@@ -1,40 +1,30 @@
--- Generated Code Do Not Modify
--- package org.osgi.framework
+#lang racket/base
+;; Generated Code Do Not Modify
+;; package org.osgi.framework
+
+(require racket/class racket/lazy-require
+  "../../../allbinary_java.rkt")
+(provide (all-defined-out))
+
+(define Bundle%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.osgi.framework.Bundle")
+    (define/public (jm_getSymbolicName_0)
+      (raise (JR.newException "AbstractMethodError" "getSymbolicName")))
+    (define/public (jm_start_0)
+      (raise (JR.newException "AbstractMethodError" "start")))
+    (define/public (jm_start_1 _options)
+      (raise (JR.newException "AbstractMethodError" "start")))))
+(define (Bundle.jclassValue) Bundle%)
+(JR.registerType "Bundle" Bundle%)
+
+(define (Bundle.jinit_0 this)
+  (void))
+(define (Bundle.jnew_0)
+  (define this (new Bundle% [jclass "Bundle"]))
+  (Bundle.jinit_0 this)
+  this)
 
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
-
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
--- Java interface
-local Bundle = {}
-Bundle.__index = Bundle
-Bundle.className = "Bundle"
-
-
-function Bundle:getSymbolicName()
-    error("abstract method getSymbolicName")
-end
-
-
--- throws BundleException
-function Bundle:start()
-    error("abstract method start")
-end
-
-
--- throws BundleException
--- Java overloaded method: Lua keeps the last definition
-function Bundle:start(options)
-    error("abstract method start")
-end
-
-return Bundle
 

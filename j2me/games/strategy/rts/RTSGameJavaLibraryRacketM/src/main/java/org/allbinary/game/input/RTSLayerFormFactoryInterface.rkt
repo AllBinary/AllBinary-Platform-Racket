@@ -21,9 +21,11 @@
 (define RTSLayerFormFactoryInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.input.RTSLayerFormFactoryInterface")
     (define/public (jm_getInstance_1 _rtsLayer)
       (raise (JR.newException "AbstractMethodError" "getInstance")))))
 (define (RTSLayerFormFactoryInterface.jclassValue) RTSLayerFormFactoryInterface%)
+(JR.registerType "RTSLayerFormFactoryInterface" RTSLayerFormFactoryInterface%)
 
 (define (RTSLayerFormFactoryInterface.jinit_0 this)
   (void))

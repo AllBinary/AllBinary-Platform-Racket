@@ -1,681 +1,632 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.business.user.commerce.money.payment.gateway
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.business.user.commerce.money.payment.gateway
+
+(require racket/class racket/lazy-require
+  "../../../../../../../../allbinary_java.rkt"
+  "../../../../../../../../java/util/HashMap.rkt"
+  "./PaymentGatewayInterface.rkt")
+(lazy-require ["../../../../../../../../org/allbinary/util/BasicArrayListD.rkt" (BasicArrayListD.jnew_0)])
+(lazy-require ["../../../../../../../../org/allbinary/business/context/modules/storefront/StoreFrontData.rkt" (StoreFrontData.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../org/allbinary/business/entry/EntryData.rkt" (EntryData.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../org/allbinary/business/user/UserData.rkt" (UserData.jstatic_USERNAME UserData.jstatic_PASSWORD)])
+(lazy-require ["../../../../../../../../org/allbinary/business/user/commerce/money/payment/PaymentData.rkt" (PaymentData.jstatic_METHOD)])
+(lazy-require ["../../../../../../../../org/allbinary/logic/StdUtil.rkt" (StdUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../org/allbinary/logic/control/crypt/SuperCrypt.rkt" (SuperCrypt.jnew_1)])
+(lazy-require ["../../../../../../../../org/allbinary/logic/string/StringUtil.rkt" (StringUtil.jm_getInstance_0)])
+(lazy-require ["./PaymentGatewayData.rkt" (PaymentGatewayData.jstatic_NAME PaymentGatewayData.jstatic_MODE PaymentGatewayData.jstatic_TESTPROTOCOL PaymentGatewayData.jstatic_TESTSERVER PaymentGatewayData.jstatic_TESTPORT PaymentGatewayData.jstatic_TESTPATH PaymentGatewayData.jstatic_SERVERPROTOCOL PaymentGatewayData.jstatic_SERVER PaymentGatewayData.jstatic_SERVERPORT PaymentGatewayData.jstatic_SERVERPATH PaymentGatewayData.jstatic_TIMEOUT PaymentGatewayData.jstatic_PROXYPROTOCOL PaymentGatewayData.jstatic_PROXYSERVER PaymentGatewayData.jstatic_PROXYPORT PaymentGatewayData.jstatic_PROXYPATH PaymentGatewayData.jstatic_PROXYUSERNAME PaymentGatewayData.jstatic_PROXYPASSWORD PaymentGatewayData.jstatic_PROXYTIMEOUT PaymentGatewayData.jstatic_SPECIAL9 PaymentGatewayData.jstatic_SPECIAL1 PaymentGatewayData.jstatic_SPECIAL2 PaymentGatewayData.jstatic_SPECIAL3 PaymentGatewayData.jstatic_SPECIAL4 PaymentGatewayData.jstatic_SPECIAL5 PaymentGatewayData.jstatic_SPECIAL6 PaymentGatewayData.jstatic_SPECIAL7 PaymentGatewayData.jstatic_SPECIAL8 PaymentGatewayData.jstatic_CRYPTNUM)])
+(lazy-require ["./PaymentGatewayPrimaryKey.rkt" (PaymentGatewayPrimaryKey.jnew_2)])
+(provide (all-defined-out))
+(provide (all-from-out "./PaymentGatewayInterface.rkt"))
+
+(define PaymentGateway%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.business.user.commerce.money.payment.gateway.PaymentGateway")
+    (field [f_storeName JR.null])
+    (field [f_name JR.null])
+    (field [f_enable JR.null])
+    (field [f_paymentMethod JR.null])
+    (field [f_mode JR.null])
+    (field [f_testProtocol JR.null])
+    (field [f_testServer JR.null])
+    (field [f_testPort JR.null])
+    (field [f_testPath JR.null])
+    (field [f_serverProtocol JR.null])
+    (field [f_server JR.null])
+    (field [f_serverPort JR.null])
+    (field [f_serverPath JR.null])
+    (field [f_timeout JR.null])
+    (field [f_userName JR.null])
+    (field [f_password JR.null])
+    (field [f_proxyProtocol JR.null])
+    (field [f_proxyServer JR.null])
+    (field [f_proxyPort JR.null])
+    (field [f_proxyPath JR.null])
+    (field [f_proxyUserName JR.null])
+    (field [f_proxyPassword JR.null])
+    (field [f_proxyTimeout JR.null])
+    (field [f_special1 JR.null])
+    (field [f_special2 JR.null])
+    (field [f_special3 JR.null])
+    (field [f_special4 JR.null])
+    (field [f_special5 JR.null])
+    (field [f_special6 JR.null])
+    (field [f_special7 JR.null])
+    (field [f_special8 JR.null])
+    (field [f_special9 JR.null])
+    (field [f_lastModified JR.null])
+    (field [f_timeEntered JR.null])
+    (define/public (jm_getFormData_1 _hashMap)
+    (let ([_stringUtil JR.null][_empty JR.null])
+      (let/ec jreturn
+        (set! _stringUtil (StringUtil.jm_getInstance_0))
+        (set! _empty (JR.get-field f_EMPTY_STRING _stringUtil))
+        (JR.set-field! f_storeName this (JR.send _hashMap jm_get_1 (JR.toString (JR.get-field f_NAME (StoreFrontData.jm_getInstance_0)))))
+        (JR.set-field! f_name this (JR.send _hashMap jm_get_1 (JR.toString (PaymentGatewayData.jstatic_NAME))))
+        (JR.set-field! f_enable this (JR.send _stringUtil jm_getNonNull_1 (JR.send _hashMap jm_get_1 (JR.toString (JR.get-field f_ENABLE (EntryData.jm_getInstance_0))))))
+        (JR.set-field! f_paymentMethod this (JR.send _stringUtil jm_getNonNull_1 (JR.send _hashMap jm_get_1 (JR.toString (PaymentData.jstatic_METHOD)))))
+        (JR.set-field! f_mode this (JR.send _stringUtil jm_getNonNull_1 (JR.send _hashMap jm_get_1 (JR.toString (PaymentGatewayData.jstatic_MODE)))))
+        (JR.set-field! f_testProtocol this (JR.send _stringUtil jm_getNonNull_1 (JR.send _hashMap jm_get_1 (JR.toString (PaymentGatewayData.jstatic_TESTPROTOCOL)))))
+        (JR.set-field! f_testServer this (JR.send _stringUtil jm_getNonNull_1 (JR.send _hashMap jm_get_1 (JR.toString (PaymentGatewayData.jstatic_TESTSERVER)))))
+        (JR.set-field! f_testPort this (JR.send _stringUtil jm_getNonNull_1 (JR.send _hashMap jm_get_1 (JR.toString (PaymentGatewayData.jstatic_TESTPORT)))))
+        (JR.set-field! f_testPath this (JR.send _hashMap jm_get_1 (JR.toString (PaymentGatewayData.jstatic_TESTPATH))))
+        (when (JR.null? (JR.get-field f_testPath this))
+            (begin
+            (JR.set-field! f_testPath this _empty)))
+        (JR.set-field! f_serverProtocol this (JR.send _hashMap jm_get_1 (JR.toString (PaymentGatewayData.jstatic_SERVERPROTOCOL))))
+        (when (JR.null? (JR.get-field f_serverProtocol this))
+            (begin
+            (JR.set-field! f_serverProtocol this _empty)))
+        (JR.set-field! f_server this (JR.send _hashMap jm_get_1 (JR.toString (PaymentGatewayData.jstatic_SERVER))))
+        (when (JR.null? (JR.get-field f_server this))
+            (begin
+            (JR.set-field! f_server this _empty)))
+        (JR.set-field! f_serverPort this (JR.send _hashMap jm_get_1 (JR.toString (PaymentGatewayData.jstatic_SERVERPORT))))
+        (when (JR.null? (JR.get-field f_serverPort this))
+            (begin
+            (JR.set-field! f_serverPort this _empty)))
+        (JR.set-field! f_serverPath this (JR.send _hashMap jm_get_1 (JR.toString (PaymentGatewayData.jstatic_SERVERPATH))))
+        (when (JR.null? (JR.get-field f_serverPath this))
+            (begin
+            (JR.set-field! f_serverPath this _empty)))
+        (JR.set-field! f_userName this (JR.send _hashMap jm_get_1 (JR.toString (UserData.jstatic_USERNAME))))
+        (when (JR.null? (JR.get-field f_userName this))
+            (begin
+            (JR.set-field! f_userName this _empty)))
+        (JR.set-field! f_password this (JR.send _hashMap jm_get_1 (JR.toString (UserData.jstatic_PASSWORD))))
+        (when (JR.null? (JR.get-field f_password this))
+            (begin
+            (JR.set-field! f_password this _empty)))
+        (JR.set-field! f_timeout this (JR.send _hashMap jm_get_1 (JR.toString (PaymentGatewayData.jstatic_TIMEOUT))))
+        (when (JR.null? (JR.get-field f_timeout this))
+            (begin
+            (JR.set-field! f_timeout this _empty)))
+        (JR.set-field! f_proxyProtocol this (JR.send _hashMap jm_get_1 (JR.toString (PaymentGatewayData.jstatic_PROXYPROTOCOL))))
+        (when (JR.null? (JR.get-field f_proxyProtocol this))
+            (begin
+            (JR.set-field! f_proxyProtocol this _empty)))
+        (JR.set-field! f_proxyServer this (JR.send _hashMap jm_get_1 (JR.toString (PaymentGatewayData.jstatic_PROXYSERVER))))
+        (when (JR.null? (JR.get-field f_proxyServer this))
+            (begin
+            (JR.set-field! f_proxyServer this _empty)))
+        (JR.set-field! f_proxyPort this (JR.send _hashMap jm_get_1 (JR.toString (PaymentGatewayData.jstatic_PROXYPORT))))
+        (when (JR.null? (JR.get-field f_proxyPort this))
+            (begin
+            (JR.set-field! f_proxyPort this _empty)))
+        (JR.set-field! f_proxyPath this (JR.send _hashMap jm_get_1 (JR.toString (PaymentGatewayData.jstatic_PROXYPATH))))
+        (when (JR.null? (JR.get-field f_proxyPath this))
+            (begin
+            (JR.set-field! f_proxyPath this _empty)))
+        (JR.set-field! f_proxyUserName this (JR.send _hashMap jm_get_1 (JR.toString (PaymentGatewayData.jstatic_PROXYUSERNAME))))
+        (when (JR.null? (JR.get-field f_proxyUserName this))
+            (begin
+            (JR.set-field! f_proxyUserName this _empty)))
+        (JR.set-field! f_proxyPassword this (JR.send _hashMap jm_get_1 (JR.toString (PaymentGatewayData.jstatic_PROXYPASSWORD))))
+        (when (JR.null? (JR.get-field f_proxyPassword this))
+            (begin
+            (JR.set-field! f_proxyPassword this _empty)))
+        (JR.set-field! f_proxyTimeout this (JR.send _hashMap jm_get_1 (JR.toString (PaymentGatewayData.jstatic_PROXYTIMEOUT))))
+        (when (JR.null? (JR.get-field f_proxyTimeout this))
+            (begin
+            (JR.set-field! f_proxyTimeout this _empty)))
+        (JR.set-field! f_special1 this (JR.send _hashMap jm_get_1 (JR.toString (PaymentGatewayData.jstatic_SPECIAL1))))
+        (when (JR.null? (JR.get-field f_special1 this))
+            (begin
+            (JR.set-field! f_special1 this _empty)))
+        (JR.set-field! f_special2 this (JR.send _hashMap jm_get_1 (JR.toString (PaymentGatewayData.jstatic_SPECIAL2))))
+        (when (JR.null? (JR.get-field f_special2 this))
+            (begin
+            (JR.set-field! f_special2 this _empty)))
+        (JR.set-field! f_special3 this (JR.send _hashMap jm_get_1 (JR.toString (PaymentGatewayData.jstatic_SPECIAL3))))
+        (when (JR.null? (JR.get-field f_special3 this))
+            (begin
+            (JR.set-field! f_special3 this _empty)))
+        (JR.set-field! f_special4 this (JR.send _hashMap jm_get_1 (JR.toString (PaymentGatewayData.jstatic_SPECIAL4))))
+        (when (JR.null? (JR.get-field f_special4 this))
+            (begin
+            (JR.set-field! f_special4 this _empty)))
+        (JR.set-field! f_special5 this (JR.send _hashMap jm_get_1 (JR.toString (PaymentGatewayData.jstatic_SPECIAL5))))
+        (when (JR.null? (JR.get-field f_special5 this))
+            (begin
+            (JR.set-field! f_special5 this _empty)))
+        (JR.set-field! f_special6 this (JR.send _hashMap jm_get_1 (JR.toString (PaymentGatewayData.jstatic_SPECIAL6))))
+        (when (JR.null? (JR.get-field f_special6 this))
+            (begin
+            (JR.set-field! f_special6 this _empty)))
+        (JR.set-field! f_special7 this (JR.send _hashMap jm_get_1 (JR.toString (PaymentGatewayData.jstatic_SPECIAL7))))
+        (when (JR.null? (JR.get-field f_special7 this))
+            (begin
+            (JR.set-field! f_special7 this _empty)))
+        (JR.set-field! f_special8 this (JR.send _hashMap jm_get_1 (JR.toString (PaymentGatewayData.jstatic_SPECIAL8))))
+        (when (JR.null? (JR.get-field f_special8 this))
+            (begin
+            (JR.set-field! f_special8 this _empty)))
+        (JR.set-field! f_special9 this (JR.send _hashMap jm_get_1 (JR.toString (PaymentGatewayData.jstatic_SPECIAL9))))
+        (when (JR.null? (JR.get-field f_special9 this))
+            (begin
+            (JR.set-field! f_special9 this _empty)))
+        (JR.set-field! f_lastModified this (JR.send _hashMap jm_get_1 (JR.toString (JR.get-field f_LASTMODIFIED (EntryData.jm_getInstance_0)))))
+        (when (JR.null? (JR.get-field f_lastModified this))
+            (begin
+            (JR.set-field! f_lastModified this _empty)))
+        (JR.set-field! f_timeEntered this (JR.send _hashMap jm_get_1 (JR.toString (JR.get-field f_TIMECREATED (EntryData.jm_getInstance_0)))))
+        (when (JR.null? (JR.get-field f_timeEntered this))
+            (begin
+            (JR.set-field! f_timeEntered this _empty))))))
+    (define/public (jm_getStoreName_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_storeName this)))))
+    (define/public (jm_getName_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_name this)))))
+    (define/public (jm_getEnable_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_enable this)))))
+    (define/public (jm_getPaymentMethod_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_paymentMethod this)))))
+    (define/public (jm_getMode_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_mode this)))))
+    (define/public (jm_getTestProtocol_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_testProtocol this)))))
+    (define/public (jm_getTestServer_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_testServer this)))))
+    (define/public (jm_getTestPort_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_testPort this)))))
+    (define/public (jm_getTestPath_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_testPath this)))))
+    (define/public (jm_getServerProtocol_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_serverProtocol this)))))
+    (define/public (jm_getServer_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_server this)))))
+    (define/public (jm_getServerPort_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_serverPort this)))))
+    (define/public (jm_getServerPath_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_serverPath this)))))
+    (define/public (jm_getUserName_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_userName this)))))
+    (define/public (jm_getPassword_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_password this)))))
+    (define/public (jm_getProxyProtocol_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_proxyProtocol this)))))
+    (define/public (jm_getProxyServer_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_proxyServer this)))))
+    (define/public (jm_getProxyPath_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_proxyPath this)))))
+    (define/public (jm_getProxyPort_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_proxyPort this)))))
+    (define/public (jm_getProxyUserName_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_proxyUserName this)))))
+    (define/public (jm_getProxyPassword_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_proxyPassword this)))))
+    (define/public (jm_getTimeout_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_timeout this)))))
+    (define/public (jm_getProxyTimeout_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_proxyTimeout this)))))
+    (define/public (jm_getSpecial1_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_special1 this)))))
+    (define/public (jm_getSpecial2_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_special2 this)))))
+    (define/public (jm_getSpecial3_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_special3 this)))))
+    (define/public (jm_getSpecial4_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_special4 this)))))
+    (define/public (jm_getSpecial5_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_special5 this)))))
+    (define/public (jm_getSpecial6_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_special6 this)))))
+    (define/public (jm_getSpecial7_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_special7 this)))))
+    (define/public (jm_getSpecial8_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_special8 this)))))
+    (define/public (jm_getSpecial9_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_special9 this)))))
+    (define/public (jm_getLastModified_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_lastModified this)))))
+    (define/public (jm_getTimeEntered_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_timeEntered this)))))
+    (define/public (jm_setEnable_1 _value)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_enable this _value))))
+    (define/public (jm_setStoreName_1 _value)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_storeName this _value))))
+    (define/public (jm_setName_1 _value)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_name this _value))))
+    (define/public (jm_setPaymentMethod_1 _value)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_paymentMethod this _value))))
+    (define/public (jm_setMode_1 _value)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_mode this _value))))
+    (define/public (jm_setTestProtocol_1 _value)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_testProtocol this _value))))
+    (define/public (jm_setTestServer_1 _value)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_testServer this _value))))
+    (define/public (jm_setTestPort_1 _value)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_testPort this _value))))
+    (define/public (jm_setTestPath_1 _value)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_testPath this _value))))
+    (define/public (jm_setServerProtocol_1 _value)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_serverProtocol this _value))))
+    (define/public (jm_setServer_1 _value)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_server this _value))))
+    (define/public (jm_setServerPort_1 _value)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_serverPort this _value))))
+    (define/public (jm_setServerPath_1 _value)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_serverPath this _value))))
+    (define/public (jm_setTimeout_1 _value)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_timeout this _value))))
+    (define/public (jm_setUserName_1 _value)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_userName this _value))))
+    (define/public (jm_setPassword_1 _value)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_password this _value))))
+    (define/public (jm_setProxyProtocol_1 _value)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_proxyProtocol this _value))))
+    (define/public (jm_setProxyServer_1 _value)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_proxyServer this _value))))
+    (define/public (jm_setProxyPort_1 _value)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_proxyPort this _value))))
+    (define/public (jm_setProxyPath_1 _value)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_proxyPath this _value))))
+    (define/public (jm_setProxyUserName_1 _value)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_proxyUserName this _value))))
+    (define/public (jm_setProxyPassword_1 _value)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_proxyPassword this _value))))
+    (define/public (jm_setProxyTimeout_1 _value)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_proxyTimeout this _value))))
+    (define/public (jm_setSpecial1_1 _value)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_special1 this _value))))
+    (define/public (jm_setSpecial2_1 _value)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_special2 this _value))))
+    (define/public (jm_setSpecial3_1 _value)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_special3 this _value))))
+    (define/public (jm_setSpecial4_1 _value)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_special4 this _value))))
+    (define/public (jm_setSpecial5_1 _value)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_special5 this _value))))
+    (define/public (jm_setSpecial6_1 _value)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_special6 this _value))))
+    (define/public (jm_setSpecial7_1 _value)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_special7 this _value))))
+    (define/public (jm_setSpecial8_1 _value)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_special8 this _value))))
+    (define/public (jm_setSpecial9_1 _value)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_special9 this _value))))
+    (define/public (jm_setLastModified_1 _value)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_lastModified this _value))))
+    (define/public (jm_setTimeEntered_1 _value)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_timeEntered this _value))))
+    (define/public (jm_toHashMap_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.send this jm_toHashMap_1 #t)))))
+    (define/public (jm_toHashMap_1 _isEncrypted)
+    (let ([_paymentGatewayHashMap JR.null][_superCrypt JR.null])
+      (let/ec jreturn
+        (set! _paymentGatewayHashMap (JR.send (StdUtil.jm_getInstance_0) jm_createHashMap_0))
+        (JR.send _paymentGatewayHashMap jm_put_2 (JR.get-field f_ENABLE (EntryData.jm_getInstance_0)) (JR.get-field f_enable this))
+        (JR.send _paymentGatewayHashMap jm_put_2 (JR.toString (JR.get-field f_NAME (StoreFrontData.jm_getInstance_0))) (JR.get-field f_storeName this))
+        (JR.send _paymentGatewayHashMap jm_put_2 (JR.toString (PaymentGatewayData.jstatic_NAME)) (JR.send this jm_getName_0))
+        (JR.send _paymentGatewayHashMap jm_put_2 (JR.toString (PaymentData.jstatic_METHOD)) (JR.get-field f_paymentMethod this))
+        (JR.send _paymentGatewayHashMap jm_put_2 (JR.toString (PaymentGatewayData.jstatic_MODE)) (JR.get-field f_mode this))
+        (JR.send _paymentGatewayHashMap jm_put_2 (JR.toString (PaymentGatewayData.jstatic_TESTPROTOCOL)) (JR.get-field f_testProtocol this))
+        (JR.send _paymentGatewayHashMap jm_put_2 (JR.toString (PaymentGatewayData.jstatic_TESTSERVER)) (JR.get-field f_testServer this))
+        (JR.send _paymentGatewayHashMap jm_put_2 (JR.toString (PaymentGatewayData.jstatic_TESTPORT)) (JR.get-field f_testPort this))
+        (JR.send _paymentGatewayHashMap jm_put_2 (JR.toString (PaymentGatewayData.jstatic_TESTPATH)) (JR.get-field f_testPath this))
+        (JR.send _paymentGatewayHashMap jm_put_2 (JR.toString (PaymentGatewayData.jstatic_SERVERPROTOCOL)) (JR.get-field f_serverProtocol this))
+        (JR.send _paymentGatewayHashMap jm_put_2 (JR.toString (PaymentGatewayData.jstatic_SERVER)) (JR.get-field f_server this))
+        (JR.send _paymentGatewayHashMap jm_put_2 (JR.toString (PaymentGatewayData.jstatic_SERVERPORT)) (JR.get-field f_serverPort this))
+        (JR.send _paymentGatewayHashMap jm_put_2 (JR.toString (PaymentGatewayData.jstatic_SERVERPATH)) (JR.get-field f_serverPath this))
+        (if _isEncrypted
+            (begin
+            (set! _superCrypt (SuperCrypt.jnew_1 (PaymentGatewayData.jstatic_CRYPTNUM)))
+            (JR.send _paymentGatewayHashMap jm_put_2 (JR.toString (UserData.jstatic_USERNAME)) (JR.send _superCrypt jm_encrypt_1 (JR.get-field f_userName this)))
+            (JR.send _paymentGatewayHashMap jm_put_2 (JR.toString (UserData.jstatic_PASSWORD)) (JR.send _superCrypt jm_encrypt_1 (JR.get-field f_password this))))
+            (begin
+            (JR.send _paymentGatewayHashMap jm_put_2 (JR.toString (UserData.jstatic_USERNAME)) (JR.get-field f_userName this))
+            (JR.send _paymentGatewayHashMap jm_put_2 (JR.toString (UserData.jstatic_PASSWORD)) (JR.get-field f_password this))))
+        (JR.send _paymentGatewayHashMap jm_put_2 (JR.toString (PaymentGatewayData.jstatic_TIMEOUT)) (JR.get-field f_timeout this))
+        (JR.send _paymentGatewayHashMap jm_put_2 (JR.toString (PaymentGatewayData.jstatic_PROXYPROTOCOL)) (JR.get-field f_proxyProtocol this))
+        (JR.send _paymentGatewayHashMap jm_put_2 (JR.toString (PaymentGatewayData.jstatic_PROXYSERVER)) (JR.get-field f_proxyServer this))
+        (JR.send _paymentGatewayHashMap jm_put_2 (JR.toString (PaymentGatewayData.jstatic_PROXYPORT)) (JR.get-field f_proxyPort this))
+        (JR.send _paymentGatewayHashMap jm_put_2 (JR.toString (PaymentGatewayData.jstatic_PROXYPATH)) (JR.get-field f_proxyPath this))
+        (JR.send _paymentGatewayHashMap jm_put_2 (JR.toString (PaymentGatewayData.jstatic_PROXYUSERNAME)) (JR.get-field f_proxyUserName this))
+        (JR.send _paymentGatewayHashMap jm_put_2 (JR.toString (PaymentGatewayData.jstatic_PROXYPASSWORD)) (JR.get-field f_proxyPassword this))
+        (JR.send _paymentGatewayHashMap jm_put_2 (JR.toString (PaymentGatewayData.jstatic_PROXYTIMEOUT)) (JR.get-field f_proxyTimeout this))
+        (if _isEncrypted
+            (begin
+            (set! _superCrypt (SuperCrypt.jnew_1 (PaymentGatewayData.jstatic_CRYPTNUM)))
+            (JR.send _paymentGatewayHashMap jm_put_2 (JR.toString (PaymentGatewayData.jstatic_SPECIAL1)) (JR.send _superCrypt jm_encrypt_1 (JR.get-field f_special1 this)))
+            (JR.send _paymentGatewayHashMap jm_put_2 (JR.toString (PaymentGatewayData.jstatic_SPECIAL2)) (JR.send _superCrypt jm_encrypt_1 (JR.get-field f_special2 this)))
+            (JR.send _paymentGatewayHashMap jm_put_2 (JR.toString (PaymentGatewayData.jstatic_SPECIAL3)) (JR.send _superCrypt jm_encrypt_1 (JR.get-field f_special3 this)))
+            (JR.send _paymentGatewayHashMap jm_put_2 (JR.toString (PaymentGatewayData.jstatic_SPECIAL4)) (JR.send _superCrypt jm_encrypt_1 (JR.get-field f_special4 this)))
+            (JR.send _paymentGatewayHashMap jm_put_2 (JR.toString (PaymentGatewayData.jstatic_SPECIAL5)) (JR.send _superCrypt jm_encrypt_1 (JR.get-field f_special5 this)))
+            (JR.send _paymentGatewayHashMap jm_put_2 (JR.toString (PaymentGatewayData.jstatic_SPECIAL6)) (JR.send _superCrypt jm_encrypt_1 (JR.get-field f_special6 this)))
+            (JR.send _paymentGatewayHashMap jm_put_2 (JR.toString (PaymentGatewayData.jstatic_SPECIAL7)) (JR.send _superCrypt jm_encrypt_1 (JR.get-field f_special7 this)))
+            (JR.send _paymentGatewayHashMap jm_put_2 (JR.toString (PaymentGatewayData.jstatic_SPECIAL8)) (JR.send _superCrypt jm_encrypt_1 (JR.get-field f_special8 this))))
+            (begin
+            (JR.send _paymentGatewayHashMap jm_put_2 (JR.toString (PaymentGatewayData.jstatic_SPECIAL1)) (JR.get-field f_special1 this))
+            (JR.send _paymentGatewayHashMap jm_put_2 (JR.toString (PaymentGatewayData.jstatic_SPECIAL2)) (JR.get-field f_special2 this))
+            (JR.send _paymentGatewayHashMap jm_put_2 (JR.toString (PaymentGatewayData.jstatic_SPECIAL3)) (JR.get-field f_special3 this))
+            (JR.send _paymentGatewayHashMap jm_put_2 (JR.toString (PaymentGatewayData.jstatic_SPECIAL4)) (JR.get-field f_special4 this))
+            (JR.send _paymentGatewayHashMap jm_put_2 (JR.toString (PaymentGatewayData.jstatic_SPECIAL5)) (JR.get-field f_special5 this))
+            (JR.send _paymentGatewayHashMap jm_put_2 (JR.toString (PaymentGatewayData.jstatic_SPECIAL6)) (JR.get-field f_special6 this))
+            (JR.send _paymentGatewayHashMap jm_put_2 (JR.toString (PaymentGatewayData.jstatic_SPECIAL7)) (JR.get-field f_special7 this))
+            (JR.send _paymentGatewayHashMap jm_put_2 (JR.toString (PaymentGatewayData.jstatic_SPECIAL8)) (JR.get-field f_special8 this))
+            (JR.send _paymentGatewayHashMap jm_put_2 (JR.toString (PaymentGatewayData.jstatic_SPECIAL9)) (JR.get-field f_special9 this))))
+        (JR.send _paymentGatewayHashMap jm_put_2 (JR.toString (JR.get-field f_LASTMODIFIED (EntryData.jm_getInstance_0))) (JR.get-field f_lastModified this))
+        (jreturn _paymentGatewayHashMap))))
+    (define/public (jm_toVector_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.send this jm_toVector_1 #t)))))
+    (define/public (jm_toVector_1 _isEncrypted)
+    (let ([_updateVector JR.null][_superCrypt JR.null])
+      (let/ec jreturn
+        (set! _updateVector (BasicArrayListD.jnew_0))
+        (JR.send _updateVector jm_add_1 (JR.get-field f_enable this))
+        (JR.send _updateVector jm_add_1 (JR.get-field f_storeName this))
+        (JR.send _updateVector jm_add_1 (JR.send this jm_getName_0))
+        (JR.send _updateVector jm_add_1 (JR.get-field f_paymentMethod this))
+        (JR.send _updateVector jm_add_1 (JR.get-field f_mode this))
+        (JR.send _updateVector jm_add_1 (JR.get-field f_testProtocol this))
+        (JR.send _updateVector jm_add_1 (JR.get-field f_testServer this))
+        (JR.send _updateVector jm_add_1 (JR.get-field f_testPort this))
+        (JR.send _updateVector jm_add_1 (JR.get-field f_testPath this))
+        (JR.send _updateVector jm_add_1 (JR.get-field f_serverProtocol this))
+        (JR.send _updateVector jm_add_1 (JR.get-field f_server this))
+        (JR.send _updateVector jm_add_1 (JR.get-field f_serverPort this))
+        (JR.send _updateVector jm_add_1 (JR.get-field f_serverPath this))
+        (if _isEncrypted
+            (begin
+            (set! _superCrypt (SuperCrypt.jnew_1 (PaymentGatewayData.jstatic_CRYPTNUM)))
+            (JR.send _updateVector jm_add_1 (JR.send _superCrypt jm_encrypt_1 (JR.get-field f_userName this)))
+            (JR.send _updateVector jm_add_1 (JR.send _superCrypt jm_encrypt_1 (JR.get-field f_password this))))
+            (begin
+            (JR.send _updateVector jm_add_1 (JR.get-field f_userName this))
+            (JR.send _updateVector jm_add_1 (JR.get-field f_password this))))
+        (JR.send _updateVector jm_add_1 (JR.get-field f_timeout this))
+        (JR.send _updateVector jm_add_1 (JR.get-field f_proxyProtocol this))
+        (JR.send _updateVector jm_add_1 (JR.get-field f_proxyServer this))
+        (JR.send _updateVector jm_add_1 (JR.get-field f_proxyPort this))
+        (JR.send _updateVector jm_add_1 (JR.get-field f_proxyPath this))
+        (JR.send _updateVector jm_add_1 (JR.get-field f_proxyUserName this))
+        (JR.send _updateVector jm_add_1 (JR.get-field f_proxyPassword this))
+        (JR.send _updateVector jm_add_1 (JR.get-field f_proxyTimeout this))
+        (if _isEncrypted
+            (begin
+            (set! _superCrypt (SuperCrypt.jnew_1 (PaymentGatewayData.jstatic_CRYPTNUM)))
+            (JR.send _updateVector jm_add_1 (JR.send _superCrypt jm_encrypt_1 (JR.get-field f_special1 this)))
+            (JR.send _updateVector jm_add_1 (JR.send _superCrypt jm_encrypt_1 (JR.get-field f_special2 this)))
+            (JR.send _updateVector jm_add_1 (JR.send _superCrypt jm_encrypt_1 (JR.get-field f_special3 this)))
+            (JR.send _updateVector jm_add_1 (JR.send _superCrypt jm_encrypt_1 (JR.get-field f_special4 this)))
+            (JR.send _updateVector jm_add_1 (JR.send _superCrypt jm_encrypt_1 (JR.get-field f_special5 this)))
+            (JR.send _updateVector jm_add_1 (JR.send _superCrypt jm_encrypt_1 (JR.get-field f_special6 this)))
+            (JR.send _updateVector jm_add_1 (JR.send _superCrypt jm_encrypt_1 (JR.get-field f_special7 this)))
+            (JR.send _updateVector jm_add_1 (JR.send _superCrypt jm_encrypt_1 (JR.get-field f_special8 this)))
+            (JR.send _updateVector jm_add_1 (JR.send _superCrypt jm_encrypt_1 (JR.get-field f_special9 this))))
+            (begin
+            (JR.send _updateVector jm_add_1 (JR.get-field f_special1 this))
+            (JR.send _updateVector jm_add_1 (JR.get-field f_special2 this))
+            (JR.send _updateVector jm_add_1 (JR.get-field f_special3 this))
+            (JR.send _updateVector jm_add_1 (JR.get-field f_special4 this))
+            (JR.send _updateVector jm_add_1 (JR.get-field f_special5 this))
+            (JR.send _updateVector jm_add_1 (JR.get-field f_special6 this))
+            (JR.send _updateVector jm_add_1 (JR.get-field f_special7 this))
+            (JR.send _updateVector jm_add_1 (JR.get-field f_special8 this))
+            (JR.send _updateVector jm_add_1 (JR.get-field f_special9 this))))
+        (jreturn _updateVector))))
+    (define/public (jm_getKey_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (PaymentGatewayPrimaryKey.jnew_2 (JR.send this jm_getStoreName_0) (JR.send this jm_getName_0))))))))
+(define (PaymentGateway.jclassValue) PaymentGateway%)
+(JR.registerType "PaymentGateway" PaymentGateway%)
+
+(define (PaymentGateway.jinit_1 this _hashMap)
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    (let ()
+      (let/ec jreturn
+        (JR.send this jm_getFormData_1 _hashMap))))
+(define (PaymentGateway.jnew_1 _hashMap)
+  (define this (new PaymentGateway% [jclass "PaymentGateway"]))
+  (PaymentGateway.jinit_1 this _hashMap)
+  this)
 
--- local HashMap = require("java.util.HashMap")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
-local StoreFrontData = require("org.allbinary.business.context.modules.storefront.StoreFrontData")
-local EntryData = require("org.allbinary.business.entry.EntryData")
-local UserData = require("org.allbinary.business.user.UserData")
-local PaymentData = require("org.allbinary.business.user.commerce.money.payment.PaymentData")
-local StdUtil = require("org.allbinary.logic.StdUtil")
-local SuperCrypt = require("org.allbinary.logic.control.crypt.SuperCrypt")
-local StringUtil = require("org.allbinary.logic.string.StringUtil")
-local PaymentGatewayInterface = require("org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayInterface")
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
-
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local PaymentGateway = {}
-PaymentGateway.__index = PaymentGateway
-PaymentGateway.className = "PaymentGateway"
-
-function PaymentGateway:_init_fields()
-    self.storeName = nil
-    self.name = nil
-    self.enable = nil
-    self.paymentMethod = nil
-    self.mode = nil
-    self.testProtocol = nil
-    self.testServer = nil
-    self.testPort = nil
-    self.testPath = nil
-    self.serverProtocol = nil
-    self.server = nil
-    self.serverPort = nil
-    self.serverPath = nil
-    self.timeout = nil
-    self.userName = nil
-    self.password = nil
-    self.proxyProtocol = nil
-    self.proxyServer = nil
-    self.proxyPort = nil
-    self.proxyPath = nil
-    self.proxyUserName = nil
-    self.proxyPassword = nil
-    self.proxyTimeout = nil
-    self.special1 = nil
-    self.special2 = nil
-    self.special3 = nil
-    self.special4 = nil
-    self.special5 = nil
-    self.special6 = nil
-    self.special7 = nil
-    self.special8 = nil
-    self.special9 = nil
-    self.lastModified = nil
-    self.timeEntered = nil
-end
-
-
-function PaymentGateway.new(hashMap)
-    local self = setmetatable({}, PaymentGateway)
-    self:_init_fields()
-        self:getFormData(hashMap)
-    return self
-end
-
-
-function PaymentGateway:getFormData(hashMap)
-        local stringUtil = StringUtil.getInstance()
-        local empty = stringUtil.EMPTY_STRING
-        self.storeName = hashMap:get(tostring(StoreFrontData.getInstance().NAME))
-        self.name = hashMap:get(tostring(PaymentGatewayData.NAME))
-        self.enable = stringUtil:getNonNull(hashMap:get(tostring(EntryData.getInstance().ENABLE)))
-        self.paymentMethod = stringUtil:getNonNull(hashMap:get(tostring(PaymentData.METHOD)))
-        self.mode = stringUtil:getNonNull(hashMap:get(tostring(PaymentGatewayData.MODE)))
-        self.testProtocol = stringUtil:getNonNull(hashMap:get(tostring(PaymentGatewayData.TESTPROTOCOL)))
-        self.testServer = stringUtil:getNonNull(hashMap:get(tostring(PaymentGatewayData.TESTSERVER)))
-        self.testPort = stringUtil:getNonNull(hashMap:get(tostring(PaymentGatewayData.TESTPORT)))
-        self.testPath = hashMap:get(tostring(PaymentGatewayData.TESTPATH))
-        if self.testPath == nil then
-            self.testPath = empty
-        end
-        self.serverProtocol = hashMap:get(tostring(PaymentGatewayData.SERVERPROTOCOL))
-        if self.serverProtocol == nil then
-            self.serverProtocol = empty
-        end
-        self.server = hashMap:get(tostring(PaymentGatewayData.SERVER))
-        if self.server == nil then
-            self.server = empty
-        end
-        self.serverPort = hashMap:get(tostring(PaymentGatewayData.SERVERPORT))
-        if self.serverPort == nil then
-            self.serverPort = empty
-        end
-        self.serverPath = hashMap:get(tostring(PaymentGatewayData.SERVERPATH))
-        if self.serverPath == nil then
-            self.serverPath = empty
-        end
-        self.userName = hashMap:get(tostring(UserData.USERNAME))
-        if self.userName == nil then
-            self.userName = empty
-        end
-        self.password = hashMap:get(tostring(UserData.PASSWORD))
-        if self.password == nil then
-            self.password = empty
-        end
-        self.timeout = hashMap:get(tostring(PaymentGatewayData.TIMEOUT))
-        if self.timeout == nil then
-            self.timeout = empty
-        end
-        self.proxyProtocol = hashMap:get(tostring(PaymentGatewayData.PROXYPROTOCOL))
-        if self.proxyProtocol == nil then
-            self.proxyProtocol = empty
-        end
-        self.proxyServer = hashMap:get(tostring(PaymentGatewayData.PROXYSERVER))
-        if self.proxyServer == nil then
-            self.proxyServer = empty
-        end
-        self.proxyPort = hashMap:get(tostring(PaymentGatewayData.PROXYPORT))
-        if self.proxyPort == nil then
-            self.proxyPort = empty
-        end
-        self.proxyPath = hashMap:get(tostring(PaymentGatewayData.PROXYPATH))
-        if self.proxyPath == nil then
-            self.proxyPath = empty
-        end
-        self.proxyUserName = hashMap:get(tostring(PaymentGatewayData.PROXYUSERNAME))
-        if self.proxyUserName == nil then
-            self.proxyUserName = empty
-        end
-        self.proxyPassword = hashMap:get(tostring(PaymentGatewayData.PROXYPASSWORD))
-        if self.proxyPassword == nil then
-            self.proxyPassword = empty
-        end
-        self.proxyTimeout = hashMap:get(tostring(PaymentGatewayData.PROXYTIMEOUT))
-        if self.proxyTimeout == nil then
-            self.proxyTimeout = empty
-        end
-        self.special1 = hashMap:get(tostring(PaymentGatewayData.SPECIAL1))
-        if self.special1 == nil then
-            self.special1 = empty
-        end
-        self.special2 = hashMap:get(tostring(PaymentGatewayData.SPECIAL2))
-        if self.special2 == nil then
-            self.special2 = empty
-        end
-        self.special3 = hashMap:get(tostring(PaymentGatewayData.SPECIAL3))
-        if self.special3 == nil then
-            self.special3 = empty
-        end
-        self.special4 = hashMap:get(tostring(PaymentGatewayData.SPECIAL4))
-        if self.special4 == nil then
-            self.special4 = empty
-        end
-        self.special5 = hashMap:get(tostring(PaymentGatewayData.SPECIAL5))
-        if self.special5 == nil then
-            self.special5 = empty
-        end
-        self.special6 = hashMap:get(tostring(PaymentGatewayData.SPECIAL6))
-        if self.special6 == nil then
-            self.special6 = empty
-        end
-        self.special7 = hashMap:get(tostring(PaymentGatewayData.SPECIAL7))
-        if self.special7 == nil then
-            self.special7 = empty
-        end
-        self.special8 = hashMap:get(tostring(PaymentGatewayData.SPECIAL8))
-        if self.special8 == nil then
-            self.special8 = empty
-        end
-        self.special9 = hashMap:get(tostring(PaymentGatewayData.SPECIAL9))
-        if self.special9 == nil then
-            self.special9 = empty
-        end
-        self.lastModified = hashMap:get(tostring(EntryData.getInstance().LASTMODIFIED))
-        if self.lastModified == nil then
-            self.lastModified = empty
-        end
-        self.timeEntered = hashMap:get(tostring(EntryData.getInstance().TIMECREATED))
-        if self.timeEntered == nil then
-            self.timeEntered = empty
-        end
-end
-
-
-function PaymentGateway:getStoreName()
-        return self.storeName
-end
-
-
-function PaymentGateway:getName()
-        return self.name
-end
-
-
-function PaymentGateway:getEnable()
-        return self.enable
-end
-
-
-function PaymentGateway:getPaymentMethod()
-        return self.paymentMethod
-end
-
-
-function PaymentGateway:getMode()
-        return self.mode
-end
-
-
-function PaymentGateway:getTestProtocol()
-        return self.testProtocol
-end
-
-
-function PaymentGateway:getTestServer()
-        return self.testServer
-end
-
-
-function PaymentGateway:getTestPort()
-        return self.testPort
-end
-
-
-function PaymentGateway:getTestPath()
-        return self.testPath
-end
-
-
-function PaymentGateway:getServerProtocol()
-        return self.serverProtocol
-end
-
-
-function PaymentGateway:getServer()
-        return self.server
-end
-
-
-function PaymentGateway:getServerPort()
-        return self.serverPort
-end
-
-
-function PaymentGateway:getServerPath()
-        return self.serverPath
-end
-
-
-function PaymentGateway:getUserName()
-        return self.userName
-end
-
-
-function PaymentGateway:getPassword()
-        return self.password
-end
-
-
-function PaymentGateway:getProxyProtocol()
-        return self.proxyProtocol
-end
-
-
-function PaymentGateway:getProxyServer()
-        return self.proxyServer
-end
-
-
-function PaymentGateway:getProxyPath()
-        return self.proxyPath
-end
-
-
-function PaymentGateway:getProxyPort()
-        return self.proxyPort
-end
-
-
-function PaymentGateway:getProxyUserName()
-        return self.proxyUserName
-end
-
-
-function PaymentGateway:getProxyPassword()
-        return self.proxyPassword
-end
-
-
-function PaymentGateway:getTimeout()
-        return self.timeout
-end
-
-
-function PaymentGateway:getProxyTimeout()
-        return self.proxyTimeout
-end
-
-
-function PaymentGateway:getSpecial1()
-        return self.special1
-end
-
-
-function PaymentGateway:getSpecial2()
-        return self.special2
-end
-
-
-function PaymentGateway:getSpecial3()
-        return self.special3
-end
-
-
-function PaymentGateway:getSpecial4()
-        return self.special4
-end
-
-
-function PaymentGateway:getSpecial5()
-        return self.special5
-end
-
-
-function PaymentGateway:getSpecial6()
-        return self.special6
-end
-
-
-function PaymentGateway:getSpecial7()
-        return self.special7
-end
-
-
-function PaymentGateway:getSpecial8()
-        return self.special8
-end
-
-
-function PaymentGateway:getSpecial9()
-        return self.special9
-end
-
-
-function PaymentGateway:getLastModified()
-        return self.lastModified
-end
-
-
-function PaymentGateway:getTimeEntered()
-        return self.timeEntered
-end
-
-
-function PaymentGateway:setEnable(value)
-        self.enable = value
-end
-
-
-function PaymentGateway:setStoreName(value)
-        self.storeName = value
-end
-
-
-function PaymentGateway:setName(value)
-        self.name = value
-end
-
-
-function PaymentGateway:setPaymentMethod(value)
-        self.paymentMethod = value
-end
-
-
-function PaymentGateway:setMode(value)
-        self.mode = value
-end
-
-
-function PaymentGateway:setTestProtocol(value)
-        self.testProtocol = value
-end
-
-
-function PaymentGateway:setTestServer(value)
-        self.testServer = value
-end
-
-
-function PaymentGateway:setTestPort(value)
-        self.testPort = value
-end
-
-
-function PaymentGateway:setTestPath(value)
-        self.testPath = value
-end
-
-
-function PaymentGateway:setServerProtocol(value)
-        self.serverProtocol = value
-end
-
-
-function PaymentGateway:setServer(value)
-        self.server = value
-end
-
-
-function PaymentGateway:setServerPort(value)
-        self.serverPort = value
-end
-
-
-function PaymentGateway:setServerPath(value)
-        self.serverPath = value
-end
-
-
-function PaymentGateway:setTimeout(value)
-        self.timeout = value
-end
-
-
-function PaymentGateway:setUserName(value)
-        self.userName = value
-end
-
-
-function PaymentGateway:setPassword(value)
-        self.password = value
-end
-
-
-function PaymentGateway:setProxyProtocol(value)
-        self.proxyProtocol = value
-end
-
-
-function PaymentGateway:setProxyServer(value)
-        self.proxyServer = value
-end
-
-
-function PaymentGateway:setProxyPort(value)
-        self.proxyPort = value
-end
-
-
-function PaymentGateway:setProxyPath(value)
-        self.proxyPath = value
-end
-
-
-function PaymentGateway:setProxyUserName(value)
-        self.proxyUserName = value
-end
-
-
-function PaymentGateway:setProxyPassword(value)
-        self.proxyPassword = value
-end
-
-
-function PaymentGateway:setProxyTimeout(value)
-        self.proxyTimeout = value
-end
-
-
-function PaymentGateway:setSpecial1(value)
-        self.special1 = value
-end
-
-
-function PaymentGateway:setSpecial2(value)
-        self.special2 = value
-end
-
-
-function PaymentGateway:setSpecial3(value)
-        self.special3 = value
-end
-
-
-function PaymentGateway:setSpecial4(value)
-        self.special4 = value
-end
-
-
-function PaymentGateway:setSpecial5(value)
-        self.special5 = value
-end
-
-
-function PaymentGateway:setSpecial6(value)
-        self.special6 = value
-end
-
-
-function PaymentGateway:setSpecial7(value)
-        self.special7 = value
-end
-
-
-function PaymentGateway:setSpecial8(value)
-        self.special8 = value
-end
-
-
-function PaymentGateway:setSpecial9(value)
-        self.special9 = value
-end
-
-
-function PaymentGateway:setLastModified(value)
-        self.lastModified = value
-end
-
-
-function PaymentGateway:setTimeEntered(value)
-        self.timeEntered = value
-end
-
-
--- throws Exception
-function PaymentGateway:toHashMap()
-        return self:toHashMap(true)
-end
-
-
--- throws Exception
--- Java overloaded method: Lua keeps the last definition
-function PaymentGateway:toHashMap(isEncrypted)
-        local paymentGatewayHashMap = StdUtil.getInstance():createHashMap()
-        paymentGatewayHashMap:put(EntryData.getInstance().ENABLE, self.enable)
-        paymentGatewayHashMap:put(tostring(StoreFrontData.getInstance().NAME), self.storeName)
-        paymentGatewayHashMap:put(tostring(PaymentGatewayData.NAME), self:getName())
-        paymentGatewayHashMap:put(tostring(PaymentData.METHOD), self.paymentMethod)
-        paymentGatewayHashMap:put(tostring(PaymentGatewayData.MODE), self.mode)
-        paymentGatewayHashMap:put(tostring(PaymentGatewayData.TESTPROTOCOL), self.testProtocol)
-        paymentGatewayHashMap:put(tostring(PaymentGatewayData.TESTSERVER), self.testServer)
-        paymentGatewayHashMap:put(tostring(PaymentGatewayData.TESTPORT), self.testPort)
-        paymentGatewayHashMap:put(tostring(PaymentGatewayData.TESTPATH), self.testPath)
-        paymentGatewayHashMap:put(tostring(PaymentGatewayData.SERVERPROTOCOL), self.serverProtocol)
-        paymentGatewayHashMap:put(tostring(PaymentGatewayData.SERVER), self.server)
-        paymentGatewayHashMap:put(tostring(PaymentGatewayData.SERVERPORT), self.serverPort)
-        paymentGatewayHashMap:put(tostring(PaymentGatewayData.SERVERPATH), self.serverPath)
-        if isEncrypted then
-            local superCrypt = SuperCrypt.new(PaymentGatewayData.CRYPTNUM)
-            paymentGatewayHashMap:put(tostring(UserData.USERNAME), superCrypt:encrypt(self.userName))
-            paymentGatewayHashMap:put(tostring(UserData.PASSWORD), superCrypt:encrypt(self.password))
-        else
-            paymentGatewayHashMap:put(tostring(UserData.USERNAME), self.userName)
-            paymentGatewayHashMap:put(tostring(UserData.PASSWORD), self.password)
-        end
-        paymentGatewayHashMap:put(tostring(PaymentGatewayData.TIMEOUT), self.timeout)
-        paymentGatewayHashMap:put(tostring(PaymentGatewayData.PROXYPROTOCOL), self.proxyProtocol)
-        paymentGatewayHashMap:put(tostring(PaymentGatewayData.PROXYSERVER), self.proxyServer)
-        paymentGatewayHashMap:put(tostring(PaymentGatewayData.PROXYPORT), self.proxyPort)
-        paymentGatewayHashMap:put(tostring(PaymentGatewayData.PROXYPATH), self.proxyPath)
-        paymentGatewayHashMap:put(tostring(PaymentGatewayData.PROXYUSERNAME), self.proxyUserName)
-        paymentGatewayHashMap:put(tostring(PaymentGatewayData.PROXYPASSWORD), self.proxyPassword)
-        paymentGatewayHashMap:put(tostring(PaymentGatewayData.PROXYTIMEOUT), self.proxyTimeout)
-        if isEncrypted then
-            local superCrypt = SuperCrypt.new(PaymentGatewayData.CRYPTNUM)
-            paymentGatewayHashMap:put(tostring(PaymentGatewayData.SPECIAL1), superCrypt:encrypt(self.special1))
-            paymentGatewayHashMap:put(tostring(PaymentGatewayData.SPECIAL2), superCrypt:encrypt(self.special2))
-            paymentGatewayHashMap:put(tostring(PaymentGatewayData.SPECIAL3), superCrypt:encrypt(self.special3))
-            paymentGatewayHashMap:put(tostring(PaymentGatewayData.SPECIAL4), superCrypt:encrypt(self.special4))
-            paymentGatewayHashMap:put(tostring(PaymentGatewayData.SPECIAL5), superCrypt:encrypt(self.special5))
-            paymentGatewayHashMap:put(tostring(PaymentGatewayData.SPECIAL6), superCrypt:encrypt(self.special6))
-            paymentGatewayHashMap:put(tostring(PaymentGatewayData.SPECIAL7), superCrypt:encrypt(self.special7))
-            paymentGatewayHashMap:put(tostring(PaymentGatewayData.SPECIAL8), superCrypt:encrypt(self.special8))
-        else
-            paymentGatewayHashMap:put(tostring(PaymentGatewayData.SPECIAL1), self.special1)
-            paymentGatewayHashMap:put(tostring(PaymentGatewayData.SPECIAL2), self.special2)
-            paymentGatewayHashMap:put(tostring(PaymentGatewayData.SPECIAL3), self.special3)
-            paymentGatewayHashMap:put(tostring(PaymentGatewayData.SPECIAL4), self.special4)
-            paymentGatewayHashMap:put(tostring(PaymentGatewayData.SPECIAL5), self.special5)
-            paymentGatewayHashMap:put(tostring(PaymentGatewayData.SPECIAL6), self.special6)
-            paymentGatewayHashMap:put(tostring(PaymentGatewayData.SPECIAL7), self.special7)
-            paymentGatewayHashMap:put(tostring(PaymentGatewayData.SPECIAL8), self.special8)
-            paymentGatewayHashMap:put(tostring(PaymentGatewayData.SPECIAL9), self.special9)
-        end
-        paymentGatewayHashMap:put(tostring(EntryData.getInstance().LASTMODIFIED), self.lastModified)
-        return paymentGatewayHashMap
-end
-
-
-function PaymentGateway:toVector()
-        return self:toVector(true)
-end
-
-
--- Java overloaded method: Lua keeps the last definition
-function PaymentGateway:toVector(isEncrypted)
-        local updateVector = BasicArrayListD.new()
-        updateVector:add(self.enable)
-        updateVector:add(self.storeName)
-        updateVector:add(self:getName())
-        updateVector:add(self.paymentMethod)
-        updateVector:add(self.mode)
-        updateVector:add(self.testProtocol)
-        updateVector:add(self.testServer)
-        updateVector:add(self.testPort)
-        updateVector:add(self.testPath)
-        updateVector:add(self.serverProtocol)
-        updateVector:add(self.server)
-        updateVector:add(self.serverPort)
-        updateVector:add(self.serverPath)
-        if isEncrypted then
-            local superCrypt = SuperCrypt.new(PaymentGatewayData.CRYPTNUM)
-            updateVector:add(superCrypt:encrypt(self.userName))
-            updateVector:add(superCrypt:encrypt(self.password))
-        else
-            updateVector:add(self.userName)
-            updateVector:add(self.password)
-        end
-        updateVector:add(self.timeout)
-        updateVector:add(self.proxyProtocol)
-        updateVector:add(self.proxyServer)
-        updateVector:add(self.proxyPort)
-        updateVector:add(self.proxyPath)
-        updateVector:add(self.proxyUserName)
-        updateVector:add(self.proxyPassword)
-        updateVector:add(self.proxyTimeout)
-        if isEncrypted then
-            local superCrypt = SuperCrypt.new(PaymentGatewayData.CRYPTNUM)
-            updateVector:add(superCrypt:encrypt(self.special1))
-            updateVector:add(superCrypt:encrypt(self.special2))
-            updateVector:add(superCrypt:encrypt(self.special3))
-            updateVector:add(superCrypt:encrypt(self.special4))
-            updateVector:add(superCrypt:encrypt(self.special5))
-            updateVector:add(superCrypt:encrypt(self.special6))
-            updateVector:add(superCrypt:encrypt(self.special7))
-            updateVector:add(superCrypt:encrypt(self.special8))
-            updateVector:add(superCrypt:encrypt(self.special9))
-        else
-            updateVector:add(self.special1)
-            updateVector:add(self.special2)
-            updateVector:add(self.special3)
-            updateVector:add(self.special4)
-            updateVector:add(self.special5)
-            updateVector:add(self.special6)
-            updateVector:add(self.special7)
-            updateVector:add(self.special8)
-            updateVector:add(self.special9)
-        end
-        return updateVector
-end
-
-
--- throws Exception
-function PaymentGateway:getKey()
-        return PaymentGatewayPrimaryKey.new(self:getStoreName(), self:getName())
-end
-
-return PaymentGateway
 

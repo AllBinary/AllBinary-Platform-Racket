@@ -1,172 +1,166 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.business.user.commerce.inventory.item
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.business.user.commerce.inventory.item
 
--- local HashMap = require("java.util.HashMap")
-local EntryData = require("org.allbinary.business.entry.EntryData")
-local ShippingAddressData = require("org.allbinary.business.user.address.ShippingAddressData")
-local StreetAddress = require("org.allbinary.business.user.address.StreetAddress")
-local StreetAddressData = require("org.allbinary.business.user.address.StreetAddressData")
-local OrderHistoryData = require("org.allbinary.business.user.commerce.inventory.order.OrderHistoryData")
-local MoneyException = require("org.allbinary.business.user.commerce.money.MoneyException")
-local ShippingMethodData = require("org.allbinary.business.user.commerce.shipping.ShippingMethodData")
-local StringUtil = require("org.allbinary.logic.string.StringUtil")
-local BasicItem = require("org.allbinary.business.user.commerce.inventory.item.BasicItem")
-local OrderItemInterface = require("org.allbinary.business.user.commerce.inventory.item.OrderItemInterface")
+(require racket/class racket/lazy-require
+  "../../../../../../../allbinary_java.rkt"
+  "../../../../../../../java/util/HashMap.rkt"
+  "./BasicItem.rkt"
+  "./OrderItemInterface.rkt")
+(lazy-require ["../../../../../../../org/allbinary/business/entry/EntryData.rkt" (EntryData.jm_getInstance_0)])
+(lazy-require ["../../../../../../../org/allbinary/business/user/address/ShippingAddressData.rkt" (ShippingAddressData.jstatic_NAME ShippingAddressData.jstatic_STREET ShippingAddressData.jstatic_CITY ShippingAddressData.jstatic_STATE ShippingAddressData.jstatic_CODE ShippingAddressData.jstatic_COUNTRY)])
+(lazy-require ["../../../../../../../org/allbinary/business/user/address/StreetAddress.rkt" (StreetAddress.jnew_0 StreetAddress.jnew_1)])
+(lazy-require ["../../../../../../../org/allbinary/business/user/address/StreetAddressData.rkt" (StreetAddressData.jstatic_NAME StreetAddressData.jstatic_STREET StreetAddressData.jstatic_CITY StreetAddressData.jstatic_STATE StreetAddressData.jstatic_CODE StreetAddressData.jstatic_COUNTRY)])
+(lazy-require ["../../../../../../../org/allbinary/business/user/commerce/inventory/order/OrderHistoryData.rkt" (OrderHistoryData.jstatic_TAX OrderHistoryData.jstatic_SHIPPEDDATE)])
+(lazy-require ["../../../../../../../org/allbinary/business/user/commerce/shipping/ShippingMethodData.rkt" (ShippingMethodData.jstatic_GROUP ShippingMethodData.jstatic_NAME ShippingMethodData.jstatic_COST)])
+(lazy-require ["../../../../../../../org/allbinary/logic/string/StringUtil.rkt" (StringUtil.jm_getInstance_0)])
+(provide (all-defined-out))
+(provide (all-from-out "./BasicItem.rkt"))
+(provide (all-from-out "./OrderItemInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define Item%
+  (class BasicItem%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.business.user.commerce.inventory.item.Item")
+    (field [f_group JR.null])
+    (field [f_tax JR.null])
+    (field [f_shippingType JR.null])
+    (field [f_shippingCost JR.null])
+    (field [f_shippedDate JR.null])
+    (field [f_shippingAddress JR.null])
+    (field [f_special JR.null])
+    (define/public (jm_setData_1 _itemHashMap)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_group this (JR.send _itemHashMap jm_get_1 (ShippingMethodData.jstatic_GROUP)))
+        (JR.set-field! f_tax this (JR.send _itemHashMap jm_get_1 (OrderHistoryData.jstatic_TAX)))
+        (JR.set-field! f_shippingType this (JR.send _itemHashMap jm_get_1 (ShippingMethodData.jstatic_NAME)))
+        (JR.set-field! f_shippingCost this (JR.send _itemHashMap jm_get_1 (ShippingMethodData.jstatic_COST)))
+        (JR.set-field! f_shippedDate this (JR.send _itemHashMap jm_get_1 (OrderHistoryData.jstatic_SHIPPEDDATE)))
+        (JR.send _itemHashMap jm_put_2 (StreetAddressData.jstatic_NAME) (JR.send _itemHashMap jm_get_1 (ShippingAddressData.jstatic_NAME)))
+        (JR.send _itemHashMap jm_put_2 (StreetAddressData.jstatic_STREET) (JR.send _itemHashMap jm_get_1 (ShippingAddressData.jstatic_STREET)))
+        (JR.send _itemHashMap jm_put_2 (StreetAddressData.jstatic_CITY) (JR.send _itemHashMap jm_get_1 (ShippingAddressData.jstatic_CITY)))
+        (JR.send _itemHashMap jm_put_2 (StreetAddressData.jstatic_STATE) (JR.send _itemHashMap jm_get_1 (ShippingAddressData.jstatic_STATE)))
+        (JR.send _itemHashMap jm_put_2 (StreetAddressData.jstatic_CODE) (JR.send _itemHashMap jm_get_1 (ShippingAddressData.jstatic_CODE)))
+        (JR.send _itemHashMap jm_put_2 (StreetAddressData.jstatic_COUNTRY) (JR.send _itemHashMap jm_get_1 (ShippingAddressData.jstatic_COUNTRY)))
+        (JR.set-field! f_shippingAddress this (StreetAddress.jnew_1 _itemHashMap)))))
+    (define/public (jm_setGroup_1 _value)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_group this _value))))
+    (define/public (jm_setTax_1 _value)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_tax this _value))))
+    (define/public (jm_setShippingType_1 _value)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_shippingType this _value))))
+    (define/public (jm_setShippingCost_1 _value)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_shippingCost this _value))))
+    (define/public (jm_setShippingAddress_1 _value)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_shippingAddress this _value))))
+    (define/public (jm_setSpecial_1 _value)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_special this _value))))
+    (define/public (jm_getGroup_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_group this)))))
+    (define/public (jm_getTax_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_tax this)))))
+    (define/public (jm_getShippingType_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_shippingType this)))))
+    (define/public (jm_getShippingCost_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_shippingCost this)))))
+    (define/public (jm_getShippingAddress_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_shippingAddress this)))))
+    (define/public (jm_getSpecial_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_special this)))))
+    (define/override (jm_toHashMap_0)
+    (let ([_hashMap JR.null])
+      (let/ec jreturn
+        (set! _hashMap (super jm_toHashMap_0))
+        (JR.send _hashMap jm_put_2 (ShippingMethodData.jstatic_GROUP) (JR.get-field f_group this))
+        (JR.send _hashMap jm_put_2 (OrderHistoryData.jstatic_TAX) (JR.get-field f_tax this))
+        (JR.send _hashMap jm_put_2 (ShippingMethodData.jstatic_NAME) (JR.get-field f_shippingType this))
+        (JR.send _hashMap jm_put_2 (ShippingMethodData.jstatic_COST) (JR.get-field f_shippingCost this))
+        (JR.send _hashMap jm_put_2 (OrderHistoryData.jstatic_SHIPPEDDATE) (JR.get-field f_shippedDate this))
+        (JR.send _hashMap jm_put_2 (JR.get-field f_SPECIAL (EntryData.jm_getInstance_0)) (JR.get-field f_special this))
+        (jreturn _hashMap))))))
+(define (Item.jclassValue) Item%)
+(JR.registerType "Item" Item%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! Item% BasicItem% #f)
 
-local Item = {}
-Item.__index = Item
-Item.className = "Item"
-setmetatable(Item, {__index = BasicItem})
+(define (Item.jinit_1 this _itemHashMap)
+  (BasicItem.jinit_1 this _itemHashMap)
+    
+    
+    
+    
+    
+    
+    
+    (let ()
+      (let/ec jreturn
+        (void)
+        (JR.send this jm_setData_1 _itemHashMap))))
+(define (Item.jnew_1 _itemHashMap)
+  (JR.clinitChain BasicItem%)
+  (define this (new Item% [jclass "Item"]))
+  (Item.jinit_1 this _itemHashMap)
+  this)
 
-function Item:_init_fields()
-    self.group = nil
-    self.tax = nil
-    self.shippingType = nil
-    self.shippingCost = nil
-    self.shippedDate = nil
-    self.shippingAddress = nil
-    self.special = nil
-end
-
-function Item.new(...)
-    local count = select("#", ...)
-    if count == 1 then return Item._new1(...)
-    elseif count == 0 then return Item._new0(...)
-    end
-end
-
-
-function Item._new1(itemHashMap)
-    local self = setmetatable(BasicItem.new(itemHashMap), Item)
-    self:_init_fields()
-        -- super(...) made self above
-        self:setData(itemHashMap)
-    return self
-end
-
-
-function Item._new0()
-    local self = setmetatable(BasicItem.new(), Item)
-    self:_init_fields()
-        local EMPTY = StringUtil.getInstance().EMPTY_STRING
-        self.group = EMPTY
-        self.tax = EMPTY
-        self.shippingType = EMPTY
-        self.shippingCost = EMPTY
-        self.shippingAddress = StreetAddress.new()
-    return self
-end
+(define (Item.jinit_0 this)
+  (BasicItem.jinit_0 this)
+    
+    
+    
+    
+    
+    
+    
+    (let ([_EMPTY JR.null])
+      (let/ec jreturn
+        (set! _EMPTY (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
+        (JR.set-field! f_group this _EMPTY)
+        (JR.set-field! f_tax this _EMPTY)
+        (JR.set-field! f_shippingType this _EMPTY)
+        (JR.set-field! f_shippingCost this _EMPTY)
+        (JR.set-field! f_shippingAddress this (StreetAddress.jnew_0)))))
+(define (Item.jnew_0)
+  (JR.clinitChain BasicItem%)
+  (define this (new Item% [jclass "Item"]))
+  (Item.jinit_0 this)
+  this)
 
 
-function Item:setData(itemHashMap)
-        self.group = itemHashMap:get(ShippingMethodData.GROUP)
-        self.tax = itemHashMap:get(OrderHistoryData.TAX)
-        self.shippingType = itemHashMap:get(ShippingMethodData.NAME)
-        self.shippingCost = itemHashMap:get(ShippingMethodData.COST)
-        self.shippedDate = itemHashMap:get(OrderHistoryData.SHIPPEDDATE)
-        itemHashMap:put(StreetAddressData.NAME, itemHashMap:get(ShippingAddressData.NAME))
-        itemHashMap:put(StreetAddressData.STREET, itemHashMap:get(ShippingAddressData.STREET))
-        itemHashMap:put(StreetAddressData.CITY, itemHashMap:get(ShippingAddressData.CITY))
-        itemHashMap:put(StreetAddressData.STATE, itemHashMap:get(ShippingAddressData.STATE))
-        itemHashMap:put(StreetAddressData.CODE, itemHashMap:get(ShippingAddressData.CODE))
-        itemHashMap:put(StreetAddressData.COUNTRY, itemHashMap:get(ShippingAddressData.COUNTRY))
-        self.shippingAddress = StreetAddress.new(itemHashMap)
-end
-
-
-function Item:setGroup(value)
-        self.group = value
-end
-
-
-function Item:setTax(value)
-        self.tax = value
-end
-
-
-function Item:setShippingType(value)
-        self.shippingType = value
-end
-
-
-function Item:setShippingCost(value)
-        self.shippingCost = value
-end
-
-
-function Item:setShippingAddress(value)
-        self.shippingAddress = value
-end
-
-
-function Item:setSpecial(value)
-        self.special = value
-end
-
-
-function Item:getGroup()
-        return self.group
-end
-
-
-function Item:getTax()
-        return self.tax
-end
-
-
-function Item:getShippingType()
-        return self.shippingType
-end
-
-
-function Item:getShippingCost()
-        return self.shippingCost
-end
-
-
-function Item:getShippingAddress()
-        return self.shippingAddress
-end
-
-
-function Item:getSpecial()
-        return self.special
-end
-
-
-function Item:toHashMap()
-        local hashMap = BasicItem.toHashMap(self)
-        hashMap:put(ShippingMethodData.GROUP, self.group)
-        hashMap:put(OrderHistoryData.TAX, self.tax)
-        hashMap:put(ShippingMethodData.NAME, self.shippingType)
-        hashMap:put(ShippingMethodData.COST, self.shippingCost)
-        hashMap:put(OrderHistoryData.SHIPPEDDATE, self.shippedDate)
-        hashMap:put(EntryData.getInstance().SPECIAL, self.special)
-        return hashMap
-end
-
-return Item
 

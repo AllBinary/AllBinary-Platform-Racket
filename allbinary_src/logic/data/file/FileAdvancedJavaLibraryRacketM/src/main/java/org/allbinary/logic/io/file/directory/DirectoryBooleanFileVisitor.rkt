@@ -1,55 +1,55 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---   
--- Generated Code Do Not Modify
--- package org.allbinary.logic.io.file.directory
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;   
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.io.file.directory
 
-local AbFile = require("org.allbinary.logic.io.file.AbFile")
-local VisitorInterface = require("org.allbinary.logic.util.visitor.VisitorInterface")
+(require racket/class racket/lazy-require
+  "../../../../../../allbinary_java.rkt"
+  "../../../../../../org/allbinary/logic/util/visitor/VisitorInterface.rkt"
+  "../../../../../../java/lang/Boolean.rkt")
+(provide (all-defined-out))
+(provide (all-from-out "../../../../../../org/allbinary/logic/util/visitor/VisitorInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define DirectoryBooleanFileVisitor%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.io.file.directory.DirectoryBooleanFileVisitor")
+    (define/public (jm_visit_1 jp1)
+      (cond
+        [(and #t)
+         ((lambda (_anyType)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.send this jm_visit_1 _anyType))))) jp1)]
+        [else
+         ((lambda (_file)
+    (let ()
+      (let/ec jreturn
+        (when (JR.send _file jm_isDirectory_0)
+            (begin
+            (jreturn #t)))
+        (jreturn #f)))) jp1)]))))
+(define (DirectoryBooleanFileVisitor.jclassValue) DirectoryBooleanFileVisitor%)
+(JR.registerType "DirectoryBooleanFileVisitor" DirectoryBooleanFileVisitor%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local DirectoryBooleanFileVisitor = {}
-DirectoryBooleanFileVisitor.__index = DirectoryBooleanFileVisitor
-DirectoryBooleanFileVisitor.className = "DirectoryBooleanFileVisitor"
-
-
-function DirectoryBooleanFileVisitor.new()
-    local self = setmetatable({}, DirectoryBooleanFileVisitor)
-    return self
-end
+(define (DirectoryBooleanFileVisitor.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
+(define (DirectoryBooleanFileVisitor.jnew_0)
+  (define this (new DirectoryBooleanFileVisitor% [jclass "DirectoryBooleanFileVisitor"]))
+  (DirectoryBooleanFileVisitor.jinit_0 this)
+  this)
 
 
-function DirectoryBooleanFileVisitor:visit(anyType)
-        return self:visit(anyType)
-end
-
-
--- Java overloaded method: Lua keeps the last definition
-function DirectoryBooleanFileVisitor:visit(file)
-        if file:isDirectory() then
-            return true
-        end
-        return false
-end
-
-return DirectoryBooleanFileVisitor
 

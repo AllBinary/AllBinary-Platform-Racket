@@ -1,58 +1,51 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.business.context.modules.storefront.statistics.users
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.business.context.modules.storefront.statistics.users
 
--- local HashMap = require("java.util.HashMap")
-local DomNodeInterface = require("org.allbinary.data.tree.dom.DomNodeInterface")
-local ModDomHelper = require("org.allbinary.data.tree.dom.ModDomHelper")
-local Document = require("org.w3c.dom.Document")
-local Node = require("org.w3c.dom.Node")
+(require racket/class racket/lazy-require
+  "../../../../../../../../allbinary_java.rkt"
+  "../../../../../../../../java/util/HashMap.rkt"
+  "../../../../../../../../org/allbinary/data/tree/dom/DomNodeInterface.rkt")
+(lazy-require ["../../../../../../../../org/allbinary/data/tree/dom/ModDomHelper.rkt" (ModDomHelper.jm_createNameValueNodes_3)])
+(lazy-require ["./StoreFrontUsersStatisticsData.rkt" (StoreFrontUsersStatisticsData.jm_getInstance_0)])
+(provide (all-defined-out))
+(provide (all-from-out "../../../../../../../../org/allbinary/data/tree/dom/DomNodeInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define StoreFrontUsersStatisticsView%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.business.context.modules.storefront.statistics.users.StoreFrontUsersStatisticsView")
+    (field [f_storeFrontUsersStatisticsInterface JR.null])
+    (define/public (jm_toXmlNode_1 _document)
+    (let ([_hashMap JR.null][_node JR.null])
+      (let/ec jreturn
+        (set! _hashMap (JR.send (JR.get-field f_storeFrontUsersStatisticsInterface this) jm_toHashMap_0))
+        (set! _node (ModDomHelper.jm_createNameValueNodes_3 _document (JR.get-field f_NAME (StoreFrontUsersStatisticsData.jm_getInstance_0)) _hashMap))
+        (jreturn _node))))))
+(define (StoreFrontUsersStatisticsView.jclassValue) StoreFrontUsersStatisticsView%)
+(JR.registerType "StoreFrontUsersStatisticsView" StoreFrontUsersStatisticsView%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local StoreFrontUsersStatisticsView = {}
-StoreFrontUsersStatisticsView.__index = StoreFrontUsersStatisticsView
-StoreFrontUsersStatisticsView.className = "StoreFrontUsersStatisticsView"
-
-function StoreFrontUsersStatisticsView:_init_fields()
-    self.storeFrontUsersStatisticsInterface = nil
-end
-
-
-function StoreFrontUsersStatisticsView.new(storeFrontUsersStatisticsInterface)
-    local self = setmetatable({}, StoreFrontUsersStatisticsView)
-    self:_init_fields()
-        self.storeFrontUsersStatisticsInterface = storeFrontUsersStatisticsInterface
-    return self
-end
+(define (StoreFrontUsersStatisticsView.jinit_1 this _storeFrontUsersStatisticsInterface)
+    
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_storeFrontUsersStatisticsInterface this _storeFrontUsersStatisticsInterface))))
+(define (StoreFrontUsersStatisticsView.jnew_1 _storeFrontUsersStatisticsInterface)
+  (define this (new StoreFrontUsersStatisticsView% [jclass "StoreFrontUsersStatisticsView"]))
+  (StoreFrontUsersStatisticsView.jinit_1 this _storeFrontUsersStatisticsInterface)
+  this)
 
 
--- throws Exception
-function StoreFrontUsersStatisticsView:toXmlNode(document)
-        local hashMap = self.storeFrontUsersStatisticsInterface:toHashMap()
-        local node = ModDomHelper.createNameValueNodes(document, StoreFrontUsersStatisticsData.getInstance().NAME, hashMap)
-        return node
-end
-
-return StoreFrontUsersStatisticsView
 

@@ -26,30 +26,32 @@
 (define AssignWaypointsUtil%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.input.form.AssignWaypointsUtil")
     (field [f_logUtil JR.null])
     (field [f_WAYPOINT_EVENT JR.null])
     (define/public (jm_set_2 _unitLayer _ownerAdvancedRTSGameLayer)
     (let ([_list JR.null][_unitWaypointBehavior JR.null][_ownedWaypointLayer JR.null][_index JR.null][_waypointLayer JR.null][_commonStrings JR.null])
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (_e)
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (set! _commonStrings (CommonStrings.jm_getInstance_0))
-            (send (get-field f_logUtil this) jm_put_4 (get-field f_EXCEPTION _commonStrings) this "set" _e))])
-            (set! _list (JR.className (send _ownerAdvancedRTSGameLayer jm_getWaypointBehavior_0)))
-            (set! _unitWaypointBehavior (send _unitLayer jm_getWaypointBehavior_0))
+            (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION _commonStrings) this "set" _e)))])
+            (set! _list (JR.send (JR.send _ownerAdvancedRTSGameLayer jm_getWaypointBehavior_0) jm_getOwnedWaypointList_0))
+            (set! _unitWaypointBehavior (JR.send _unitLayer jm_getWaypointBehavior_0))
             (begin
-                (set! _index (JR.i32 (- (send _list jm_size_0) 1)))
+                (set! _index (JR.i32 (- (JR.send _list jm_size_0) 1)))
                 (let/ec jbreak (let jloop () (when (>= _index 0)
                     (let/ec jcontinue
-                (set! _ownedWaypointLayer (send _list jm_get_1 _index))
-                (send (get-field f_WAYPOINT_EVENT this) jm_setRtsLayer_1 _ownedWaypointLayer)
-                (send _unitWaypointBehavior jm_onWaypointEvent_1 (get-field f_WAYPOINT_EVENT this)))
+                (set! _ownedWaypointLayer (JR.send _list jm_get_1 _index))
+                (JR.send (JR.get-field f_WAYPOINT_EVENT this) jm_setRtsLayer_1 _ownedWaypointLayer)
+                (JR.send _unitWaypointBehavior jm_onWaypointEvent_1 (JR.get-field f_WAYPOINT_EVENT this)))
                     (set! _index (JR.i32 (- _index 1))) (jloop)))))
-            (set! _waypointLayer (send (PrimaryWaypointHelper.jm_getInstance_0) jm_getWaypointLayer_0))
+            (set! _waypointLayer (JR.send (PrimaryWaypointHelper.jm_getInstance_0) jm_getWaypointLayer_0))
             (when (not (eq? _waypointLayer (NullPathFindingLayer.jstatic_NULL_PATH_FINDING_LAYER)))
                 (begin
-                (send (get-field f_WAYPOINT_EVENT this) jm_setRtsLayer_1 _waypointLayer)
-                (send _unitWaypointBehavior jm_onWaypointEvent_1 (get-field f_WAYPOINT_EVENT this))))))))))
+                (JR.send (JR.get-field f_WAYPOINT_EVENT this) jm_setRtsLayer_1 _waypointLayer)
+                (JR.send _unitWaypointBehavior jm_onWaypointEvent_1 (JR.get-field f_WAYPOINT_EVENT this))))))))))
 (define (AssignWaypointsUtil.jclassValue) AssignWaypointsUtil%)
+(JR.registerType "AssignWaypointsUtil" AssignWaypointsUtil%)
 
 (define AssignWaypointsUtil.jcell_instance 'jnone)
 (define (AssignWaypointsUtil.jstatic_instance)

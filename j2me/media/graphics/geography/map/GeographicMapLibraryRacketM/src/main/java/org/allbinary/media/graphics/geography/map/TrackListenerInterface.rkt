@@ -21,9 +21,11 @@
 (define TrackListenerInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.graphics.geography.map.TrackListenerInterface")
     (define/public (jm_finished_1 _layerInterface)
       (raise (JR.newException "AbstractMethodError" "finished")))))
 (define (TrackListenerInterface.jclassValue) TrackListenerInterface%)
+(JR.registerType "TrackListenerInterface" TrackListenerInterface%)
 
 (define (TrackListenerInterface.jinit_0 this)
   (void))

@@ -25,21 +25,22 @@
 (define AbstractArrayListPool%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.util.cache.AbstractArrayListPool")
     (field [f_commonStrings JR.null])
     (field [f_buffers JR.null])
     (field [f_cacheableInterfaceFactoryInterface JR.null])
     (define/public (jm_clear_0)
     (let ()
       (let/ec jreturn
-        (raise (JR.newException "Exception" (get-field f_NOT_IMPLEMENTED (get-field f_commonStrings this)))))))
+        (raise (JR.newException "Exception" (JR.get-field f_NOT_IMPLEMENTED (JR.get-field f_commonStrings this)))))))
     (define/public (jm_remove_1 _key)
     (let ()
       (let/ec jreturn
-        (raise (JR.newException "Exception" (get-field f_NOT_IMPLEMENTED (get-field f_commonStrings this)))))))
+        (raise (JR.newException "Exception" (JR.get-field f_NOT_IMPLEMENTED (JR.get-field f_commonStrings this)))))))
     (define/public (jm_add_1 _cacheableInterface)
     (let ()
       (let/ec jreturn
-        (send (get-field f_buffers this) jm_add_1 _cacheableInterface))))
+        (JR.send (JR.get-field f_buffers this) jm_add_1 _cacheableInterface))))
     (define/public (jm_addArray_1 _cacheableInterfaces)
     (let ([_index JR.null])
       (let/ec jreturn
@@ -47,9 +48,10 @@
             (set! _index 0)
             (let/ec jbreak (let jloop () (when (< _index (JR.length _cacheableInterfaces))
                 (let/ec jcontinue
-            (send (get-field f_buffers this) jm_add_1 (vector-ref _cacheableInterfaces _index)))
+            (JR.send (JR.get-field f_buffers this) jm_add_1 (vector-ref _cacheableInterfaces _index)))
                 (set! _index (JR.i32 (+ _index 1))) (jloop))))))))))
 (define (AbstractArrayListPool.jclassValue) AbstractArrayListPool%)
+(JR.registerType "AbstractArrayListPool" AbstractArrayListPool%)
 
 (define (AbstractArrayListPool.jinit_1 this _cacheableInterfaceFactoryInterface)
     (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
@@ -57,7 +59,7 @@
     
     (let ()
       (let/ec jreturn
-        (set-field! f_cacheableInterfaceFactoryInterface this _cacheableInterfaceFactoryInterface))))
+        (JR.set-field! f_cacheableInterfaceFactoryInterface this _cacheableInterfaceFactoryInterface))))
 (define (AbstractArrayListPool.jnew_1 _cacheableInterfaceFactoryInterface)
   (define this (new AbstractArrayListPool% [jclass "AbstractArrayListPool"]))
   (AbstractArrayListPool.jinit_1 this _cacheableInterfaceFactoryInterface)

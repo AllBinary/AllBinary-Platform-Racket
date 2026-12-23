@@ -1,114 +1,102 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.logic.visual.transform.info
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.visual.transform.info
 
--- local HashMap = require("java.util.HashMap")
--- local PageContext = require("javax.servlet.jsp.PageContext")
-local FREEBLISKET_PATH_GLOBALS = require("org.allbinary.globals.FREEBLISKET_PATH_GLOBALS")
-local URLGLOBALS = require("org.allbinary.globals.URLGLOBALS")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local AbPath = require("org.allbinary.logic.io.path.AbPath")
-local AbPathData = require("org.allbinary.logic.io.path.AbPathData")
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local StringUtil = require("org.allbinary.logic.string.StringUtil")
-local TransformInfoHttp = require("org.allbinary.logic.visual.transform.info.TransformInfoHttp")
+(require racket/class racket/lazy-require
+  "../../../../../../allbinary_java.rkt"
+  "../../../../../../java/util/HashMap.rkt"
+  "./TransformInfoHttp.rkt")
+(lazy-require ["../../../../../../org/allbinary/globals/FREEBLISKET_PATH_GLOBALS.rkt" (FREEBLISKET_PATH_GLOBALS.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/globals/URLGLOBALS.rkt" (URLGLOBALS.jm_getMainPath_0)])
+(lazy-require ["../../../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/logic/io/path/AbPath.rkt" (AbPath.jnew_2)])
+(lazy-require ["../../../../../../org/allbinary/logic/io/path/AbPathData.rkt" (AbPathData.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/logic/string/StringMaker.rkt" (StringMaker.jnew_0)])
+(lazy-require ["../../../../../../org/allbinary/logic/string/StringUtil.rkt" (StringUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.rkt" (LogConfigTypeFactory.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.rkt" (LogConfigTypes.jstatic_LOGGING)])
+(provide (all-defined-out))
+(provide (all-from-out "./TransformInfoHttp.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define TransformInfoHttpContext%
+  (class TransformInfoHttp%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.visual.transform.info.TransformInfoHttpContext")
+    (define/public (jm_getPath_0)
+    (let ([_stringBuffer JR.null])
+      (let/ec jreturn
+        (set! _stringBuffer (StringMaker.jnew_0))
+        (JR.send _stringBuffer jm_append_1 (URLGLOBALS.jm_getMainPath_0))
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_XSLPATH (FREEBLISKET_PATH_GLOBALS.jm_getInstance_0)))
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_INSTALLPATH (FREEBLISKET_PATH_GLOBALS.jm_getInstance_0)))
+        (JR.send _stringBuffer jm_append_1 (JR.send this jm_getStoreName_0))
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_SEPARATOR (AbPathData.jm_getInstance_0)))
+        (jreturn (JR.send _stringBuffer jm_toString_0)))))
+    (define/override (jm_getTemplateFilePath_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (AbPath.jnew_2 (JR.send this jm_getPath_0) (JR.send this jm_getTemplateFile_0))))))
+    (define/override (jm_getObjectConfigFilePath_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (AbPath.jnew_2 (JR.send this jm_getPath_0) (JR.send this jm_getObjectConfigFile_0))))))
+    (define/override (jm_getDataFilePath_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (AbPath.jnew_2 (JR.send this jm_getPath_0) (JR.send this jm_getDataFile_0))))))))
+(define (TransformInfoHttpContext.jclassValue) TransformInfoHttpContext%)
+(JR.registerType "TransformInfoHttpContext" TransformInfoHttpContext%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! TransformInfoHttpContext% TransformInfoHttp% #f)
 
-local TransformInfoHttpContext = {}
-TransformInfoHttpContext.__index = TransformInfoHttpContext
-TransformInfoHttpContext.className = "TransformInfoHttpContext"
-setmetatable(TransformInfoHttpContext, {__index = TransformInfoHttp})
+(define (TransformInfoHttpContext.jinit_3 this _databaseHashMap _propertiesHashMap _pageContext)
+  (TransformInfoHttp.jinit_3 this _databaseHashMap _propertiesHashMap _pageContext)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (let ([_stringBuffer JR.null])
+      (let/ec jreturn
+        (void)
+        (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_VIEW (LogConfigTypeFactory.jm_getInstance_0)))
+            (begin
+            (set! _stringBuffer (StringMaker.jnew_0))
+            (JR.send _stringBuffer jm_append_1 "Database HashMap: ")
+            (JR.send _stringBuffer jm_append_1 (JR.send _databaseHashMap jm_toString_0))
+            (JR.send _stringBuffer jm_append_1 "\nProperties HashMap: ")
+            (JR.send _stringBuffer jm_append_1 (JR.send _propertiesHashMap jm_toString_0))
+            (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.send _stringBuffer jm_toString_0) this (JR.get-field f_CONSTRUCTOR (JR.get-field f_commonStrings this)))))
+        (JR.send this jm_setStoreName_1 (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0))))))
+(define (TransformInfoHttpContext.jnew_3 _databaseHashMap _propertiesHashMap _pageContext)
+  (JR.clinitChain TransformInfoHttp%)
+  (define this (new TransformInfoHttpContext% [jclass "TransformInfoHttpContext"]))
+  (TransformInfoHttpContext.jinit_3 this _databaseHashMap _propertiesHashMap _pageContext)
+  this)
 
-function TransformInfoHttpContext:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-end
-
-function TransformInfoHttpContext.new(...)
-    local count = select("#", ...)
-    if count == 3 then return TransformInfoHttpContext._new3(...)
-    elseif count == 2 then return TransformInfoHttpContext._new2(...)
-    end
-end
-
-
-function TransformInfoHttpContext._new3(databaseHashMap, propertiesHashMap, pageContext)
-    local self = setmetatable(TransformInfoHttp.new(databaseHashMap, propertiesHashMap, pageContext), TransformInfoHttpContext)
-    self:_init_fields()
-        -- super(...) made self above
-        if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().VIEW) then
-            local stringBuffer = StringMaker.new()
-            stringBuffer:append("Database HashMap: ")
-            stringBuffer:append(tostring(databaseHashMap))
-            stringBuffer:append("\nProperties HashMap: ")
-            stringBuffer:append(tostring(propertiesHashMap))
-            self.logUtil:putF(tostring(stringBuffer), self, self.commonStrings.CONSTRUCTOR)
-        end
-        self:setStoreName(StringUtil.getInstance().EMPTY_STRING)
-    return self
-end
-
-
-function TransformInfoHttpContext._new2(propertiesHashMap, pageContext)
-    local self = setmetatable(TransformInfoHttp.new(propertiesHashMap, pageContext), TransformInfoHttpContext)
-    self:_init_fields()
-        -- super(...) made self above
-        if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().VIEW) then
-            self.logUtil:putF("Properties HashMap: " .. tostring(propertiesHashMap), self, self.commonStrings.CONSTRUCTOR)
-        end
-        self:setStoreName(StringUtil.getInstance().EMPTY_STRING)
-    return self
-end
-
-
--- throws Exception
-function TransformInfoHttpContext:getPath()
-        local stringBuffer = StringMaker.new()
-        stringBuffer:append(self.URLGLOBALS:getMainPath())
-        stringBuffer:append(self.FREEBLISKET_PATH_GLOBALS:getInstance().XSLPATH)
-        stringBuffer:append(self.FREEBLISKET_PATH_GLOBALS:getInstance().INSTALLPATH)
-        stringBuffer:append(self:getStoreName())
-        stringBuffer:append(AbPathData.getInstance().SEPARATOR)
-        return tostring(stringBuffer)
-end
-
-
--- throws Exception
-function TransformInfoHttpContext:getTemplateFilePath()
-        return AbPath.new(self:getPath(), self:getTemplateFile())
-end
-
-
--- throws Exception
-function TransformInfoHttpContext:getObjectConfigFilePath()
-        return AbPath.new(self:getPath(), self:getObjectConfigFile())
-end
+(define (TransformInfoHttpContext.jinit_2 this _propertiesHashMap _pageContext)
+  (TransformInfoHttp.jinit_2 this _propertiesHashMap _pageContext)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (let ()
+      (let/ec jreturn
+        (void)
+        (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_VIEW (LogConfigTypeFactory.jm_getInstance_0)))
+            (begin
+            (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat "Properties HashMap: " (JR.send _propertiesHashMap jm_toString_0)) this (JR.get-field f_CONSTRUCTOR (JR.get-field f_commonStrings this)))))
+        (JR.send this jm_setStoreName_1 (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0))))))
+(define (TransformInfoHttpContext.jnew_2 _propertiesHashMap _pageContext)
+  (JR.clinitChain TransformInfoHttp%)
+  (define this (new TransformInfoHttpContext% [jclass "TransformInfoHttpContext"]))
+  (TransformInfoHttpContext.jinit_2 this _propertiesHashMap _pageContext)
+  this)
 
 
--- throws Exception
-function TransformInfoHttpContext:getDataFilePath()
-        return AbPath.new(self:getPath(), self:getDataFile())
-end
-
-return TransformInfoHttpContext
 

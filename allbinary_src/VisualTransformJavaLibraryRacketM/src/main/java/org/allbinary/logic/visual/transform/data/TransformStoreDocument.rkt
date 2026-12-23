@@ -1,95 +1,80 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.logic.visual.transform.data
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.visual.transform.data
 
--- local HttpServletRequest = require("javax.servlet.http.HttpServletRequest")
--- local PageContext = require("javax.servlet.jsp.PageContext")
-local StoreFrontViewFactory = require("org.allbinary.business.context.modules.storefront.StoreFrontViewFactory")
-local RequestParams = require("org.allbinary.logic.communication.http.request.RequestParams")
-local WeblisketSession = require("org.allbinary.logic.communication.http.request.session.WeblisketSession")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local SearchRequest = require("org.allbinary.logic.control.search.SearchRequest")
-local TransformHttpRequestDocument = require("org.allbinary.logic.visual.transform.data.TransformHttpRequestDocument")
+(require racket/class racket/lazy-require
+  "../../../../../../allbinary_java.rkt"
+  "./TransformHttpRequestDocument.rkt")
+(lazy-require ["../../../../../../org/allbinary/business/context/modules/storefront/StoreFrontViewFactory.rkt" (StoreFrontViewFactory.jm_getInstance_1)])
+(lazy-require ["../../../../../../org/allbinary/logic/communication/http/request/RequestParams.rkt" (RequestParams.jnew_1)])
+(lazy-require ["../../../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.rkt" (LogConfigTypeFactory.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.rkt" (LogConfigTypes.jstatic_LOGGING)])
+(provide (all-defined-out))
+(provide (all-from-out "./TransformHttpRequestDocument.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define TransformStoreDocument%
+  (class TransformHttpRequestDocument%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.visual.transform.data.TransformStoreDocument")))
+(define (TransformStoreDocument.jclassValue) TransformStoreDocument%)
+(JR.registerType "TransformStoreDocument" TransformStoreDocument%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! TransformStoreDocument% TransformHttpRequestDocument% #f)
 
-local TransformStoreDocument = {}
-TransformStoreDocument.__index = TransformStoreDocument
-TransformStoreDocument.className = "TransformStoreDocument"
-setmetatable(TransformStoreDocument, {__index = TransformHttpRequestDocument})
+(define (TransformStoreDocument.jinit_2 this _pageContext _weblisketSession)
+  (TransformHttpRequestDocument.jinit_2 this _pageContext _weblisketSession)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (let ([_storeName JR.null])
+      (let/ec jreturn
+        (void)
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_VIEWERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this (JR.get-field f_CONSTRUCTOR (JR.get-field f_commonStrings this)) _e)))
+            (raise _e)))])
+            (set! _storeName (JR.send _weblisketSession jm_getStoreName_0))
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_VIEW (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat "Using Session StoreName: " _storeName) this (JR.get-field f_CONSTRUCTOR (JR.get-field f_commonStrings this)))))
+            (JR.send (JR.send this jm_getBaseNode_0) jm_appendChild_1 (JR.send (StoreFrontViewFactory.jm_getInstance_1 _storeName) jm_toXmlNode_1 (JR.send this jm_getDoc_0)))
+            (JR.send (JR.send this jm_getBaseNode_0) jm_appendChild_1 (JR.send (RequestParams.jnew_1 (JR.send _pageContext jm_getRequest_0)) jm_toXmlNode_1 (JR.send this jm_getDoc_0)))))))
+(define (TransformStoreDocument.jnew_2 _pageContext _weblisketSession)
+  (JR.clinitChain TransformHttpRequestDocument%)
+  (define this (new TransformStoreDocument% [jclass "TransformStoreDocument"]))
+  (TransformStoreDocument.jinit_2 this _pageContext _weblisketSession)
+  this)
 
-function TransformStoreDocument:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-end
-
-function TransformStoreDocument.new(...)
-    local count = select("#", ...)
-    if count == 2 then return TransformStoreDocument._new2(...)
-    elseif count == 1 then return TransformStoreDocument._new1(...)
-    end
-end
-
-
-function TransformStoreDocument._new2(pageContext, weblisketSession)
-    local self = setmetatable(TransformHttpRequestDocument.new(pageContext, weblisketSession), TransformStoreDocument)
-    self:_init_fields()
-        -- super(...) made self above
-        local try_ok, try_error = pcall(function()
-            local storeName = weblisketSession:getStoreName()
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().VIEW) then
-                self.logUtil:putF("Using Session StoreName: " .. storeName, self, self.commonStrings.CONSTRUCTOR)
-            end
-            self:getBaseNode():appendChild(StoreFrontViewFactory.getInstance(storeName):toXmlNode(self:getDoc()))
-            self:getBaseNode():appendChild(RequestParams.new(pageContext:getRequest()):toXmlNode(self:getDoc()))
-        end)
-        if not try_ok then
-            local e = try_error
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().VIEWERROR) then
-                self.logUtil:put(self.commonStrings.EXCEPTION, self, self.commonStrings.CONSTRUCTOR, e)
-            end
-            error(e, 0)
-        end
-    return self
-end
+(define (TransformStoreDocument.jinit_1 this _searchRequest)
+  (TransformHttpRequestDocument.jinit_1 this _searchRequest)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (let ()
+      (let/ec jreturn
+        (void)
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_VIEWERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this (JR.get-field f_CONSTRUCTOR (JR.get-field f_commonStrings this)) _e)))
+            (raise _e)))])
+            (JR.send (JR.send this jm_getBaseNode_0) jm_appendChild_1 (JR.send (StoreFrontViewFactory.jm_getInstance_1 (JR.send (JR.send _searchRequest jm_getStoreFront_0) jm_getName_0)) jm_toXmlNode_1 (JR.send this jm_getDoc_0)))
+            (JR.send (JR.send this jm_getBaseNode_0) jm_appendChild_1 (JR.send (JR.send _searchRequest jm_getParams_0) jm_getParamsNode_1 (JR.send this jm_getDoc_0)))))))
+(define (TransformStoreDocument.jnew_1 _searchRequest)
+  (JR.clinitChain TransformHttpRequestDocument%)
+  (define this (new TransformStoreDocument% [jclass "TransformStoreDocument"]))
+  (TransformStoreDocument.jinit_1 this _searchRequest)
+  this)
 
 
-function TransformStoreDocument._new1(searchRequest)
-    local self = setmetatable(TransformHttpRequestDocument.new(searchRequest), TransformStoreDocument)
-    self:_init_fields()
-        -- super(...) made self above
-        local try_ok, try_error = pcall(function()
-            self:getBaseNode():appendChild(StoreFrontViewFactory.getInstance(searchRequest:getStoreFront():getName()):toXmlNode(self:getDoc()))
-            self:getBaseNode():appendChild(searchRequest:getParams():getParamsNode(self:getDoc()))
-        end)
-        if not try_ok then
-            local e = try_error
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().VIEWERROR) then
-                self.logUtil:put(self.commonStrings.EXCEPTION, self, self.commonStrings.CONSTRUCTOR, e)
-            end
-            error(e, 0)
-        end
-    return self
-end
-
-return TransformStoreDocument
 

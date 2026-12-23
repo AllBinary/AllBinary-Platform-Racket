@@ -21,8 +21,10 @@
 
 (define RaceTrackStartPointUtil%
   (class JObject%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.graphics.geography.map.racetrack.RaceTrackStartPointUtil")))
 (define (RaceTrackStartPointUtil.jclassValue) RaceTrackStartPointUtil%)
+(JR.registerType "RaceTrackStartPointUtil" RaceTrackStartPointUtil%)
 
 (define (RaceTrackStartPointUtil.jinit_0 this)
   (void))
@@ -34,11 +36,11 @@
 (define (RaceTrackStartPointUtil.jm_get_3 _geographicMapInterface _pathFindingInfo _index)
     (let ([_list JR.null][_startPathFindingNode JR.null][_geographicMapCellPosition JR.null][_point JR.null])
       (let/ec jreturn
-        (set! _list (send _pathFindingInfo jm_getStartPathFindingNodeList_0))
-        (set! _startPathFindingNode (send _list jm_get_1 _index))
-        (set! _geographicMapCellPosition (get-field f_geographicMapCellPosition _startPathFindingNode))
-        (set! _point (send _geographicMapCellPosition jm_getPoint_0))
-        (jreturn (send (PointFactory.jm_getInstance_0) jm_createXY_2 (send _point jm_getX_0) (JR.i32 (+ (send _point jm_getY_0) (JR.className (send _geographicMapInterface jm_getAllBinaryTiledLayer_0)))))))))
+        (set! _list (JR.send _pathFindingInfo jm_getStartPathFindingNodeList_0))
+        (set! _startPathFindingNode (JR.send _list jm_get_1 _index))
+        (set! _geographicMapCellPosition (JR.get-field f_geographicMapCellPosition _startPathFindingNode))
+        (set! _point (JR.send _geographicMapCellPosition jm_getPoint_0))
+        (jreturn (JR.send (PointFactory.jm_getInstance_0) jm_createXY_2 (JR.send _point jm_getX_0) (JR.i32 (+ (JR.send _point jm_getY_0) (JR.send (JR.send _geographicMapInterface jm_getAllBinaryTiledLayer_0) jm_getHalfCellHeight_0))))))))
 
 
 

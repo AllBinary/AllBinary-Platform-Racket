@@ -1,40 +1,42 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2022 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.media.audio.music
+#lang racket/base
+;; 
+;; AllBinary Open License Version 1 
+;; Copyright (c) 2022 AllBinary 
+;;  
+;; By agreeing to this license you and any business entity you represent are 
+;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;  
+;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;  
+;; Created By: Travis Berthelot 
+;;   
+;; Generated Code Do Not Modify
+;; package org.allbinary.media.audio.music
 
-local BaseMusicService = require("org.allbinary.media.audio.music.BaseMusicService")
+(require racket/class racket/lazy-require
+  "../../../../../allbinary_java.rkt"
+  "../../../../../org/allbinary/media/audio/music/BaseMusicService.rkt")
+(provide (all-defined-out))
+(provide (all-from-out "../../../../../org/allbinary/media/audio/music/BaseMusicService.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define MusicService%
+  (class BaseMusicService%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.audio.music.MusicService")))
+(define (MusicService.jclassValue) MusicService%)
+(JR.registerType "MusicService" MusicService%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! MusicService% BaseMusicService% #f)
 
-local MusicService = {}
-MusicService.__index = MusicService
-MusicService.className = "MusicService"
-setmetatable(MusicService, {__index = BaseMusicService})
+(define (MusicService.jinit_0 this)
+  (BaseMusicService.jinit_0 this)
+  (void))
+(define (MusicService.jnew_0)
+  (JR.clinitChain BaseMusicService%)
+  (define this (new MusicService% [jclass "MusicService"]))
+  (MusicService.jinit_0 this)
+  this)
 
-function MusicService.new()
-    local self = setmetatable(BaseMusicService.new(), MusicService)
-    return self
-end
 
-return MusicService
 

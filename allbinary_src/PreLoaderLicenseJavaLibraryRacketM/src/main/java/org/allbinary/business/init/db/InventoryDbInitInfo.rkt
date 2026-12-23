@@ -1,58 +1,62 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.business.init.db
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.business.init.db
 
-local DbInitInfo = require("org.allbinary.business.init.db.DbInitInfo")
+(require racket/class racket/lazy-require
+  "../../../../../allbinary_java.rkt"
+  "./DbInitInfo.rkt")
+(provide (all-defined-out))
+(provide (all-from-out "./DbInitInfo.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define InventoryDbInitInfo%
+  (class DbInitInfo%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.business.init.db.InventoryDbInitInfo")))
+(define (InventoryDbInitInfo.jclassValue) InventoryDbInitInfo%)
+(JR.registerType "InventoryDbInitInfo" InventoryDbInitInfo%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! InventoryDbInitInfo% DbInitInfo% #f)
 
-local InventoryDbInitInfo = {}
-InventoryDbInitInfo.__index = InventoryDbInitInfo
-InventoryDbInitInfo.className = "InventoryDbInitInfo"
-setmetatable(InventoryDbInitInfo, {__index = DbInitInfo})
+(define InventoryDbInitInfo.jcell_INITFILE 'jnone)
+(define (InventoryDbInitInfo.jstatic_INITFILE)
+  (when (eq? InventoryDbInitInfo.jcell_INITFILE 'jnone) (set! InventoryDbInitInfo.jcell_INITFILE "inventorydbinitdata.dat"))
+  InventoryDbInitInfo.jcell_INITFILE)
+(define (InventoryDbInitInfo.jsetstatic_INITFILE value)
+  (JR.clinitChain DbInitInfo%) (set! InventoryDbInitInfo.jcell_INITFILE value))
 
-function InventoryDbInitInfo.new(...)
-    local count = select("#", ...)
-    if count == 0 then return InventoryDbInitInfo._new0(...)
-    elseif count == 1 then return InventoryDbInitInfo._new1(...)
-    end
-end
+(define (InventoryDbInitInfo.jinit_0 this)
+  (DbInitInfo.jinit_2 this (InventoryDbInitInfo.jstatic_INITFILE) #t)
+    (let ()
+      (let/ec jreturn
+        (void))))
+(define (InventoryDbInitInfo.jnew_0)
+  (JR.clinitChain DbInitInfo%)
+  (define this (new InventoryDbInitInfo% [jclass "InventoryDbInitInfo"]))
+  (InventoryDbInitInfo.jinit_0 this)
+  this)
+
+(define (InventoryDbInitInfo.jinit_1 this _read)
+  (DbInitInfo.jinit_2 this (InventoryDbInitInfo.jstatic_INITFILE) _read)
+    (let ()
+      (let/ec jreturn
+        (void))))
+(define (InventoryDbInitInfo.jnew_1 _read)
+  (JR.clinitChain DbInitInfo%)
+  (define this (new InventoryDbInitInfo% [jclass "InventoryDbInitInfo"]))
+  (InventoryDbInitInfo.jinit_1 this _read)
+  this)
 
 
-function InventoryDbInitInfo._new0()
-    local self = setmetatable(DbInitInfo.new(InventoryDbInitInfo.INITFILE, true), InventoryDbInitInfo)
-        -- super(...) made self above
-    return self
-end
-
-
-function InventoryDbInitInfo._new1(read)
-    local self = setmetatable(DbInitInfo.new(InventoryDbInitInfo.INITFILE, read), InventoryDbInitInfo)
-        -- super(...) made self above
-    return self
-end
-
-InventoryDbInitInfo.INITFILE = "inventorydbinitdata.dat"
-
-return InventoryDbInitInfo
 

@@ -22,6 +22,7 @@
 (define MultiGeographicMapBehavior%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.graphics.geography.map.MultiGeographicMapBehavior")
     (define/public (jm_getCellTypeAt_3 _geographicMapInterfaceArray _geographicMapCellTypeArray _geographicMapCellPosition)
     (let ([_size JR.null][_cellType JR.null][_index JR.null])
       (let/ec jreturn
@@ -31,10 +32,11 @@
             (set! _index _size)
             (let/ec jbreak (let jloop () (when (>= (let ([jvalue (JR.i32 (- _index 1))]) (set! _index jvalue) jvalue) 0)
                 (let/ec jcontinue
-            (set! _cellType (JR.className (vector-ref _geographicMapInterfaceArray _index)))
+            (set! _cellType (JR.send (vector-ref _geographicMapInterfaceArray _index) jm_getCellTypeAt_1 _geographicMapCellPosition))
             (vector-set! _geographicMapCellTypeArray _index _cellType)) (jloop)))))
         (jreturn _geographicMapCellTypeArray))))))
 (define (MultiGeographicMapBehavior.jclassValue) MultiGeographicMapBehavior%)
+(JR.registerType "MultiGeographicMapBehavior" MultiGeographicMapBehavior%)
 
 (define (MultiGeographicMapBehavior.jinit_0 this)
   (void))

@@ -44,7 +44,7 @@
       (let/ec jreturn
         (set! _ON_GAME_INITIALIZED "onGameInitialized")
         (set! _commonStrings (CommonStrings.jm_getInstance_0))
-        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION _commonStrings) this _ON_GAME_INITIALIZED _e)))])
             (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.get-field f_START _commonStrings) this _ON_GAME_INITIALIZED)
             (let/ec jbreak (let jloop () (when (not (JR.send (JR.get-field f_swtJOGLProcessor this) jm_isHolderCreated_0))

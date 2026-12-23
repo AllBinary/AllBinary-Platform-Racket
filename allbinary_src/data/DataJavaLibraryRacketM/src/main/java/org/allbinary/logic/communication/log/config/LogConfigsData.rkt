@@ -1,50 +1,49 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.logic.communication.log.config
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.communication.log.config
+
+(require racket/class racket/lazy-require
+  "../../../../../../allbinary_java.rkt")
+(provide (all-defined-out))
+
+(define LogConfigsData%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.communication.log.config.LogConfigsData")
+    (field [f_NAME JR.null])))
+(define (LogConfigsData.jclassValue) LogConfigsData%)
+(JR.registerType "LogConfigsData" LogConfigsData%)
+
+(define LogConfigsData.jcell_instance 'jnone)
+(define (LogConfigsData.jstatic_instance)
+  (when (eq? LogConfigsData.jcell_instance 'jnone) (set! LogConfigsData.jcell_instance (LogConfigsData.jnew_0)))
+  LogConfigsData.jcell_instance)
+(define (LogConfigsData.jsetstatic_instance value) (set! LogConfigsData.jcell_instance value))
+
+(define (LogConfigsData.jinit_0 this)
+    (set-field! f_NAME this "LOG_CONFIGS_NAME")
+  (void))
+(define (LogConfigsData.jnew_0)
+  (define this (new LogConfigsData% [jclass "LogConfigsData"]))
+  (LogConfigsData.jinit_0 this)
+  this)
+
+(define (LogConfigsData.jm_getInstance_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (LogConfigsData.jstatic_instance)))))
 
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
-
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local LogConfigsData = {}
-LogConfigsData.__index = LogConfigsData
-LogConfigsData.className = "LogConfigsData"
-
-function LogConfigsData:_init_fields()
-    self.NAME = "LOG_CONFIGS_NAME"
-end
-
-function LogConfigsData.new()
-    local self = setmetatable({}, LogConfigsData)
-    self:_init_fields()
-    return self
-end
-
-
-function LogConfigsData.getInstance()
-        return LogConfigsData.instance
-end
-
-LogConfigsData.instance = LogConfigsData.new()
-
-return LogConfigsData
 

@@ -1,69 +1,68 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.input.automation.module.game.test
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.input.automation.module.game.test
 
--- local swing = require("javax.swing")
-local AbstractInputAutomationFactory = require("org.allbinary.input.automation.module.AbstractInputAutomationFactory")
-local InputAutomationModuleData = require("org.allbinary.input.automation.module.InputAutomationModuleData")
-local BlankModuleConfigurationJPanel = require("org.allbinary.input.automation.module.configuration.BlankModuleConfigurationJPanel")
-local RunnableInterface = require("org.allbinary.thread.RunnableInterface")
+(require racket/class racket/lazy-require
+  "../../../../../../../allbinary_java.rkt"
+  "../../../../../../../org/allbinary/input/automation/module/AbstractInputAutomationFactory.rkt")
+(lazy-require ["../../../../../../../org/allbinary/input/automation/module/InputAutomationModuleData.rkt" (InputAutomationModuleData.jstatic_MODULE_NAME_END)])
+(lazy-require ["../../../../../../../org/allbinary/input/automation/module/configuration/BlankModuleConfigurationJPanel.rkt" (BlankModuleConfigurationJPanel.jnew_0)])
+(provide (all-defined-out))
+(provide (all-from-out "../../../../../../../org/allbinary/input/automation/module/AbstractInputAutomationFactory.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define TestModuleFactory%
+  (class AbstractInputAutomationFactory%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.input.automation.module.game.test.TestModuleFactory")
+    (field [f_blankModuleConfigurationJPanel JR.null])
+    (define/override (jm_getName_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (TestModuleFactory.jstatic_NAME)))))
+    (define/override (jm_getConfigurationJPanel_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_blankModuleConfigurationJPanel this)))))
+    (define/override (jm_getInstance_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn JR.null))))))
+(define (TestModuleFactory.jclassValue) TestModuleFactory%)
+(JR.registerType "TestModuleFactory" TestModuleFactory%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! TestModuleFactory% AbstractInputAutomationFactory% #f)
 
-local TestModuleFactory = {}
-TestModuleFactory.__index = TestModuleFactory
-TestModuleFactory.className = "TestModuleFactory"
-setmetatable(TestModuleFactory, {__index = AbstractInputAutomationFactory})
+(define TestModuleFactory.jcell_NAME 'jnone)
+(define (TestModuleFactory.jstatic_NAME)
+  (JR.clinitChain AbstractInputAutomationFactory%)
+  (when (eq? TestModuleFactory.jcell_NAME 'jnone) (set! TestModuleFactory.jcell_NAME (JR.concat "Test New Game" (InputAutomationModuleData.jstatic_MODULE_NAME_END))))
+  TestModuleFactory.jcell_NAME)
+(define (TestModuleFactory.jsetstatic_NAME value)
+  (JR.clinitChain AbstractInputAutomationFactory%) (set! TestModuleFactory.jcell_NAME value))
 
-function TestModuleFactory:_init_fields()
-    self.blankModuleConfigurationJPanel = nil
-end
-
-
-function TestModuleFactory.new()
-    local self = setmetatable(AbstractInputAutomationFactory.new(TestModuleFactory.NAME, BlankModuleConfigurationJPanel.new()), TestModuleFactory)
-    self:_init_fields()
-        -- super(...) made self above
-    return self
-end
-
-
-function TestModuleFactory:getName()
-        return TestModuleFactory.NAME
-end
+(define (TestModuleFactory.jinit_0 this)
+  (AbstractInputAutomationFactory.jinit_2 this (TestModuleFactory.jstatic_NAME) (BlankModuleConfigurationJPanel.jnew_0))
+    
+    (let ()
+      (let/ec jreturn
+        (void))))
+(define (TestModuleFactory.jnew_0)
+  (JR.clinitChain AbstractInputAutomationFactory%)
+  (define this (new TestModuleFactory% [jclass "TestModuleFactory"]))
+  (TestModuleFactory.jinit_0 this)
+  this)
 
 
-function TestModuleFactory:getConfigurationJPanel()
-        return self.blankModuleConfigurationJPanel
-end
-
-
--- throws Exception
-function TestModuleFactory:getInstance()
-        return nil
-end
-
-TestModuleFactory.NAME = "Test New Game" .. tostring(InputAutomationModuleData.MODULE_NAME_END)
-
-return TestModuleFactory
 

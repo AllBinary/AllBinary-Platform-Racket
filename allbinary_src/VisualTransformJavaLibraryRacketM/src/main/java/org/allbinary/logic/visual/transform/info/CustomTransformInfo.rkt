@@ -1,42 +1,45 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.logic.visual.transform.info
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.visual.transform.info
 
-local TransformInfo = require("org.allbinary.logic.visual.transform.info.TransformInfo")
-local TransformInfoInterface = require("org.allbinary.logic.visual.transform.info.TransformInfoInterface")
+(require racket/class racket/lazy-require
+  "../../../../../../allbinary_java.rkt"
+  "./TransformInfo.rkt"
+  "./TransformInfoInterface.rkt")
+(provide (all-defined-out))
+(provide (all-from-out "./TransformInfo.rkt"))
+(provide (all-from-out "./TransformInfoInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define CustomTransformInfo%
+  (class TransformInfo%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.visual.transform.info.CustomTransformInfo")))
+(define (CustomTransformInfo.jclassValue) CustomTransformInfo%)
+(JR.registerType "CustomTransformInfo" CustomTransformInfo%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! CustomTransformInfo% TransformInfo% #f)
 
-local CustomTransformInfo = {}
-CustomTransformInfo.__index = CustomTransformInfo
-CustomTransformInfo.className = "CustomTransformInfo"
-setmetatable(CustomTransformInfo, {__index = TransformInfo})
+(define (CustomTransformInfo.jinit_8 this _outputTypeName _inputOutputTypeName _inputOutputTypeFile _name _objectFileName _objectConfigFileName _templateFileName _dataFileName)
+  (TransformInfo.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
+(define (CustomTransformInfo.jnew_8 _outputTypeName _inputOutputTypeName _inputOutputTypeFile _name _objectFileName _objectConfigFileName _templateFileName _dataFileName)
+  (JR.clinitChain TransformInfo%)
+  (define this (new CustomTransformInfo% [jclass "CustomTransformInfo"]))
+  (CustomTransformInfo.jinit_8 this _outputTypeName _inputOutputTypeName _inputOutputTypeFile _name _objectFileName _objectConfigFileName _templateFileName _dataFileName)
+  this)
 
 
-function CustomTransformInfo.new(outputTypeName, inputOutputTypeName, inputOutputTypeFile, name, objectFileName, objectConfigFileName, templateFileName, dataFileName)
-    local self = setmetatable(TransformInfo.new(), CustomTransformInfo)
-    return self
-end
-
-return CustomTransformInfo
 

@@ -1,81 +1,61 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.logic.visual.transform.template.customizer.widgets.logo
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.visual.transform.template.customizer.widgets.logo
 
--- local ByteArrayInputStream = require("java.io.ByteArrayInputStream")
-local AbFile = require("org.allbinary.logic.io.file.AbFile")
-local FileUtil = require("org.allbinary.logic.io.file.FileUtil")
-local Directory = require("org.allbinary.logic.io.file.directory.Directory")
-local AbPath = require("org.allbinary.logic.io.path.AbPath")
-local FileItem = require("org.apache.commons.fileupload.FileItem")
+(require racket/class racket/lazy-require
+  "../../../../../../../../../allbinary_java.rkt"
+  "../../../../../../../../../java/io/ByteArrayInputStream.rkt")
+(lazy-require ["../../../../../../../../../org/allbinary/logic/io/file/AbFile.rkt" (AbFile.jm_createAbFile_1)])
+(lazy-require ["../../../../../../../../../org/allbinary/logic/io/file/FileUtil.rkt" (FileUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../../org/allbinary/logic/io/file/directory/Directory.rkt" (Directory.jm_getInstance_0)])
+(provide (all-defined-out))
 
--- Java library Throwable. tostring gives the message like Java getMessage.
-local function java_exception(className, message, cause)
-    if cause == nil and type(message) == "table" then
-        cause = message
-        message = tostring(message)
-    end
-    local exception = {className = className, message = message, cause = cause}
-    function exception:getMessage() return self.message end
-    function exception:getCause() return self.cause end
-    function exception:printStackTrace() print(debug.traceback(tostring(self))) end
-    return setmetatable(exception, {__tostring = function(self) if self.message ~= nil then return tostring(self.message) end return self.className end})
-end
+(define LogoImageFileUtil%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.visual.transform.template.customizer.widgets.logo.LogoImageFileUtil")
+    (field [f_directory JR.null])
+    (field [f_fileName JR.null])
+    (field [f_imageFileAbPath JR.null])
+    (define/public (jm_saveFiles_1 _fileItem)
+    (let ([_originalImageFile JR.null])
+      (let/ec jreturn
+        (when (JR.null? (JR.get-field f_fileName this))
+            (begin
+            (raise (JR.newException "Exception" "Image File Name Was Null"))))
+        (when (not (JR.send (JR.get-field f_directory this) jm_create_1 (JR.get-field f_imageFileAbPath this)))
+            (begin
+            (raise (JR.newException "Exception" "Unable to save file to non creatable directory"))))
+        (set! _originalImageFile (AbFile.jm_createAbFile_1 (JR.concat (JR.send (JR.get-field f_imageFileAbPath this) jm_toString_0) (JR.get-field f_fileName this))))
+        (JR.send _originalImageFile jm_createNewFile_0)
+        (JR.send (FileUtil.jm_getInstance_0) jm_write_2 (ByteArrayInputStream.jnew_1 (JR.send _fileItem jm_get_0)) _originalImageFile))))))
+(define (LogoImageFileUtil.jclassValue) LogoImageFileUtil%)
+(JR.registerType "LogoImageFileUtil" LogoImageFileUtil%)
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
-
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local LogoImageFileUtil = {}
-LogoImageFileUtil.__index = LogoImageFileUtil
-LogoImageFileUtil.className = "LogoImageFileUtil"
-
-function LogoImageFileUtil:_init_fields()
-    self.directory = Directory.getInstance()
-    self.fileName = nil
-    self.imageFileAbPath = nil
-end
-
-
-function LogoImageFileUtil.new(imageAbPath, imageFile)
-    local self = setmetatable({}, LogoImageFileUtil)
-    self:_init_fields()
-        self.fileName = imageFile
-        self.imageFileAbPath = imageAbPath
-    return self
-end
+(define (LogoImageFileUtil.jinit_2 this _imageAbPath _imageFile)
+    (set-field! f_directory this (Directory.jm_getInstance_0))
+    
+    
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_fileName this _imageFile)
+        (JR.set-field! f_imageFileAbPath this _imageAbPath))))
+(define (LogoImageFileUtil.jnew_2 _imageAbPath _imageFile)
+  (define this (new LogoImageFileUtil% [jclass "LogoImageFileUtil"]))
+  (LogoImageFileUtil.jinit_2 this _imageAbPath _imageFile)
+  this)
 
 
--- throws Exception
-function LogoImageFileUtil:saveFiles(fileItem)
-        if self.fileName == nil then
-            error(java_exception("Exception", "Image File Name Was Null"), 0)
-        end
-        if not self.directory:create(self.imageFileAbPath) then
-            error(java_exception("Exception", "Unable to save file to non creatable directory"), 0)
-        end
-        local originalImageFile = AbFile.createAbFile(tostring(self.imageFileAbPath) .. self.fileName)
-        originalImageFile:createNewFile()
-        FileUtil.getInstance():write(ByteArrayInputStream.new(fileItem:get()), originalImageFile)
-end
-
-return LogoImageFileUtil
 

@@ -23,6 +23,7 @@
 (define RaceTrackGeographicMapInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.graphics.geography.map.racetrack.RaceTrackGeographicMapInterface")
     (define/public (jm_getRaceTrackInfo_0)
       (raise (JR.newException "AbstractMethodError" "getRaceTrackInfo")))
     (define/public (jm_setRaceTrackInfo_1 _aRaceTrackInfo)
@@ -32,6 +33,7 @@
     (define/public (jm_setRaceTrackData_1 _raceTrackData)
       (raise (JR.newException "AbstractMethodError" "setRaceTrackData")))))
 (define (RaceTrackGeographicMapInterface.jclassValue) RaceTrackGeographicMapInterface%)
+(JR.registerType "RaceTrackGeographicMapInterface" RaceTrackGeographicMapInterface%)
 
 (define (RaceTrackGeographicMapInterface.jinit_0 this)
   (void))

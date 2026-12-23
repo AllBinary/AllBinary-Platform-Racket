@@ -1,79 +1,71 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package views.admin.storefront.statistics
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package views.admin.storefront.statistics
 
-local StoreFrontFactory = require("org.allbinary.business.context.modules.storefront.StoreFrontFactory")
-local StoreFrontInterface = require("org.allbinary.business.context.modules.storefront.StoreFrontInterface")
-local RealTimeStoreFrontStatistics = require("org.allbinary.business.context.modules.storefront.statistics.RealTimeStoreFrontStatistics")
-local RealTimeStoreFrontStatisticsView = require("org.allbinary.business.context.modules.storefront.statistics.RealTimeStoreFrontStatisticsView")
-local DomNodeInterface = require("org.allbinary.data.tree.dom.DomNodeInterface")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local TransformInfoInterface = require("org.allbinary.logic.visual.transform.info.TransformInfoInterface")
-local HttpStoreComponentView = require("views.business.context.modules.storefront.HttpStoreComponentView")
+(require racket/class racket/lazy-require
+  "../../../../allbinary_java.rkt"
+  "../../../../views/business/context/modules/storefront/HttpStoreComponentView.rkt")
+(lazy-require ["../../../../org/allbinary/business/context/modules/storefront/StoreFrontFactory.rkt" (StoreFrontFactory.jm_getInstance_1)])
+(lazy-require ["../../../../org/allbinary/business/context/modules/storefront/statistics/RealTimeStoreFrontStatistics.rkt" (RealTimeStoreFrontStatistics.jnew_1)])
+(lazy-require ["../../../../org/allbinary/business/context/modules/storefront/statistics/RealTimeStoreFrontStatisticsView.rkt" (RealTimeStoreFrontStatisticsView.jnew_2)])
+(lazy-require ["../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.rkt" (LogConfigTypeFactory.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.rkt" (LogConfigTypes.jstatic_LOGGING)])
+(provide (all-defined-out))
+(provide (all-from-out "../../../../views/business/context/modules/storefront/HttpStoreComponentView.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define StoreFrontStatisticsComponent%
+  (class HttpStoreComponentView%
+    (super-new)
+    (define/override (jm_getClass_0) "views.admin.storefront.statistics.StoreFrontStatisticsComponent")
+    (field [f_newStoreFrontInterface JR.null])
+    (field [f_domNodeInterface JR.null])
+    (define/public (jm_addDomNodeInterfaces_0)
+    (let ()
+      (let/ec jreturn
+        (JR.send this jm_addDomNodeInterface_1 (JR.get-field f_domNodeInterface this)))))
+    (define/override (jm_view_0)
+    (let ()
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_TAGHELPERERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this "view()" _e)))
+            (raise _e)))])
+            (JR.send this jm_addDomNodeInterfaces_0)
+            (jreturn (super jm_view_0))))))))
+(define (StoreFrontStatisticsComponent.jclassValue) StoreFrontStatisticsComponent%)
+(JR.registerType "StoreFrontStatisticsComponent" StoreFrontStatisticsComponent%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! StoreFrontStatisticsComponent% HttpStoreComponentView% #f)
 
-local StoreFrontStatisticsComponent = {}
-StoreFrontStatisticsComponent.__index = StoreFrontStatisticsComponent
-StoreFrontStatisticsComponent.className = "StoreFrontStatisticsComponent"
-setmetatable(StoreFrontStatisticsComponent, {__index = HttpStoreComponentView})
-
-function StoreFrontStatisticsComponent:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.newStoreFrontInterface = nil
-    self.domNodeInterface = nil
-end
-
-
-function StoreFrontStatisticsComponent.new(transformInfoInterface)
-    local self = setmetatable(HttpStoreComponentView.new(transformInfoInterface), StoreFrontStatisticsComponent)
-    self:_init_fields()
-        -- super(...) made self above
-        self.newStoreFrontInterface = StoreFrontFactory.getInstance(transformInfoInterface:getStoreName())
-        self.domNodeInterface = RealTimeStoreFrontStatisticsView.new(RealTimeStoreFrontStatistics.new(self.newStoreFrontInterface), self:getWeblisketSession():getRole())
-    return self
-end
+(define (StoreFrontStatisticsComponent.jinit_1 this _transformInfoInterface)
+  (HttpStoreComponentView.jinit_1 this _transformInfoInterface)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    
+    
+    (let ()
+      (let/ec jreturn
+        (void)
+        (JR.set-field! f_newStoreFrontInterface this (StoreFrontFactory.jm_getInstance_1 (JR.send _transformInfoInterface jm_getStoreName_0)))
+        (JR.set-field! f_domNodeInterface this (RealTimeStoreFrontStatisticsView.jnew_2 (RealTimeStoreFrontStatistics.jnew_1 (JR.get-field f_newStoreFrontInterface this)) (JR.send (JR.send this jm_getWeblisketSession_0) jm_getRole_0))))))
+(define (StoreFrontStatisticsComponent.jnew_1 _transformInfoInterface)
+  (JR.clinitChain HttpStoreComponentView%)
+  (define this (new StoreFrontStatisticsComponent% [jclass "StoreFrontStatisticsComponent"]))
+  (StoreFrontStatisticsComponent.jinit_1 this _transformInfoInterface)
+  this)
 
 
-function StoreFrontStatisticsComponent:addDomNodeInterfaces()
-        self:addDomNodeInterface(self.domNodeInterface)
-end
-
-
--- throws Exception
-function StoreFrontStatisticsComponent:view()
-        local try_ok, try_error = pcall(function()
-            self:addDomNodeInterfaces()
-            return HttpStoreComponentView.view(self)
-        end)
-        if not try_ok then
-            local e = try_error
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().TAGHELPERERROR) then
-                self.logUtil:put(self.commonStrings.EXCEPTION, self, "view()", e)
-            end
-            error(e, 0)
-        end
-end
-
-return StoreFrontStatisticsComponent
 

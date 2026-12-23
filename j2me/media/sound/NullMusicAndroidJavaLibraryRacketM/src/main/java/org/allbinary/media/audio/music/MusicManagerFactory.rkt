@@ -1,44 +1,42 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2022 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.media.audio.music
+#lang racket/base
+;; 
+;; AllBinary Open License Version 1 
+;; Copyright (c) 2022 AllBinary 
+;;  
+;; By agreeing to this license you and any business entity you represent are 
+;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;  
+;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;  
+;; Created By: Travis Berthelot 
+;;   
+;; Generated Code Do Not Modify
+;; package org.allbinary.media.audio.music
 
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
+(require racket/class racket/lazy-require
+  "../../../../../allbinary_java.rkt")
+(lazy-require ["./MusicManager.rkt" (MusicManager.jnew_2)])
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define MusicManagerFactory%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.audio.music.MusicManagerFactory")))
+(define (MusicManagerFactory.jclassValue) MusicManagerFactory%)
+(JR.registerType "MusicManagerFactory" MusicManagerFactory%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define (MusicManagerFactory.jinit_0 this)
+  (void))
+(define (MusicManagerFactory.jnew_0)
+  (define this (new MusicManagerFactory% [jclass "MusicManagerFactory"]))
+  (MusicManagerFactory.jinit_0 this)
+  this)
 
-local MusicManagerFactory = {}
-MusicManagerFactory.__index = MusicManagerFactory
-MusicManagerFactory.className = "MusicManagerFactory"
-
-function MusicManagerFactory.new()
-    local self = setmetatable({}, MusicManagerFactory)
-    return self
-end
+(define (MusicManagerFactory.jm_createMusicManager_1 _soundList)
+    (let ()
+      (let/ec jreturn
+        (jreturn (MusicManager.jnew_2 "MusicService" _soundList)))))
 
 
-function MusicManagerFactory.createMusicManager(soundList)
-        return MusicManager.new(MusicService, soundList)
-end
-
-return MusicManagerFactory
 

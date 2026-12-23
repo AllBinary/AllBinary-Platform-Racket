@@ -1,80 +1,68 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.media.image.comparison.motion
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.media.image.comparison.motion
 
--- local Rectangle = require("java.awt.Rectangle")
--- local Vector = require("java.util.Vector")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
--- java.lang.Cloneable has no Lua module
-local Cloneable = {}
+(require racket/class racket/lazy-require
+  "../../../../../../allbinary_java.rkt"
+  "../../../../../../java/awt/Rectangle.rkt"
+  "../../../../../../java/lang/Cloneable.rkt")
+(lazy-require ["../../../../../../org/allbinary/util/BasicArrayListD.rkt" (BasicArrayListD.jnew_0)])
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define MotionRectangle%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.image.comparison.motion.MotionRectangle")
+    (field [f_rectangle JR.null])
+    (field [f_pixelDeltaVector JR.null])
+    (define/public (jm_getRectangle_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_rectangle this)))))
+    (define/public (jm_setRectangle_1 _rectangle)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_rectangle this _rectangle))))
+    (define/public (jm_getPixelDeltaVector_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_pixelDeltaVector this)))))
+    (define/public (jm_setPixelDeltaVector_1 _pixelDeltaVector)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_pixelDeltaVector this _pixelDeltaVector))))
+    (define/public (jm_clone_0)
+    (let ([_motionRectangle JR.null])
+      (let/ec jreturn
+        (set! _motionRectangle (MotionRectangle.jnew_1 (JR.send (JR.send this jm_getRectangle_0) jm_clone_0)))
+        (JR.send _motionRectangle jm_setPixelDeltaVector_1 (JR.send (JR.send this jm_getPixelDeltaVector_0) jm_clone_0))
+        (jreturn _motionRectangle))))))
+(define (MotionRectangle.jclassValue) MotionRectangle%)
+(JR.registerType "MotionRectangle" MotionRectangle%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local MotionRectangle = {}
-MotionRectangle.__index = MotionRectangle
-MotionRectangle.className = "MotionRectangle"
-
-function MotionRectangle:_init_fields()
-    self.rectangle = nil
-    self.pixelDeltaVector = nil
-end
-
-
-function MotionRectangle.new(rectangle)
-    local self = setmetatable({}, MotionRectangle)
-    self:_init_fields()
-        self:setRectangle(rectangle)
-        self:setPixelDeltaVector(BasicArrayListD.new())
-    return self
-end
-
-
-function MotionRectangle:getRectangle()
-        return self.rectangle
-end
-
-
-function MotionRectangle:setRectangle(rectangle)
-        self.rectangle = rectangle
-end
-
-
-function MotionRectangle:getPixelDeltaVector()
-        return self.pixelDeltaVector
-end
-
-
-function MotionRectangle:setPixelDeltaVector(pixelDeltaVector)
-        self.pixelDeltaVector = pixelDeltaVector
-end
+(define (MotionRectangle.jinit_1 this _rectangle)
+    
+    
+    (let ()
+      (let/ec jreturn
+        (JR.send this jm_setRectangle_1 _rectangle)
+        (JR.send this jm_setPixelDeltaVector_1 (BasicArrayListD.jnew_0)))))
+(define (MotionRectangle.jnew_1 _rectangle)
+  (define this (new MotionRectangle% [jclass "MotionRectangle"]))
+  (MotionRectangle.jinit_1 this _rectangle)
+  this)
 
 
-function MotionRectangle:clone()
-        local motionRectangle = MotionRectangle.new(self:getRectangle():clone())
-        motionRectangle:setPixelDeltaVector(self:getPixelDeltaVector():clone())
-        return motionRectangle
-end
-
-return MotionRectangle
 

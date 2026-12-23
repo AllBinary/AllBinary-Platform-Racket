@@ -31,7 +31,7 @@
     (define/override (jm_fetchHighScoresPreload_3 _gameInfo _highScoresResultsListener _preload)
     (let ()
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this (JR.get-field f_FETCH this) _e)))])
             (vector-set! (JR.get-field f_highScoresArray this) 0 (RecordStoreHighScores.jm_getInstance_6 (JR.get-field f_abeClientInformation this) _gameInfo (JR.get-field f_TOP this) (JR.get-field f_PERSONAL_HIGH_SCORES this) (JR.get-field f_SCORES this) (ScoreComparator.jnew_1 #t)))
             (JR.send _highScoresResultsListener jm_setHighScoresArray_1 (JR.get-field f_highScoresArray this))))))

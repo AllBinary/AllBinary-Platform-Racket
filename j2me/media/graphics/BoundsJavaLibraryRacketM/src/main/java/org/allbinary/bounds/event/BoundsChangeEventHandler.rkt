@@ -23,12 +23,14 @@
 (define BoundsChangeEventHandler%
   (class BasicEventHandler%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.bounds.event.BoundsChangeEventHandler")
     (define/override (jm_process_2 _eventObject _eventListenerInterface)
     (let ([_boundsChangeEventListener JR.null])
       (let/ec jreturn
         (set! _boundsChangeEventListener _eventListenerInterface)
-        (send _boundsChangeEventListener jm_onBoundsChangeEvent_1 _eventObject))))))
+        (JR.send _boundsChangeEventListener jm_onBoundsChangeEvent_1 _eventObject))))))
 (define (BoundsChangeEventHandler.jclassValue) BoundsChangeEventHandler%)
+(JR.registerType "BoundsChangeEventHandler" BoundsChangeEventHandler%)
 
 (JR.registerClass! BoundsChangeEventHandler% BasicEventHandler% #f)
 

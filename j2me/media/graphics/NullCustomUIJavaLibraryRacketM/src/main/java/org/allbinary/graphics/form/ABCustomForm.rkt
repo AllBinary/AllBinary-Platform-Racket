@@ -15,6 +15,7 @@
 (define ABCustomForm%
   (class CustomScreen%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.form.ABCustomForm")
     (field [f_logUtil JR.null])
     (field [f_commonStrings JR.null])
     (define/public (jm_getAllitems_0)
@@ -62,8 +63,9 @@
     (define/public (jm_getTitle_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0))))))))
+        (jreturn (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0))))))))
 (define (ABCustomForm.jclassValue) ABCustomForm%)
+(JR.registerType "ABCustomForm" ABCustomForm%)
 
 (JR.registerClass! ABCustomForm% CustomScreen% #f)
 

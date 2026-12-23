@@ -1,68 +1,49 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.data.tables.workflow
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.data.tables.workflow
 
--- local HashMap = require("java.util.HashMap")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
-local BasicDataTableInterface = require("org.allbinary.data.tables.BasicDataTableInterface")
-local WorkFlowInterface = require("org.allbinary.logic.control.workflow.WorkFlowInterface")
-local LicensingException = require("org.allbinary.logic.system.security.licensing.LicensingException")
+(require racket/class racket/lazy-require
+  "../../../../../allbinary_java.rkt"
+  "../../../../../java/util/HashMap.rkt"
+  "../../../../../org/allbinary/data/tables/BasicDataTableInterface.rkt")
+(provide (all-defined-out))
+(provide (all-from-out "../../../../../org/allbinary/data/tables/BasicDataTableInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define WorkFlowEntityInterface%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.data.tables.workflow.WorkFlowEntityInterface")
+    (define/public (jm_get_1 _storeName)
+      (raise (JR.newException "AbstractMethodError" "get")))
+    (define/public (jm_get_2 _name _storeName)
+      (raise (JR.newException "AbstractMethodError" "get")))
+    (define/public (jm_delete_2 _name _storeName)
+      (raise (JR.newException "AbstractMethodError" "delete")))
+    (define/public (jm_insert_1 _values)
+      (raise (JR.newException "AbstractMethodError" "insert")))
+    (define/public (jm_update_1 _updatedValues)
+      (raise (JR.newException "AbstractMethodError" "update")))))
+(define (WorkFlowEntityInterface.jclassValue) WorkFlowEntityInterface%)
+(JR.registerType "WorkFlowEntityInterface" WorkFlowEntityInterface%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
--- Java interface
-local WorkFlowEntityInterface = {}
-WorkFlowEntityInterface.__index = WorkFlowEntityInterface
-WorkFlowEntityInterface.className = "WorkFlowEntityInterface"
-setmetatable(WorkFlowEntityInterface, {__index = BasicDataTableInterface})
-
-
-function WorkFlowEntityInterface:get(storeName)
-    error("abstract method get")
-end
-
-
--- throws Exception, LicensingException
--- Java overloaded method: Lua keeps the last definition
-function WorkFlowEntityInterface:get(name, storeName)
-    error("abstract method get")
-end
+(define (WorkFlowEntityInterface.jinit_0 this)
+  (void))
+(define (WorkFlowEntityInterface.jnew_0)
+  (define this (new WorkFlowEntityInterface% [jclass "WorkFlowEntityInterface"]))
+  (WorkFlowEntityInterface.jinit_0 this)
+  this)
 
 
-function WorkFlowEntityInterface:delete(name, storeName)
-    error("abstract method delete")
-end
-
-
-function WorkFlowEntityInterface:insert(values)
-    error("abstract method insert")
-end
-
-
-function WorkFlowEntityInterface:update(updatedValues)
-    error("abstract method update")
-end
-
-return WorkFlowEntityInterface
 

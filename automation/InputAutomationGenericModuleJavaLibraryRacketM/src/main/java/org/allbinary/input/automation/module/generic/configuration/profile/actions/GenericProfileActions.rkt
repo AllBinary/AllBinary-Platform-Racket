@@ -1,284 +1,255 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.input.automation.module.generic.configuration.profile.actions
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.input.automation.module.generic.configuration.profile.actions
 
--- local DataOutputStream = require("java.io.DataOutputStream")
--- local File = require("java.io.File")
--- local FileInputStream = require("java.io.FileInputStream")
--- local FileOutputStream = require("java.io.FileOutputStream")
--- local HashMap = require("java.util.HashMap")
--- local Set = require("java.util.Set")
-local DomNodeInterface = require("org.allbinary.data.tree.dom.DomNodeInterface")
-local DomDocumentHelper = require("org.allbinary.data.tree.dom.document.DomDocumentHelper")
-local XmlDocumentHelper = require("org.allbinary.data.tree.dom.document.XmlDocumentHelper")
-local DomDocumentMappingInterface = require("org.allbinary.data.tree.dom.document.mapping.DomDocumentMappingInterface")
-local DefaultListModelHelper = require("org.allbinary.input.automation.module.DefaultListModelHelper")
-local GenericProfiles = require("org.allbinary.input.automation.module.generic.configuration.profile.GenericProfiles")
-local StdUtil = require("org.allbinary.logic.StdUtil")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local CommonDataFileStrings = require("org.allbinary.logic.io.file.CommonDataFileStrings")
-local AbPath = require("org.allbinary.logic.io.path.AbPath")
-local Document = require("org.w3c.dom.Document")
-local Node = require("org.w3c.dom.Node")
-local NodeList = require("org.w3c.dom.NodeList")
+(require racket/class racket/lazy-require
+  "../../../../../../../../../allbinary_java.rkt"
+  "../../../../../../../../../java/io/DataOutputStream.rkt"
+  "../../../../../../../../../java/io/File.rkt"
+  "../../../../../../../../../java/io/FileInputStream.rkt"
+  "../../../../../../../../../java/io/FileOutputStream.rkt"
+  "../../../../../../../../../java/util/HashMap.rkt"
+  "../../../../../../../../../java/util/Set.rkt"
+  "../../../../../../../../../org/allbinary/data/tree/dom/DomNodeInterface.rkt"
+  "../../../../../../../../../org/allbinary/data/tree/dom/document/mapping/DomDocumentMappingInterface.rkt")
+(lazy-require ["../../../../../../../../../org/allbinary/data/tree/dom/document/DomDocumentHelper.rkt" (DomDocumentHelper.jm_create_1 DomDocumentHelper.jm_create_0)])
+(lazy-require ["../../../../../../../../../org/allbinary/data/tree/dom/document/XmlDocumentHelper.rkt" (XmlDocumentHelper.jm_toString_1)])
+(lazy-require ["../../../../../../../../../org/allbinary/input/automation/module/DefaultListModelHelper.rkt" (DefaultListModelHelper.jnew_0)])
+(lazy-require ["../../../../../../../../../org/allbinary/input/automation/module/generic/configuration/profile/GenericProfiles.rkt" (GenericProfiles.jstatic_DEFAULT_PROFILES_PATH)])
+(lazy-require ["../../../../../../../../../org/allbinary/logic/StdUtil.rkt" (StdUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../../org/allbinary/logic/io/file/CommonDataFileStrings.rkt" (CommonDataFileStrings.jm_getInstance_0)])
+(lazy-require ["./GenericProfileActionsData.rkt" (GenericProfileActionsData.jstatic_NAME)])
+(lazy-require ["./GenericProfileActionData.rkt" (GenericProfileActionData.jstatic_NAME)])
+(lazy-require ["./GenericProfileAction.rkt" (GenericProfileAction.jnew_2 GenericProfileAction.jnew_1)])
+(provide (all-defined-out))
+(provide (all-from-out "../../../../../../../../../org/allbinary/data/tree/dom/DomNodeInterface.rkt"))
+(provide (all-from-out "../../../../../../../../../org/allbinary/data/tree/dom/document/mapping/DomDocumentMappingInterface.rkt"))
 
--- Java library Throwable. tostring gives the message like Java getMessage.
-local function java_exception(className, message, cause)
-    if cause == nil and type(message) == "table" then
-        cause = message
-        message = tostring(message)
-    end
-    local exception = {className = className, message = message, cause = cause}
-    function exception:getMessage() return self.message end
-    function exception:getCause() return self.cause end
-    function exception:printStackTrace() print(debug.traceback(tostring(self))) end
-    return setmetatable(exception, {__tostring = function(self) if self.message ~= nil then return tostring(self.message) end return self.className end})
-end
+(define GenericProfileActions%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.input.automation.module.generic.configuration.profile.actions.GenericProfileActions")
+    (field [f_logUtil JR.null])
+    (field [f_commonFileStrings JR.null])
+    (field [f_name JR.null])
+    (field [f_genericProfileActionsJPanel JR.null])
+    (field [f_actionsDefaultListModelHelper JR.null])
+    (field [f_hashMap JR.null])
+    (define/public (jm_init_1 _genericProfileActionsJPanel)
+    (let ()
+      (let/ec jreturn
+        (JR.send this jm_setGenericProfileActionsJPanel_1 _genericProfileActionsJPanel)
+        (JR.set-field! f_actionsDefaultListModelHelper this (DefaultListModelHelper.jnew_0))
+        (JR.send this jm_setHashMap_1 (HashMap.jnew_0)))))
+    (define/public (jm_save_0)
+    (let ([_idFile JR.null][_idOutData JR.null])
+      (let/ec jreturn
+        (set! _idFile (FileOutputStream.jnew_1 (JR.concat (JR.concat (GenericProfileActions.jstatic_DEFAULT_PROFILE_ACTIONS_PATH) (JR.send this jm_getName_0)) (JR.get-field f__XML (JR.get-field f_commonFileStrings this)))))
+        (set! _idOutData (DataOutputStream.jnew_1 _idFile))
+        (JR.send _idOutData jm_writeBytes_1 (XmlDocumentHelper.jm_toString_1 (JR.send this jm_toXmlDoc_0))))))
+    (define/public (jm_getFile_1 _name)
+    (let ([_fileName JR.null])
+      (let/ec jreturn
+        (set! _fileName (JR.concat (JR.concat (GenericProfileActions.jstatic_DEFAULT_PROFILE_ACTIONS_PATH) _name) (JR.get-field f__XML (JR.get-field f_commonFileStrings this))))
+        (jreturn (File.jnew_1 _fileName)))))
+    (define/public (jm_load_0)
+    (let ([_file JR.null][_idFile JR.null])
+      (let/ec jreturn
+        (set! _file (JR.send this jm_getFile_1 (JR.send this jm_getName_0)))
+        (if (JR.send _file jm_isFile_0)
+            (begin
+            (set! _idFile (FileInputStream.jnew_1 _file))
+            (JR.send this jm_fileInit_1 _idFile))
+            (begin
+            (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat "No Profile: " (JR.str (JR.send _file jm_getAbsolutePath_0))) this "Contructor"))))))
+    (define/public (jm_fileInit_1 _fileInputStream)
+    (let ([_bytes JR.null][_length JR.null][_data JR.null][_endIndex JR.null][_document JR.null][_nameNodeList JR.null][_node JR.null][_nodeList JR.null][_index JR.null])
+      (let/ec jreturn
+        (set! _bytes (JR.newTypedArray #\B 0 100000))
+        (set! _length (JR.send _fileInputStream jm_read_1 _bytes))
+        (set! _data (JR.copyString _bytes))
+        (set! _endIndex (JR.lastIndexOf _data (char->integer #\>)))
+        (set! _document (DomDocumentHelper.jm_create_1 (JR.substring _data 0 (JR.i32 (+ _endIndex 1)))))
+        (set! _nameNodeList (JR.send _document jm_getElementsByTagName_1 (GenericProfileActionsData.jstatic_NAME)))
+        (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat "Number Of Profiles Specified: " (JR.str (JR.send _nameNodeList jm_getLength_0))) this "Contructor")
+        (begin
+            (set! _index 0)
+            (let/ec jbreak (let jloop () (when (< _index (JR.send _nameNodeList jm_getLength_0))
+                (let/ec jcontinue
+            (set! _node (JR.send _nameNodeList jm_item_1 _index))
+            (set! _nodeList (JR.send _node jm_getChildNodes_0))
+            (if (not (JR.null? _nodeList))
+                (begin
+                (JR.send this jm_initActions_1 _nodeList))
+                (begin
+                (raise (JR.newException "Exception" (JR.concat (GenericProfileActionData.jstatic_NAME) " Name Node Node Children"))))))
+                (set! _index (JR.i32 (+ _index 1))) (jloop)))))
+        (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat (JR.concat "Loaded: " (JR.str (JR.send (JR.send this jm_getHashMap_0) jm_size_0))) " Configuration Profile Action(s)") this "Contructor")
+        (JR.send (JR.send this jm_getDefaultListModelHelper_0) jm_initDefaultModelList_0))))
+    (define/public (jm_initActions_1 _nodeList)
+    (let ([_actionNode JR.null][_genericConfigurationProfileAction JR.null][_index JR.null])
+      (let/ec jreturn
+        (begin
+            (set! _index 0)
+            (let/ec jbreak (let jloop () (when (< _index (JR.send _nodeList jm_getLength_0))
+                (let/ec jcontinue
+            (set! _actionNode (JR.send _nodeList jm_item_1 _index))
+            (if (not (JR.null? _actionNode))
+                (begin
+                (set! _genericConfigurationProfileAction (GenericProfileAction.jnew_2 (JR.send (JR.send this jm_getGenericProfileActionsJPanel_0) jm_getGenericProfileActionJPanel_0) _actionNode))
+                (JR.send (JR.send this jm_getHashMap_0) jm_put_2 (JR.send _genericConfigurationProfileAction jm_getName_0) _genericConfigurationProfileAction)
+                (JR.send (JR.send this jm_getDefaultListModelHelper_0) jm_add_1 (JR.send _genericConfigurationProfileAction jm_getName_0)))
+                (begin
+                (raise (JR.newException "Exception" (JR.concat (GenericProfileActionData.jstatic_NAME) " Node Null"))))))
+                (set! _index (JR.i32 (+ _index 1))) (jloop))))))))
+    (define/public (jm_getDefaultListModelHelper_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_actionsDefaultListModelHelper this)))))
+    (define/public (jm_getAction_1 _string)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.send (JR.send this jm_getHashMap_0) jm_get_1 _string)))))
+    (define/public (jm_add_1 _name)
+    (let ([_genericProfileAction JR.null])
+      (let/ec jreturn
+        (set! _genericProfileAction (GenericProfileAction.jnew_1 _name))
+        (JR.send (JR.send this jm_getHashMap_0) jm_put_2 (JR.send _genericProfileAction jm_getName_0) _genericProfileAction)
+        (JR.send (JR.send this jm_getDefaultListModelHelper_0) jm_add_1 (JR.send _genericProfileAction jm_getName_0))
+        (JR.send (JR.send this jm_getDefaultListModelHelper_0) jm_initDefaultModelList_0)
+        (JR.send this jm_save_0))))
+    (define/public (jm_remove_1 _name)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.send this jm_getHashMap_0) jm_remove_1 _name)
+        (JR.send (JR.send this jm_getDefaultListModelHelper_0) jm_remove_1 _name)
+        (JR.send (JR.send this jm_getDefaultListModelHelper_0) jm_initDefaultModelList_0)
+        (JR.send this jm_save_0))))
+    (define/public (jm_toHashMap_0)
+    (let ([_hashMap JR.null])
+      (let/ec jreturn
+        (set! _hashMap (JR.send (StdUtil.jm_getInstance_0) jm_createHashMap_0))
+        (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat "HashMap: " (JR.send _hashMap jm_toString_0)) this "toHashMap()")
+        (jreturn _hashMap))))
+    (define/public (jm_toXmlNode_1 _document)
+    (let ([_node JR.null][_set JR.null][_actionNameArray JR.null][_size JR.null][_nextActionName JR.null][_nextGenericProfileAction JR.null][_index JR.null])
+      (let/ec jreturn
+        (set! _node (JR.send _document jm_createElement_1 (GenericProfileActionsData.jstatic_NAME)))
+        (set! _set (JR.send (JR.send this jm_getHashMap_0) jm_keySet_0))
+        (set! _actionNameArray (JR.send _set jm_toArray_0))
+        (set! _size (JR.length _actionNameArray))
+        (begin
+            (set! _index 0)
+            (let/ec jbreak (let jloop () (when (< _index _size)
+                (let/ec jcontinue
+            (set! _nextActionName (vector-ref _actionNameArray _index))
+            (set! _nextGenericProfileAction (JR.send this jm_getAction_1 _nextActionName))
+            (JR.send _node jm_appendChild_1 (JR.send _nextGenericProfileAction jm_toXmlNode_1 _document)))
+                (set! _index (JR.i32 (+ _index 1))) (jloop)))))
+        (jreturn _node))))
+    (define/public (jm_toXmlDoc_0)
+    (let ([_document JR.null][_node JR.null])
+      (let/ec jreturn
+        (set! _document (DomDocumentHelper.jm_create_0))
+        (set! _node (JR.send this jm_toXmlNode_1 _document))
+        (JR.send _document jm_appendChild_1 _node)
+        (jreturn _document))))
+    (define/public (jm_getGenericProfileActionsJPanel_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_genericProfileActionsJPanel this)))))
+    (define/public (jm_setGenericProfileActionsJPanel_1 _genericProfileActionsJPanel)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_genericProfileActionsJPanel this _genericProfileActionsJPanel))))
+    (define/public (jm_getHashMap_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_hashMap this)))))
+    (define/public (jm_setHashMap_1 _hashMap)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_hashMap this _hashMap))))
+    (define/public (jm_getName_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_name this)))))
+    (define/public (jm_setName_1 _name)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_name this _name))))))
+(define (GenericProfileActions.jclassValue) GenericProfileActions%)
+(JR.registerType "GenericProfileActions" GenericProfileActions%)
 
-local function java_new_array(default, size, ...)
-    local array = {n = size}
-    for index = 1, size do
-        if select("#", ...) > 0 then array[index] = java_new_array(default, ...) else array[index] = default end
-    end
-    return array
-end
+(define GenericProfileActions.jcell_DEFAULT_PROFILE_ACTIONS_PATH 'jnone)
+(define (GenericProfileActions.jstatic_DEFAULT_PROFILE_ACTIONS_PATH)
+  (when (eq? GenericProfileActions.jcell_DEFAULT_PROFILE_ACTIONS_PATH 'jnone) (set! GenericProfileActions.jcell_DEFAULT_PROFILE_ACTIONS_PATH (JR.concat (GenericProfiles.jstatic_DEFAULT_PROFILES_PATH) "actions/")))
+  GenericProfileActions.jcell_DEFAULT_PROFILE_ACTIONS_PATH)
+(define (GenericProfileActions.jsetstatic_DEFAULT_PROFILE_ACTIONS_PATH value) (set! GenericProfileActions.jcell_DEFAULT_PROFILE_ACTIONS_PATH value))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define (GenericProfileActions.jinit_2 this _genericProfileActionsJPanel _name)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_commonFileStrings this (CommonDataFileStrings.jm_getInstance_0))
+    
+    
+    
+    
+    (let ()
+      (let/ec jreturn
+        (JR.send this jm_setName_1 _name)
+        (JR.send this jm_init_1 _genericProfileActionsJPanel)
+        (JR.send this jm_load_0))))
+(define (GenericProfileActions.jnew_2 _genericProfileActionsJPanel _name)
+  (define this (new GenericProfileActions% [jclass "GenericProfileActions"]))
+  (GenericProfileActions.jinit_2 this _genericProfileActionsJPanel _name)
+  this)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define (GenericProfileActions.jinit_3 this jp1 jp2 jp3)
+      (cond
+        [(and (JR.namedInstance? jp1 "GenericProfileActionsJPanel") (JR.namedInstance? jp2 "AbPath") (or (JR.null? jp3) (string? jp3)))
+         ((lambda (_genericProfileActionsJPanel _abPath _name)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_commonFileStrings this (CommonDataFileStrings.jm_getInstance_0))
+    
+    
+    
+    
+    (let ()
+      (let/ec jreturn
+        (JR.send this jm_setName_1 _name)
+        (JR.send this jm_init_1 _genericProfileActionsJPanel)
+        (JR.send this jm_load_0)))) jp1 jp2 jp3)]
+        [else
+         ((lambda (_genericProfileActionsJPanel _fileInputStream _name)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_commonFileStrings this (CommonDataFileStrings.jm_getInstance_0))
+    
+    
+    
+    
+    (let ()
+      (let/ec jreturn
+        (JR.send this jm_setName_1 _name)
+        (JR.send this jm_init_1 _genericProfileActionsJPanel)
+        (JR.send this jm_fileInit_1 _fileInputStream)))) jp1 jp2 jp3)]))
 
-local GenericProfileActions = {}
-GenericProfileActions.__index = GenericProfileActions
-GenericProfileActions.className = "GenericProfileActions"
-
-function GenericProfileActions:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.commonFileStrings = CommonDataFileStrings.getInstance()
-    self.name = nil
-    self.genericProfileActionsJPanel = nil
-    self.actionsDefaultListModelHelper = nil
-    self.hashMap = nil
-end
-
-function GenericProfileActions.new(...)
-    local count = select("#", ...)
-    if count == 2 then return GenericProfileActions._new2(...)
-    elseif count == 3 then return GenericProfileActions._new3(...)
-    elseif count == 3 then return GenericProfileActions._new3(...)
-    end
-end
-
-
-function GenericProfileActions._new2(genericProfileActionsJPanel, name)
-    local self = setmetatable({}, GenericProfileActions)
-    self:_init_fields()
-        self:setName(name)
-        self:init(genericProfileActionsJPanel)
-        self:load()
-    return self
-end
-
-
-function GenericProfileActions._new3(genericProfileActionsJPanel, abPath, name)
-    local self = setmetatable({}, GenericProfileActions)
-    self:_init_fields()
-        self:setName(name)
-        self:init(genericProfileActionsJPanel)
-        self:load()
-    return self
-end
-
-
-function GenericProfileActions._new3(genericProfileActionsJPanel, fileInputStream, name)
-    local self = setmetatable({}, GenericProfileActions)
-    self:_init_fields()
-        self:setName(name)
-        self:init(genericProfileActionsJPanel)
-        self:fileInit(fileInputStream)
-    return self
-end
-
-
--- throws Exception
-function GenericProfileActions:init(genericProfileActionsJPanel)
-        self:setGenericProfileActionsJPanel(genericProfileActionsJPanel)
-        self.actionsDefaultListModelHelper = DefaultListModelHelper.new()
-        self:setHashMap(HashMap.new())
-end
-
-
--- throws Exception
-function GenericProfileActions:save()
-        local idFile = FileOutputStream.new(tostring(GenericProfileActions.DEFAULT_PROFILE_ACTIONS_PATH) .. self:getName() .. tostring(self.commonFileStrings._XML))
-        local idOutData = DataOutputStream.new(idFile)
-        idOutData:writeBytes(XmlDocumentHelper.toString(self:toXmlDoc()))
-end
-
-
-function GenericProfileActions:getFile(name)
-        local fileName = GenericProfileActions.DEFAULT_PROFILE_ACTIONS_PATH .. name .. tostring(self.commonFileStrings._XML)
-        return File.new(fileName)
-end
-
-
--- throws Exception
-function GenericProfileActions:load()
-        local file = self:getFile(self:getName())
-        if file:isFile() then
-            local idFile = FileInputStream.new(file)
-            self:fileInit(idFile)
-        else
-            self.logUtil:putF("No Profile: " .. tostring(file:getAbsolutePath()), self, "Contructor")
-        end
-end
-
-
--- throws Exception
-function GenericProfileActions:fileInit(fileInputStream)
-        local bytes = java_new_array(0, 100000)
-        local length = fileInputStream:read(bytes)
-        local data = string.char(table.unpack(bytes))
-        local endIndex = data:lastIndexOf(">")
-        local document = DomDocumentHelper.create(string.sub(data, (0) + 1, endIndex + 1))
-        local nameNodeList = document:getElementsByTagName(GenericProfileActionsData.NAME)
-        self.logUtil:putF("Number Of Profiles Specified: " .. tostring(nameNodeList:getLength()), self, "Contructor")
-        for index = 0, nameNodeList:getLength() - 1 do
-            local node = nameNodeList:item(index)
-            local nodeList = node:getChildNodes()
-            if nodeList ~= nil then
-                self:initActions(nodeList)
-            else
-                error(java_exception("Exception", tostring(GenericProfileActionData.NAME) .. " Name Node Node Children"), 0)
-            end
-        end
-        self.logUtil:putF("Loaded: " .. tostring(self:getHashMap():size()) .. " Configuration Profile Action(s)", self, "Contructor")
-        self:getDefaultListModelHelper():initDefaultModelList()
-end
-
-
--- throws Exception
-function GenericProfileActions:initActions(nodeList)
-        for index = 0, nodeList:getLength() - 1 do
-            local actionNode = nodeList:item(index)
-            if actionNode ~= nil then
-                local genericConfigurationProfileAction = GenericProfileAction.new(self:getGenericProfileActionsJPanel():getGenericProfileActionJPanel(), actionNode)
-                self:getHashMap():put(genericConfigurationProfileAction:getName(), genericConfigurationProfileAction)
-                self:getDefaultListModelHelper():add(genericConfigurationProfileAction:getName())
-            else
-                error(java_exception("Exception", tostring(GenericProfileActionData.NAME) .. " Node Null"), 0)
-            end
-        end
-end
-
-
-function GenericProfileActions:getDefaultListModelHelper()
-        return self.actionsDefaultListModelHelper
-end
-
-
-function GenericProfileActions:getAction(string)
-        return self:getHashMap():get(string)
-end
-
-
--- throws Exception
-function GenericProfileActions:add(name)
-        local genericProfileAction = GenericProfileAction.new(name)
-        self:getHashMap():put(genericProfileAction:getName(), genericProfileAction)
-        self:getDefaultListModelHelper():add(genericProfileAction:getName())
-        self:getDefaultListModelHelper():initDefaultModelList()
-        self:save()
-end
-
-
--- throws Exception
-function GenericProfileActions:remove(name)
-        self:getHashMap():remove(name)
-        self:getDefaultListModelHelper():remove(name)
-        self:getDefaultListModelHelper():initDefaultModelList()
-        self:save()
-end
-
-
-function GenericProfileActions:toHashMap()
-        local hashMap = StdUtil.getInstance():createHashMap()
-        self.logUtil:putF("HashMap: " .. tostring(hashMap), self, "toHashMap()")
-        return hashMap
-end
-
-
--- throws Exception
-function GenericProfileActions:toXmlNode(document)
-        local node = document:createElement(GenericProfileActionsData.NAME)
-        local set = self:getHashMap():keySet()
-        local actionNameArray = set:toArray()
-        local size = (actionNameArray.n or #actionNameArray)
-        for index = 0, size - 1 do
-            local nextActionName = actionNameArray[index + 1]
-            local nextGenericProfileAction = self:getAction(nextActionName)
-            node:appendChild(nextGenericProfileAction:toXmlNode(document))
-        end
-        return node
-end
-
-
--- throws Exception
-function GenericProfileActions:toXmlDoc()
-        local document = DomDocumentHelper.create()
-        local node = self:toXmlNode(document)
-        document:appendChild(node)
-        return document
-end
-
-
-function GenericProfileActions:getGenericProfileActionsJPanel()
-        return self.genericProfileActionsJPanel
-end
+(define (GenericProfileActions.jnew_3 jp1 jp2 jp3)
+  (define this (new GenericProfileActions% [jclass "GenericProfileActions"]))
+  (GenericProfileActions.jinit_3 this jp1 jp2 jp3)
+  this)
 
 
-function GenericProfileActions:setGenericProfileActionsJPanel(genericProfileActionsJPanel)
-        self.genericProfileActionsJPanel = genericProfileActionsJPanel
-end
-
-
-function GenericProfileActions:getHashMap()
-        return self.hashMap
-end
-
-
-function GenericProfileActions:setHashMap(hashMap)
-        self.hashMap = hashMap
-end
-
-
-function GenericProfileActions:getName()
-        return self.name
-end
-
-
-function GenericProfileActions:setName(name)
-        self.name = name
-end
-
-GenericProfileActions.DEFAULT_PROFILE_ACTIONS_PATH = tostring(GenericProfiles.DEFAULT_PROFILES_PATH) .. "actions/"
-
-return GenericProfileActions
 

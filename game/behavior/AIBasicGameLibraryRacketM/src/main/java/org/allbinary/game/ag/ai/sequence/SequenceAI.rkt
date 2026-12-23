@@ -35,7 +35,7 @@
     (define/public (jm_next_0)
     (let ([_artificialIntelligenceInterface JR.null][_artificialIntelligenceTransitionInterface JR.null])
       (let/ec jreturn
-        (JR.set-field! f_index this (JR.i32 (+ (JR.get-field f_index this) 1)))
+        (JR.update! (JR.get-field f_index this) jold (JR.i32 (+ jold 1)))
         (set! _artificialIntelligenceInterface (JR.send this jm_getSelectedArtificialIntelligenceInterface_0))
         (when (= (JR.send _artificialIntelligenceInterface jm_getId_0) (ArtificialIntelligence.jstatic_AI_ID))
             (begin
@@ -72,7 +72,6 @@
 
 (define SequenceAI.jcell_SEQUENCE_AI 'jnone)
 (define (SequenceAI.jstatic_SEQUENCE_AI)
-  (JR.clinitChain ArrayAI%)
   (when (eq? SequenceAI.jcell_SEQUENCE_AI 'jnone) (set! SequenceAI.jcell_SEQUENCE_AI "Sequence AI"))
   SequenceAI.jcell_SEQUENCE_AI)
 (define (SequenceAI.jsetstatic_SEQUENCE_AI value)

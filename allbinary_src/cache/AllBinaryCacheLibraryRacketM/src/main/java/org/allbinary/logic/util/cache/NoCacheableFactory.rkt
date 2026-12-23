@@ -23,11 +23,13 @@
 (define NoCacheableFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.util.cache.NoCacheableFactory")
     (define/public (jm_getInstance_1 _key)
     (let ()
       (let/ec jreturn
         (raise (JR.newException "Exception" "This Factory Does Not")))))))
 (define (NoCacheableFactory.jclassValue) NoCacheableFactory%)
+(JR.registerType "NoCacheableFactory" NoCacheableFactory%)
 
 (define (NoCacheableFactory.jinit_0 this)
     (let ()

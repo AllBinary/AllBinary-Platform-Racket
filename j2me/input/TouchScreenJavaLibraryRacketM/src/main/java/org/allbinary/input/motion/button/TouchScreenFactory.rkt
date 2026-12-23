@@ -94,7 +94,7 @@
     (set-field! f_touchScreenType this (JR.get-field f_NOTOUCH (TouchScreenTypesFactory.jm_getInstance_0)))
     (let ([_commonStrings JR.null])
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (set! _commonStrings (CommonStrings.jm_getInstance_0))
             (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION _commonStrings) (TouchScreenFactory.jstatic_SINGLETON) (JR.get-field f_GET_INSTANCE _commonStrings) _e)))])
             (JR.send this jm_setTouch_1 #t)

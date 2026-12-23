@@ -1,44 +1,46 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package admin.tags
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package admin.tags
 
-local WorkFlowHelperFactory = require("admin.taghelpers.WorkFlowHelperFactory")
-local TableTag = require("admin.tags.TableTag")
+(require racket/class racket/lazy-require
+  "../../allbinary_java.rkt"
+  "./TableTag.rkt")
+(lazy-require ["../../admin/taghelpers/WorkFlowHelperFactory.rkt" (WorkFlowHelperFactory.jnew_0)])
+(provide (all-defined-out))
+(provide (all-from-out "./TableTag.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define WorkFlowTag%
+  (class TableTag%
+    (super-new)
+    (define/override (jm_getClass_0) "admin.tags.WorkFlowTag")))
+(define (WorkFlowTag.jclassValue) WorkFlowTag%)
+(JR.registerType "WorkFlowTag" WorkFlowTag%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! WorkFlowTag% TableTag% #f)
 
-local WorkFlowTag = {}
-WorkFlowTag.__index = WorkFlowTag
-WorkFlowTag.className = "WorkFlowTag"
-setmetatable(WorkFlowTag, {__index = TableTag})
+(define (WorkFlowTag.jinit_0 this)
+  (TableTag.jinit_0 this)
+    (let ()
+      (let/ec jreturn
+        (JR.send this jm_setTagHelperFactory_1 (WorkFlowHelperFactory.jnew_0))
+        (JR.send this jm_setTagRequestHelperFactory_1 (WorkFlowHelperFactory.jnew_0)))))
+(define (WorkFlowTag.jnew_0)
+  (JR.clinitChain TableTag%)
+  (define this (new WorkFlowTag% [jclass "WorkFlowTag"]))
+  (WorkFlowTag.jinit_0 this)
+  this)
 
 
-function WorkFlowTag.new()
-    local self = setmetatable(TableTag.new(), WorkFlowTag)
-        self:setTagHelperFactory(WorkFlowHelperFactory.new())
-        self:setTagRequestHelperFactory(WorkFlowHelperFactory.new())
-    return self
-end
-
-return WorkFlowTag
 

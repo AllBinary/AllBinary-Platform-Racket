@@ -1,110 +1,95 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.data.tree.dom
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.data.tree.dom
 
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
-local Node = require("org.w3c.dom.Node")
-local NodeList = require("org.w3c.dom.NodeList")
+(require racket/class racket/lazy-require
+  "../../../../../allbinary_java.rkt")
+(lazy-require ["../../../../../org/allbinary/util/BasicArrayListD.rkt" (BasicArrayListD.jnew_0)])
+(provide (all-defined-out))
 
--- Java library Throwable. tostring gives the message like Java getMessage.
-local function java_exception(className, message, cause)
-    if cause == nil and type(message) == "table" then
-        cause = message
-        message = tostring(message)
-    end
-    local exception = {className = className, message = message, cause = cause}
-    function exception:getMessage() return self.message end
-    function exception:getCause() return self.cause end
-    function exception:printStackTrace() print(debug.traceback(tostring(self))) end
-    return setmetatable(exception, {__tostring = function(self) if self.message ~= nil then return tostring(self.message) end return self.className end})
-end
+(define DomSearchHelper%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.data.tree.dom.DomSearchHelper")))
+(define (DomSearchHelper.jclassValue) DomSearchHelper%)
+(JR.registerType "DomSearchHelper" DomSearchHelper%)
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define (DomSearchHelper.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
+(define (DomSearchHelper.jnew_0)
+  (define this (new DomSearchHelper% [jclass "DomSearchHelper"]))
+  (DomSearchHelper.jinit_0 this)
+  this)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define (DomSearchHelper.jm_getNodeNoThrow_2 _nodeName _nodeList)
+    (let ([_numberOfNodes JR.null][_node JR.null][_index JR.null])
+      (let/ec jreturn
+        (set! _numberOfNodes (JR.send _nodeList jm_getLength_0))
+        (begin
+            (set! _index 0)
+            (let/ec jbreak (let jloop () (when (< _index _numberOfNodes)
+                (let/ec jcontinue
+            (set! _node (JR.send _nodeList jm_item_1 _index))
+            (when (eq? (JR.send (JR.send _node jm_getNodeName_0) jm_compareTo_1 _nodeName) 0)
+                (begin
+                (jreturn _node))))
+                (set! _index (JR.i32 (+ _index 1))) (jloop)))))
+        (jreturn JR.null))))
 
-local DomSearchHelper = {}
-DomSearchHelper.__index = DomSearchHelper
-DomSearchHelper.className = "DomSearchHelper"
+(define (DomSearchHelper.jm_getNode_2 _nodeName _nodeList)
+    (let ([_node JR.null])
+      (let/ec jreturn
+        (set! _node (DomSearchHelper.jm_getNodeNoThrow_2 _nodeName _nodeList))
+        (if (not (JR.null? _node))
+            (begin
+            (jreturn _node))
+            (begin
+            (raise (JR.newException "Exception" (JR.concat _nodeName " Node Not Found in search"))))))))
 
+(define (DomSearchHelper.jm_getChildNodeList_2 _nodeName _nodeList)
+    (let ([_node JR.null])
+      (let/ec jreturn
+        (set! _node (DomSearchHelper.jm_getNode_2 _nodeName _nodeList))
+        (jreturn (JR.send _node jm_getChildNodes_0)))))
 
-function DomSearchHelper.new()
-    local self = setmetatable({}, DomSearchHelper)
-    return self
-end
+(define (DomSearchHelper.jm_getAllNodes_2 _nodeName _nodeList)
+    (let ([_vector JR.null])
+      (let/ec jreturn
+        (set! _vector (DomSearchHelper.jm_getAllNodesNoThrow_2 _nodeName _nodeList))
+        (if (JR.null? _vector)
+            (begin
+            (raise (JR.newException "Exception" (JR.concat _nodeName " Node Not Found in search"))))
+            (begin
+            (jreturn _vector))))))
 
-
-function DomSearchHelper.getNodeNoThrow(nodeName, nodeList)
-        local numberOfNodes = nodeList:getLength()
-        for index = 0, numberOfNodes - 1 do
-            local node = nodeList:item(index)
-            if node:getNodeName():compareTo(nodeName) == 0 then
-                return node
-            end
-        end
-        return nil
-end
-
-
--- throws Exception
-function DomSearchHelper.getNode(nodeName, nodeList)
-        local node = DomSearchHelper.getNodeNoThrow(nodeName, nodeList)
-        if node ~= nil then
-            return node
-        else
-            error(java_exception("Exception", nodeName .. " Node Not Found in search"), 0)
-        end
-end
-
-
--- throws Exception
-function DomSearchHelper.getChildNodeList(nodeName, nodeList)
-        local node = DomSearchHelper.getNode(nodeName, nodeList)
-        return node:getChildNodes()
-end
-
-
--- throws Exception
-function DomSearchHelper.getAllNodes(nodeName, nodeList)
-        local vector = DomSearchHelper.getAllNodesNoThrow(nodeName, nodeList)
-        if vector == nil then
-            error(java_exception("Exception", nodeName .. " Node Not Found in search"), 0)
-        else
-            return vector
-        end
-end
+(define (DomSearchHelper.jm_getAllNodesNoThrow_2 _nodeName _nodeList)
+    (let ([_nodeVector JR.null][_numberOfNodes JR.null][_node JR.null][_index JR.null])
+      (let/ec jreturn
+        (set! _nodeVector (BasicArrayListD.jnew_0))
+        (set! _numberOfNodes (JR.send _nodeList jm_getLength_0))
+        (begin
+            (set! _index 0)
+            (let/ec jbreak (let jloop () (when (< _index _numberOfNodes)
+                (let/ec jcontinue
+            (set! _node (JR.send _nodeList jm_item_1 _index))
+            (when (eq? (JR.send (JR.send _node jm_getNodeName_0) jm_compareTo_1 _nodeName) 0)
+                (begin
+                (JR.send _nodeVector jm_add_1 _node))))
+                (set! _index (JR.i32 (+ _index 1))) (jloop)))))
+        (jreturn _nodeVector))))
 
 
-function DomSearchHelper.getAllNodesNoThrow(nodeName, nodeList)
-        local nodeVector = BasicArrayListD.new()
-        local numberOfNodes = nodeList:getLength()
-        for index = 0, numberOfNodes - 1 do
-            local node = nodeList:item(index)
-            if node:getNodeName():compareTo(nodeName) == 0 then
-                nodeVector:add(node)
-            end
-        end
-        return nodeVector
-end
-
-return DomSearchHelper
 

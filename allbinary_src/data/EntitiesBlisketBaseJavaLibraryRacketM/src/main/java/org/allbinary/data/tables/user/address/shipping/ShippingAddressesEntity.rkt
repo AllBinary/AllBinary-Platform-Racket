@@ -1,48 +1,47 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.data.tables.user.address.shipping
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.data.tables.user.address.shipping
 
-local StreetAddressesEntity = require("org.allbinary.data.tables.user.address.StreetAddressesEntity")
+(require racket/class racket/lazy-require
+  "../../../../../../../allbinary_java.rkt"
+  "../../../../../../../org/allbinary/data/tables/user/address/StreetAddressesEntity.rkt")
+(provide (all-defined-out))
+(provide (all-from-out "../../../../../../../org/allbinary/data/tables/user/address/StreetAddressesEntity.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define ShippingAddressesEntity%
+  (class StreetAddressesEntity%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.data.tables.user.address.shipping.ShippingAddressesEntity")
+    (field [f_TABLENAME JR.null])))
+(define (ShippingAddressesEntity.jclassValue) ShippingAddressesEntity%)
+(JR.registerType "ShippingAddressesEntity" ShippingAddressesEntity%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! ShippingAddressesEntity% StreetAddressesEntity% #f)
 
-local ShippingAddressesEntity = {}
-ShippingAddressesEntity.__index = ShippingAddressesEntity
-ShippingAddressesEntity.className = "ShippingAddressesEntity"
-setmetatable(ShippingAddressesEntity, {__index = StreetAddressesEntity})
+(define (ShippingAddressesEntity.jinit_1 this _userName)
+  (StreetAddressesEntity.jinit_1 this _userName)
+    (set-field! f_TABLENAME this "shipping")
+    (let ()
+      (let/ec jreturn
+        (void)
+        (JR.send this jm_setTableName_1 (JR.get-field f_TABLENAME this)))))
+(define (ShippingAddressesEntity.jnew_1 _userName)
+  (JR.clinitChain StreetAddressesEntity%)
+  (define this (new ShippingAddressesEntity% [jclass "ShippingAddressesEntity"]))
+  (ShippingAddressesEntity.jinit_1 this _userName)
+  this)
 
-function ShippingAddressesEntity:_init_fields()
-    self.TABLENAME = "shipping"
-end
 
-
-function ShippingAddressesEntity.new(userName)
-    local self = setmetatable(StreetAddressesEntity.new(userName), ShippingAddressesEntity)
-    self:_init_fields()
-        -- super(...) made self above
-        self:setTableName(self.TABLENAME)
-    return self
-end
-
-return ShippingAddressesEntity
 

@@ -1,63 +1,56 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.graphics.canvas.transition.progress
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.graphics.canvas.transition.progress
 
-local CommonStrings = require("org.allbinary.string.CommonStrings")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local Activity = require("android.app.Activity")
-local ProgressRunnable = require("org.allbinary.graphics.canvas.transition.progress.ProgressRunnable")
+(require racket/class racket/lazy-require
+  "../../../../../../allbinary_java.rkt"
+  "./ProgressRunnable.rkt")
+(lazy-require ["../../../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(provide (all-defined-out))
+(provide (all-from-out "./ProgressRunnable.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define TitleProgressBarPortionSetProgressRunnable%
+  (class ProgressRunnable%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.canvas.transition.progress.TitleProgressBarPortionSetProgressRunnable")
+    (field [f_logUtil JR.null])
+    (define/override (jm_run_0)
+    (let ([_progressCanvas JR.null][_commonStrings JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (set! _commonStrings (CommonStrings.jm_getInstance_0))
+            (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION _commonStrings) this (JR.get-field f_RUN _commonStrings) _e)))])
+            (set! _progressCanvas (JR.get-field f_progressCanvas this))
+            (JR.send (JR.get-field f_midletActivity this) jm_onSetProgress_2 (JR.castIntegral 'INT (JR.f32 (+ (JR.send (JR.get-field f_progressCanvas this) jm_getValue_0) (JR.f32 (JR.fdiv (JR.send (JR.get-field f_progressCanvas this) jm_getMaxValue_0) (JR.f32 (JR.send _progressCanvas jm_getPortion_0))))))) (JR.send (JR.get-field f_progressCanvas this) jm_getText_0))))))))
+(define (TitleProgressBarPortionSetProgressRunnable.jclassValue) TitleProgressBarPortionSetProgressRunnable%)
+(JR.registerType "TitleProgressBarPortionSetProgressRunnable" TitleProgressBarPortionSetProgressRunnable%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! TitleProgressBarPortionSetProgressRunnable% ProgressRunnable% #f)
 
-local TitleProgressBarPortionSetProgressRunnable = {}
-TitleProgressBarPortionSetProgressRunnable.__index = TitleProgressBarPortionSetProgressRunnable
-TitleProgressBarPortionSetProgressRunnable.className = "TitleProgressBarPortionSetProgressRunnable"
-setmetatable(TitleProgressBarPortionSetProgressRunnable, {__index = ProgressRunnable})
-
-function TitleProgressBarPortionSetProgressRunnable:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-end
-
-
-function TitleProgressBarPortionSetProgressRunnable.new(midletActivity, progressCanvas)
-    local self = setmetatable(ProgressRunnable.new(midletActivity, progressCanvas), TitleProgressBarPortionSetProgressRunnable)
-    self:_init_fields()
-        -- super(...) made self above
-    return self
-end
+(define (TitleProgressBarPortionSetProgressRunnable.jinit_2 this _midletActivity _progressCanvas)
+  (ProgressRunnable.jinit_2 this _midletActivity _progressCanvas)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (let ()
+      (let/ec jreturn
+        (void))))
+(define (TitleProgressBarPortionSetProgressRunnable.jnew_2 _midletActivity _progressCanvas)
+  (JR.clinitChain ProgressRunnable%)
+  (define this (new TitleProgressBarPortionSetProgressRunnable% [jclass "TitleProgressBarPortionSetProgressRunnable"]))
+  (TitleProgressBarPortionSetProgressRunnable.jinit_2 this _midletActivity _progressCanvas)
+  this)
 
 
-function TitleProgressBarPortionSetProgressRunnable:run()
-        local try_ok, try_error = pcall(function()
-            local progressCanvas = self.progressCanvas
-            self.midletActivity:onSetProgress(java_int((self.progressCanvas:getValue() + self.progressCanvas:getMaxValue() / progressCanvas:getPortion())), self.progressCanvas:getText())
-        end)
-        if not try_ok then
-            local e = try_error
-            local commonStrings = CommonStrings.getInstance()
-            self.logUtil:put(commonStrings.EXCEPTION, self, commonStrings.RUN, e)
-        end
-end
-
-return TitleProgressBarPortionSetProgressRunnable
 

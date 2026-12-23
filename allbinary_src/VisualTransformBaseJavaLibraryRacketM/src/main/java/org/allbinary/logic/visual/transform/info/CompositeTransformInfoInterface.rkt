@@ -1,40 +1,38 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.logic.visual.transform.info
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.visual.transform.info
+
+(require racket/class racket/lazy-require
+  "../../../../../../allbinary_java.rkt")
+(provide (all-defined-out))
+
+(define CompositeTransformInfoInterface%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.visual.transform.info.CompositeTransformInfoInterface")
+    (define/public (jm_getTransformInfoInterface_0)
+      (raise (JR.newException "AbstractMethodError" "getTransformInfoInterface")))))
+(define (CompositeTransformInfoInterface.jclassValue) CompositeTransformInfoInterface%)
+(JR.registerType "CompositeTransformInfoInterface" CompositeTransformInfoInterface%)
+
+(define (CompositeTransformInfoInterface.jinit_0 this)
+  (void))
+(define (CompositeTransformInfoInterface.jnew_0)
+  (define this (new CompositeTransformInfoInterface% [jclass "CompositeTransformInfoInterface"]))
+  (CompositeTransformInfoInterface.jinit_0 this)
+  this)
 
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
-
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
--- Java interface
-local CompositeTransformInfoInterface = {}
-CompositeTransformInfoInterface.__index = CompositeTransformInfoInterface
-CompositeTransformInfoInterface.className = "CompositeTransformInfoInterface"
-
-
--- throws Exception
-function CompositeTransformInfoInterface:getTransformInfoInterface()
-    error("abstract method getTransformInfoInterface")
-end
-
-return CompositeTransformInfoInterface
 

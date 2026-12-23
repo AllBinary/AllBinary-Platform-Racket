@@ -1,54 +1,56 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.logic.visual.theme
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.visual.theme
+
+(require racket/class racket/lazy-require
+  "../../../../../allbinary_java.rkt")
+(provide (all-defined-out))
+
+(define ThemeData%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.visual.theme.ThemeData")
+    (field [f_NAME JR.null])
+    (field [f_PATH JR.null])
+    (field [f_PREVIEW_IMAGE_NAME JR.null])
+    (field [f_PREVIEW_IMAGE_PATH JR.null])))
+(define (ThemeData.jclassValue) ThemeData%)
+(JR.registerType "ThemeData" ThemeData%)
+
+(define ThemeData.jcell_instance 'jnone)
+(define (ThemeData.jstatic_instance)
+  (when (eq? ThemeData.jcell_instance 'jnone) (set! ThemeData.jcell_instance (ThemeData.jnew_0)))
+  ThemeData.jcell_instance)
+(define (ThemeData.jsetstatic_instance value) (set! ThemeData.jcell_instance value))
+
+(define (ThemeData.jinit_0 this)
+    (set-field! f_NAME this "THEME_NAME")
+    (set-field! f_PATH this "THEME_PATH")
+    (set-field! f_PREVIEW_IMAGE_NAME this "THEME_PREVIEW_IMAGE_NAME")
+    (set-field! f_PREVIEW_IMAGE_PATH this "THEME_PREVIEW_IMAGE_PATH")
+    (let ()
+      (let/ec jreturn (void))))
+(define (ThemeData.jnew_0)
+  (define this (new ThemeData% [jclass "ThemeData"]))
+  (ThemeData.jinit_0 this)
+  this)
+
+(define (ThemeData.jm_getInstance_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (ThemeData.jstatic_instance)))))
 
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
-
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local ThemeData = {}
-ThemeData.__index = ThemeData
-ThemeData.className = "ThemeData"
-
-function ThemeData:_init_fields()
-    self.NAME = "THEME_NAME"
-    self.PATH = "THEME_PATH"
-    self.PREVIEW_IMAGE_NAME = "THEME_PREVIEW_IMAGE_NAME"
-    self.PREVIEW_IMAGE_PATH = "THEME_PREVIEW_IMAGE_PATH"
-end
-
-
-function ThemeData.getInstance()
-        return ThemeData.instance
-end
-
-
-function ThemeData.new()
-    local self = setmetatable({}, ThemeData)
-    self:_init_fields()
-    return self
-end
-
-ThemeData.instance = ThemeData.new()
-
-return ThemeData
 

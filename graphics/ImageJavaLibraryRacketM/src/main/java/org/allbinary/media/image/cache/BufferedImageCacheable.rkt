@@ -1,75 +1,67 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.media.image.cache
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.media.image.cache
 
--- local BufferedImage = require("java.awt.image.BufferedImage")
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local CacheableInterface = require("org.allbinary.logic.util.cache.CacheableInterface")
+(require racket/class racket/lazy-require
+  "../../../../../allbinary_java.rkt"
+  "../../../../../java/awt/image/BufferedImage.rkt"
+  "../../../../../org/allbinary/logic/util/cache/CacheableInterface.rkt")
+(lazy-require ["../../../../../org/allbinary/logic/string/StringMaker.rkt" (StringMaker.jnew_0)])
+(provide (all-defined-out))
+(provide (all-from-out "../../../../../org/allbinary/logic/util/cache/CacheableInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define BufferedImageCacheable%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.image.cache.BufferedImageCacheable")
+    (field [f_key JR.null])
+    (field [f_bufferedImage JR.null])
+    (define/public (jm_getKey_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_key this)))))
+    (define/public (jm_getBufferedImage_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_bufferedImage this)))))
+    (define/public (jm_setBufferedImage_1 _bufferedImage)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_bufferedImage this _bufferedImage))))
+    (define/override (jm_toString_0)
+    (let ([_stringBuffer JR.null])
+      (let/ec jreturn
+        (set! _stringBuffer (StringMaker.jnew_0))
+        (JR.send _stringBuffer jm_append_1 (JR.javaClass this))
+        (JR.send _stringBuffer jm_append_1 " ")
+        (JR.send _stringBuffer jm_append_1 (JR.toString (JR.send this jm_getKey_0)))
+        (jreturn (JR.send _stringBuffer jm_toString_0)))))))
+(define (BufferedImageCacheable.jclassValue) BufferedImageCacheable%)
+(JR.registerType "BufferedImageCacheable" BufferedImageCacheable%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local BufferedImageCacheable = {}
-BufferedImageCacheable.__index = BufferedImageCacheable
-BufferedImageCacheable.className = "BufferedImageCacheable"
-
-function BufferedImageCacheable:_init_fields()
-    self.key = nil
-    self.bufferedImage = nil
-end
-
-
-function BufferedImageCacheable.new(key)
-    local self = setmetatable({}, BufferedImageCacheable)
-    self:_init_fields()
-        self.key = key
-        self:setBufferedImage(BufferedImage.new(key:getWidth(), key:getHeight(), key:getType()))
-    return self
-end
-
-
-function BufferedImageCacheable:getKey()
-        return self.key
-end
-
-
-function BufferedImageCacheable:getBufferedImage()
-        return self.bufferedImage
-end
-
-
-function BufferedImageCacheable:setBufferedImage(bufferedImage)
-        self.bufferedImage = bufferedImage
-end
+(define (BufferedImageCacheable.jinit_1 this _key)
+    
+    
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_key this _key)
+        (JR.send this jm_setBufferedImage_1 (BufferedImage.jnew_3 (JR.send _key jm_getWidth_0) (JR.send _key jm_getHeight_0) (JR.send _key jm_getType_0))))))
+(define (BufferedImageCacheable.jnew_1 _key)
+  (define this (new BufferedImageCacheable% [jclass "BufferedImageCacheable"]))
+  (BufferedImageCacheable.jinit_1 this _key)
+  this)
 
 
-function BufferedImageCacheable:toString()
-        local stringBuffer = StringMaker.new()
-        stringBuffer:append(getmetatable(self).className)
-        stringBuffer:append(" ")
-        stringBuffer:append(tostring(self:getKey()))
-        return tostring(stringBuffer)
-end
-BufferedImageCacheable.__tostring = function(self) return self:toString() end
-
-return BufferedImageCacheable
 

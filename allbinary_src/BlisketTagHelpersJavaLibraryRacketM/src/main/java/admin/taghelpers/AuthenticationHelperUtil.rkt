@@ -1,86 +1,81 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package admin.taghelpers
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package admin.taghelpers
 
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
-local BasicUserRole = require("org.allbinary.business.user.role.BasicUserRole")
-local UserRole = require("org.allbinary.business.user.role.UserRole")
-local URLGLOBALS = require("org.allbinary.globals.URLGLOBALS")
-local HttpFilePermissions = require("org.allbinary.logic.communication.http.file.upload.HttpFilePermissions")
-local HttpRequestUtil = require("org.allbinary.logic.communication.http.request.HttpRequestUtil")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local AbPath = require("org.allbinary.logic.io.path.AbPath")
-local StringUtil = require("org.allbinary.logic.string.StringUtil")
-local CommonLabels = require("org.allbinary.string.CommonLabels")
+(require racket/class racket/lazy-require
+  "../../allbinary_java.rkt")
+(lazy-require ["../../org/allbinary/globals/URLGLOBALS.rkt" (URLGLOBALS.jm_getWebappPath_0)])
+(lazy-require ["../../org/allbinary/logic/communication/http/file/upload/HttpFilePermissions.rkt" (HttpFilePermissions.jnew_1)])
+(lazy-require ["../../org/allbinary/logic/communication/http/request/HttpRequestUtil.rkt" (HttpRequestUtil.jm_getInstance_0)])
+(lazy-require ["../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../org/allbinary/logic/io/path/AbPath.rkt" (AbPath.jnew_2)])
+(lazy-require ["../../org/allbinary/logic/string/StringUtil.rkt" (StringUtil.jm_getInstance_0)])
+(lazy-require ["../../org/allbinary/string/CommonLabels.rkt" (CommonLabels.jm_getInstance_0)])
+(lazy-require ["../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.rkt" (LogConfigTypeFactory.jm_getInstance_0)])
+(lazy-require ["../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.rkt" (LogConfigTypes.jstatic_LOGGING)])
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define AuthenticationHelperUtil%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "admin.taghelpers.AuthenticationHelperUtil")
+    (field [f_logUtil JR.null])
+    (define/public (jm_isAuthorized_2 _authenticationHelper _filePath)
+    (let ([_endIndex JR.null][_fullPath JR.null][_downloadFilePermissions JR.null][_userRoles JR.null][_userRole JR.null][_basicUserRole JR.null])
+      (let/ec jreturn
+        (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_VIEWERROR (LogConfigTypeFactory.jm_getInstance_0)))
+            (begin
+            (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat (JR.get-field f_START (CommonLabels.jm_getInstance_0)) _filePath) this "isAuthorized()")))
+        (set! _endIndex (JR.send (HttpRequestUtil.jm_getInstance_0) jm_getLastSeparatorIndex_1 _filePath))
+        (set! _fullPath (AbPath.jnew_2 (JR.concat (URLGLOBALS.jm_getWebappPath_0) (JR.substring _filePath 0 _endIndex)) (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0))))
+        (set! _downloadFilePermissions (HttpFilePermissions.jnew_1 _fullPath))
+        (set! _userRoles (JR.send _downloadFilePermissions jm_getUserRoles_0))
+        (set! _userRole (JR.send _authenticationHelper jm_getRole_0))
+        (set! _basicUserRole (JR.send _userRole jm_getBasicUserRole_0))
+        (if (JR.send _userRoles jm_contains_1 _basicUserRole)
+            (begin
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_VIEW (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_putF_3 "Authorized" this "isAuthorized()")))
+            (jreturn #t))
+            (begin
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_VIEW (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat "Not Authorized: " (JR.send _basicUserRole jm_toString_0)) this "isAuthorized()")))
+            (jreturn #f))))))))
+(define (AuthenticationHelperUtil.jclassValue) AuthenticationHelperUtil%)
+(JR.registerType "AuthenticationHelperUtil" AuthenticationHelperUtil%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define AuthenticationHelperUtil.jcell_instance 'jnone)
+(define (AuthenticationHelperUtil.jstatic_instance)
+  (when (eq? AuthenticationHelperUtil.jcell_instance 'jnone) (set! AuthenticationHelperUtil.jcell_instance (AuthenticationHelperUtil.jnew_0)))
+  AuthenticationHelperUtil.jcell_instance)
+(define (AuthenticationHelperUtil.jsetstatic_instance value) (set! AuthenticationHelperUtil.jcell_instance value))
 
-local AuthenticationHelperUtil = {}
-AuthenticationHelperUtil.__index = AuthenticationHelperUtil
-AuthenticationHelperUtil.className = "AuthenticationHelperUtil"
+(define (AuthenticationHelperUtil.jinit_0 this)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+  (void))
+(define (AuthenticationHelperUtil.jnew_0)
+  (define this (new AuthenticationHelperUtil% [jclass "AuthenticationHelperUtil"]))
+  (AuthenticationHelperUtil.jinit_0 this)
+  this)
 
-function AuthenticationHelperUtil:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-end
-
-function AuthenticationHelperUtil.new()
-    local self = setmetatable({}, AuthenticationHelperUtil)
-    self:_init_fields()
-    return self
-end
-
-
-function AuthenticationHelperUtil.getInstance()
-        return AuthenticationHelperUtil.instance
-end
+(define (AuthenticationHelperUtil.jm_getInstance_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (AuthenticationHelperUtil.jstatic_instance)))))
 
 
--- throws Exception
-function AuthenticationHelperUtil:isAuthorized(authenticationHelper, filePath)
-        if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().VIEWERROR) then
-            self.logUtil:putF(tostring(CommonLabels.getInstance().START) .. filePath, self, "isAuthorized()")
-        end
-        local endIndex = HttpRequestUtil.getInstance():getLastSeparatorIndex(filePath)
-        local fullPath = AbPath.new(tostring(self.URLGLOBALS:getWebappPath()) .. string.sub(filePath, (0) + 1, endIndex), StringUtil.getInstance().EMPTY_STRING)
-        local downloadFilePermissions = HttpFilePermissions.new(fullPath)
-        local userRoles = downloadFilePermissions:getUserRoles()
-        local userRole = authenticationHelper:getRole()
-        local basicUserRole = userRole:getBasicUserRole()
-        if userRoles:contains(basicUserRole) then
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().VIEW) then
-                self.logUtil:putF("Authorized", self, "isAuthorized()")
-            end
-            return true
-        else
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().VIEW) then
-                self.logUtil:putF("Not Authorized: " .. tostring(basicUserRole), self, "isAuthorized()")
-            end
-            return false
-        end
-end
-
-AuthenticationHelperUtil.instance = AuthenticationHelperUtil.new()
-
-return AuthenticationHelperUtil
 

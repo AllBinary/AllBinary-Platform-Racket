@@ -31,7 +31,7 @@
     (define/override (jm_translate_4 _gl _openGLESImage _x _y)
     (let ()
       (let/ec jreturn
-        (JR.send (JR.get-field f_imageProcessor _openGLESImage) jm_translate_3 _gl (+ (JR.get-field f_translateX this) (* (JR.get-field f_scaleX (JR.get-field f_openGLESImageProperties _openGLESImage)) _x)) (+ (JR.get-field f_translateY this) (* (JR.get-field f_scaleY (JR.get-field f_openGLESImageProperties _openGLESImage)) _y))))))
+        (JR.send (JR.get-field f_imageProcessor _openGLESImage) jm_translate_3 _gl (JR.f32 (+ (JR.get-field f_translateX this) (JR.f32 (* (JR.get-field f_scaleX (JR.get-field f_openGLESImageProperties _openGLESImage)) _x)))) (JR.f32 (+ (JR.get-field f_translateY this) (JR.f32 (* (JR.get-field f_scaleY (JR.get-field f_openGLESImageProperties _openGLESImage)) _y))))))))
     (define/override (jm_translate2_2 _gl _openGLESImage)
     (let ()
       (let/ec jreturn

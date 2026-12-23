@@ -1,70 +1,54 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.business.category
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.business.category
 
--- local HashMap = require("java.util.HashMap")
-local AbPath = require("org.allbinary.logic.io.path.AbPath")
-local Node = require("org.w3c.dom.Node")
+(require racket/class racket/lazy-require
+  "../../../../allbinary_java.rkt"
+  "../../../../java/util/HashMap.rkt")
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define CategoryFactoryInterface%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.business.category.CategoryFactoryInterface")
+    (define/public (jm_getRootInstance_0)
+      (raise (JR.newException "AbstractMethodError" "getRootInstance")))
+    (define/public (jm_getRootInstance_1 _categoryPath)
+      (raise (JR.newException "AbstractMethodError" "getRootInstance")))
+    (define/public (jm_getRootInstanceFromNode_1 _node)
+      (raise (JR.newException "AbstractMethodError" "getRootInstanceFromNode")))
+    (define/public (jm_getInstance_3 jp1 jp2 jp3)
+      (cond
+        [(and (JR.namedInstance? jp1 "CategoryInterface") (JR.namedInstance? jp2 "CategoryInterface") (or (JR.null? jp3) (string? jp3)))
+         ((lambda (_rootCategoryInterface _parentCategoryInterface _name)
+      (raise (JR.newException "AbstractMethodError" "getInstance"))) jp1 jp2 jp3)]
+        [(and (JR.namedInstance? jp1 "CategoryInterface") (JR.namedInstance? jp2 "CategoryInterface") (JR.namedInstance? jp3 "Node"))
+         ((lambda (_rootCategoryInterface _parentCategoryInterface _node)
+      (raise (JR.newException "AbstractMethodError" "getInstance"))) jp1 jp2 jp3)]
+        [else
+         ((lambda (_rootCategoryInterface _parentCategoryInterface _categoryPropertiesHashMap)
+      (raise (JR.newException "AbstractMethodError" "getInstance"))) jp1 jp2 jp3)]))))
+(define (CategoryFactoryInterface.jclassValue) CategoryFactoryInterface%)
+(JR.registerType "CategoryFactoryInterface" CategoryFactoryInterface%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
--- Java interface
-local CategoryFactoryInterface = {}
-CategoryFactoryInterface.__index = CategoryFactoryInterface
-CategoryFactoryInterface.className = "CategoryFactoryInterface"
-
-
-function CategoryFactoryInterface:getRootInstance()
-    error("abstract method getRootInstance")
-end
-
-
--- Java overloaded method: Lua keeps the last definition
-function CategoryFactoryInterface:getRootInstance(categoryPath)
-    error("abstract method getRootInstance")
-end
-
-
-function CategoryFactoryInterface:getRootInstanceFromNode(node)
-    error("abstract method getRootInstanceFromNode")
-end
-
-
-function CategoryFactoryInterface:getInstance(rootCategoryInterface, parentCategoryInterface, name)
-    error("abstract method getInstance")
-end
+(define (CategoryFactoryInterface.jinit_0 this)
+  (void))
+(define (CategoryFactoryInterface.jnew_0)
+  (define this (new CategoryFactoryInterface% [jclass "CategoryFactoryInterface"]))
+  (CategoryFactoryInterface.jinit_0 this)
+  this)
 
 
--- Java overloaded method: Lua keeps the last definition
-function CategoryFactoryInterface:getInstance(rootCategoryInterface, parentCategoryInterface, node)
-    error("abstract method getInstance")
-end
-
-
--- Java overloaded method: Lua keeps the last definition
-function CategoryFactoryInterface:getInstance(rootCategoryInterface, parentCategoryInterface, categoryPropertiesHashMap)
-    error("abstract method getInstance")
-end
-
-return CategoryFactoryInterface
 

@@ -1,40 +1,49 @@
--- Generated Code Do Not Modify
--- package org.allbinary.game.input
+#lang racket/base
+;; Generated Code Do Not Modify
+;; package org.allbinary.game.input
 
-local NullUtil = require("org.allbinary.logic.NullUtil")
-local AndroidKeyFactory = require("org.allbinary.game.input.AndroidKeyFactory")
+(require racket/class racket/lazy-require
+  "../../../../allbinary_java.rkt"
+  "./AndroidKeyFactory.rkt")
+(lazy-require ["../../../../org/allbinary/logic/NullUtil.rkt" (NullUtil.jm_getInstance_0)])
+(provide (all-defined-out))
+(provide (all-from-out "./AndroidKeyFactory.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define AndroidAPI1KeyFactory%
+  (class AndroidKeyFactory%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.input.AndroidAPI1KeyFactory")))
+(define (AndroidAPI1KeyFactory.jclassValue) AndroidAPI1KeyFactory%)
+(JR.registerType "AndroidAPI1KeyFactory" AndroidAPI1KeyFactory%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! AndroidAPI1KeyFactory% AndroidKeyFactory% #f)
 
-local AndroidAPI1KeyFactory = {}
-AndroidAPI1KeyFactory.__index = AndroidAPI1KeyFactory
-AndroidAPI1KeyFactory.className = "AndroidAPI1KeyFactory"
-setmetatable(AndroidAPI1KeyFactory, {__index = AndroidKeyFactory})
+(define AndroidAPI1KeyFactory.jcell_instance 'jnone)
+(define (AndroidAPI1KeyFactory.jstatic_instance)
+  (JR.clinitChain AndroidKeyFactory%)
+  (when (eq? AndroidAPI1KeyFactory.jcell_instance 'jnone) (set! AndroidAPI1KeyFactory.jcell_instance (JR.get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0))))
+  AndroidAPI1KeyFactory.jcell_instance)
+(define (AndroidAPI1KeyFactory.jsetstatic_instance value)
+  (JR.clinitChain AndroidKeyFactory%) (set! AndroidAPI1KeyFactory.jcell_instance value))
+
+(define (AndroidAPI1KeyFactory.jinit_0 this)
+  (AndroidKeyFactory.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
+(define (AndroidAPI1KeyFactory.jnew_0)
+  (JR.clinitChain AndroidKeyFactory%)
+  (define this (new AndroidAPI1KeyFactory% [jclass "AndroidAPI1KeyFactory"]))
+  (AndroidAPI1KeyFactory.jinit_0 this)
+  this)
+
+(define (AndroidAPI1KeyFactory.jm_getInstance_0)
+  (JR.clinitChain AndroidKeyFactory%)
+    (let ()
+      (let/ec jreturn
+        (when (eq? (AndroidAPI1KeyFactory.jstatic_instance) (JR.get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0)))
+            (begin
+            (set! AndroidAPI1KeyFactory.jcell_instance (AndroidAPI1KeyFactory.jnew_0))))
+        (jreturn (AndroidAPI1KeyFactory.jstatic_instance)))))
 
 
-function AndroidAPI1KeyFactory.getInstance()
-        if AndroidAPI1KeyFactory.instance == NullUtil.getInstance().NULL_OBJECT then
-            AndroidAPI1KeyFactory.instance = AndroidAPI1KeyFactory.new()
-        end
-        return AndroidAPI1KeyFactory.instance
-end
-
-
-function AndroidAPI1KeyFactory.new()
-    local self = setmetatable(AndroidKeyFactory.new(), AndroidAPI1KeyFactory)
-    return self
-end
-
-AndroidAPI1KeyFactory.instance = NullUtil.getInstance().NULL_OBJECT
-
-return AndroidAPI1KeyFactory
 

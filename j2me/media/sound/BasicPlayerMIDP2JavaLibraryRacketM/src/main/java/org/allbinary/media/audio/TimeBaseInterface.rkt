@@ -21,11 +21,13 @@
 (define TimeBaseInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.audio.TimeBaseInterface")
     (define/public (jm_getTimeBase_0)
       (raise (JR.newException "AbstractMethodError" "getTimeBase")))
     (define/public (jm_setTimeBase_1 _timeBase)
       (raise (JR.newException "AbstractMethodError" "setTimeBase")))))
 (define (TimeBaseInterface.jclassValue) TimeBaseInterface%)
+(JR.registerType "TimeBaseInterface" TimeBaseInterface%)
 
 (define (TimeBaseInterface.jinit_0 this)
   (void))

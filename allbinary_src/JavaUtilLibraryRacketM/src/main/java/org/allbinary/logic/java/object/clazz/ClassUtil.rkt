@@ -1,84 +1,87 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.logic.java.anyType.clazz
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.java.anyType.clazz
 
-local ConstructorUtil = require("org.allbinary.logic.java.anyType.ConstructorUtil")
-local InterfaceUtil = require("org.allbinary.logic.java.anyType.InterfaceUtil")
-local MethodUtil = require("org.allbinary.logic.java.anyType.MethodUtil")
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
+(require racket/class racket/lazy-require
+  "../../../../../../allbinary_java.rkt")
+(lazy-require ["../../../../../../org/allbinary/logic/java/anyType/ConstructorUtil.rkt" (ConstructorUtil.jm_viewAll_2)])
+(lazy-require ["../../../../../../org/allbinary/logic/java/anyType/InterfaceUtil.rkt" (InterfaceUtil.jm_viewAll_2)])
+(lazy-require ["../../../../../../org/allbinary/logic/java/anyType/MethodUtil.rkt" (MethodUtil.jm_viewAll_2)])
+(lazy-require ["../../../../../../org/allbinary/logic/string/StringMaker.rkt" (StringMaker.jnew_0)])
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define ClassUtil%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.java.anyType.clazz.ClassUtil")))
+(define (ClassUtil.jclassValue) ClassUtil%)
+(JR.registerType "ClassUtil" ClassUtil%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define (ClassUtil.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
+(define (ClassUtil.jnew_0)
+  (define this (new ClassUtil% [jclass "ClassUtil"]))
+  (ClassUtil.jinit_0 this)
+  this)
 
-local ClassUtil = {}
-ClassUtil.__index = ClassUtil
-ClassUtil.className = "ClassUtil"
+(define (ClassUtil.jm_viewAll_2 jp1 jp2)
+      (cond
+        [(and (or (JR.null? jp1) (string? jp1)) (or (JR.null? jp2) (string? jp2)))
+         ((lambda (_myClass _lineBreak)
+    (let ([_stringBuffer JR.null][_classes JR.null][_index JR.null])
+      (let/ec jreturn
+        (if (not (JR.null? _myClass))
+            (begin
+            (set! _stringBuffer (StringMaker.jnew_0))
+            (set! _classes (JR.send _myClass jm_getClasses_0))
+            (JR.send _stringBuffer jm_append_1 _lineBreak)
+            (JR.send _stringBuffer jm_append_1 "Class: ")
+            (JR.send _stringBuffer jm_append_1 _myClass)
+            (JR.send _stringBuffer jm_append_1 " uses ")
+            (JR.send _stringBuffer jm_appendint_1 (JR.length _classes))
+            (JR.send _stringBuffer jm_append_1 " other classes")
+            (JR.send _stringBuffer jm_append_1 _lineBreak)
+            (JR.send _stringBuffer jm_append_1 _lineBreak)
+            (JR.send _stringBuffer jm_append_1 "Classes: ")
+            (JR.send _stringBuffer jm_append_1 _lineBreak)
+            (begin
+                (set! _index 0)
+                (let/ec jbreak (let jloop () (when (< _index (JR.length _classes))
+                    (let/ec jcontinue
+                (JR.send _stringBuffer jm_append_1 "Class: ")
+                (JR.send _stringBuffer jm_append_1 (JR.send (vector-ref _classes _index) jm_getName_0))
+                (JR.send _stringBuffer jm_append_1 _lineBreak))
+                    (set! _index (JR.i32 (+ _index 1))) (jloop)))))
+            (JR.send _stringBuffer jm_append_1 (InterfaceUtil.jm_viewAll_2 _myClass _lineBreak))
+            (JR.send _stringBuffer jm_append_1 _lineBreak)
+            (JR.send _stringBuffer jm_append_1 (ConstructorUtil.jm_viewAll_2 _myClass _lineBreak))
+            (JR.send _stringBuffer jm_append_1 _lineBreak)
+            (JR.send _stringBuffer jm_append_1 (MethodUtil.jm_viewAll_2 _myClass _lineBreak))
+            (jreturn (JR.send _stringBuffer jm_toString_0)))
+            (begin
+            (jreturn "Class Null")))))) jp1 jp2)]
+        [else
+         ((lambda (_anyType _lineBreak)
+    (let ()
+      (let/ec jreturn
+        (if (not (JR.null? _anyType))
+            (begin
+            (jreturn (ClassUtil.jm_viewAll_2 (JR.javaClass _anyType) _lineBreak)))
+            (begin
+            (jreturn "Object Null")))))) jp1 jp2)]))
 
 
-function ClassUtil.new()
-    local self = setmetatable({}, ClassUtil)
-    return self
-end
-
-
-function ClassUtil.viewAll(anyType, lineBreak)
-        if anyType ~= nil then
-            return ClassUtil.viewAll(getmetatable(anyType), lineBreak)
-        else
-            return "Object Null"
-        end
-end
-
-
--- Java overloaded method: Lua keeps the last definition
-function ClassUtil.viewAll(myClass, lineBreak)
-        if myClass ~= nil then
-            local stringBuffer = StringMaker.new()
-            local classes = myClass:getClasses()
-            stringBuffer:append(lineBreak)
-            stringBuffer:append("Class: ")
-            stringBuffer:append(myClass:getName())
-            stringBuffer:append(" uses ")
-            stringBuffer:appendint((classes.n or #classes))
-            stringBuffer:append(" other classes")
-            stringBuffer:append(lineBreak)
-            stringBuffer:append(lineBreak)
-            stringBuffer:append("Classes: ")
-            stringBuffer:append(lineBreak)
-            for index = 0, (classes.n or #classes) - 1 do
-                stringBuffer:append("Class: ")
-                stringBuffer:append(classes[index + 1]:getName())
-                stringBuffer:append(lineBreak)
-            end
-            stringBuffer:append(InterfaceUtil.viewAll(myClass, lineBreak))
-            stringBuffer:append(lineBreak)
-            stringBuffer:append(ConstructorUtil.viewAll(myClass, lineBreak))
-            stringBuffer:append(lineBreak)
-            stringBuffer:append(MethodUtil.viewAll(myClass, lineBreak))
-            return tostring(stringBuffer)
-        else
-            return "Class Null"
-        end
-end
-
-return ClassUtil
 

@@ -1,123 +1,122 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.input.automation.module.generic
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.input.automation.module.generic
 
--- local BufferedImage = require("java.awt.image.BufferedImage")
--- local File = require("java.io.File")
--- local ImageIO = require("javax.imageio.ImageIO")
-local SavedCaptureGenericProfileDataWorkerType = require("org.allbinary.input.automation.module.generic.configuration.profile.SavedCaptureGenericProfileDataWorkerType")
-local CaptureWorkerInterface = require("org.allbinary.input.media.image.capture.CaptureWorkerInterface")
-local CapturedBufferedImagesCacheSingleton = require("org.allbinary.input.media.image.capture.CapturedBufferedImagesCacheSingleton")
-local CapturedImageWorkerResultsEvent = require("org.allbinary.input.media.image.capture.CapturedImageWorkerResultsEvent")
-local ProcessingFrameIndexFactory = require("org.allbinary.input.media.image.capture.ProcessingFrameIndexFactory")
-local ScreenScavangerRobot = require("org.allbinary.input.media.image.capture.ScreenScavangerRobot")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local LongUtil = require("org.allbinary.logic.java.number.LongUtil")
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local BasicEventHandler = require("org.allbinary.logic.util.event.handler.BasicEventHandler")
-local MediaDataFactory = require("org.allbinary.logic.visual.media.MediaDataFactory")
-local BufferedImageFrameCacheable = require("org.allbinary.media.image.cache.BufferedImageFrameCacheable")
-local CommonLabels = require("org.allbinary.string.CommonLabels")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
-local TimeDelayHelper = require("org.allbinary.time.TimeDelayHelper")
+(require racket/class racket/lazy-require
+  "../../../../../../allbinary_java.rkt"
+  "../../../../../../java/awt/image/BufferedImage.rkt"
+  "../../../../../../java/io/File.rkt"
+  "../../../../../../org/allbinary/input/media/image/capture/CaptureWorkerInterface.rkt"
+  "../../../../../../org/allbinary/logic/util/event/handler/BasicEventHandler.rkt"
+  "../../../../../../java/lang/Long.rkt"
+  "../../../../../../java/lang/Thread.rkt")
+(lazy-require ["../../../../../../org/allbinary/input/media/image/capture/CapturedBufferedImagesCacheSingleton.rkt" (CapturedBufferedImagesCacheSingleton.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/input/media/image/capture/CapturedImageWorkerResultsEvent.rkt" (CapturedImageWorkerResultsEvent.jnew_3)])
+(lazy-require ["../../../../../../org/allbinary/input/media/image/capture/ProcessingFrameIndexFactory.rkt" (ProcessingFrameIndexFactory.jm_next_0)])
+(lazy-require ["../../../../../../org/allbinary/input/media/image/capture/ScreenScavangerRobot.rkt" (ScreenScavangerRobot.jnew_0)])
+(lazy-require ["../../../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/logic/java/number/LongUtil.rkt" (LongUtil.jm_fillIn_1)])
+(lazy-require ["../../../../../../org/allbinary/logic/string/StringMaker.rkt" (StringMaker.jnew_0)])
+(lazy-require ["../../../../../../org/allbinary/logic/visual/media/MediaDataFactory.rkt" (MediaDataFactory.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/media/image/cache/BufferedImageFrameCacheable.rkt" (BufferedImageFrameCacheable.jnew_2)])
+(lazy-require ["../../../../../../org/allbinary/string/CommonLabels.rkt" (CommonLabels.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/time/TimeDelayHelper.rkt" (TimeDelayHelper.jnew_1)])
+(provide (all-defined-out))
+(provide (all-from-out "../../../../../../org/allbinary/logic/util/event/handler/BasicEventHandler.rkt"))
+(provide (all-from-out "../../../../../../org/allbinary/input/media/image/capture/CaptureWorkerInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define SavedCaptureImagesWorker%
+  (class BasicEventHandler%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.input.automation.module.generic.SavedCaptureImagesWorker")
+    (field [f_running #f])
+    (field [f_screenScavangerRobot JR.null])
+    (field [f_savedCaptureGenericProfileDataWorkerType JR.null])
+    (define/public (jm_setThread_1 _thread)
+    (let ()
+      (let/ec jreturn (void))))
+    (define/public (jm_isRunning_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_running this)))))
+    (define/public (jm_setRunning_1 _running)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_running this _running))))
+    (define/public (jm_run_0)
+    (let ([_timeHelper JR.null][_frame JR.null][_filePathStringBuffer JR.null][_filePath JR.null][_file JR.null][_bufferedImage JR.null][_capturedImageEvent JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this (JR.get-field f_RUN (JR.get-field f_commonStrings this)) _e)))])
+            (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.get-field f_START (JR.get-field f_commonStrings this)) this (JR.get-field f_RUN (JR.get-field f_commonStrings this)))
+            (JR.send this jm_setRunning_1 #t)
+            (set! _timeHelper (TimeDelayHelper.jnew_1 1000))
+            (let/ec jbreak (let jloop () (when (JR.send this jm_isRunning_0)
+                    (let/ec jcontinue
+                (JR.send _timeHelper jm_setStartTimeTNT_0)
+                (set! _frame (SavedCaptureImagesWorker.jstatic_index))
+                (set! _filePathStringBuffer (StringMaker.jnew_0))
+                (JR.send _filePathStringBuffer jm_append_1 (JR.send (JR.get-field f_savedCaptureGenericProfileDataWorkerType this) jm_getPath_0))
+                (JR.send _filePathStringBuffer jm_append_1 (LongUtil.jm_fillIn_1 (JR.str _frame)))
+                (JR.send _filePathStringBuffer jm_append_1 (JR.send (JR.get-field f_JPG (MediaDataFactory.jm_getInstance_0)) jm_getExtension_0))
+                (set! _filePath (JR.send _filePathStringBuffer jm_toString_0))
+                (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat "Loading Image File Path: " _filePath) this (JR.get-field f_RUN (JR.get-field f_commonStrings this)))
+                (set! _file (File.jnew_1 _filePath))
+                (if (JR.send _file jm_isFile_0)
+                    (begin
+                    (set! _bufferedImage (ImageIO.jm_read_1 _file))
+                    (set! SavedCaptureImagesWorker.jcell_index (JR.i64 (+ (SavedCaptureImagesWorker.jstatic_index) 1)))
+                    (JR.send (CapturedBufferedImagesCacheSingleton.jm_getInstance_0) jm_add_1 (BufferedImageFrameCacheable.jnew_2 _bufferedImage _frame))
+                    (set! _capturedImageEvent (CapturedImageWorkerResultsEvent.jnew_3 this _frame _bufferedImage))
+                    (JR.send this jm_fireEvent_1 _capturedImageEvent))
+                    (begin
+                    (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat "Could Not Load File: " _filePath) this (JR.get-field f_RUN (JR.get-field f_commonStrings this)))))
+                (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat (JR.get-field f_ELAPSED (CommonLabels.jm_getInstance_0)) (JR.str (JR.send _timeHelper jm_getElapsedTNT_0))) this (JR.get-field f_RUN (JR.get-field f_commonStrings this)))
+                (JR.send this jm_setRunning_1 #f)) (jloop))))
+            (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.get-field f_END (JR.get-field f_commonStrings this)) this (JR.get-field f_RUN (JR.get-field f_commonStrings this)))))))))
+(define (SavedCaptureImagesWorker.jclassValue) SavedCaptureImagesWorker%)
+(JR.registerType "SavedCaptureImagesWorker" SavedCaptureImagesWorker%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! SavedCaptureImagesWorker% BasicEventHandler% #f)
 
-local SavedCaptureImagesWorker = {}
-SavedCaptureImagesWorker.__index = SavedCaptureImagesWorker
-SavedCaptureImagesWorker.className = "SavedCaptureImagesWorker"
-setmetatable(SavedCaptureImagesWorker, {__index = BasicEventHandler})
+(define SavedCaptureImagesWorker.jcell_index 'jnone)
+(define (SavedCaptureImagesWorker.jstatic_index)
+  (JR.clinitChain BasicEventHandler%)
+  (when (eq? SavedCaptureImagesWorker.jcell_index 'jnone) (set! SavedCaptureImagesWorker.jcell_index 0))
+  SavedCaptureImagesWorker.jcell_index)
+(define (SavedCaptureImagesWorker.jsetstatic_index value)
+  (JR.clinitChain BasicEventHandler%) (set! SavedCaptureImagesWorker.jcell_index value))
 
-function SavedCaptureImagesWorker:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.commonStrings = CommonStrings.getInstance()
-    self.running = false
-    self.screenScavangerRobot = nil
-    self.savedCaptureGenericProfileDataWorkerType = nil
-end
-
-
-function SavedCaptureImagesWorker.new(savedCaptureGenericProfileDataWorkerType)
-    local self = setmetatable(BasicEventHandler.new(), SavedCaptureImagesWorker)
-    self:_init_fields()
-        self.savedCaptureGenericProfileDataWorkerType = savedCaptureGenericProfileDataWorkerType
-        self.screenScavangerRobot = ScreenScavangerRobot.new()
-        SavedCaptureImagesWorker.index = ProcessingFrameIndexFactory.next()
-    return self
-end
-
-
--- throws Exception
-function SavedCaptureImagesWorker:setThread(thread)
-end
+(define (SavedCaptureImagesWorker.jinit_1 this _savedCaptureGenericProfileDataWorkerType)
+  (BasicEventHandler.jinit_0 this)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    
+    
+    
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_savedCaptureGenericProfileDataWorkerType this _savedCaptureGenericProfileDataWorkerType)
+        (JR.set-field! f_screenScavangerRobot this (ScreenScavangerRobot.jnew_0))
+        (set! SavedCaptureImagesWorker.jcell_index (ProcessingFrameIndexFactory.jm_next_0)))))
+(define (SavedCaptureImagesWorker.jnew_1 _savedCaptureGenericProfileDataWorkerType)
+  (JR.clinitChain BasicEventHandler%)
+  (define this (new SavedCaptureImagesWorker% [jclass "SavedCaptureImagesWorker"]))
+  (SavedCaptureImagesWorker.jinit_1 this _savedCaptureGenericProfileDataWorkerType)
+  this)
 
 
-function SavedCaptureImagesWorker:isRunning()
-        return self.running
-end
-
-
-function SavedCaptureImagesWorker:setRunning(running)
-        self.running = running
-end
-
-
-function SavedCaptureImagesWorker:run()
-        local try_ok, try_error = pcall(function()
-            self.logUtil:putF(self.commonStrings.START, self, self.commonStrings.RUN)
-            self:setRunning(true)
-            local timeHelper = TimeDelayHelper.new(1000)
-            while self:isRunning() do
-                timeHelper:setStartTimeTNT()
-                local frame = SavedCaptureImagesWorker.index
-                local filePathStringBuffer = StringMaker.new()
-                filePathStringBuffer:append(self.savedCaptureGenericProfileDataWorkerType:getPath())
-                filePathStringBuffer:append(LongUtil.fillIn(tostring(frame)))
-                filePathStringBuffer:append(MediaDataFactory.getInstance().JPG:getExtension())
-                local filePath = tostring(filePathStringBuffer)
-                self.logUtil:putF("Loading Image File Path: " .. filePath, self, self.commonStrings.RUN)
-                local file = File.new(filePath)
-                if file:isFile() then
-                    local bufferedImage = ImageIO.read(file)
-                    SavedCaptureImagesWorker.index = SavedCaptureImagesWorker.index + 1
-                    CapturedBufferedImagesCacheSingleton.getInstance():add(BufferedImageFrameCacheable.new(bufferedImage, frame))
-                    local capturedImageEvent = CapturedImageWorkerResultsEvent.new(self, frame, bufferedImage)
-                    self:fireEvent(capturedImageEvent)
-                else
-                    self.logUtil:putF("Could Not Load File: " .. filePath, self, self.commonStrings.RUN)
-                end
-                self.logUtil:putF(CommonLabels.getInstance().ELAPSED + timeHelper:getElapsedTNT(), self, self.commonStrings.RUN)
-                self:setRunning(false)
-            end
-            self.logUtil:putF(self.commonStrings.END, self, self.commonStrings.RUN)
-        end)
-        if not try_ok then
-            local e = try_error
-            self.logUtil:put(self.commonStrings.EXCEPTION, self, self.commonStrings.RUN, e)
-        end
-end
-
-SavedCaptureImagesWorker.index = nil
-
-return SavedCaptureImagesWorker
 

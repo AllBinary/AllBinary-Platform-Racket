@@ -1,252 +1,208 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package admin.taghelpers
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package admin.taghelpers
 
--- local HashMap = require("java.util.HashMap")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
--- local PageContext = require("javax.servlet.jsp.PageContext")
-local StoreFront = require("org.allbinary.business.context.modules.storefront.StoreFront")
-local StoreFrontData = require("org.allbinary.business.context.modules.storefront.StoreFrontData")
-local StoreFrontFactory = require("org.allbinary.business.context.modules.storefront.StoreFrontFactory")
-local StoreFrontInterface = require("org.allbinary.business.context.modules.storefront.StoreFrontInterface")
-local Portion = require("org.allbinary.business.installer.Portion")
-local UserInterface = require("org.allbinary.business.user.UserInterface")
-local QuoteRequest = require("org.allbinary.business.user.quoterequest.QuoteRequest")
-local UserEntityFactory = require("org.allbinary.data.tables.user.UserEntityFactory")
-local QuoteRequestEntity = require("org.allbinary.data.tables.user.quoterequest.QuoteRequestEntity")
-local QuoteRequestEntityFactory = require("org.allbinary.data.tables.user.quoterequest.QuoteRequestEntityFactory")
-local WeblisketSession = require("org.allbinary.logic.communication.http.request.session.WeblisketSession")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local UserEmailEventNameData = require("org.allbinary.logic.communication.smtp.event.UserEmailEventNameData")
-local UserEmailEventHandler = require("org.allbinary.logic.communication.smtp.event.handler.UserEmailEventHandler")
-local AdminUserEmailEventHandlerSingletons = require("org.allbinary.logic.communication.smtp.event.handler.factory.AdminUserEmailEventHandlerSingletons")
-local StoreAdminUserEmailEventHandlerSingletons = require("org.allbinary.logic.communication.smtp.event.handler.factory.StoreAdminUserEmailEventHandlerSingletons")
-local UserEmailEventHandlerSingletons = require("org.allbinary.logic.communication.smtp.event.handler.factory.UserEmailEventHandlerSingletons")
-local BasicEmailInfo = require("org.allbinary.logic.communication.smtp.info.BasicEmailInfo")
-local EmailInfo = require("org.allbinary.logic.communication.smtp.info.EmailInfo")
-local StoreEmailInfo = require("org.allbinary.logic.communication.smtp.info.StoreEmailInfo")
-local AbSqlTableUtil = require("org.allbinary.logic.communication.sql.AbSqlTableUtil")
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local AbeClientInformationInterface = require("org.allbinary.logic.system.security.licensing.AbeClientInformationInterface")
-local ServiceClientInformationInterfaceFactory = require("org.allbinary.logic.system.security.licensing.ServiceClientInformationInterfaceFactory")
-local BasicTable = require("admin.taghelpers.BasicTable")
+(require racket/class racket/lazy-require
+  "../../allbinary_java.rkt"
+  "../../java/util/HashMap.rkt"
+  "../../java/lang/Integer.rkt"
+  "./BasicTable.rkt")
+(lazy-require ["../../org/allbinary/business/context/modules/storefront/StoreFront.rkt" (StoreFront.jnew_0)])
+(lazy-require ["../../org/allbinary/business/context/modules/storefront/StoreFrontData.rkt" (StoreFrontData.jm_getInstance_0)])
+(lazy-require ["../../org/allbinary/business/context/modules/storefront/StoreFrontFactory.rkt" (StoreFrontFactory.jm_getInstance_1)])
+(lazy-require ["../../org/allbinary/business/installer/Portion.rkt" (Portion.jnew_1)])
+(lazy-require ["../../org/allbinary/data/tables/user/UserEntityFactory.rkt" (UserEntityFactory.jm_getInstance_0)])
+(lazy-require ["../../org/allbinary/data/tables/user/quoterequest/QuoteRequestEntityFactory.rkt" (QuoteRequestEntityFactory.jm_getInstance_0)])
+(lazy-require ["../../org/allbinary/logic/communication/http/request/session/WeblisketSession.rkt" (WeblisketSession.jnew_2)])
+(lazy-require ["../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../org/allbinary/logic/communication/smtp/event/UserEmailEventNameData.rkt" (UserEmailEventNameData.jstatic_QUOTEREQUEST)])
+(lazy-require ["../../org/allbinary/logic/communication/smtp/event/handler/factory/AdminUserEmailEventHandlerSingletons.rkt" (AdminUserEmailEventHandlerSingletons.jm_getInstance_0)])
+(lazy-require ["../../org/allbinary/logic/communication/smtp/event/handler/factory/StoreAdminUserEmailEventHandlerSingletons.rkt" (StoreAdminUserEmailEventHandlerSingletons.jm_getInstance_0)])
+(lazy-require ["../../org/allbinary/logic/communication/smtp/event/handler/factory/UserEmailEventHandlerSingletons.rkt" (UserEmailEventHandlerSingletons.jm_getInstance_0)])
+(lazy-require ["../../org/allbinary/logic/communication/smtp/info/EmailInfo.rkt" (EmailInfo.jnew_1)])
+(lazy-require ["../../org/allbinary/logic/communication/smtp/info/StoreEmailInfo.rkt" (StoreEmailInfo.jnew_3)])
+(lazy-require ["../../org/allbinary/logic/communication/sql/AbSqlTableUtil.rkt" (AbSqlTableUtil.jm_getInstance_0)])
+(lazy-require ["../../org/allbinary/logic/string/StringMaker.rkt" (StringMaker.jnew_0)])
+(lazy-require ["../../org/allbinary/logic/system/security/licensing/ServiceClientInformationInterfaceFactory.rkt" (ServiceClientInformationInterfaceFactory.jm_getInstance_0)])
+(lazy-require ["../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.rkt" (LogConfigTypeFactory.jm_getInstance_0)])
+(lazy-require ["../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.rkt" (LogConfigTypes.jstatic_LOGGING)])
+(provide (all-defined-out))
+(provide (all-from-out "./BasicTable.rkt"))
 
--- Java library Throwable. tostring gives the message like Java getMessage.
-local function java_exception(className, message, cause)
-    if cause == nil and type(message) == "table" then
-        cause = message
-        message = tostring(message)
-    end
-    local exception = {className = className, message = message, cause = cause}
-    function exception:getMessage() return self.message end
-    function exception:getCause() return self.cause end
-    function exception:printStackTrace() print(debug.traceback(tostring(self))) end
-    return setmetatable(exception, {__tostring = function(self) if self.message ~= nil then return tostring(self.message) end return self.className end})
-end
+(define QuoteHelper%
+  (class BasicTable%
+    (super-new)
+    (define/override (jm_getClass_0) "admin.taghelpers.QuoteHelper")
+    (field [f_logUtil JR.null])
+    (field [f_abeClientInformation JR.null])
+    (field [f_weblisketSession JR.null])
+    (field [f_storeFrontInterface JR.null])
+    (field [f_portion JR.null])
+    (define/public (jm_emailUser_1 _quoteRequest)
+    (let ([_user JR.null][_userEmailSubject JR.null][_stringBuffer JR.null][_userEmailTextBody JR.null][_basicEmailInfo JR.null][_emailInfo JR.null][_userEmailEventHandler JR.null])
+      (let/ec jreturn
+        (set! _user (JR.send (UserEntityFactory.jm_getInstance_0) jm_getUser_1 (JR.send _quoteRequest jm_getUserName_0)))
+        (set! _userEmailSubject "Quote Request Receipt")
+        (set! _stringBuffer (StringMaker.jnew_0))
+        (JR.send _stringBuffer jm_append_1 "This is just a verification email. ")
+        (JR.send _stringBuffer jm_append_1 "We usually respond to quote request within 24 hours.")
+        (JR.send _stringBuffer jm_append_1 "\n\nThank You For Your Business.")
+        (set! _userEmailTextBody (JR.send _stringBuffer jm_toString_0))
+        (set! _basicEmailInfo (StoreEmailInfo.jnew_3 (JR.get-field f_storeFrontInterface this) _userEmailSubject _userEmailTextBody))
+        (set! _emailInfo (EmailInfo.jnew_1 _basicEmailInfo))
+        (set! _userEmailEventHandler (JR.send (UserEmailEventHandlerSingletons.jm_getInstance_0) jm_getInstance_3 (JR.get-field f_abeClientInformation this) (UserEmailEventNameData.jstatic_QUOTEREQUEST) _user))
+        (JR.send _userEmailEventHandler jm_receiveEmailInfo_2 (UserEmailEventNameData.jstatic_QUOTEREQUEST) _emailInfo))))
+    (define/public (jm_emailAdmins_1 _quoteRequest)
+    (let ([_adminEmailSubject JR.null][_stringBuffer JR.null][_adminEmailTextBody JR.null][_basicEmailInfo JR.null][_emailInfo JR.null][_storeAdminUserEmailEventHandler JR.null][_adminUserEmailEventHandler JR.null])
+      (let/ec jreturn
+        (set! _adminEmailSubject "Quote Request")
+        (set! _stringBuffer (StringMaker.jnew_0))
+        (JR.send _stringBuffer jm_append_1 "\nUserName: ")
+        (JR.send _stringBuffer jm_append_1 (JR.send _quoteRequest jm_getUserName_0))
+        (JR.send _stringBuffer jm_append_1 "\nProject Info: \n")
+        (JR.send _stringBuffer jm_append_1 (JR.send _quoteRequest jm_getProjectInfo_0))
+        (JR.send _stringBuffer jm_append_1 "\nUser Comments: \n")
+        (JR.send _stringBuffer jm_append_1 (JR.send _quoteRequest jm_getUserComments_0))
+        (JR.send _stringBuffer jm_append_1 "\nBudget: \n")
+        (JR.send _stringBuffer jm_append_1 (JR.send _quoteRequest jm_getBudget_0))
+        (JR.send _stringBuffer jm_append_1 "\nTime Frame: \n")
+        (JR.send _stringBuffer jm_append_1 (JR.send _quoteRequest jm_getTimeFrame_0))
+        (JR.send _stringBuffer jm_append_1 "\nComments: \n")
+        (JR.send _stringBuffer jm_append_1 (JR.send _quoteRequest jm_getComments_0))
+        (set! _adminEmailTextBody (JR.send _stringBuffer jm_toString_0))
+        (set! _basicEmailInfo (StoreEmailInfo.jnew_3 (JR.get-field f_storeFrontInterface this) _adminEmailSubject _adminEmailTextBody))
+        (set! _emailInfo (EmailInfo.jnew_1 _basicEmailInfo))
+        (set! _storeAdminUserEmailEventHandler (JR.send (AdminUserEmailEventHandlerSingletons.jm_getInstance_0) jm_getInstance_2 (JR.get-field f_abeClientInformation this) (UserEmailEventNameData.jstatic_QUOTEREQUEST)))
+        (set! _adminUserEmailEventHandler (JR.send (StoreAdminUserEmailEventHandlerSingletons.jm_getInstance_0) jm_getInstance_3 (UserEmailEventNameData.jstatic_QUOTEREQUEST) (JR.get-field f_abeClientInformation this) (JR.get-field f_storeFrontInterface this)))
+        (JR.send _storeAdminUserEmailEventHandler jm_receiveEmailInfo_2 (UserEmailEventNameData.jstatic_QUOTEREQUEST) _emailInfo)
+        (JR.send _adminUserEmailEventHandler jm_receiveEmailInfo_2 (UserEmailEventNameData.jstatic_QUOTEREQUEST) _emailInfo))))
+    (define/public (jm_email_0)
+    (let ([_quoteRequestEntity JR.null][_userName JR.null][_vector JR.null][_id JR.null][_size JR.null][_nextId JR.null][_index JR.null][_quoteRequest JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_EMAILLOGGINGERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_FAILURE (JR.get-field f_commonStrings this)) this "email" _e)))
+            (jreturn "Thank You For Your Business.<p>")))])
+            (set! _quoteRequestEntity (JR.send (QuoteRequestEntityFactory.jm_getInstance_0) jm_getQuoteRequestEntityInstance_0))
+            (set! _userName (JR.send (JR.get-field f_weblisketSession this) jm_getUserName_0))
+            (set! _vector (JR.send _quoteRequestEntity jm_getIds_1 _userName))
+            (set! _id 0)
+            (set! _size (JR.send _vector jm_size_0))
+            (begin
+                (set! _index 0)
+                (let/ec jbreak (let jloop () (when (< _index _size)
+                    (let/ec jcontinue
+                (set! _nextId (JR.i32 (JR.toIntegral (JR.send _vector jm_get_1 _index))))
+                (when (< _id _nextId)
+                    (begin
+                    (set! _id _nextId))))
+                    (set! _index (JR.i32 (+ _index 1))) (jloop)))))
+            (set! _quoteRequest (JR.send _quoteRequestEntity jm_get_2 _userName _id))
+            (if (not (JR.null? _quoteRequest))
+                (begin
+                (JR.send this jm_emailUser_1 _quoteRequest)
+                (JR.send this jm_emailAdmins_1 _quoteRequest)
+                (jreturn "Thank You For Your Business.<p/>"))
+                (begin
+                (raise (JR.newException "Exception" "No Quote Request"))))))))
+    (define/override (jm_drop_0)
+    (let ([_success JR.null][_error JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (set! _error "Failed to drop QuoteRequest table")
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLTAGSERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this (JR.get-field f_DROP (JR.get-field f_commonStrings this)) _e)))
+            (jreturn _error)))])
+            (set! _success (JR.send (JR.send (QuoteRequestEntityFactory.jm_getInstance_0) jm_getQuoteRequestEntityInstance_0) jm_dropTable_0))
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLTAGS (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_putF_3 _success this (JR.get-field f_DROP (JR.get-field f_commonStrings this)))))
+            (jreturn _success)))))
+    (define/override (jm_create_0)
+    (let ([_success JR.null][_error JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (set! _error "Failed to create new QuoteRequest table")
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLTAGSERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this "create()" _e)))
+            (jreturn _error)))])
+            (set! _success (JR.send (JR.send (QuoteRequestEntityFactory.jm_getInstance_0) jm_getQuoteRequestEntityInstance_0) jm_createTable_0))
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLTAGS (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_putF_3 _success this "create()")))
+            (jreturn _success)))))
+    (define/override (jm_restore_0)
+    (let ([_success JR.null][_result JR.null][_error JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (set! _error "Failed to restore backup")
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLTAGSERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this "restore()" _e)))
+            (jreturn _error)))])
+            (set! _success "Restore Successful")
+            (set! _result (JR.send (AbSqlTableUtil.jm_getInstance_0) jm_restoreTable_2 (JR.send (QuoteRequestEntityFactory.jm_getInstance_0) jm_getQuoteRequestEntityInstance_0) (JR.get-field f_portion this)))
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLTAGS (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_putF_3 _success this "restore()")))
+            (jreturn _result)))))
+    (define/override (jm_backup_0)
+    (let ([_success JR.null][_result JR.null][_error JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (set! _error "Failed to make backup")
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLTAGSERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this "backup()" _e)))
+            (jreturn _error)))])
+            (set! _success "Restore Successful")
+            (set! _result (JR.send (AbSqlTableUtil.jm_getInstance_0) jm_backupTable_1 (JR.send (QuoteRequestEntityFactory.jm_getInstance_0) jm_getQuoteRequestEntityInstance_0)))
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLTAGS (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_putF_3 _success this "backup()")))
+            (jreturn _result)))))))
+(define (QuoteHelper.jclassValue) QuoteHelper%)
+(JR.registerType "QuoteHelper" QuoteHelper%)
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(JR.registerClass! QuoteHelper% BasicTable% #f)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local QuoteHelper = {}
-QuoteHelper.__index = QuoteHelper
-QuoteHelper.className = "QuoteHelper"
-setmetatable(QuoteHelper, {__index = BasicTable})
-
-function QuoteHelper:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.abeClientInformation = ServiceClientInformationInterfaceFactory.getInstance()
-    self.weblisketSession = nil
-    self.storeFrontInterface = nil
-    self.portion = nil
-end
-
-
-function QuoteHelper.new(hashMap, pageContext)
-    local self = setmetatable(BasicTable.new(), QuoteHelper)
-    self:_init_fields()
-        local storeName = hashMap:get(StoreFrontData.getInstance().NAME)
-        if storeName ~= nil then
-            self.storeFrontInterface = StoreFrontFactory.getInstance(storeName)
-        else
-            self.storeFrontInterface = StoreFront.new()
-        end
-        self.weblisketSession = WeblisketSession.new(hashMap, pageContext)
-        self.portion = Portion.new(hashMap)
-    return self
-end
-
-
--- throws Exception
-function QuoteHelper:emailUser(quoteRequest)
-        local user = UserEntityFactory.getInstance():getUser(quoteRequest:getUserName())
-        local userEmailSubject = "Quote Request Receipt"
-        local stringBuffer = StringMaker.new()
-        stringBuffer:append("This is just a verification email. ")
-        stringBuffer:append("We usually respond to quote request within 24 hours.")
-        stringBuffer:append("\n\nThank You For Your Business.")
-        local userEmailTextBody = tostring(stringBuffer)
-        local basicEmailInfo = StoreEmailInfo.new(self.storeFrontInterface, userEmailSubject, userEmailTextBody)
-        local emailInfo = EmailInfo.new(basicEmailInfo)
-        local userEmailEventHandler = UserEmailEventHandlerSingletons.getInstance():getInstance(self.abeClientInformation, UserEmailEventNameData.QUOTEREQUEST, user)
-        userEmailEventHandler:receiveEmailInfo(UserEmailEventNameData.QUOTEREQUEST, emailInfo)
-end
-
-
--- throws Exception
-function QuoteHelper:emailAdmins(quoteRequest)
-        local adminEmailSubject = "Quote Request"
-        local stringBuffer = StringMaker.new()
-        stringBuffer:append("\nUserName: ")
-        stringBuffer:append(quoteRequest:getUserName())
-        stringBuffer:append("\nProject Info: \n")
-        stringBuffer:append(quoteRequest:getProjectInfo())
-        stringBuffer:append("\nUser Comments: \n")
-        stringBuffer:append(quoteRequest:getUserComments())
-        stringBuffer:append("\nBudget: \n")
-        stringBuffer:append(quoteRequest:getBudget())
-        stringBuffer:append("\nTime Frame: \n")
-        stringBuffer:append(quoteRequest:getTimeFrame())
-        stringBuffer:append("\nComments: \n")
-        stringBuffer:append(quoteRequest:getComments())
-        local adminEmailTextBody = tostring(stringBuffer)
-        local basicEmailInfo = StoreEmailInfo.new(self.storeFrontInterface, adminEmailSubject, adminEmailTextBody)
-        local emailInfo = EmailInfo.new(basicEmailInfo)
-        local storeAdminUserEmailEventHandler = AdminUserEmailEventHandlerSingletons.getInstance():getInstance(self.abeClientInformation, UserEmailEventNameData.QUOTEREQUEST)
-        local adminUserEmailEventHandler = StoreAdminUserEmailEventHandlerSingletons.getInstance():getInstance(UserEmailEventNameData.QUOTEREQUEST, self.abeClientInformation, self.storeFrontInterface)
-        storeAdminUserEmailEventHandler:receiveEmailInfo(UserEmailEventNameData.QUOTEREQUEST, emailInfo)
-        adminUserEmailEventHandler:receiveEmailInfo(UserEmailEventNameData.QUOTEREQUEST, emailInfo)
-end
-
-
--- throws Exception
-function QuoteHelper:email()
-        local try_ok, try_error = pcall(function()
-            local quoteRequestEntity = QuoteRequestEntityFactory.getInstance():getQuoteRequestEntityInstance()
-            local userName = self.weblisketSession:getUserName()
-            local vector = quoteRequestEntity:getIds(userName)
-            local id = 0
-            local size = vector:size()
-            for index = 0, size - 1 do
-                local nextId = math.tointeger((vector:get(index)) // 1)
-                if id < nextId then
-                    id = nextId
-                end
-            end
-            local quoteRequest = quoteRequestEntity:get(userName, id)
-            if quoteRequest ~= nil then
-                self:emailUser(quoteRequest)
-                self:emailAdmins(quoteRequest)
-                return "Thank You For Your Business.<p/>"
-            else
-                error(java_exception("Exception", "No Quote Request"), 0)
-            end
-        end)
-        if not try_ok then
-            local e = try_error
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().EMAILLOGGINGERROR) then
-                self.logUtil:put(self.commonStrings.FAILURE, self, "email", e)
-            end
-            return "Thank You For Your Business.<p>"
-        end
-end
-
-
-function QuoteHelper:drop()
-        local try_ok, try_error = pcall(function()
-            local success = QuoteRequestEntityFactory.getInstance():getQuoteRequestEntityInstance():dropTable()
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLTAGS) then
-                self.logUtil:putF(success, self, self.commonStrings.DROP)
-            end
-            return success
-        end)
-        if not try_ok then
-            local e = try_error
-            local error = "Failed to drop QuoteRequest table"
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLTAGSERROR) then
-                self.logUtil:put(self.commonStrings.EXCEPTION, self, self.commonStrings.DROP, e)
-            end
-            return error
-        end
-end
-
-
-function QuoteHelper:create()
-        local try_ok, try_error = pcall(function()
-            local success = QuoteRequestEntityFactory.getInstance():getQuoteRequestEntityInstance():createTable()
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLTAGS) then
-                self.logUtil:putF(success, self, "create()")
-            end
-            return success
-        end)
-        if not try_ok then
-            local e = try_error
-            local error = "Failed to create new QuoteRequest table"
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLTAGSERROR) then
-                self.logUtil:put(self.commonStrings.EXCEPTION, self, "create()", e)
-            end
-            return error
-        end
-end
+(define (QuoteHelper.jinit_2 this _hashMap _pageContext)
+  (BasicTable.jinit_0 this)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_abeClientInformation this (ServiceClientInformationInterfaceFactory.jm_getInstance_0))
+    
+    
+    
+    (let ([_storeName JR.null])
+      (let/ec jreturn
+        (set! _storeName (JR.send _hashMap jm_get_1 (JR.get-field f_NAME (StoreFrontData.jm_getInstance_0))))
+        (if (not (JR.null? _storeName))
+            (begin
+            (JR.set-field! f_storeFrontInterface this (StoreFrontFactory.jm_getInstance_1 _storeName)))
+            (begin
+            (JR.set-field! f_storeFrontInterface this (StoreFront.jnew_0))))
+        (JR.set-field! f_weblisketSession this (WeblisketSession.jnew_2 _hashMap _pageContext))
+        (JR.set-field! f_portion this (Portion.jnew_1 _hashMap)))))
+(define (QuoteHelper.jnew_2 _hashMap _pageContext)
+  (JR.clinitChain BasicTable%)
+  (define this (new QuoteHelper% [jclass "QuoteHelper"]))
+  (QuoteHelper.jinit_2 this _hashMap _pageContext)
+  this)
 
 
-function QuoteHelper:restore()
-        local try_ok, try_error = pcall(function()
-            local success = "Restore Successful"
-            local result = AbSqlTableUtil.getInstance():restoreTable(QuoteRequestEntityFactory.getInstance():getQuoteRequestEntityInstance(), self.portion)
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLTAGS) then
-                self.logUtil:putF(success, self, "restore()")
-            end
-            return result
-        end)
-        if not try_ok then
-            local e = try_error
-            local error = "Failed to restore backup"
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLTAGSERROR) then
-                self.logUtil:put(self.commonStrings.EXCEPTION, self, "restore()", e)
-            end
-            return error
-        end
-end
-
-
-function QuoteHelper:backup()
-        local try_ok, try_error = pcall(function()
-            local success = "Restore Successful"
-            local result = AbSqlTableUtil.getInstance():backupTable(QuoteRequestEntityFactory.getInstance():getQuoteRequestEntityInstance())
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLTAGS) then
-                self.logUtil:putF(success, self, "backup()")
-            end
-            return result
-        end)
-        if not try_ok then
-            local e = try_error
-            local error = "Failed to make backup"
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLTAGSERROR) then
-                self.logUtil:put(self.commonStrings.EXCEPTION, self, "backup()", e)
-            end
-            return error
-        end
-end
-
-return QuoteHelper
 

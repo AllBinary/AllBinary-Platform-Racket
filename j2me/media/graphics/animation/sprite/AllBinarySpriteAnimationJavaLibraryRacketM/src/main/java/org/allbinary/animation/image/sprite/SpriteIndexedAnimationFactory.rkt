@@ -41,7 +41,7 @@
         (JR.set-field! f_dy (JR.get-field f_animationFactoryInitializationVisitor this) (JR.i32 (- (arithmetic-shift (JR.get-field f_height (JR.get-field f_animationFactoryInitializationVisitor this)) (- (bitwise-and 2 31))))))
         (when (AndroidUtil.jm_isAndroid_0)
             (begin
-            (JR.set-field! f_dx (JR.get-field f_animationFactoryInitializationVisitor this) (JR.i32 (+ (JR.get-field f_dx (JR.get-field f_animationFactoryInitializationVisitor this)) 3))))))))
+            (JR.update! (JR.get-field f_dx (JR.get-field f_animationFactoryInitializationVisitor this)) jold (JR.i32 (+ jold 3))))))))
     (define/override (jm_getInstance_1 _instanceId)
     (let ([_sprite JR.null])
       (let/ec jreturn

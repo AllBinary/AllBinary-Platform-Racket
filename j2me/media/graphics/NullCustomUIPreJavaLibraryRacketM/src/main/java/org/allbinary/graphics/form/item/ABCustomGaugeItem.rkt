@@ -12,15 +12,17 @@
 
 (define ABCustomGaugeItem%
   (class ABCustomItem%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.form.item.ABCustomGaugeItem")))
 (define (ABCustomGaugeItem.jclassValue) ABCustomGaugeItem%)
+(JR.registerType "ABCustomGaugeItem" ABCustomGaugeItem%)
 
 (JR.registerClass! ABCustomGaugeItem% ABCustomItem% #f)
 
 (define ABCustomGaugeItem.jcell_NULL_GAUGE_ITEM 'jnone)
 (define (ABCustomGaugeItem.jstatic_NULL_GAUGE_ITEM)
   (JR.clinitChain ABCustomItem%)
-  (when (eq? ABCustomGaugeItem.jcell_NULL_GAUGE_ITEM 'jnone) (set! ABCustomGaugeItem.jcell_NULL_GAUGE_ITEM (ABCustomGaugeItem.jnew_5 (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)) 1 0 (get-field f_BLACK (BasicColorFactory.jm_getInstance_0)) (get-field f_WHITE (BasicColorFactory.jm_getInstance_0)))))
+  (when (eq? ABCustomGaugeItem.jcell_NULL_GAUGE_ITEM 'jnone) (set! ABCustomGaugeItem.jcell_NULL_GAUGE_ITEM (ABCustomGaugeItem.jnew_5 (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)) 1 0 (JR.get-field f_BLACK (BasicColorFactory.jm_getInstance_0)) (JR.get-field f_WHITE (BasicColorFactory.jm_getInstance_0)))))
   ABCustomGaugeItem.jcell_NULL_GAUGE_ITEM)
 (define (ABCustomGaugeItem.jsetstatic_NULL_GAUGE_ITEM value)
   (JR.clinitChain ABCustomItem%) (set! ABCustomGaugeItem.jcell_NULL_GAUGE_ITEM value))

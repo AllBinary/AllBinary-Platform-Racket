@@ -1,81 +1,70 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.business.context.modules.storefront.statistics
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.business.context.modules.storefront.statistics
 
-local StoreFrontAdvertisementsStatisticsInterface = require("org.allbinary.business.context.modules.storefront.statistics.advertisements.StoreFrontAdvertisementsStatisticsInterface")
-local StoreFrontAdvertisementsStatisticsView = require("org.allbinary.business.context.modules.storefront.statistics.advertisements.StoreFrontAdvertisementsStatisticsView")
-local StoreFrontInventoryStatisticsInterface = require("org.allbinary.business.context.modules.storefront.statistics.inventory.StoreFrontInventoryStatisticsInterface")
-local StoreFrontInventoryStatisticsView = require("org.allbinary.business.context.modules.storefront.statistics.inventory.StoreFrontInventoryStatisticsView")
-local StoreFrontOrdersHistoryStatisticsInterface = require("org.allbinary.business.context.modules.storefront.statistics.orders.history.StoreFrontOrdersHistoryStatisticsInterface")
-local StoreFrontOrdersHistoryStatisticsView = require("org.allbinary.business.context.modules.storefront.statistics.orders.history.StoreFrontOrdersHistoryStatisticsView")
-local StoreFrontUsersStatisticsInterface = require("org.allbinary.business.context.modules.storefront.statistics.users.StoreFrontUsersStatisticsInterface")
-local StoreFrontUsersStatisticsView = require("org.allbinary.business.context.modules.storefront.statistics.users.StoreFrontUsersStatisticsView")
-local UserRole = require("org.allbinary.business.user.role.UserRole")
-local UserRoleFactory = require("org.allbinary.business.user.role.UserRoleFactory")
-local DomNodeInterface = require("org.allbinary.data.tree.dom.DomNodeInterface")
-local Document = require("org.w3c.dom.Document")
-local Node = require("org.w3c.dom.Node")
+(require racket/class racket/lazy-require
+  "../../../../../../../allbinary_java.rkt"
+  "../../../../../../../org/allbinary/data/tree/dom/DomNodeInterface.rkt")
+(lazy-require ["../../../../../../../org/allbinary/business/context/modules/storefront/statistics/advertisements/StoreFrontAdvertisementsStatisticsView.rkt" (StoreFrontAdvertisementsStatisticsView.jnew_1)])
+(lazy-require ["../../../../../../../org/allbinary/business/context/modules/storefront/statistics/inventory/StoreFrontInventoryStatisticsView.rkt" (StoreFrontInventoryStatisticsView.jnew_1)])
+(lazy-require ["../../../../../../../org/allbinary/business/context/modules/storefront/statistics/orders/history/StoreFrontOrdersHistoryStatisticsView.rkt" (StoreFrontOrdersHistoryStatisticsView.jnew_1)])
+(lazy-require ["../../../../../../../org/allbinary/business/context/modules/storefront/statistics/users/StoreFrontUsersStatisticsView.rkt" (StoreFrontUsersStatisticsView.jnew_1)])
+(lazy-require ["../../../../../../../org/allbinary/business/user/role/UserRoleFactory.rkt" (UserRoleFactory.jm_getInstance_0)])
+(lazy-require ["./StoreFrontStatisticsData.rkt" (StoreFrontStatisticsData.jm_getInstance_0)])
+(provide (all-defined-out))
+(provide (all-from-out "../../../../../../../org/allbinary/data/tree/dom/DomNodeInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define RealTimeStoreFrontStatisticsView%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.business.context.modules.storefront.statistics.RealTimeStoreFrontStatisticsView")
+    (field [f_storeFrontStatisticsInterface JR.null])
+    (field [f_userRole JR.null])
+    (define/public (jm_toXmlNode_1 _document)
+    (let ([_node JR.null][_storeFrontAdvertisementsStatisticsInterface JR.null][_storeFrontAdvertisementsStatisticsDomNodeInterface JR.null][_storeFrontInventoryStatisticsInterface JR.null][_storeFrontInventoryStatisticsDomNodeInterface JR.null][_storeFrontOrdersHistoryStatisticsInterface JR.null][_storeFrontOrdersHistoryStatisticsDomNodeInterface JR.null][_storeFrontUsersStatisticsInterface JR.null][_storeFrontUsersStatisticsDomNodeInterface JR.null])
+      (let/ec jreturn
+        (set! _node (JR.send _document jm_createElement_1 (JR.get-field f_NAME (StoreFrontStatisticsData.jm_getInstance_0))))
+        (set! _storeFrontAdvertisementsStatisticsInterface (JR.send (JR.get-field f_storeFrontStatisticsInterface this) jm_getAdvertisements_0))
+        (set! _storeFrontAdvertisementsStatisticsDomNodeInterface (StoreFrontAdvertisementsStatisticsView.jnew_1 _storeFrontAdvertisementsStatisticsInterface))
+        (JR.send _node jm_appendChild_1 (JR.send _storeFrontAdvertisementsStatisticsDomNodeInterface jm_toXmlNode_1 _document))
+        (set! _storeFrontInventoryStatisticsInterface (JR.send (JR.get-field f_storeFrontStatisticsInterface this) jm_getInventory_0))
+        (set! _storeFrontInventoryStatisticsDomNodeInterface (StoreFrontInventoryStatisticsView.jnew_1 _storeFrontInventoryStatisticsInterface))
+        (JR.send _node jm_appendChild_1 (JR.send _storeFrontInventoryStatisticsDomNodeInterface jm_toXmlNode_1 _document))
+        (set! _storeFrontOrdersHistoryStatisticsInterface (JR.send (JR.get-field f_storeFrontStatisticsInterface this) jm_getOrders_0))
+        (set! _storeFrontOrdersHistoryStatisticsDomNodeInterface (StoreFrontOrdersHistoryStatisticsView.jnew_1 _storeFrontOrdersHistoryStatisticsInterface))
+        (JR.send _node jm_appendChild_1 (JR.send _storeFrontOrdersHistoryStatisticsDomNodeInterface jm_toXmlNode_1 _document))
+        (when (eq? (JR.get-field f_userRole this) (JR.get-field f_ADMINISTRATOR (UserRoleFactory.jm_getInstance_0)))
+            (begin
+            (set! _storeFrontUsersStatisticsInterface (JR.send (JR.get-field f_storeFrontStatisticsInterface this) jm_getUsers_0))
+            (set! _storeFrontUsersStatisticsDomNodeInterface (StoreFrontUsersStatisticsView.jnew_1 _storeFrontUsersStatisticsInterface))
+            (JR.send _node jm_appendChild_1 (JR.send _storeFrontUsersStatisticsDomNodeInterface jm_toXmlNode_1 _document))))
+        (jreturn _node))))))
+(define (RealTimeStoreFrontStatisticsView.jclassValue) RealTimeStoreFrontStatisticsView%)
+(JR.registerType "RealTimeStoreFrontStatisticsView" RealTimeStoreFrontStatisticsView%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local RealTimeStoreFrontStatisticsView = {}
-RealTimeStoreFrontStatisticsView.__index = RealTimeStoreFrontStatisticsView
-RealTimeStoreFrontStatisticsView.className = "RealTimeStoreFrontStatisticsView"
-
-function RealTimeStoreFrontStatisticsView:_init_fields()
-    self.storeFrontStatisticsInterface = nil
-    self.userRole = nil
-end
+(define (RealTimeStoreFrontStatisticsView.jinit_2 this _storeFrontStatisticsInterface _userRole)
+    
+    
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_storeFrontStatisticsInterface this _storeFrontStatisticsInterface)
+        (JR.set-field! f_userRole this _userRole))))
+(define (RealTimeStoreFrontStatisticsView.jnew_2 _storeFrontStatisticsInterface _userRole)
+  (define this (new RealTimeStoreFrontStatisticsView% [jclass "RealTimeStoreFrontStatisticsView"]))
+  (RealTimeStoreFrontStatisticsView.jinit_2 this _storeFrontStatisticsInterface _userRole)
+  this)
 
 
-function RealTimeStoreFrontStatisticsView.new(storeFrontStatisticsInterface, userRole)
-    local self = setmetatable({}, RealTimeStoreFrontStatisticsView)
-    self:_init_fields()
-        self.storeFrontStatisticsInterface = storeFrontStatisticsInterface
-        self.userRole = userRole
-    return self
-end
-
-
--- throws Exception
-function RealTimeStoreFrontStatisticsView:toXmlNode(document)
-        local node = document:createElement(StoreFrontStatisticsData.getInstance().NAME)
-        local storeFrontAdvertisementsStatisticsInterface = self.storeFrontStatisticsInterface:getAdvertisements()
-        local storeFrontAdvertisementsStatisticsDomNodeInterface = StoreFrontAdvertisementsStatisticsView.new(storeFrontAdvertisementsStatisticsInterface)
-        node:appendChild(storeFrontAdvertisementsStatisticsDomNodeInterface:toXmlNode(document))
-        local storeFrontInventoryStatisticsInterface = self.storeFrontStatisticsInterface:getInventory()
-        local storeFrontInventoryStatisticsDomNodeInterface = StoreFrontInventoryStatisticsView.new(storeFrontInventoryStatisticsInterface)
-        node:appendChild(storeFrontInventoryStatisticsDomNodeInterface:toXmlNode(document))
-        local storeFrontOrdersHistoryStatisticsInterface = self.storeFrontStatisticsInterface:getOrders()
-        local storeFrontOrdersHistoryStatisticsDomNodeInterface = StoreFrontOrdersHistoryStatisticsView.new(storeFrontOrdersHistoryStatisticsInterface)
-        node:appendChild(storeFrontOrdersHistoryStatisticsDomNodeInterface:toXmlNode(document))
-        if self.userRole == UserRoleFactory.getInstance().ADMINISTRATOR then
-            local storeFrontUsersStatisticsInterface = self.storeFrontStatisticsInterface:getUsers()
-            local storeFrontUsersStatisticsDomNodeInterface = StoreFrontUsersStatisticsView.new(storeFrontUsersStatisticsInterface)
-            node:appendChild(storeFrontUsersStatisticsDomNodeInterface:toXmlNode(document))
-        end
-        return node
-end
-
-return RealTimeStoreFrontStatisticsView
 

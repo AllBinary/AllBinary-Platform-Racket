@@ -1,128 +1,135 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.logic.communication.log
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.communication.log
 
-local NullUtil = require("org.allbinary.logic.NullUtil")
-local ExceptionUtil = require("org.allbinary.logic.java.exception.ExceptionUtil")
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local StringUtil = require("org.allbinary.logic.string.StringUtil")
-local CommonLabels = require("org.allbinary.string.CommonLabels")
-local CommonSeps = require("org.allbinary.string.CommonSeps")
-local TimeStampUtil = require("org.allbinary.time.TimeStampUtil")
+(require racket/class racket/lazy-require
+  "../../../../../allbinary_java.rkt")
+(lazy-require ["../../../../../org/allbinary/logic/NullUtil.rkt" (NullUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/logic/java/exception/ExceptionUtil.rkt" (ExceptionUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/logic/string/StringMaker.rkt" (StringMaker.jnew_0)])
+(lazy-require ["../../../../../org/allbinary/logic/string/StringUtil.rkt" (StringUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/string/CommonLabels.rkt" (CommonLabels.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/string/CommonSeps.rkt" (CommonSeps.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/time/TimeStampUtil.rkt" (TimeStampUtil.jm_getInstance_0)])
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+;ActualPlatform
+(define LogFormatUtil%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.communication.log.LogFormatUtil")
+    (field [f_timeStampUtil JR.null])
+    (field [f_commonSeps JR.null])
+    (field [f_NONE JR.null])
+    (field [f_LOG_ERROR JR.null])
+    (field [f_EMPTY JR.null])
+    (field [f_STACK_TRACE JR.null])
+    (field [f_TIME JR.null])
+    (field [f_CLASS_NAME JR.null])
+    (field [f_FUNCTION_CALL JR.null])
+    (field [f_SPECIAL_MESSAGE JR.null])
+    (field [f_stringUtil JR.null])
+    (field [f_exceptionUtil JR.null])
+    (field [f_nullUtil JR.null])
+    (define/public (jm_get_4 _className _functionName _specialMessage _exception)
+    (let ([_stringBuffer JR.null])
+      (let/ec jreturn
+        (set! _stringBuffer (JR.send this jm_getF_2 _className _functionName))
+        (JR.send _stringBuffer jm_append_1 (JR.send this jm_getO_1 _exception))
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_SPECIAL_MESSAGE this))
+        (JR.send _stringBuffer jm_append_1 _specialMessage)
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_NEW_LINE (JR.get-field f_commonSeps this)))
+        (jreturn (JR.send _stringBuffer jm_toString_0)))))
+    (define/public (jm_getS_3 _className _functionName _specialMessage)
+    (let ([_stringBuffer JR.null])
+      (let/ec jreturn
+        (set! _stringBuffer (JR.send this jm_getF_2 _className _functionName))
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_SPECIAL_MESSAGE this))
+        (JR.send _stringBuffer jm_append_1 _specialMessage)
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_NEW_LINE (JR.get-field f_commonSeps this)))
+        (jreturn (JR.send _stringBuffer jm_toString_0)))))
+    (define/public (jm_getF_2 _className _functionName)
+    (let ([_stringBuffer JR.null])
+      (let/ec jreturn
+        (when (JR.null? _functionName)
+            (begin
+            (set! _functionName (JR.get-field f_NONE this))))
+        (set! _stringBuffer (StringMaker.jnew_0))
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_TIME this))
+        (JR.send _stringBuffer jm_append_1 (JR.send (JR.get-field f_timeStampUtil this) jm_getAsString_0))
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_CLASS_NAME this))
+        (JR.send _stringBuffer jm_append_1 _className)
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_FUNCTION_CALL this))
+        (JR.send _stringBuffer jm_append_1 _functionName)
+        (jreturn _stringBuffer))))
+    (define/public (jm_getO_1 _exception)
+    (let ([_stringBuffer JR.null][_exceptionAsString JR.null])
+      (let/ec jreturn
+        (if (not (eq? _exception (JR.get-field f_NULL_OBJECT (JR.get-field f_nullUtil this))))
+            (begin
+            (set! _stringBuffer (StringMaker.jnew_0))
+            (JR.send _stringBuffer jm_append_1 (JR.get-field f_LOG_ERROR this))
+            (set! _exceptionAsString (JR.toString _exception))
+            (if (not (JR.null? _exceptionAsString))
+                (begin
+                (JR.send _stringBuffer jm_append_1 _exceptionAsString))
+                (begin
+                (JR.send _stringBuffer jm_append_1 (JR.get-field f_EMPTY this))))
+            (JR.send _stringBuffer jm_append_1 (JR.get-field f_STACK_TRACE this))
+            (if (not (eq? _exception (JR.get-field f_NULL_OBJECT (JR.get-field f_nullUtil this))))
+                (begin
+                (JR.send _stringBuffer jm_append_1 (JR.send (JR.get-field f_exceptionUtil this) jm_getStackTrace_1 _exception)))
+                (begin
+                (JR.send _stringBuffer jm_append_1 (JR.get-field f_NULL_STRING (JR.get-field f_stringUtil this)))))
+            (jreturn (JR.send _stringBuffer jm_toString_0)))
+            (begin
+            (jreturn (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0))))))))))
+(define (LogFormatUtil.jclassValue) LogFormatUtil%)
+(JR.registerType "LogFormatUtil" LogFormatUtil%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define LogFormatUtil.jcell_instance 'jnone)
+(define (LogFormatUtil.jstatic_instance)
+  (when (eq? LogFormatUtil.jcell_instance 'jnone) (set! LogFormatUtil.jcell_instance (LogFormatUtil.jnew_0)))
+  LogFormatUtil.jcell_instance)
+(define (LogFormatUtil.jsetstatic_instance value) (set! LogFormatUtil.jcell_instance value))
 
---ActualPlatform
-local LogFormatUtil = {}
-LogFormatUtil.__index = LogFormatUtil
-LogFormatUtil.className = "LogFormatUtil"
+(define (LogFormatUtil.jinit_0 this)
+    (set-field! f_timeStampUtil this (TimeStampUtil.jm_getInstance_0))
+    (set-field! f_commonSeps this (CommonSeps.jm_getInstance_0))
+    (set-field! f_NONE this "None")
+    (set-field! f_LOG_ERROR this "\nLog-Error: ")
+    (set-field! f_EMPTY this "Empty")
+    (set-field! f_STACK_TRACE this "\nStack Trace: ")
+    (set-field! f_TIME this "Time: ")
+    (set-field! f_CLASS_NAME this (JR.get-field f_SPACE (JR.get-field f_commonSeps this)))
+    (set-field! f_FUNCTION_CALL this (JR.get-field f_COLON_SEP (CommonLabels.jm_getInstance_0)))
+    (set-field! f_SPECIAL_MESSAGE this "> ")
+    (set-field! f_stringUtil this (StringUtil.jm_getInstance_0))
+    (set-field! f_exceptionUtil this (ExceptionUtil.jm_getInstance_0))
+    (set-field! f_nullUtil this (NullUtil.jm_getInstance_0))
+    (let ()
+      (let/ec jreturn (void))))
+(define (LogFormatUtil.jnew_0)
+  (define this (new LogFormatUtil% [jclass "LogFormatUtil"]))
+  (LogFormatUtil.jinit_0 this)
+  this)
 
-function LogFormatUtil:_init_fields()
-    self.timeStampUtil = TimeStampUtil.getInstance()
-    self.commonSeps = CommonSeps.getInstance()
-    self.NONE = "None"
-    self.LOG_ERROR = "\nLog-Error: "
-    self.EMPTY = "Empty"
-    self.STACK_TRACE = "\nStack Trace: "
-    self.TIME = "Time: "
-    self.CLASS_NAME = self.commonSeps.SPACE
-    self.FUNCTION_CALL = CommonLabels.getInstance().COLON_SEP
-    self.SPECIAL_MESSAGE = "> "
-    self.stringUtil = StringUtil.getInstance()
-    self.exceptionUtil = ExceptionUtil.getInstance()
-    self.nullUtil = NullUtil.getInstance()
-end
-
-
-function LogFormatUtil.getInstance()
-        return LogFormatUtil.instance
-end
-
-
-function LogFormatUtil.new()
-    local self = setmetatable({}, LogFormatUtil)
-    self:_init_fields()
-    return self
-end
+(define (LogFormatUtil.jm_getInstance_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (LogFormatUtil.jstatic_instance)))))
 
 
-function LogFormatUtil:get(className, functionName, specialMessage, exception)
-        local stringBuffer = self:getF(className, functionName)
-        stringBuffer:append(self:getO(exception))
-        stringBuffer:append(self.SPECIAL_MESSAGE)
-        stringBuffer:append(specialMessage)
-        stringBuffer:append(self.commonSeps.NEW_LINE)
-        return tostring(stringBuffer)
-end
-
-
-function LogFormatUtil:getS(className, functionName, specialMessage)
-        local stringBuffer = self:getF(className, functionName)
-        stringBuffer:append(self.SPECIAL_MESSAGE)
-        stringBuffer:append(specialMessage)
-        stringBuffer:append(self.commonSeps.NEW_LINE)
-        return tostring(stringBuffer)
-end
-
-
-function LogFormatUtil:getF(className, functionName)
-        if functionName == nil then
-            functionName = self.NONE
-        end
-        local stringBuffer = StringMaker.new()
-        stringBuffer:append(self.TIME)
-        stringBuffer:append(self.timeStampUtil:getAsString())
-        stringBuffer:append(self.CLASS_NAME)
-        stringBuffer:append(className)
-        stringBuffer:append(self.FUNCTION_CALL)
-        stringBuffer:append(functionName)
-        return stringBuffer
-end
-
-
-function LogFormatUtil:getO(exception)
-        if exception ~= self.nullUtil.NULL_OBJECT then
-            local stringBuffer = StringMaker.new()
-            stringBuffer:append(self.LOG_ERROR)
-            local exceptionAsString = tostring(exception)
-            if exceptionAsString ~= nil then
-                stringBuffer:append(exceptionAsString)
-            else
-                stringBuffer:append(self.EMPTY)
-            end
-            stringBuffer:append(self.STACK_TRACE)
-            if exception ~= self.nullUtil.NULL_OBJECT then
-                stringBuffer:append(self.exceptionUtil:getStackTrace(exception))
-            else
-                stringBuffer:append(self.stringUtil.NULL_STRING)
-            end
-            return tostring(stringBuffer)
-        else
-            return StringUtil.getInstance().EMPTY_STRING
-        end
-end
-
-LogFormatUtil.instance = LogFormatUtil.new()
-
-return LogFormatUtil
 

@@ -1,390 +1,179 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.business.user.commerce.money.payment.gateway
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.business.user.commerce.money.payment.gateway
+
+(require racket/class racket/lazy-require
+  "../../../../../../../../allbinary_java.rkt"
+  "../../../../../../../../java/util/HashMap.rkt"
+  "../../../../../../../../org/allbinary/data/tables/TableMappingInterface.rkt")
+(provide (all-defined-out))
+(provide (all-from-out "../../../../../../../../org/allbinary/data/tables/TableMappingInterface.rkt"))
+
+(define PaymentGatewayInterface%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayInterface")
+    (define/public (jm_getEnable_0)
+      (raise (JR.newException "AbstractMethodError" "getEnable")))
+    (define/public (jm_getStoreName_0)
+      (raise (JR.newException "AbstractMethodError" "getStoreName")))
+    (define/public (jm_getName_0)
+      (raise (JR.newException "AbstractMethodError" "getName")))
+    (define/public (jm_getPaymentMethod_0)
+      (raise (JR.newException "AbstractMethodError" "getPaymentMethod")))
+    (define/public (jm_getMode_0)
+      (raise (JR.newException "AbstractMethodError" "getMode")))
+    (define/public (jm_getTestProtocol_0)
+      (raise (JR.newException "AbstractMethodError" "getTestProtocol")))
+    (define/public (jm_getTestServer_0)
+      (raise (JR.newException "AbstractMethodError" "getTestServer")))
+    (define/public (jm_getTestPort_0)
+      (raise (JR.newException "AbstractMethodError" "getTestPort")))
+    (define/public (jm_getTestPath_0)
+      (raise (JR.newException "AbstractMethodError" "getTestPath")))
+    (define/public (jm_getServerProtocol_0)
+      (raise (JR.newException "AbstractMethodError" "getServerProtocol")))
+    (define/public (jm_getServer_0)
+      (raise (JR.newException "AbstractMethodError" "getServer")))
+    (define/public (jm_getServerPort_0)
+      (raise (JR.newException "AbstractMethodError" "getServerPort")))
+    (define/public (jm_getServerPath_0)
+      (raise (JR.newException "AbstractMethodError" "getServerPath")))
+    (define/public (jm_getUserName_0)
+      (raise (JR.newException "AbstractMethodError" "getUserName")))
+    (define/public (jm_getPassword_0)
+      (raise (JR.newException "AbstractMethodError" "getPassword")))
+    (define/public (jm_getProxyProtocol_0)
+      (raise (JR.newException "AbstractMethodError" "getProxyProtocol")))
+    (define/public (jm_getProxyServer_0)
+      (raise (JR.newException "AbstractMethodError" "getProxyServer")))
+    (define/public (jm_getProxyPath_0)
+      (raise (JR.newException "AbstractMethodError" "getProxyPath")))
+    (define/public (jm_getProxyPort_0)
+      (raise (JR.newException "AbstractMethodError" "getProxyPort")))
+    (define/public (jm_getProxyUserName_0)
+      (raise (JR.newException "AbstractMethodError" "getProxyUserName")))
+    (define/public (jm_getProxyPassword_0)
+      (raise (JR.newException "AbstractMethodError" "getProxyPassword")))
+    (define/public (jm_getTimeout_0)
+      (raise (JR.newException "AbstractMethodError" "getTimeout")))
+    (define/public (jm_getProxyTimeout_0)
+      (raise (JR.newException "AbstractMethodError" "getProxyTimeout")))
+    (define/public (jm_getSpecial1_0)
+      (raise (JR.newException "AbstractMethodError" "getSpecial1")))
+    (define/public (jm_getSpecial2_0)
+      (raise (JR.newException "AbstractMethodError" "getSpecial2")))
+    (define/public (jm_getSpecial3_0)
+      (raise (JR.newException "AbstractMethodError" "getSpecial3")))
+    (define/public (jm_getSpecial4_0)
+      (raise (JR.newException "AbstractMethodError" "getSpecial4")))
+    (define/public (jm_getSpecial5_0)
+      (raise (JR.newException "AbstractMethodError" "getSpecial5")))
+    (define/public (jm_getSpecial6_0)
+      (raise (JR.newException "AbstractMethodError" "getSpecial6")))
+    (define/public (jm_getSpecial7_0)
+      (raise (JR.newException "AbstractMethodError" "getSpecial7")))
+    (define/public (jm_getSpecial8_0)
+      (raise (JR.newException "AbstractMethodError" "getSpecial8")))
+    (define/public (jm_getSpecial9_0)
+      (raise (JR.newException "AbstractMethodError" "getSpecial9")))
+    (define/public (jm_getLastModified_0)
+      (raise (JR.newException "AbstractMethodError" "getLastModified")))
+    (define/public (jm_getTimeEntered_0)
+      (raise (JR.newException "AbstractMethodError" "getTimeEntered")))
+    (define/public (jm_setEnable_1 _value)
+      (raise (JR.newException "AbstractMethodError" "setEnable")))
+    (define/public (jm_setStoreName_1 _value)
+      (raise (JR.newException "AbstractMethodError" "setStoreName")))
+    (define/public (jm_setName_1 _value)
+      (raise (JR.newException "AbstractMethodError" "setName")))
+    (define/public (jm_setPaymentMethod_1 _value)
+      (raise (JR.newException "AbstractMethodError" "setPaymentMethod")))
+    (define/public (jm_setMode_1 _value)
+      (raise (JR.newException "AbstractMethodError" "setMode")))
+    (define/public (jm_setTestProtocol_1 _value)
+      (raise (JR.newException "AbstractMethodError" "setTestProtocol")))
+    (define/public (jm_setTestServer_1 _value)
+      (raise (JR.newException "AbstractMethodError" "setTestServer")))
+    (define/public (jm_setTestPort_1 _value)
+      (raise (JR.newException "AbstractMethodError" "setTestPort")))
+    (define/public (jm_setTestPath_1 _value)
+      (raise (JR.newException "AbstractMethodError" "setTestPath")))
+    (define/public (jm_setServerProtocol_1 _value)
+      (raise (JR.newException "AbstractMethodError" "setServerProtocol")))
+    (define/public (jm_setServer_1 _value)
+      (raise (JR.newException "AbstractMethodError" "setServer")))
+    (define/public (jm_setServerPort_1 _value)
+      (raise (JR.newException "AbstractMethodError" "setServerPort")))
+    (define/public (jm_setServerPath_1 _value)
+      (raise (JR.newException "AbstractMethodError" "setServerPath")))
+    (define/public (jm_setUserName_1 _value)
+      (raise (JR.newException "AbstractMethodError" "setUserName")))
+    (define/public (jm_setPassword_1 _value)
+      (raise (JR.newException "AbstractMethodError" "setPassword")))
+    (define/public (jm_setProxyProtocol_1 _value)
+      (raise (JR.newException "AbstractMethodError" "setProxyProtocol")))
+    (define/public (jm_setProxyServer_1 _value)
+      (raise (JR.newException "AbstractMethodError" "setProxyServer")))
+    (define/public (jm_setProxyPath_1 _value)
+      (raise (JR.newException "AbstractMethodError" "setProxyPath")))
+    (define/public (jm_setProxyPort_1 _value)
+      (raise (JR.newException "AbstractMethodError" "setProxyPort")))
+    (define/public (jm_setProxyUserName_1 _value)
+      (raise (JR.newException "AbstractMethodError" "setProxyUserName")))
+    (define/public (jm_setProxyPassword_1 _value)
+      (raise (JR.newException "AbstractMethodError" "setProxyPassword")))
+    (define/public (jm_setTimeout_1 _value)
+      (raise (JR.newException "AbstractMethodError" "setTimeout")))
+    (define/public (jm_setProxyTimeout_1 _value)
+      (raise (JR.newException "AbstractMethodError" "setProxyTimeout")))
+    (define/public (jm_setSpecial1_1 _value)
+      (raise (JR.newException "AbstractMethodError" "setSpecial1")))
+    (define/public (jm_setSpecial2_1 _value)
+      (raise (JR.newException "AbstractMethodError" "setSpecial2")))
+    (define/public (jm_setSpecial3_1 _value)
+      (raise (JR.newException "AbstractMethodError" "setSpecial3")))
+    (define/public (jm_setSpecial4_1 _value)
+      (raise (JR.newException "AbstractMethodError" "setSpecial4")))
+    (define/public (jm_setSpecial5_1 _value)
+      (raise (JR.newException "AbstractMethodError" "setSpecial5")))
+    (define/public (jm_setSpecial6_1 _value)
+      (raise (JR.newException "AbstractMethodError" "setSpecial6")))
+    (define/public (jm_setSpecial7_1 _value)
+      (raise (JR.newException "AbstractMethodError" "setSpecial7")))
+    (define/public (jm_setSpecial8_1 _value)
+      (raise (JR.newException "AbstractMethodError" "setSpecial8")))
+    (define/public (jm_setSpecial9_1 _value)
+      (raise (JR.newException "AbstractMethodError" "setSpecial9")))
+    (define/public (jm_setLastModified_1 _value)
+      (raise (JR.newException "AbstractMethodError" "setLastModified")))
+    (define/public (jm_setTimeEntered_1 _value)
+      (raise (JR.newException "AbstractMethodError" "setTimeEntered")))
+    (define/public (jm_toHashMap_1 _isEncrypted)
+      (raise (JR.newException "AbstractMethodError" "toHashMap")))
+    (define/public (jm_toVector_1 _isEncrypted)
+      (raise (JR.newException "AbstractMethodError" "toVector")))))
+(define (PaymentGatewayInterface.jclassValue) PaymentGatewayInterface%)
+(JR.registerType "PaymentGatewayInterface" PaymentGatewayInterface%)
+
+(define (PaymentGatewayInterface.jinit_0 this)
+  (void))
+(define (PaymentGatewayInterface.jnew_0)
+  (define this (new PaymentGatewayInterface% [jclass "PaymentGatewayInterface"]))
+  (PaymentGatewayInterface.jinit_0 this)
+  this)
 
--- local HashMap = require("java.util.HashMap")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
-local TableMappingInterface = require("org.allbinary.data.tables.TableMappingInterface")
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
-
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
--- Java interface
-local PaymentGatewayInterface = {}
-PaymentGatewayInterface.__index = PaymentGatewayInterface
-PaymentGatewayInterface.className = "PaymentGatewayInterface"
-setmetatable(PaymentGatewayInterface, {__index = TableMappingInterface})
-
-
-function PaymentGatewayInterface:getEnable()
-    error("abstract method getEnable")
-end
-
-
-function PaymentGatewayInterface:getStoreName()
-    error("abstract method getStoreName")
-end
-
-
-function PaymentGatewayInterface:getName()
-    error("abstract method getName")
-end
-
-
-function PaymentGatewayInterface:getPaymentMethod()
-    error("abstract method getPaymentMethod")
-end
-
-
-function PaymentGatewayInterface:getMode()
-    error("abstract method getMode")
-end
-
-
-function PaymentGatewayInterface:getTestProtocol()
-    error("abstract method getTestProtocol")
-end
-
-
-function PaymentGatewayInterface:getTestServer()
-    error("abstract method getTestServer")
-end
-
-
-function PaymentGatewayInterface:getTestPort()
-    error("abstract method getTestPort")
-end
-
-
-function PaymentGatewayInterface:getTestPath()
-    error("abstract method getTestPath")
-end
-
-
-function PaymentGatewayInterface:getServerProtocol()
-    error("abstract method getServerProtocol")
-end
-
-
-function PaymentGatewayInterface:getServer()
-    error("abstract method getServer")
-end
-
-
-function PaymentGatewayInterface:getServerPort()
-    error("abstract method getServerPort")
-end
-
-
-function PaymentGatewayInterface:getServerPath()
-    error("abstract method getServerPath")
-end
-
-
-function PaymentGatewayInterface:getUserName()
-    error("abstract method getUserName")
-end
-
-
-function PaymentGatewayInterface:getPassword()
-    error("abstract method getPassword")
-end
-
-
-function PaymentGatewayInterface:getProxyProtocol()
-    error("abstract method getProxyProtocol")
-end
-
-
-function PaymentGatewayInterface:getProxyServer()
-    error("abstract method getProxyServer")
-end
-
-
-function PaymentGatewayInterface:getProxyPath()
-    error("abstract method getProxyPath")
-end
-
-
-function PaymentGatewayInterface:getProxyPort()
-    error("abstract method getProxyPort")
-end
-
-
-function PaymentGatewayInterface:getProxyUserName()
-    error("abstract method getProxyUserName")
-end
-
-
-function PaymentGatewayInterface:getProxyPassword()
-    error("abstract method getProxyPassword")
-end
-
-
-function PaymentGatewayInterface:getTimeout()
-    error("abstract method getTimeout")
-end
-
-
-function PaymentGatewayInterface:getProxyTimeout()
-    error("abstract method getProxyTimeout")
-end
-
-
-function PaymentGatewayInterface:getSpecial1()
-    error("abstract method getSpecial1")
-end
-
-
-function PaymentGatewayInterface:getSpecial2()
-    error("abstract method getSpecial2")
-end
-
-
-function PaymentGatewayInterface:getSpecial3()
-    error("abstract method getSpecial3")
-end
-
-
-function PaymentGatewayInterface:getSpecial4()
-    error("abstract method getSpecial4")
-end
-
-
-function PaymentGatewayInterface:getSpecial5()
-    error("abstract method getSpecial5")
-end
-
-
-function PaymentGatewayInterface:getSpecial6()
-    error("abstract method getSpecial6")
-end
-
-
-function PaymentGatewayInterface:getSpecial7()
-    error("abstract method getSpecial7")
-end
-
-
-function PaymentGatewayInterface:getSpecial8()
-    error("abstract method getSpecial8")
-end
-
-
-function PaymentGatewayInterface:getSpecial9()
-    error("abstract method getSpecial9")
-end
-
-
-function PaymentGatewayInterface:getLastModified()
-    error("abstract method getLastModified")
-end
-
-
-function PaymentGatewayInterface:getTimeEntered()
-    error("abstract method getTimeEntered")
-end
-
-
-function PaymentGatewayInterface:setEnable(value)
-    error("abstract method setEnable")
-end
-
-
-function PaymentGatewayInterface:setStoreName(value)
-    error("abstract method setStoreName")
-end
-
-
-function PaymentGatewayInterface:setName(value)
-    error("abstract method setName")
-end
-
-
-function PaymentGatewayInterface:setPaymentMethod(value)
-    error("abstract method setPaymentMethod")
-end
-
-
-function PaymentGatewayInterface:setMode(value)
-    error("abstract method setMode")
-end
-
-
-function PaymentGatewayInterface:setTestProtocol(value)
-    error("abstract method setTestProtocol")
-end
-
-
-function PaymentGatewayInterface:setTestServer(value)
-    error("abstract method setTestServer")
-end
-
-
-function PaymentGatewayInterface:setTestPort(value)
-    error("abstract method setTestPort")
-end
-
-
-function PaymentGatewayInterface:setTestPath(value)
-    error("abstract method setTestPath")
-end
-
-
-function PaymentGatewayInterface:setServerProtocol(value)
-    error("abstract method setServerProtocol")
-end
-
-
-function PaymentGatewayInterface:setServer(value)
-    error("abstract method setServer")
-end
-
-
-function PaymentGatewayInterface:setServerPort(value)
-    error("abstract method setServerPort")
-end
-
-
-function PaymentGatewayInterface:setServerPath(value)
-    error("abstract method setServerPath")
-end
-
-
-function PaymentGatewayInterface:setUserName(value)
-    error("abstract method setUserName")
-end
-
-
-function PaymentGatewayInterface:setPassword(value)
-    error("abstract method setPassword")
-end
-
-
-function PaymentGatewayInterface:setProxyProtocol(value)
-    error("abstract method setProxyProtocol")
-end
-
-
-function PaymentGatewayInterface:setProxyServer(value)
-    error("abstract method setProxyServer")
-end
-
-
-function PaymentGatewayInterface:setProxyPath(value)
-    error("abstract method setProxyPath")
-end
-
-
-function PaymentGatewayInterface:setProxyPort(value)
-    error("abstract method setProxyPort")
-end
-
-
-function PaymentGatewayInterface:setProxyUserName(value)
-    error("abstract method setProxyUserName")
-end
-
-
-function PaymentGatewayInterface:setProxyPassword(value)
-    error("abstract method setProxyPassword")
-end
-
-
-function PaymentGatewayInterface:setTimeout(value)
-    error("abstract method setTimeout")
-end
-
-
-function PaymentGatewayInterface:setProxyTimeout(value)
-    error("abstract method setProxyTimeout")
-end
-
-
-function PaymentGatewayInterface:setSpecial1(value)
-    error("abstract method setSpecial1")
-end
-
-
-function PaymentGatewayInterface:setSpecial2(value)
-    error("abstract method setSpecial2")
-end
-
-
-function PaymentGatewayInterface:setSpecial3(value)
-    error("abstract method setSpecial3")
-end
-
-
-function PaymentGatewayInterface:setSpecial4(value)
-    error("abstract method setSpecial4")
-end
-
-
-function PaymentGatewayInterface:setSpecial5(value)
-    error("abstract method setSpecial5")
-end
-
-
-function PaymentGatewayInterface:setSpecial6(value)
-    error("abstract method setSpecial6")
-end
-
-
-function PaymentGatewayInterface:setSpecial7(value)
-    error("abstract method setSpecial7")
-end
-
-
-function PaymentGatewayInterface:setSpecial8(value)
-    error("abstract method setSpecial8")
-end
-
-
-function PaymentGatewayInterface:setSpecial9(value)
-    error("abstract method setSpecial9")
-end
-
-
-function PaymentGatewayInterface:setLastModified(value)
-    error("abstract method setLastModified")
-end
-
-
-function PaymentGatewayInterface:setTimeEntered(value)
-    error("abstract method setTimeEntered")
-end
-
-
--- throws Exception
-function PaymentGatewayInterface:toHashMap(isEncrypted)
-    error("abstract method toHashMap")
-end
-
-
-function PaymentGatewayInterface:toVector(isEncrypted)
-    error("abstract method toVector")
-end
-
-return PaymentGatewayInterface
 

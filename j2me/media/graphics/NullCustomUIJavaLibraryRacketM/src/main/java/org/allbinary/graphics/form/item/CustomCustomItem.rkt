@@ -14,19 +14,21 @@
 (define CustomCustomItem%
   (class ABCustomItem%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.form.item.CustomCustomItem")
     (field [f_updateMyFontProcessor JR.null])
     (field [f_myFontProcessor JR.null])
     (define/public (jm_updateMeasurement_1 _graphics)
     (let ()
       (let/ec jreturn (void))))))
 (define (CustomCustomItem.jclassValue) CustomCustomItem%)
+(JR.registerType "CustomCustomItem" CustomCustomItem%)
 
 (JR.registerClass! CustomCustomItem% ABCustomItem% #f)
 
 (define (CustomCustomItem.jinit_3 this _label _backgroundBasicColor _foregroundBasicColor)
   (ABCustomItem.jinit_3 this _label _backgroundBasicColor _foregroundBasicColor)
     (set-field! f_updateMyFontProcessor this (UpdateMyFontProcessor.jnew_1 this))
-    (set-field! f_myFontProcessor this (get-field f_updateMyFontProcessor this))
+    (set-field! f_myFontProcessor this (JR.get-field f_updateMyFontProcessor this))
     (let ()
       (let/ec jreturn
         (void))))

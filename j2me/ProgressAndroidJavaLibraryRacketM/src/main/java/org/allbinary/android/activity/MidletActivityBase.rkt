@@ -1,109 +1,81 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2025 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.android.activity
+#lang racket/base
+;; 
+;; AllBinary Open License Version 1 
+;; Copyright (c) 2025 AllBinary 
+;;  
+;; By agreeing to this license you and any business entity you represent are 
+;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;  
+;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;  
+;; Created By: Travis Berthelot 
+;;   
+;; Generated Code Do Not Modify
+;; package org.allbinary.android.activity
 
-local Activity = require("android.app.Activity")
-local MotionEvent = require("android.view.MotionEvent")
-local View = require("android.view.View")
-local GenericMotionEventVerifyInterface = require("org.allbinary.android.GenericMotionEventVerifyInterface")
-local GameFeatureEvent = require("org.allbinary.game.configuration.event.GameFeatureEvent")
-local GameFeatureListenerInterface = require("org.allbinary.game.configuration.event.GameFeatureListenerInterface")
-local GameInitializedEvent = require("org.allbinary.game.configuration.event.GameInitializedEvent")
-local GameInitializedListenerInterface = require("org.allbinary.game.configuration.event.GameInitializedListenerInterface")
-local AllBinaryEventObject = require("org.allbinary.logic.util.event.AllBinaryEventObject")
-local SimpleProgressActivityInterface = require("org.allbinary.android.activity.SimpleProgressActivityInterface")
-local KeyInputViewCompositeInterface = require("org.allbinary.android.activity.KeyInputViewCompositeInterface")
+(require racket/class racket/lazy-require
+  "../../../../allbinary_java.rkt"
+  "../../../../android/app/Activity.rkt"
+  "../../../../org/allbinary/android/GenericMotionEventVerifyInterface.rkt"
+  "../../../../org/allbinary/game/configuration/event/GameFeatureListenerInterface.rkt"
+  "../../../../org/allbinary/game/configuration/event/GameInitializedListenerInterface.rkt"
+  "./SimpleProgressActivityInterface.rkt"
+  "./KeyInputViewCompositeInterface.rkt")
+(provide (all-defined-out))
+(provide (all-from-out "../../../../android/app/Activity.rkt"))
+(provide (all-from-out "../../../../org/allbinary/game/configuration/event/GameFeatureListenerInterface.rkt"))
+(provide (all-from-out "../../../../org/allbinary/game/configuration/event/GameInitializedListenerInterface.rkt"))
+(provide (all-from-out "./SimpleProgressActivityInterface.rkt"))
+(provide (all-from-out "./KeyInputViewCompositeInterface.rkt"))
+(provide (all-from-out "../../../../org/allbinary/android/GenericMotionEventVerifyInterface.rkt"))
 
--- Java library Throwable. tostring gives the message like Java getMessage.
-local function java_exception(className, message, cause)
-    if cause == nil and type(message) == "table" then
-        cause = message
-        message = tostring(message)
-    end
-    local exception = {className = className, message = message, cause = cause}
-    function exception:getMessage() return self.message end
-    function exception:getCause() return self.cause end
-    function exception:printStackTrace() print(debug.traceback(tostring(self))) end
-    return setmetatable(exception, {__tostring = function(self) if self.message ~= nil then return tostring(self.message) end return self.className end})
-end
+(define MidletActivityBase%
+  (class Activity%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.android.activity.MidletActivityBase")
+    (define/public (jm_onGameFeatureChange_1 _gameFeatureEvent)
+    (let ()
+      (let/ec jreturn (void))))
+    (define/override (jm_onEvent_1 _eventObject)
+    (let ()
+      (let/ec jreturn (void))))
+    (define/public (jm_onGameInitialized_1 _gameInitializedEvent)
+    (let ()
+      (let/ec jreturn (void))))
+    (define/public (jm_onSetProgress_2 _value _text)
+    (let ()
+      (let/ec jreturn (void))))
+    (define/public (jm_onDismissProgress_1 _animationSequence)
+    (let ()
+      (let/ec jreturn (void))))
+    (define/public (jm_onShowProgress_2 _indeterminate _animationSequence)
+    (let ()
+      (let/ec jreturn (void))))
+    (define/override (jm_getRootView_0)
+    (let ()
+      (let/ec jreturn
+        (raise (JR.newException "RuntimeException")))))
+    (define/override (jm_getView_0)
+    (let ()
+      (let/ec jreturn
+        (raise (JR.newException "RuntimeException")))))
+    (define/public (jm_setKeyInputView_1 _keyInputView)
+    (let ()
+      (let/ec jreturn (void))))
+    (define/override (jm_onGenericMotionEvent_1 _event)
+    (let ()
+      (let/ec jreturn
+        (raise (JR.newException "RuntimeException")))))))
+(define (MidletActivityBase.jclassValue) MidletActivityBase%)
+(JR.registerType "MidletActivityBase" MidletActivityBase%)
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
-
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local MidletActivityBase = {}
-MidletActivityBase.__index = MidletActivityBase
-MidletActivityBase.className = "MidletActivityBase"
-setmetatable(MidletActivityBase, {__index = Activity})
-
-function MidletActivityBase.new()
-    local self = setmetatable(Activity.new(), MidletActivityBase)
-    return self
-end
-
-
-function MidletActivityBase:onGameFeatureChange(gameFeatureEvent)
-end
-
-
-function MidletActivityBase:onEvent(eventObject)
-end
-
-
-function MidletActivityBase:onGameInitialized(gameInitializedEvent)
-end
-
-
--- throws Exception
-function MidletActivityBase:onSetProgress(value, text)
-end
-
-
--- throws Exception
-function MidletActivityBase:onDismissProgress(animationSequence)
-end
+(define (MidletActivityBase.jinit_0 this)
+  (void))
+(define (MidletActivityBase.jnew_0)
+  (define this (new MidletActivityBase% [jclass "MidletActivityBase"]))
+  (MidletActivityBase.jinit_0 this)
+  this)
 
 
--- throws Exception
-function MidletActivityBase:onShowProgress(indeterminate, animationSequence)
-end
-
-
-function MidletActivityBase:getRootView()
-        error(java_exception("RuntimeException"), 0)
-end
-
-
-function MidletActivityBase:getView()
-        error(java_exception("RuntimeException"), 0)
-end
-
-
-function MidletActivityBase:setKeyInputView(keyInputView)
-end
-
-
-function MidletActivityBase:onGenericMotionEvent(event)
-        error(java_exception("RuntimeException"), 0)
-end
-
-return MidletActivityBase
 

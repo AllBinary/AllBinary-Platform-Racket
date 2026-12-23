@@ -1,81 +1,80 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---   
--- Generated Code Do Not Modify
--- package org.allbinary.logic.communication.log
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;   
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.communication.log
+
+(require racket/class racket/lazy-require
+  "../../../../../allbinary_java.rkt")
+(lazy-require ["./LogFormatUtil.rkt" (LogFormatUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../android/util/Log.rkt" ((Log.jm_i_2 jq_android_util_Log.jm_i_2))])
+(provide (all-defined-out))
+
+;ActualPlatform
+(define LogUtil%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.communication.log.LogUtil")
+    (field [f_logFormatUtil JR.null])
+    (field [f_LABEL JR.null])
+    (field [f_LOG_SUCCESS JR.null])
+    (define/public (jm_putL_1 _log)
+    (let ([_specialMessage JR.null][_anyType JR.null][_functionName JR.null][_exception JR.null])
+      (let/ec jreturn
+        (set! _specialMessage (JR.send _log jm_getSpecialMessage_0))
+        (set! _anyType (JR.send _log jm_getObject_0))
+        (set! _functionName (JR.send _log jm_getFunctionName_0))
+        (set! _exception (JR.send _log jm_getThrowable_0))
+        (when (not (JR.null? _log))
+            (begin
+            (JR.send this jm_put_4 _specialMessage _anyType _functionName _exception))))))
+    (define/public (jm_putF_3 _specialMessage _anyType _functionName)
+    (let ()
+      (let/ec jreturn (void))))
+    (define/public (jm_putFS_3 _specialMessage _className _functionName)
+    (let ()
+      (let/ec jreturn (void))))
+    (define/public (jm_put_4 _specialMessage _anyType _functionName _exception)
+    (let ([_className JR.null][_message JR.null])
+      (let/ec jreturn
+        (set! _className (JR.get-field f_LABEL this))
+        (set! _className (JR.javaClass _anyType))
+        (set! _message (JR.send (JR.get-field f_logFormatUtil this) jm_get_4 _className _functionName _specialMessage _exception))
+        (jq_android_util_Log.jm_i_2 (JR.get-field f_LABEL this) (JR.concat (JR.get-field f_LOG_SUCCESS this) _message)))))))
+(define (LogUtil.jclassValue) LogUtil%)
+(JR.registerType "LogUtil" LogUtil%)
+
+(define LogUtil.jcell_instance 'jnone)
+(define (LogUtil.jstatic_instance)
+  (when (eq? LogUtil.jcell_instance 'jnone) (set! LogUtil.jcell_instance (LogUtil.jnew_0)))
+  LogUtil.jcell_instance)
+(define (LogUtil.jsetstatic_instance value) (set! LogUtil.jcell_instance value))
+
+(define (LogUtil.jinit_0 this)
+    (set-field! f_logFormatUtil this (LogFormatUtil.jm_getInstance_0))
+    (set-field! f_LABEL this "org.allbinary")
+    (set-field! f_LOG_SUCCESS this "org.allbinary: ")
+    (let ()
+      (let/ec jreturn (void))))
+(define (LogUtil.jnew_0)
+  (define this (new LogUtil% [jclass "LogUtil"]))
+  (LogUtil.jinit_0 this)
+  this)
+
+(define (LogUtil.jm_getInstance_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (LogUtil.jstatic_instance)))))
 
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
-
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
---ActualPlatform
-local LogUtil = {}
-LogUtil.__index = LogUtil
-LogUtil.className = "LogUtil"
-
-function LogUtil:_init_fields()
-    self.logFormatUtil = LogFormatUtil.getInstance()
-    self.LABEL = "org.allbinary"
-    self.LOG_SUCCESS = "org.allbinary: "
-end
-
-
-function LogUtil.getInstance()
-        return LogUtil.instance
-end
-
-
-function LogUtil.new()
-    local self = setmetatable({}, LogUtil)
-    self:_init_fields()
-    return self
-end
-
-
-function LogUtil:putL(log)
-        local specialMessage = log:getSpecialMessage()
-        local anyType = log:getObject()
-        local functionName = log:getFunctionName()
-        local exception = log:getThrowable()
-        if log ~= nil then
-            self:put(specialMessage, anyType, functionName, exception)
-        end
-end
-
-
-function LogUtil:putF(specialMessage, anyType, functionName)
-end
-
-
-function LogUtil:putFS(specialMessage, className, functionName)
-end
-
-
-function LogUtil:put(specialMessage, anyType, functionName, exception)
-        local className = self.LABEL
-        className = getmetatable(anyType).className
-        local message = self.logFormatUtil:get(className, functionName, specialMessage, exception)
-        android.util.Log:i(self.LABEL, self.LOG_SUCCESS .. message)
-end
-
-LogUtil.instance = LogUtil.new()
-
-return LogUtil
 

@@ -41,7 +41,7 @@
         (let/ec jbreak (let jloop () (when #t
                 (let/ec jcontinue
             (set! _task2 (JR.get-field f_NULL_PRIORITY_RUNNABLE (JR.get-field f_threadObjectUtil this)))
-            (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_ex (JR.caughtThrowable jerror)])
+            (with-handlers ([(lambda (jerror) (JR.catches? jerror "InterruptedException")) (lambda (jerror) (let ([_ex (JR.caughtThrowable jerror)])
                 (set! _logUtil (LogUtil.jm_getInstance_0))
                 (JR.send _logUtil jm_putF_3 (JR.get-field f_INTERRUPT_EXCEPTION this) this (JR.get-field f_RUN (JR.get-field f_commonStrings this)))
                 (jbreak (void))))])
@@ -51,7 +51,7 @@
             (when (eq? _task2 (JR.get-field f_NULL_PRIORITY_RUNNABLE (JR.get-field f_threadObjectUtil this)))
                 (begin
                 (jbreak (void))))
-            (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
                 (set! _logUtil (LogUtil.jm_getInstance_0))
                 (JR.send _logUtil jm_put_4 (JR.send (JR.send (JR.send (StringMaker.jnew_0) jm_append_1 (JR.get-field f_EXCEPTION_LABEL (JR.get-field f_commonStrings this))) jm_append_1 (JR.send (StringUtil.jm_getInstance_0) jm_toString_1 _task2)) jm_toString_0) this (JR.get-field f_RUN (JR.get-field f_commonStrings this)) _e)))])
                 (JR.send _task2 jm_run_0)

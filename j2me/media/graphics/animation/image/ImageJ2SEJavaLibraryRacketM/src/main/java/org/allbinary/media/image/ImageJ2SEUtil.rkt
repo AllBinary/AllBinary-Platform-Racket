@@ -1,51 +1,50 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2022 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.media.image
+#lang racket/base
+;; 
+;; AllBinary Open License Version 1 
+;; Copyright (c) 2022 AllBinary 
+;;  
+;; By agreeing to this license you and any business entity you represent are 
+;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;  
+;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;  
+;; Created By: Travis Berthelot 
+;;   
+;; Generated Code Do Not Modify
+;; package org.allbinary.media.image
 
--- local Color = require("java.awt.Color")
+(require racket/class racket/lazy-require
+  "../../../../allbinary_java.rkt"
+  "../../../../java/awt/Color.rkt")
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define ImageJ2SEUtil%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.image.ImageJ2SEUtil")
+    (field [f_TRANSPARENT_COLOR JR.null])))
+(define (ImageJ2SEUtil.jclassValue) ImageJ2SEUtil%)
+(JR.registerType "ImageJ2SEUtil" ImageJ2SEUtil%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define ImageJ2SEUtil.jcell_instance 'jnone)
+(define (ImageJ2SEUtil.jstatic_instance)
+  (when (eq? ImageJ2SEUtil.jcell_instance 'jnone) (set! ImageJ2SEUtil.jcell_instance (ImageJ2SEUtil.jnew_0)))
+  ImageJ2SEUtil.jcell_instance)
+(define (ImageJ2SEUtil.jsetstatic_instance value) (set! ImageJ2SEUtil.jcell_instance value))
 
-local ImageJ2SEUtil = {}
-ImageJ2SEUtil.__index = ImageJ2SEUtil
-ImageJ2SEUtil.className = "ImageJ2SEUtil"
+(define (ImageJ2SEUtil.jinit_0 this)
+    (set-field! f_TRANSPARENT_COLOR this (Color.jnew_4 0 0 0 0))
+  (void))
+(define (ImageJ2SEUtil.jnew_0)
+  (define this (new ImageJ2SEUtil% [jclass "ImageJ2SEUtil"]))
+  (ImageJ2SEUtil.jinit_0 this)
+  this)
 
-function ImageJ2SEUtil:_init_fields()
-    self.TRANSPARENT_COLOR = Color.new(0, 0, 0, 0)
-end
-
-function ImageJ2SEUtil.new()
-    local self = setmetatable({}, ImageJ2SEUtil)
-    self:_init_fields()
-    return self
-end
+(define (ImageJ2SEUtil.jm_getInstance_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (ImageJ2SEUtil.jstatic_instance)))))
 
 
-function ImageJ2SEUtil.getInstance()
-        return ImageJ2SEUtil.instance
-end
-
-ImageJ2SEUtil.instance = ImageJ2SEUtil.new()
-
-return ImageJ2SEUtil
 

@@ -1,147 +1,128 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package views.admin.storefront
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package views.admin.storefront
 
--- local HttpServletRequest = require("javax.servlet.http.HttpServletRequest")
-local StoreFront = require("org.allbinary.business.context.modules.storefront.StoreFront")
-local StoreFrontFactory = require("org.allbinary.business.context.modules.storefront.StoreFrontFactory")
-local StoreFrontInterface = require("org.allbinary.business.context.modules.storefront.StoreFrontInterface")
-local FREEBLISKET_PATH_GLOBALS = require("org.allbinary.globals.FREEBLISKET_PATH_GLOBALS")
-local URLGLOBALS = require("org.allbinary.globals.URLGLOBALS")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local ValidationComponentInterface = require("org.allbinary.logic.control.validate.ValidationComponentInterface")
-local AbFile = require("org.allbinary.logic.io.file.AbFile")
-local AbPath = require("org.allbinary.logic.io.path.AbPath")
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local StringUtil = require("org.allbinary.logic.string.StringUtil")
-local TransformInfoInterface = require("org.allbinary.logic.visual.transform.info.TransformInfoInterface")
-local Document = require("org.w3c.dom.Document")
-local Node = require("org.w3c.dom.Node")
-local HttpContextView = require("views.business.context.HttpContextView")
+(require racket/class racket/lazy-require
+  "../../../allbinary_java.rkt"
+  "../../../org/allbinary/logic/control/validate/ValidationComponentInterface.rkt"
+  "../../../views/business/context/HttpContextView.rkt"
+  "../../../java/lang/Boolean.rkt")
+(lazy-require ["../../../org/allbinary/business/context/modules/storefront/StoreFront.rkt" (StoreFront.jnew_1)])
+(lazy-require ["../../../org/allbinary/business/context/modules/storefront/StoreFrontFactory.rkt" (StoreFrontFactory.jm_getInstance_1)])
+(lazy-require ["../../../org/allbinary/globals/FREEBLISKET_PATH_GLOBALS.rkt" (FREEBLISKET_PATH_GLOBALS.jm_getInstance_0)])
+(lazy-require ["../../../org/allbinary/globals/URLGLOBALS.rkt" (URLGLOBALS.jm_getMainPath_0)])
+(lazy-require ["../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../org/allbinary/logic/io/file/AbFile.rkt" (AbFile.jm_createAbFileFromAbPath_1)])
+(lazy-require ["../../../org/allbinary/logic/io/path/AbPath.rkt" (AbPath.jnew_2)])
+(lazy-require ["../../../org/allbinary/logic/string/StringMaker.rkt" (StringMaker.jnew_0)])
+(lazy-require ["../../../org/allbinary/logic/string/StringUtil.rkt" (StringUtil.jm_getInstance_0)])
+(lazy-require ["../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.rkt" (LogConfigTypeFactory.jm_getInstance_0)])
+(lazy-require ["../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.rkt" (LogConfigTypes.jstatic_LOGGING)])
+(lazy-require ["../../../views/ValidationOnlyTempUtil.rkt" (ValidationOnlyTempUtil.jm_getInstance_0)])
+(provide (all-defined-out))
+(provide (all-from-out "../../../views/business/context/HttpContextView.rkt"))
+(provide (all-from-out "../../../org/allbinary/logic/control/validate/ValidationComponentInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define AddValidationStoreFrontView%
+  (class HttpContextView%
+    (super-new)
+    (define/override (jm_getClass_0) "views.admin.storefront.AddValidationStoreFrontView")
+    (field [f_newStoreFrontInterface JR.null])
+    (define/public (jm_isValid_0)
+    (let ([_valid JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_VIEWERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 "Failed to validate form" this (JR.get-field f_IS_VALID (JR.get-field f_commonStrings this)) _e)))
+            (jreturn #f)))])
+            (set! _valid #t)
+            (when (eq? (JR.send (JR.get-field f_newStoreFrontInterface this) jm_isValid_0) #f)
+                (begin
+                (set! _valid #f)))
+            (when (not (JR.null? (StoreFrontFactory.jm_getInstance_1 (JR.send (JR.get-field f_newStoreFrontInterface this) jm_getName_0))))
+                (begin
+                (set! _valid #f)))
+            (when (JR.send (AbFile.jm_createAbFileFromAbPath_1 (AbPath.jnew_2 (JR.send this jm_getStoreViewsPath_0) (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))) jm_isFile_0)
+                (begin
+                (set! _valid #f)))
+            (jreturn _valid)))))
+    (define/public (jm_getStoreViewsPath_0)
+    (let ([_stringBuffer JR.null])
+      (let/ec jreturn
+        (set! _stringBuffer (StringMaker.jnew_0))
+        (JR.send _stringBuffer jm_append_1 (URLGLOBALS.jm_getMainPath_0))
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_XSLPATH (FREEBLISKET_PATH_GLOBALS.jm_getInstance_0)))
+        (JR.send _stringBuffer jm_append_1 (JR.send (JR.get-field f_newStoreFrontInterface this) jm_getName_0))
+        (jreturn (JR.send _stringBuffer jm_toString_0)))))
+    (define/public (jm_validationInfo_0)
+    (let ([_stringBuffer JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_VIEWERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 "Failed to generate validation error info" this "validationInfo()" _e)))
+            (jreturn "Error Validating Form")))])
+            (set! _stringBuffer (StringMaker.jnew_0))
+            (when (eq? (JR.send (JR.get-field f_newStoreFrontInterface this) jm_isValid_0) #f)
+                (begin
+                (JR.send _stringBuffer jm_append_1 (JR.send (JR.get-field f_newStoreFrontInterface this) jm_validationInfo_0))))
+            (when (not (JR.null? (StoreFrontFactory.jm_getInstance_1 (JR.send (JR.get-field f_newStoreFrontInterface this) jm_getName_0))))
+                (begin
+                (JR.send _stringBuffer jm_append_1 "Store name already used<br/>")))
+            (when (JR.send (AbFile.jm_createAbFileFromAbPath_1 (AbPath.jnew_2 (JR.send this jm_getStoreViewsPath_0) (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))) jm_isFile_0)
+                (begin
+                (JR.send _stringBuffer jm_append_1 "Store name clashes with template name<br/>")))
+            (jreturn (JR.send _stringBuffer jm_toString_0))))))
+    (define/public (jm_toValidationInfoDoc_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn JR.null))))
+    (define/public (jm_toValidationInfoNode_1 _document)
+    (let ()
+      (let/ec jreturn
+        (jreturn JR.null))))
+    (define/override (jm_view_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.send (ValidationOnlyTempUtil.jm_getInstance_0) jm_view_1 this)))))
+    (define/override (jm_getTransformInfoInterface_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (super jm_getTransformInfoInterface_0)))))))
+(define (AddValidationStoreFrontView.jclassValue) AddValidationStoreFrontView%)
+(JR.registerType "AddValidationStoreFrontView" AddValidationStoreFrontView%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! AddValidationStoreFrontView% HttpContextView% #f)
 
-local AddValidationStoreFrontView = {}
-AddValidationStoreFrontView.__index = AddValidationStoreFrontView
-AddValidationStoreFrontView.className = "AddValidationStoreFrontView"
-setmetatable(AddValidationStoreFrontView, {__index = HttpContextView})
-
-function AddValidationStoreFrontView:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.newStoreFrontInterface = nil
-end
-
-
-function AddValidationStoreFrontView.new(transformInfoInterface)
-    local self = setmetatable(HttpContextView.new(transformInfoInterface), AddValidationStoreFrontView)
-    self:_init_fields()
-        -- super(...) made self above
-        self.newStoreFrontInterface = StoreFront.new(self:getPageContext():getRequest())
-        if self.newStoreFrontInterface:getName() == nil then
-            self.newStoreFrontInterface:setName(self:getWeblisketSession():getStoreName())
-        end
-    return self
-end
-
-
-function AddValidationStoreFrontView:isValid()
-        local try_ok, try_error = pcall(function()
-            local valid = true
-            if self.newStoreFrontInterface:isValid() == false then
-                valid = false
-            end
-            if StoreFrontFactory.getInstance(self.newStoreFrontInterface:getName()) ~= nil then
-                valid = false
-            end
-            if AbFile.createAbFileFromAbPath(AbPath.new(self:getStoreViewsPath(), StringUtil.getInstance().EMPTY_STRING)):isFile() then
-                valid = false
-            end
-            return valid
-        end)
-        if not try_ok then
-            local e = try_error
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().VIEWERROR) then
-                self.logUtil:put("Failed to validate form", self, self.commonStrings.IS_VALID, e)
-            end
-            return false
-        end
-end
-
-
--- throws Exception
-function AddValidationStoreFrontView:getStoreViewsPath()
-        local stringBuffer = StringMaker.new()
-        stringBuffer:append(self.URLGLOBALS:getMainPath())
-        stringBuffer:append(self.FREEBLISKET_PATH_GLOBALS:getInstance().XSLPATH)
-        stringBuffer:append(self.newStoreFrontInterface:getName())
-        return tostring(stringBuffer)
-end
-
-
-function AddValidationStoreFrontView:validationInfo()
-        local try_ok, try_error = pcall(function()
-            local stringBuffer = StringMaker.new()
-            if self.newStoreFrontInterface:isValid() == false then
-                stringBuffer:append(self.newStoreFrontInterface:validationInfo())
-            end
-            if StoreFrontFactory.getInstance(self.newStoreFrontInterface:getName()) ~= nil then
-                stringBuffer:append("Store name already used<br/>")
-            end
-            if AbFile.createAbFileFromAbPath(AbPath.new(self:getStoreViewsPath(), StringUtil.getInstance().EMPTY_STRING)):isFile() then
-                stringBuffer:append("Store name clashes with template name<br/>")
-            end
-            return tostring(stringBuffer)
-        end)
-        if not try_ok then
-            local e = try_error
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().VIEWERROR) then
-                self.logUtil:put("Failed to generate validation error info", self, "validationInfo()", e)
-            end
-            return "Error Validating Form"
-        end
-end
-
-
-function AddValidationStoreFrontView:toValidationInfoDoc()
-        return nil
-end
+(define (AddValidationStoreFrontView.jinit_1 this _transformInfoInterface)
+  (HttpContextView.jinit_1 this _transformInfoInterface)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    
+    (let ()
+      (let/ec jreturn
+        (void)
+        (JR.set-field! f_newStoreFrontInterface this (StoreFront.jnew_1 (JR.send (JR.send this jm_getPageContext_0) jm_getRequest_0)))
+        (when (JR.null? (JR.send (JR.get-field f_newStoreFrontInterface this) jm_getName_0))
+            (begin
+            (JR.send (JR.get-field f_newStoreFrontInterface this) jm_setName_1 (JR.send (JR.send this jm_getWeblisketSession_0) jm_getStoreName_0)))))))
+(define (AddValidationStoreFrontView.jnew_1 _transformInfoInterface)
+  (JR.clinitChain HttpContextView%)
+  (define this (new AddValidationStoreFrontView% [jclass "AddValidationStoreFrontView"]))
+  (AddValidationStoreFrontView.jinit_1 this _transformInfoInterface)
+  this)
 
 
-function AddValidationStoreFrontView:toValidationInfoNode(document)
-        return nil
-end
-
-
--- throws Exception
-function AddValidationStoreFrontView:view()
-        return self.views.ValidationOnlyTempUtil:getInstance():view(self)
-end
-
-
--- throws Exception
-function AddValidationStoreFrontView:getTransformInfoInterface()
-        return HttpContextView.getTransformInfoInterface(self)
-end
-
-return AddValidationStoreFrontView
 

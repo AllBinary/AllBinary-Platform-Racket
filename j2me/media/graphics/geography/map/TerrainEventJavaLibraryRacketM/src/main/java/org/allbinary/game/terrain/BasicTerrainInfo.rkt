@@ -22,20 +22,22 @@
 (define BasicTerrainInfo%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.terrain.BasicTerrainInfo")
     (field [f_angle JR.null])
     (define/public (jm_getAngle_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_angle this)))))
+        (jreturn (JR.get-field f_angle this)))))
     (define/public (jm_setAngle_1 _angle)
     (let ()
       (let/ec jreturn
-        (set-field! f_angle this _angle))))))
+        (JR.set-field! f_angle this _angle))))))
 (define (BasicTerrainInfo.jclassValue) BasicTerrainInfo%)
+(JR.registerType "BasicTerrainInfo" BasicTerrainInfo%)
 
 (define BasicTerrainInfo.jcell_NULL_BASIC_TERRAIN_INFO 'jnone)
 (define (BasicTerrainInfo.jstatic_NULL_BASIC_TERRAIN_INFO)
-  (when (eq? BasicTerrainInfo.jcell_NULL_BASIC_TERRAIN_INFO 'jnone) (set! BasicTerrainInfo.jcell_NULL_BASIC_TERRAIN_INFO (BasicTerrainInfo.jnew_1 (get-field f_NOT_ANGLE (AngleFactory.jm_getInstance_0)))))
+  (when (eq? BasicTerrainInfo.jcell_NULL_BASIC_TERRAIN_INFO 'jnone) (set! BasicTerrainInfo.jcell_NULL_BASIC_TERRAIN_INFO (BasicTerrainInfo.jnew_1 (JR.get-field f_NOT_ANGLE (AngleFactory.jm_getInstance_0)))))
   BasicTerrainInfo.jcell_NULL_BASIC_TERRAIN_INFO)
 (define (BasicTerrainInfo.jsetstatic_NULL_BASIC_TERRAIN_INFO value) (set! BasicTerrainInfo.jcell_NULL_BASIC_TERRAIN_INFO value))
 
@@ -43,7 +45,7 @@
     
     (let ()
       (let/ec jreturn
-        (set-field! f_angle this _angle))))
+        (JR.set-field! f_angle this _angle))))
 (define (BasicTerrainInfo.jnew_1 _angle)
   (define this (new BasicTerrainInfo% [jclass "BasicTerrainInfo"]))
   (BasicTerrainInfo.jinit_1 this _angle)

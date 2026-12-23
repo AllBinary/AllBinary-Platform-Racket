@@ -1,70 +1,62 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.media.audio
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.media.audio
 
-local MediaPlayer = require("android.media.MediaPlayer")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
+(require racket/class racket/lazy-require
+  "../../../../allbinary_java.rkt"
+  "../../../../java/lang/Thread.rkt")
+(lazy-require ["../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define MediaPlayerUtil%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.audio.MediaPlayerUtil")
+    (field [f_logUtil JR.null])
+    (define/public (jm_waitForMediaPlayer_1 _mediaPlayer)
+    (let ([_MESSAGE JR.null][_METHOD_NAME JR.null][_index JR.null])
+      (let/ec jreturn
+        (set! _MESSAGE "Not Stopped Waiting")
+        (set! _METHOD_NAME "wait")
+        (set! _index 0)
+        (let/ec jbreak (let jloop () (when (and (JR.send _mediaPlayer jm_isPlaying_0) (< _index 50))
+                (let/ec jcontinue
+            (JR.send (JR.get-field f_logUtil this) jm_putF_3 _MESSAGE this _METHOD_NAME)
+            (Thread.jm_sleep_1 100)
+            (set! _index (JR.i32 (+ _index 1)))) (jloop)))))))))
+(define (MediaPlayerUtil.jclassValue) MediaPlayerUtil%)
+(JR.registerType "MediaPlayerUtil" MediaPlayerUtil%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define MediaPlayerUtil.jcell_instance 'jnone)
+(define (MediaPlayerUtil.jstatic_instance)
+  (when (eq? MediaPlayerUtil.jcell_instance 'jnone) (set! MediaPlayerUtil.jcell_instance (MediaPlayerUtil.jnew_0)))
+  MediaPlayerUtil.jcell_instance)
+(define (MediaPlayerUtil.jsetstatic_instance value) (set! MediaPlayerUtil.jcell_instance value))
 
-local function java_sleep(milliseconds)
-    local finish = os.clock() + milliseconds / 1000
-    while os.clock() < finish do end
-end
+(define (MediaPlayerUtil.jinit_0 this)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+  (void))
+(define (MediaPlayerUtil.jnew_0)
+  (define this (new MediaPlayerUtil% [jclass "MediaPlayerUtil"]))
+  (MediaPlayerUtil.jinit_0 this)
+  this)
 
-local MediaPlayerUtil = {}
-MediaPlayerUtil.__index = MediaPlayerUtil
-MediaPlayerUtil.className = "MediaPlayerUtil"
-
-function MediaPlayerUtil:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-end
-
-function MediaPlayerUtil.new()
-    local self = setmetatable({}, MediaPlayerUtil)
-    self:_init_fields()
-    return self
-end
+(define (MediaPlayerUtil.jm_getInstance_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (MediaPlayerUtil.jstatic_instance)))))
 
 
-function MediaPlayerUtil.getInstance()
-        return MediaPlayerUtil.instance
-end
-
-
--- throws Exception
-function MediaPlayerUtil:waitForMediaPlayer(mediaPlayer)
-        local MESSAGE = "Not Stopped Waiting"
-        local METHOD_NAME = "wait"
-        local index = 0
-        while mediaPlayer:isPlaying() and index < 50 do
-            self.logUtil:putF(MESSAGE, self, METHOD_NAME)
-            java_sleep(100)
-            index = index + 1
-        end
-end
-
-MediaPlayerUtil.instance = MediaPlayerUtil.new()
-
-return MediaPlayerUtil
 

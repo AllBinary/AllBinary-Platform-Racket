@@ -9,8 +9,10 @@
 ;J2SE to J2ME compatibility
 (define Deprecated%
   (class JObject%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "java.lang.Deprecated")))
 (define (Deprecated.jclassValue) Deprecated%)
+(JR.registerType "Deprecated" Deprecated%)
 
 (define (Deprecated.jinit_0 this)
   (void))

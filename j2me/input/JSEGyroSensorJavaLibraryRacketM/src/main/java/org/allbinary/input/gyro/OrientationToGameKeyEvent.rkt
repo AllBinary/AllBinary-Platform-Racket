@@ -24,16 +24,17 @@
 (define OrientationToGameKeyEvent%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.input.gyro.OrientationToGameKeyEvent")
     (field [f_allBinaryGyroSensor JR.null])
     (field [f_MIN 0])
     (define/public (jm_setAllBinaryGyroSensor_1 _allBinaryGyroSensor)
     (let ()
       (let/ec jreturn
-        (set-field! f_allBinaryGyroSensor this _allBinaryGyroSensor))))
+        (JR.set-field! f_allBinaryGyroSensor this _allBinaryGyroSensor))))
     (define/public (jm_getAllBinaryGyroSensor_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_allBinaryGyroSensor this)))))
+        (jreturn (JR.get-field f_allBinaryGyroSensor this)))))
     (define/public (jm_process_0)
     (let ()
       (let/ec jreturn (void))))
@@ -41,15 +42,16 @@
     (let ()
       (let/ec jreturn (void))))))
 (define (OrientationToGameKeyEvent.jclassValue) OrientationToGameKeyEvent%)
+(JR.registerType "OrientationToGameKeyEvent" OrientationToGameKeyEvent%)
 
 (define (OrientationToGameKeyEvent.jinit_0 this)
     
     (set-field! f_MIN this 15)
     (let ()
       (let/ec jreturn
-        (if (send (Features.jm_getInstance_0) jm_isFeature_1 (get-field f_NO_ORIENTATION (SensorFeatureFactory.jm_getInstance_0)))
+        (if (JR.send (Features.jm_getInstance_0) jm_isFeature_1 (JR.get-field f_NO_ORIENTATION (SensorFeatureFactory.jm_getInstance_0)))
             (begin
-            (set-field! f_allBinaryGyroSensor this (NoGyroSensor.jnew_0)))
+            (JR.set-field! f_allBinaryGyroSensor this (NoGyroSensor.jnew_0)))
             (begin
             (raise (JR.newException "Exception" "Not Such Feature")))))))
 (define (OrientationToGameKeyEvent.jnew_0)

@@ -24,26 +24,28 @@
 (define GeographicMapCellPositionEventUtil%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.graphics.geography.map.event.GeographicMapCellPositionEventUtil")
     (field [f_geographicMapCellPositionEvent JR.null])
     (field [f_geographicMapCellPositionEventHandler JR.null])
     (define/public (jm_update_1 _geographicMapCellPositionTracking)
     (let ()
       (let/ec jreturn
-        (send (get-field f_geographicMapCellPositionEvent this) jm_setGeographicMapCellPosition_1 (send _geographicMapCellPositionTracking jm_getCurrentGeographicMapCellPosition_0))
-        (send (get-field f_geographicMapCellPositionEventHandler this) jm_fireEvent_1 (get-field f_geographicMapCellPositionEvent this)))))
+        (JR.send (JR.get-field f_geographicMapCellPositionEvent this) jm_setGeographicMapCellPosition_1 (JR.send _geographicMapCellPositionTracking jm_getCurrentGeographicMapCellPosition_0))
+        (JR.send (JR.get-field f_geographicMapCellPositionEventHandler this) jm_fireEvent_1 (JR.get-field f_geographicMapCellPositionEvent this)))))
     (define/public (jm_remove_1 _geographicMapCellPositionTracking)
     (let ()
       (let/ec jreturn
-        (send (get-field f_geographicMapCellPositionEvent this) jm_setGeographicMapCellPosition_1 (send _geographicMapCellPositionTracking jm_getCurrentGeographicMapCellPosition_0))
-        (send (get-field f_geographicMapCellPositionEventHandler this) jm_fireRemoveEvent_1 (get-field f_geographicMapCellPositionEvent this)))))))
+        (JR.send (JR.get-field f_geographicMapCellPositionEvent this) jm_setGeographicMapCellPosition_1 (JR.send _geographicMapCellPositionTracking jm_getCurrentGeographicMapCellPosition_0))
+        (JR.send (JR.get-field f_geographicMapCellPositionEventHandler this) jm_fireRemoveEvent_1 (JR.get-field f_geographicMapCellPositionEvent this)))))))
 (define (GeographicMapCellPositionEventUtil.jclassValue) GeographicMapCellPositionEventUtil%)
+(JR.registerType "GeographicMapCellPositionEventUtil" GeographicMapCellPositionEventUtil%)
 
 (define (GeographicMapCellPositionEventUtil.jinit_1 this _anyType)
     
     (set-field! f_geographicMapCellPositionEventHandler this (GeographicMapCellPositionEventHandler.jm_getInstance_0))
     (let ()
       (let/ec jreturn
-        (set-field! f_geographicMapCellPositionEvent this (GeographicMapCellPositionEvent.jnew_2 _anyType (get-field f_NONE (CellPositionFactory.jm_getInstance_0)))))))
+        (JR.set-field! f_geographicMapCellPositionEvent this (GeographicMapCellPositionEvent.jnew_2 _anyType (JR.get-field f_NONE (CellPositionFactory.jm_getInstance_0)))))))
 (define (GeographicMapCellPositionEventUtil.jnew_1 _anyType)
   (define this (new GeographicMapCellPositionEventUtil% [jclass "GeographicMapCellPositionEventUtil"]))
   (GeographicMapCellPositionEventUtil.jinit_1 this _anyType)

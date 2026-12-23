@@ -43,7 +43,7 @@
     (define/override (jm_process_2 _allbinaryLayerManager _analogLocationInput)
     (let ([_customGPoint JR.null][_x JR.null][_y JR.null][_leftTrigger JR.null][_rightTrigger JR.null][_commonStrings JR.null])
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (set! _commonStrings (CommonStrings.jm_getInstance_0))
             (JR.send (JR.get-field f_logUtil this) jm_put_4 "Unable to process analog input" this (JR.get-field f_PROCESS _commonStrings) _e)))])
             (set! _customGPoint JR.null)
@@ -93,7 +93,7 @@
     (let ([_commonStrings JR.null])
       (let/ec jreturn
         (JR.set-field! f_inputProcessorArray this _inputProcessorArray)
-        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (set! _commonStrings (CommonStrings.jm_getInstance_0))
             (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION _commonStrings) this (JR.get-field f_CONSTRUCTOR _commonStrings) _e)))])
             (JR.set-field! f_leftGameKeyEvent this (JR.send (GameKeyEventFactory.jm_getInstance_0) jm_getInstanceForInput_2 this (JR.get-field f_LEFT (JR.get-field f_gameKeyFactory this))))

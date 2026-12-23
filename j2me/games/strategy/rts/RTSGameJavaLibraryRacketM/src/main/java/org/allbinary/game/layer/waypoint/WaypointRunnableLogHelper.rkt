@@ -21,6 +21,7 @@
 (define WaypointRunnableLogHelper%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.layer.waypoint.WaypointRunnableLogHelper")
     (define/public (jm_start_1 _pathFindingLayerInterface)
     (let ()
       (let/ec jreturn (void))))
@@ -28,6 +29,7 @@
     (let ()
       (let/ec jreturn (void))))))
 (define (WaypointRunnableLogHelper.jclassValue) WaypointRunnableLogHelper%)
+(JR.registerType "WaypointRunnableLogHelper" WaypointRunnableLogHelper%)
 
 (define WaypointRunnableLogHelper.jcell_instance 'jnone)
 (define (WaypointRunnableLogHelper.jstatic_instance)

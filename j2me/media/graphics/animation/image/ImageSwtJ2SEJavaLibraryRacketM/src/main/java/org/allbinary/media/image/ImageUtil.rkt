@@ -75,8 +75,8 @@
                 (let/ec jcontinue
             (set! _bufferedImage (vector-ref _bufferedImageArray _index))
             (set! _imageData (JR.send _bufferedImage jm_getImageData_0))
-            (set! _newWidth (JR.castIntegral 'INT (* (JR.toDouble (JR.get-field f_width _imageData)) _percent)))
-            (set! _newHeight (JR.castIntegral 'INT (* (JR.toDouble (JR.get-field f_height _imageData)) _percent)))
+            (set! _newWidth (JR.castIntegral 'INT (JR.f32 (* (JR.f32 (JR.get-field f_width _imageData)) _percent))))
+            (set! _newHeight (JR.castIntegral 'INT (JR.f32 (* (JR.f32 (JR.get-field f_height _imageData)) _percent))))
             (vector-set! _scaledBufferedImageArray _index (JR.send this jm_createBufferedImage5_4 _bufferedImage _newWidth _newHeight _scale)))
                 (set! _index (JR.i32 (+ _index 1))) (jloop)))))
         (jreturn _scaledBufferedImageArray))))
@@ -104,14 +104,14 @@
     (let ([_imageData JR.null][_width JR.null][_height JR.null][_d_newWidth JR.null][_d_newHeight JR.null][_widthRatio JR.null][_heightRatio JR.null][_ratioX JR.null][_ratioY JR.null][_dx JR.null][_dy JR.null][_newBufferedImage JR.null][_gc JR.null][_affineTransform JR.null])
       (let/ec jreturn
         (set! _imageData (JR.send _bufferedImage jm_getImageData_0))
-        (set! _width (JR.toDouble (JR.get-field f_width _imageData)))
-        (set! _height (JR.toDouble (JR.get-field f_height _imageData)))
-        (set! _d_newWidth (JR.toDouble _newWidth))
-        (set! _d_newHeight (JR.toDouble _newHeight))
-        (set! _widthRatio (/ _d_newWidth _width))
-        (set! _heightRatio (/ _d_newHeight _height))
-        (set! _ratioX 1.0)
-        (set! _ratioY 1.0)
+        (set! _width (JR.f32 (JR.get-field f_width _imageData)))
+        (set! _height (JR.f32 (JR.get-field f_height _imageData)))
+        (set! _d_newWidth (JR.f32 _newWidth))
+        (set! _d_newHeight (JR.f32 _newHeight))
+        (set! _widthRatio (JR.f32 (JR.fdiv _d_newWidth _width)))
+        (set! _heightRatio (JR.f32 (JR.fdiv _d_newHeight _height)))
+        (set! _ratioX (JR.f32 1.0))
+        (set! _ratioY (JR.f32 1.0))
         (when _scale
             (begin
             (set! _ratioX _widthRatio)
@@ -121,8 +121,8 @@
         (set! _dy 0.0)
         (when (and (not _scale) _allowTranslate)
             (begin
-            (set! _dx (/ (- (JR.toDouble _newWidth) _width) 2.0))
-            (set! _dy (/ (- (JR.toDouble _newHeight) _height) 2.0))
+            (set! _dx (JR.f32 (/ (JR.f32 (- (JR.f32 _newWidth) _width)) 2.0)))
+            (set! _dy (JR.f32 (/ (JR.f32 (- (JR.f32 _newHeight) _height)) 2.0)))
             (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.send (JR.send (JR.send (JR.send (JR.send (StringMaker.jnew_0) jm_append_1 "Translate dx: ") jm_appendfloat_1 _dx) jm_append_1 " dy: ") jm_appendfloat_1 _dy) jm_toString_0) this (JR.get-field f_CREATE_BUFFERED_IMAGE this))))
         (set! _newBufferedImage (Image.jnew_3 (JR.send (BareMain.jstatic_shell) jm_getDisplay_0) _newWidth _newHeight))
         (set! _gc (GC.jnew_1 _newBufferedImage))
@@ -150,7 +150,7 @@
                 (send _gc jm_setInterpolation_1 (SWT.jstatic_HIGH))
                 (send _gc jm_drawImage_9 _image 0 0 (get-field f_width (send _image jm_getBounds_0)) (get-field f_height (send _image jm_getBounds_0)) 0 0 _width _height))))]
       [janon (new (class (PaintListener.jclassValue) (super-new)
-        (define/override (jm_paintControl_1 _event) (janon_m1 this _event))) [jclass "PaintListener"])])
+        (define/public (jm_paintControl_1 _event) (janon_m1 this _event))) [jclass "PaintListener"])])
     janon))
         (jreturn _imageCanvas))))
     (define/public (jm_toString_1 _bufferedImage)
@@ -184,7 +184,7 @@
     (set-field! f_CREATE_BUFFERED_IMAGE this "createBufferedImage")
     (let ()
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this (JR.get-field f_CONSTRUCTOR (JR.get-field f_commonStrings this)) _e)))])
             (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.get-field f_START (JR.get-field f_commonStrings this)) this (JR.get-field f_CONSTRUCTOR (JR.get-field f_commonStrings this)))))))
 (define (ImageUtil.jnew_0)

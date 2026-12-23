@@ -1,122 +1,100 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.data.tree.category
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.data.tree.category
 
-local CategoryFactoryInterface = require("org.allbinary.business.category.CategoryFactoryInterface")
-local CategoryInterface = require("org.allbinary.business.category.CategoryInterface")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local Directory = require("org.allbinary.logic.io.file.directory.Directory")
-local AbPath = require("org.allbinary.logic.io.path.AbPath")
-local StringUtil = require("org.allbinary.logic.string.StringUtil")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
-local CategoryPrivateTree = require("org.allbinary.data.tree.category.CategoryPrivateTree")
-local CategoryModifierTreeInterface = require("org.allbinary.data.tree.category.CategoryModifierTreeInterface")
+(require racket/class racket/lazy-require
+  "../../../../../allbinary_java.rkt"
+  "./CategoryPrivateTree.rkt"
+  "./CategoryModifierTreeInterface.rkt")
+(lazy-require ["../../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/logic/io/file/directory/Directory.rkt" (Directory.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/logic/io/path/AbPath.rkt" (AbPath.jnew_2)])
+(lazy-require ["../../../../../org/allbinary/logic/string/StringUtil.rkt" (StringUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.rkt" (LogConfigTypeFactory.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.rkt" (LogConfigTypes.jstatic_LOGGING)])
+(provide (all-defined-out))
+(provide (all-from-out "./CategoryPrivateTree.rkt"))
+(provide (all-from-out "./CategoryModifierTreeInterface.rkt"))
 
--- Java library Throwable. tostring gives the message like Java getMessage.
-local function java_exception(className, message, cause)
-    if cause == nil and type(message) == "table" then
-        cause = message
-        message = tostring(message)
-    end
-    local exception = {className = className, message = message, cause = cause}
-    function exception:getMessage() return self.message end
-    function exception:getCause() return self.cause end
-    function exception:printStackTrace() print(debug.traceback(tostring(self))) end
-    return setmetatable(exception, {__tostring = function(self) if self.message ~= nil then return tostring(self.message) end return self.className end})
-end
+(define CategoryModifierTree%
+  (class CategoryPrivateTree%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.data.tree.category.CategoryModifierTree")
+    (field [f_commonStrings JR.null])
+    (field [f_directory JR.null])
+    (define/public (jm_insert_2 _parentCategoryInterface _newChildCategoryInterface)
+    (let ([_directoryToBeCreatedAbPath JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLLOGGING (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_FAILURE (JR.get-field f_commonStrings this)) this "insert" _e)))))])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_CATEGORY (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_putF_3 "Inserting" this "insert()")))
+            (if (JR.valueCall (JR.send _parentCategoryInterface jm_isValid_0) 'jm_booleanValue_0)
+                (begin
+                (JR.send _parentCategoryInterface jm_addChild_1 _newChildCategoryInterface)
+                (set! _directoryToBeCreatedAbPath (AbPath.jnew_2 (JR.concat (JR.toString (JR.send _newChildCategoryInterface jm_getRootFilePath_0)) (JR.toString (JR.send _newChildCategoryInterface jm_getPath_0))) (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0))))
+                (JR.send (JR.get-field f_directory this) jm_create_1 _directoryToBeCreatedAbPath)
+                (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_CATEGORY (LogConfigTypeFactory.jm_getInstance_0)))
+                    (begin
+                    (JR.send (JR.get-field f_logUtil this) jm_putF_3 "Saving" this "insert()")))
+                (JR.send this jm_save_1 _parentCategoryInterface)
+                (JR.send this jm_save_1 _newChildCategoryInterface))
+                (begin
+                (raise (JR.newException "Exception" "Will Not Add Null Category"))))))))
+    (define/public (jm_delete_2 _parentCategoryInterface _existingChildCategoryInterface)
+    (let ([_directoryToBeDeletedAbPath JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLLOGGING (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_FAILURE (JR.get-field f_commonStrings this)) this (JR.get-field f_delete (JR.get-field f_commonStrings this)) _e)))))])
+            (if (JR.valueCall (JR.send _parentCategoryInterface jm_isValid_0) 'jm_booleanValue_0)
+                (begin
+                (JR.send _parentCategoryInterface jm_addChild_1 _existingChildCategoryInterface)
+                (set! _directoryToBeDeletedAbPath (AbPath.jnew_2 (JR.concat (JR.toString (JR.send _existingChildCategoryInterface jm_getRootFilePath_0)) (JR.toString (JR.send _existingChildCategoryInterface jm_getPath_0))) (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0))))
+                (JR.send this jm_delete_1 _existingChildCategoryInterface)
+                (JR.send _parentCategoryInterface jm_removeChild_1 _existingChildCategoryInterface)
+                (JR.send this jm_save_1 _parentCategoryInterface)
+                (JR.send (JR.get-field f_directory this) jm_remove_1 _directoryToBeDeletedAbPath))
+                (begin
+                (raise (JR.newException "Exception" "Will Not Add Null Category"))))))))))
+(define (CategoryModifierTree.jclassValue) CategoryModifierTree%)
+(JR.registerType "CategoryModifierTree" CategoryModifierTree%)
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(JR.registerClass! CategoryModifierTree% CategoryPrivateTree% #f)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local CategoryModifierTree = {}
-CategoryModifierTree.__index = CategoryModifierTree
-CategoryModifierTree.className = "CategoryModifierTree"
-setmetatable(CategoryModifierTree, {__index = CategoryPrivateTree})
-
-function CategoryModifierTree:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.commonStrings = CommonStrings.getInstance()
-    self.directory = Directory.getInstance()
-end
-
-
-function CategoryModifierTree.new(categoryFactoryInterface)
-    local self = setmetatable(CategoryPrivateTree.new(categoryFactoryInterface), CategoryModifierTree)
-    self:_init_fields()
-        -- super(...) made self above
-        if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().CATEGORY) then
-            self.logUtil:putF(self.commonStrings.START, self, "CategoryModifierTree(CategoryFactoryInterface categoryFactoryInterface)")
-        end
-    return self
-end
-
-
-function CategoryModifierTree:insert(parentCategoryInterface, newChildCategoryInterface)
-        local try_ok, try_error = pcall(function()
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().CATEGORY) then
-                self.logUtil:putF("Inserting", self, "insert()")
-            end
-            if parentCategoryInterface:isValid() then
-                parentCategoryInterface:addChild(newChildCategoryInterface)
-                local directoryToBeCreatedAbPath = AbPath.new(tostring(newChildCategoryInterface:getRootFilePath()) .. tostring(newChildCategoryInterface:getPath()), StringUtil.getInstance().EMPTY_STRING)
-                self.directory:create(directoryToBeCreatedAbPath)
-                if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().CATEGORY) then
-                    self.logUtil:putF("Saving", self, "insert()")
-                end
-                self:save(parentCategoryInterface)
-                self:save(newChildCategoryInterface)
-            else
-                error(java_exception("Exception", "Will Not Add Null Category"), 0)
-            end
-        end)
-        if not try_ok then
-            local e = try_error
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLLOGGING) then
-                self.logUtil:put(self.commonStrings.FAILURE, self, "insert", e)
-            end
-        end
-end
+(define (CategoryModifierTree.jinit_1 this _categoryFactoryInterface)
+  (CategoryPrivateTree.jinit_1 this _categoryFactoryInterface)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    (set-field! f_directory this (Directory.jm_getInstance_0))
+    (let ()
+      (let/ec jreturn
+        (void)
+        (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_CATEGORY (LogConfigTypeFactory.jm_getInstance_0)))
+            (begin
+            (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.get-field f_START (JR.get-field f_commonStrings this)) this "CategoryModifierTree(CategoryFactoryInterface categoryFactoryInterface)"))))))
+(define (CategoryModifierTree.jnew_1 _categoryFactoryInterface)
+  (JR.clinitChain CategoryPrivateTree%)
+  (define this (new CategoryModifierTree% [jclass "CategoryModifierTree"]))
+  (CategoryModifierTree.jinit_1 this _categoryFactoryInterface)
+  this)
 
 
-function CategoryModifierTree:delete(parentCategoryInterface, existingChildCategoryInterface)
-        local try_ok, try_error = pcall(function()
-            if parentCategoryInterface:isValid() then
-                parentCategoryInterface:addChild(existingChildCategoryInterface)
-                local directoryToBeDeletedAbPath = AbPath.new(tostring(existingChildCategoryInterface:getRootFilePath()) .. tostring(existingChildCategoryInterface:getPath()), StringUtil.getInstance().EMPTY_STRING)
-                self:delete(existingChildCategoryInterface)
-                parentCategoryInterface:removeChild(existingChildCategoryInterface)
-                self:save(parentCategoryInterface)
-                self.directory:remove(directoryToBeDeletedAbPath)
-            else
-                error(java_exception("Exception", "Will Not Add Null Category"), 0)
-            end
-        end)
-        if not try_ok then
-            local e = try_error
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLLOGGING) then
-                self.logUtil:put(self.commonStrings.FAILURE, self, self.commonStrings.delete, e)
-            end
-        end
-end
-
-return CategoryModifierTree
 

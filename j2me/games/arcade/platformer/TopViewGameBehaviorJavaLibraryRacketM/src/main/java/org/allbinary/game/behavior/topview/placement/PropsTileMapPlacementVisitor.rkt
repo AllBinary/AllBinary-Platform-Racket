@@ -26,14 +26,15 @@
 (define PropsTileMapPlacementVisitor%
   (class TileMapPlacementVisitor%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.behavior.topview.placement.PropsTileMapPlacementVisitor")
     (field [f_logUtil JR.null])
     (field [f_randomFactory JR.null])
     (define/override (jm_visit_2 _lastMap _mapData)
     (let ([_layerIndex JR.null][_tileLayer JR.null][_mapArray JR.null][_size JR.null][_size2 JR.null][_randomInt JR.null][_index2 JR.null][_index JR.null])
       (let/ec jreturn
         (set! _layerIndex 0)
-        (set! _tileLayer (send _lastMap jm_getLayer_1 _layerIndex))
-        (set! _mapArray (send _tileLayer jm_getMapArray_0))
+        (set! _tileLayer (JR.send _lastMap jm_getLayer_1 _layerIndex))
+        (set! _mapArray (JR.send _tileLayer jm_getMapArray_0))
         (set! _size (JR.length _mapData))
         (set! _size2 (JR.length (vector-ref _mapData 0)))
         (begin
@@ -48,12 +49,12 @@
                     (begin
                     (void))
                     (begin
-                    (send this jm_visit2_4 _mapArray _mapData _index _index2)))
+                    (JR.send this jm_visit2_4 _mapArray _mapData _index _index2)))
                 (when (= (remainder _index 7) 0)
                     (begin
                     (if (eq? (vector-ref (vector-ref _mapArray _index) _index2) 19)
                         (begin
-                        (set! _randomInt (send (get-field f_randomFactory this) jm_getAbsoluteNextIntAllowZero_1 3))
+                        (set! _randomInt (JR.send (JR.get-field f_randomFactory this) jm_getAbsoluteNextIntAllowZero_1 3))
                         (if (= _randomInt 0)
                             (begin
                             (vector-set! (vector-ref _mapData _index) _index2 1))
@@ -65,7 +66,7 @@
                             (vector-set! (vector-ref _mapData _index) _index2 97))))))
                         (when (eq? (vector-ref (vector-ref _mapArray _index) _index2) 17)
                         (begin
-                        (set! _randomInt (send (get-field f_randomFactory this) jm_getAbsoluteNextIntAllowZero_1 3))
+                        (set! _randomInt (JR.send (JR.get-field f_randomFactory this) jm_getAbsoluteNextIntAllowZero_1 3))
                         (if (= _randomInt 0)
                             (begin
                             (vector-set! (vector-ref _mapData _index) _index2 17))
@@ -79,7 +80,7 @@
                     (begin
                     (when (eq? (vector-ref (vector-ref _mapArray _index) _index2) 34)
                         (begin
-                        (set! _randomInt (send (get-field f_randomFactory this) jm_getAbsoluteNextIntAllowZero_1 4))
+                        (set! _randomInt (JR.send (JR.get-field f_randomFactory this) jm_getAbsoluteNextIntAllowZero_1 4))
                         (if (= _randomInt 0)
                             (begin
                             (vector-set! (vector-ref _mapData _index) _index2 33))
@@ -136,6 +137,7 @@
             (set! _countX (JR.i32 (+ _countX 1))))
                 (set! _index4 (JR.i32 (- _index4 1))) (jloop))))))))))
 (define (PropsTileMapPlacementVisitor.jclassValue) PropsTileMapPlacementVisitor%)
+(JR.registerType "PropsTileMapPlacementVisitor" PropsTileMapPlacementVisitor%)
 
 (JR.registerClass! PropsTileMapPlacementVisitor% TileMapPlacementVisitor% #f)
 

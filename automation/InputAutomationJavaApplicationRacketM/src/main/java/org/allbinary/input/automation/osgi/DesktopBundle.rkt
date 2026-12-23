@@ -1,71 +1,68 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.input.automation.osgi
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.input.automation.osgi
 
--- local swing = require("javax.swing")
-local Bundle = require("org.osgi.framework.Bundle")
-local BundleContext = require("org.osgi.framework.BundleContext")
-local InputAutomationBundleActivator = require("bundle.input.automation.InputAutomationBundleActivator")
-local BasicTextJDialog = require("org.allbinary.gui.dialog.BasicTextJDialog")
+(require racket/class racket/lazy-require
+  "../../../../../allbinary_java.rkt")
+(lazy-require ["../../../../../bundle/input/automation/InputAutomationBundleActivator.rkt" (InputAutomationBundleActivator.jm_getBundleContext_0)])
+(lazy-require ["../../../../../org/allbinary/gui/dialog/BasicTextJDialog.rkt" (BasicTextJDialog.jnew_1)])
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define DesktopBundle%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.input.automation.osgi.DesktopBundle")
+    (field [f_bundle JR.null])
+    (define/public (jm_start_0)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_bundle this) jm_start_0))))))
+(define (DesktopBundle.jclassValue) DesktopBundle%)
+(JR.registerType "DesktopBundle" DesktopBundle%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define DesktopBundle.jcell_DESKTOP_SYMBOLIC_NAME 'jnone)
+(define (DesktopBundle.jstatic_DESKTOP_SYMBOLIC_NAME)
+  (when (eq? DesktopBundle.jcell_DESKTOP_SYMBOLIC_NAME 'jnone) (set! DesktopBundle.jcell_DESKTOP_SYMBOLIC_NAME "org.knopflerfish.bundle.desktop"))
+  DesktopBundle.jcell_DESKTOP_SYMBOLIC_NAME)
+(define (DesktopBundle.jsetstatic_DESKTOP_SYMBOLIC_NAME value) (set! DesktopBundle.jcell_DESKTOP_SYMBOLIC_NAME value))
 
-local DesktopBundle = {}
-DesktopBundle.__index = DesktopBundle
-DesktopBundle.className = "DesktopBundle"
-
-function DesktopBundle:_init_fields()
-    self.bundle = nil
-end
-
-
-function DesktopBundle.new()
-    local self = setmetatable({}, DesktopBundle)
-    self:_init_fields()
-        local bundleContext = InputAutomationBundleActivator.getBundleContext()
-        if bundleContext ~= nil then
-            local bundleArray = bundleContext:getBundles()
-            for index = 0, (bundleArray.n or #bundleArray) - 1 do
-                local bundle = bundleArray[index + 1]
-                local symbolicName = bundle:getSymbolicName()
-                if ((symbolicName < DesktopBundle.DESKTOP_SYMBOLIC_NAME and -1) or (symbolicName > DesktopBundle.DESKTOP_SYMBOLIC_NAME and 1) or 0) == 0 then
-                    self.bundle = bundle
-                end
-            end
-        else
-            local textJDialog = BasicTextJDialog.new("BundlContext is Null")
-            textJDialog:setVisible(true)
-        end
-    return self
-end
+(define (DesktopBundle.jinit_0 this)
+    
+    (let ([_bundleContext JR.null][_textJDialog JR.null][_bundleArray JR.null][_bundle JR.null][_symbolicName JR.null][_index JR.null])
+      (let/ec jreturn
+        (set! _bundleContext (InputAutomationBundleActivator.jm_getBundleContext_0))
+        (if (not (JR.null? _bundleContext))
+            (begin
+            (set! _bundleArray (JR.send _bundleContext jm_getBundles_0))
+            (begin
+                (set! _index 0)
+                (let/ec jbreak (let jloop () (when (< _index (JR.length _bundleArray))
+                    (let/ec jcontinue
+                (set! _bundle (vector-ref _bundleArray _index))
+                (set! _symbolicName (JR.send _bundle jm_getSymbolicName_0))
+                (when (eq? (JR.compareTo _symbolicName (DesktopBundle.jstatic_DESKTOP_SYMBOLIC_NAME)) 0)
+                    (begin
+                    (JR.set-field! f_bundle this _bundle))))
+                    (set! _index (JR.i32 (+ _index 1))) (jloop))))))
+            (begin
+            (set! _textJDialog (BasicTextJDialog.jnew_1 "BundlContext is Null"))
+            (JR.send _textJDialog jm_setVisible_1 #t))))))
+(define (DesktopBundle.jnew_0)
+  (define this (new DesktopBundle% [jclass "DesktopBundle"]))
+  (DesktopBundle.jinit_0 this)
+  this)
 
 
--- throws Exception
-function DesktopBundle:start()
-        self.bundle:start()
-end
-
-DesktopBundle.DESKTOP_SYMBOLIC_NAME = "org.knopflerfish.bundle.desktop"
-
-return DesktopBundle
 

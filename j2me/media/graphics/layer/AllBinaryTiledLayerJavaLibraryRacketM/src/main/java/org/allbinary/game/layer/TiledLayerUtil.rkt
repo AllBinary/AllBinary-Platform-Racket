@@ -21,11 +21,12 @@
 (define TiledLayerUtil%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.layer.TiledLayerUtil")
     (define/public (jm_keepOnBorderdMapX_4 _terrainTiledLayer _x _width _mapBorderBufferWidth)
     (let ([_newX JR.null][_maxRight JR.null])
       (let/ec jreturn
         (set! _newX _x)
-        (set! _maxRight (JR.i32 (- (JR.i32 (- (send _terrainTiledLayer jm_getWidth_0) _width)) _mapBorderBufferWidth)))
+        (set! _maxRight (JR.i32 (- (JR.i32 (- (JR.send _terrainTiledLayer jm_getWidth_0) _width)) _mapBorderBufferWidth)))
         (when (> (JR.i32 (+ _x _width)) _maxRight)
             (begin
             (set! _newX _maxRight)))
@@ -37,7 +38,7 @@
     (let ([_newY JR.null][_maxBottom JR.null])
       (let/ec jreturn
         (set! _newY _y)
-        (set! _maxBottom (JR.i32 (- (JR.i32 (- (send _terrainTiledLayer jm_getHeight_0) _height)) _mapBorderBufferHeight)))
+        (set! _maxBottom (JR.i32 (- (JR.i32 (- (JR.send _terrainTiledLayer jm_getHeight_0) _height)) _mapBorderBufferHeight)))
         (when (> (JR.i32 (+ _y _height)) _maxBottom)
             (begin
             (set! _newY _maxBottom)))
@@ -49,7 +50,7 @@
     (let ([_newX JR.null][_maxRight JR.null])
       (let/ec jreturn
         (set! _newX _x)
-        (set! _maxRight (JR.i32 (- (send _terrainTiledLayer jm_getWidth_0) _width)))
+        (set! _maxRight (JR.i32 (- (JR.send _terrainTiledLayer jm_getWidth_0) _width)))
         (when (>= _x _maxRight)
             (begin
             (set! _newX _maxRight)))
@@ -61,7 +62,7 @@
     (let ([_newY JR.null][_maxBottom JR.null])
       (let/ec jreturn
         (set! _newY _y)
-        (set! _maxBottom (JR.i32 (- (send _terrainTiledLayer jm_getHeight_0) _height)))
+        (set! _maxBottom (JR.i32 (- (JR.send _terrainTiledLayer jm_getHeight_0) _height)))
         (when (>= _y _maxBottom)
             (begin
             (set! _newY _maxBottom)))
@@ -70,6 +71,7 @@
             (set! _newY 0)))
         (jreturn _newY))))))
 (define (TiledLayerUtil.jclassValue) TiledLayerUtil%)
+(JR.registerType "TiledLayerUtil" TiledLayerUtil%)
 
 (define TiledLayerUtil.jcell_instance 'jnone)
 (define (TiledLayerUtil.jstatic_instance)

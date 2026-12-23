@@ -24,11 +24,13 @@
 (define RTSGameLayerPositionFinder%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.input.RTSGameLayerPositionFinder")
     (define/public (jm_getLayerInterface_1 _geographicMapCellPosition)
     (let ()
       (let/ec jreturn
-        (jreturn (send (DropCellPositionHistory.jm_getInstance_0) jm_getLayerInterface_1 _geographicMapCellPosition)))))))
+        (jreturn (JR.send (DropCellPositionHistory.jm_getInstance_0) jm_getLayerInterface_1 _geographicMapCellPosition)))))))
 (define (RTSGameLayerPositionFinder.jclassValue) RTSGameLayerPositionFinder%)
+(JR.registerType "RTSGameLayerPositionFinder" RTSGameLayerPositionFinder%)
 
 (define RTSGameLayerPositionFinder.jcell_instance 'jnone)
 (define (RTSGameLayerPositionFinder.jstatic_instance)

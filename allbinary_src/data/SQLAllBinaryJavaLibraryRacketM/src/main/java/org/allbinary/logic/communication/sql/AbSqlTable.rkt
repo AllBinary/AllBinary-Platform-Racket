@@ -1,101 +1,93 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.logic.communication.sql
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.communication.sql
 
-local DbConnectionInfo = require("org.allbinary.business.init.db.DbConnectionInfo")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local AbSqlBasic = require("org.allbinary.logic.communication.sql.AbSqlBasic")
+(require racket/class racket/lazy-require
+  "../../../../../allbinary_java.rkt"
+  "./AbSqlBasic.rkt")
+(lazy-require ["../../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.rkt" (LogConfigTypeFactory.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.rkt" (LogConfigTypes.jstatic_LOGGING)])
+(provide (all-defined-out))
+(provide (all-from-out "./AbSqlBasic.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define AbSqlTable%
+  (class AbSqlBasic%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.communication.sql.AbSqlTable")
+    (field [f_tableName JR.null])
+    (field [f_METHOD_CREATED_TABLE JR.null])
+    (field [f_METHOD_DROP_TABLE JR.null])
+    (field [f_TABLE_CREATION_SUCCESS JR.null])
+    (field [f_DROPPED_SUCCESS JR.null])
+    (define/public (jm_setTableName_1 _tableName)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_tableName this _tableName))))
+    (define/public (jm_getTableName_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_tableName this)))))
+    (define/public (jm_createTable_1 _data)
+    (let ()
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLLOGGINGERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.concat (JR.concat (JR.concat "Table Creation Failed: " (JR.get-field f_tableName this)) " with statement: ") _data) this (JR.get-field f_METHOD_CREATED_TABLE this) _e)))
+            (jreturn (JR.concat (JR.concat "Failed to Create " (JR.get-field f_tableName this)) " table."))))])
+            (JR.send this jm_executeSQLStatement_1 _data)
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLLOGGING (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat (JR.concat (JR.concat (JR.get-field f_TABLE_CREATION_SUCCESS this) (JR.get-field f_tableName this)) " with statement: ") _data) this (JR.get-field f_METHOD_CREATED_TABLE this))))
+            (jreturn (JR.concat (JR.get-field f_tableName this) (JR.get-field f_CREATE_RETURN (JR.get-field f_sqlStrings this))))))))
+    (define/public (jm_dropTable_0)
+    (let ([_sqlStatement JR.null])
+      (let/ec jreturn
+        (set! _sqlStatement (JR.concat (JR.get-field f_DROP_TABLE (JR.get-field f_sqlStrings this)) (JR.get-field f_tableName this)))
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLLOGGINGERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.concat (JR.str (JR.get-field f_FAILED_SQL_STATEMENT this)) _sqlStatement) this (JR.get-field f_METHOD_DROP_TABLE this) _e)))
+            (jreturn (JR.concat (JR.concat "Failed to Drop " (JR.get-field f_tableName this)) " table."))))])
+            (JR.send this jm_executeSQLStatement_1 _sqlStatement)
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLLOGGING (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat (JR.str (JR.get-field f_SUCCESS_SQL_STATEMENT this)) _sqlStatement) this (JR.get-field f_METHOD_DROP_TABLE this))))
+            (jreturn (JR.concat (JR.get-field f_tableName this) (JR.get-field f_DROPPED_SUCCESS this)))))))))
+(define (AbSqlTable.jclassValue) AbSqlTable%)
+(JR.registerType "AbSqlTable" AbSqlTable%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! AbSqlTable% AbSqlBasic% #f)
 
-local AbSqlTable = {}
-AbSqlTable.__index = AbSqlTable
-AbSqlTable.className = "AbSqlTable"
-setmetatable(AbSqlTable, {__index = AbSqlBasic})
-
-function AbSqlTable:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.tableName = nil
-    self.METHOD_CREATED_TABLE = "createTable()"
-    self.METHOD_DROP_TABLE = "dropTable()"
-    self.TABLE_CREATION_SUCCESS = "Table Creation Successful: "
-    self.DROPPED_SUCCESS = " Dropped Successfully"
-end
-
-
-function AbSqlTable.new(databaseConnectionInfoInterface)
-    local self = setmetatable(AbSqlBasic.new(databaseConnectionInfoInterface), AbSqlTable)
-    self:_init_fields()
-        -- super(...) made self above
-    return self
-end
+(define (AbSqlTable.jinit_1 this _databaseConnectionInfoInterface)
+  (AbSqlBasic.jinit_1 this _databaseConnectionInfoInterface)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    
+    (set-field! f_METHOD_CREATED_TABLE this "createTable()")
+    (set-field! f_METHOD_DROP_TABLE this "dropTable()")
+    (set-field! f_TABLE_CREATION_SUCCESS this "Table Creation Successful: ")
+    (set-field! f_DROPPED_SUCCESS this " Dropped Successfully")
+    (let ()
+      (let/ec jreturn
+        (void))))
+(define (AbSqlTable.jnew_1 _databaseConnectionInfoInterface)
+  (JR.clinitChain AbSqlBasic%)
+  (define this (new AbSqlTable% [jclass "AbSqlTable"]))
+  (AbSqlTable.jinit_1 this _databaseConnectionInfoInterface)
+  this)
 
 
-function AbSqlTable:setTableName(tableName)
-        self.tableName = tableName
-end
-
-
-function AbSqlTable:getTableName()
-        return self.tableName
-end
-
-
-function AbSqlTable:createTable(data)
-        local try_ok, try_error = pcall(function()
-            self:executeSQLStatement(data)
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLLOGGING) then
-                self.logUtil:putF(self.TABLE_CREATION_SUCCESS .. self.tableName .. " with statement: " .. data, self, self.METHOD_CREATED_TABLE)
-            end
-            return self.tableName .. tostring(self.sqlStrings.CREATE_RETURN)
-        end)
-        if not try_ok then
-            local e = try_error
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLLOGGINGERROR) then
-                self.logUtil:put("Table Creation Failed: " .. self.tableName .. " with statement: " .. data, self, self.METHOD_CREATED_TABLE, e)
-            end
-            return "Failed to Create " .. self.tableName .. " table."
-        end
-end
-
-
-function AbSqlTable:dropTable()
-        local sqlStatement = tostring(self.sqlStrings.DROP_TABLE) .. self.tableName
-        local try_ok, try_error = pcall(function()
-            self:executeSQLStatement(sqlStatement)
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLLOGGING) then
-                self.logUtil:putF(tostring(self.SUCCESS_SQL_STATEMENT) .. sqlStatement, self, self.METHOD_DROP_TABLE)
-            end
-            return self.tableName .. self.DROPPED_SUCCESS
-        end)
-        if not try_ok then
-            local e = try_error
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLLOGGINGERROR) then
-                self.logUtil:put(tostring(self.FAILED_SQL_STATEMENT) .. sqlStatement, self, self.METHOD_DROP_TABLE, e)
-            end
-            return "Failed to Drop " .. self.tableName .. " table."
-        end
-end
-
-return AbSqlTable
 

@@ -23,8 +23,10 @@
 (define UnitGameInputProcessor%
   (class GameInputProcessor%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.layer.unit.UnitGameInputProcessor")
     (field [f_unitLayer JR.null])))
 (define (UnitGameInputProcessor.jclassValue) UnitGameInputProcessor%)
+(JR.registerType "UnitGameInputProcessor" UnitGameInputProcessor%)
 
 (JR.registerClass! UnitGameInputProcessor% GameInputProcessor% #f)
 
@@ -33,7 +35,7 @@
     
     (let ()
       (let/ec jreturn
-        (set-field! f_unitLayer this _unitLayer))))
+        (JR.set-field! f_unitLayer this _unitLayer))))
 (define (UnitGameInputProcessor.jnew_1 _unitLayer)
   (JR.clinitChain GameInputProcessor%)
   (define this (new UnitGameInputProcessor% [jclass "UnitGameInputProcessor"]))

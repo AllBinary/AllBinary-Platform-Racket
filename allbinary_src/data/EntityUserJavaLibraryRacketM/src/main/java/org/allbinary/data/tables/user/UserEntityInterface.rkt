@@ -1,98 +1,59 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.data.tables.user
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.data.tables.user
 
--- local HashMap = require("java.util.HashMap")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
-local StoreFrontInterface = require("org.allbinary.business.context.modules.storefront.StoreFrontInterface")
-local UserInterface = require("org.allbinary.business.user.UserInterface")
-local UserRole = require("org.allbinary.business.user.role.UserRole")
-local BasicDataTableInterface = require("org.allbinary.data.tables.BasicDataTableInterface")
+(require racket/class racket/lazy-require
+  "../../../../../allbinary_java.rkt"
+  "../../../../../java/util/HashMap.rkt"
+  "../../../../../org/allbinary/data/tables/BasicDataTableInterface.rkt")
+(provide (all-defined-out))
+(provide (all-from-out "../../../../../org/allbinary/data/tables/BasicDataTableInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define UserEntityInterface%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.data.tables.user.UserEntityInterface")
+    (define/public (jm_getAdministrators_0)
+      (raise (JR.newException "AbstractMethodError" "getAdministrators")))
+    (define/public (jm_getStoreManagers_1 _storeFrontInterface)
+      (raise (JR.newException "AbstractMethodError" "getStoreManagers")))
+    (define/public (jm_getCustomers_0)
+      (raise (JR.newException "AbstractMethodError" "getCustomers")))
+    (define/public (jm_getUsersWithRole_1 _userRole)
+      (raise (JR.newException "AbstractMethodError" "getUsersWithRole")))
+    (define/public (jm_getUsers_1 _storeFrontInterface)
+      (raise (JR.newException "AbstractMethodError" "getUsers")))
+    (define/public (jm_getUser_1 _userName)
+      (raise (JR.newException "AbstractMethodError" "getUser")))
+    (define/public (jm_login_2 _userName _password)
+      (raise (JR.newException "AbstractMethodError" "login")))
+    (define/public (jm_deleteWhere_2 _key _value)
+      (raise (JR.newException "AbstractMethodError" "deleteWhere")))
+    (define/public (jm_insert_1 _values)
+      (raise (JR.newException "AbstractMethodError" "insert")))
+    (define/public (jm_update_2 _userName _updatedValues)
+      (raise (JR.newException "AbstractMethodError" "update")))))
+(define (UserEntityInterface.jclassValue) UserEntityInterface%)
+(JR.registerType "UserEntityInterface" UserEntityInterface%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
--- Java interface
-local UserEntityInterface = {}
-UserEntityInterface.__index = UserEntityInterface
-UserEntityInterface.className = "UserEntityInterface"
-setmetatable(UserEntityInterface, {__index = BasicDataTableInterface})
-
-
--- throws Exception
-function UserEntityInterface:getAdministrators()
-    error("abstract method getAdministrators")
-end
-
-
--- throws Exception
-function UserEntityInterface:getStoreManagers(storeFrontInterface)
-    error("abstract method getStoreManagers")
-end
-
-
--- throws Exception
-function UserEntityInterface:getCustomers()
-    error("abstract method getCustomers")
-end
-
-
--- throws Exception
-function UserEntityInterface:getUsersWithRole(userRole)
-    error("abstract method getUsersWithRole")
-end
+(define (UserEntityInterface.jinit_0 this)
+  (void))
+(define (UserEntityInterface.jnew_0)
+  (define this (new UserEntityInterface% [jclass "UserEntityInterface"]))
+  (UserEntityInterface.jinit_0 this)
+  this)
 
 
--- throws Exception
-function UserEntityInterface:getUsers(storeFrontInterface)
-    error("abstract method getUsers")
-end
-
-
--- throws Exception
-function UserEntityInterface:getUser(userName)
-    error("abstract method getUser")
-end
-
-
-function UserEntityInterface:login(userName, password)
-    error("abstract method login")
-end
-
-
-function UserEntityInterface:deleteWhere(key, value)
-    error("abstract method deleteWhere")
-end
-
-
-function UserEntityInterface:insert(values)
-    error("abstract method insert")
-end
-
-
-function UserEntityInterface:update(userName, updatedValues)
-    error("abstract method update")
-end
-
-return UserEntityInterface
 

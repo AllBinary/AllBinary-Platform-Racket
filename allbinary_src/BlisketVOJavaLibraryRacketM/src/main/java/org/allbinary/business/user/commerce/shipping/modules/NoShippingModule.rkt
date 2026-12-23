@@ -1,65 +1,59 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.business.user.commerce.shipping.modules
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.business.user.commerce.shipping.modules
 
-local OrderInterface = require("org.allbinary.business.user.commerce.inventory.order.OrderInterface")
-local Money = require("org.allbinary.business.user.commerce.money.Money")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
-local ShippingInterface = require("org.allbinary.business.user.commerce.shipping.modules.ShippingInterface")
+(require racket/class racket/lazy-require
+  "../../../../../../../allbinary_java.rkt"
+  "./ShippingInterface.rkt")
+(lazy-require ["../../../../../../../org/allbinary/business/user/commerce/money/Money.rkt" (Money.jnew_0)])
+(lazy-require ["../../../../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
+(provide (all-defined-out))
+(provide (all-from-out "./ShippingInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define NoShippingModule%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.business.user.commerce.shipping.modules.NoShippingModule")
+    (field [f_commonStrings JR.null])
+    (field [f_name JR.null])
+    (field [f_description JR.null])
+    (define/public (jm_getCost_1 _order)
+    (let ()
+      (let/ec jreturn
+        (jreturn (Money.jnew_0)))))
+    (define/public (jm_getDescription_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_description this)))))
+    (define/public (jm_getName_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_name this)))))))
+(define (NoShippingModule.jclassValue) NoShippingModule%)
+(JR.registerType "NoShippingModule" NoShippingModule%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local NoShippingModule = {}
-NoShippingModule.__index = NoShippingModule
-NoShippingModule.className = "NoShippingModule"
-
-function NoShippingModule:_init_fields()
-    self.commonStrings = CommonStrings.getInstance()
-    self.name = "No Shipping"
-    self.description = "This shipping method is for items that are not shipped."
-end
-
-
-function NoShippingModule.new()
-    local self = setmetatable({}, NoShippingModule)
-    self:_init_fields()
-    return self
-end
-
-
-function NoShippingModule:getCost(order)
-        return Money.new()
-end
-
-
-function NoShippingModule:getDescription()
-        return self.description
-end
+(define (NoShippingModule.jinit_0 this)
+    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    (set-field! f_name this "No Shipping")
+    (set-field! f_description this "This shipping method is for items that are not shipped.")
+    (let ()
+      (let/ec jreturn (void))))
+(define (NoShippingModule.jnew_0)
+  (define this (new NoShippingModule% [jclass "NoShippingModule"]))
+  (NoShippingModule.jinit_0 this)
+  this)
 
 
-function NoShippingModule:getName()
-        return self.name
-end
-
-return NoShippingModule
 

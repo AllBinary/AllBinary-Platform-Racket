@@ -1,171 +1,163 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package admin.taghelpers
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package admin.taghelpers
 
--- local Calendar = require("java.util.Calendar")
--- local HashMap = require("java.util.HashMap")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
--- local HttpServletRequest = require("javax.servlet.http.HttpServletRequest")
--- local PageContext = require("javax.servlet.jsp.PageContext")
-local EntryData = require("org.allbinary.business.entry.EntryData")
-local BasicItemData = require("org.allbinary.business.user.commerce.inventory.item.BasicItemData")
-local SpecialItemData = require("org.allbinary.business.user.commerce.inventory.item.special.SpecialItemData")
-local SpecialItemsEntityFactory = require("org.allbinary.data.tables.user.commerce.inventory.item.special.SpecialItemsEntityFactory")
-local StdUtil = require("org.allbinary.logic.StdUtil")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local CommonSeps = require("org.allbinary.string.CommonSeps")
-local ModifyTable = require("admin.taghelpers.ModifyTable")
+(require racket/class racket/lazy-require
+  "../../allbinary_java.rkt"
+  "../../java/util/Calendar.rkt"
+  "../../java/util/HashMap.rkt"
+  "../../java/lang/Long.rkt"
+  "./ModifyTable.rkt")
+(lazy-require ["../../org/allbinary/util/BasicArrayListD.rkt" (BasicArrayListD.jnew_0)])
+(lazy-require ["../../org/allbinary/business/entry/EntryData.rkt" (EntryData.jm_getInstance_0)])
+(lazy-require ["../../org/allbinary/business/user/commerce/inventory/item/BasicItemData.rkt" (BasicItemData.jm_getInstance_0)])
+(lazy-require ["../../org/allbinary/business/user/commerce/inventory/item/special/SpecialItemData.rkt" (SpecialItemData.jstatic_START_TIME SpecialItemData.jstatic_END_TIME)])
+(lazy-require ["../../org/allbinary/data/tables/user/commerce/inventory/item/special/SpecialItemsEntityFactory.rkt" (SpecialItemsEntityFactory.jm_getInstance_0)])
+(lazy-require ["../../org/allbinary/logic/StdUtil.rkt" (StdUtil.jm_getInstance_0)])
+(lazy-require ["../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../org/allbinary/logic/string/StringMaker.rkt" (StringMaker.jnew_0)])
+(lazy-require ["../../org/allbinary/string/CommonSeps.rkt" (CommonSeps.jm_getInstance_0)])
+(lazy-require ["../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.rkt" (LogConfigTypeFactory.jm_getInstance_0)])
+(lazy-require ["../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.rkt" (LogConfigTypes.jstatic_LOGGING)])
+(provide (all-defined-out))
+(provide (all-from-out "./ModifyTable.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define SpecialItemsRequestHelper%
+  (class ModifyTable%
+    (super-new)
+    (define/override (jm_getClass_0) "admin.taghelpers.SpecialItemsRequestHelper")
+    (field [f_logUtil JR.null])
+    (field [f_basicItemData JR.null])
+    (field [f_request JR.null])
+    (field [f_id JR.null])
+    (field [f_enabled JR.null])
+    (field [f_number JR.null])
+    (field [f_startTime JR.null])
+    (field [f_endTime JR.null])
+    (field [f_price JR.null])
+    (field [f_timeEntered JR.null])
+    (field [f_lastModified JR.null])
+    (define/public (jm_getFormData_0)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_id this (JR.send (JR.get-field f_request this) jm_getParameter_1 (JR.get-field f_ID (JR.get-field f_basicItemData this))))
+        (JR.set-field! f_number this (JR.send (JR.get-field f_request this) jm_getParameter_1 (JR.get-field f_NUMBER (JR.get-field f_basicItemData this))))
+        (JR.set-field! f_enabled this (JR.send (JR.get-field f_request this) jm_getParameter_1 (JR.get-field f_ENABLE (EntryData.jm_getInstance_0))))
+        (JR.set-field! f_startTime this (JR.send (JR.get-field f_request this) jm_getParameter_1 (SpecialItemData.jstatic_START_TIME)))
+        (JR.set-field! f_endTime this (JR.send (JR.get-field f_request this) jm_getParameter_1 (SpecialItemData.jstatic_END_TIME)))
+        (JR.set-field! f_price this (JR.send (JR.get-field f_request this) jm_getParameter_1 (JR.get-field f_PRICE (JR.get-field f_basicItemData this))))
+        (JR.set-field! f_timeEntered this (JR.send (JR.get-field f_request this) jm_getParameter_1 (JR.get-field f_TIMECREATED (EntryData.jm_getInstance_0))))
+        (JR.set-field! f_lastModified this (JR.send (JR.get-field f_request this) jm_getParameter_1 (JR.get-field f_LASTMODIFIED (EntryData.jm_getInstance_0)))))))
+    (define/public (jm_getHashMap_0)
+    (let ([_values JR.null][_calendar JR.null][_time JR.null])
+      (let/ec jreturn
+        (set! _values (JR.send (StdUtil.jm_getInstance_0) jm_createHashMap_0))
+        (JR.send _values jm_put_2 (JR.get-field f_ID (JR.get-field f_basicItemData this)) (JR.get-field f_id this))
+        (JR.send _values jm_put_2 (JR.get-field f_NUMBER (JR.get-field f_basicItemData this)) (JR.get-field f_number this))
+        (JR.send _values jm_put_2 (JR.get-field f_ENABLE (EntryData.jm_getInstance_0)) (JR.get-field f_enabled this))
+        (JR.send _values jm_put_2 (SpecialItemData.jstatic_START_TIME) (JR.get-field f_startTime this))
+        (JR.send _values jm_put_2 (SpecialItemData.jstatic_END_TIME) (JR.get-field f_endTime this))
+        (JR.send _values jm_put_2 (JR.get-field f_PRICE (JR.get-field f_basicItemData this)) (JR.get-field f_price this))
+        (set! _calendar (Calendar.jm_getInstance_0))
+        (set! _time (JR.copyString (JR.str (JR.send _calendar jm_getTimeInMillis_0))))
+        (JR.send _values jm_put_2 (JR.get-field f_LASTMODIFIED (EntryData.jm_getInstance_0)) _time)
+        (jreturn _values))))
+    (define/override (jm_insert_0)
+    (let ([_calendar JR.null][_time JR.null][_values JR.null][_success JR.null][_error JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (set! _error (JR.concat (JR.concat "Failed to insert " (JR.get-field f_id this)) " into items table"))
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLTAGSERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this "inserts()" _e)))
+            (jreturn _error)))])
+            (set! _calendar (Calendar.jm_getInstance_0))
+            (set! _time (JR.copyString (JR.str (JR.send _calendar jm_getTimeInMillis_0))))
+            (set! _values (BasicArrayListD.jnew_0))
+            (JR.send _values jm_add_1 (JR.get-field f_id this))
+            (JR.send _values jm_add_1 (JR.get-field f_number this))
+            (JR.send _values jm_add_1 (JR.get-field f_enabled this))
+            (JR.send _values jm_add_1 (JR.get-field f_startTime this))
+            (JR.send _values jm_add_1 (JR.get-field f_endTime this))
+            (JR.send _values jm_add_1 (JR.get-field f_price this))
+            (JR.send _values jm_add_1 _time)
+            (JR.send _values jm_add_1 _time)
+            (JR.send (JR.send (SpecialItemsEntityFactory.jm_getInstance_0) jm_getSpecialItemsEntityInstance_0) jm_insert_1 _values)
+            (set! _success (JR.concat (JR.concat "Successfully inserted " (JR.get-field f_id this)) " into items table"))
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLTAGS (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_putF_3 _success this "insert()")))
+            (jreturn _success)))))
+    (define/override (jm_delete_0)
+    (let ([_success JR.null][_error JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (set! _error "Failed to delete")
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLTAGSERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this "delete()" _e)))
+            (jreturn _error)))])
+            (JR.send (JR.send (SpecialItemsEntityFactory.jm_getInstance_0) jm_getSpecialItemsEntityInstance_0) jm_delete_1 (JR.get-field f_id this))
+            (set! _success "Successfully deleted")
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLTAGS (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_putF_3 _success this "delete()")))
+            (jreturn _success)))))
+    (define/override (jm_update_0)
+    (let ([_success JR.null][_values JR.null][_error JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (set! _error (JR.concat "Failed to update: " (JR.get-field f_id this)))
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLTAGSERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this "update()" _e)))
+            (jreturn _error)))])
+            (set! _success "Update Successful")
+            (set! _values (JR.send this jm_getHashMap_0))
+            (JR.send (JR.send (SpecialItemsEntityFactory.jm_getInstance_0) jm_getSpecialItemsEntityInstance_0) jm_update_1 _values)
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLTAGS (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.send (JR.send (JR.send (JR.send (StringMaker.jnew_0) jm_append_1 (JR.get-field f_id this)) jm_append_1 (JR.get-field f_SPACE (CommonSeps.jm_getInstance_0))) jm_append_1 _success) jm_toString_0) this "update()")))
+            (jreturn _success)))))))
+(define (SpecialItemsRequestHelper.jclassValue) SpecialItemsRequestHelper%)
+(JR.registerType "SpecialItemsRequestHelper" SpecialItemsRequestHelper%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! SpecialItemsRequestHelper% ModifyTable% #f)
 
-local SpecialItemsRequestHelper = {}
-SpecialItemsRequestHelper.__index = SpecialItemsRequestHelper
-SpecialItemsRequestHelper.className = "SpecialItemsRequestHelper"
-setmetatable(SpecialItemsRequestHelper, {__index = ModifyTable})
-
-function SpecialItemsRequestHelper:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.basicItemData = BasicItemData.getInstance()
-    self.request = nil
-    self.id = nil
-    self.enabled = nil
-    self.number = nil
-    self.startTime = nil
-    self.endTime = nil
-    self.price = nil
-    self.timeEntered = nil
-    self.lastModified = nil
-end
-
-
-function SpecialItemsRequestHelper.new(hashMap, pageContext)
-    local self = setmetatable(ModifyTable.new(), SpecialItemsRequestHelper)
-    self:_init_fields()
-        self.request = pageContext:getRequest()
-        self:getFormData()
-    return self
-end
+(define (SpecialItemsRequestHelper.jinit_2 this _hashMap _pageContext)
+  (ModifyTable.jinit_0 this)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_basicItemData this (BasicItemData.jm_getInstance_0))
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_request this (JR.send _pageContext jm_getRequest_0))
+        (JR.send this jm_getFormData_0))))
+(define (SpecialItemsRequestHelper.jnew_2 _hashMap _pageContext)
+  (JR.clinitChain ModifyTable%)
+  (define this (new SpecialItemsRequestHelper% [jclass "SpecialItemsRequestHelper"]))
+  (SpecialItemsRequestHelper.jinit_2 this _hashMap _pageContext)
+  this)
 
 
-function SpecialItemsRequestHelper:getFormData()
-        self.id = self.request:getParameter(self.basicItemData.ID)
-        self.number = self.request:getParameter(self.basicItemData.NUMBER)
-        self.enabled = self.request:getParameter(EntryData.getInstance().ENABLE)
-        self.startTime = self.request:getParameter(SpecialItemData.START_TIME)
-        self.endTime = self.request:getParameter(SpecialItemData.END_TIME)
-        self.price = self.request:getParameter(self.basicItemData.PRICE)
-        self.timeEntered = self.request:getParameter(EntryData.getInstance().TIMECREATED)
-        self.lastModified = self.request:getParameter(EntryData.getInstance().LASTMODIFIED)
-end
-
-
-function SpecialItemsRequestHelper:getHashMap()
-        local values = StdUtil.getInstance():createHashMap()
-        values:put(self.basicItemData.ID, self.id)
-        values:put(self.basicItemData.NUMBER, self.number)
-        values:put(EntryData.getInstance().ENABLE, self.enabled)
-        values:put(SpecialItemData.START_TIME, self.startTime)
-        values:put(SpecialItemData.END_TIME, self.endTime)
-        values:put(self.basicItemData.PRICE, self.price)
-        local calendar = Calendar.getInstance()
-        local time = tostring(tostring(calendar:getTimeInMillis()))
-        values:put(EntryData.getInstance().LASTMODIFIED, time)
-        return values
-end
-
-
-function SpecialItemsRequestHelper:insert()
-        local try_ok, try_error = pcall(function()
-            local calendar = Calendar.getInstance()
-            local time = tostring(tostring(calendar:getTimeInMillis()))
-            local values = BasicArrayListD.new()
-            values:add(self.id)
-            values:add(self.number)
-            values:add(self.enabled)
-            values:add(self.startTime)
-            values:add(self.endTime)
-            values:add(self.price)
-            values:add(time)
-            values:add(time)
-            SpecialItemsEntityFactory.getInstance():getSpecialItemsEntityInstance():insert(values)
-            local success = "Successfully inserted " .. self.id .. " into items table"
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLTAGS) then
-                self.logUtil:putF(success, self, "insert()")
-            end
-            return success
-        end)
-        if not try_ok then
-            local e = try_error
-            local error = "Failed to insert " .. self.id .. " into items table"
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLTAGSERROR) then
-                self.logUtil:put(self.commonStrings.EXCEPTION, self, "inserts()", e)
-            end
-            return error
-        end
-end
-
-
-function SpecialItemsRequestHelper:delete()
-        local try_ok, try_error = pcall(function()
-            SpecialItemsEntityFactory.getInstance():getSpecialItemsEntityInstance():delete(self.id)
-            local success = "Successfully deleted"
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLTAGS) then
-                self.logUtil:putF(success, self, "delete()")
-            end
-            return success
-        end)
-        if not try_ok then
-            local e = try_error
-            local error = "Failed to delete"
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLTAGSERROR) then
-                self.logUtil:put(self.commonStrings.EXCEPTION, self, "delete()", e)
-            end
-            return error
-        end
-end
-
-
-function SpecialItemsRequestHelper:update()
-        local try_ok, try_error = pcall(function()
-            local success = "Update Successful"
-            local values = self:getHashMap()
-            SpecialItemsEntityFactory.getInstance():getSpecialItemsEntityInstance():update(values)
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLTAGS) then
-                self.logUtil:putF(tostring(StringMaker.new():append(self.id):append(CommonSeps.getInstance().SPACE):append(success)), self, "update()")
-            end
-            return success
-        end)
-        if not try_ok then
-            local e = try_error
-            local error = "Failed to update: " .. self.id
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLTAGSERROR) then
-                self.logUtil:put(self.commonStrings.EXCEPTION, self, "update()", e)
-            end
-            return error
-        end
-end
-
-return SpecialItemsRequestHelper
 

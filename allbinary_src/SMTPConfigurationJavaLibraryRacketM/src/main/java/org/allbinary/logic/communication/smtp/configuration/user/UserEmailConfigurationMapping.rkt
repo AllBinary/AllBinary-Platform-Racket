@@ -1,69 +1,60 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.logic.communication.smtp.configuration.user
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.communication.smtp.configuration.user
 
--- local HashMap = require("java.util.HashMap")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
-local TableMappingInterface = require("org.allbinary.data.tables.TableMappingInterface")
-local StdUtil = require("org.allbinary.logic.StdUtil")
+(require racket/class racket/lazy-require
+  "../../../../../../../allbinary_java.rkt"
+  "../../../../../../../java/util/HashMap.rkt"
+  "../../../../../../../org/allbinary/data/tables/TableMappingInterface.rkt")
+(lazy-require ["../../../../../../../org/allbinary/util/BasicArrayListD.rkt" (BasicArrayListD.jnew_0)])
+(lazy-require ["../../../../../../../org/allbinary/logic/StdUtil.rkt" (StdUtil.jm_getInstance_0)])
+(lazy-require ["./UserEmailConfigurationData.rkt" (UserEmailConfigurationData.jstatic_NAME)])
+(provide (all-defined-out))
+(provide (all-from-out "../../../../../../../org/allbinary/data/tables/TableMappingInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define UserEmailConfigurationMapping%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.communication.smtp.configuration.user.UserEmailConfigurationMapping")
+    (field [f_userEmailConfigurationInterface JR.null])
+    (define/public (jm_toHashMap_0)
+    (let ([_hashMap JR.null])
+      (let/ec jreturn
+        (set! _hashMap (JR.send (StdUtil.jm_getInstance_0) jm_createHashMap_0))
+        (jreturn _hashMap))))
+    (define/public (jm_getKey_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (UserEmailConfigurationData.jstatic_NAME)))))
+    (define/public (jm_toVector_0)
+    (let ([_vector JR.null])
+      (let/ec jreturn
+        (set! _vector (BasicArrayListD.jnew_0))
+        (jreturn _vector))))))
+(define (UserEmailConfigurationMapping.jclassValue) UserEmailConfigurationMapping%)
+(JR.registerType "UserEmailConfigurationMapping" UserEmailConfigurationMapping%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local UserEmailConfigurationMapping = {}
-UserEmailConfigurationMapping.__index = UserEmailConfigurationMapping
-UserEmailConfigurationMapping.className = "UserEmailConfigurationMapping"
-
-function UserEmailConfigurationMapping:_init_fields()
-    self.userEmailConfigurationInterface = nil
-end
-
-
-function UserEmailConfigurationMapping.new(userEmailConfigurationInterface)
-    local self = setmetatable({}, UserEmailConfigurationMapping)
-    self:_init_fields()
-        self.userEmailConfigurationInterface = userEmailConfigurationInterface
-    return self
-end
-
-
-function UserEmailConfigurationMapping:toHashMap()
-        local hashMap = StdUtil.getInstance():createHashMap()
-        return hashMap
-end
-
-
--- throws Exception
-function UserEmailConfigurationMapping:getKey()
-        return UserEmailConfigurationData.NAME
-end
+(define (UserEmailConfigurationMapping.jinit_1 this _userEmailConfigurationInterface)
+    
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_userEmailConfigurationInterface this _userEmailConfigurationInterface))))
+(define (UserEmailConfigurationMapping.jnew_1 _userEmailConfigurationInterface)
+  (define this (new UserEmailConfigurationMapping% [jclass "UserEmailConfigurationMapping"]))
+  (UserEmailConfigurationMapping.jinit_1 this _userEmailConfigurationInterface)
+  this)
 
 
--- throws Exception
-function UserEmailConfigurationMapping:toVector()
-        local vector = BasicArrayListD.new()
-        return vector
-end
-
-return UserEmailConfigurationMapping
 

@@ -1,53 +1,54 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.logic.visual.transform.template.customizer.bodies
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.visual.transform.template.customizer.bodies
+
+(require racket/class racket/lazy-require
+  "../../../../../../../../allbinary_java.rkt")
+(provide (all-defined-out))
+
+(define BodyData%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.visual.transform.template.customizer.bodies.BodyData")
+    (field [f_NAME JR.null])
+    (field [f_VIEWNAMEKEY JR.null])
+    (field [f_MIN 0])))
+(define (BodyData.jclassValue) BodyData%)
+(JR.registerType "BodyData" BodyData%)
+
+(define BodyData.jcell_instance 'jnone)
+(define (BodyData.jstatic_instance)
+  (when (eq? BodyData.jcell_instance 'jnone) (set! BodyData.jcell_instance (BodyData.jnew_0)))
+  BodyData.jcell_instance)
+(define (BodyData.jsetstatic_instance value) (set! BodyData.jcell_instance value))
+
+(define (BodyData.jinit_0 this)
+    (set-field! f_NAME this "BODY_NAME")
+    (set-field! f_VIEWNAMEKEY this "Body")
+    (set-field! f_MIN this 0)
+    (let ()
+      (let/ec jreturn (void))))
+(define (BodyData.jnew_0)
+  (define this (new BodyData% [jclass "BodyData"]))
+  (BodyData.jinit_0 this)
+  this)
+
+(define (BodyData.jm_getInstance_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (BodyData.jstatic_instance)))))
 
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
-
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local BodyData = {}
-BodyData.__index = BodyData
-BodyData.className = "BodyData"
-
-function BodyData:_init_fields()
-    self.NAME = "BODY_NAME"
-    self.VIEWNAMEKEY = "Body"
-    self.MIN = 0
-end
-
-
-function BodyData.new()
-    local self = setmetatable({}, BodyData)
-    self:_init_fields()
-    return self
-end
-
-
-function BodyData.getInstance()
-        return BodyData.instance
-end
-
-BodyData.instance = BodyData.new()
-
-return BodyData
 

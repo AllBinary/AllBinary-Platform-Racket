@@ -50,7 +50,7 @@
         (set! _textLength (string-length _string))
         (if (and (> _textLength 0) (< _textLength (JR.get-field f_maxChars this)))
             (begin
-            (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (with-handlers ([(lambda (jerror) (JR.catches? jerror "NumberFormatException")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
                 (set! _result (JR.get-field f_FALSE (BooleanFactory.jm_getInstance_0)))))])
                 (Integer.jm_parseInt_1 (JR.send (JR.get-field f_textFieldItem this) jm_getString_0))))
             (begin
@@ -73,7 +73,7 @@
         (set! _stringMaker (StringMaker.jnew_0))
         (if (and (> _textLength 0) (< _textLength (JR.get-field f_maxChars this)))
             (begin
-            (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (with-handlers ([(lambda (jerror) (JR.catches? jerror "NumberFormatException")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
                 (JR.send _stringMaker jm_delete_2 0 (JR.valueCall _stringMaker 'jm_length_0))
                 (JR.send _list jm_add_1 (JR.send (JR.send (JR.send _stringMaker jm_append_1 _name) jm_append_1 " is not a number") jm_toString_0))))])
                 (set! _number (JR.send _smallIntegerSingletonFactory jm_createInstance_1 (Integer.jm_parseInt_1 (JR.send (JR.get-field f_textFieldItem this) jm_getString_0))))

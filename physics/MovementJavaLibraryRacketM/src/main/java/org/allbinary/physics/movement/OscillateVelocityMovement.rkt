@@ -41,10 +41,10 @@
             (JR.set-field! f_oscillatePositive this #f))))
         (if (JR.get-field f_oscillatePositive this)
             (begin
-            (JR.set-field! f_oscillate this (JR.i32 (+ (JR.get-field f_oscillate this) 1)))
+            (JR.update! (JR.get-field f_oscillate this) jold (JR.i32 (+ jold 1)))
             (JR.send (JR.send (JR.send this jm_getVelocityProperties_0) jm_getVelocityXBasicDecimalP_0) jm_addint_1 2000))
             (begin
-            (JR.set-field! f_oscillate this (JR.i32 (- (JR.get-field f_oscillate this) 1)))
+            (JR.update! (JR.get-field f_oscillate this) jold (JR.i32 (- jold 1)))
             (JR.send (JR.send (JR.send this jm_getVelocityProperties_0) jm_getVelocityXBasicDecimalP_0) jm_subtractint_1 2000))))))))
 (define (OscillateVelocityMovement.jclassValue) OscillateVelocityMovement%)
 (JR.registerType "OscillateVelocityMovement" OscillateVelocityMovement%)

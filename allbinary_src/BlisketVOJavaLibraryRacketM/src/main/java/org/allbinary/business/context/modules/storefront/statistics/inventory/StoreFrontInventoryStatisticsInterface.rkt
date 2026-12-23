@@ -1,47 +1,43 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.business.context.modules.storefront.statistics.inventory
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.business.context.modules.storefront.statistics.inventory
 
-local Money = require("org.allbinary.business.user.commerce.money.Money")
-local TableMappingInterface = require("org.allbinary.data.tables.TableMappingInterface")
+(require racket/class racket/lazy-require
+  "../../../../../../../../allbinary_java.rkt"
+  "../../../../../../../../org/allbinary/data/tables/TableMappingInterface.rkt"
+  "../../../../../../../../java/lang/Long.rkt")
+(provide (all-defined-out))
+(provide (all-from-out "../../../../../../../../org/allbinary/data/tables/TableMappingInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define StoreFrontInventoryStatisticsInterface%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.business.context.modules.storefront.statistics.inventory.StoreFrontInventoryStatisticsInterface")
+    (define/public (jm_getNumber_0)
+      (raise (JR.newException "AbstractMethodError" "getNumber")))
+    (define/public (jm_getTotal_0)
+      (raise (JR.newException "AbstractMethodError" "getTotal")))))
+(define (StoreFrontInventoryStatisticsInterface.jclassValue) StoreFrontInventoryStatisticsInterface%)
+(JR.registerType "StoreFrontInventoryStatisticsInterface" StoreFrontInventoryStatisticsInterface%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
--- Java interface
-local StoreFrontInventoryStatisticsInterface = {}
-StoreFrontInventoryStatisticsInterface.__index = StoreFrontInventoryStatisticsInterface
-StoreFrontInventoryStatisticsInterface.className = "StoreFrontInventoryStatisticsInterface"
-setmetatable(StoreFrontInventoryStatisticsInterface, {__index = TableMappingInterface})
-
-
-function StoreFrontInventoryStatisticsInterface:getNumber()
-    error("abstract method getNumber")
-end
+(define (StoreFrontInventoryStatisticsInterface.jinit_0 this)
+  (void))
+(define (StoreFrontInventoryStatisticsInterface.jnew_0)
+  (define this (new StoreFrontInventoryStatisticsInterface% [jclass "StoreFrontInventoryStatisticsInterface"]))
+  (StoreFrontInventoryStatisticsInterface.jinit_0 this)
+  this)
 
 
-function StoreFrontInventoryStatisticsInterface:getTotal()
-    error("abstract method getTotal")
-end
-
-return StoreFrontInventoryStatisticsInterface
 

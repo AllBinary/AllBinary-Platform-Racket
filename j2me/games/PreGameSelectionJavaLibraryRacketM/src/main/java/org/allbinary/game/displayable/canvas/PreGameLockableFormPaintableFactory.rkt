@@ -24,12 +24,14 @@
 (define PreGameLockableFormPaintableFactory%
   (class ItemPaintableFactory%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.displayable.canvas.PreGameLockableFormPaintableFactory")
     (field [f_lockedIndex 0])
     (define/override (jm_getInstanceItemPaintable_1 _paintableForm)
     (let ()
       (let/ec jreturn
-        (jreturn (PreGameLockablePaintable.jnew_2 _paintableForm (get-field f_lockedIndex this))))))))
+        (jreturn (PreGameLockablePaintable.jnew_2 _paintableForm (JR.get-field f_lockedIndex this))))))))
 (define (PreGameLockableFormPaintableFactory.jclassValue) PreGameLockableFormPaintableFactory%)
+(JR.registerType "PreGameLockableFormPaintableFactory" PreGameLockableFormPaintableFactory%)
 
 (JR.registerClass! PreGameLockableFormPaintableFactory% ItemPaintableFactory% #f)
 
@@ -38,7 +40,7 @@
     
     (let ()
       (let/ec jreturn
-        (set-field! f_lockedIndex this _lockedIndex))))
+        (JR.set-field! f_lockedIndex this _lockedIndex))))
 (define (PreGameLockableFormPaintableFactory.jnew_1 _lockedIndex)
   (JR.clinitChain ItemPaintableFactory%)
   (define this (new PreGameLockableFormPaintableFactory% [jclass "PreGameLockableFormPaintableFactory"]))

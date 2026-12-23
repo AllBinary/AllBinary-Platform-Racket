@@ -1,107 +1,104 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.business.user.commerce.money.payment.types
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.business.user.commerce.money.payment.types
 
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
-local StdUtil = require("org.allbinary.logic.StdUtil")
+(require racket/class racket/lazy-require
+  "../../../../../../../../allbinary_java.rkt")
+(lazy-require ["../../../../../../../../org/allbinary/util/BasicArrayListD.rkt" (BasicArrayListD.jnew_0)])
+(provide (all-defined-out))
 
--- Java library Throwable. tostring gives the message like Java getMessage.
-local function java_exception(className, message, cause)
-    if cause == nil and type(message) == "table" then
-        cause = message
-        message = tostring(message)
-    end
-    local exception = {className = className, message = message, cause = cause}
-    function exception:getMessage() return self.message end
-    function exception:getCause() return self.cause end
-    function exception:printStackTrace() print(debug.traceback(tostring(self))) end
-    return setmetatable(exception, {__tostring = function(self) if self.message ~= nil then return tostring(self.message) end return self.className end})
-end
+(define BasicPaymentTypeUtil%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.business.user.commerce.money.payment.types.BasicPaymentTypeUtil")
+    (field [f_paymentTypeVector JR.null])
+    (define/public (jm_add_1 _paymentType)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_paymentTypeVector this) jm_add_1 _paymentType))))
+    (define/public (jm_get_1 _paymentTypeString)
+    (let ([_size JR.null][_paymentType JR.null][_i JR.null])
+      (let/ec jreturn
+        (set! _size (JR.send (JR.get-field f_paymentTypeVector this) jm_size_0))
+        (begin
+            (set! _i 0)
+            (let/ec jbreak (let jloop () (when (< _i _size)
+                (let/ec jcontinue
+            (set! _paymentType (JR.send (JR.get-field f_paymentTypeVector this) jm_get_1 _i))
+            (when (eq? (JR.send (JR.send _paymentType jm_getName_0) jm_compareTo_1 _paymentTypeString) 0)
+                (begin
+                (jreturn _paymentType))))
+                (set! _i (JR.i32 (+ _i 1))) (jloop)))))
+        (raise (JR.newException "Exception" (JR.concat "Unknown PaymentType: " _paymentTypeString))))))
+    (define/public (jm_isContain_1 _paymentType)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.send (JR.get-field f_paymentTypeVector this) jm_contains_1 _paymentType)))))
+    (define/public (jm_difference_1 _a_PaymentTypeVector)
+    (let ([_diff JR.null][_size JR.null][_paymentType JR.null][_i JR.null])
+      (let/ec jreturn
+        (set! _diff (BasicArrayListD.jnew_0))
+        (set! _size (JR.send (JR.get-field f_paymentTypeVector this) jm_size_0))
+        (begin
+            (set! _i 0)
+            (let/ec jbreak (let jloop () (when (< _i _size)
+                (let/ec jcontinue
+            (set! _paymentType (JR.send (JR.get-field f_paymentTypeVector this) jm_get_1 _i))
+            (when (not (JR.send _a_PaymentTypeVector jm_contains_1 _paymentType))
+                (begin
+                (JR.send _diff jm_add_1 _paymentType))))
+                (set! _i (JR.i32 (+ _i 1))) (jloop)))))
+        (jreturn _diff))))))
+(define (BasicPaymentTypeUtil.jclassValue) BasicPaymentTypeUtil%)
+(JR.registerType "BasicPaymentTypeUtil" BasicPaymentTypeUtil%)
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define BasicPaymentTypeUtil.jclinit_done #f)
+(define (BasicPaymentTypeUtil.jclinit)
+  (unless BasicPaymentTypeUtil.jclinit_done
+    (set! BasicPaymentTypeUtil.jclinit_done #t)
+    (BasicPaymentTypeUtil.jinitializer)))
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! BasicPaymentTypeUtil% #f BasicPaymentTypeUtil.jclinit)
 
-local BasicPaymentTypeUtil = {}
-BasicPaymentTypeUtil.__index = BasicPaymentTypeUtil
-BasicPaymentTypeUtil.className = "BasicPaymentTypeUtil"
+(define BasicPaymentTypeUtil.jcell_instance 'jnone)
+(define (BasicPaymentTypeUtil.jstatic_instance)
+  (BasicPaymentTypeUtil.jclinit)
+  (when (eq? BasicPaymentTypeUtil.jcell_instance 'jnone) (set! BasicPaymentTypeUtil.jcell_instance (BasicPaymentTypeUtil.jnew_0)))
+  BasicPaymentTypeUtil.jcell_instance)
+(define (BasicPaymentTypeUtil.jsetstatic_instance value)
+  (BasicPaymentTypeUtil.jclinit) (set! BasicPaymentTypeUtil.jcell_instance value))
 
-function BasicPaymentTypeUtil:_init_fields()
-    self.paymentTypeVector = BasicArrayListD.new()
-end
+(define (BasicPaymentTypeUtil.jinit_0 this)
+    (set-field! f_paymentTypeVector this (BasicArrayListD.jnew_0))
+    (let ()
+      (let/ec jreturn (void))))
+(define (BasicPaymentTypeUtil.jnew_0)
+  (BasicPaymentTypeUtil.jclinit)
+  (define this (new BasicPaymentTypeUtil% [jclass "BasicPaymentTypeUtil"]))
+  (BasicPaymentTypeUtil.jinit_0 this)
+  this)
 
+(define (BasicPaymentTypeUtil.jm_getInstance_0)
+  (BasicPaymentTypeUtil.jclinit)
+    (let ()
+      (let/ec jreturn
+        (jreturn (BasicPaymentTypeUtil.jstatic_instance)))))
 
-function BasicPaymentTypeUtil.getInstance()
-        return BasicPaymentTypeUtil.instance
-end
-
-
-function BasicPaymentTypeUtil.new()
-    local self = setmetatable({}, BasicPaymentTypeUtil)
-    self:_init_fields()
-    return self
-end
-
-
-function BasicPaymentTypeUtil:add(paymentType)
-        self.paymentTypeVector:add(paymentType)
-end
-
-
--- throws Exception
-function BasicPaymentTypeUtil:get(paymentTypeString)
-        local size = self.paymentTypeVector:size()
-        for i = 0, size - 1 do
-            local paymentType = self.paymentTypeVector:get(i)
-            if paymentType:getName():compareTo(paymentTypeString) == 0 then
-                return paymentType
-            end
-        end
-        error(java_exception("Exception", "Unknown PaymentType: " .. paymentTypeString), 0)
-end
+(define (BasicPaymentTypeUtil.jinitializer)
+    (let ()
+      (let/ec jreturn (void))))
 
 
-function BasicPaymentTypeUtil:isContain(paymentType)
-        return self.paymentTypeVector:contains(paymentType)
-end
-
-
-function BasicPaymentTypeUtil:difference(a_PaymentTypeVector)
-        local diff = BasicArrayListD.new()
-        local size = self.paymentTypeVector:size()
-        for i = 0, size - 1 do
-            local paymentType = self.paymentTypeVector:get(i)
-            if not a_PaymentTypeVector:contains(paymentType) then
-                diff:add(paymentType)
-            end
-        end
-        return diff
-end
-
-BasicPaymentTypeUtil.instance = BasicPaymentTypeUtil.new()
-
-
-do -- Java static initializer
-end
-
-return BasicPaymentTypeUtil
 

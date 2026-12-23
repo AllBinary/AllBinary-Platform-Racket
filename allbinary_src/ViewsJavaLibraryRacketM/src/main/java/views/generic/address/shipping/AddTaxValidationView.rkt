@@ -1,148 +1,133 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package views.generic.address.shipping
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package views.generic.address.shipping
 
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
-local StoreFrontFactory = require("org.allbinary.business.context.modules.storefront.StoreFrontFactory")
-local StoreFrontInterface = require("org.allbinary.business.context.modules.storefront.StoreFrontInterface")
-local ShippingAddressData = require("org.allbinary.business.user.address.ShippingAddressData")
-local StreetAddress = require("org.allbinary.business.user.address.StreetAddress")
-local TaxFactory = require("org.allbinary.business.user.commerce.money.tax.TaxFactory")
-local TaxModuleInterface = require("org.allbinary.business.user.commerce.money.tax.modules.TaxModuleInterface")
-local ShippingAddressesEntity = require("org.allbinary.data.tables.user.address.shipping.ShippingAddressesEntity")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local ValidationComponentInterface = require("org.allbinary.logic.control.validate.ValidationComponentInterface")
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local TransformInfoInterface = require("org.allbinary.logic.visual.transform.info.TransformInfoInterface")
-local Document = require("org.w3c.dom.Document")
-local Node = require("org.w3c.dom.Node")
-local ShippingAddressView = require("views.generic.address.shipping.ShippingAddressView")
+(require racket/class racket/lazy-require
+  "../../../../allbinary_java.rkt"
+  "../../../../org/allbinary/logic/control/validate/ValidationComponentInterface.rkt"
+  "../../../../java/lang/Boolean.rkt"
+  "./ShippingAddressView.rkt")
+(lazy-require ["../../../../org/allbinary/business/context/modules/storefront/StoreFrontFactory.rkt" (StoreFrontFactory.jm_getInstance_1)])
+(lazy-require ["../../../../org/allbinary/business/user/address/ShippingAddressData.rkt" (ShippingAddressData.jstatic_TAX)])
+(lazy-require ["../../../../org/allbinary/business/user/address/StreetAddress.rkt" (StreetAddress.jnew_1)])
+(lazy-require ["../../../../org/allbinary/business/user/commerce/money/tax/TaxFactory.rkt" (TaxFactory.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/data/tables/user/address/shipping/ShippingAddressesEntity.rkt" (ShippingAddressesEntity.jnew_1)])
+(lazy-require ["../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/logic/string/StringMaker.rkt" (StringMaker.jnew_0)])
+(lazy-require ["../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.rkt" (LogConfigTypeFactory.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.rkt" (LogConfigTypes.jstatic_LOGGING)])
+(provide (all-defined-out))
+(provide (all-from-out "./ShippingAddressView.rkt"))
+(provide (all-from-out "../../../../org/allbinary/logic/control/validate/ValidationComponentInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define AddTaxValidationView%
+  (class ShippingAddressView%
+    (super-new)
+    (define/override (jm_getClass_0) "views.generic.address.shipping.AddTaxValidationView")
+    (define/public (jm_isValid_0)
+    (let ([_storeFrontInterface JR.null][_taxInterface JR.null][_billingAddressesEntity JR.null][_streetAddressList JR.null][_size JR.null][_aStreetAddress JR.null][_index JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_VIEWERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 "Failed to validate" this (JR.get-field f_IS_VALID (JR.get-field f_commonStrings this)) _e)))
+            (jreturn #f)))])
+            (JR.set-field! f_streetAddress this (StreetAddress.jnew_1 (JR.send this jm_getRequest_0)))
+            (set! _storeFrontInterface (StoreFrontFactory.jm_getInstance_1 (JR.send (JR.send this jm_getTransformInfoInterface_0) jm_getStoreName_0)))
+            (set! _taxInterface (JR.send (TaxFactory.jm_getInstance_0) jm_getInstance_2 (JR.get-field f_abeClientInformation this) _storeFrontInterface))
+            (when (JR.null? _taxInterface)
+                (begin
+                (jreturn #f)))
+            (when (eq? (JR.send _taxInterface jm_isValid_2 (JR.get-field f_streetAddress this) _storeFrontInterface) #f)
+                (begin
+                (jreturn #f)))
+            (set! _billingAddressesEntity (ShippingAddressesEntity.jnew_1 (JR.send (JR.send this jm_getWeblisketSession_0) jm_getUserName_0)))
+            (set! _streetAddressList (JR.send _billingAddressesEntity jm_get_0))
+            (when (JR.null? _streetAddressList)
+                (begin
+                (jreturn #f)))
+            (set! _size (JR.send _streetAddressList jm_size_0))
+            (begin
+                (set! _index 0)
+                (let/ec jbreak (let jloop () (when (< _index _size)
+                    (let/ec jcontinue
+                (set! _aStreetAddress (JR.send _streetAddressList jm_get_1 _index))
+                (when (eq? (JR.send (JR.send _aStreetAddress jm_getName_0) jm_compareTo_1 (ShippingAddressData.jstatic_TAX)) 0)
+                    (begin
+                    (jreturn #f))))
+                    (set! _index (JR.i32 (+ _index 1))) (jloop)))))
+            (jreturn #t)))))
+    (define/public (jm_validationInfo_0)
+    (let ([_stringBuffer JR.null][_storeFrontInterface JR.null][_taxInterface JR.null][_billingAddressesEntity JR.null][_streetAddressList JR.null][_size JR.null][_aStreetAddress JR.null][_index JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_VIEWERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 "Failed to create validateInfo" this "validationInfo()" _e)))
+            (jreturn "Error Creating ValidationInfo")))])
+            (set! _stringBuffer (StringMaker.jnew_0))
+            (set! _storeFrontInterface (StoreFrontFactory.jm_getInstance_1 (JR.send (JR.send this jm_getTransformInfoInterface_0) jm_getStoreName_0)))
+            (set! _taxInterface (JR.send (TaxFactory.jm_getInstance_0) jm_getInstance_2 (JR.get-field f_abeClientInformation this) _storeFrontInterface))
+            (if (JR.null? _taxInterface)
+                (begin
+                (JR.send _stringBuffer jm_append_1 "Unable to Load Tax Component<br/>"))
+                (begin
+                (when (eq? (JR.send _taxInterface jm_isValid_2 (JR.get-field f_streetAddress this) _storeFrontInterface) #f)
+                    (begin
+                    (JR.send _stringBuffer jm_append_1 "Unable to validate address with Tax Component<br/>")))))
+            (set! _billingAddressesEntity (ShippingAddressesEntity.jnew_1 (JR.send (JR.send this jm_getWeblisketSession_0) jm_getUserName_0)))
+            (set! _streetAddressList (JR.send _billingAddressesEntity jm_get_0))
+            (set! _size (JR.send _streetAddressList jm_size_0))
+            (begin
+                (set! _index 0)
+                (let/ec jbreak (let jloop () (when (< _index _size)
+                    (let/ec jcontinue
+                (set! _aStreetAddress (JR.send _streetAddressList jm_get_1 _index))
+                (when (eq? (JR.send (JR.send _aStreetAddress jm_getName_0) jm_compareTo_1 (ShippingAddressData.jstatic_TAX)) 0)
+                    (begin
+                    (JR.send _stringBuffer jm_append_1 "Not a valid tax location<br/>"))))
+                    (set! _index (JR.i32 (+ _index 1))) (jloop)))))
+            (jreturn (JR.send _stringBuffer jm_toString_0))))))
+    (define/public (jm_toValidationInfoDoc_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn JR.null))))
+    (define/public (jm_toValidationInfoNode_1 _document)
+    (let ()
+      (let/ec jreturn
+        (jreturn JR.null))))
+    (define/override (jm_getTransformInfoInterface_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (super jm_getTransformInfoInterface_0)))))))
+(define (AddTaxValidationView.jclassValue) AddTaxValidationView%)
+(JR.registerType "AddTaxValidationView" AddTaxValidationView%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! AddTaxValidationView% ShippingAddressView% #f)
 
-local AddTaxValidationView = {}
-AddTaxValidationView.__index = AddTaxValidationView
-AddTaxValidationView.className = "AddTaxValidationView"
-setmetatable(AddTaxValidationView, {__index = ShippingAddressView})
-
-function AddTaxValidationView:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-end
-
-
-function AddTaxValidationView.new(transformInfoInterface)
-    local self = setmetatable(ShippingAddressView.new(transformInfoInterface), AddTaxValidationView)
-    self:_init_fields()
-        -- super(...) made self above
-    return self
-end
-
-
--- throws Exception
-function AddTaxValidationView:isValid()
-        local try_ok, try_error = pcall(function()
-            self.streetAddress = StreetAddress.new(self:getRequest())
-            local storeFrontInterface = StoreFrontFactory.getInstance(self:getTransformInfoInterface():getStoreName())
-            local taxInterface = TaxFactory.getInstance():getInstance(self.abeClientInformation, storeFrontInterface)
-            if taxInterface == nil then
-                return false
-            end
-            if taxInterface:isValid(self.streetAddress, storeFrontInterface) == false then
-                return false
-            end
-            local billingAddressesEntity = ShippingAddressesEntity.new(self:getWeblisketSession():getUserName())
-            local streetAddressList = billingAddressesEntity:get()
-            if streetAddressList == nil then
-                return false
-            end
-            local size = streetAddressList:size()
-            for index = 0, size - 1 do
-                local aStreetAddress = streetAddressList:get(index)
-                if aStreetAddress:getName():compareTo(ShippingAddressData.TAX) == 0 then
-                    return false
-                end
-            end
-            return true
-        end)
-        if not try_ok then
-            local e = try_error
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().VIEWERROR) then
-                self.logUtil:put("Failed to validate", self, self.commonStrings.IS_VALID, e)
-            end
-            return false
-        end
-end
-
-
--- throws Exception
-function AddTaxValidationView:validationInfo()
-        local try_ok, try_error = pcall(function()
-            local stringBuffer = StringMaker.new()
-            local storeFrontInterface = StoreFrontFactory.getInstance(self:getTransformInfoInterface():getStoreName())
-            local taxInterface = TaxFactory.getInstance():getInstance(self.abeClientInformation, storeFrontInterface)
-            if taxInterface == nil then
-                stringBuffer:append("Unable to Load Tax Component<br/>")
-            else
-                if taxInterface:isValid(self.streetAddress, storeFrontInterface) == false then
-                    stringBuffer:append("Unable to validate address with Tax Component<br/>")
-                end
-            end
-            local billingAddressesEntity = ShippingAddressesEntity.new(self:getWeblisketSession():getUserName())
-            local streetAddressList = billingAddressesEntity:get()
-            local size = streetAddressList:size()
-            for index = 0, size - 1 do
-                local aStreetAddress = streetAddressList:get(index)
-                if aStreetAddress:getName():compareTo(ShippingAddressData.TAX) == 0 then
-                    stringBuffer:append("Not a valid tax location<br/>")
-                end
-            end
-            return tostring(stringBuffer)
-        end)
-        if not try_ok then
-            local e = try_error
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().VIEWERROR) then
-                self.logUtil:put("Failed to create validateInfo", self, "validationInfo()", e)
-            end
-            return "Error Creating ValidationInfo"
-        end
-end
-
-
-function AddTaxValidationView:toValidationInfoDoc()
-        return nil
-end
+(define (AddTaxValidationView.jinit_1 this _transformInfoInterface)
+  (ShippingAddressView.jinit_1 this _transformInfoInterface)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (let ()
+      (let/ec jreturn
+        (void))))
+(define (AddTaxValidationView.jnew_1 _transformInfoInterface)
+  (JR.clinitChain ShippingAddressView%)
+  (define this (new AddTaxValidationView% [jclass "AddTaxValidationView"]))
+  (AddTaxValidationView.jinit_1 this _transformInfoInterface)
+  this)
 
 
-function AddTaxValidationView:toValidationInfoNode(document)
-        return nil
-end
-
-
--- throws Exception
-function AddTaxValidationView:getTransformInfoInterface()
-        return ShippingAddressView.getTransformInfoInterface(self)
-end
-
-return AddTaxValidationView
 

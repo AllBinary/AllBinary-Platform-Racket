@@ -1,111 +1,102 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.business.advertisement.area
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.business.advertisement.area
 
--- local HashMap = require("java.util.HashMap")
-local AdvertisementCampaignData = require("org.allbinary.business.advertisement.campaign.AdvertisementCampaignData")
-local StoreFrontData = require("org.allbinary.business.context.modules.storefront.StoreFrontData")
-local DomDocumentHelper = require("org.allbinary.data.tree.dom.document.DomDocumentHelper")
-local Document = require("org.w3c.dom.Document")
-local AdvertisementAreaInterface = require("org.allbinary.business.advertisement.area.AdvertisementAreaInterface")
+(require racket/class racket/lazy-require
+  "../../../../../allbinary_java.rkt"
+  "../../../../../java/util/HashMap.rkt"
+  "./AdvertisementAreaInterface.rkt")
+(lazy-require ["../../../../../org/allbinary/business/advertisement/campaign/AdvertisementCampaignData.rkt" (AdvertisementCampaignData.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/business/context/modules/storefront/StoreFrontData.rkt" (StoreFrontData.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/data/tree/dom/document/DomDocumentHelper.rkt" (DomDocumentHelper.jm_create_1)])
+(lazy-require ["./AdvertisementAreaData.rkt" (AdvertisementAreaData.jm_getInstance_0)])
+(lazy-require ["./AdvertisementAreaConstraints.rkt" (AdvertisementAreaConstraints.jnew_1)])
+(provide (all-defined-out))
+(provide (all-from-out "./AdvertisementAreaInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define AdvertisementArea%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.business.advertisement.area.AdvertisementArea")
+    (field [f_name JR.null])
+    (field [f_storeName JR.null])
+    (field [f_description JR.null])
+    (field [f_advertisementAreaConstraintsInterface JR.null])
+    (field [f_campaign JR.null])
+    (define/public (jm_getName_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_name this)))))
+    (define/public (jm_getStoreName_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_storeName this)))))
+    (define/public (jm_getDescription_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_description this)))))
+    (define/public (jm_getConstraints_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_advertisementAreaConstraintsInterface this)))))
+    (define/public (jm_getCampaign_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_campaign this)))))
+    (define/public (jm_setName_1 _name)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_name this _name))))
+    (define/public (jm_setStoreName_1 _storeName)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_storeName this _storeName))))
+    (define/public (jm_setDescription_1 _description)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_description this _description))))
+    (define/public (jm_setConstraints_1 _advertisementConstraintsInterface)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_advertisementAreaConstraintsInterface this (JR.get-field f_advertisementAreaConstraintsInterface this)))))
+    (define/public (jm_setCampaign_1 _campaign)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_campaign this _campaign))))))
+(define (AdvertisementArea.jclassValue) AdvertisementArea%)
+(JR.registerType "AdvertisementArea" AdvertisementArea%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local AdvertisementArea = {}
-AdvertisementArea.__index = AdvertisementArea
-AdvertisementArea.className = "AdvertisementArea"
-
-function AdvertisementArea:_init_fields()
-    self.name = nil
-    self.storeName = nil
-    self.description = nil
-    self.advertisementAreaConstraintsInterface = nil
-    self.campaign = nil
-end
-
-
-function AdvertisementArea.new(hashMap)
-    local self = setmetatable({}, AdvertisementArea)
-    self:_init_fields()
-        self.name = hashMap:get(AdvertisementAreaData.getInstance().NAME)
-        self.storeName = hashMap:get(StoreFrontData.getInstance().NAME)
-        self.description = hashMap:get(AdvertisementAreaData.getInstance().DESCRIPTION)
-        local constraintsDomString = hashMap:get(AdvertisementAreaData.getInstance().CONSTRAINTS)
-        local document = DomDocumentHelper.create(constraintsDomString)
-        self.advertisementAreaConstraintsInterface = AdvertisementAreaConstraints.new(document)
-        self.campaign = hashMap:get(AdvertisementCampaignData.getInstance().NAME)
-    return self
-end
-
-
-function AdvertisementArea:getName()
-        return self.name
-end
-
-
-function AdvertisementArea:getStoreName()
-        return self.storeName
-end
-
-
-function AdvertisementArea:getDescription()
-        return self.description
-end
-
-
-function AdvertisementArea:getConstraints()
-        return self.advertisementAreaConstraintsInterface
-end
-
-
-function AdvertisementArea:getCampaign()
-        return self.campaign
-end
-
-
-function AdvertisementArea:setName(name)
-        self.name = name
-end
-
-
-function AdvertisementArea:setStoreName(storeName)
-        self.storeName = storeName
-end
-
-
-function AdvertisementArea:setDescription(description)
-        self.description = description
-end
-
-
-function AdvertisementArea:setConstraints(advertisementConstraintsInterface)
-        self.advertisementAreaConstraintsInterface = self.advertisementAreaConstraintsInterface
-end
+(define (AdvertisementArea.jinit_1 this _hashMap)
+    
+    
+    
+    
+    
+    (let ([_constraintsDomString JR.null][_document JR.null])
+      (let/ec jreturn
+        (JR.set-field! f_name this (JR.send _hashMap jm_get_1 (JR.get-field f_NAME (AdvertisementAreaData.jm_getInstance_0))))
+        (JR.set-field! f_storeName this (JR.send _hashMap jm_get_1 (JR.get-field f_NAME (StoreFrontData.jm_getInstance_0))))
+        (JR.set-field! f_description this (JR.send _hashMap jm_get_1 (JR.get-field f_DESCRIPTION (AdvertisementAreaData.jm_getInstance_0))))
+        (set! _constraintsDomString (JR.send _hashMap jm_get_1 (JR.get-field f_CONSTRAINTS (AdvertisementAreaData.jm_getInstance_0))))
+        (set! _document (DomDocumentHelper.jm_create_1 _constraintsDomString))
+        (JR.set-field! f_advertisementAreaConstraintsInterface this (AdvertisementAreaConstraints.jnew_1 _document))
+        (JR.set-field! f_campaign this (JR.send _hashMap jm_get_1 (JR.get-field f_NAME (AdvertisementCampaignData.jm_getInstance_0)))))))
+(define (AdvertisementArea.jnew_1 _hashMap)
+  (define this (new AdvertisementArea% [jclass "AdvertisementArea"]))
+  (AdvertisementArea.jinit_1 this _hashMap)
+  this)
 
 
-function AdvertisementArea:setCampaign(campaign)
-        self.campaign = campaign
-end
-
-return AdvertisementArea
 

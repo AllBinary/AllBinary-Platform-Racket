@@ -1,198 +1,103 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.graphics.j2me.workarea.tools
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.graphics.j2me.workarea.tools
+
+(require racket/class racket/lazy-require
+  "../../../../../../allbinary_java.rkt"
+  "../../../../../../java/awt/Color.rkt"
+  "../../../../../../java/awt/Graphics.rkt"
+  "../../../../../../java/awt/event/KeyEvent.rkt"
+  "../../../../../../java/awt/event/MouseEvent.rkt"
+  "../../../../../../java/lang/Double.rkt")
+(provide (all-defined-out))
+
+(define GraphicItemInterface%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.j2me.workarea.tools.GraphicItemInterface")
+    (define/public (jm_getName_0)
+      (raise (JR.newException "AbstractMethodError" "getName")))
+    (define/public (jm_setColor_1 _color)
+      (raise (JR.newException "AbstractMethodError" "setColor")))
+    (define/public (jm_getTreeNode_0)
+      (raise (JR.newException "AbstractMethodError" "getTreeNode")))
+    (define/public (jm_getPointsInterface_0)
+      (raise (JR.newException "AbstractMethodError" "getPointsInterface")))
+    (define/public (jm_setPointsInterface_1 _points)
+      (raise (JR.newException "AbstractMethodError" "setPointsInterface")))
+    (define/public (jm_isValid_0)
+      (raise (JR.newException "AbstractMethodError" "isValid")))
+    (define/public (jm_isActive_0)
+      (raise (JR.newException "AbstractMethodError" "isActive")))
+    (define/public (jm_deactivate_0)
+      (raise (JR.newException "AbstractMethodError" "deactivate")))
+    (define/public (jm_activate_0)
+      (raise (JR.newException "AbstractMethodError" "activate")))
+    (define/public (jm_setFulcrumPoint_1 _point)
+      (raise (JR.newException "AbstractMethodError" "setFulcrumPoint")))
+    (define/public (jm_translate_2 _x _y)
+      (raise (JR.newException "AbstractMethodError" "translate")))
+    (define/public (jm_setRotate_1 _theta)
+      (raise (JR.newException "AbstractMethodError" "setRotate")))
+    (define/public (jm_addRotate_1 _theta)
+      (raise (JR.newException "AbstractMethodError" "addRotate")))
+    (define/public (jm_setAngle_1 _angle)
+      (raise (JR.newException "AbstractMethodError" "setAngle")))
+    (define/public (jm_addAngle_1 _angle)
+      (raise (JR.newException "AbstractMethodError" "addAngle")))
+    (define/public (jm_getAngle_0)
+      (raise (JR.newException "AbstractMethodError" "getAngle")))
+    (define/public (jm_paint_5 _g _canvasAngle _dimension _x _y)
+      (raise (JR.newException "AbstractMethodError" "paint")))
+    (define/public (jm_toDom_1 _canvasDom)
+      (raise (JR.newException "AbstractMethodError" "toDom")))
+    (define/public (jm_removePoint_0)
+      (raise (JR.newException "AbstractMethodError" "removePoint")))
+    (define/public (jm_addPoint_1 _point)
+      (raise (JR.newException "AbstractMethodError" "addPoint")))
+    (define/public (jm_mouseClicked_3 _mouseEvent _xPixelsPerCell _yPixelsPerCell)
+      (raise (JR.newException "AbstractMethodError" "mouseClicked")))
+    (define/public (jm_mouseEntered_1 _mouseEvent)
+      (raise (JR.newException "AbstractMethodError" "mouseEntered")))
+    (define/public (jm_mouseExited_1 _mouseEvent)
+      (raise (JR.newException "AbstractMethodError" "mouseExited")))
+    (define/public (jm_mousePressed_3 _mouseEvent _xPixelsPerCell _yPixelsPerCell)
+      (raise (JR.newException "AbstractMethodError" "mousePressed")))
+    (define/public (jm_mouseReleased_3 _mouseEvent _xPixelsPerCell _yPixelsPerCell)
+      (raise (JR.newException "AbstractMethodError" "mouseReleased")))
+    (define/public (jm_mouseDragged_3 _mouseEvent _xPixelsPerCell _yPixelsPerCell)
+      (raise (JR.newException "AbstractMethodError" "mouseDragged")))
+    (define/public (jm_mouseMoved_3 _mouseEvent _xPixelsPerCell _yPixelsPerCell)
+      (raise (JR.newException "AbstractMethodError" "mouseMoved")))
+    (define/public (jm_keyPressed_1 _keyEvent)
+      (raise (JR.newException "AbstractMethodError" "keyPressed")))
+    (define/public (jm_keyReleased_1 _keyEvent)
+      (raise (JR.newException "AbstractMethodError" "keyReleased")))
+    (define/public (jm_keyTyped_1 _keyEvent)
+      (raise (JR.newException "AbstractMethodError" "keyTyped")))
+    (define/public (jm_duplicate_0)
+      (raise (JR.newException "AbstractMethodError" "duplicate")))))
+(define (GraphicItemInterface.jclassValue) GraphicItemInterface%)
+(JR.registerType "GraphicItemInterface" GraphicItemInterface%)
+
+(define (GraphicItemInterface.jinit_0 this)
+  (void))
+(define (GraphicItemInterface.jnew_0)
+  (define this (new GraphicItemInterface% [jclass "GraphicItemInterface"]))
+  (GraphicItemInterface.jinit_0 this)
+  this)
 
--- local awt = require("java.awt")
--- local MutableTreeNode = require("javax.swing.tree.MutableTreeNode")
-local GPoint = require("org.allbinary.graphics.GPoint")
-local CanvasDom = require("org.allbinary.graphics.j2me.workarea.canvas.CanvasDom")
-local IntegerDimension = require("org.allbinary.graphics.j2me.workarea.canvas.IntegerDimension")
-local Node = require("org.w3c.dom.Node")
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
-
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
--- Java interface
-local GraphicItemInterface = {}
-GraphicItemInterface.__index = GraphicItemInterface
-GraphicItemInterface.className = "GraphicItemInterface"
-
-
-function GraphicItemInterface:getName()
-    error("abstract method getName")
-end
-
-
-function GraphicItemInterface:setColor(color)
-    error("abstract method setColor")
-end
-
-
-function GraphicItemInterface:getTreeNode()
-    error("abstract method getTreeNode")
-end
-
-
-function GraphicItemInterface:getPointsInterface()
-    error("abstract method getPointsInterface")
-end
-
-
-function GraphicItemInterface:setPointsInterface(points)
-    error("abstract method setPointsInterface")
-end
-
-
-function GraphicItemInterface:isValid()
-    error("abstract method isValid")
-end
-
-
-function GraphicItemInterface:isActive()
-    error("abstract method isActive")
-end
-
-
-function GraphicItemInterface:deactivate()
-    error("abstract method deactivate")
-end
-
-
-function GraphicItemInterface:activate()
-    error("abstract method activate")
-end
-
-
-function GraphicItemInterface:setFulcrumPoint(point)
-    error("abstract method setFulcrumPoint")
-end
-
-
--- throws Exception
-function GraphicItemInterface:translate(x, y)
-    error("abstract method translate")
-end
-
-
-function GraphicItemInterface:setRotate(theta)
-    error("abstract method setRotate")
-end
-
-
-function GraphicItemInterface:addRotate(theta)
-    error("abstract method addRotate")
-end
-
-
-function GraphicItemInterface:setAngle(angle)
-    error("abstract method setAngle")
-end
-
-
-function GraphicItemInterface:addAngle(angle)
-    error("abstract method addAngle")
-end
-
-
-function GraphicItemInterface:getAngle()
-    error("abstract method getAngle")
-end
-
-
-function GraphicItemInterface:paint(g, canvasAngle, dimension, x, y)
-    error("abstract method paint")
-end
-
-
--- throws Exception
-function GraphicItemInterface:toDom(canvasDom)
-    error("abstract method toDom")
-end
-
-
-function GraphicItemInterface:removePoint()
-    error("abstract method removePoint")
-end
-
-
-function GraphicItemInterface:addPoint(point)
-    error("abstract method addPoint")
-end
-
-
-function GraphicItemInterface:mouseClicked(mouseEvent, xPixelsPerCell, yPixelsPerCell)
-    error("abstract method mouseClicked")
-end
-
-
-function GraphicItemInterface:mouseEntered(mouseEvent)
-    error("abstract method mouseEntered")
-end
-
-
-function GraphicItemInterface:mouseExited(mouseEvent)
-    error("abstract method mouseExited")
-end
-
-
-function GraphicItemInterface:mousePressed(mouseEvent, xPixelsPerCell, yPixelsPerCell)
-    error("abstract method mousePressed")
-end
-
-
-function GraphicItemInterface:mouseReleased(mouseEvent, xPixelsPerCell, yPixelsPerCell)
-    error("abstract method mouseReleased")
-end
-
-
-function GraphicItemInterface:mouseDragged(mouseEvent, xPixelsPerCell, yPixelsPerCell)
-    error("abstract method mouseDragged")
-end
-
-
-function GraphicItemInterface:mouseMoved(mouseEvent, xPixelsPerCell, yPixelsPerCell)
-    error("abstract method mouseMoved")
-end
-
-
-function GraphicItemInterface:keyPressed(keyEvent)
-    error("abstract method keyPressed")
-end
-
-
-function GraphicItemInterface:keyReleased(keyEvent)
-    error("abstract method keyReleased")
-end
-
-
-function GraphicItemInterface:keyTyped(keyEvent)
-    error("abstract method keyTyped")
-end
-
-
--- throws Exception
-function GraphicItemInterface:duplicate()
-    error("abstract method duplicate")
-end
-
-return GraphicItemInterface
 

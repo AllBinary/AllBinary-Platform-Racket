@@ -1,108 +1,102 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.logic.visual.theme
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.visual.theme
 
--- local HashMap = require("java.util.HashMap")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
-local DomNodeInterface = require("org.allbinary.data.tree.dom.DomNodeInterface")
-local StdUtil = require("org.allbinary.logic.StdUtil")
-local Validation = require("org.allbinary.logic.control.validate.Validation")
-local Document = require("org.w3c.dom.Document")
-local Node = require("org.w3c.dom.Node")
+(require racket/class racket/lazy-require
+  "../../../../../allbinary_java.rkt"
+  "../../../../../java/util/HashMap.rkt"
+  "../../../../../org/allbinary/data/tree/dom/DomNodeInterface.rkt"
+  "../../../../../org/allbinary/logic/control/validate/Validation.rkt"
+  "../../../../../java/lang/Boolean.rkt")
+(lazy-require ["../../../../../org/allbinary/util/BasicArrayListD.rkt" (BasicArrayListD.jnew_0)])
+(lazy-require ["./ThemesData.rkt" (ThemesData.jm_getInstance_0)])
+(provide (all-defined-out))
+(provide (all-from-out "../../../../../org/allbinary/logic/control/validate/Validation.rkt"))
+(provide (all-from-out "../../../../../org/allbinary/data/tree/dom/DomNodeInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define ThemesValidation%
+  (class Validation%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.visual.theme.ThemesValidation")
+    (field [f_themeVector JR.null])
+    (define/override (jm_isValid_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn #t))))
+    (define/override (jm_validationInfo_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn JR.null))))
+    (define/override (jm_toValidationInfoDoc_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn JR.null))))
+    (define/override (jm_toValidationInfoNode_1 _document)
+    (let ()
+      (let/ec jreturn
+        (jreturn JR.null))))
+    (define/public (jm_toXmlNode_1 _document)
+    (let ([_node JR.null][_size JR.null][_themeDomNodeInterface JR.null][_i JR.null])
+      (let/ec jreturn
+        (set! _node (JR.send _document jm_createElement_1 (JR.get-field f_NAME (ThemesData.jm_getInstance_0))))
+        (set! _size (JR.send (JR.get-field f_themeVector this) jm_size_0))
+        (begin
+            (set! _i 0)
+            (let/ec jbreak (let jloop () (when (< _i _size)
+                (let/ec jcontinue
+            (set! _themeDomNodeInterface (JR.send (JR.get-field f_themeVector this) jm_get_1 _i))
+            (JR.send _node jm_appendChild_1 (JR.send _themeDomNodeInterface jm_toXmlNode_1 _document)))
+                (set! _i (JR.i32 (+ _i 1))) (jloop)))))
+        (jreturn _node))))))
+(define (ThemesValidation.jclassValue) ThemesValidation%)
+(JR.registerType "ThemesValidation" ThemesValidation%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! ThemesValidation% Validation% #f)
 
-local ThemesValidation = {}
-ThemesValidation.__index = ThemesValidation
-ThemesValidation.className = "ThemesValidation"
-setmetatable(ThemesValidation, {__index = Validation})
+(define (ThemesValidation.jinit_0 this)
+  (Validation.jinit_0 this)
+    
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_themeVector this (BasicArrayListD.jnew_0)))))
+(define (ThemesValidation.jnew_0)
+  (JR.clinitChain Validation%)
+  (define this (new ThemesValidation% [jclass "ThemesValidation"]))
+  (ThemesValidation.jinit_0 this)
+  this)
 
-function ThemesValidation:_init_fields()
-    self.themeVector = nil
-end
+(define (ThemesValidation.jinit_1 this jp1)
+      (cond
+        [(and (JR.namedInstance? jp1 "Node"))
+         ((lambda (_node)
+  (Validation.jinit_0 this)
+    
+    (let ()
+      (let/ec jreturn (void)))) jp1)]
+        [else
+         ((lambda (_hashMap)
+  (Validation.jinit_0 this)
+    
+    (let ()
+      (let/ec jreturn (void)))) jp1)]))
 
-function ThemesValidation.new(...)
-    local count = select("#", ...)
-    if count == 0 then return ThemesValidation._new0(...)
-    elseif count == 1 then return ThemesValidation._new1(...)
-    elseif count == 1 then return ThemesValidation._new1(...)
-    end
-end
-
-
-function ThemesValidation._new0()
-    local self = setmetatable(Validation.new(), ThemesValidation)
-    self:_init_fields()
-        self.themeVector = BasicArrayListD.new()
-    return self
-end
-
-
-function ThemesValidation._new1(node)
-    local self = setmetatable(Validation.new(), ThemesValidation)
-    self:_init_fields()
-    return self
-end
+(define (ThemesValidation.jnew_1 jp1)
+  (JR.clinitChain Validation%)
+  (define this (new ThemesValidation% [jclass "ThemesValidation"]))
+  (ThemesValidation.jinit_1 this jp1)
+  this)
 
 
-function ThemesValidation._new1(hashMap)
-    local self = setmetatable(Validation.new(), ThemesValidation)
-    self:_init_fields()
-    return self
-end
-
-
-function ThemesValidation:isValid()
-        return true
-end
-
-
-function ThemesValidation:validationInfo()
-        return nil
-end
-
-
-function ThemesValidation:toValidationInfoDoc()
-        return nil
-end
-
-
-function ThemesValidation:toValidationInfoNode(document)
-        return nil
-end
-
-
--- throws Exception
-function ThemesValidation:toXmlNode(document)
-        local node = document:createElement(ThemesData.getInstance().NAME)
-        local size = self.themeVector:size()
-        for i = 0, size - 1 do
-            local themeDomNodeInterface = self.themeVector:get(i)
-            node:appendChild(themeDomNodeInterface:toXmlNode(document))
-        end
-        return node
-end
-
-return ThemesValidation
 

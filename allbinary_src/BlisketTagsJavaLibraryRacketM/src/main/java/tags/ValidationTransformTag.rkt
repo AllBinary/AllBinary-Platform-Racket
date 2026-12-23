@@ -1,170 +1,150 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package tags
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package tags
 
--- local Method = require("java.lang.reflect.Method")
--- local HttpServletRequest = require("javax.servlet.http.HttpServletRequest")
--- local JspTagException = require("javax.servlet.jsp.JspTagException")
-local AbResponseHandler = require("org.allbinary.logic.communication.http.request.AbResponseHandler")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local LicensingException = require("org.allbinary.logic.system.security.licensing.LicensingException")
-local ValidatedViewHelperFactory = require("taghelpers.ValidatedViewHelperFactory")
-local TransformTag = require("tags.TransformTag")
+(require racket/class racket/lazy-require
+  "../allbinary_java.rkt"
+  "../java/lang/Boolean.rkt"
+  "./TransformTag.rkt")
+(lazy-require ["../org/allbinary/logic/communication/http/request/AbResponseHandler.rkt" (AbResponseHandler.jm_sendJspTagLicensingRedirect_2 AbResponseHandler.jm_sendJspTagRedirect_2)])
+(lazy-require ["../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../org/allbinary/logic/string/StringMaker.rkt" (StringMaker.jnew_0)])
+(lazy-require ["../taghelpers/ValidatedViewHelperFactory.rkt" (ValidatedViewHelperFactory.jnew_0)])
+(lazy-require ["../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.rkt" (LogConfigTypeFactory.jm_getInstance_0)])
+(lazy-require ["../org/allbinary/logic/communication/log/config/type/LogConfigTypes.rkt" (LogConfigTypes.jstatic_LOGGING)])
+(provide (all-defined-out))
+(provide (all-from-out "./TransformTag.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define ValidationTransformTag%
+  (class TransformTag%
+    (super-new)
+    (define/override (jm_getClass_0) "tags.ValidationTransformTag")
+    (field [f_xslFile JR.null])
+    (field [f_logic #f])
+    (define/public (jm_setXsl_1 _value)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_xslFile this _value)
+        (JR.send this jm_setTemplateFile_1 (JR.get-field f_xslFile this)))))
+    (define/public (jm_setLogic_1 _logic)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_logic this _logic))))
+    (define/public (jm_isValid_0)
+    (let ([_helperClass JR.null][_method JR.null][_result JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLTAGSERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this (JR.get-field f_IS_VALID (JR.get-field f_commonStrings this)) _e)))
+            (raise _e)))])
+            (set! _helperClass (JR.javaClass (JR.send this jm_getHelper_0)))
+            (set! _method (JR.send _helperClass jm_getMethod_2 (JR.get-field f_IS_VALID (JR.get-field f_commonStrings this)) JR.null))
+            (set! _result (JR.send _method jm_invoke_2 (JR.send this jm_getHelper_0) JR.null))
+            (jreturn _result)))))
+    (define/public (jm_validationInfo_0)
+    (let ([_addressHelperClass JR.null][_method JR.null][_result JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLTAGSERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this "validationInfo()" _e)))
+            (raise _e)))])
+            (set! _addressHelperClass (JR.javaClass (JR.send this jm_getHelper_0)))
+            (set! _method (JR.send _addressHelperClass jm_getMethod_2 "validationInfo" JR.null))
+            (set! _result (JR.send _method jm_invoke_2 (JR.send this jm_getHelper_0) JR.null))
+            (jreturn _result)))))
+    (define/override (jm_doStartTag_0)
+    (let ([_stringBuffer JR.null][_request JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "LicensingException")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (AbResponseHandler.jm_sendJspTagLicensingRedirect_2 (JR.get-field f_pageContext this) _e)
+            (jreturn (TransformTag.jstatic_SKIP_BODY))))][(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (AbResponseHandler.jm_sendJspTagRedirect_2 (JR.get-field f_pageContext this) _e)
+            (jreturn (TransformTag.jstatic_SKIP_BODY))))])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_JSPTAG (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (set! _stringBuffer (StringMaker.jnew_0))
+                (set! _request (JR.send (JR.get-field f_pageContext this) jm_getRequest_0))
+                (JR.send _stringBuffer jm_append_1 "ValidationViewTag Start For: ")
+                (JR.send _stringBuffer jm_append_1 (JR.send this jm_getName_0))
+                (JR.send _stringBuffer jm_append_1 "\nView FIle: ")
+                (JR.send _stringBuffer jm_append_1 (JR.send this jm_getObjectFile_0))
+                (JR.send _stringBuffer jm_append_1 "\nRequest URI: ")
+                (JR.send _stringBuffer jm_append_1 (JR.send _request jm_getRequestURI_0))
+                (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.send _stringBuffer jm_toString_0) this (JR.get-field f_DO_START_TAG (JR.get-field f_tagStrings this)))))
+            (JR.send this jm_setHelper_0)
+            (if (JR.send this jm_isValid_0)
+                (begin
+                (super jm_doStartTag_0)
+                (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_JSPTAG (LogConfigTypeFactory.jm_getInstance_0)))
+                    (begin
+                    (set! _stringBuffer (StringMaker.jnew_0))
+                    (JR.send _stringBuffer jm_append_1 "View File: ")
+                    (JR.send _stringBuffer jm_append_1 (JR.send this jm_getObjectFile_0))
+                    (JR.send _stringBuffer jm_append_1 "\nLogic includes body if true=")
+                    (JR.send _stringBuffer jm_appendboolean_1 (JR.get-field f_logic this))
+                    (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.send _stringBuffer jm_toString_0) this (JR.get-field f_DO_START_TAG (JR.get-field f_tagStrings this)))))
+                (if (JR.get-field f_logic this)
+                    (begin
+                    (jreturn (TransformTag.jstatic_EVAL_BODY_INCLUDE)))
+                    (begin
+                    (jreturn (TransformTag.jstatic_SKIP_BODY)))))
+                (begin
+                (JR.send (JR.send (JR.get-field f_pageContext this) jm_getOut_0) jm_print_1 (JR.send this jm_validationInfo_0))
+                (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_JSPTAG (LogConfigTypeFactory.jm_getInstance_0)))
+                    (begin
+                    (set! _stringBuffer (StringMaker.jnew_0))
+                    (JR.send _stringBuffer jm_append_1 "View File: ")
+                    (JR.send _stringBuffer jm_append_1 (JR.send this jm_getObjectFile_0))
+                    (JR.send _stringBuffer jm_append_1 "\nisValid()=false")
+                    (JR.send _stringBuffer jm_append_1 "\nLogic skips body if true=")
+                    (JR.send _stringBuffer jm_appendboolean_1 (JR.get-field f_logic this))
+                    (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.send _stringBuffer jm_toString_0) this (JR.get-field f_DO_START_TAG (JR.get-field f_tagStrings this)))))
+                (if (JR.get-field f_logic this)
+                    (begin
+                    (jreturn (TransformTag.jstatic_SKIP_BODY)))
+                    (begin
+                    (jreturn (TransformTag.jstatic_EVAL_BODY_INCLUDE))))))))))
+    (define/override (jm_doEndTag_0)
+    (let ()
+      (let/ec jreturn
+        (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_JSPTAG (LogConfigTypeFactory.jm_getInstance_0)))
+            (begin
+            (JR.send (JR.get-field f_logUtil this) jm_putF_3 "Tag Ended" this "doEndTag")))
+        (JR.set-field! f_logic this #t)
+        (jreturn (super jm_doEndTag_0)))))))
+(define (ValidationTransformTag.jclassValue) ValidationTransformTag%)
+(JR.registerType "ValidationTransformTag" ValidationTransformTag%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! ValidationTransformTag% TransformTag% #f)
 
-local ValidationTransformTag = {}
-ValidationTransformTag.__index = ValidationTransformTag
-ValidationTransformTag.className = "ValidationTransformTag"
-setmetatable(ValidationTransformTag, {__index = TransformTag})
-
-function ValidationTransformTag:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.xslFile = nil
-    self.logic = nil
-end
-
-
-function ValidationTransformTag.new()
-    local self = setmetatable(TransformTag.new(ValidatedViewHelperFactory.new()), ValidationTransformTag)
-    self:_init_fields()
-        -- super(...) made self above
-        self.logic = true
-    return self
-end
-
-
-function ValidationTransformTag:setXsl(value)
-        self.xslFile = value
-        self:setTemplateFile(self.xslFile)
-end
-
-
-function ValidationTransformTag:setLogic(logic)
-        self.logic = logic
-end
-
-
--- throws Exception
-function ValidationTransformTag:isValid()
-        local try_ok, try_error = pcall(function()
-            local helperClass = getmetatable(self:getHelper())
-            local method = helperClass:getMethod(self.commonStrings.IS_VALID, nil)
-            local result = method:invoke(self:getHelper(), nil)
-            return result
-        end)
-        if not try_ok then
-            local e = try_error
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLTAGSERROR) then
-                self.logUtil:put(self.commonStrings.EXCEPTION, self, self.commonStrings.IS_VALID, e)
-            end
-            error(e, 0)
-        end
-end
-
-
--- throws Exception
-function ValidationTransformTag:validationInfo()
-        local try_ok, try_error = pcall(function()
-            local addressHelperClass = getmetatable(self:getHelper())
-            local method = addressHelperClass:getMethod("validationInfo", nil)
-            local result = method:invoke(self:getHelper(), nil)
-            return result
-        end)
-        if not try_ok then
-            local e = try_error
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLTAGSERROR) then
-                self.logUtil:put(self.commonStrings.EXCEPTION, self, "validationInfo()", e)
-            end
-            error(e, 0)
-        end
-end
-
-
--- throws JspTagException
-function ValidationTransformTag:doStartTag()
-        local try_ok, try_error = pcall(function()
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().JSPTAG) then
-                local stringBuffer = StringMaker.new()
-                local request = self.pageContext:getRequest()
-                stringBuffer:append("ValidationViewTag Start For: ")
-                stringBuffer:append(self:getName())
-                stringBuffer:append("\nView FIle: ")
-                stringBuffer:append(self:getObjectFile())
-                stringBuffer:append("\nRequest URI: ")
-                stringBuffer:append(request:getRequestURI())
-                self.logUtil:putF(tostring(stringBuffer), self, self.tagStrings.DO_START_TAG)
-            end
-            self:setHelper()
-            if self:isValid() then
-                TransformTag.doStartTag(self)
-                if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().JSPTAG) then
-                    local stringBuffer = StringMaker.new()
-                    stringBuffer:append("View File: ")
-                    stringBuffer:append(self:getObjectFile())
-                    stringBuffer:append("\nLogic includes body if true=")
-                    stringBuffer:appendboolean(self.logic)
-                    self.logUtil:putF(tostring(stringBuffer), self, self.tagStrings.DO_START_TAG)
-                end
-                if self.logic then
-                    return self.EVAL_BODY_INCLUDE
-                else
-                    return self.SKIP_BODY
-                end
-            else
-                self.pageContext:getOut():print(self:validationInfo())
-                if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().JSPTAG) then
-                    local stringBuffer = StringMaker.new()
-                    stringBuffer:append("View File: ")
-                    stringBuffer:append(self:getObjectFile())
-                    stringBuffer:append("\nisValid()=false")
-                    stringBuffer:append("\nLogic skips body if true=")
-                    stringBuffer:appendboolean(self.logic)
-                    self.logUtil:putF(tostring(stringBuffer), self, self.tagStrings.DO_START_TAG)
-                end
-                if self.logic then
-                    return self.SKIP_BODY
-                else
-                    return self.EVAL_BODY_INCLUDE
-                end
-            end
-        end)
-        if not try_ok then
-            local e = try_error
-            AbResponseHandler.sendJspTagLicensingRedirect(self.pageContext, e)
-            return self.SKIP_BODY
-        end
-end
+(define (ValidationTransformTag.jinit_0 this)
+  (TransformTag.jinit_1 this (ValidatedViewHelperFactory.jnew_0))
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    
+    
+    (let ()
+      (let/ec jreturn
+        (void)
+        (JR.set-field! f_logic this #t))))
+(define (ValidationTransformTag.jnew_0)
+  (JR.clinitChain TransformTag%)
+  (define this (new ValidationTransformTag% [jclass "ValidationTransformTag"]))
+  (ValidationTransformTag.jinit_0 this)
+  this)
 
 
-function ValidationTransformTag:doEndTag()
-        if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().JSPTAG) then
-            self.logUtil:putF("Tag Ended", self, "doEndTag")
-        end
-        self.logic = true
-        return TransformTag.doEndTag(self)
-end
-
-return ValidationTransformTag
 

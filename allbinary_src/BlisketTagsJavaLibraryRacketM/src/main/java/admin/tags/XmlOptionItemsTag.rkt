@@ -1,45 +1,47 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package admin.tags
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package admin.tags
 
-local XmlOptionItemsHelperFactory = require("admin.taghelpers.XmlOptionItemsHelperFactory")
-local XmlOptionItemsRequestHelperFactory = require("admin.taghelpers.XmlOptionItemsRequestHelperFactory")
-local TableTag = require("admin.tags.TableTag")
+(require racket/class racket/lazy-require
+  "../../allbinary_java.rkt"
+  "./TableTag.rkt")
+(lazy-require ["../../admin/taghelpers/XmlOptionItemsHelperFactory.rkt" (XmlOptionItemsHelperFactory.jnew_0)])
+(lazy-require ["../../admin/taghelpers/XmlOptionItemsRequestHelperFactory.rkt" (XmlOptionItemsRequestHelperFactory.jnew_0)])
+(provide (all-defined-out))
+(provide (all-from-out "./TableTag.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define XmlOptionItemsTag%
+  (class TableTag%
+    (super-new)
+    (define/override (jm_getClass_0) "admin.tags.XmlOptionItemsTag")))
+(define (XmlOptionItemsTag.jclassValue) XmlOptionItemsTag%)
+(JR.registerType "XmlOptionItemsTag" XmlOptionItemsTag%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! XmlOptionItemsTag% TableTag% #f)
 
-local XmlOptionItemsTag = {}
-XmlOptionItemsTag.__index = XmlOptionItemsTag
-XmlOptionItemsTag.className = "XmlOptionItemsTag"
-setmetatable(XmlOptionItemsTag, {__index = TableTag})
+(define (XmlOptionItemsTag.jinit_0 this)
+  (TableTag.jinit_0 this)
+    (let ()
+      (let/ec jreturn
+        (JR.send this jm_setTagHelperFactory_1 (XmlOptionItemsHelperFactory.jnew_0))
+        (JR.send this jm_setTagRequestHelperFactory_1 (XmlOptionItemsRequestHelperFactory.jnew_0)))))
+(define (XmlOptionItemsTag.jnew_0)
+  (JR.clinitChain TableTag%)
+  (define this (new XmlOptionItemsTag% [jclass "XmlOptionItemsTag"]))
+  (XmlOptionItemsTag.jinit_0 this)
+  this)
 
 
-function XmlOptionItemsTag.new()
-    local self = setmetatable(TableTag.new(), XmlOptionItemsTag)
-        self:setTagHelperFactory(XmlOptionItemsHelperFactory.new())
-        self:setTagRequestHelperFactory(XmlOptionItemsRequestHelperFactory.new())
-    return self
-end
-
-return XmlOptionItemsTag
 

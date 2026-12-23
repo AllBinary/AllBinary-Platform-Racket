@@ -26,48 +26,50 @@
 (define TerrainEventHandler%
   (class BasicEventHandler%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.terrain.TerrainEventHandler")
     (field [f_list JR.null])
     (define/public (jm_addListener_1 _terrainEventListener)
     (let ()
       (let/ec jreturn
-        (when (not (send (get-field f_list this) jm_contains_1 _terrainEventListener))
+        (when (not (JR.send (JR.get-field f_list this) jm_contains_1 _terrainEventListener))
             (begin
-            (send (get-field f_list this) jm_add_1 _terrainEventListener))))))
+            (JR.send (JR.get-field f_list this) jm_add_1 _terrainEventListener))))))
     (define/override (jm_removeAllListeners_0)
     (let ()
       (let/ec jreturn
-        (send (get-field f_list this) jm_clear_0)
+        (JR.send (JR.get-field f_list this) jm_clear_0)
         (super jm_removeAllListeners_0))))
     (define/override (jm_removeListener_1 _eventListenerInterface)
     (let ()
       (let/ec jreturn
-        (send (get-field f_list this) jm_remove_1 _eventListenerInterface)
+        (JR.send (JR.get-field f_list this) jm_remove_1 _eventListenerInterface)
         (super jm_removeListener_1 _eventListenerInterface))))
     (define/override (jm_fireEvent_1 _eventObject)
     (let ([_terrainEventListener JR.null][_index JR.null])
       (let/ec jreturn
         (begin
-            (set! _index (send (get-field f_list this) jm_size_0))
+            (set! _index (JR.send (JR.get-field f_list this) jm_size_0))
             (let/ec jbreak (let jloop () (when (>= (let ([jvalue (JR.i32 (- _index 1))]) (set! _index jvalue) jvalue) 0)
                 (let/ec jcontinue
-            (with-handlers ([(lambda (jerror) #t) (lambda (_e)
-                (JR.className (get-field f_logUtil this)))])
-                (set! _terrainEventListener (send (get-field f_list this) jm_get_1 _index))
-                (send _terrainEventListener jm_onTerrainEvent_1 _eventObject))) (jloop)))))
+            (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this (JR.get-field f_FIRE_EVENT (EventStrings.jm_getInstance_0)) _e)))])
+                (set! _terrainEventListener (JR.send (JR.get-field f_list this) jm_get_1 _index))
+                (JR.send _terrainEventListener jm_onTerrainEvent_1 _eventObject))) (jloop)))))
         (super jm_fireEvent_1 _eventObject))))
     (define/override (jm_process_2 _eventObject _eventListenerInterface)
     (let ([_terrainEventListenerInterface JR.null])
       (let/ec jreturn
         (set! _terrainEventListenerInterface _eventListenerInterface)
-        (send _terrainEventListenerInterface jm_onTerrainEvent_1 _eventObject))))))
+        (JR.send _terrainEventListenerInterface jm_onTerrainEvent_1 _eventObject))))))
 (define (TerrainEventHandler.jclassValue) TerrainEventHandler%)
+(JR.registerType "TerrainEventHandler" TerrainEventHandler%)
 
 (JR.registerClass! TerrainEventHandler% BasicEventHandler% #f)
 
 (define TerrainEventHandler.jcell_hashtable 'jnone)
 (define (TerrainEventHandler.jstatic_hashtable)
   (JR.clinitChain BasicEventHandler%)
-  (when (eq? TerrainEventHandler.jcell_hashtable 'jnone) (set! TerrainEventHandler.jcell_hashtable (get-field f_NULL_TABLE (StdUtil.jm_getInstance_0))))
+  (when (eq? TerrainEventHandler.jcell_hashtable 'jnone) (set! TerrainEventHandler.jcell_hashtable (JR.get-field f_NULL_TABLE (StdUtil.jm_getInstance_0))))
   TerrainEventHandler.jcell_hashtable)
 (define (TerrainEventHandler.jsetstatic_hashtable value)
   (JR.clinitChain BasicEventHandler%) (set! TerrainEventHandler.jcell_hashtable value))
@@ -87,17 +89,17 @@
   (JR.clinitChain BasicEventHandler%)
     (let ()
       (let/ec jreturn
-        (set! TerrainEventHandler.jcell_hashtable (send (StdUtil.jm_getInstance_0) jm_createHashtable_0)))))
+        (set! TerrainEventHandler.jcell_hashtable (JR.send (StdUtil.jm_getInstance_0) jm_createHashtable_0)))))
 
 (define (TerrainEventHandler.jm_getInstance_1 _anyType)
   (JR.clinitChain BasicEventHandler%)
     (let ([_eventHandlerCanBeNull JR.null])
       (let/ec jreturn
-        (set! _eventHandlerCanBeNull (JR.className (TerrainEventHandler.jstatic_hashtable)))
+        (set! _eventHandlerCanBeNull (JR.send (TerrainEventHandler.jstatic_hashtable) jm_get_1 _anyType))
         (when (JR.null? _eventHandlerCanBeNull)
             (begin
             (set! _eventHandlerCanBeNull (TerrainEventHandler.jnew_0))
-            (JR.className (TerrainEventHandler.jstatic_hashtable))))
+            (JR.send (TerrainEventHandler.jstatic_hashtable) jm_put_2 _anyType _eventHandlerCanBeNull)))
         (jreturn _eventHandlerCanBeNull))))
 
 

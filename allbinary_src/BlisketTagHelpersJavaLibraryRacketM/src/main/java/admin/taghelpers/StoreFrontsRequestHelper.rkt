@@ -1,204 +1,180 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package admin.taghelpers
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package admin.taghelpers
 
--- local HashMap = require("java.util.HashMap")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
--- local HttpServletRequest = require("javax.servlet.http.HttpServletRequest")
--- local PageContext = require("javax.servlet.jsp.PageContext")
-local StoreFront = require("org.allbinary.business.context.modules.storefront.StoreFront")
-local StoreFrontInterface = require("org.allbinary.business.context.modules.storefront.StoreFrontInterface")
-local Portion = require("org.allbinary.business.installer.Portion")
-local StoreFrontsEntityFactory = require("org.allbinary.data.tables.context.module.storefronts.StoreFrontsEntityFactory")
-local WeblisketSession = require("org.allbinary.logic.communication.http.request.session.WeblisketSession")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local UserEmailEventNameData = require("org.allbinary.logic.communication.smtp.event.UserEmailEventNameData")
-local UserEmailEventHandler = require("org.allbinary.logic.communication.smtp.event.handler.UserEmailEventHandler")
-local AdminUserEmailEventHandlerSingletons = require("org.allbinary.logic.communication.smtp.event.handler.factory.AdminUserEmailEventHandlerSingletons")
-local StoreAdminUserEmailEventHandlerSingletons = require("org.allbinary.logic.communication.smtp.event.handler.factory.StoreAdminUserEmailEventHandlerSingletons")
-local AdminEmailInfo = require("org.allbinary.logic.communication.smtp.info.AdminEmailInfo")
-local BasicEmailInfo = require("org.allbinary.logic.communication.smtp.info.BasicEmailInfo")
-local EmailInfo = require("org.allbinary.logic.communication.smtp.info.EmailInfo")
-local StoreEmailInfo = require("org.allbinary.logic.communication.smtp.info.StoreEmailInfo")
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local AbeClientInformationInterface = require("org.allbinary.logic.system.security.licensing.AbeClientInformationInterface")
-local ServiceClientInformationInterfaceFactory = require("org.allbinary.logic.system.security.licensing.ServiceClientInformationInterfaceFactory")
-local ModifyTable = require("admin.taghelpers.ModifyTable")
+(require racket/class racket/lazy-require
+  "../../allbinary_java.rkt"
+  "../../java/util/HashMap.rkt"
+  "./ModifyTable.rkt")
+(lazy-require ["../../org/allbinary/business/context/modules/storefront/StoreFront.rkt" (StoreFront.jnew_1)])
+(lazy-require ["../../org/allbinary/business/installer/Portion.rkt" (Portion.jnew_1)])
+(lazy-require ["../../org/allbinary/data/tables/context/module/storefronts/StoreFrontsEntityFactory.rkt" (StoreFrontsEntityFactory.jm_getInstance_0)])
+(lazy-require ["../../org/allbinary/logic/communication/http/request/session/WeblisketSession.rkt" (WeblisketSession.jnew_2)])
+(lazy-require ["../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../org/allbinary/logic/communication/smtp/event/UserEmailEventNameData.rkt" (UserEmailEventNameData.jstatic_STORECREATED)])
+(lazy-require ["../../org/allbinary/logic/communication/smtp/event/handler/factory/AdminUserEmailEventHandlerSingletons.rkt" (AdminUserEmailEventHandlerSingletons.jm_getInstance_0)])
+(lazy-require ["../../org/allbinary/logic/communication/smtp/event/handler/factory/StoreAdminUserEmailEventHandlerSingletons.rkt" (StoreAdminUserEmailEventHandlerSingletons.jm_getInstance_0)])
+(lazy-require ["../../org/allbinary/logic/communication/smtp/info/AdminEmailInfo.rkt" (AdminEmailInfo.jnew_2)])
+(lazy-require ["../../org/allbinary/logic/communication/smtp/info/EmailInfo.rkt" (EmailInfo.jnew_1)])
+(lazy-require ["../../org/allbinary/logic/communication/smtp/info/StoreEmailInfo.rkt" (StoreEmailInfo.jnew_3)])
+(lazy-require ["../../org/allbinary/logic/string/StringMaker.rkt" (StringMaker.jnew_0)])
+(lazy-require ["../../org/allbinary/logic/system/security/licensing/ServiceClientInformationInterfaceFactory.rkt" (ServiceClientInformationInterfaceFactory.jm_getInstance_0)])
+(lazy-require ["../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.rkt" (LogConfigTypeFactory.jm_getInstance_0)])
+(lazy-require ["../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.rkt" (LogConfigTypes.jstatic_LOGGING)])
+(provide (all-defined-out))
+(provide (all-from-out "./ModifyTable.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define StoreFrontsRequestHelper%
+  (class ModifyTable%
+    (super-new)
+    (define/override (jm_getClass_0) "admin.taghelpers.StoreFrontsRequestHelper")
+    (field [f_logUtil JR.null])
+    (field [f_abeClientInformation JR.null])
+    (field [f_pageContext JR.null])
+    (field [f_request JR.null])
+    (field [f_weblisketSession JR.null])
+    (field [f_storeName JR.null])
+    (field [f_modifyingStoreFrontInterface JR.null])
+    (field [f_portion JR.null])
+    (define/public (jm_getFormData_0)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_storeName this (JR.send (JR.get-field f_weblisketSession this) jm_getStoreName_0))
+        (JR.set-field! f_modifyingStoreFrontInterface this (StoreFront.jnew_1 (JR.get-field f_request this))))))
+    (define/override (jm_update_0)
+    (let ([_success JR.null][_hashMapData JR.null][_error JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (set! _error "Failed to update storefronts table")
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLTAGSERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this "update()" _e)))
+            (jreturn _error)))])
+            (set! _success "Updated Successfully")
+            (set! _hashMapData (JR.send (JR.get-field f_modifyingStoreFrontInterface this) jm_toHashMap_0))
+            (JR.send (JR.send (StoreFrontsEntityFactory.jm_getInstance_0) jm_getStoreFrontsEntityInstance_0) jm_update_1 _hashMapData)
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLTAGS (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_putF_3 _success this "update()")))
+            (jreturn _success)))))
+    (define/public (jm_sendStoreCreatedEmails_0)
+    (let ([_storeManagerEmailSubject JR.null][_adminEmailSubject JR.null][_stringBuffer JR.null][_adminEmailTextBody JR.null][_adminBasicEmailInfo JR.null][_storeAdminBasicEmailInfo JR.null][_storeAdminEmailInfo JR.null][_adminEmailInfo JR.null][_adminUserEmailEventHandler JR.null][_storeAdminUserEmailEventHandler JR.null])
+      (let/ec jreturn
+        (set! _storeManagerEmailSubject (JR.concat "Store Manager Nofification For Store: " (JR.send (JR.get-field f_modifyingStoreFrontInterface this) jm_getName_0)))
+        (set! _adminEmailSubject (JR.concat "Admin Notification For Store: " (JR.send (JR.get-field f_modifyingStoreFrontInterface this) jm_getName_0)))
+        (set! _stringBuffer (StringMaker.jnew_0))
+        (JR.send _stringBuffer jm_append_1 "Store Created: ")
+        (JR.send _stringBuffer jm_append_1 (JR.send (JR.get-field f_modifyingStoreFrontInterface this) jm_getName_0))
+        (JR.send _stringBuffer jm_append_1 "\n\n")
+        (JR.send _stringBuffer jm_append_1 "Click here for the Admin Interface:\n")
+        (JR.send _stringBuffer jm_append_1 (JR.send (JR.get-field f_modifyingStoreFrontInterface this) jm_getCurrentHomeHostName_0))
+        (JR.send _stringBuffer jm_append_1 "/admin/login.jsp\n\n")
+        (JR.send _stringBuffer jm_append_1 "Goto Your Store:\n")
+        (JR.send _stringBuffer jm_append_1 (JR.send (JR.get-field f_modifyingStoreFrontInterface this) jm_getCurrentHomeHostName_0))
+        (JR.send _stringBuffer jm_append_1 (JR.send (JR.get-field f_modifyingStoreFrontInterface this) jm_getName_0))
+        (JR.send _stringBuffer jm_append_1 "/index.jsp")
+        (JR.send _stringBuffer jm_append_1 "\n\n")
+        (JR.send _stringBuffer jm_append_1 "UserName: ")
+        (JR.send _stringBuffer jm_append_1 (JR.send (JR.get-field f_weblisketSession this) jm_getUserName_0))
+        (set! _adminEmailTextBody (JR.send _stringBuffer jm_toString_0))
+        (set! _adminBasicEmailInfo (AdminEmailInfo.jnew_2 _adminEmailSubject _adminEmailTextBody))
+        (set! _storeAdminBasicEmailInfo (StoreEmailInfo.jnew_3 (JR.get-field f_modifyingStoreFrontInterface this) _storeManagerEmailSubject _adminEmailTextBody))
+        (set! _storeAdminEmailInfo (EmailInfo.jnew_1 _storeAdminBasicEmailInfo))
+        (set! _adminEmailInfo (EmailInfo.jnew_1 _adminBasicEmailInfo))
+        (set! _adminUserEmailEventHandler (JR.send (AdminUserEmailEventHandlerSingletons.jm_getInstance_0) jm_getInstance_2 (JR.get-field f_abeClientInformation this) (UserEmailEventNameData.jstatic_STORECREATED)))
+        (set! _storeAdminUserEmailEventHandler (JR.send (StoreAdminUserEmailEventHandlerSingletons.jm_getInstance_0) jm_getInstance_3 (UserEmailEventNameData.jstatic_STORECREATED) (JR.get-field f_abeClientInformation this) (JR.get-field f_modifyingStoreFrontInterface this)))
+        (JR.send _storeAdminUserEmailEventHandler jm_receiveEmailInfo_2 (UserEmailEventNameData.jstatic_STORECREATED) _storeAdminEmailInfo)
+        (JR.send _adminUserEmailEventHandler jm_receiveEmailInfo_2 (UserEmailEventNameData.jstatic_STORECREATED) _adminEmailInfo))))
+    (define/public (jm_install_0)
+    (let ([_stringBuffer JR.null][_success JR.null][_error JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (set! _error "Failed to Install storefront")
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLTAGSERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this "install()" _e)))
+            (jreturn _error)))])
+            (set! _stringBuffer (StringMaker.jnew_0))
+            (JR.send _stringBuffer jm_append_1 "Intall StoreFront Successfully: ")
+            (JR.send _stringBuffer jm_appendint_1 (JR.valueCall (JR.send (JR.get-field f_portion this) jm_getCurrent_0) 'jm_intValue_0))
+            (JR.send _stringBuffer jm_append_1 " of ")
+            (JR.send _stringBuffer jm_appendint_1 (JR.valueCall (JR.send (JR.get-field f_portion this) jm_getTotal_0) 'jm_intValue_0))
+            (set! _success (JR.send _stringBuffer jm_toString_0))
+            (JR.send (JR.get-field f_modifyingStoreFrontInterface this) jm_install_2 (JR.valueCall (JR.send (JR.get-field f_portion this) jm_getCurrent_0) 'jm_intValue_0) (JR.valueCall (JR.send (JR.get-field f_portion this) jm_getTotal_0) 'jm_intValue_0))
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLTAGS (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_putF_3 _success this "install()")))
+            (jreturn _success)))))
+    (define/override (jm_insert_0)
+    (let ([_success JR.null][_values JR.null][_error JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (set! _error "Failed to add storefront")
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLTAGSERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this "insert()" _e)))
+            (jreturn _error)))])
+            (set! _success "Added Successfully")
+            (set! _values (JR.send (JR.get-field f_modifyingStoreFrontInterface this) jm_toVector_0))
+            (JR.send (JR.send (StoreFrontsEntityFactory.jm_getInstance_0) jm_getStoreFrontsEntityInstance_0) jm_insert_1 _values)
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLTAGS (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_putF_3 _success this "insert()")))
+            (jreturn _success)))))
+    (define/override (jm_delete_0)
+    (let ([_success JR.null][_error JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (set! _error "Failed to delete storefronts table")
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLTAGSERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this "delete()" _e)))
+            (jreturn _error)))])
+            (set! _success "Delete Successfully")
+            (JR.send (JR.send (StoreFrontsEntityFactory.jm_getInstance_0) jm_getStoreFrontsEntityInstance_0) jm_delete_1 (JR.get-field f_storeName this))
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLTAGS (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_putF_3 _success this "delete()")))
+            (jreturn _success)))))))
+(define (StoreFrontsRequestHelper.jclassValue) StoreFrontsRequestHelper%)
+(JR.registerType "StoreFrontsRequestHelper" StoreFrontsRequestHelper%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! StoreFrontsRequestHelper% ModifyTable% #f)
 
-local StoreFrontsRequestHelper = {}
-StoreFrontsRequestHelper.__index = StoreFrontsRequestHelper
-StoreFrontsRequestHelper.className = "StoreFrontsRequestHelper"
-setmetatable(StoreFrontsRequestHelper, {__index = ModifyTable})
-
-function StoreFrontsRequestHelper:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.abeClientInformation = ServiceClientInformationInterfaceFactory.getInstance()
-    self.pageContext = nil
-    self.request = nil
-    self.weblisketSession = nil
-    self.storeName = nil
-    self.modifyingStoreFrontInterface = nil
-    self.portion = nil
-end
-
-
-function StoreFrontsRequestHelper.new(hashMap, pageContext)
-    local self = setmetatable(ModifyTable.new(), StoreFrontsRequestHelper)
-    self:_init_fields()
-        self.pageContext = pageContext
-        self.request = pageContext:getRequest()
-        self.weblisketSession = WeblisketSession.new(hashMap, pageContext)
-        self.portion = Portion.new(hashMap)
-        self:getFormData()
-    return self
-end
-
-
--- throws Exception
-function StoreFrontsRequestHelper:getFormData()
-        self.storeName = self.weblisketSession:getStoreName()
-        self.modifyingStoreFrontInterface = StoreFront.new(self.request)
-end
-
-
-function StoreFrontsRequestHelper:update()
-        local try_ok, try_error = pcall(function()
-            local success = "Updated Successfully"
-            local hashMapData = self.modifyingStoreFrontInterface:toHashMap()
-            StoreFrontsEntityFactory.getInstance():getStoreFrontsEntityInstance():update(hashMapData)
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLTAGS) then
-                self.logUtil:putF(success, self, "update()")
-            end
-            return success
-        end)
-        if not try_ok then
-            local e = try_error
-            local error = "Failed to update storefronts table"
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLTAGSERROR) then
-                self.logUtil:put(self.commonStrings.EXCEPTION, self, "update()", e)
-            end
-            return error
-        end
-end
-
-
--- throws Exception
-function StoreFrontsRequestHelper:sendStoreCreatedEmails()
-        local storeManagerEmailSubject = "Store Manager Nofification For Store: " .. self.modifyingStoreFrontInterface:getName()
-        local adminEmailSubject = "Admin Notification For Store: " .. self.modifyingStoreFrontInterface:getName()
-        local stringBuffer = StringMaker.new()
-        stringBuffer:append("Store Created: ")
-        stringBuffer:append(self.modifyingStoreFrontInterface:getName())
-        stringBuffer:append("\n\n")
-        stringBuffer:append("Click here for the Admin Interface:\n")
-        stringBuffer:append(self.modifyingStoreFrontInterface:getCurrentHomeHostName())
-        stringBuffer:append("/admin/login.jsp\n\n")
-        stringBuffer:append("Goto Your Store:\n")
-        stringBuffer:append(self.modifyingStoreFrontInterface:getCurrentHomeHostName())
-        stringBuffer:append(self.modifyingStoreFrontInterface:getName())
-        stringBuffer:append("/index.jsp")
-        stringBuffer:append("\n\n")
-        stringBuffer:append("UserName: ")
-        stringBuffer:append(self.weblisketSession:getUserName())
-        local adminEmailTextBody = tostring(stringBuffer)
-        local adminBasicEmailInfo = AdminEmailInfo.new(adminEmailSubject, adminEmailTextBody)
-        local storeAdminBasicEmailInfo = StoreEmailInfo.new(self.modifyingStoreFrontInterface, storeManagerEmailSubject, adminEmailTextBody)
-        local storeAdminEmailInfo = EmailInfo.new(storeAdminBasicEmailInfo)
-        local adminEmailInfo = EmailInfo.new(adminBasicEmailInfo)
-        local adminUserEmailEventHandler = AdminUserEmailEventHandlerSingletons.getInstance():getInstance(self.abeClientInformation, UserEmailEventNameData.STORECREATED)
-        local storeAdminUserEmailEventHandler = StoreAdminUserEmailEventHandlerSingletons.getInstance():getInstance(UserEmailEventNameData.STORECREATED, self.abeClientInformation, self.modifyingStoreFrontInterface)
-        storeAdminUserEmailEventHandler:receiveEmailInfo(UserEmailEventNameData.STORECREATED, storeAdminEmailInfo)
-        adminUserEmailEventHandler:receiveEmailInfo(UserEmailEventNameData.STORECREATED, adminEmailInfo)
-end
-
-
-function StoreFrontsRequestHelper:install()
-        local try_ok, try_error = pcall(function()
-            local stringBuffer = StringMaker.new()
-            stringBuffer:append("Intall StoreFront Successfully: ")
-            stringBuffer:appendint(java_int(math.tointeger(self.portion:getCurrent() // 1)))
-            stringBuffer:append(" of ")
-            stringBuffer:appendint(java_int(math.tointeger(self.portion:getTotal() // 1)))
-            local success = tostring(stringBuffer)
-            self.modifyingStoreFrontInterface:install(math.tointeger(self.portion:getCurrent() // 1), math.tointeger(self.portion:getTotal() // 1))
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLTAGS) then
-                self.logUtil:putF(success, self, "install()")
-            end
-            return success
-        end)
-        if not try_ok then
-            local e = try_error
-            local error = "Failed to Install storefront"
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLTAGSERROR) then
-                self.logUtil:put(self.commonStrings.EXCEPTION, self, "install()", e)
-            end
-            return error
-        end
-end
-
-
-function StoreFrontsRequestHelper:insert()
-        local try_ok, try_error = pcall(function()
-            local success = "Added Successfully"
-            local values = self.modifyingStoreFrontInterface:toVector()
-            StoreFrontsEntityFactory.getInstance():getStoreFrontsEntityInstance():insert(values)
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLTAGS) then
-                self.logUtil:putF(success, self, "insert()")
-            end
-            return success
-        end)
-        if not try_ok then
-            local e = try_error
-            local error = "Failed to add storefront"
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLTAGSERROR) then
-                self.logUtil:put(self.commonStrings.EXCEPTION, self, "insert()", e)
-            end
-            return error
-        end
-end
+(define (StoreFrontsRequestHelper.jinit_2 this _hashMap _pageContext)
+  (ModifyTable.jinit_0 this)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_abeClientInformation this (ServiceClientInformationInterfaceFactory.jm_getInstance_0))
+    
+    
+    
+    
+    
+    
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_pageContext this _pageContext)
+        (JR.set-field! f_request this (JR.send _pageContext jm_getRequest_0))
+        (JR.set-field! f_weblisketSession this (WeblisketSession.jnew_2 _hashMap _pageContext))
+        (JR.set-field! f_portion this (Portion.jnew_1 _hashMap))
+        (JR.send this jm_getFormData_0))))
+(define (StoreFrontsRequestHelper.jnew_2 _hashMap _pageContext)
+  (JR.clinitChain ModifyTable%)
+  (define this (new StoreFrontsRequestHelper% [jclass "StoreFrontsRequestHelper"]))
+  (StoreFrontsRequestHelper.jinit_2 this _hashMap _pageContext)
+  this)
 
 
-function StoreFrontsRequestHelper:delete()
-        local try_ok, try_error = pcall(function()
-            local success = "Delete Successfully"
-            StoreFrontsEntityFactory.getInstance():getStoreFrontsEntityInstance():delete(self.storeName)
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLTAGS) then
-                self.logUtil:putF(success, self, "delete()")
-            end
-            return success
-        end)
-        if not try_ok then
-            local e = try_error
-            local error = "Failed to delete storefronts table"
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLTAGSERROR) then
-                self.logUtil:put(self.commonStrings.EXCEPTION, self, "delete()", e)
-            end
-            return error
-        end
-end
-
-return StoreFrontsRequestHelper
 

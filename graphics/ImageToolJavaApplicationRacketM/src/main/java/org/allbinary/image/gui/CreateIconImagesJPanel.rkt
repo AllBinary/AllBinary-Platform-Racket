@@ -1,171 +1,163 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2022 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.image.gui
+#lang racket/base
+;; 
+;; AllBinary Open License Version 1 
+;; Copyright (c) 2022 AllBinary 
+;;  
+;; By agreeing to this license you and any business entity you represent are 
+;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;  
+;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;  
+;; Created By: Travis Berthelot 
+;;   
+;; Generated Code Do Not Modify
+;; package org.allbinary.image.gui
 
--- local BufferedImage = require("java.awt.image.BufferedImage")
--- local Raster = require("java.awt.image.Raster")
--- local File = require("java.io.File")
-local CanvasStrings = require("org.allbinary.graphics.displayable.CanvasStrings")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local AbFile = require("org.allbinary.logic.io.file.AbFile")
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local ImagePersistanceUtil = require("org.allbinary.media.image.ImagePersistanceUtil")
-local ImageProcessorInput = require("org.allbinary.media.image.ImageProcessorInput")
-local ImageProcessorInputCompositeInterface = require("org.allbinary.media.image.ImageProcessorInputCompositeInterface")
-local ImageUtil = require("org.allbinary.media.image.ImageUtil")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
-local JPanel = require("org.allbinary.image.gui.JPanel")
+(require racket/class racket/lazy-require
+  "../../../../allbinary_java.rkt"
+  "../../../../java/awt/image/BufferedImage.rkt"
+  "../../../../java/awt/image/Raster.rkt"
+  "../../../../java/io/File.rkt"
+  "../../../../org/allbinary/media/image/ImageProcessorInputCompositeInterface.rkt"
+  "../../../../java/awt/event/ActionEvent.rkt"
+  "../../../../java/awt/event/ActionListener.rkt"
+  "../../../../java/lang/System.rkt"
+  "../../../../java/lang/Integer.rkt"
+  "../../../../java/lang/Short.rkt"
+  "../../../../java/lang/Thread.rkt")
+(lazy-require ["../../../../org/allbinary/graphics/displayable/CanvasStrings.rkt" (CanvasStrings.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/logic/io/file/AbFile.rkt" (AbFile.jm_createAbFile_1)])
+(lazy-require ["../../../../org/allbinary/logic/string/StringMaker.rkt" (StringMaker.jnew_0)])
+(lazy-require ["../../../../org/allbinary/media/image/ImagePersistanceUtil.rkt" (ImagePersistanceUtil.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/media/image/ImageUtil.rkt" (ImageUtil.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/util/BasicArrayListD.rkt" (BasicArrayListD.jnew_0)])
+(provide (all-defined-out))
+(provide (all-from-out "../../../../org/allbinary/media/image/ImageProcessorInputCompositeInterface.rkt"))
 
-local function java_new_array(default, size, ...)
-    local array = {n = size}
-    for index = 1, size do
-        if select("#", ...) > 0 then array[index] = java_new_array(default, ...) else array[index] = default end
-    end
-    return array
-end
+(define CreateIconImagesJPanel%
+  (class JPanel%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.image.gui.CreateIconImagesJPanel")
+    (field [f_logUtil JR.null])
+    (field [f_commonStrings JR.null])
+    (field [f_imageProcessorInput JR.null])
+    (field [f_aboveJButton JR.null])
+    (define/public (jm_process_0)
+    (let ([_logUtil JR.null][_imageUtil JR.null][_stringMaker JR.null][_imageProcessorInput JR.null][_files JR.null][_iconWidthList JR.null][_iconHeightList JR.null][_ANDROID JR.null][_IOS JR.null][_size JR.null][_width JR.null][_height JR.null][_generatedBufferedImageArray JR.null][_imagePersistanceUtil JR.null][_filePath JR.null][_endIndex JR.null][_path JR.null][_newFilePath JR.null][_index JR.null][_index2 JR.null])
+      (let/ec jreturn
+        (JR.send (let* (
+      [janon_m1 (lambda (janonSelf)
+    (let ([_logUtil JR.null][_imageUtil JR.null][_stringMaker JR.null][_imageProcessorInput JR.null][_files JR.null][_iconWidthList JR.null][_iconHeightList JR.null][_ANDROID JR.null][_IOS JR.null][_size JR.null][_width JR.null][_height JR.null][_generatedBufferedImageArray JR.null][_imagePersistanceUtil JR.null][_filePath JR.null][_endIndex JR.null][_path JR.null][_newFilePath JR.null][_index JR.null][_index2 JR.null])
+      (let/ec jreturn
+                (set! _logUtil (LogUtil.jm_getInstance_0))
+                (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+                    (send _logUtil jm_put_4 (get-field f_EXCEPTION (get-field f_commonStrings this)) janonSelf (get-field f_RUN (get-field f_commonStrings this)) _e)))])
+                    (set! _imageUtil (ImageUtil.jm_getInstance_0))
+                    (set! _stringMaker (StringMaker.jnew_0))
+                    (set! _imageProcessorInput (send this jm_getImageProcessorInput_0))
+                    (set! _files (send _imageProcessorInput jm_getFiles_0))
+                    (set! _iconWidthList (BasicArrayListD.jnew_0))
+                    (set! _iconHeightList (BasicArrayListD.jnew_0))
+                    (send _iconWidthList jm_add_1 864)
+                    (send _iconHeightList jm_add_1 864)
+                    (set! _ANDROID "android-icon-")
+                    (set! _IOS "ios-icon-")
+                    (set! _size (send _iconWidthList jm_size_0))
+                    (set! _width 0)
+                    (set! _height 0)
+                    (begin
+                        (set! _index2 0)
+                        (let/ec jbreak (let jloop () (when (< _index2 _size)
+                            (let/ec jcontinue
+                        (set! _width (JR.i32 (JR.toIntegral (send _iconWidthList jm_get_1 _index2))))
+                        (set! _height (JR.i32 (JR.toIntegral (send _iconHeightList jm_get_1 _index2))))
+                        (set! _generatedBufferedImageArray (send _imageUtil jm_createBufferedImage3_4 (send _imageProcessorInput jm_getBufferedImageArray_0) _width _height #t))
+                        (set! _imagePersistanceUtil (ImagePersistanceUtil.jm_getInstance_0))
+                        (begin
+                            (set! _index 0)
+                            (let/ec jbreak (let jloop () (when (< _index (JR.length _generatedBufferedImageArray))
+                                (let/ec jcontinue
+                            (set! _filePath (send (vector-ref _files _index) jm_getAbsolutePath_0))
+                            (set! _endIndex (JR.lastIndexOf _filePath 92))
+                            (set! _path (JR.substring _filePath 0 (JR.i32 (+ _endIndex 1))))
+                            (send _stringMaker jm_delete_2 0 (JR.valueCall _stringMaker 'jm_length_0))
+                            (send (send (send (send _stringMaker jm_append_1 _path) jm_append_1 _ANDROID) jm_appendint_1 _width) jm_append_1 (get-field f__PNG (CanvasStrings.jm_getInstance_0)))
+                            (set! _newFilePath (send _stringMaker jm_toString_0))
+                            (send _imagePersistanceUtil jm_saveWithBatik_2 (AbFile.jm_createAbFile_1 _newFilePath) (vector-ref _generatedBufferedImageArray _index))
+                            (send _stringMaker jm_delete_2 0 (JR.valueCall _stringMaker 'jm_length_0))
+                            (send (send (send (send _stringMaker jm_append_1 _path) jm_append_1 _IOS) jm_appendint_1 _width) jm_append_1 (get-field f__PNG (CanvasStrings.jm_getInstance_0)))
+                            (set! _newFilePath (send _stringMaker jm_toString_0))
+                            (send _imagePersistanceUtil jm_saveWithBatik_2 (AbFile.jm_createAbFile_1 _newFilePath) (vector-ref _generatedBufferedImageArray _index)))
+                                (set! _index (JR.i32 (+ _index 1))) (jloop))))))
+                            (set! _index2 (JR.i32 (+ _index2 1))) (jloop)))))
+                    (send (send this jm_getParent_0) jm_repaint_0)))))]
+      [janon (new (class Thread% (super-new)
+        (define/override (jm_run_0) (janon_m1 this))) [jclass "Thread"])])
+    janon) jm_start_0))))
+    (define/public (jm_getImageProcessorInput_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_imageProcessorInput this)))))
+    (define/public (jm_setImageProcessorInput_1 _imageProcessorInput)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_imageProcessorInput this _imageProcessorInput))))
+    (define/public (jm_initComponents_0)
+    (let ([_layout JR.null])
+      (let/ec jreturn
+        (JR.set-field! f_aboveJButton this (JButton.jnew_0))
+        (JR.send (JR.get-field f_aboveJButton this) jm_setText_1 "Process")
+        (JR.send (JR.get-field f_aboveJButton this) jm_addActionListener_1 (let* (
+      [janon_m1 (lambda (janonSelf _evt)
+    (let ()
+      (let/ec jreturn
+                (send this jm_aboveJButtonActionPerformed_1 _evt))))]
+      [janon (new (class ActionListener% (super-new)
+        (define/public (jm_actionPerformed_1 _evt) (janon_m1 this _evt))) [jclass "ActionListener"])])
+    janon))
+        (set! _layout (GroupLayout.jnew_1 this))
+        (JR.send this jm_setLayout_1 _layout)
+        (JR.send _layout jm_setHorizontalGroup_1 (JR.send (JR.send _layout jm_createParallelGroup_1 (JR.get-field f_LEADING (GroupLayout.jstatic_Alignment))) jm_addGroup_1 (JR.send (JR.send (JR.send _layout jm_createSequentialGroup_0) jm_addComponent_1 (JR.get-field f_aboveJButton this)) jm_addGap_3 0 335 (Short.jstatic_MAX_VALUE))))
+        (JR.send _layout jm_setVerticalGroup_1 (JR.send (JR.send _layout jm_createParallelGroup_1 (JR.get-field f_LEADING (GroupLayout.jstatic_Alignment))) jm_addGroup_1 (JR.send (JR.send (JR.send (JR.send _layout jm_createSequentialGroup_0) jm_addContainerGap_0) jm_addComponent_1 (JR.get-field f_aboveJButton this)) jm_addContainerGap_2 286 (Short.jstatic_MAX_VALUE)))))))
+    (define/public (jm_aboveJButtonActionPerformed_1 _evt)
+    (let ()
+      (let/ec jreturn
+        (JR.send this jm_process_0))))))
+(define (CreateIconImagesJPanel.jclassValue) CreateIconImagesJPanel%)
+(JR.registerType "CreateIconImagesJPanel" CreateIconImagesJPanel%)
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
-
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local CreateIconImagesJPanel = {}
-CreateIconImagesJPanel.__index = CreateIconImagesJPanel
-CreateIconImagesJPanel.className = "CreateIconImagesJPanel"
-setmetatable(CreateIconImagesJPanel, {__index = JPanel})
-
-function CreateIconImagesJPanel:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.commonStrings = CommonStrings.getInstance()
-    self.imageProcessorInput = nil
-    self.aboveJButton = nil
-end
-
-
-function CreateIconImagesJPanel.new(imageProcessorInput)
-    local self = setmetatable(JPanel.new(), CreateIconImagesJPanel)
-    self:_init_fields()
-        -- super(...) made self above
-        self:initComponents()
-        self.imageProcessorInput = imageProcessorInput
-        local numberStringArray = java_new_array(nil, 101)
-        numberStringArray[1] = tostring(-1)
-        for index = 1, 100 - 1 do
-            numberStringArray[index + 1] = tostring(index)
-        end
-        local araster = self.imageProcessorInput:getBufferedImageArray()[1]:getAlphaRaster()
-        if araster == nil then
-            print("there is no Alpha channel!!!!!!!!!")
-        else
-            print("Alpha channel found !")
-        end
-    return self
-end
-
-
-function CreateIconImagesJPanel:process()
-        (function()
-            local o = Thread.new and Thread.new() or setmetatable({}, {__index = Thread})
-            
-
-            function o:run()
-                local logUtil = LogUtil.getInstance()
-                local try_ok, try_error = pcall(function()
-                    local imageUtil = ImageUtil.getInstance()
-                    local stringMaker = StringMaker.new()
-                    local imageProcessorInput = self:getImageProcessorInput()
-                    local files = imageProcessorInput:getFiles()
-                    local iconWidthList = BasicArrayListD.new()
-                    local iconHeightList = BasicArrayListD.new()
-                    iconWidthList:add(864)
-                    iconHeightList:add(864)
-                    local ANDROID = "android-icon-"
-                    local IOS = "ios-icon-"
-                    local size = iconWidthList:size()
-                    local width = 0
-                    local height = 0
-                    for index2 = 0, size - 1 do
-                        width = math.tointeger((iconWidthList:get(index2)) // 1)
-                        height = math.tointeger((iconHeightList:get(index2)) // 1)
-                        local generatedBufferedImageArray = imageUtil:createBufferedImage3(imageProcessorInput:getBufferedImageArray(), width, height, true)
-                        local imagePersistanceUtil = ImagePersistanceUtil.getInstance()
-                        for index = 0, (generatedBufferedImageArray.n or #generatedBufferedImageArray) - 1 do
-                            local filePath = files[index + 1]:getAbsolutePath()
-                            local endIndex = filePath:lastIndexOf("\\")
-                            local path = string.sub(filePath, (0) + 1, endIndex + 1)
-                            stringMaker:delete(0, stringMaker:length())
-                            stringMaker:append(path):append(ANDROID):appendint(width):append(CanvasStrings.getInstance()._PNG)
-                            local newFilePath = tostring(stringMaker)
-                            imagePersistanceUtil:saveWithBatik(AbFile.createAbFile(newFilePath), generatedBufferedImageArray[index + 1])
-                            stringMaker:delete(0, stringMaker:length())
-                            stringMaker:append(path):append(IOS):appendint(width):append(CanvasStrings.getInstance()._PNG)
-                            newFilePath = tostring(stringMaker)
-                            imagePersistanceUtil:saveWithBatik(AbFile.createAbFile(newFilePath), generatedBufferedImageArray[index + 1])
-                        end
-                    end
-                    self:getParent():repaint()
-                end)
-                if not try_ok then
-                    local e = try_error
-                    logUtil:put(self.commonStrings.EXCEPTION, self, self.commonStrings.RUN, e)
-                end
-            end
-            return o
-        end)():start()
-end
-
-
-function CreateIconImagesJPanel:getImageProcessorInput()
-        return self.imageProcessorInput
-end
-
-
-function CreateIconImagesJPanel:setImageProcessorInput(imageProcessorInput)
-        self.imageProcessorInput = imageProcessorInput
-end
-
-
-function CreateIconImagesJPanel:initComponents()
-        self.aboveJButton = JButton.new()
-        self.aboveJButton:setText("Process")
-        self.aboveJButton:addActionListener((function()
-            local o = ActionListener.new and ActionListener.new() or setmetatable({}, {__index = ActionListener})
-            
-
-            function o:actionPerformed(evt)
-                self:aboveJButtonActionPerformed(evt)
-            end
-            return o
-        end)())
-        local layout = GroupLayout.new(self)
-        self:setLayout(layout)
-        layout:setHorizontalGroup(layout:createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING):addGroup(layout:createSequentialGroup():addComponent(self.aboveJButton):addGap(0, 335, Short.MAX_VALUE)))
-        layout:setVerticalGroup(layout:createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING):addGroup(layout:createSequentialGroup():addContainerGap():addComponent(self.aboveJButton):addContainerGap(286, Short.MAX_VALUE)))
-end
+(define (CreateIconImagesJPanel.jinit_1 this _imageProcessorInput)
+  (JR.superInit this 'jsuper_0)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    
+    
+    (let ([_numberStringArray JR.null][_index JR.null][_araster JR.null])
+      (let/ec jreturn
+        (void)
+        (JR.send this jm_initComponents_0)
+        (JR.set-field! f_imageProcessorInput this _imageProcessorInput)
+        (set! _numberStringArray (JR.newArray JR.null 101))
+        (vector-set! _numberStringArray 0 (JR.str (JR.i32 (- 1))))
+        (begin
+            (set! _index 1)
+            (let/ec jbreak (let jloop () (when (< _index 100)
+                (let/ec jcontinue
+            (vector-set! _numberStringArray _index (JR.str _index)))
+                (set! _index (JR.i32 (+ _index 1))) (jloop)))))
+        (set! _araster (JR.send (vector-ref (JR.send (JR.get-field f_imageProcessorInput this) jm_getBufferedImageArray_0) 0) jm_getAlphaRaster_0))
+        (if (JR.null? _araster)
+            (begin
+            (JR.println "there is no Alpha channel!!!!!!!!!"))
+            (begin
+            (JR.println "Alpha channel found !"))))))
+(define (CreateIconImagesJPanel.jnew_1 _imageProcessorInput)
+  (define this (new CreateIconImagesJPanel% [jclass "CreateIconImagesJPanel"]))
+  (CreateIconImagesJPanel.jinit_1 this _imageProcessorInput)
+  this)
 
 
-function CreateIconImagesJPanel:aboveJButtonActionPerformed(evt)
-        self:process()
-end
-
-return CreateIconImagesJPanel
 

@@ -1,64 +1,54 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.logic.java.proxy
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.java.proxy
 
--- local Method = require("java.lang.reflect.Method")
--- local Proxy = require("java.lang.reflect.Proxy")
-local InvocationHandler = require("org.allbinary.logic.java.proxy.InvocationHandler")
+(require racket/class racket/lazy-require
+  "../../../../../allbinary_java.rkt")
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define InterfaceCastProxy%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.java.proxy.InterfaceCastProxy")
+    (field [f_anyType JR.null])
+    (define/public (jm_invoke_3 _proxyObject _proxyMethod _proxyArgs)
+    (let ([_methodName JR.null][_realMethod JR.null])
+      (let/ec jreturn
+        (set! _methodName (JR.send _proxyMethod jm_getName_0))
+        (set! _realMethod (JR.send (JR.javaClass (JR.get-field f_anyType this)) jm_getMethod_2 _methodName (JR.send _proxyMethod jm_getParameterTypes_0)))
+        (when (not (JR.send _realMethod jm_isAccessible_0))
+            (begin
+            (JR.send _realMethod jm_setAccessible_1 #t)))
+        (jreturn (JR.send _proxyMethod jm_invoke_2 (JR.get-field f_anyType this) _proxyArgs)))))))
+(define (InterfaceCastProxy.jclassValue) InterfaceCastProxy%)
+(JR.registerType "InterfaceCastProxy" InterfaceCastProxy%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define (InterfaceCastProxy.jinit_1 this _anyType)
+    
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_anyType this _anyType))))
+(define (InterfaceCastProxy.jnew_1 _anyType)
+  (define this (new InterfaceCastProxy% [jclass "InterfaceCastProxy"]))
+  (InterfaceCastProxy.jinit_1 this _anyType)
+  this)
 
-local InterfaceCastProxy = {}
-InterfaceCastProxy.__index = InterfaceCastProxy
-InterfaceCastProxy.className = "InterfaceCastProxy"
-
-function InterfaceCastProxy:_init_fields()
-    self.anyType = nil
-end
-
-
-function InterfaceCastProxy.new(anyType)
-    local self = setmetatable({}, InterfaceCastProxy)
-    self:_init_fields()
-        self.anyType = anyType
-    return self
-end
+(define (InterfaceCastProxy.jm_newInstance_1 _anyType)
+    (let ()
+      (let/ec jreturn
+        (jreturn (Proxy.jm_newProxyInstance_3 (JR.classCall (JR.javaClass _anyType) 'jm_getClassLoader_0) (JR.send (JR.javaClass _anyType) jm_getInterfaces_0) (InterfaceCastProxy.jnew_1 _anyType))))))
 
 
-function InterfaceCastProxy.newInstance(anyType)
-        return Proxy.newProxyInstance(getmetatable(anyType):getClassLoader(), getmetatable(anyType):getInterfaces(), InterfaceCastProxy.new(anyType))
-end
-
-
--- throws Throwable
-function InterfaceCastProxy:invoke(proxyObject, proxyMethod, proxyArgs)
-        local methodName = proxyMethod:getName()
-        local realMethod = getmetatable(self.anyType):getMethod(methodName, proxyMethod:getParameterTypes())
-        if not realMethod:isAccessible() then
-            realMethod:setAccessible(true)
-        end
-        return proxyMethod:invoke(self.anyType, proxyArgs)
-end
-
-return InterfaceCastProxy
 

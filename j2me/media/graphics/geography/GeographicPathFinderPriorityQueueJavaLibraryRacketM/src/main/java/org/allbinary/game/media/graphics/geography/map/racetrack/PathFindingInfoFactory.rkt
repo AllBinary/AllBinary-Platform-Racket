@@ -29,32 +29,33 @@
 (define PathFindingInfoFactory%
   (class BasePathFindingInfoFactory%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.media.graphics.geography.map.racetrack.PathFindingInfoFactory")
     (field [f_pathFindingInfo JR.null])
     (field [f_pathFinder JR.null])
     (define/override (jm_getInstancePathFindingInfo_2 _geographicMapInterface _mapArray)
     (let ([_pathFindingInfo JR.null])
       (let/ec jreturn
-        (set! _pathFindingInfo (PathFindingInfo.jnew_3 (send (get-field f_pathFindingInfo this) jm_getPathFindingNodeCostInfoFactoryInterface_0) (BasicArrayListS.jnew_1 1) (BasicArrayListS.jnew_1 1)))
-        (send (RaceTrackRoadsGeographicMapCellHistoryFactory.jm_getInstance_0) jm_init_0)
-        (send this jm_init_3 _geographicMapInterface _pathFindingInfo _mapArray)
-        (send (get-field f_pathFinder this) jm_init_1 _geographicMapInterface)
-        (send _pathFindingInfo jm_setPathFinder_1 (get-field f_pathFinder this))
+        (set! _pathFindingInfo (PathFindingInfo.jnew_3 (JR.send (JR.get-field f_pathFindingInfo this) jm_getPathFindingNodeCostInfoFactoryInterface_0) (BasicArrayListS.jnew_1 1) (BasicArrayListS.jnew_1 1)))
+        (JR.send (RaceTrackRoadsGeographicMapCellHistoryFactory.jm_getInstance_0) jm_init_0)
+        (JR.send this jm_init_3 _geographicMapInterface _pathFindingInfo _mapArray)
+        (JR.send (JR.get-field f_pathFinder this) jm_init_1 _geographicMapInterface)
+        (JR.send _pathFindingInfo jm_setPathFinder_1 (JR.get-field f_pathFinder this))
         (jreturn _pathFindingInfo))))
     (define/override (jm_init_3 _geographicMapInterface _pathFindingInfo _mapArray)
     (let ()
       (let/ec jreturn
         (super jm_init_3 _geographicMapInterface _pathFindingInfo _mapArray)
-        (send this jm_buildPathFindingNodes_3 _geographicMapInterface _pathFindingInfo _mapArray))))
+        (JR.send this jm_buildPathFindingNodes_3 _geographicMapInterface _pathFindingInfo _mapArray))))
     (define/public (jm_buildPathFindingNodesForCellPosition_4 _geographicMapInterface _pathFindingInfo _mapArray _cellPosition)
     (let ()
       (let/ec jreturn (void))))
     (define/public (jm_buildPathFindingNodes_3 _geographicMapInterface _pathFindingInfo _mapArray)
     (let ([_geographicMapCellPositionFactory JR.null][_allBinaryTiledLayer JR.null][_totalColumns JR.null][_totalRows JR.null][_row JR.null][_column JR.null])
       (let/ec jreturn
-        (set! _geographicMapCellPositionFactory (send _geographicMapInterface jm_getGeographicMapCellPositionFactory_0))
-        (set! _allBinaryTiledLayer (send _geographicMapInterface jm_getAllBinaryTiledLayer_0))
-        (set! _totalColumns (send _allBinaryTiledLayer jm_getColumns_0))
-        (set! _totalRows (send _allBinaryTiledLayer jm_getRows_0))
+        (set! _geographicMapCellPositionFactory (JR.send _geographicMapInterface jm_getGeographicMapCellPositionFactory_0))
+        (set! _allBinaryTiledLayer (JR.send _geographicMapInterface jm_getAllBinaryTiledLayer_0))
+        (set! _totalColumns (JR.send _allBinaryTiledLayer jm_getColumns_0))
+        (set! _totalRows (JR.send _allBinaryTiledLayer jm_getRows_0))
         (begin
             (set! _column 0)
             (let/ec jbreak (let jloop () (when (< _column _totalColumns)
@@ -63,10 +64,11 @@
                 (set! _row 0)
                 (let/ec jbreak (let jloop () (when (< _row _totalRows)
                     (let/ec jcontinue
-                (send this jm_buildPathFindingNodesForCellPosition_4 _geographicMapInterface _pathFindingInfo _mapArray (send _geographicMapCellPositionFactory jm_getAt_2 _column _row)))
+                (JR.send this jm_buildPathFindingNodesForCellPosition_4 _geographicMapInterface _pathFindingInfo _mapArray (JR.send _geographicMapCellPositionFactory jm_getAt_2 _column _row)))
                     (set! _row (JR.i32 (+ _row 1))) (jloop))))))
                 (set! _column (JR.i32 (+ _column 1))) (jloop))))))))))
 (define (PathFindingInfoFactory.jclassValue) PathFindingInfoFactory%)
+(JR.registerType "PathFindingInfoFactory" PathFindingInfoFactory%)
 
 (JR.registerClass! PathFindingInfoFactory% BasePathFindingInfoFactory% #f)
 
@@ -92,8 +94,8 @@
     
     (let ()
       (let/ec jreturn
-        (set-field! f_pathFindingInfo this (PathFindingInfo.jnew_3 (PathFindingNodeCostInfoFactory.jnew_1 (PathFindingInfoFactory.jstatic_MAX)) (BasicArrayListS.jnew_1 1) (BasicArrayListS.jnew_1 1)))
-        (set-field! f_pathFinder this (PathFinder.jnew_0)))))
+        (JR.set-field! f_pathFindingInfo this (PathFindingInfo.jnew_3 (PathFindingNodeCostInfoFactory.jnew_1 (PathFindingInfoFactory.jstatic_MAX)) (BasicArrayListS.jnew_1 1) (BasicArrayListS.jnew_1 1)))
+        (JR.set-field! f_pathFinder this (PathFinder.jnew_0)))))
 (define (PathFindingInfoFactory.jnew_0)
   (JR.clinitChain BasePathFindingInfoFactory%)
   (define this (new PathFindingInfoFactory% [jclass "PathFindingInfoFactory"]))

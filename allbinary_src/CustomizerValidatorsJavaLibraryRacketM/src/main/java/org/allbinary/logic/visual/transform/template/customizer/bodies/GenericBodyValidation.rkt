@@ -1,159 +1,148 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.logic.visual.transform.template.customizer.bodies
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.visual.transform.template.customizer.bodies
 
--- local HashMap = require("java.util.HashMap")
-local DomData = require("org.allbinary.data.tree.dom.DomData")
-local DomNodeHelper = require("org.allbinary.data.tree.dom.DomNodeHelper")
-local DomNodeInterface = require("org.allbinary.data.tree.dom.DomNodeInterface")
-local DomSearchHelper = require("org.allbinary.data.tree.dom.DomSearchHelper")
-local ModDomHelper = require("org.allbinary.data.tree.dom.ModDomHelper")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local AbSqlData = require("org.allbinary.logic.communication.sql.AbSqlData")
-local Validation = require("org.allbinary.logic.control.validate.Validation")
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local StringUtil = require("org.allbinary.logic.string.StringUtil")
-local StringValidationUtil = require("org.allbinary.logic.string.StringValidationUtil")
-local Document = require("org.w3c.dom.Document")
-local Node = require("org.w3c.dom.Node")
-local NodeList = require("org.w3c.dom.NodeList")
+(require racket/class racket/lazy-require
+  "../../../../../../../../allbinary_java.rkt"
+  "../../../../../../../../java/util/HashMap.rkt"
+  "../../../../../../../../org/allbinary/data/tree/dom/DomNodeInterface.rkt"
+  "../../../../../../../../org/allbinary/logic/control/validate/Validation.rkt"
+  "../../../../../../../../java/lang/Boolean.rkt")
+(lazy-require ["../../../../../../../../org/allbinary/data/tree/dom/DomData.rkt" (DomData.jstatic_VALUE)])
+(lazy-require ["../../../../../../../../org/allbinary/data/tree/dom/DomNodeHelper.rkt" (DomNodeHelper.jm_getTextNodeValue_1)])
+(lazy-require ["../../../../../../../../org/allbinary/data/tree/dom/DomSearchHelper.rkt" (DomSearchHelper.jm_getNode_2)])
+(lazy-require ["../../../../../../../../org/allbinary/data/tree/dom/ModDomHelper.rkt" (ModDomHelper.jm_createNameValueNodes_3)])
+(lazy-require ["../../../../../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../org/allbinary/logic/communication/sql/AbSqlData.rkt" (AbSqlData.jstatic_MAXBLOB)])
+(lazy-require ["../../../../../../../../org/allbinary/logic/string/StringMaker.rkt" (StringMaker.jnew_0)])
+(lazy-require ["../../../../../../../../org/allbinary/logic/string/StringUtil.rkt" (StringUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../org/allbinary/logic/string/StringValidationUtil.rkt" (StringValidationUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.rkt" (LogConfigTypeFactory.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.rkt" (LogConfigTypes.jstatic_LOGGING)])
+(lazy-require ["./BodyData.rkt" (BodyData.jm_getInstance_0)])
+(provide (all-defined-out))
+(provide (all-from-out "../../../../../../../../org/allbinary/logic/control/validate/Validation.rkt"))
+(provide (all-from-out "../../../../../../../../org/allbinary/data/tree/dom/DomNodeInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define GenericBodyValidation%
+  (class Validation%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.visual.transform.template.customizer.bodies.GenericBodyValidation")
+    (field [f_logUtil JR.null])
+    (field [f_body JR.null])
+    (define/public (jm_getFormData_1 _hashMap)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_body this (JR.send _hashMap jm_get_1 (JR.get-field f_NAME (BodyData.jm_getInstance_0)))))))
+    (define/override (jm_isValid_0)
+    (let ([_isValid JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLTAGSERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 "Failed to validate form" this (JR.get-field f_IS_VALID (JR.get-field f_commonStrings this)) _e)))
+            (jreturn #f)))])
+            (set! _isValid #t)
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_VIEW (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.get-field f_START (JR.get-field f_commonStrings this)) this (JR.get-field f_IS_VALID (JR.get-field f_commonStrings this)))))
+            (when (not (JR.send (StringValidationUtil.jm_getInstance_0) jm_isValidNotRequired_3 (JR.get-field f_body this) (JR.get-field f_MIN (BodyData.jm_getInstance_0)) (AbSqlData.jstatic_MAXBLOB)))
+                (begin
+                (set! _isValid #f)))
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_VIEW (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat "BodyValidation: " (JR.str _isValid)) this (JR.get-field f_IS_VALID (JR.get-field f_commonStrings this)))))
+            (jreturn _isValid)))))
+    (define/override (jm_validationInfo_0)
+    (let ([_stringBuffer JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLTAGSERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 "Failed to generate validation error info" this "validationInfo()" _e)))
+            (jreturn "Error Validating Form")))])
+            (set! _stringBuffer (StringMaker.jnew_0))
+            (begin
+                (JR.send _stringBuffer jm_append_1 "Error: Data submitted is < ")
+                (JR.send _stringBuffer jm_appendint_1 (JR.get-field f_MIN (BodyData.jm_getInstance_0)))
+                (JR.send _stringBuffer jm_append_1 " or > ")
+                (JR.send _stringBuffer jm_appendint_1 (AbSqlData.jstatic_MAXBLOB)))
+            (jreturn (JR.send _stringBuffer jm_toString_0))))))
+    (define/override (jm_toValidationInfoDoc_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn JR.null))))
+    (define/override (jm_toValidationInfoNode_1 _document)
+    (let ()
+      (let/ec jreturn
+        (jreturn JR.null))))
+    (define/public (jm_toXmlNode_1 _document)
+    (let ([_node JR.null])
+      (let/ec jreturn
+        (set! _node (ModDomHelper.jm_createNameValueNodes_3 _document (JR.get-field f_NAME (BodyData.jm_getInstance_0)) (JR.get-field f_body this)))
+        (jreturn _node))))))
+(define (GenericBodyValidation.jclassValue) GenericBodyValidation%)
+(JR.registerType "GenericBodyValidation" GenericBodyValidation%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! GenericBodyValidation% Validation% #f)
 
-local GenericBodyValidation = {}
-GenericBodyValidation.__index = GenericBodyValidation
-GenericBodyValidation.className = "GenericBodyValidation"
-setmetatable(GenericBodyValidation, {__index = Validation})
+(define (GenericBodyValidation.jinit_0 this)
+  (Validation.jinit_0 this)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_body this (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0))))))
+(define (GenericBodyValidation.jnew_0)
+  (JR.clinitChain Validation%)
+  (define this (new GenericBodyValidation% [jclass "GenericBodyValidation"]))
+  (GenericBodyValidation.jinit_0 this)
+  this)
 
-function GenericBodyValidation:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.body = nil
-end
+(define (GenericBodyValidation.jinit_1 this jp1)
+      (cond
+        [(and (JR.namedInstance? jp1 "Document"))
+         ((lambda (_document)
+  (Validation.jinit_0 this)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    
+    (let ([_nodeList JR.null][_aBodyNode JR.null][_aBodyValueNode JR.null][_index JR.null])
+      (let/ec jreturn
+        (set! _nodeList (JR.send _document jm_getElementsByTagName_1 (JR.get-field f_NAME (BodyData.jm_getInstance_0))))
+        (begin
+            (set! _index 0)
+            (let/ec jbreak (let jloop () (when (< _index (JR.send _nodeList jm_getLength_0))
+                (let/ec jcontinue
+            (set! _aBodyNode (JR.send _nodeList jm_item_1 _index))
+            (set! _aBodyValueNode (DomSearchHelper.jm_getNode_2 (DomData.jstatic_VALUE) (JR.send _aBodyNode jm_getChildNodes_0)))
+            (JR.set-field! f_body this (DomNodeHelper.jm_getTextNodeValue_1 _aBodyValueNode)))
+                (set! _index (JR.i32 (+ _index 1))) (jloop)))))))) jp1)]
+        [else
+         ((lambda (_hashMap)
+  (Validation.jinit_0 this)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    
+    (let ()
+      (let/ec jreturn
+        (JR.send this jm_getFormData_1 _hashMap)))) jp1)]))
 
-function GenericBodyValidation.new(...)
-    local count = select("#", ...)
-    if count == 0 then return GenericBodyValidation._new0(...)
-    elseif count == 1 then return GenericBodyValidation._new1(...)
-    elseif count == 1 then return GenericBodyValidation._new1(...)
-    end
-end
-
-
-function GenericBodyValidation._new0()
-    local self = setmetatable(Validation.new(), GenericBodyValidation)
-    self:_init_fields()
-        self.body = StringUtil.getInstance().EMPTY_STRING
-    return self
-end
-
-
-function GenericBodyValidation._new1(document)
-    local self = setmetatable(Validation.new(), GenericBodyValidation)
-    self:_init_fields()
-        local nodeList = document:getElementsByTagName(BodyData.getInstance().NAME)
-        for index = 0, nodeList:getLength() - 1 do
-            local aBodyNode = nodeList:item(index)
-            local aBodyValueNode = DomSearchHelper.getNode(DomData.VALUE, aBodyNode:getChildNodes())
-            self.body = DomNodeHelper.getTextNodeValue(aBodyValueNode)
-        end
-    return self
-end
-
-
-function GenericBodyValidation._new1(hashMap)
-    local self = setmetatable(Validation.new(), GenericBodyValidation)
-    self:_init_fields()
-        self:getFormData(hashMap)
-    return self
-end
-
-
--- throws Exception
-function GenericBodyValidation:getFormData(hashMap)
-        self.body = hashMap:get(BodyData.getInstance().NAME)
-end
-
-
-function GenericBodyValidation:isValid()
-        local try_ok, try_error = pcall(function()
-            local isValid = true
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().VIEW) then
-                self.logUtil:putF(self.commonStrings.START, self, self.commonStrings.IS_VALID)
-            end
-            if not StringValidationUtil.getInstance():isValidNotRequired(self.body, BodyData.getInstance().MIN, AbSqlData.MAXBLOB) then
-                isValid = false
-            end
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().VIEW) then
-                self.logUtil:putF("BodyValidation: " .. tostring(isValid), self, self.commonStrings.IS_VALID)
-            end
-            return isValid
-        end)
-        if not try_ok then
-            local e = try_error
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLTAGSERROR) then
-                self.logUtil:put("Failed to validate form", self, self.commonStrings.IS_VALID, e)
-            end
-            return false
-        end
-end
-
-
-function GenericBodyValidation:validationInfo()
-        local try_ok, try_error = pcall(function()
-            local stringBuffer = StringMaker.new()
-            do
-                stringBuffer:append("Error: Data submitted is < ")
-                stringBuffer:appendint(java_int(BodyData.getInstance().MIN))
-                stringBuffer:append(" or > ")
-                stringBuffer:appendint(java_int(AbSqlData.MAXBLOB))
-            end
-            return tostring(stringBuffer)
-        end)
-        if not try_ok then
-            local e = try_error
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLTAGSERROR) then
-                self.logUtil:put("Failed to generate validation error info", self, "validationInfo()", e)
-            end
-            return "Error Validating Form"
-        end
-end
-
-
-function GenericBodyValidation:toValidationInfoDoc()
-        return nil
-end
-
-
-function GenericBodyValidation:toValidationInfoNode(document)
-        return nil
-end
+(define (GenericBodyValidation.jnew_1 jp1)
+  (JR.clinitChain Validation%)
+  (define this (new GenericBodyValidation% [jclass "GenericBodyValidation"]))
+  (GenericBodyValidation.jinit_1 this jp1)
+  this)
 
 
--- throws Exception
-function GenericBodyValidation:toXmlNode(document)
-        local node = ModDomHelper.createNameValueNodes(document, BodyData.getInstance().NAME, self.body)
-        return node
-end
-
-return GenericBodyValidation
 

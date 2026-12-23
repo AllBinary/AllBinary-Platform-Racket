@@ -1,60 +1,45 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.logic.control.validate
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.control.validate
 
-local Document = require("org.w3c.dom.Document")
-local Node = require("org.w3c.dom.Node")
+(require racket/class racket/lazy-require
+  "../../../../../allbinary_java.rkt"
+  "../../../../../java/lang/Boolean.rkt")
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define ValidationInterface%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.control.validate.ValidationInterface")
+    (define/public (jm_isValid_0)
+      (raise (JR.newException "AbstractMethodError" "isValid")))
+    (define/public (jm_toValidationInfoNode_1 _document)
+      (raise (JR.newException "AbstractMethodError" "toValidationInfoNode")))
+    (define/public (jm_toValidationInfoDoc_0)
+      (raise (JR.newException "AbstractMethodError" "toValidationInfoDoc")))
+    (define/public (jm_validationInfo_0)
+      (raise (JR.newException "AbstractMethodError" "validationInfo")))))
+(define (ValidationInterface.jclassValue) ValidationInterface%)
+(JR.registerType "ValidationInterface" ValidationInterface%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
--- Java interface
-local ValidationInterface = {}
-ValidationInterface.__index = ValidationInterface
-ValidationInterface.className = "ValidationInterface"
-
-
--- throws Exception
-function ValidationInterface:isValid()
-    error("abstract method isValid")
-end
-
-
--- throws Exception
-function ValidationInterface:toValidationInfoNode(document)
-    error("abstract method toValidationInfoNode")
-end
+(define (ValidationInterface.jinit_0 this)
+  (void))
+(define (ValidationInterface.jnew_0)
+  (define this (new ValidationInterface% [jclass "ValidationInterface"]))
+  (ValidationInterface.jinit_0 this)
+  this)
 
 
--- throws Exception
-function ValidationInterface:toValidationInfoDoc()
-    error("abstract method toValidationInfoDoc")
-end
-
-
--- throws Exception
-function ValidationInterface:validationInfo()
-    error("abstract method validationInfo")
-end
-
-return ValidationInterface
 

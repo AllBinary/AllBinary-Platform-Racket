@@ -30,6 +30,7 @@
 (define UpgradableRTSLayerHudPaintable%
   (class SelectionHudPaintable%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.layer.UpgradableRTSLayerHudPaintable")
     (field [f_PERCENT JR.null])
     (field [f_rtsLayer JR.null])
     (field [f_costY 0])
@@ -46,62 +47,63 @@
     (let ([_font JR.null])
       (let/ec jreturn
         (super jm_updateMeasurement_1 _graphics)
-        (set! _font (send _graphics jm_getFont_0))
-        (set-field! f_charHeight this (send _font jm_getHeight_0))
-        (set-field! f_charWidth this (MyFontProcessor.jm_defaultCharWidth_1 _font)))))
+        (set! _font (JR.send _graphics jm_getFont_0))
+        (JR.set-field! f_charHeight this (JR.send _font jm_getHeight_0))
+        (JR.set-field! f_charWidth this (MyFontProcessor.jm_defaultCharWidth_1 _font)))))
     (define/override (jm_update_0)
     (let ([_commonButtons JR.null][_displayInfoSingleton JR.null])
       (let/ec jreturn
         (super jm_update_0)
         (set! _commonButtons (CommonButtons.jm_getInstance_0))
-        (set-field! f_costY this (JR.i32 (+ (get-field f_y this) (get-field f_STANDARD_BUTTON_SIZE _commonButtons))))
-        (set-field! f_costY1 this (JR.i32 (- (JR.i32 (+ (get-field f_y this) (get-field f_STANDARD_BUTTON_SIZE _commonButtons))) (get-field f_charHeight this))))
-        (set-field! f_percentCompleteX2 this (JR.i32 (- (JR.i32 (+ (get-field f_imageX this) (get-field f_STANDARD_BUTTON_SIZE _commonButtons))) (get-field f_charWidth this))))
+        (JR.set-field! f_costY this (JR.i32 (+ (JR.get-field f_y this) (JR.get-field f_STANDARD_BUTTON_SIZE _commonButtons))))
+        (JR.set-field! f_costY1 this (JR.i32 (- (JR.i32 (+ (JR.get-field f_y this) (JR.get-field f_STANDARD_BUTTON_SIZE _commonButtons))) (JR.get-field f_charHeight this))))
+        (JR.set-field! f_percentCompleteX2 this (JR.i32 (- (JR.i32 (+ (JR.get-field f_imageX this) (JR.get-field f_STANDARD_BUTTON_SIZE _commonButtons))) (JR.get-field f_charWidth this))))
         (set! _displayInfoSingleton (DisplayInfoSingleton.jm_getInstance_0))
-        (if (> (send _displayInfoSingleton jm_getLastWidth_0) 320)
+        (if (> (JR.send _displayInfoSingleton jm_getLastWidth_0) 320)
             (begin
-            (set-field! f_rtsLayerCompositePaintableLateInit this (UpgradableWideRTSLayerPaintable.jnew_1 this)))
+            (JR.set-field! f_rtsLayerCompositePaintableLateInit this (UpgradableWideRTSLayerPaintable.jnew_1 this)))
             (begin
-            (set-field! f_rtsLayerCompositePaintableLateInit this (RTSLayerCompositePaintable.jnew_1 this)))))))
+            (JR.set-field! f_rtsLayerCompositePaintableLateInit this (RTSLayerCompositePaintable.jnew_1 this)))))))
     (define/override (jm_updateSelectionInfo_0)
     (let ([_rtsLayer JR.null])
       (let/ec jreturn
-        (set! _rtsLayer (send this jm_getRtsLayer_0))
-        (send (get-field f_rtsLayerCompositePaintableLateInit this) jm_update_1 _rtsLayer)
-        (send this jm_setAnimationInterface_1 (send _rtsLayer jm_getVerticleBuildAnimationInterface_0))
-        (send this jm_setName_1 (send _rtsLayer jm_getName_0)))))
+        (set! _rtsLayer (JR.send this jm_getRtsLayer_0))
+        (JR.send (JR.get-field f_rtsLayerCompositePaintableLateInit this) jm_update_1 _rtsLayer)
+        (JR.send this jm_setAnimationInterface_1 (JR.send _rtsLayer jm_getVerticleBuildAnimationInterface_0))
+        (JR.send this jm_setName_1 (JR.send _rtsLayer jm_getName_0)))))
     (define/override (jm_updateInfo_0)
     (let ([_rtsLayer JR.null])
       (let/ec jreturn
-        (set! _rtsLayer (send this jm_getRtsLayer_0))
-        (set-field! f_percentComplete this (send _rtsLayer jm_getPercentComplete_0))
-        (if (< (get-field f_percentComplete this) 10)
+        (set! _rtsLayer (JR.send this jm_getRtsLayer_0))
+        (JR.set-field! f_percentComplete this (JR.send _rtsLayer jm_getPercentComplete_0))
+        (if (< (JR.get-field f_percentComplete this) 10)
             (begin
-            (set-field! f_percentCompleteX this 32))
-            (if (< (get-field f_percentComplete this) 100)
+            (JR.set-field! f_percentCompleteX this 32))
+            (if (< (JR.get-field f_percentComplete this) 100)
             (begin
-            (set-field! f_percentCompleteX this 24))
+            (JR.set-field! f_percentCompleteX this 24))
             (begin
-            (set-field! f_percentCompleteX this 16))))
-        (set-field! f_percentCompleteArray this (JR.className (send this jm_getPrimitiveLongUtil_0)))
-        (set-field! f_currentTotalDigits this (JR.className (send this jm_getPrimitiveLongUtil_0))))))
+            (JR.set-field! f_percentCompleteX this 16))))
+        (JR.set-field! f_percentCompleteArray this (JR.send (JR.send this jm_getPrimitiveLongUtil_0) jm_getCharArray_1 (JR.get-field f_percentComplete this)))
+        (JR.set-field! f_currentTotalDigits this (JR.send (JR.send this jm_getPrimitiveLongUtil_0) jm_getCurrentTotalDigits_0)))))
     (define/override (jm_paint_1 _graphics)
     (let ()
       (let/ec jreturn
         (super jm_paint_1 _graphics)
-        (send (get-field f_rtsLayerCompositePaintableLateInit this) jm_paint_1 _graphics)
-        (send _graphics jm_drawChars_6 (get-field f_percentCompleteArray this) 0 (get-field f_currentTotalDigits this) (JR.i32 (+ (get-field f_imageX this) (get-field f_percentCompleteX this))) (get-field f_costY this) 0)
-        (send _graphics jm_drawString_4 (get-field f_PERCENT this) (get-field f_percentCompleteX2 this) (get-field f_costY this) 0)
-        (JR.className (send this jm_getAnimationInterface_0)))))
+        (JR.send (JR.get-field f_rtsLayerCompositePaintableLateInit this) jm_paint_1 _graphics)
+        (JR.send _graphics jm_drawChars_6 (JR.get-field f_percentCompleteArray this) 0 (JR.get-field f_currentTotalDigits this) (JR.i32 (+ (JR.get-field f_imageX this) (JR.get-field f_percentCompleteX this))) (JR.get-field f_costY this) 0)
+        (JR.send _graphics jm_drawString_4 (JR.get-field f_PERCENT this) (JR.get-field f_percentCompleteX2 this) (JR.get-field f_costY this) 0)
+        (JR.send (JR.send this jm_getAnimationInterface_0) jm_paintXY_3 _graphics (JR.get-field f_imageX this) (JR.get-field f_y this)))))
     (define/public (jm_setRtsLayer_1 _rtsLayer)
     (let ()
       (let/ec jreturn
-        (set-field! f_rtsLayer this _rtsLayer))))
+        (JR.set-field! f_rtsLayer this _rtsLayer))))
     (define/public (jm_getRtsLayer_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_rtsLayer this)))))))
+        (jreturn (JR.get-field f_rtsLayer this)))))))
 (define (UpgradableRTSLayerHudPaintable.jclassValue) UpgradableRTSLayerHudPaintable%)
+(JR.registerType "UpgradableRTSLayerHudPaintable" UpgradableRTSLayerHudPaintable%)
 
 (JR.registerClass! UpgradableRTSLayerHudPaintable% SelectionHudPaintable% #f)
 
@@ -125,7 +127,7 @@
     
     
     
-    (set-field! f_percentCompleteArray this (send (CharArrayFactory.jm_getInstance_0) jm_getZeroCharArray_0))
+    (set-field! f_percentCompleteArray this (JR.send (CharArrayFactory.jm_getInstance_0) jm_getZeroCharArray_0))
     
     (let ()
       (let/ec jreturn (void))))

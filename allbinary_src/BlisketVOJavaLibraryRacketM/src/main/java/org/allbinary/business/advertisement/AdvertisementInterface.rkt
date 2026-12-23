@@ -1,154 +1,82 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.business.advertisement
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.business.advertisement
 
-local AdvertisementImageInterface = require("org.allbinary.business.advertisement.image.AdvertisementImageInterface")
-local AdvertisementProductInterface = require("org.allbinary.business.advertisement.product.AdvertisementProductInterface")
-local AdvertisementThumbnailInterface = require("org.allbinary.business.advertisement.thumbnail.AdvertisementThumbnailInterface")
-local Money = require("org.allbinary.business.user.commerce.money.Money")
-local DisplayInBrowserContraintsInterface = require("org.allbinary.logic.control.contraints.display.browser.DisplayInBrowserContraintsInterface")
+(require racket/class racket/lazy-require
+  "../../../../allbinary_java.rkt")
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define AdvertisementInterface%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.business.advertisement.AdvertisementInterface")
+    (define/public (jm_getArtist_0)
+      (raise (JR.newException "AbstractMethodError" "getArtist")))
+    (define/public (jm_getArtistLink_0)
+      (raise (JR.newException "AbstractMethodError" "getArtistLink")))
+    (define/public (jm_getTitle_0)
+      (raise (JR.newException "AbstractMethodError" "getTitle")))
+    (define/public (jm_getDateAdded_0)
+      (raise (JR.newException "AbstractMethodError" "getDateAdded")))
+    (define/public (jm_getDirectory_0)
+      (raise (JR.newException "AbstractMethodError" "getDirectory")))
+    (define/public (jm_getFramedLink_0)
+      (raise (JR.newException "AbstractMethodError" "getFramedLink")))
+    (define/public (jm_getListPrice_0)
+      (raise (JR.newException "AbstractMethodError" "getListPrice")))
+    (define/public (jm_getOurPrice_0)
+      (raise (JR.newException "AbstractMethodError" "getOurPrice")))
+    (define/public (jm_getRank_0)
+      (raise (JR.newException "AbstractMethodError" "getRank")))
+    (define/public (jm_getImage_0)
+      (raise (JR.newException "AbstractMethodError" "getImage")))
+    (define/public (jm_getProduct_0)
+      (raise (JR.newException "AbstractMethodError" "getProduct")))
+    (define/public (jm_getThumbnail_0)
+      (raise (JR.newException "AbstractMethodError" "getThumbnail")))
+    (define/public (jm_getDisplayInBrowserContraintsInterface_0)
+      (raise (JR.newException "AbstractMethodError" "getDisplayInBrowserContraintsInterface")))
+    (define/public (jm_setArtist_1 _artist)
+      (raise (JR.newException "AbstractMethodError" "setArtist")))
+    (define/public (jm_setArtistLink_1 _artistLink)
+      (raise (JR.newException "AbstractMethodError" "setArtistLink")))
+    (define/public (jm_setTitle_1 _title)
+      (raise (JR.newException "AbstractMethodError" "setTitle")))
+    (define/public (jm_setDateAdded_1 _dateAdded)
+      (raise (JR.newException "AbstractMethodError" "setDateAdded")))
+    (define/public (jm_setDirectory_1 _directory)
+      (raise (JR.newException "AbstractMethodError" "setDirectory")))
+    (define/public (jm_setFramedLink_1 _framedLink)
+      (raise (JR.newException "AbstractMethodError" "setFramedLink")))
+    (define/public (jm_setRank_1 _rank)
+      (raise (JR.newException "AbstractMethodError" "setRank")))
+    (define/public (jm_setImage_1 _AdvertisementImageInterface)
+      (raise (JR.newException "AbstractMethodError" "setImage")))
+    (define/public (jm_setProduct_1 _AdvertisementProductInterface)
+      (raise (JR.newException "AbstractMethodError" "setProduct")))
+    (define/public (jm_setThumbnail_1 _AdvertisementThumbnailInterface)
+      (raise (JR.newException "AbstractMethodError" "setThumbnail")))))
+(define (AdvertisementInterface.jclassValue) AdvertisementInterface%)
+(JR.registerType "AdvertisementInterface" AdvertisementInterface%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
--- Java interface
-local AdvertisementInterface = {}
-AdvertisementInterface.__index = AdvertisementInterface
-AdvertisementInterface.className = "AdvertisementInterface"
-
-
-function AdvertisementInterface:getArtist()
-    error("abstract method getArtist")
-end
-
-
-function AdvertisementInterface:getArtistLink()
-    error("abstract method getArtistLink")
-end
-
-
-function AdvertisementInterface:getTitle()
-    error("abstract method getTitle")
-end
-
-
-function AdvertisementInterface:getDateAdded()
-    error("abstract method getDateAdded")
-end
-
-
-function AdvertisementInterface:getDirectory()
-    error("abstract method getDirectory")
-end
-
-
-function AdvertisementInterface:getFramedLink()
-    error("abstract method getFramedLink")
-end
-
-
-function AdvertisementInterface:getListPrice()
-    error("abstract method getListPrice")
-end
-
-
-function AdvertisementInterface:getOurPrice()
-    error("abstract method getOurPrice")
-end
-
-
-function AdvertisementInterface:getRank()
-    error("abstract method getRank")
-end
+(define (AdvertisementInterface.jinit_0 this)
+  (void))
+(define (AdvertisementInterface.jnew_0)
+  (define this (new AdvertisementInterface% [jclass "AdvertisementInterface"]))
+  (AdvertisementInterface.jinit_0 this)
+  this)
 
 
-function AdvertisementInterface:getImage()
-    error("abstract method getImage")
-end
-
-
-function AdvertisementInterface:getProduct()
-    error("abstract method getProduct")
-end
-
-
-function AdvertisementInterface:getThumbnail()
-    error("abstract method getThumbnail")
-end
-
-
-function AdvertisementInterface:getDisplayInBrowserContraintsInterface()
-    error("abstract method getDisplayInBrowserContraintsInterface")
-end
-
-
-function AdvertisementInterface:setArtist(artist)
-    error("abstract method setArtist")
-end
-
-
-function AdvertisementInterface:setArtistLink(artistLink)
-    error("abstract method setArtistLink")
-end
-
-
-function AdvertisementInterface:setTitle(title)
-    error("abstract method setTitle")
-end
-
-
-function AdvertisementInterface:setDateAdded(dateAdded)
-    error("abstract method setDateAdded")
-end
-
-
-function AdvertisementInterface:setDirectory(directory)
-    error("abstract method setDirectory")
-end
-
-
-function AdvertisementInterface:setFramedLink(framedLink)
-    error("abstract method setFramedLink")
-end
-
-
-function AdvertisementInterface:setRank(rank)
-    error("abstract method setRank")
-end
-
-
-function AdvertisementInterface:setImage(AdvertisementImageInterface)
-    error("abstract method setImage")
-end
-
-
-function AdvertisementInterface:setProduct(AdvertisementProductInterface)
-    error("abstract method setProduct")
-end
-
-
-function AdvertisementInterface:setThumbnail(AdvertisementThumbnailInterface)
-    error("abstract method setThumbnail")
-end
-
-return AdvertisementInterface
 

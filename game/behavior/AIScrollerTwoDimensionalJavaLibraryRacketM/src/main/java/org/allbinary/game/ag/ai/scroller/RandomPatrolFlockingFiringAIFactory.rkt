@@ -26,6 +26,7 @@
 (define RandomPatrolFlockingFiringAIFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.ag.ai.scroller.RandomPatrolFlockingFiringAIFactory")
     (define/public (jm_getInstance_3 _hashtable _ownerLayerInterface _gameInput)
     (let ([_artificialIntelligenceInterface JR.null])
       (let/ec jreturn
@@ -34,6 +35,7 @@
         (vector-set! _artificialIntelligenceInterface 1 (TimedFireAI.jnew_3 1800 _ownerLayerInterface _gameInput))
         (jreturn (ArrayAI.jnew_3 _artificialIntelligenceInterface _ownerLayerInterface _gameInput)))))))
 (define (RandomPatrolFlockingFiringAIFactory.jclassValue) RandomPatrolFlockingFiringAIFactory%)
+(JR.registerType "RandomPatrolFlockingFiringAIFactory" RandomPatrolFlockingFiringAIFactory%)
 
 (define (RandomPatrolFlockingFiringAIFactory.jinit_0 this)
   (void))

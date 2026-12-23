@@ -23,6 +23,7 @@
 (define AllAnimationsEverywhereTileMapPlacementVisitor%
   (class TileMapPlacementVisitor%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.behavior.topview.placement.AllAnimationsEverywhereTileMapPlacementVisitor")
     (define/override (jm_visit_2 _lastMap _mapData)
     (let ([_size JR.null][_size2 JR.null][_index2 JR.null][_index JR.null])
       (let/ec jreturn
@@ -46,6 +47,7 @@
                     (set! _index2 (JR.i32 (+ _index2 7))) (jloop))))))
                 (set! _index (JR.i32 (+ _index 1))) (jloop))))))))))
 (define (AllAnimationsEverywhereTileMapPlacementVisitor.jclassValue) AllAnimationsEverywhereTileMapPlacementVisitor%)
+(JR.registerType "AllAnimationsEverywhereTileMapPlacementVisitor" AllAnimationsEverywhereTileMapPlacementVisitor%)
 
 (JR.registerClass! AllAnimationsEverywhereTileMapPlacementVisitor% TileMapPlacementVisitor% #f)
 

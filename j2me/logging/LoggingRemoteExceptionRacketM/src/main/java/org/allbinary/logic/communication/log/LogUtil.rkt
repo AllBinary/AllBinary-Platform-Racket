@@ -1,136 +1,118 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---   
--- Generated Code Do Not Modify
--- package org.allbinary.logic.communication.log
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;   
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.communication.log
 
--- local IOException = require("java.io.IOException")
-local XmlRpcException = require("org.apache.xmlrpc.XmlRpcException")
-local CommonSeps = require("org.allbinary.string.CommonSeps")
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local AbeClientInformationInterface = require("org.allbinary.logic.system.security.licensing.AbeClientInformationInterface")
-local SpecialMessageUtil = require("org.allbinary.canvas.SpecialMessageUtil")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
-local TimeDelayHelper = require("org.allbinary.time.TimeDelayHelper")
-local ABHashtable = require("org.allbinary.util.ABHashtable")
+(require racket/class racket/lazy-require
+  "../../../../../allbinary_java.rkt"
+  "../../../../../java/io/IOException.rkt"
+  "../../../../../java/lang/System.rkt")
+(lazy-require ["../../../../../org/allbinary/string/CommonSeps.rkt" (CommonSeps.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/logic/string/StringMaker.rkt" (StringMaker.jnew_0)])
+(lazy-require ["../../../../../org/allbinary/canvas/SpecialMessageUtil.rkt" (SpecialMessageUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/time/TimeDelayHelper.rkt" (TimeDelayHelper.jnew_1)])
+(lazy-require ["./LogFormatUtil.rkt" (LogFormatUtil.jm_getInstance_0)])
+(lazy-require ["./XmlRpcRemoteLogClient.rkt" (XmlRpcRemoteLogClient.jnew_1)])
+(provide (all-defined-out))
 
--- Java library Throwable. tostring gives the message like Java getMessage.
-local function java_exception(className, message, cause)
-    if cause == nil and type(message) == "table" then
-        cause = message
-        message = tostring(message)
-    end
-    local exception = {className = className, message = message, cause = cause}
-    function exception:getMessage() return self.message end
-    function exception:getCause() return self.cause end
-    function exception:printStackTrace() print(debug.traceback(tostring(self))) end
-    return setmetatable(exception, {__tostring = function(self) if self.message ~= nil then return tostring(self.message) end return self.className end})
-end
+;ActualPlatform
+(define LogUtil%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.communication.log.LogUtil")
+    (field [f_MESSAGE JR.null])
+    (field [f_isFirstException #f])
+    (field [f_timeDelayHelper JR.null])
+    (field [f_abeClientInformation JR.null])
+    (field [f_stringBuffer JR.null])
+    (define/public (jm_putL_1 _log)
+    (let ([_specialMessage JR.null][_anyType JR.null][_functionName JR.null][_exception JR.null])
+      (let/ec jreturn
+        (when (JR.null? _log)
+            (begin
+            (jreturn (void))))
+        (set! _specialMessage (JR.send _log jm_getSpecialMessage_0))
+        (set! _anyType (JR.send _log jm_getObject_0))
+        (set! _functionName (JR.send _log jm_getFunctionName_0))
+        (set! _exception (JR.send _log jm_getThrowable_0))
+        (JR.send this jm_put_4 _specialMessage _anyType _functionName _exception))))
+    (define/public (jm_putF_3 _specialMessage _anyType _functionName)
+    (let ()
+      (let/ec jreturn (void))))
+    (define/public (jm_putFS_3 _specialMessage _className _functionName)
+    (let ()
+      (let/ec jreturn (void))))
+    (define/public (jm_put_4 _specialMessage _anyType _functionName _exception)
+    (let ([_className JR.null][_message JR.null][_hashtable JR.null])
+      (let/ec jreturn
+        (when (not (JR.null? _exception))
+            (begin
+            (when (eq? (JR.send (JR.javaClass _exception) jm_compareTo_1 "org.apache.xmlrpc.XmlRpcException") 0)
+                (begin
+                (jreturn (void))))
+            (when (eq? (JR.send (JR.javaClass _exception) jm_compareTo_1 "java.io.IOException") 0)
+                (begin
+                (jreturn (void))))
+            (when (or (JR.get-field f_isFirstException this) (JR.send (JR.get-field f_timeDelayHelper this) jm_isTimeTNT_0))
+                (begin
+                (set! _className (JR.get-field f_EMPTY (CommonStrings.jm_getInstance_0)))
+                (JR.set-field! f_isFirstException this #f)
+                (when (and (not (JR.null? _anyType)) (not (JR.null? (JR.javaClass _anyType))))
+                    (begin
+                    (set! _className (JR.copyString (JR.javaClass _anyType)))))
+                (set! _message (JR.send (LogFormatUtil.jm_getInstance_0) jm_get_4 _className _functionName _specialMessage _exception))
+                (with-handlers ([(lambda (jerror) (JR.catches? jerror "Throwable")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+                    (JR.println "Exception")
+                    (JR.send _e jm_printStackTrace_0)))])
+                    (JR.println "Eeeek")
+                    (when (JR.null? (JR.get-field f_abeClientInformation this))
+                        (begin
+                        (raise (JR.newException "RuntimeException"))))
+                    (set! _hashtable (JR.send (JR.get-field f_abeClientInformation this) jm_toHashtable_0))
+                    (JR.send (JR.get-field f_stringBuffer this) jm_delete_2 0 (JR.valueCall (JR.get-field f_stringBuffer this) 'jm_length_0))
+                    (JR.send (JR.get-field f_stringBuffer this) jm_append_1 _message)
+                    (JR.send (JR.get-field f_stringBuffer this) jm_append_1 (JR.get-field f_SPACE (CommonSeps.jm_getInstance_0)))
+                    (JR.send (JR.get-field f_stringBuffer this) jm_append_1 (JR.send (SpecialMessageUtil.jm_getInstance_0) jm_get_0))
+                    (JR.send _hashtable jm_put_2 (JR.get-field f_MESSAGE this) (JR.send (JR.get-field f_stringBuffer this) jm_toString_0))
+                    (JR.send (XmlRpcRemoteLogClient.jnew_1 (JR.get-field f_abeClientInformation this)) jm_get_1 _hashtable)))))))))))
+(define (LogUtil.jclassValue) LogUtil%)
+(JR.registerType "LogUtil" LogUtil%)
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define LogUtil.jcell_instance 'jnone)
+(define (LogUtil.jstatic_instance)
+  (when (eq? LogUtil.jcell_instance 'jnone) (set! LogUtil.jcell_instance (LogUtil.jnew_0)))
+  LogUtil.jcell_instance)
+(define (LogUtil.jsetstatic_instance value) (set! LogUtil.jcell_instance value))
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define (LogUtil.jinit_0 this)
+    (set-field! f_MESSAGE this "message")
+    (set-field! f_isFirstException this #t)
+    (set-field! f_timeDelayHelper this (TimeDelayHelper.jnew_1 200000))
+    
+    (set-field! f_stringBuffer this (StringMaker.jnew_0))
+    (let ()
+      (let/ec jreturn (void))))
+(define (LogUtil.jnew_0)
+  (define this (new LogUtil% [jclass "LogUtil"]))
+  (LogUtil.jinit_0 this)
+  this)
 
---ActualPlatform
-local LogUtil = {}
-LogUtil.__index = LogUtil
-LogUtil.className = "LogUtil"
-
-function LogUtil:_init_fields()
-    self.MESSAGE = "message"
-    self.isFirstException = true
-    self.timeDelayHelper = TimeDelayHelper.new(200000)
-    self.abeClientInformation = nil
-    self.stringBuffer = StringMaker.new()
-end
-
-
-function LogUtil.getInstance()
-        return LogUtil.instance
-end
+(define (LogUtil.jm_getInstance_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (LogUtil.jstatic_instance)))))
 
 
-function LogUtil.new()
-    local self = setmetatable({}, LogUtil)
-    self:_init_fields()
-    return self
-end
-
-
-function LogUtil:putL(log)
-        if log == nil then
-            return
-        end
-        local specialMessage = log:getSpecialMessage()
-        local anyType = log:getObject()
-        local functionName = log:getFunctionName()
-        local exception = log:getThrowable()
-        self:put(specialMessage, anyType, functionName, exception)
-end
-
-
-function LogUtil:putF(specialMessage, anyType, functionName)
-end
-
-
-function LogUtil:putFS(specialMessage, className, functionName)
-end
-
-
-function LogUtil:put(specialMessage, anyType, functionName, exception)
-        if exception ~= nil then
-            if getmetatable(exception).className:compareTo(XmlRpcException:getName()) == 0 then
-                return
-            end
-            if getmetatable(exception).className:compareTo(IOException:getName()) == 0 then
-                return
-            end
-            if self.isFirstException or self.timeDelayHelper:isTimeTNT() then
-                local className = CommonStrings.getInstance().EMPTY
-                self.isFirstException = false
-                if anyType ~= nil and getmetatable(anyType).className ~= nil then
-                    className = tostring(getmetatable(anyType).className)
-                end
-                local message = LogFormatUtil.getInstance():get(className, functionName, specialMessage, exception)
-                local try_ok, try_error = pcall(function()
-                    print("Eeeek")
-                    if self.abeClientInformation == nil then
-                        error(java_exception("RuntimeException"), 0)
-                    end
-                    local hashtable = self.abeClientInformation:toHashtable()
-                    self.stringBuffer:delete(0, self.stringBuffer:length())
-                    self.stringBuffer:append(message)
-                    self.stringBuffer:append(CommonSeps.getInstance().SPACE)
-                    self.stringBuffer:append(SpecialMessageUtil.getInstance():get())
-                    hashtable:put(self.MESSAGE, tostring(self.stringBuffer))
-                    XmlRpcRemoteLogClient.new(self.abeClientInformation):get(hashtable)
-                end)
-                if not try_ok then
-                    local e = try_error
-                    print("Exception")
-                    print(debug.traceback(tostring(e)))
-                end
-            end
-        end
-end
-
-LogUtil.instance = LogUtil.new()
-
-return LogUtil
 

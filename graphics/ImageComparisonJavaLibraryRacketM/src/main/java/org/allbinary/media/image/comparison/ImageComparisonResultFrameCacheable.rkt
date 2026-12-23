@@ -1,84 +1,75 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.media.image.comparison
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.media.image.comparison
 
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local CacheableInterface = require("org.allbinary.logic.util.cache.CacheableInterface")
+(require racket/class racket/lazy-require
+  "../../../../../allbinary_java.rkt"
+  "../../../../../org/allbinary/logic/util/cache/CacheableInterface.rkt"
+  "../../../../../java/lang/Long.rkt")
+(lazy-require ["../../../../../org/allbinary/logic/string/StringMaker.rkt" (StringMaker.jnew_0)])
+(provide (all-defined-out))
+(provide (all-from-out "../../../../../org/allbinary/logic/util/cache/CacheableInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define ImageComparisonResultFrameCacheable%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.image.comparison.ImageComparisonResultFrameCacheable")
+    (field [f_frame JR.null])
+    (field [f_imageComparisonResult JR.null])
+    (define/public (jm_getKey_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_frame this)))))
+    (define/public (jm_getFrame_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_frame this)))))
+    (define/public (jm_setFrame_1 _frame)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_frame this _frame))))
+    (define/public (jm_getImageComparisonResult_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_imageComparisonResult this)))))
+    (define/public (jm_setImageComparisonResult_1 _imageComparisonResult)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_imageComparisonResult this _imageComparisonResult))))
+    (define/override (jm_toString_0)
+    (let ([_stringBuffer JR.null])
+      (let/ec jreturn
+        (set! _stringBuffer (StringMaker.jnew_0))
+        (JR.send _stringBuffer jm_append_1 (JR.javaClass this))
+        (JR.send _stringBuffer jm_append_1 " Frame: ")
+        (JR.send _stringBuffer jm_appendlong_1 (JR.send this jm_getFrame_0))
+        (jreturn (JR.send _stringBuffer jm_toString_0)))))))
+(define (ImageComparisonResultFrameCacheable.jclassValue) ImageComparisonResultFrameCacheable%)
+(JR.registerType "ImageComparisonResultFrameCacheable" ImageComparisonResultFrameCacheable%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local ImageComparisonResultFrameCacheable = {}
-ImageComparisonResultFrameCacheable.__index = ImageComparisonResultFrameCacheable
-ImageComparisonResultFrameCacheable.className = "ImageComparisonResultFrameCacheable"
-
-function ImageComparisonResultFrameCacheable:_init_fields()
-    self.frame = nil
-    self.imageComparisonResult = nil
-end
-
-
-function ImageComparisonResultFrameCacheable.new(imageComparisonResult, frame)
-    local self = setmetatable({}, ImageComparisonResultFrameCacheable)
-    self:_init_fields()
-        self:setImageComparisonResult(imageComparisonResult)
-        self.frame = frame
-    return self
-end
-
-
-function ImageComparisonResultFrameCacheable:getKey()
-        return self.frame
-end
-
-
-function ImageComparisonResultFrameCacheable:getFrame()
-        return self.frame
-end
-
-
-function ImageComparisonResultFrameCacheable:setFrame(frame)
-        self.frame = frame
-end
-
-
-function ImageComparisonResultFrameCacheable:getImageComparisonResult()
-        return self.imageComparisonResult
-end
-
-
-function ImageComparisonResultFrameCacheable:setImageComparisonResult(imageComparisonResult)
-        self.imageComparisonResult = imageComparisonResult
-end
+(define (ImageComparisonResultFrameCacheable.jinit_2 this _imageComparisonResult _frame)
+    
+    
+    (let ()
+      (let/ec jreturn
+        (JR.send this jm_setImageComparisonResult_1 _imageComparisonResult)
+        (JR.set-field! f_frame this _frame))))
+(define (ImageComparisonResultFrameCacheable.jnew_2 _imageComparisonResult _frame)
+  (define this (new ImageComparisonResultFrameCacheable% [jclass "ImageComparisonResultFrameCacheable"]))
+  (ImageComparisonResultFrameCacheable.jinit_2 this _imageComparisonResult _frame)
+  this)
 
 
-function ImageComparisonResultFrameCacheable:toString()
-        local stringBuffer = StringMaker.new()
-        stringBuffer:append(getmetatable(self).className)
-        stringBuffer:append(" Frame: ")
-        stringBuffer:appendlong(self:getFrame())
-        return tostring(stringBuffer)
-end
-ImageComparisonResultFrameCacheable.__tostring = function(self) return self:toString() end
-
-return ImageComparisonResultFrameCacheable
 

@@ -1,58 +1,62 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.business.init.db
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.business.init.db
 
-local DbInitInfo = require("org.allbinary.business.init.db.DbInitInfo")
+(require racket/class racket/lazy-require
+  "../../../../../allbinary_java.rkt"
+  "./DbInitInfo.rkt")
+(provide (all-defined-out))
+(provide (all-from-out "./DbInitInfo.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define StaticPagesDbInitInfo%
+  (class DbInitInfo%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.business.init.db.StaticPagesDbInitInfo")))
+(define (StaticPagesDbInitInfo.jclassValue) StaticPagesDbInitInfo%)
+(JR.registerType "StaticPagesDbInitInfo" StaticPagesDbInitInfo%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! StaticPagesDbInitInfo% DbInitInfo% #f)
 
-local StaticPagesDbInitInfo = {}
-StaticPagesDbInitInfo.__index = StaticPagesDbInitInfo
-StaticPagesDbInitInfo.className = "StaticPagesDbInitInfo"
-setmetatable(StaticPagesDbInitInfo, {__index = DbInitInfo})
+(define StaticPagesDbInitInfo.jcell_INITFILE 'jnone)
+(define (StaticPagesDbInitInfo.jstatic_INITFILE)
+  (when (eq? StaticPagesDbInitInfo.jcell_INITFILE 'jnone) (set! StaticPagesDbInitInfo.jcell_INITFILE "staticpagesbinitdata.dat"))
+  StaticPagesDbInitInfo.jcell_INITFILE)
+(define (StaticPagesDbInitInfo.jsetstatic_INITFILE value)
+  (JR.clinitChain DbInitInfo%) (set! StaticPagesDbInitInfo.jcell_INITFILE value))
 
-function StaticPagesDbInitInfo.new(...)
-    local count = select("#", ...)
-    if count == 0 then return StaticPagesDbInitInfo._new0(...)
-    elseif count == 1 then return StaticPagesDbInitInfo._new1(...)
-    end
-end
+(define (StaticPagesDbInitInfo.jinit_0 this)
+  (DbInitInfo.jinit_2 this (StaticPagesDbInitInfo.jstatic_INITFILE) #t)
+    (let ()
+      (let/ec jreturn
+        (void))))
+(define (StaticPagesDbInitInfo.jnew_0)
+  (JR.clinitChain DbInitInfo%)
+  (define this (new StaticPagesDbInitInfo% [jclass "StaticPagesDbInitInfo"]))
+  (StaticPagesDbInitInfo.jinit_0 this)
+  this)
+
+(define (StaticPagesDbInitInfo.jinit_1 this _read)
+  (DbInitInfo.jinit_2 this (StaticPagesDbInitInfo.jstatic_INITFILE) _read)
+    (let ()
+      (let/ec jreturn
+        (void))))
+(define (StaticPagesDbInitInfo.jnew_1 _read)
+  (JR.clinitChain DbInitInfo%)
+  (define this (new StaticPagesDbInitInfo% [jclass "StaticPagesDbInitInfo"]))
+  (StaticPagesDbInitInfo.jinit_1 this _read)
+  this)
 
 
-function StaticPagesDbInitInfo._new0()
-    local self = setmetatable(DbInitInfo.new(StaticPagesDbInitInfo.INITFILE, true), StaticPagesDbInitInfo)
-        -- super(...) made self above
-    return self
-end
-
-
-function StaticPagesDbInitInfo._new1(read)
-    local self = setmetatable(DbInitInfo.new(StaticPagesDbInitInfo.INITFILE, read), StaticPagesDbInitInfo)
-        -- super(...) made self above
-    return self
-end
-
-StaticPagesDbInitInfo.INITFILE = "staticpagesbinitdata.dat"
-
-return StaticPagesDbInitInfo
 

@@ -1,42 +1,39 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.logic.visual.transform.info
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.visual.transform.info
 
--- local HashMap = require("java.util.HashMap")
--- local PageContext = require("javax.servlet.jsp.PageContext")
+(require racket/class racket/lazy-require
+  "../../../../../../allbinary_java.rkt"
+  "../../../../../../java/util/HashMap.rkt")
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define TransformInfoFactoryInterface%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.visual.transform.info.TransformInfoFactoryInterface")
+    (define/public (jm_getInstance_3 _databaseHashMap _propertiesHashMap _pageContext)
+      (raise (JR.newException "AbstractMethodError" "getInstance")))))
+(define (TransformInfoFactoryInterface.jclassValue) TransformInfoFactoryInterface%)
+(JR.registerType "TransformInfoFactoryInterface" TransformInfoFactoryInterface%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
--- Java interface
-local TransformInfoFactoryInterface = {}
-TransformInfoFactoryInterface.__index = TransformInfoFactoryInterface
-TransformInfoFactoryInterface.className = "TransformInfoFactoryInterface"
+(define (TransformInfoFactoryInterface.jinit_0 this)
+  (void))
+(define (TransformInfoFactoryInterface.jnew_0)
+  (define this (new TransformInfoFactoryInterface% [jclass "TransformInfoFactoryInterface"]))
+  (TransformInfoFactoryInterface.jinit_0 this)
+  this)
 
 
--- throws Exception
-function TransformInfoFactoryInterface:getInstance(databaseHashMap, propertiesHashMap, pageContext)
-    error("abstract method getInstance")
-end
-
-return TransformInfoFactoryInterface
 

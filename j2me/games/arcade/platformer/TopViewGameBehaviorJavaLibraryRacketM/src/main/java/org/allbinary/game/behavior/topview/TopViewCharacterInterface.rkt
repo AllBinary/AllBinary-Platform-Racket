@@ -21,6 +21,7 @@
 (define TopViewCharacterInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.behavior.topview.TopViewCharacterInterface")
     (define/public (jm_terrainMove_4 _geographicMapInterfaceArray _geographicMapCellTypeArray _x _y)
       (raise (JR.newException "AbstractMethodError" "terrainMove")))
     (define/public (jm_terrainEvent_5 _x _y _geographicMapInterfaceArray _geographicMapCellTypeArray _geographicMapCellPosition)
@@ -36,6 +37,7 @@
     (define/public (jm_reset_0)
       (raise (JR.newException "AbstractMethodError" "reset")))))
 (define (TopViewCharacterInterface.jclassValue) TopViewCharacterInterface%)
+(JR.registerType "TopViewCharacterInterface" TopViewCharacterInterface%)
 
 (define (TopViewCharacterInterface.jinit_0 this)
   (void))

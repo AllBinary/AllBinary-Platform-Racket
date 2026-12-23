@@ -1,116 +1,99 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.logic.system.security.licensing
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.system.security.licensing
 
--- local BufferedReader = require("java.io.BufferedReader")
--- local InputStreamReader = require("java.io.InputStreamReader")
-local LicenseInitInfo = require("org.allbinary.business.init.LicenseInitInfo")
-local LicenseInitInfoUtil = require("org.allbinary.business.init.LicenseInitInfoUtil")
-local FileFactory = require("org.allbinary.logic.io.file.FileFactory")
-local PATH_GLOBALS = require("org.allbinary.globals.PATH_GLOBALS")
--- local File = require("java.io.File")
--- local FileReader = require("java.io.FileReader")
--- local LineNumberReader = require("java.io.LineNumberReader")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
+(require racket/class racket/lazy-require
+  "../../../../../../allbinary_java.rkt"
+  "../../../../../../java/io/BufferedReader.rkt"
+  "../../../../../../java/io/InputStreamReader.rkt"
+  "../../../../../../java/io/File.rkt"
+  "../../../../../../java/io/FileReader.rkt"
+  "../../../../../../java/io/LineNumberReader.rkt"
+  "../../../../../../java/lang/System.rkt")
+(lazy-require ["../../../../../../org/allbinary/business/init/LicenseInitInfo.rkt" (LicenseInitInfo.jnew_0)])
+(lazy-require ["../../../../../../org/allbinary/business/init/LicenseInitInfoUtil.rkt" (LicenseInitInfoUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/logic/io/file/FileFactory.rkt" (FileFactory.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/globals/PATH_GLOBALS.rkt" (PATH_GLOBALS.jm_getInstance_0)])
+(lazy-require ["./BasicArrayListD.rkt" (BasicArrayListD.jnew_0)])
+(lazy-require ["./PrintLicenseInitInfo.rkt" (PrintLicenseInitInfo.jstatic_PATH)])
+(provide (all-defined-out))
 
--- Java library Throwable. tostring gives the message like Java getMessage.
-local function java_exception(className, message, cause)
-    if cause == nil and type(message) == "table" then
-        cause = message
-        message = tostring(message)
-    end
-    local exception = {className = className, message = message, cause = cause}
-    function exception:getMessage() return self.message end
-    function exception:getCause() return self.cause end
-    function exception:printStackTrace() print(debug.traceback(tostring(self))) end
-    return setmetatable(exception, {__tostring = function(self) if self.message ~= nil then return tostring(self.message) end return self.className end})
-end
+(define SetLicenseInitInfo%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.system.security.licensing.SetLicenseInitInfo")
+    (field [f_vector JR.null])
+    (define/public (jm_getLicenseInitInfo_0)
+    (let ([_licenseInitInfoUtil JR.null])
+      (let/ec jreturn
+        (set! _licenseInitInfoUtil (LicenseInitInfoUtil.jm_getInstance_0))
+        (if (JR.send (FileFactory.jm_getInstance_0) jm_isFile_1 (JR.get-field f_INITFILENAME _licenseInitInfoUtil))
+            (begin
+            (jreturn (JR.send _licenseInitInfoUtil jm_read_0)))
+            (begin
+            (jreturn (LicenseInitInfo.jnew_0)))))))
+    (define/public (jm_createNewLicenseInitInfo_1 _licenceServerVector)
+    (let ([_licenseInitInfo JR.null][_file JR.null][_reader JR.null][_lineNumberReader JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (JR.print (JR.concat "Error: " (JR.str _e)))
+            (JR.send _e jm_printStackTrace_0)))])
+            (when (JR.null? _licenceServerVector)
+                (begin
+                (raise (JR.newException "Exception" "null BasicArrayList Passed - Just Make Empty if you want"))))
+            (set! _licenseInitInfo (JR.send this jm_getLicenseInitInfo_0))
+            (JR.println "License Serv Example: http://www.dartstatistics.com/LicServ/serverssl.php")
+            (JR.send _licenseInitInfo jm_clearServers_0)
+            (set! _file (File.jnew_1 (JR.concat (PrintLicenseInitInfo.jstatic_PATH) "licenseservers.txt")))
+            (set! _reader (FileReader.jnew_1 _file))
+            (set! _lineNumberReader (LineNumberReader.jnew_1 _reader))
+            (let/ec jbreak (let jloop () (when (JR.send _lineNumberReader jm_ready_0)
+                    (let/ec jcontinue
+                (JR.send _licenseInitInfo jm_addServer_1 (JR.send _lineNumberReader jm_readLine_0))) (jloop))))
+            (JR.send (LicenseInitInfoUtil.jm_getInstance_0) jm_write_1 _licenseInitInfo)
+            (JR.send (LicenseInitInfoUtil.jm_getInstance_0) jm_read_0)))))))
+(define (SetLicenseInitInfo.jclassValue) SetLicenseInitInfo%)
+(JR.registerType "SetLicenseInitInfo" SetLicenseInitInfo%)
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define SetLicenseInitInfo.jcell_stdinput 'jnone)
+(define (SetLicenseInitInfo.jstatic_stdinput)
+  (when (eq? SetLicenseInitInfo.jcell_stdinput 'jnone) (set! SetLicenseInitInfo.jcell_stdinput (BufferedReader.jnew_1 (InputStreamReader.jnew_1 (System.jstatic_in)))))
+  SetLicenseInitInfo.jcell_stdinput)
+(define (SetLicenseInitInfo.jsetstatic_stdinput value) (set! SetLicenseInitInfo.jcell_stdinput value))
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define (SetLicenseInitInfo.jinit_1 this _options)
+    (set-field! f_vector this (BasicArrayListD.jnew_0))
+    (let ([_index JR.null])
+      (let/ec jreturn
+        (JR.send (LicenseInitInfoUtil.jm_getInstance_0) jm_setFilePath_1 (JR.concat (PrintLicenseInitInfo.jstatic_PATH) (JR.get-field f_INIT_PATH (PATH_GLOBALS.jm_getInstance_0))))
+        (begin
+            (set! _index 1)
+            (let/ec jbreak (let jloop () (when (< _index (JR.length _options))
+                (let/ec jcontinue
+            (JR.send (JR.get-field f_vector this) jm_add_1 (vector-ref _options _index)))
+                (set! _index (JR.i32 (+ _index 1))) (jloop))))))))
+(define (SetLicenseInitInfo.jnew_1 _options)
+  (define this (new SetLicenseInitInfo% [jclass "SetLicenseInitInfo"]))
+  (SetLicenseInitInfo.jinit_1 this _options)
+  this)
 
-local SetLicenseInitInfo = {}
-SetLicenseInitInfo.__index = SetLicenseInitInfo
-SetLicenseInitInfo.className = "SetLicenseInitInfo"
-
-function SetLicenseInitInfo:_init_fields()
-    self.vector = BasicArrayListD.new()
-end
-
-
-function SetLicenseInitInfo.new(options)
-    local self = setmetatable({}, SetLicenseInitInfo)
-    self:_init_fields()
-        LicenseInitInfoUtil.getInstance():setFilePath(PrintLicenseInitInfo.PATH + self.PATH_GLOBALS:getInstance().INIT_PATH)
-        for index = 1, (options.n or #options) - 1 do
-            self.vector:add(options[index + 1])
-        end
-    return self
-end
-
-
--- throws Exception
-function SetLicenseInitInfo:getLicenseInitInfo()
-        local licenseInitInfoUtil = LicenseInitInfoUtil.getInstance()
-        if FileFactory.getInstance():isFile(licenseInitInfoUtil.INITFILENAME) then
-            return licenseInitInfoUtil:read()
-        else
-            return LicenseInitInfo.new()
-        end
-end
-
-
-function SetLicenseInitInfo:createNewLicenseInitInfo(licenceServerVector)
-        local try_ok, try_error = pcall(function()
-            if licenceServerVector == nil then
-                error(java_exception("Exception", "null BasicArrayList Passed - Just Make Empty if you want"), 0)
-            end
-            local licenseInitInfo = self:getLicenseInitInfo()
-            print("License Serv Example: http://www.dartstatistics.com/LicServ/serverssl.php")
-            licenseInitInfo:clearServers()
-            local file = File.new(tostring(PrintLicenseInitInfo.PATH) .. "licenseservers.txt")
-            local reader = FileReader.new(file)
-            local lineNumberReader = LineNumberReader.new(reader)
-            while lineNumberReader:ready() do
-                licenseInitInfo:addServer(lineNumberReader:readLine())
-            end
-            LicenseInitInfoUtil.getInstance():write(licenseInitInfo)
-            LicenseInitInfoUtil.getInstance():read()
-        end)
-        if not try_ok then
-            local e = try_error
-            io.write(tostring("Error: " .. tostring(e)))
-            print(debug.traceback(tostring(e)))
-        end
-end
+(define (SetLicenseInitInfo.jm_main_1 _args)
+    (let ([_initInfo JR.null])
+      (let/ec jreturn
+        (set! _initInfo (SetLicenseInitInfo.jnew_1 _args))
+        (JR.send _initInfo jm_createNewLicenseInitInfo_1 (BasicArrayListD.jnew_0)))))
 
 
--- throws Exception
-function SetLicenseInitInfo.main(args)
-        local initInfo = SetLicenseInitInfo.new(args)
-        initInfo:createNewLicenseInitInfo(BasicArrayListD.new())
-end
-
-SetLicenseInitInfo.stdinput = BufferedReader.new(InputStreamReader.new(System.in_))
-
-return SetLicenseInitInfo
 

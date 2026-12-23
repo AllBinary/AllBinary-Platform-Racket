@@ -1,93 +1,78 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.logic.communication.smtp
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.communication.smtp
 
--- local HashMap = require("java.util.HashMap")
--- local MimeMessage = require("javax.mail.internet.MimeMessage")
-local Document = require("org.w3c.dom.Document")
-local Node = require("org.w3c.dom.Node")
-local EmailInterface = require("org.allbinary.logic.communication.smtp.EmailInterface")
+(require racket/class racket/lazy-require
+  "../../../../../allbinary_java.rkt"
+  "../../../../../java/util/HashMap.rkt"
+  "./EmailInterface.rkt")
+(lazy-require ["../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.rkt" (LogConfigTypeFactory.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.rkt" (LogConfigTypes.jstatic_LOGGING)])
+(lazy-require ["./Email.rkt" (Email.jnew_7 Email.jnew_8)])
+(provide (all-defined-out))
+(provide (all-from-out "./EmailInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define AbEmail%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.communication.smtp.AbEmail")
+    (field [f_email JR.null])
+    (define/public (jm_getMimeMessage_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.send (JR.get-field f_email this) jm_getMimeMessage_0)))))
+    (define/public (jm_getDebugInfo_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.send (JR.get-field f_email this) jm_getDebugInfo_0)))))
+    (define/public (jm_log_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.send (JR.get-field f_email this) jm_log_0)))))
+    (define/public (jm_toHashMap_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.send (JR.get-field f_email this) jm_toHashMap_0)))))
+    (define/public (jm_toXmlNode_1 _document)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.send (JR.get-field f_email this) jm_toXmlNode_1 _document)))))
+    (define/public (jm_getEmail_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_email this)))))
+    (define/public (jm_toXmlDoc_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.send (JR.get-field f_email this) jm_toXmlDoc_0)))))))
+(define (AbEmail.jclassValue) AbEmail%)
+(JR.registerType "AbEmail" AbEmail%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local AbEmail = {}
-AbEmail.__index = AbEmail
-AbEmail.className = "AbEmail"
-
-function AbEmail:_init_fields()
-    self.email = nil
-end
-
-
-function AbEmail.new(server, from, to, subject, textBody, htmlAttachment, contentBase)
-    local self = setmetatable({}, AbEmail)
-    self:_init_fields()
-        if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().EMAILLOGGINGERROR) then
-            self.email = Email.new(from, to, subject, server, textBody, htmlAttachment, contentBase, true)
-        else
-            self.email = Email.new(from, to, subject, server, textBody, htmlAttachment, contentBase)
-        end
-    return self
-end
-
-
-function AbEmail:getMimeMessage()
-        return self.email:getMimeMessage()
-end
-
-
-function AbEmail:getDebugInfo()
-        return self.email:getDebugInfo()
-end
-
-
--- throws Exception
-function AbEmail:log()
-        return self.email:log()
-end
-
-
--- throws Exception
-function AbEmail:toHashMap()
-        return self.email:toHashMap()
-end
-
-
--- throws Exception
-function AbEmail:toXmlNode(document)
-        return self.email:toXmlNode(document)
-end
+(define (AbEmail.jinit_7 this _server _from _to _subject _textBody _htmlAttachment _contentBase)
+    
+    (let ()
+      (let/ec jreturn
+        (if (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_EMAILLOGGINGERROR (LogConfigTypeFactory.jm_getInstance_0)))
+            (begin
+            (JR.set-field! f_email this (Email.jnew_8 _from _to _subject _server _textBody _htmlAttachment _contentBase #t)))
+            (begin
+            (JR.set-field! f_email this (Email.jnew_7 _from _to _subject _server _textBody _htmlAttachment _contentBase)))))))
+(define (AbEmail.jnew_7 _server _from _to _subject _textBody _htmlAttachment _contentBase)
+  (define this (new AbEmail% [jclass "AbEmail"]))
+  (AbEmail.jinit_7 this _server _from _to _subject _textBody _htmlAttachment _contentBase)
+  this)
 
 
-function AbEmail:getEmail()
-        return self.email
-end
-
-
--- throws Exception
-function AbEmail:toXmlDoc()
-        return self.email:toXmlDoc()
-end
-
-return AbEmail
 

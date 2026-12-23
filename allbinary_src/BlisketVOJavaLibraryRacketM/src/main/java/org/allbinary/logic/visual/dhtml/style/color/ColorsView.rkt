@@ -1,129 +1,164 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.logic.visual.dhtml.style.color
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.visual.dhtml.style.color
 
-local DomNodeInterface = require("org.allbinary.data.tree.dom.DomNodeInterface")
-local ModDomHelper = require("org.allbinary.data.tree.dom.ModDomHelper")
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local CommonPhoneStrings = require("org.allbinary.string.CommonPhoneStrings")
-local Document = require("org.w3c.dom.Document")
-local Node = require("org.w3c.dom.Node")
+(require racket/class racket/lazy-require
+  "../../../../../../../allbinary_java.rkt"
+  "../../../../../../../org/allbinary/data/tree/dom/DomNodeInterface.rkt"
+  "../../../../../../../java/lang/Integer.rkt")
+(lazy-require ["../../../../../../../org/allbinary/data/tree/dom/ModDomHelper.rkt" (ModDomHelper.jm_createNameValueNodes_3)])
+(lazy-require ["../../../../../../../org/allbinary/logic/string/StringMaker.rkt" (StringMaker.jnew_0)])
+(lazy-require ["../../../../../../../org/allbinary/string/CommonPhoneStrings.rkt" (CommonPhoneStrings.jm_getInstance_0)])
+(lazy-require ["./ColorData.rkt" (ColorData.jm_getInstance_0)])
+(lazy-require ["./ColorsData.rkt" (ColorsData.jm_getInstance_0)])
+(provide (all-defined-out))
+(provide (all-from-out "../../../../../../../org/allbinary/data/tree/dom/DomNodeInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define ColorsView%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.visual.dhtml.style.color.ColorsView")
+    (field [f_commonPhoneStrings JR.null])
+    (field [f_HEXRADIX 0])
+    (field [f_MAX 0])
+    (field [f_delta 0])
+    (define/public (jm_getColorNode_4 _document _redIndex _greenIndex _blueIndex)
+    (let ([_hexColorStringBuffer JR.null][_colorNode JR.null])
+      (let/ec jreturn
+        (set! _hexColorStringBuffer (StringMaker.jnew_0))
+        (when (< _redIndex (JR.get-field f_HEXRADIX this))
+            (begin
+            (JR.send _hexColorStringBuffer jm_append_1 (JR.get-field f_ZERO (JR.get-field f_commonPhoneStrings this)))))
+        (JR.send _hexColorStringBuffer jm_append_1 (Integer.jm_toString_2 _redIndex (JR.get-field f_HEXRADIX this)))
+        (when (< _greenIndex (JR.get-field f_HEXRADIX this))
+            (begin
+            (JR.send _hexColorStringBuffer jm_append_1 (JR.get-field f_ZERO (JR.get-field f_commonPhoneStrings this)))))
+        (JR.send _hexColorStringBuffer jm_append_1 (Integer.jm_toString_2 _greenIndex (JR.get-field f_HEXRADIX this)))
+        (when (< _blueIndex (JR.get-field f_HEXRADIX this))
+            (begin
+            (JR.send _hexColorStringBuffer jm_append_1 (JR.get-field f_ZERO (JR.get-field f_commonPhoneStrings this)))))
+        (JR.send _hexColorStringBuffer jm_append_1 (Integer.jm_toString_2 _blueIndex (JR.get-field f_HEXRADIX this)))
+        (set! _colorNode (ModDomHelper.jm_createNameValueNodes_3 _document (JR.get-field f_NAME (ColorData.jm_getInstance_0)) (JR.send _hexColorStringBuffer jm_toString_0)))
+        (jreturn _colorNode))))
+    (define/public (jm_toXmlNode_1 _document)
+    (let ([_node JR.null][_blackNode JR.null][_hexColorStringBuffer JR.null][_colorNode JR.null][_index JR.null][_whiteNode JR.null][_redIndex JR.null][_greenIndex JR.null][_blueIndex JR.null])
+      (let/ec jreturn
+        (set! _node (ModDomHelper.jm_createNameValueNodes_3 _document (JR.get-field f_NAME (ColorsData.jm_getInstance_0)) "RGB Colors In Hex"))
+        (set! _blackNode (ModDomHelper.jm_createNameValueNodes_3 _document (JR.get-field f_NAME (ColorData.jm_getInstance_0)) "000000"))
+        (JR.send _node jm_appendChild_1 _blackNode)
+        (begin
+            (set! _index 0)
+            (let/ec jbreak (let jloop () (when (< _index (JR.get-field f_MAX this))
+                (let/ec jcontinue
+            (set! _hexColorStringBuffer (StringMaker.jnew_0))
+            (when (< _index (JR.get-field f_HEXRADIX this))
+                (begin
+                (JR.send _hexColorStringBuffer jm_append_1 (JR.get-field f_ZERO (JR.get-field f_commonPhoneStrings this)))))
+            (JR.send _hexColorStringBuffer jm_append_1 (Integer.jm_toString_2 _index (JR.get-field f_HEXRADIX this)))
+            (when (< _index (JR.get-field f_HEXRADIX this))
+                (begin
+                (JR.send _hexColorStringBuffer jm_append_1 (JR.get-field f_ZERO (JR.get-field f_commonPhoneStrings this)))))
+            (JR.send _hexColorStringBuffer jm_append_1 (Integer.jm_toString_2 _index (JR.get-field f_HEXRADIX this)))
+            (when (< _index (JR.get-field f_HEXRADIX this))
+                (begin
+                (JR.send _hexColorStringBuffer jm_append_1 (JR.get-field f_ZERO (JR.get-field f_commonPhoneStrings this)))))
+            (JR.send _hexColorStringBuffer jm_append_1 (Integer.jm_toString_2 _index (JR.get-field f_HEXRADIX this)))
+            (set! _colorNode (ModDomHelper.jm_createNameValueNodes_3 _document (JR.get-field f_NAME (ColorData.jm_getInstance_0)) (JR.send _hexColorStringBuffer jm_toString_0)))
+            (JR.send _node jm_appendChild_1 _colorNode))
+                (set! _index (JR.i32 (+ _index (JR.get-field f_delta this)))) (jloop)))))
+        (set! _whiteNode (ModDomHelper.jm_createNameValueNodes_3 _document (JR.get-field f_NAME (ColorData.jm_getInstance_0)) "FFFFFF"))
+        (JR.send _node jm_appendChild_1 _whiteNode)
+        (begin
+            (set! _blueIndex (JR.idiv (JR.get-field f_MAX this) 2))
+            (let/ec jbreak (let jloop () (when (< _blueIndex (JR.get-field f_MAX this))
+                (let/ec jcontinue
+            (begin
+                (set! _greenIndex 0)
+                (let/ec jbreak (let jloop () (when (< _greenIndex (JR.idiv (JR.get-field f_MAX this) 2))
+                    (let/ec jcontinue
+                (begin
+                    (set! _redIndex 0)
+                    (let/ec jbreak (let jloop () (when (< _redIndex (JR.idiv (JR.get-field f_MAX this) 2))
+                        (let/ec jcontinue
+                    (JR.send _node jm_appendChild_1 (JR.send this jm_getColorNode_4 _document _redIndex _greenIndex _blueIndex)))
+                        (set! _redIndex (JR.i32 (+ _redIndex (JR.get-field f_delta this)))) (jloop))))))
+                    (set! _greenIndex (JR.i32 (+ _greenIndex (JR.get-field f_delta this)))) (jloop))))))
+                (set! _blueIndex (JR.i32 (+ _blueIndex (JR.get-field f_delta this)))) (jloop)))))
+        (begin
+            (set! _redIndex (JR.idiv (JR.get-field f_MAX this) 2))
+            (let/ec jbreak (let jloop () (when (< _redIndex (JR.get-field f_MAX this))
+                (let/ec jcontinue
+            (begin
+                (set! _greenIndex 0)
+                (let/ec jbreak (let jloop () (when (< _greenIndex (JR.idiv (JR.get-field f_MAX this) 2))
+                    (let/ec jcontinue
+                (begin
+                    (set! _blueIndex 0)
+                    (let/ec jbreak (let jloop () (when (< _blueIndex (JR.idiv (JR.get-field f_MAX this) 2))
+                        (let/ec jcontinue
+                    (JR.send _node jm_appendChild_1 (JR.send this jm_getColorNode_4 _document _redIndex _greenIndex _blueIndex)))
+                        (set! _blueIndex (JR.i32 (+ _blueIndex (JR.get-field f_delta this)))) (jloop))))))
+                    (set! _greenIndex (JR.i32 (+ _greenIndex (JR.get-field f_delta this)))) (jloop))))))
+                (set! _redIndex (JR.i32 (+ _redIndex (JR.get-field f_delta this)))) (jloop)))))
+        (begin
+            (set! _greenIndex (JR.idiv (JR.get-field f_MAX this) 2))
+            (let/ec jbreak (let jloop () (when (< _greenIndex (JR.get-field f_MAX this))
+                (let/ec jcontinue
+            (begin
+                (set! _redIndex 0)
+                (let/ec jbreak (let jloop () (when (< _redIndex (JR.idiv (JR.get-field f_MAX this) 2))
+                    (let/ec jcontinue
+                (begin
+                    (set! _blueIndex 0)
+                    (let/ec jbreak (let jloop () (when (< _blueIndex (JR.idiv (JR.get-field f_MAX this) 2))
+                        (let/ec jcontinue
+                    (JR.send _node jm_appendChild_1 (JR.send this jm_getColorNode_4 _document _redIndex _greenIndex _blueIndex)))
+                        (set! _blueIndex (JR.i32 (+ _blueIndex (JR.get-field f_delta this)))) (jloop))))))
+                    (set! _redIndex (JR.i32 (+ _redIndex (JR.get-field f_delta this)))) (jloop))))))
+                (set! _greenIndex (JR.i32 (+ _greenIndex (JR.get-field f_delta this)))) (jloop)))))
+        (begin
+            (set! _greenIndex 0)
+            (let/ec jbreak (let jloop () (when (< _greenIndex (JR.get-field f_MAX this))
+                (let/ec jcontinue
+            (begin
+                (set! _redIndex 0)
+                (let/ec jbreak (let jloop () (when (< _redIndex (JR.get-field f_MAX this))
+                    (let/ec jcontinue
+                (begin
+                    (set! _blueIndex 0)
+                    (let/ec jbreak (let jloop () (when (< _blueIndex (JR.get-field f_MAX this))
+                        (let/ec jcontinue
+                    (JR.send _node jm_appendChild_1 (JR.send this jm_getColorNode_4 _document _redIndex _greenIndex _blueIndex)))
+                        (set! _blueIndex (JR.i32 (+ _blueIndex (JR.i32 (* 2 (JR.get-field f_delta this)))))) (jloop))))))
+                    (set! _redIndex (JR.i32 (+ _redIndex (JR.i32 (* 2 (JR.get-field f_delta this)))))) (jloop))))))
+                (set! _greenIndex (JR.i32 (+ _greenIndex (JR.i32 (* 2 (JR.get-field f_delta this)))))) (jloop)))))
+        (jreturn _node))))))
+(define (ColorsView.jclassValue) ColorsView%)
+(JR.registerType "ColorsView" ColorsView%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local ColorsView = {}
-ColorsView.__index = ColorsView
-ColorsView.className = "ColorsView"
-
-function ColorsView:_init_fields()
-    self.commonPhoneStrings = CommonPhoneStrings.getInstance()
-    self.HEXRADIX = 16
-    self.MAX = 255
-    self.delta = 20
-end
+(define (ColorsView.jinit_0 this)
+    (set-field! f_commonPhoneStrings this (CommonPhoneStrings.jm_getInstance_0))
+    (set-field! f_HEXRADIX this 16)
+    (set-field! f_MAX this 255)
+    (set-field! f_delta this 20)
+    (let ()
+      (let/ec jreturn (void))))
+(define (ColorsView.jnew_0)
+  (define this (new ColorsView% [jclass "ColorsView"]))
+  (ColorsView.jinit_0 this)
+  this)
 
 
-function ColorsView.new()
-    local self = setmetatable({}, ColorsView)
-    self:_init_fields()
-    return self
-end
-
-
--- throws Exception
-function ColorsView:getColorNode(document, redIndex, greenIndex, blueIndex)
-        local hexColorStringBuffer = StringMaker.new()
-        if redIndex < self.HEXRADIX then
-            hexColorStringBuffer:append(self.commonPhoneStrings.ZERO)
-        end
-        hexColorStringBuffer:append(Integer.toString(redIndex, self.HEXRADIX))
-        if greenIndex < self.HEXRADIX then
-            hexColorStringBuffer:append(self.commonPhoneStrings.ZERO)
-        end
-        hexColorStringBuffer:append(Integer.toString(greenIndex, self.HEXRADIX))
-        if blueIndex < self.HEXRADIX then
-            hexColorStringBuffer:append(self.commonPhoneStrings.ZERO)
-        end
-        hexColorStringBuffer:append(Integer.toString(blueIndex, self.HEXRADIX))
-        local colorNode = ModDomHelper.createNameValueNodes(document, ColorData.getInstance().NAME, tostring(hexColorStringBuffer))
-        return colorNode
-end
-
-
--- throws Exception
-function ColorsView:toXmlNode(document)
-        local node = ModDomHelper.createNameValueNodes(document, ColorsData.getInstance().NAME, "RGB Colors In Hex")
-        local blackNode = ModDomHelper.createNameValueNodes(document, ColorData.getInstance().NAME, "000000")
-        node:appendChild(blackNode)
-        for index = 0, self.MAX - 1, self.delta do
-            local hexColorStringBuffer = StringMaker.new()
-            if index < self.HEXRADIX then
-                hexColorStringBuffer:append(self.commonPhoneStrings.ZERO)
-            end
-            hexColorStringBuffer:append(Integer.toString(index, self.HEXRADIX))
-            if index < self.HEXRADIX then
-                hexColorStringBuffer:append(self.commonPhoneStrings.ZERO)
-            end
-            hexColorStringBuffer:append(Integer.toString(index, self.HEXRADIX))
-            if index < self.HEXRADIX then
-                hexColorStringBuffer:append(self.commonPhoneStrings.ZERO)
-            end
-            hexColorStringBuffer:append(Integer.toString(index, self.HEXRADIX))
-            local colorNode = ModDomHelper.createNameValueNodes(document, ColorData.getInstance().NAME, tostring(hexColorStringBuffer))
-            node:appendChild(colorNode)
-        end
-        local whiteNode = ModDomHelper.createNameValueNodes(document, ColorData.getInstance().NAME, "FFFFFF")
-        node:appendChild(whiteNode)
-        for blueIndex = java_idiv(self.MAX, 2), self.MAX - 1, self.delta do
-            for greenIndex = 0, java_idiv(self.MAX, 2) - 1, self.delta do
-                for redIndex = 0, java_idiv(self.MAX, 2) - 1, self.delta do
-                    node:appendChild(self:getColorNode(document, redIndex, greenIndex, blueIndex))
-                end
-            end
-        end
-        for redIndex = java_idiv(self.MAX, 2), self.MAX - 1, self.delta do
-            for greenIndex = 0, java_idiv(self.MAX, 2) - 1, self.delta do
-                for blueIndex = 0, java_idiv(self.MAX, 2) - 1, self.delta do
-                    node:appendChild(self:getColorNode(document, redIndex, greenIndex, blueIndex))
-                end
-            end
-        end
-        for greenIndex = java_idiv(self.MAX, 2), self.MAX - 1, self.delta do
-            for redIndex = 0, java_idiv(self.MAX, 2) - 1, self.delta do
-                for blueIndex = 0, java_idiv(self.MAX, 2) - 1, self.delta do
-                    node:appendChild(self:getColorNode(document, redIndex, greenIndex, blueIndex))
-                end
-            end
-        end
-        for greenIndex = 0, self.MAX - 1, 2 * self.delta do
-            for redIndex = 0, self.MAX - 1, 2 * self.delta do
-                for blueIndex = 0, self.MAX - 1, 2 * self.delta do
-                    node:appendChild(self:getColorNode(document, redIndex, greenIndex, blueIndex))
-                end
-            end
-        end
-        return node
-end
-
-return ColorsView
 

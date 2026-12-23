@@ -35,7 +35,7 @@
     (let ([_group JR.null])
       (let/ec jreturn
         (set! _group (vector-ref (JR.get-field f_objectArray (JR.get-field f_list this)) (JR.get-field f_index this)))
-        (JR.set-field! f_index this (JR.i32 (+ (JR.get-field f_index this) 1)))
+        (JR.update! (JR.get-field f_index this) jold (JR.i32 (+ jold 1)))
         (jreturn _group))))
     (define/public (jm_getNextGroupByName_1 _name)
     (let ([_group JR.null])

@@ -21,6 +21,7 @@
 (define RTSInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.layer.RTSInterface")
     (define/public (jm_isSelfUpgradeable_0)
       (raise (JR.newException "AbstractMethodError" "isSelfUpgradeable")))
     (define/public (jm_isCompleted_0)
@@ -46,6 +47,7 @@
     (define/public (jm_upgrade_0)
       (raise (JR.newException "AbstractMethodError" "upgrade")))))
 (define (RTSInterface.jclassValue) RTSInterface%)
+(JR.registerType "RTSInterface" RTSInterface%)
 
 (define (RTSInterface.jinit_0 this)
   (void))

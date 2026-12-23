@@ -44,10 +44,10 @@
         (JR.set-field! f_offsetY this 0)
         (if (J2MEUtil.jm_isHTML_0)
             (begin
-            (JR.set-field! f_charHeight this (JR.i32 (+ (JR.get-field f_charHeight this) 1))))
+            (JR.update! (JR.get-field f_charHeight this) jold (JR.i32 (+ jold 1))))
             (when (JR.send _openGLFeatureUtil jm_isAnyThreed_0)
             (begin
-            (JR.set-field! f_charHeight this (JR.i32 (+ (JR.get-field f_charHeight this) 2)))
+            (JR.update! (JR.get-field f_charHeight this) jold (JR.i32 (+ jold 2)))
             (if (AndroidUtil.jm_isAndroid_0)
                 (begin
                 (void))
@@ -82,7 +82,7 @@
     (let ([_width JR.null])
       (let/ec jreturn
         (set! _width (arithmetic-shift (JR.send (JR.send _graphics jm_getFont_0) jm_substringWidth_3 _string _offset _length) (- (bitwise-and 1 31))))
-        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (PreLogUtil.jm_put_3 (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (StringMaker.jnew_0) jm_append_1 "Exception: stringLength: ") jm_appendint_1 (string-length _string)) jm_append_1 " offset: ") jm_appendint_1 _offset) jm_append_1 " currentLength: ") jm_appendint_1 _length) jm_toString_0) this "drawCenterString")))])
             (JR.send _graphics jm_drawSubstring_6 _string _offset _length (JR.i32 (- _x _width)) _y (JR.get-field f_anchor this))))))
     (define/public (jm_drawCenterStrings_5 _graphics _stringArray _maxWidth _x _y)

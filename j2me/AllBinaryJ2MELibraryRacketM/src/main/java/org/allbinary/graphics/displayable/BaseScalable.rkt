@@ -27,7 +27,7 @@
     (define/public (jm_getRatio_1 _ratio)
     (let ()
       (let/ec jreturn
-        (jreturn (JR.toDouble 1)))))
+        (jreturn (JR.f32 1)))))
     (define/public (jm_getLeft_1 _xOffset)
     (let ()
       (let/ec jreturn

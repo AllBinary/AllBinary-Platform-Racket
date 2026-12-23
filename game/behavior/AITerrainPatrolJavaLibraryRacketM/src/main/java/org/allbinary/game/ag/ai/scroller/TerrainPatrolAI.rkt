@@ -28,6 +28,7 @@
 (define TerrainPatrolAI%
   (class PacePatrolAI%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.ag.ai.scroller.TerrainPatrolAI")
     (field [f_terrainEventListener JR.null])
     (field [f_DOWN JR.null])
     (field [f_CLIFF JR.null])
@@ -35,41 +36,42 @@
     (let ()
       (let/ec jreturn
         (super jm_update_0)
-        (send this jm_changeDirectionIfCliffReached_0))))
+        (JR.send this jm_changeDirectionIfCliffReached_0))))
     (define/public (jm_changeDirectionIfCliffReached_0)
     (let ([_list JR.null][_size JR.null][_terrainEvent JR.null][_basicTerrainInfo JR.null][_angle JR.null][_index JR.null])
       (let/ec jreturn
-        (set! _list (send (get-field f_terrainEventListener this) jm_getList_0))
-        (set! _size (send _list jm_size_0))
+        (set! _list (JR.send (JR.get-field f_terrainEventListener this) jm_getList_0))
+        (set! _size (JR.send _list jm_size_0))
         (begin
             (set! _index 0)
             (let/ec jbreak (let jloop () (when (< _index _size)
                 (let/ec jcontinue
-            (set! _terrainEvent (send _list jm_removeAt_1 _index))
-            (set! _basicTerrainInfo (send _terrainEvent jm_getBasicTerrainInfo_0))
-            (set! _angle (send _basicTerrainInfo jm_getAngle_0))
-            (when (eq? _angle (get-field f_DOWN this))
+            (set! _terrainEvent (JR.send _list jm_removeAt_1 _index))
+            (set! _basicTerrainInfo (JR.send _terrainEvent jm_getBasicTerrainInfo_0))
+            (set! _angle (JR.send _basicTerrainInfo jm_getAngle_0))
+            (when (eq? _angle (JR.get-field f_DOWN this))
                 (begin
-                (send this jm_nextDirection_0)
-                (when (not (get-field f_isFollowLimitedByTerrain this))
+                (JR.send this jm_nextDirection_0)
+                (when (not (JR.get-field f_isFollowLimitedByTerrain this))
                     (begin
-                    (JR.className (get-field f_logUtil this))
-                    (set-field! f_isFollowLimitedByTerrain this #t))))))
+                    (JR.send (JR.get-field f_logUtil this) jm_putF_3 "Following Limited" this "onTerrainEvent")
+                    (JR.set-field! f_isFollowLimitedByTerrain this #t))))))
                 (set! _index (JR.i32 (+ _index 1))) (jloop))))))))))
 (define (TerrainPatrolAI.jclassValue) TerrainPatrolAI%)
+(JR.registerType "TerrainPatrolAI" TerrainPatrolAI%)
 
 (JR.registerClass! TerrainPatrolAI% PacePatrolAI% #f)
 
 (define (TerrainPatrolAI.jinit_3 this _hashtable _ownerLayerInterface _gameInput)
   (PacePatrolAI.jinit_3 this _hashtable _ownerLayerInterface _gameInput)
     (set-field! f_terrainEventListener this (TerrainEventListener.jnew_0))
-    (set-field! f_DOWN this (get-field f_DOWN (AngleFactory.jm_getInstance_0)))
-    (set-field! f_CLIFF this (BasicTerrainInfo.jnew_1 (get-field f_DOWN this)))
+    (set-field! f_DOWN this (JR.get-field f_DOWN (AngleFactory.jm_getInstance_0)))
+    (set-field! f_CLIFF this (BasicTerrainInfo.jnew_1 (JR.get-field f_DOWN this)))
     (let ()
       (let/ec jreturn
         (void)
-        (send (TerrainEventHandler.jm_getInstance_1 _ownerLayerInterface) jm_addListener_1 (get-field f_terrainEventListener this))
-        (send (get-field f_terrainEventListener this) jm_onTerrainEvent_1 (send (TerrainEventCircularStaticPool.jm_getInstance_0) jm_getNext_1 (get-field f_CLIFF this))))))
+        (JR.send (TerrainEventHandler.jm_getInstance_1 _ownerLayerInterface) jm_addListener_1 (JR.get-field f_terrainEventListener this))
+        (JR.send (JR.get-field f_terrainEventListener this) jm_onTerrainEvent_1 (JR.send (TerrainEventCircularStaticPool.jm_getInstance_0) jm_getNext_1 (JR.get-field f_CLIFF this))))))
 (define (TerrainPatrolAI.jnew_3 _hashtable _ownerLayerInterface _gameInput)
   (JR.clinitChain PacePatrolAI%)
   (define this (new TerrainPatrolAI% [jclass "TerrainPatrolAI"]))

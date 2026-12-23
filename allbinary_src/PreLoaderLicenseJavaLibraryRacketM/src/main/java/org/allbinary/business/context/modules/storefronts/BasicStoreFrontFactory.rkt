@@ -1,71 +1,66 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.business.context.modules.storefronts
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.business.context.modules.storefronts
 
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
+(require racket/class racket/lazy-require
+  "../../../../../../allbinary_java.rkt")
+(lazy-require ["../../../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.rkt" (LogConfigTypeFactory.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.rkt" (LogConfigTypes.jstatic_LOGGING)])
+(lazy-require ["./BasicStoreFrontsEntity.rkt" (BasicStoreFrontsEntity.jnew_0)])
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define BasicStoreFrontFactory%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.business.context.modules.storefronts.BasicStoreFrontFactory")
+    (field [f_logUtil JR.null])
+    (define/public (jm_getInstance_1 _storeName)
+    (let ([_storeFronts JR.null][_commonStrings JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_FACTORYERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (set! _commonStrings (CommonStrings.jm_getInstance_0))
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION _commonStrings) this (JR.get-field f_GET_INSTANCE _commonStrings) _e)))
+            (jreturn JR.null)))])
+            (set! _storeFronts (BasicStoreFrontsEntity.jnew_0))
+            (jreturn (JR.send _storeFronts jm_getStoreFrontInterface_1 _storeName))))))))
+(define (BasicStoreFrontFactory.jclassValue) BasicStoreFrontFactory%)
+(JR.registerType "BasicStoreFrontFactory" BasicStoreFrontFactory%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define BasicStoreFrontFactory.jcell_instance 'jnone)
+(define (BasicStoreFrontFactory.jstatic_instance)
+  (when (eq? BasicStoreFrontFactory.jcell_instance 'jnone) (set! BasicStoreFrontFactory.jcell_instance (BasicStoreFrontFactory.jnew_0)))
+  BasicStoreFrontFactory.jcell_instance)
+(define (BasicStoreFrontFactory.jsetstatic_instance value) (set! BasicStoreFrontFactory.jcell_instance value))
 
-local BasicStoreFrontFactory = {}
-BasicStoreFrontFactory.__index = BasicStoreFrontFactory
-BasicStoreFrontFactory.className = "BasicStoreFrontFactory"
+(define (BasicStoreFrontFactory.jinit_0 this)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (let ()
+      (let/ec jreturn (void))))
+(define (BasicStoreFrontFactory.jnew_0)
+  (define this (new BasicStoreFrontFactory% [jclass "BasicStoreFrontFactory"]))
+  (BasicStoreFrontFactory.jinit_0 this)
+  this)
 
-function BasicStoreFrontFactory:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-end
-
-
-function BasicStoreFrontFactory.getInstance()
-        return BasicStoreFrontFactory.instance
-end
-
-
-function BasicStoreFrontFactory.new()
-    local self = setmetatable({}, BasicStoreFrontFactory)
-    self:_init_fields()
-    return self
-end
+(define (BasicStoreFrontFactory.jm_getInstance_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (BasicStoreFrontFactory.jstatic_instance)))))
 
 
--- throws Exception
--- Java overloaded method: Lua keeps the last definition
-function BasicStoreFrontFactory:getInstance(storeName)
-        local try_ok, try_error = pcall(function()
-            local storeFronts = BasicStoreFrontsEntity.new()
-            return storeFronts:getStoreFrontInterface(storeName)
-        end)
-        if not try_ok then
-            local e = try_error
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().FACTORYERROR) then
-                local commonStrings = CommonStrings.getInstance()
-                self.logUtil:put(commonStrings.EXCEPTION, self, commonStrings.GET_INSTANCE, e)
-            end
-            return nil
-        end
-end
-
-BasicStoreFrontFactory.instance = BasicStoreFrontFactory.new()
-
-return BasicStoreFrontFactory
 

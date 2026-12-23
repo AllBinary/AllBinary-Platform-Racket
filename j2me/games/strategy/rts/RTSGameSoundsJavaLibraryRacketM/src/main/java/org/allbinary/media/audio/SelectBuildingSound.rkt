@@ -21,8 +21,10 @@
 
 (define SelectBuildingSound%
   (class CompositeSound%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.audio.SelectBuildingSound")))
 (define (SelectBuildingSound.jclassValue) SelectBuildingSound%)
+(JR.registerType "SelectBuildingSound" SelectBuildingSound%)
 
 (JR.registerClass! SelectBuildingSound% CompositeSound% #f)
 

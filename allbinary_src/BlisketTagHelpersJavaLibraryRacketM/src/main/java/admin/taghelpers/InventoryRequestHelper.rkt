@@ -1,141 +1,121 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package admin.taghelpers
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package admin.taghelpers
 
--- local HashMap = require("java.util.HashMap")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
--- local PageContext = require("javax.servlet.jsp.PageContext")
-local AbTagData = require("admin.tags.AbTagData")
-local BasicItemData = require("org.allbinary.business.user.commerce.inventory.item.BasicItemData")
-local ItemInterface = require("org.allbinary.business.user.commerce.inventory.item.ItemInterface")
-local TableMappingInterface = require("org.allbinary.data.tables.TableMappingInterface")
-local InventoryEntityFactory = require("org.allbinary.data.tables.user.commerce.inventory.item.InventoryEntityFactory")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local HelperTag = require("tags.HelperTag")
-local InventoryItemView = require("views.admin.inventory.InventoryItemView")
-local ModifyTable = require("admin.taghelpers.ModifyTable")
+(require racket/class racket/lazy-require
+  "../../allbinary_java.rkt"
+  "../../java/util/HashMap.rkt"
+  "./ModifyTable.rkt")
+(lazy-require ["../../admin/tags/AbTagData.rkt" (AbTagData.jstatic_PARENT)])
+(lazy-require ["../../org/allbinary/business/user/commerce/inventory/item/BasicItemData.rkt" (BasicItemData.jm_getInstance_0)])
+(lazy-require ["../../org/allbinary/data/tables/user/commerce/inventory/item/InventoryEntityFactory.rkt" (InventoryEntityFactory.jm_getInstance_0)])
+(lazy-require ["../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../org/allbinary/logic/string/StringMaker.rkt" (StringMaker.jnew_0)])
+(lazy-require ["../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.rkt" (LogConfigTypeFactory.jm_getInstance_0)])
+(lazy-require ["../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.rkt" (LogConfigTypes.jstatic_LOGGING)])
+(lazy-require ["./InventoryItemViewParentTagHelper.rkt" (InventoryItemViewParentTagHelper.jm_getInstance_0)])
+(provide (all-defined-out))
+(provide (all-from-out "./ModifyTable.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define InventoryRequestHelper%
+  (class ModifyTable%
+    (super-new)
+    (define/override (jm_getClass_0) "admin.taghelpers.InventoryRequestHelper")
+    (field [f_logUtil JR.null])
+    (field [f_basicItemData JR.null])
+    (field [f_itemInterface JR.null])
+    (define/override (jm_insert_0)
+    (let ([_dataMappingInterface JR.null][_values JR.null][_success JR.null][_error JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (set! _error "Failed to add item to Inventory")
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLTAGSERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this "insert()" _e)))
+            (jreturn _error)))])
+            (set! _dataMappingInterface (JR.send this jm_getItemInterface_0))
+            (set! _values (JR.send _dataMappingInterface jm_toVector_0))
+            (JR.send (JR.send (InventoryEntityFactory.jm_getInstance_0) jm_getInventoryEntityInstance_0) jm_insert_1 _values)
+            (set! _success "Successfully Added Product")
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLTAGS (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_putF_3 _success this "insert()")))
+            (jreturn _success)))))
+    (define/override (jm_delete_0)
+    (let ([_dataMappingInterface JR.null][_id JR.null][_stringBuffer JR.null][_success JR.null][_error JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (set! _error "Failed to remove item with from Inventory")
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLTAGSERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this (JR.get-field f_DO_START_TAG (JR.get-field f_tagStrings this)) _e)))
+            (jreturn _error)))])
+            (set! _dataMappingInterface (JR.send this jm_getItemInterface_0))
+            (set! _id (JR.send _dataMappingInterface jm_getKey_0))
+            (JR.send (JR.send (InventoryEntityFactory.jm_getInstance_0) jm_getInventoryEntityInstance_0) jm_deleteWhere_2 (JR.get-field f_ID (JR.get-field f_basicItemData this)) _id)
+            (set! _stringBuffer (StringMaker.jnew_0))
+            (JR.send _stringBuffer jm_append_1 "Successfully Removed the item with ")
+            (JR.send _stringBuffer jm_append_1 (JR.get-field f_ID (JR.get-field f_basicItemData this)))
+            (JR.send _stringBuffer jm_append_1 "=")
+            (JR.send _stringBuffer jm_append_1 _id)
+            (JR.send _stringBuffer jm_append_1 " from to the Inventory table")
+            (set! _success (JR.send _stringBuffer jm_toString_0))
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLTAGS (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_putF_3 _success this (JR.get-field f_DO_START_TAG (JR.get-field f_tagStrings this)))))
+            (jreturn _success)))))
+    (define/override (jm_update_0)
+    (let ([_success JR.null][_error JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (set! _error "Failed To Update Item")
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLTAGSERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this "update()" _e)))
+            (jreturn _error)))])
+            (JR.send this jm_delete_0)
+            (JR.send this jm_insert_0)
+            (set! _success "Item Successfully Updated")
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLTAGS (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_putF_3 _success this "update()")))
+            (jreturn _success)))))
+    (define/public (jm_getItemInterface_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_itemInterface this)))))))
+(define (InventoryRequestHelper.jclassValue) InventoryRequestHelper%)
+(JR.registerType "InventoryRequestHelper" InventoryRequestHelper%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! InventoryRequestHelper% ModifyTable% #f)
 
-local InventoryRequestHelper = {}
-InventoryRequestHelper.__index = InventoryRequestHelper
-InventoryRequestHelper.className = "InventoryRequestHelper"
-setmetatable(InventoryRequestHelper, {__index = ModifyTable})
-
-function InventoryRequestHelper:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.basicItemData = BasicItemData.getInstance()
-    self.itemInterface = nil
-end
-
-
-function InventoryRequestHelper.new(propertiesHashMap, pageContext)
-    local self = setmetatable(ModifyTable.new(), InventoryRequestHelper)
-    self:_init_fields()
-        local inventoryTag = propertiesHashMap:get(AbTagData.PARENT)
-        local itemView = InventoryItemViewParentTagHelper.getInstance():getInventoryItemView(inventoryTag)
-        self.itemInterface = itemView:getItemInterface()
-    return self
-end
-
-
--- throws Exception
-function InventoryRequestHelper:insert()
-        local try_ok, try_error = pcall(function()
-            local dataMappingInterface = self:getItemInterface()
-            local values = dataMappingInterface:toVector()
-            InventoryEntityFactory.getInstance():getInventoryEntityInstance():insert(values)
-            local success = "Successfully Added Product"
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLTAGS) then
-                self.logUtil:putF(success, self, "insert()")
-            end
-            return success
-        end)
-        if not try_ok then
-            local e = try_error
-            local error = "Failed to add item to Inventory"
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLTAGSERROR) then
-                self.logUtil:put(self.commonStrings.EXCEPTION, self, "insert()", e)
-            end
-            return error
-        end
-end
-
-
-function InventoryRequestHelper:delete()
-        local try_ok, try_error = pcall(function()
-            local dataMappingInterface = self:getItemInterface()
-            local id = dataMappingInterface:getKey()
-            InventoryEntityFactory.getInstance():getInventoryEntityInstance():deleteWhere(self.basicItemData.ID, id)
-            local stringBuffer = StringMaker.new()
-            stringBuffer:append("Successfully Removed the item with ")
-            stringBuffer:append(self.basicItemData.ID)
-            stringBuffer:append("=")
-            stringBuffer:append(id)
-            stringBuffer:append(" from to the Inventory table")
-            local success = tostring(stringBuffer)
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLTAGS) then
-                self.logUtil:putF(success, self, self.tagStrings.DO_START_TAG)
-            end
-            return success
-        end)
-        if not try_ok then
-            local e = try_error
-            local error = "Failed to remove item with from Inventory"
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLTAGSERROR) then
-                self.logUtil:put(self.commonStrings.EXCEPTION, self, self.tagStrings.DO_START_TAG, e)
-            end
-            return error
-        end
-end
-
-
-function InventoryRequestHelper:update()
-        local try_ok, try_error = pcall(function()
-            self:delete()
-            self:insert()
-            local success = "Item Successfully Updated"
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLTAGS) then
-                self.logUtil:putF(success, self, "update()")
-            end
-            return success
-        end)
-        if not try_ok then
-            local e = try_error
-            local error = "Failed To Update Item"
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLTAGSERROR) then
-                self.logUtil:put(self.commonStrings.EXCEPTION, self, "update()", e)
-            end
-            return error
-        end
-end
+(define (InventoryRequestHelper.jinit_2 this _propertiesHashMap _pageContext)
+  (ModifyTable.jinit_0 this)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_basicItemData this (BasicItemData.jm_getInstance_0))
+    
+    (let ([_inventoryTag JR.null][_itemView JR.null])
+      (let/ec jreturn
+        (set! _inventoryTag (JR.send _propertiesHashMap jm_get_1 (AbTagData.jstatic_PARENT)))
+        (set! _itemView (JR.send (InventoryItemViewParentTagHelper.jm_getInstance_0) jm_getInventoryItemView_1 _inventoryTag))
+        (JR.set-field! f_itemInterface this (JR.send _itemView jm_getItemInterface_0)))))
+(define (InventoryRequestHelper.jnew_2 _propertiesHashMap _pageContext)
+  (JR.clinitChain ModifyTable%)
+  (define this (new InventoryRequestHelper% [jclass "InventoryRequestHelper"]))
+  (InventoryRequestHelper.jinit_2 this _propertiesHashMap _pageContext)
+  this)
 
 
-function InventoryRequestHelper:getItemInterface()
-        return self.itemInterface
-end
-
-return InventoryRequestHelper
 

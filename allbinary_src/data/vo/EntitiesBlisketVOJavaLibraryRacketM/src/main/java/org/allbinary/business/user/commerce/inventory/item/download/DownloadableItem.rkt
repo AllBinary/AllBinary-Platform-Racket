@@ -1,225 +1,227 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.business.user.commerce.inventory.item.download
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.business.user.commerce.inventory.item.download
 
--- local Calendar = require("java.util.Calendar")
--- local HashMap = require("java.util.HashMap")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
-local EntryData = require("org.allbinary.business.entry.EntryData")
-local BasicItemData = require("org.allbinary.business.user.commerce.inventory.item.BasicItemData")
-local ProductIdGenerator = require("org.allbinary.data.generator.ProductIdGenerator")
-local StdUtil = require("org.allbinary.logic.StdUtil")
-local StringUtil = require("org.allbinary.logic.string.StringUtil")
-local StringValidationUtil = require("org.allbinary.logic.string.StringValidationUtil")
-local TimeUtil = require("org.allbinary.time.TimeUtil")
+(require racket/class racket/lazy-require
+  "../../../../../../../../allbinary_java.rkt"
+  "../../../../../../../../java/util/Calendar.rkt"
+  "../../../../../../../../java/util/HashMap.rkt"
+  "../../../../../../../../java/lang/Long.rkt")
+(lazy-require ["../../../../../../../../org/allbinary/util/BasicArrayListD.rkt" (BasicArrayListD.jnew_0)])
+(lazy-require ["../../../../../../../../org/allbinary/business/entry/EntryData.rkt" (EntryData.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../org/allbinary/business/user/commerce/inventory/item/BasicItemData.rkt" (BasicItemData.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../org/allbinary/data/generator/ProductIdGenerator.rkt" (ProductIdGenerator.jnew_0)])
+(lazy-require ["../../../../../../../../org/allbinary/logic/StdUtil.rkt" (StdUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../org/allbinary/logic/string/StringUtil.rkt" (StringUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../org/allbinary/logic/string/StringValidationUtil.rkt" (StringValidationUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../org/allbinary/time/TimeUtil.rkt" (TimeUtil.jm_getInstance_0)])
+(lazy-require ["./DownloadItemData.rkt" (DownloadItemData.jstatic_VALID_TIME_YEARS DownloadItemData.jstatic_VALID_TIME_MONTHS DownloadItemData.jstatic_VALID_TIME_DAYS DownloadItemData.jstatic_VALID_TIME_HOURS DownloadItemData.jstatic_VALID_TIME_MINUTES DownloadItemData.jstatic_VALID_TIME_SECONDS DownloadItemData.jstatic_ID DownloadItemData.jstatic_SYSTEM DownloadItemData.jstatic_PLATFORM DownloadItemData.jstatic_SPECIAL_NAME DownloadItemData.jstatic_VERSION DownloadItemData.jstatic_CHANGES DownloadItemData.jstatic_LICENSE_FILE DownloadItemData.jstatic_FILE DownloadItemData.jstatic_SIZE DownloadItemData.jstatic_VALID_TIME DownloadItemData.jstatic_RETRIES)])
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define DownloadableItem%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.business.user.commerce.inventory.item.download.DownloadableItem")
+    (field [f_id JR.null])
+    (field [f_basicItemId JR.null])
+    (field [f_enabled JR.null])
+    (field [f_system JR.null])
+    (field [f_platform JR.null])
+    (field [f_specialName JR.null])
+    (field [f_version JR.null])
+    (field [f_changes JR.null])
+    (field [f_licenseFile JR.null])
+    (field [f_file JR.null])
+    (field [f_size JR.null])
+    (field [f_validTime JR.null])
+    (field [f_retries JR.null])
+    (define/public (jm_toVector_0)
+    (let ([_calendar JR.null][_time JR.null][_values JR.null])
+      (let/ec jreturn
+        (set! _calendar (Calendar.jm_getInstance_0))
+        (set! _time (JR.str (JR.send _calendar jm_getTimeInMillis_0)))
+        (set! _values (BasicArrayListD.jnew_0))
+        (JR.send _values jm_add_1 (JR.send this jm_getId_0))
+        (JR.send _values jm_add_1 (JR.get-field f_basicItemId this))
+        (JR.send _values jm_add_1 (JR.get-field f_enabled this))
+        (JR.send _values jm_add_1 (JR.send this jm_getSpecialName_0))
+        (JR.send _values jm_add_1 (JR.send this jm_getVersion_0))
+        (JR.send _values jm_add_1 (JR.send this jm_getChanges_0))
+        (JR.send _values jm_add_1 (JR.send this jm_getSystem_0))
+        (JR.send _values jm_add_1 (JR.send this jm_getPlatform_0))
+        (JR.send _values jm_add_1 (JR.send this jm_getLicenseFile_0))
+        (JR.send _values jm_add_1 (JR.send this jm_getFile_0))
+        (JR.send _values jm_add_1 (JR.str (JR.send this jm_getSize_0)))
+        (JR.send _values jm_add_1 (JR.str (JR.send this jm_getValidTime_0)))
+        (JR.send _values jm_add_1 (JR.send this jm_getRetries_0))
+        (JR.send _values jm_add_1 _time)
+        (JR.send _values jm_add_1 _time)
+        (jreturn _values))))
+    (define/public (jm_toHashMap_0)
+    (let ([_values JR.null][_calendar JR.null][_time JR.null])
+      (let/ec jreturn
+        (set! _values (JR.send (StdUtil.jm_getInstance_0) jm_createHashMap_0))
+        (JR.send _values jm_put_2 (DownloadItemData.jstatic_ID) (JR.send this jm_getId_0))
+        (JR.send _values jm_put_2 (JR.get-field f_ID (BasicItemData.jm_getInstance_0)) (JR.get-field f_basicItemId this))
+        (JR.send _values jm_put_2 (JR.get-field f_ENABLE (EntryData.jm_getInstance_0)) (JR.get-field f_enabled this))
+        (JR.send _values jm_put_2 (DownloadItemData.jstatic_SYSTEM) (JR.send this jm_getSystem_0))
+        (JR.send _values jm_put_2 (DownloadItemData.jstatic_PLATFORM) (JR.send this jm_getPlatform_0))
+        (JR.send _values jm_put_2 (DownloadItemData.jstatic_SPECIAL_NAME) (JR.send this jm_getSpecialName_0))
+        (JR.send _values jm_put_2 (DownloadItemData.jstatic_VERSION) (JR.send this jm_getVersion_0))
+        (JR.send _values jm_put_2 (DownloadItemData.jstatic_CHANGES) (JR.send this jm_getChanges_0))
+        (JR.send _values jm_put_2 (DownloadItemData.jstatic_LICENSE_FILE) (JR.send this jm_getLicenseFile_0))
+        (JR.send _values jm_put_2 (DownloadItemData.jstatic_FILE) (JR.send this jm_getFile_0))
+        (JR.send _values jm_put_2 (DownloadItemData.jstatic_SIZE) (JR.str (JR.send this jm_getSize_0)))
+        (JR.send _values jm_put_2 (DownloadItemData.jstatic_VALID_TIME) (JR.str (JR.send this jm_getValidTime_0)))
+        (JR.send _values jm_put_2 (DownloadItemData.jstatic_RETRIES) (JR.send this jm_getRetries_0))
+        (set! _calendar (Calendar.jm_getInstance_0))
+        (set! _time (JR.copyString (JR.str (JR.send _calendar jm_getTimeInMillis_0))))
+        (JR.send _values jm_put_2 (JR.get-field f_LASTMODIFIED (EntryData.jm_getInstance_0)) _time)
+        (jreturn _values))))
+    (define/public (jm_getId_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_id this)))))
+    (define/public (jm_getSystem_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_system this)))))
+    (define/public (jm_getPlatform_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_platform this)))))
+    (define/public (jm_getSpecialName_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_specialName this)))))
+    (define/public (jm_getVersion_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_version this)))))
+    (define/public (jm_getChanges_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_changes this)))))
+    (define/public (jm_getLicenseFile_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_licenseFile this)))))
+    (define/public (jm_getFile_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_file this)))))
+    (define/public (jm_getSize_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_size this)))))
+    (define/public (jm_getValidTime_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_validTime this)))))
+    (define/public (jm_getRetries_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_retries this)))))))
+(define (DownloadableItem.jclassValue) DownloadableItem%)
+(JR.registerType "DownloadableItem" DownloadableItem%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define (DownloadableItem.jinit_1 this jp1)
+      (cond
+        [(and (or (JR.null? jp1) (string? jp1)))
+         ((lambda (_id)
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    (let ([_EMPTY_STRING JR.null])
+      (let/ec jreturn
+        (set! _EMPTY_STRING (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
+        (JR.set-field! f_id this (JR.send (ProductIdGenerator.jnew_0) jm_getNext_0))
+        (JR.set-field! f_basicItemId this _id)
+        (JR.set-field! f_enabled this (JR.get-field f_YES (EntryData.jm_getInstance_0)))
+        (JR.set-field! f_system this "Java")
+        (JR.set-field! f_platform this "Android")
+        (JR.set-field! f_specialName this _EMPTY_STRING)
+        (JR.set-field! f_version this _EMPTY_STRING)
+        (JR.set-field! f_changes this _EMPTY_STRING)
+        (JR.set-field! f_licenseFile this _EMPTY_STRING)
+        (JR.set-field! f_file this _EMPTY_STRING)
+        (JR.set-field! f_size this (Long.jm_valueOf_1 0))
+        (JR.set-field! f_validTime this (Long.jm_valueOf_1 0))
+        (JR.set-field! f_retries this _EMPTY_STRING)))) jp1)]
+        [else
+         ((lambda (_hashMap)
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    (let ([_value JR.null][_validTime JR.null][_totalYears JR.null][_totalMonths JR.null][_totalDays JR.null][_totalHours JR.null][_totalMinutes JR.null][_totalSeconds JR.null][_totalTime JR.null])
+      (let/ec jreturn
+        (JR.set-field! f_id this (JR.send _hashMap jm_get_1 (DownloadItemData.jstatic_ID)))
+        (JR.set-field! f_basicItemId this (JR.send _hashMap jm_get_1 (JR.get-field f_ID (BasicItemData.jm_getInstance_0))))
+        (JR.set-field! f_enabled this (JR.send _hashMap jm_get_1 (JR.get-field f_ENABLE (EntryData.jm_getInstance_0))))
+        (JR.set-field! f_system this (JR.send _hashMap jm_get_1 (DownloadItemData.jstatic_SYSTEM)))
+        (JR.set-field! f_platform this (JR.send _hashMap jm_get_1 (DownloadItemData.jstatic_PLATFORM)))
+        (JR.set-field! f_specialName this (JR.send _hashMap jm_get_1 (DownloadItemData.jstatic_SPECIAL_NAME)))
+        (JR.set-field! f_version this (JR.send _hashMap jm_get_1 (DownloadItemData.jstatic_VERSION)))
+        (JR.set-field! f_changes this (JR.send _hashMap jm_get_1 (DownloadItemData.jstatic_CHANGES)))
+        (JR.set-field! f_licenseFile this (JR.send _hashMap jm_get_1 (DownloadItemData.jstatic_LICENSE_FILE)))
+        (JR.set-field! f_file this (JR.send _hashMap jm_get_1 (DownloadItemData.jstatic_FILE)))
+        (set! _value (JR.send _hashMap jm_get_1 (DownloadItemData.jstatic_SIZE)))
+        (if (not (JR.send (StringValidationUtil.jm_getInstance_0) jm_isEmpty_1 _value))
+            (begin
+            (JR.set-field! f_size this (Long.jm_valueOf_1 _value)))
+            (begin
+            (JR.set-field! f_size this 0)))
+        (set! _validTime (JR.send _hashMap jm_get_1 (DownloadItemData.jstatic_VALID_TIME)))
+        (if (not (JR.send (StringValidationUtil.jm_getInstance_0) jm_isEmpty_1 _validTime))
+            (begin
+            (JR.set-field! f_validTime this (Long.jm_valueOf_1 _validTime)))
+            (begin
+            (set! _totalYears (JR.send _hashMap jm_get_1 (DownloadItemData.jstatic_VALID_TIME_YEARS)))
+            (set! _totalMonths (JR.send _hashMap jm_get_1 (DownloadItemData.jstatic_VALID_TIME_MONTHS)))
+            (set! _totalDays (JR.send _hashMap jm_get_1 (DownloadItemData.jstatic_VALID_TIME_DAYS)))
+            (set! _totalHours (JR.send _hashMap jm_get_1 (DownloadItemData.jstatic_VALID_TIME_HOURS)))
+            (set! _totalMinutes (JR.send _hashMap jm_get_1 (DownloadItemData.jstatic_VALID_TIME_MINUTES)))
+            (set! _totalSeconds (JR.send _hashMap jm_get_1 (DownloadItemData.jstatic_VALID_TIME_SECONDS)))
+            (set! _totalTime (JR.send (TimeUtil.jm_getInstance_0) jm_getTotalTime_6 _totalYears _totalMonths _totalDays _totalHours _totalMinutes _totalSeconds))
+            (JR.set-field! f_validTime this _totalTime)))
+        (JR.set-field! f_retries this (JR.send _hashMap jm_get_1 (DownloadItemData.jstatic_RETRIES)))))) jp1)]))
 
-local DownloadableItem = {}
-DownloadableItem.__index = DownloadableItem
-DownloadableItem.className = "DownloadableItem"
-
-function DownloadableItem:_init_fields()
-    self.id = nil
-    self.basicItemId = nil
-    self.enabled = nil
-    self.system = nil
-    self.platform = nil
-    self.specialName = nil
-    self.version = nil
-    self.changes = nil
-    self.licenseFile = nil
-    self.file = nil
-    self.size = nil
-    self.validTime = nil
-    self.retries = nil
-end
-
-function DownloadableItem.new(...)
-    local count = select("#", ...)
-    if count == 1 then return DownloadableItem._new1(...)
-    elseif count == 1 then return DownloadableItem._new1(...)
-    end
-end
-
-
-function DownloadableItem._new1(id)
-    local self = setmetatable({}, DownloadableItem)
-    self:_init_fields()
-        local EMPTY_STRING = StringUtil.getInstance().EMPTY_STRING
-        self.id = ProductIdGenerator.new():getNext()
-        self.basicItemId = id
-        self.enabled = EntryData.getInstance().YES
-        self.system = "Java"
-        self.platform = "Android"
-        self.specialName = EMPTY_STRING
-        self.version = EMPTY_STRING
-        self.changes = EMPTY_STRING
-        self.licenseFile = EMPTY_STRING
-        self.file = EMPTY_STRING
-        self.size = tostring(0)
-        self.validTime = tostring(0)
-        self.retries = EMPTY_STRING
-    return self
-end
-
-
-function DownloadableItem._new1(hashMap)
-    local self = setmetatable({}, DownloadableItem)
-    self:_init_fields()
-        self.id = hashMap:get(DownloadItemData.ID)
-        self.basicItemId = hashMap:get(BasicItemData.getInstance().ID)
-        self.enabled = hashMap:get(EntryData.getInstance().ENABLE)
-        self.system = hashMap:get(DownloadItemData.SYSTEM)
-        self.platform = hashMap:get(DownloadItemData.PLATFORM)
-        self.specialName = hashMap:get(DownloadItemData.SPECIAL_NAME)
-        self.version = hashMap:get(DownloadItemData.VERSION)
-        self.changes = hashMap:get(DownloadItemData.CHANGES)
-        self.licenseFile = hashMap:get(DownloadItemData.LICENSE_FILE)
-        self.file = hashMap:get(DownloadItemData.FILE)
-        local value = hashMap:get(DownloadItemData.SIZE)
-        if not StringValidationUtil.getInstance():isEmpty(value) then
-            self.size = tostring(value)
-        else
-            self.size = 0
-        end
-        local validTime = hashMap:get(DownloadItemData.VALID_TIME)
-        if not StringValidationUtil.getInstance():isEmpty(validTime) then
-            self.validTime = tostring(validTime)
-        else
-            local totalYears = hashMap:get(DownloadItemData.VALID_TIME_YEARS)
-            local totalMonths = hashMap:get(DownloadItemData.VALID_TIME_MONTHS)
-            local totalDays = hashMap:get(DownloadItemData.VALID_TIME_DAYS)
-            local totalHours = hashMap:get(DownloadItemData.VALID_TIME_HOURS)
-            local totalMinutes = hashMap:get(DownloadItemData.VALID_TIME_MINUTES)
-            local totalSeconds = hashMap:get(DownloadItemData.VALID_TIME_SECONDS)
-            local totalTime = TimeUtil.getInstance():getTotalTime(totalYears, totalMonths, totalDays, totalHours, totalMinutes, totalSeconds)
-            self.validTime = totalTime
-        end
-        self.retries = hashMap:get(DownloadItemData.RETRIES)
-    return self
-end
+(define (DownloadableItem.jnew_1 jp1)
+  (define this (new DownloadableItem% [jclass "DownloadableItem"]))
+  (DownloadableItem.jinit_1 this jp1)
+  this)
 
 
-function DownloadableItem:toVector()
-        local calendar = Calendar.getInstance()
-        local time = tostring(calendar:getTimeInMillis())
-        local values = BasicArrayListD.new()
-        values:add(self:getId())
-        values:add(self.basicItemId)
-        values:add(self.enabled)
-        values:add(self:getSpecialName())
-        values:add(self:getVersion())
-        values:add(self:getChanges())
-        values:add(self:getSystem())
-        values:add(self:getPlatform())
-        values:add(self:getLicenseFile())
-        values:add(self:getFile())
-        values:add(tostring(self:getSize()))
-        values:add(tostring(self:getValidTime()))
-        values:add(self:getRetries())
-        values:add(time)
-        values:add(time)
-        return values
-end
-
-
-function DownloadableItem:toHashMap()
-        local values = StdUtil.getInstance():createHashMap()
-        values:put(DownloadItemData.ID, self:getId())
-        values:put(BasicItemData.getInstance().ID, self.basicItemId)
-        values:put(EntryData.getInstance().ENABLE, self.enabled)
-        values:put(DownloadItemData.SYSTEM, self:getSystem())
-        values:put(DownloadItemData.PLATFORM, self:getPlatform())
-        values:put(DownloadItemData.SPECIAL_NAME, self:getSpecialName())
-        values:put(DownloadItemData.VERSION, self:getVersion())
-        values:put(DownloadItemData.CHANGES, self:getChanges())
-        values:put(DownloadItemData.LICENSE_FILE, self:getLicenseFile())
-        values:put(DownloadItemData.FILE, self:getFile())
-        values:put(DownloadItemData.SIZE, tostring(self:getSize()))
-        values:put(DownloadItemData.VALID_TIME, tostring(self:getValidTime()))
-        values:put(DownloadItemData.RETRIES, self:getRetries())
-        local calendar = Calendar.getInstance()
-        local time = tostring(tostring(calendar:getTimeInMillis()))
-        values:put(EntryData.getInstance().LASTMODIFIED, time)
-        return values
-end
-
-
-function DownloadableItem:getId()
-        return self.id
-end
-
-
-function DownloadableItem:getSystem()
-        return self.system
-end
-
-
-function DownloadableItem:getPlatform()
-        return self.platform
-end
-
-
-function DownloadableItem:getSpecialName()
-        return self.specialName
-end
-
-
-function DownloadableItem:getVersion()
-        return self.version
-end
-
-
-function DownloadableItem:getChanges()
-        return self.changes
-end
-
-
-function DownloadableItem:getLicenseFile()
-        return self.licenseFile
-end
-
-
-function DownloadableItem:getFile()
-        return self.file
-end
-
-
-function DownloadableItem:getSize()
-        return self.size
-end
-
-
-function DownloadableItem:getValidTime()
-        return self.validTime
-end
-
-
-function DownloadableItem:getRetries()
-        return self.retries
-end
-
-return DownloadableItem
 

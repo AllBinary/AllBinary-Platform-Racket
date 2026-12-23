@@ -1,77 +1,72 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.input.automation.robot.osgi
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.input.automation.robot.osgi
 
-local InputAutomationRobotServiceInterface = require("bundle.input.automation.robot.InputAutomationRobotServiceInterface")
-local InputRobotFactory = require("org.allbinary.input.automation.robot.InputRobotFactory")
-local InputRobotInterface = require("org.allbinary.input.automation.robot.InputRobotInterface")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local OSGIServiceInterface = require("org.allbinary.osgi.OSGIServiceInterface")
-local OSGIServiceVisitorInterface = require("org.allbinary.osgi.OSGIServiceVisitorInterface")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
+(require racket/class racket/lazy-require
+  "../../../../../../allbinary_java.rkt"
+  "../../../../../../org/allbinary/osgi/OSGIServiceVisitorInterface.rkt"
+  "../../../../../../java/lang/Boolean.rkt")
+(lazy-require ["../../../../../../org/allbinary/input/automation/robot/InputRobotFactory.rkt" (InputRobotFactory.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
+(provide (all-defined-out))
+(provide (all-from-out "../../../../../../org/allbinary/osgi/OSGIServiceVisitorInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define InputAutomationRobotOSGIServiceVisitor%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.input.automation.robot.osgi.InputAutomationRobotOSGIServiceVisitor")
+    (field [f_logUtil JR.null])
+    (field [f_commonStrings JR.null])
+    (define/public (jm_visit_1 jp1)
+      (cond
+        [(and #t)
+         ((lambda (_anyType)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.send this jm_visit_1 _anyType))))) jp1)]
+        [else
+         ((lambda (_osgiServiceInterface)
+    (let ([_inputAutomationRobotServiceInterface JR.null][_inputRobotInterfaceArray JR.null][_index JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this "visit" _e)
+            (jreturn #f)))])
+            (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.get-field f_START (JR.get-field f_commonStrings this)) this "visit")
+            (set! _inputAutomationRobotServiceInterface _osgiServiceInterface)
+            (set! _inputRobotInterfaceArray (JR.send _inputAutomationRobotServiceInterface jm_getInputRobotInterfaceArray_0))
+            (begin
+                (set! _index 0)
+                (let/ec jbreak (let jloop () (when (< _index (JR.length _inputRobotInterfaceArray))
+                    (let/ec jcontinue
+                (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat "Adding: " (JR.send (vector-ref _inputRobotInterfaceArray _index) jm_getName_0)) this "visit")
+                (JR.send (InputRobotFactory.jm_getInstance_0) jm_add_1 (vector-ref _inputRobotInterfaceArray _index)))
+                    (set! _index (JR.i32 (+ _index 1))) (jloop)))))
+            (jreturn #t))))) jp1)]))))
+(define (InputAutomationRobotOSGIServiceVisitor.jclassValue) InputAutomationRobotOSGIServiceVisitor%)
+(JR.registerType "InputAutomationRobotOSGIServiceVisitor" InputAutomationRobotOSGIServiceVisitor%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local InputAutomationRobotOSGIServiceVisitor = {}
-InputAutomationRobotOSGIServiceVisitor.__index = InputAutomationRobotOSGIServiceVisitor
-InputAutomationRobotOSGIServiceVisitor.className = "InputAutomationRobotOSGIServiceVisitor"
-
-function InputAutomationRobotOSGIServiceVisitor:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.commonStrings = CommonStrings.getInstance()
-end
+(define (InputAutomationRobotOSGIServiceVisitor.jinit_0 this)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    (let ()
+      (let/ec jreturn (void))))
+(define (InputAutomationRobotOSGIServiceVisitor.jnew_0)
+  (define this (new InputAutomationRobotOSGIServiceVisitor% [jclass "InputAutomationRobotOSGIServiceVisitor"]))
+  (InputAutomationRobotOSGIServiceVisitor.jinit_0 this)
+  this)
 
 
-function InputAutomationRobotOSGIServiceVisitor.new()
-    local self = setmetatable({}, InputAutomationRobotOSGIServiceVisitor)
-    self:_init_fields()
-    return self
-end
-
-
-function InputAutomationRobotOSGIServiceVisitor:visit(anyType)
-        return self:visit(anyType)
-end
-
-
--- Java overloaded method: Lua keeps the last definition
-function InputAutomationRobotOSGIServiceVisitor:visit(osgiServiceInterface)
-        local try_ok, try_error = pcall(function()
-            self.logUtil:putF(self.commonStrings.START, self, "visit")
-            local inputAutomationRobotServiceInterface = osgiServiceInterface
-            local inputRobotInterfaceArray = inputAutomationRobotServiceInterface:getInputRobotInterfaceArray()
-            for index = 0, (inputRobotInterfaceArray.n or #inputRobotInterfaceArray) - 1 do
-                self.logUtil:putF("Adding: " .. inputRobotInterfaceArray[index + 1]:getName(), self, "visit")
-                InputRobotFactory.getInstance():add(inputRobotInterfaceArray[index + 1])
-            end
-            return true
-        end)
-        if not try_ok then
-            local e = try_error
-            self.logUtil:put(self.commonStrings.EXCEPTION, self, "visit", e)
-            return false
-        end
-end
-
-return InputAutomationRobotOSGIServiceVisitor
 

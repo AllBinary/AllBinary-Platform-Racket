@@ -1,120 +1,116 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.canvas
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.canvas
 
-local View = require("android.view.View")
-local BaseViewWrapper = require("org.allbinary.android.view.BaseViewWrapper")
-local ViewWrapper = require("org.allbinary.android.view.ViewWrapper")
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local StringUtil = require("org.allbinary.logic.string.StringUtil")
-local BaseGameStatistics = require("org.allbinary.canvas.BaseGameStatistics")
+(require racket/class racket/lazy-require
+  "../../../allbinary_java.rkt"
+  "../../../java/lang/Long.rkt"
+  "./BaseGameStatistics.rkt")
+(lazy-require ["../../../org/allbinary/android/view/BaseViewWrapper.rkt" (BaseViewWrapper.jstatic_NULL_VIEW_WRAPPER)])
+(lazy-require ["../../../org/allbinary/android/view/ViewWrapper.rkt" (ViewWrapper.jnew_1)])
+(lazy-require ["../../../org/allbinary/logic/string/StringMaker.rkt" (StringMaker.jnew_0)])
+(lazy-require ["../../../org/allbinary/logic/string/StringUtil.rkt" (StringUtil.jm_getInstance_0)])
+(provide (all-defined-out))
+(provide (all-from-out "./BaseGameStatistics.rkt"))
 
-local function java_new_array(default, size, ...)
-    local array = {n = size}
-    for index = 1, size do
-        if select("#", ...) > 0 then array[index] = java_new_array(default, ...) else array[index] = default end
-    end
-    return array
-end
+(define AndroidGameStatistics%
+  (class BaseGameStatistics%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.canvas.AndroidGameStatistics")
+    (inherit/super jm_init_0 jm_toStringAt_1)
+    (field [f_view JR.null])
+    (field [f_totalOnDraws 0])
+    (field [f_ANDROID_STRING_ARRAY JR.null])
+    (field [f_TOTAL_ONDRAWS JR.null])
+    (field [f_ONDRAWS_RATE JR.null])
+    (define/public (jm_initView_1 _view)
+    (let ()
+      (let/ec jreturn
+        (super jm_init_0)
+        (JR.set-field! f_view this (ViewWrapper.jnew_1 _view))
+        (JR.set-field! f_totalOnDraws this 0))))
+    (define/override (jm_process_0)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_view this) jm_postInvalidate_0))))
+    (define/public (jm_nextOnDraw_0)
+    (let ()
+      (let/ec jreturn
+        (JR.update! (JR.get-field f_totalOnDraws this) jold (JR.i64 (+ jold 1))))))
+    (define/override (jm_toStringArray_0)
+    (let ([_stringArray JR.null][_index JR.null][_totalTime JR.null])
+      (let/ec jreturn
+        (set! _stringArray (super jm_toStringArray_0))
+        (begin
+            (set! _index 0)
+            (let/ec jbreak (let jloop () (when (< _index (JR.length _stringArray))
+                (let/ec jcontinue
+            (vector-set! (JR.get-field f_ANDROID_STRING_ARRAY this) _index (vector-ref _stringArray _index)))
+                (set! _index (JR.i32 (+ _index 1))) (jloop)))))
+        (set! _totalTime (JR.send (JR.send this jm_getTimeDelayHelper_0) jm_getElapsed_1 (JR.get-field f_startTime (JR.get-field f_gameTickTimeDelayHelper this))))
+        (set! _totalTime (JR.ldiv _totalTime 10000))
+        (vector-set! (JR.get-field f_ANDROID_STRING_ARRAY this) 10 (JR.get-field f_TOTAL_ONDRAWS this))
+        (vector-set! (JR.get-field f_ANDROID_STRING_ARRAY this) 11 (JR.str (JR.get-field f_totalOnDraws this)))
+        (vector-set! (JR.get-field f_ANDROID_STRING_ARRAY this) 12 (JR.get-field f_ONDRAWS_RATE this))
+        (vector-set! (JR.get-field f_ANDROID_STRING_ARRAY this) 13 (JR.str (JR.ldiv (JR.get-field f_totalOnDraws this) _totalTime)))
+        (jreturn (JR.get-field f_ANDROID_STRING_ARRAY this)))))
+    (define/override (jm_toString_0)
+    (let ([_totalTime JR.null][_stringBuffer JR.null][_drawsOverTime JR.null])
+      (let/ec jreturn
+        (set! _totalTime (JR.send (JR.send this jm_getTimeDelayHelper_0) jm_getElapsed_1 (JR.get-field f_startTime (JR.get-field f_gameTickTimeDelayHelper this))))
+        (set! _totalTime (JR.ldiv _totalTime 1000))
+        (if (> _totalTime 0)
+            (begin
+            (set! _stringBuffer (StringMaker.jnew_0))
+            (JR.send _stringBuffer jm_append_1 (super jm_toStringAt_1 _totalTime))
+            (when (> (JR.get-field f_totalOnDraws this) 0)
+                (begin
+                (JR.send _stringBuffer jm_append_1 (JR.get-field f_TOTAL_ONDRAWS this))
+                (JR.send _stringBuffer jm_append_1 (JR.str (JR.get-field f_totalOnDraws this)))
+                (JR.send _stringBuffer jm_append_1 (JR.get-field f_ONDRAWS_RATE this))
+                (set! _drawsOverTime (JR.str (JR.ldiv (JR.get-field f_totalOnDraws this) _totalTime)))
+                (JR.send _stringBuffer jm_append_1 _drawsOverTime)))
+            (jreturn (JR.send _stringBuffer jm_toString_0)))
+            (begin
+            (jreturn (JR.get-field f_NOT this)))))))))
+(define (AndroidGameStatistics.jclassValue) AndroidGameStatistics%)
+(JR.registerType "AndroidGameStatistics" AndroidGameStatistics%)
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(JR.registerClass! AndroidGameStatistics% BaseGameStatistics% #f)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local AndroidGameStatistics = {}
-AndroidGameStatistics.__index = AndroidGameStatistics
-AndroidGameStatistics.className = "AndroidGameStatistics"
-setmetatable(AndroidGameStatistics, {__index = BaseGameStatistics})
-
-function AndroidGameStatistics:_init_fields()
-    self.view = BaseViewWrapper.NULL_VIEW_WRAPPER
-    self.totalOnDraws = 0
-    self.ANDROID_STRING_ARRAY = java_new_array(nil, 14)
-    self.TOTAL_ONDRAWS = " Total onDraws: "
-    self.ONDRAWS_RATE = " onDraws(/10) Sec: "
-end
-
-
-function AndroidGameStatistics.new()
-    local self = setmetatable(BaseGameStatistics.new(), AndroidGameStatistics)
-    self:_init_fields()
-        local stringUtil = StringUtil.getInstance()
-        for index = 0, (self.ANDROID_STRING_ARRAY.n or #self.ANDROID_STRING_ARRAY) - 1 do
-            self.ANDROID_STRING_ARRAY[index + 1] = stringUtil.EMPTY_STRING
-        end
-    return self
-end
+(define (AndroidGameStatistics.jinit_0 this)
+  (BaseGameStatistics.jinit_0 this)
+    (set-field! f_view this (BaseViewWrapper.jstatic_NULL_VIEW_WRAPPER))
+    
+    (set-field! f_ANDROID_STRING_ARRAY this (JR.newArray JR.null 14))
+    (set-field! f_TOTAL_ONDRAWS this " Total onDraws: ")
+    (set-field! f_ONDRAWS_RATE this " onDraws(/10) Sec: ")
+    (let ([_stringUtil JR.null][_index JR.null])
+      (let/ec jreturn
+        (set! _stringUtil (StringUtil.jm_getInstance_0))
+        (begin
+            (set! _index 0)
+            (let/ec jbreak (let jloop () (when (< _index (JR.length (JR.get-field f_ANDROID_STRING_ARRAY this)))
+                (let/ec jcontinue
+            (vector-set! (JR.get-field f_ANDROID_STRING_ARRAY this) _index (JR.get-field f_EMPTY_STRING _stringUtil)))
+                (set! _index (JR.i32 (+ _index 1))) (jloop))))))))
+(define (AndroidGameStatistics.jnew_0)
+  (JR.clinitChain BaseGameStatistics%)
+  (define this (new AndroidGameStatistics% [jclass "AndroidGameStatistics"]))
+  (AndroidGameStatistics.jinit_0 this)
+  this)
 
 
-function AndroidGameStatistics:initView(view)
-        BaseGameStatistics.init(self)
-        self.view = ViewWrapper.new(view)
-        self.totalOnDraws = 0
-end
-
-
-function AndroidGameStatistics:process()
-        self.view:postInvalidate()
-end
-
-
-function AndroidGameStatistics:nextOnDraw()
-        self.totalOnDraws = self.totalOnDraws + 1
-end
-
-
-function AndroidGameStatistics:toStringArray()
-        local stringArray = BaseGameStatistics.toStringArray(self)
-        for index = 0, (stringArray.n or #stringArray) - 1 do
-            self.ANDROID_STRING_ARRAY[index + 1] = stringArray[index + 1]
-        end
-        local totalTime = self:getTimeDelayHelper():getElapsed(self.gameTickTimeDelayHelper.startTime)
-        totalTime = (java_idiv(totalTime, 10000))
-        self.ANDROID_STRING_ARRAY[11] = self.TOTAL_ONDRAWS
-        self.ANDROID_STRING_ARRAY[12] = tostring(self.totalOnDraws)
-        self.ANDROID_STRING_ARRAY[13] = self.ONDRAWS_RATE
-        self.ANDROID_STRING_ARRAY[14] = tostring(java_idiv(self.totalOnDraws, totalTime))
-        return self.ANDROID_STRING_ARRAY
-end
-
-
-function AndroidGameStatistics:toString()
-        local totalTime = self:getTimeDelayHelper():getElapsed(self.gameTickTimeDelayHelper.startTime)
-        totalTime = (java_idiv(totalTime, 1000))
-        if totalTime > 0 then
-            local stringBuffer = StringMaker.new()
-            stringBuffer:append(BaseGameStatistics.toStringAt(self, totalTime))
-            if self.totalOnDraws > 0 then
-                stringBuffer:append(self.TOTAL_ONDRAWS)
-                stringBuffer:append(tostring(self.totalOnDraws))
-                stringBuffer:append(self.ONDRAWS_RATE)
-                local drawsOverTime = tostring(java_idiv(self.totalOnDraws, totalTime))
-                stringBuffer:append(drawsOverTime)
-            end
-            return tostring(stringBuffer)
-        else
-            return self.NOT
-        end
-end
-AndroidGameStatistics.__tostring = function(self) return self:toString() end
-
-return AndroidGameStatistics
 

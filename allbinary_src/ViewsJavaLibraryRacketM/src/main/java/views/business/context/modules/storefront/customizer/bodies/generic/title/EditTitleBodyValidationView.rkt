@@ -1,104 +1,89 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package views.business.context.modules.storefront.customizer.bodies.generic.title
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package views.business.context.modules.storefront.customizer.bodies.generic.title
 
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local ValidationComponentInterface = require("org.allbinary.logic.control.validate.ValidationComponentInterface")
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local TransformInfoInterface = require("org.allbinary.logic.visual.transform.info.TransformInfoInterface")
-local TitleBodyValidation = require("org.allbinary.logic.visual.transform.template.customizer.bodies.title.TitleBodyValidation")
-local Document = require("org.w3c.dom.Document")
-local Node = require("org.w3c.dom.Node")
-local CustomizerUtil = require("views.business.context.modules.storefront.customizer.CustomizerUtil")
-local TitleBodyCustomizerView = require("views.business.context.modules.storefront.customizer.bodies.generic.title.TitleBodyCustomizerView")
+(require racket/class racket/lazy-require
+  "../../../../../../../../../allbinary_java.rkt"
+  "../../../../../../../../../org/allbinary/logic/control/validate/ValidationComponentInterface.rkt"
+  "../../../../../../../../../java/lang/Boolean.rkt"
+  "./TitleBodyCustomizerView.rkt")
+(lazy-require ["../../../../../../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../../org/allbinary/logic/string/StringMaker.rkt" (StringMaker.jnew_0)])
+(lazy-require ["../../../../../../../../../org/allbinary/logic/visual/transform/template/customizer/bodies/title/TitleBodyValidation.rkt" (TitleBodyValidation.jnew_1)])
+(lazy-require ["../../../../../../../../../views/business/context/modules/storefront/customizer/CustomizerUtil.rkt" (CustomizerUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.rkt" (LogConfigTypeFactory.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.rkt" (LogConfigTypes.jstatic_LOGGING)])
+(provide (all-defined-out))
+(provide (all-from-out "./TitleBodyCustomizerView.rkt"))
+(provide (all-from-out "../../../../../../../../../org/allbinary/logic/control/validate/ValidationComponentInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define EditTitleBodyValidationView%
+  (class TitleBodyCustomizerView%
+    (super-new)
+    (define/override (jm_getClass_0) "views.business.context.modules.storefront.customizer.bodies.generic.title.EditTitleBodyValidationView")
+    (define/public (jm_isValid_0)
+    (let ([_document JR.null][_isValid JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_VIEWERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 "Failed to validate" this (JR.get-field f_IS_VALID (JR.get-field f_commonStrings this)) _e)))
+            (jreturn #f)))])
+            (set! _document (JR.send (CustomizerUtil.jm_getInstance_0) jm_getViewDataForComponentsInObjectConfig_1 (JR.send this jm_getTransformInfoInterface_0)))
+            (JR.set-field! f_titleBody this (TitleBodyValidation.jnew_1 _document))
+            (set! _isValid (JR.send (JR.get-field f_titleBody this) jm_isValid_0))
+            (jreturn _isValid)))))
+    (define/public (jm_validationInfo_0)
+    (let ([_stringBuffer JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_VIEWERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 "Failed to generate validation error info" this "validationInfo()" _e)))
+            (jreturn "Error Getting Validation Info")))])
+            (set! _stringBuffer (StringMaker.jnew_0))
+            (JR.send _stringBuffer jm_append_1 (JR.send (JR.get-field f_titleBody this) jm_validationInfo_0))
+            (jreturn (JR.send _stringBuffer jm_toString_0))))))
+    (define/public (jm_toValidationInfoDoc_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn JR.null))))
+    (define/public (jm_toValidationInfoNode_1 _document)
+    (let ()
+      (let/ec jreturn
+        (jreturn JR.null))))
+    (define/override (jm_getTransformInfoInterface_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (super jm_getTransformInfoInterface_0)))))))
+(define (EditTitleBodyValidationView.jclassValue) EditTitleBodyValidationView%)
+(JR.registerType "EditTitleBodyValidationView" EditTitleBodyValidationView%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! EditTitleBodyValidationView% TitleBodyCustomizerView% #f)
 
-local EditTitleBodyValidationView = {}
-EditTitleBodyValidationView.__index = EditTitleBodyValidationView
-EditTitleBodyValidationView.className = "EditTitleBodyValidationView"
-setmetatable(EditTitleBodyValidationView, {__index = TitleBodyCustomizerView})
-
-function EditTitleBodyValidationView:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-end
-
-
-function EditTitleBodyValidationView.new(transformInfoInterface)
-    local self = setmetatable(TitleBodyCustomizerView.new(transformInfoInterface), EditTitleBodyValidationView)
-    self:_init_fields()
-        -- super(...) made self above
-    return self
-end
-
-
-function EditTitleBodyValidationView:isValid()
-        local try_ok, try_error = pcall(function()
-            local document = CustomizerUtil.getInstance():getViewDataForComponentsInObjectConfig(self:getTransformInfoInterface())
-            self.titleBody = TitleBodyValidation.new(document)
-            local isValid = self.titleBody:isValid()
-            return isValid
-        end)
-        if not try_ok then
-            local e = try_error
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().VIEWERROR) then
-                self.logUtil:put("Failed to validate", self, self.commonStrings.IS_VALID, e)
-            end
-            return false
-        end
-end
-
-
-function EditTitleBodyValidationView:validationInfo()
-        local try_ok, try_error = pcall(function()
-            local stringBuffer = StringMaker.new()
-            stringBuffer:append(self.titleBody:validationInfo())
-            return tostring(stringBuffer)
-        end)
-        if not try_ok then
-            local e = try_error
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().VIEWERROR) then
-                self.logUtil:put("Failed to generate validation error info", self, "validationInfo()", e)
-            end
-            return "Error Getting Validation Info"
-        end
-end
-
-
-function EditTitleBodyValidationView:toValidationInfoDoc()
-        return nil
-end
+(define (EditTitleBodyValidationView.jinit_1 this _transformInfoInterface)
+  (TitleBodyCustomizerView.jinit_1 this _transformInfoInterface)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (let ()
+      (let/ec jreturn
+        (void))))
+(define (EditTitleBodyValidationView.jnew_1 _transformInfoInterface)
+  (JR.clinitChain TitleBodyCustomizerView%)
+  (define this (new EditTitleBodyValidationView% [jclass "EditTitleBodyValidationView"]))
+  (EditTitleBodyValidationView.jinit_1 this _transformInfoInterface)
+  this)
 
 
-function EditTitleBodyValidationView:toValidationInfoNode(document)
-        return nil
-end
-
-
--- throws Exception
-function EditTitleBodyValidationView:getTransformInfoInterface()
-        return TitleBodyCustomizerView.getTransformInfoInterface(self)
-end
-
-return EditTitleBodyValidationView
 

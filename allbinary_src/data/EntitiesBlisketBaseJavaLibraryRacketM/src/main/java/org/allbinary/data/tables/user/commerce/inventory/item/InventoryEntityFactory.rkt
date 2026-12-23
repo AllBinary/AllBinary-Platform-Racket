@@ -1,68 +1,65 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.data.tables.user.commerce.inventory.item
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.data.tables.user.commerce.inventory.item
 
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
+(require racket/class racket/lazy-require
+  "../../../../../../../../allbinary_java.rkt")
+(lazy-require ["../../../../../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.rkt" (LogConfigTypeFactory.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.rkt" (LogConfigTypes.jstatic_LOGGING)])
+(lazy-require ["./InventoryEntity.rkt" (InventoryEntity.jnew_0)])
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define InventoryEntityFactory%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.data.tables.user.commerce.inventory.item.InventoryEntityFactory")
+    (field [f_logUtil JR.null])
+    (define/public (jm_getInventoryEntityInstance_0)
+    (let ([_commonStrings JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (set! _commonStrings (CommonStrings.jm_getInstance_0))
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_ENTITYFACTORYERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION _commonStrings) this "getInventoryEntityInstance()" _e)))
+            (jreturn JR.null)))])
+            (jreturn (InventoryEntity.jnew_0))))))))
+(define (InventoryEntityFactory.jclassValue) InventoryEntityFactory%)
+(JR.registerType "InventoryEntityFactory" InventoryEntityFactory%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define InventoryEntityFactory.jcell_instance 'jnone)
+(define (InventoryEntityFactory.jstatic_instance)
+  (when (eq? InventoryEntityFactory.jcell_instance 'jnone) (set! InventoryEntityFactory.jcell_instance (InventoryEntityFactory.jnew_0)))
+  InventoryEntityFactory.jcell_instance)
+(define (InventoryEntityFactory.jsetstatic_instance value) (set! InventoryEntityFactory.jcell_instance value))
 
-local InventoryEntityFactory = {}
-InventoryEntityFactory.__index = InventoryEntityFactory
-InventoryEntityFactory.className = "InventoryEntityFactory"
+(define (InventoryEntityFactory.jinit_0 this)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (let ()
+      (let/ec jreturn (void))))
+(define (InventoryEntityFactory.jnew_0)
+  (define this (new InventoryEntityFactory% [jclass "InventoryEntityFactory"]))
+  (InventoryEntityFactory.jinit_0 this)
+  this)
 
-function InventoryEntityFactory:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-end
-
-
-function InventoryEntityFactory.getInstance()
-        return InventoryEntityFactory.instance
-end
-
-
-function InventoryEntityFactory.new()
-    local self = setmetatable({}, InventoryEntityFactory)
-    self:_init_fields()
-    return self
-end
+(define (InventoryEntityFactory.jm_getInstance_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (InventoryEntityFactory.jstatic_instance)))))
 
 
-function InventoryEntityFactory:getInventoryEntityInstance()
-        local try_ok, try_error = pcall(function()
-            return InventoryEntity.new()
-        end)
-        if not try_ok then
-            local e = try_error
-            local commonStrings = CommonStrings.getInstance()
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().ENTITYFACTORYERROR) then
-                self.logUtil:put(commonStrings.EXCEPTION, self, "getInventoryEntityInstance()", e)
-            end
-            return nil
-        end
-end
-
-InventoryEntityFactory.instance = InventoryEntityFactory.new()
-
-return InventoryEntityFactory
 

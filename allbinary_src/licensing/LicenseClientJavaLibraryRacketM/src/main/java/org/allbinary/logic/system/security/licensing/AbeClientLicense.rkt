@@ -1,164 +1,150 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.logic.system.security.licensing
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.system.security.licensing
 
-local StdUtil = require("org.allbinary.logic.StdUtil")
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local StringUtil = require("org.allbinary.logic.string.StringUtil")
-local StringValidationUtil = require("org.allbinary.logic.string.StringValidationUtil")
-local ABHashtable = require("org.allbinary.util.ABHashtable")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
-local AbeLicenseInterface = require("org.allbinary.logic.system.security.licensing.AbeLicenseInterface")
+(require racket/class racket/lazy-require
+  "../../../../../../allbinary_java.rkt"
+  "./AbeLicenseInterface.rkt")
+(lazy-require ["../../../../../../org/allbinary/logic/StdUtil.rkt" (StdUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/logic/string/StringMaker.rkt" (StringMaker.jnew_0)])
+(lazy-require ["../../../../../../org/allbinary/logic/string/StringUtil.rkt" (StringUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/logic/string/StringValidationUtil.rkt" (StringValidationUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/util/BasicArrayListD.rkt" (BasicArrayListD.jnew_0)])
+(lazy-require ["./AbeClientInformationData.rkt" (AbeClientInformationData.jm_getInstance_0)])
+(lazy-require ["./LicenseTypeFactory.rkt" (LicenseTypeFactory.jm_getInstance_0)])
+(provide (all-defined-out))
+(provide (all-from-out "./AbeLicenseInterface.rkt"))
 
-local function java_instanceof(object, class)
-    local metatable = getmetatable(object)
-    while metatable do
-        if metatable == class then return true end
-        local parent = getmetatable(metatable)
-        metatable = parent and parent.__index
-    end
-    return false
-end
+(define AbeClientLicense%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.system.security.licensing.AbeClientLicense")
+    (field [f_hashtable JR.null])
+    (field [f_id JR.null])
+    (field [f_servers JR.null])
+    (field [f_special JR.null])
+    (field [f_licenseType JR.null])
+    (define/public (jm_hasKey_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.send this jm_isValid_0)))))
+    (define/public (jm_getKey_1 _keyName)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.send (JR.get-field f_hashtable this) jm_get_1 _keyName)))))
+    (define/public (jm_getLicenseId_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_id this)))))
+    (define/public (jm_getServers_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_servers this)))))
+    (define/public (jm_isValid_0)
+    (let ([_stringValidationUtil JR.null])
+      (let/ec jreturn
+        (set! _stringValidationUtil (StringValidationUtil.jm_getInstance_0))
+        (when (not (JR.send _stringValidationUtil jm_isEmpty_1 (JR.send this jm_getKey_1 (JR.get-field f_KEY (AbeClientInformationData.jm_getInstance_0)))))
+            (begin
+            (jreturn #t)))
+        (jreturn #f))))
+    (define/override (jm_toString_0)
+    (let ([_stringBuffer JR.null][_BREAK JR.null][_serverVector JR.null][_size JR.null][_nextServerString JR.null][_index JR.null])
+      (let/ec jreturn
+        (set! _stringBuffer (StringMaker.jnew_0))
+        (set! _BREAK "<br/>")
+        (JR.send _stringBuffer jm_append_1 "License Id: ")
+        (JR.send _stringBuffer jm_append_1 (JR.send this jm_getLicenseId_0))
+        (JR.send _stringBuffer jm_append_1 _BREAK)
+        (JR.send _stringBuffer jm_append_1 "Is Valid: ")
+        (JR.send _stringBuffer jm_appendboolean_1 (JR.send this jm_isValid_0))
+        (JR.send _stringBuffer jm_append_1 _BREAK)
+        (JR.send _stringBuffer jm_append_1 "Keys: ")
+        (JR.send _stringBuffer jm_append_1 (JR.send (JR.get-field f_hashtable this) jm_toString_0))
+        (JR.send _stringBuffer jm_append_1 _BREAK)
+        (set! _serverVector (JR.send this jm_getServers_0))
+        (set! _size (JR.send _serverVector jm_size_0))
+        (begin
+            (set! _index 0)
+            (let/ec jbreak (let jloop () (when (< _index _size)
+                (let/ec jcontinue
+            (set! _nextServerString (JR.send _serverVector jm_get_1 _index))
+            (JR.send _stringBuffer jm_append_1 "Server: ")
+            (JR.send _stringBuffer jm_append_1 _nextServerString)
+            (JR.send _stringBuffer jm_append_1 _BREAK))
+                (set! _index (JR.i32 (+ _index 1))) (jloop)))))
+        (jreturn (JR.send _stringBuffer jm_toString_0)))))
+    (define/public (jm_setSpecial_1 _special)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_special this _special))))
+    (define/public (jm_getSpecial_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_special this)))))
+    (define/public (jm_getLicenseType_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_licenseType this)))))))
+(define (AbeClientLicense.jclassValue) AbeClientLicense%)
+(JR.registerType "AbeClientLicense" AbeClientLicense%)
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define (AbeClientLicense.jinit_1 this _hashtable)
+    
+    
+    
+    
+    
+    (let ([_abeClientInformationData JR.null][_keyValue JR.null][_vector JR.null][_size JR.null][_index JR.null][_stringUtil JR.null][_licenseTypeString JR.null])
+      (let/ec jreturn
+        (JR.set-field! f_hashtable this (JR.send (StdUtil.jm_getInstance_0) jm_createHashtable_0))
+        (set! _abeClientInformationData (AbeClientInformationData.jm_getInstance_0))
+        (set! _keyValue (JR.send _hashtable jm_get_1 (JR.get-field f_KEY _abeClientInformationData)))
+        (when (not (JR.null? _keyValue))
+            (begin
+            (when (string? _keyValue)
+                (begin
+                (JR.send (JR.get-field f_hashtable this) jm_put_2 (JR.get-field f_KEY _abeClientInformationData) _keyValue)))))
+        (JR.set-field! f_id this (JR.send _hashtable jm_get_1 (JR.get-field f_LICENSEID _abeClientInformationData)))
+        (set! _vector (JR.send _hashtable jm_get_1 (JR.get-field f_LICENSESERVERS _abeClientInformationData)))
+        (JR.set-field! f_servers this (BasicArrayListD.jnew_0))
+        (set! _size (JR.send _vector jm_size_0))
+        (begin
+            (set! _index 0)
+            (let/ec jbreak (let jloop () (when (< _index _size)
+                (let/ec jcontinue
+            (JR.send (JR.get-field f_servers this) jm_add_1 (JR.send _vector jm_get_1 _index)))
+                (set! _index (JR.i32 (+ _index 1))) (jloop)))))
+        (set! _stringUtil (StringUtil.jm_getInstance_0))
+        (JR.send this jm_setSpecial_1 (JR.send _stringUtil jm_getNonNull_1 (JR.send _hashtable jm_get_1 (JR.get-field f_SPECIAL _abeClientInformationData))))
+        (set! _licenseTypeString (JR.send _stringUtil jm_getNonNull_1 (JR.send _hashtable jm_get_1 (JR.get-field f_LICENSE_TYPE _abeClientInformationData))))
+        (JR.set-field! f_licenseType this (JR.send (LicenseTypeFactory.jm_getInstance_0) jm_getInstance_1 _licenseTypeString)))))
+(define (AbeClientLicense.jnew_1 _hashtable)
+  (define this (new AbeClientLicense% [jclass "AbeClientLicense"]))
+  (AbeClientLicense.jinit_1 this _hashtable)
+  this)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local AbeClientLicense = {}
-AbeClientLicense.__index = AbeClientLicense
-AbeClientLicense.className = "AbeClientLicense"
-
-function AbeClientLicense:_init_fields()
-    self.hashtable = nil
-    self.id = nil
-    self.servers = nil
-    self.special = nil
-    self.licenseType = nil
-end
-
-
-function AbeClientLicense.new(hashtable)
-    local self = setmetatable({}, AbeClientLicense)
-    self:_init_fields()
-        self.hashtable = StdUtil.getInstance():createHashtable()
-        local abeClientInformationData = AbeClientInformationData.getInstance()
-        local keyValue = hashtable:get(abeClientInformationData.KEY)
-        if keyValue ~= nil then
-            if java_instanceof(keyValue, String) then
-                self.hashtable:put(abeClientInformationData.KEY, keyValue)
-            end
-        end
-        self.id = hashtable:get(abeClientInformationData.LICENSEID)
-        local vector = hashtable:get(abeClientInformationData.LICENSESERVERS)
-        self.servers = BasicArrayListD.new()
-        local size = vector:size()
-        for index = 0, size - 1 do
-            self.servers:add(vector:get(index))
-        end
-        local stringUtil = StringUtil.getInstance()
-        self:setSpecial(stringUtil:getNonNull(hashtable:get(abeClientInformationData.SPECIAL)))
-        local licenseTypeString = stringUtil:getNonNull(hashtable:get(abeClientInformationData.LICENSE_TYPE))
-        self.licenseType = LicenseTypeFactory.getInstance():getInstance(licenseTypeString)
-    return self
-end
-
-
-function AbeClientLicense.hasRequiredKeys(resultHashtable)
-        local abeClientInformationData = AbeClientInformationData.getInstance()
-        if resultHashtable:containsKey(abeClientInformationData.LICENSEID) and resultHashtable:containsKey(abeClientInformationData.LICENSESERVERS) and resultHashtable:containsKey(abeClientInformationData.KEY) and resultHashtable:containsKey(abeClientInformationData.LICENSE_TYPE) then
-            return true
-        else
-            return false
-        end
-end
-
-
-function AbeClientLicense:hasKey()
-        return self:isValid()
-end
-
-
-function AbeClientLicense:getKey(keyName)
-        return self.hashtable:get(keyName)
-end
-
-
-function AbeClientLicense:getLicenseId()
-        return self.id
-end
-
-
-function AbeClientLicense:getServers()
-        return self.servers
-end
-
-
-function AbeClientLicense:isValid()
-        local stringValidationUtil = StringValidationUtil.getInstance()
-        if not stringValidationUtil:isEmpty(self:getKey(AbeClientInformationData.getInstance().KEY)) then
-            return true
-        end
-        return false
-end
-
-
-function AbeClientLicense:toString()
-        local stringBuffer = StringMaker.new()
-        local BREAK = "<br/>"
-        stringBuffer:append("License Id: ")
-        stringBuffer:append(self:getLicenseId())
-        stringBuffer:append(BREAK)
-        stringBuffer:append("Is Valid: ")
-        stringBuffer:appendboolean(self:isValid())
-        stringBuffer:append(BREAK)
-        stringBuffer:append("Keys: ")
-        stringBuffer:append(tostring(self.hashtable))
-        stringBuffer:append(BREAK)
-        local serverVector = self:getServers()
-        local size = serverVector:size()
-        for index = 0, size - 1 do
-            local nextServerString = serverVector:get(index)
-            stringBuffer:append("Server: ")
-            stringBuffer:append(nextServerString)
-            stringBuffer:append(BREAK)
-        end
-        return tostring(stringBuffer)
-end
-AbeClientLicense.__tostring = function(self) return self:toString() end
-
-
-function AbeClientLicense:setSpecial(special)
-        self.special = special
-end
+(define (AbeClientLicense.jm_hasRequiredKeys_1 _resultHashtable)
+    (let ([_abeClientInformationData JR.null])
+      (let/ec jreturn
+        (set! _abeClientInformationData (AbeClientInformationData.jm_getInstance_0))
+        (if (and (and (and (JR.send _resultHashtable jm_containsKey_1 (JR.get-field f_LICENSEID _abeClientInformationData)) (JR.send _resultHashtable jm_containsKey_1 (JR.get-field f_LICENSESERVERS _abeClientInformationData))) (JR.send _resultHashtable jm_containsKey_1 (JR.get-field f_KEY _abeClientInformationData))) (JR.send _resultHashtable jm_containsKey_1 (JR.get-field f_LICENSE_TYPE _abeClientInformationData)))
+            (begin
+            (jreturn #t))
+            (begin
+            (jreturn #f))))))
 
 
-function AbeClientLicense:getSpecial()
-        return self.special
-end
-
-
-function AbeClientLicense:getLicenseType()
-        return self.licenseType
-end
-
-return AbeClientLicense
 

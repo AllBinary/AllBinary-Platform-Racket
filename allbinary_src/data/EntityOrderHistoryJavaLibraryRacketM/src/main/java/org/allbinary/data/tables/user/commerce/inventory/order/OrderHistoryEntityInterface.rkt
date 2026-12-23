@@ -1,88 +1,55 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.data.tables.user.commerce.inventory.order
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.data.tables.user.commerce.inventory.order
 
--- local HashMap = require("java.util.HashMap")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
-local StoreFrontInterface = require("org.allbinary.business.context.modules.storefront.StoreFrontInterface")
-local Order = require("org.allbinary.business.user.commerce.inventory.order.Order")
-local OrderHistory = require("org.allbinary.business.user.commerce.inventory.order.OrderHistory")
-local BasicDataTableInterface = require("org.allbinary.data.tables.BasicDataTableInterface")
+(require racket/class racket/lazy-require
+  "../../../../../../../../allbinary_java.rkt"
+  "../../../../../../../../java/util/HashMap.rkt"
+  "../../../../../../../../org/allbinary/data/tables/BasicDataTableInterface.rkt")
+(provide (all-defined-out))
+(provide (all-from-out "../../../../../../../../org/allbinary/data/tables/BasicDataTableInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define OrderHistoryEntityInterface%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.data.tables.user.commerce.inventory.order.OrderHistoryEntityInterface")
+    (define/public (jm_insert_2 _userName _order)
+      (raise (JR.newException "AbstractMethodError" "insert")))
+    (define/public (jm_setStatus_2 _orderId _status)
+      (raise (JR.newException "AbstractMethodError" "setStatus")))
+    (define/public (jm_setPaymentMethod_2 _orderId _status)
+      (raise (JR.newException "AbstractMethodError" "setPaymentMethod")))
+    (define/public (jm_getStoreOrders_1 _storeFrontInterface)
+      (raise (JR.newException "AbstractMethodError" "getStoreOrders")))
+    (define/public (jm_getOrders_1 _userName)
+      (raise (JR.newException "AbstractMethodError" "getOrders")))
+    (define/public (jm_getOrders_3 _status _fromDate _toDate)
+      (raise (JR.newException "AbstractMethodError" "getOrders")))
+    (define/public (jm_getOrder_1 _id)
+      (raise (JR.newException "AbstractMethodError" "getOrder")))
+    (define/public (jm_update_2 _whereHashMap _orderHashMap)
+      (raise (JR.newException "AbstractMethodError" "update")))))
+(define (OrderHistoryEntityInterface.jclassValue) OrderHistoryEntityInterface%)
+(JR.registerType "OrderHistoryEntityInterface" OrderHistoryEntityInterface%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
--- Java interface
-local OrderHistoryEntityInterface = {}
-OrderHistoryEntityInterface.__index = OrderHistoryEntityInterface
-OrderHistoryEntityInterface.className = "OrderHistoryEntityInterface"
-setmetatable(OrderHistoryEntityInterface, {__index = BasicDataTableInterface})
-
-
-function OrderHistoryEntityInterface:insert(userName, order)
-    error("abstract method insert")
-end
-
-
-function OrderHistoryEntityInterface:setStatus(orderId, status)
-    error("abstract method setStatus")
-end
-
-
-function OrderHistoryEntityInterface:setPaymentMethod(orderId, status)
-    error("abstract method setPaymentMethod")
-end
+(define (OrderHistoryEntityInterface.jinit_0 this)
+  (void))
+(define (OrderHistoryEntityInterface.jnew_0)
+  (define this (new OrderHistoryEntityInterface% [jclass "OrderHistoryEntityInterface"]))
+  (OrderHistoryEntityInterface.jinit_0 this)
+  this)
 
 
--- throws Exception
-function OrderHistoryEntityInterface:getStoreOrders(storeFrontInterface)
-    error("abstract method getStoreOrders")
-end
-
-
--- throws Exception
-function OrderHistoryEntityInterface:getOrders(userName)
-    error("abstract method getOrders")
-end
-
-
--- throws Exception
--- Java overloaded method: Lua keeps the last definition
-function OrderHistoryEntityInterface:getOrders(status, fromDate, toDate)
-    error("abstract method getOrders")
-end
-
-
--- throws Exception
-function OrderHistoryEntityInterface:getOrder(id)
-    error("abstract method getOrder")
-end
-
-
--- throws Exception
-function OrderHistoryEntityInterface:update(whereHashMap, orderHashMap)
-    error("abstract method update")
-end
-
-return OrderHistoryEntityInterface
 

@@ -25,35 +25,37 @@
 (define GeographicMapEventHandler%
   (class BasicEventHandler%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.graphics.geography.map.GeographicMapEventHandler")
     (field [f_list JR.null])
     (define/public (jm_addListener_1 _gameLayer)
     (let ()
       (let/ec jreturn
-        (when (not (send (get-field f_list this) jm_contains_1 _gameLayer))
+        (when (not (JR.send (JR.get-field f_list this) jm_contains_1 _gameLayer))
             (begin
-            (send (get-field f_list this) jm_add_1 _gameLayer))))))
+            (JR.send (JR.get-field f_list this) jm_add_1 _gameLayer))))))
     (define/override (jm_removeAllListeners_0)
     (let ()
       (let/ec jreturn
-        (send (get-field f_list this) jm_clear_0)
+        (JR.send (JR.get-field f_list this) jm_clear_0)
         (super jm_removeAllListeners_0))))
     (define/override (jm_removeListener_1 _eventListenerInterface)
     (let ()
       (let/ec jreturn
-        (send (get-field f_list this) jm_remove_1 _eventListenerInterface)
+        (JR.send (JR.get-field f_list this) jm_remove_1 _eventListenerInterface)
         (super jm_removeListener_1 _eventListenerInterface))))
     (define/public (jm_fireEvent_0)
     (let ([_gameLayer JR.null][_index JR.null])
       (let/ec jreturn
         (begin
-            (set! _index (send (get-field f_list this) jm_size_0))
+            (set! _index (JR.send (JR.get-field f_list this) jm_size_0))
             (let/ec jbreak (let jloop () (when (>= (let ([jvalue (JR.i32 (- _index 1))]) (set! _index jvalue) jvalue) 0)
                 (let/ec jcontinue
-            (with-handlers ([(lambda (jerror) #t) (lambda (_e)
-                (JR.className (get-field f_logUtil this)))])
-                (set! _gameLayer (send (get-field f_list this) jm_get_1 _index))
-                (send _gameLayer jm_move_0))) (jloop))))))))))
+            (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this (JR.get-field f_FIRE_EVENT (EventStrings.jm_getInstance_0)) _e)))])
+                (set! _gameLayer (JR.send (JR.get-field f_list this) jm_get_1 _index))
+                (JR.send _gameLayer jm_move_0))) (jloop))))))))))
 (define (GeographicMapEventHandler.jclassValue) GeographicMapEventHandler%)
+(JR.registerType "GeographicMapEventHandler" GeographicMapEventHandler%)
 
 (JR.registerClass! GeographicMapEventHandler% BasicEventHandler% #f)
 

@@ -1,107 +1,97 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.logic.communication.ftp.configuration
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.communication.ftp.configuration
 
--- local HashMap = require("java.util.HashMap")
-local FtpConfigurationInterface = require("org.allbinary.logic.communication.ftp.configuration.FtpConfigurationInterface")
+(require racket/class racket/lazy-require
+  "../../../../../../allbinary_java.rkt"
+  "../../../../../../java/util/HashMap.rkt"
+  "./FtpConfigurationInterface.rkt")
+(lazy-require ["./FtpConfigurationData.rkt" (FtpConfigurationData.jstatic_SERVER FtpConfigurationData.jstatic_PATH FtpConfigurationData.jstatic_USERNAME FtpConfigurationData.jstatic_PASSWORD)])
+(provide (all-defined-out))
+(provide (all-from-out "./FtpConfigurationInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define FtpConfiguration%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.communication.ftp.configuration.FtpConfiguration")
+    (field [f_ftpServer JR.null])
+    (field [f_ftpPath JR.null])
+    (field [f_ftpUserName JR.null])
+    (field [f_ftpPassword JR.null])
+    (define/public (jm_getServer_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_ftpServer this)))))
+    (define/public (jm_getPath_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_ftpPath this)))))
+    (define/public (jm_getUserName_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_ftpUserName this)))))
+    (define/public (jm_getPassword_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_ftpPassword this)))))
+    (define/public (jm_setServer_1 _value)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_ftpServer this _value))))
+    (define/public (jm_setPath_1 _value)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_ftpPath this _value))))
+    (define/public (jm_setUserName_1 _value)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_ftpUserName this _value))))
+    (define/public (jm_setPassword_1 _value)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_ftpPassword this _value))))))
+(define (FtpConfiguration.jclassValue) FtpConfiguration%)
+(JR.registerType "FtpConfiguration" FtpConfiguration%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define (FtpConfiguration.jinit_0 this)
+    
+    
+    
+    
+    (let ()
+      (let/ec jreturn (void))))
+(define (FtpConfiguration.jnew_0)
+  (define this (new FtpConfiguration% [jclass "FtpConfiguration"]))
+  (FtpConfiguration.jinit_0 this)
+  this)
 
-local FtpConfiguration = {}
-FtpConfiguration.__index = FtpConfiguration
-FtpConfiguration.className = "FtpConfiguration"
-
-function FtpConfiguration:_init_fields()
-    self.ftpServer = nil
-    self.ftpPath = nil
-    self.ftpUserName = nil
-    self.ftpPassword = nil
-end
-
-function FtpConfiguration.new(...)
-    local count = select("#", ...)
-    if count == 0 then return FtpConfiguration._new0(...)
-    elseif count == 1 then return FtpConfiguration._new1(...)
-    end
-end
-
-
-function FtpConfiguration._new0()
-    local self = setmetatable({}, FtpConfiguration)
-    self:_init_fields()
-    return self
-end
-
-
-function FtpConfiguration._new1(hashMap)
-    local self = setmetatable({}, FtpConfiguration)
-    self:_init_fields()
-        self.ftpServer = hashMap:get(FtpConfigurationData.SERVER)
-        self.ftpPath = hashMap:get(FtpConfigurationData.PATH)
-        self.ftpUserName = hashMap:get(FtpConfigurationData.USERNAME)
-        self.ftpPassword = hashMap:get(FtpConfigurationData.PASSWORD)
-    return self
-end
-
-
-function FtpConfiguration:getServer()
-        return self.ftpServer
-end
-
-
-function FtpConfiguration:getPath()
-        return self.ftpPath
-end
-
-
-function FtpConfiguration:getUserName()
-        return self.ftpUserName
-end
-
-
-function FtpConfiguration:getPassword()
-        return self.ftpPassword
-end
-
-
-function FtpConfiguration:setServer(value)
-        self.ftpServer = value
-end
-
-
-function FtpConfiguration:setPath(value)
-        self.ftpPath = value
-end
-
-
-function FtpConfiguration:setUserName(value)
-        self.ftpUserName = value
-end
+(define (FtpConfiguration.jinit_1 this _hashMap)
+    
+    
+    
+    
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_ftpServer this (JR.send _hashMap jm_get_1 (FtpConfigurationData.jstatic_SERVER)))
+        (JR.set-field! f_ftpPath this (JR.send _hashMap jm_get_1 (FtpConfigurationData.jstatic_PATH)))
+        (JR.set-field! f_ftpUserName this (JR.send _hashMap jm_get_1 (FtpConfigurationData.jstatic_USERNAME)))
+        (JR.set-field! f_ftpPassword this (JR.send _hashMap jm_get_1 (FtpConfigurationData.jstatic_PASSWORD))))))
+(define (FtpConfiguration.jnew_1 _hashMap)
+  (define this (new FtpConfiguration% [jclass "FtpConfiguration"]))
+  (FtpConfiguration.jinit_1 this _hashMap)
+  this)
 
 
-function FtpConfiguration:setPassword(value)
-        self.ftpPassword = value
-end
-
-return FtpConfiguration
 

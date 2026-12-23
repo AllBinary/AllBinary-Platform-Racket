@@ -11,8 +11,10 @@
 (define PoolTypeFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.util.cache.PoolTypeFactory")
     (field [f_VECTOR_POOL JR.null])))
 (define (PoolTypeFactory.jclassValue) PoolTypeFactory%)
+(JR.registerType "PoolTypeFactory" PoolTypeFactory%)
 
 (define PoolTypeFactory.jcell_instance 'jnone)
 (define (PoolTypeFactory.jstatic_instance)
@@ -21,7 +23,7 @@
 (define (PoolTypeFactory.jsetstatic_instance value) (set! PoolTypeFactory.jcell_instance value))
 
 (define (PoolTypeFactory.jinit_0 this)
-    (set-field! f_VECTOR_POOL this (PoolType.jnew_1 (get-field f_NO_CACHE (CacheTypeFactory.jm_getInstance_0))))
+    (set-field! f_VECTOR_POOL this (PoolType.jnew_1 (JR.get-field f_NO_CACHE (CacheTypeFactory.jm_getInstance_0))))
   (void))
 (define (PoolTypeFactory.jnew_0)
   (define this (new PoolTypeFactory% [jclass "PoolTypeFactory"]))

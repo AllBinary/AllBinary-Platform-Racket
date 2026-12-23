@@ -1,102 +1,91 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package admin.tags
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package admin.tags
 
--- local JspTagException = require("javax.servlet.jsp.JspTagException")
-local AppUrlGlobals = require("org.allbinary.globals.AppUrlGlobals")
-local GLOBALS2 = require("org.allbinary.globals.GLOBALS2")
-local URLGLOBALS = require("org.allbinary.globals.URLGLOBALS")
-local AbResponseHandler = require("org.allbinary.logic.communication.http.request.AbResponseHandler")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local LicensingException = require("org.allbinary.logic.system.security.licensing.LicensingException")
-local CustomTagSupport = require("tags.CustomTagSupport")
+(require racket/class racket/lazy-require
+  "../../allbinary_java.rkt"
+  "../../tags/CustomTagSupport.rkt")
+(lazy-require ["../../org/allbinary/globals/AppUrlGlobals.rkt" (AppUrlGlobals.jnew_0)])
+(lazy-require ["../../org/allbinary/globals/GLOBALS2.rkt" (GLOBALS2.jstatic_SET)])
+(lazy-require ["../../org/allbinary/globals/URLGLOBALS.rkt" (URLGLOBALS.jm_init_1)])
+(lazy-require ["../../org/allbinary/logic/communication/http/request/AbResponseHandler.rkt" (AbResponseHandler.jm_sendJspTagLicensingRedirect_2 AbResponseHandler.jm_sendJspTagRedirect_2)])
+(lazy-require ["../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.rkt" (LogConfigTypeFactory.jm_getInstance_0)])
+(lazy-require ["../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.rkt" (LogConfigTypes.jstatic_LOGGING)])
+(provide (all-defined-out))
+(provide (all-from-out "../../tags/CustomTagSupport.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define CustomLoaderTag%
+  (class CustomTagSupport%
+    (super-new)
+    (define/override (jm_getClass_0) "admin.tags.CustomLoaderTag")
+    (field [f_logUtil JR.null])
+    (field [f_command JR.null])
+    (field [f_webappPath JR.null])
+    (define/public (jm_setCommand_1 _command)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_command this _command))))
+    (define/public (jm_setWebappPath_1 _value)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_webappPath this _value))))
+    (define/public (jm_setCustomLoaderWebappPath_0)
+    (let ([_urlGlobals JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_JSPTAGERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this "setCustomLoaderWebappPath()" _e)))))])
+            (set! _urlGlobals (AppUrlGlobals.jnew_0))
+            (JR.send _urlGlobals jm_setWebappPath_1 (JR.get-field f_webappPath this))
+            (URLGLOBALS.jm_init_1 _urlGlobals)))))
+    (define/public (jm_doStartTag_0)
+    (let ()
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "LicensingException")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (AbResponseHandler.jm_sendJspTagLicensingRedirect_2 (JR.get-field f_pageContext this) _e)
+            (jreturn (CustomTagSupport.jstatic_SKIP_BODY))))][(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (AbResponseHandler.jm_sendJspTagRedirect_2 (JR.get-field f_pageContext this) _e)
+            (jreturn (CustomTagSupport.jstatic_SKIP_BODY))))])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_JSPTAG (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.get-field f_START (JR.get-field f_commonStrings this)) this (JR.get-field f_DO_START_TAG (JR.get-field f_tagStrings this)))))
+            (when (not (JR.null? (JR.get-field f_command this)))
+                (begin
+                (when (eq? (JR.compareTo (JR.get-field f_command this) (GLOBALS2.jstatic_SET)) 0)
+                    (begin
+                    (JR.send this jm_setCustomLoaderWebappPath_0)))))
+            (jreturn (CustomTagSupport.jstatic_SKIP_BODY))))))))
+(define (CustomLoaderTag.jclassValue) CustomLoaderTag%)
+(JR.registerType "CustomLoaderTag" CustomLoaderTag%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! CustomLoaderTag% CustomTagSupport% #f)
 
-local CustomLoaderTag = {}
-CustomLoaderTag.__index = CustomLoaderTag
-CustomLoaderTag.className = "CustomLoaderTag"
-setmetatable(CustomLoaderTag, {__index = CustomTagSupport})
-
-function CustomLoaderTag:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.command = nil
-    self.webappPath = nil
-end
-
-
-function CustomLoaderTag.new()
-    local self = setmetatable(CustomTagSupport.new(), CustomLoaderTag)
-    self:_init_fields()
-    return self
-end
+(define (CustomLoaderTag.jinit_0 this)
+  (CustomTagSupport.jinit_0 this)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    
+    
+    (let ()
+      (let/ec jreturn (void))))
+(define (CustomLoaderTag.jnew_0)
+  (JR.clinitChain CustomTagSupport%)
+  (define this (new CustomLoaderTag% [jclass "CustomLoaderTag"]))
+  (CustomLoaderTag.jinit_0 this)
+  this)
 
 
-function CustomLoaderTag:setCommand(command)
-        self.command = command
-end
-
-
-function CustomLoaderTag:setWebappPath(value)
-        self.webappPath = value
-end
-
-
--- throws LicensingException
-function CustomLoaderTag:setCustomLoaderWebappPath()
-        local try_ok, try_error = pcall(function()
-            local urlGlobals = AppUrlGlobals.new()
-            urlGlobals:setWebappPath(self.webappPath)
-            self.URLGLOBALS:init(urlGlobals)
-        end)
-        if not try_ok then
-            local e = try_error
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().JSPTAGERROR) then
-                self.logUtil:put(self.commonStrings.EXCEPTION, self, "setCustomLoaderWebappPath()", e)
-            end
-        end
-end
-
-
--- throws JspTagException
-function CustomLoaderTag:doStartTag()
-        local try_ok, try_error = pcall(function()
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().JSPTAG) then
-                self.logUtil:putF(self.commonStrings.START, self, self.tagStrings.DO_START_TAG)
-            end
-            if self.command ~= nil then
-                if ((self.command < self.GLOBALS2.SET and -1) or (self.command > self.GLOBALS2.SET and 1) or 0) == 0 then
-                    self:setCustomLoaderWebappPath()
-                end
-            end
-            return self.SKIP_BODY
-        end)
-        if not try_ok then
-            local e = try_error
-            AbResponseHandler.sendJspTagLicensingRedirect(self.pageContext, e)
-            return self.SKIP_BODY
-        end
-end
-
-return CustomLoaderTag
 

@@ -1,185 +1,153 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2026 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.util
+#lang racket/base
+;; 
+;; AllBinary Open License Version 1 
+;; Copyright (c) 2026 AllBinary 
+;;  
+;; By agreeing to this license you and any business entity you represent are 
+;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;  
+;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;  
+;; Created By: Travis Berthelot 
+;;   
+;; Generated Code Do Not Modify
+;; package org.allbinary.util
 
--- local Vector = require("java.util.Vector")
-local JsType = require("jsinterop.annotations.JsType")
+(require racket/class racket/lazy-require
+  "../../../allbinary_java.rkt"
+  "../../../java/util/Vector.rkt")
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define ABVector%
+  (class Vector%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.util.ABVector")
+    (define/override (jm_ensureCapacity_1 _minCapacity)
+    (let ()
+      (let/ec jreturn
+        (super jm_ensureCapacity_1 _minCapacity))))
+    (define/override (jm_capacity_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (super jm_capacity_0)))))
+    (define/override (jm_size_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (super jm_size_0)))))
+    (define/override (jm_isEmpty_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (super jm_isEmpty_0)))))
+    (define/override (jm_contains_1 _obj)
+    (let ()
+      (let/ec jreturn
+        (jreturn (super jm_contains_1 _obj)))))
+    (define/override (jm_indexOf_1 _obj)
+    (let ()
+      (let/ec jreturn
+        (jreturn (super jm_indexOf_1 _obj)))))
+    (define/override (jm_lastIndexOf_1 _obj)
+    (let ()
+      (let/ec jreturn
+        (jreturn (super jm_lastIndexOf_1 _obj)))))
+    (define/override (jm_elementAt_1 _index)
+    (let ()
+      (let/ec jreturn
+        (jreturn (super jm_elementAt_1 _index)))))
+    (define/override (jm_firstElement_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (super jm_firstElement_0)))))
+    (define/override (jm_lastElement_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (super jm_lastElement_0)))))
+    (define/override (jm_setElementAt_2 _obj _index)
+    (let ()
+      (let/ec jreturn
+        (super jm_setElementAt_2 _obj _index))))
+    (define/override (jm_removeElementAt_1 _index)
+    (let ()
+      (let/ec jreturn
+        (super jm_removeElementAt_1 _index))))
+    (define/override (jm_addElement_1 _obj)
+    (let ()
+      (let/ec jreturn
+        (super jm_addElement_1 _obj))))
+    (define/override (jm_insertElementAt_2 _obj _index)
+    (let ()
+      (let/ec jreturn
+        (super jm_insertElementAt_2 _obj _index))))
+    (define/override (jm_removeElement_1 _obj)
+    (let ()
+      (let/ec jreturn
+        (jreturn (super jm_removeElement_1 _obj)))))
+    (define/override (jm_removeAllElements_0)
+    (let ()
+      (let/ec jreturn
+        (super jm_removeAllElements_0))))
+    (define/public (jm_clone_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.clone this)))))
+    (define/override (jm_toArray_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (super jm_toArray_0)))))
+    (define/override (jm_set_2 _index _element)
+    (let ()
+      (let/ec jreturn
+        (jreturn (super jm_set_2 _index _element)))))
+    (define/override (jm_add_1 _element)
+    (let ()
+      (let/ec jreturn
+        (jreturn (super jm_add_1 _element)))))
+    (define/override (jm_remove_1 jp1)
+      (cond
+        [(and (exact-integer? jp1))
+         ((lambda (_index)
+    (let ()
+      (let/ec jreturn
+        (jreturn (super jm_remove_1 _index))))) jp1)]
+        [else
+         ((lambda (_obj)
+    (let ()
+      (let/ec jreturn
+        (jreturn (super jm_remove_1 _obj))))) jp1)]))
+    (define/override (jm_add_2 _index _element)
+    (let ()
+      (let/ec jreturn
+        (super jm_add_2 _index _element))))
+    (define/override (jm_clear_0)
+    (let ()
+      (let/ec jreturn
+        (super jm_clear_0))))
+    (define/override (jm_equals_1 _obj)
+    (let ()
+      (let/ec jreturn
+        (jreturn (super jm_equals_1 _obj)))))
+    (define/override (jm_hashCode_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (super jm_hashCode_0)))))
+    (define/override (jm_toString_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (super jm_toString_0)))))
+    (define/override (jm_removeRange_2 _fromIndex _toIndex)
+    (let ()
+      (let/ec jreturn
+        (super jm_removeRange_2 _fromIndex _toIndex))))))
+(define (ABVector.jclassValue) ABVector%)
+(JR.registerType "ABVector" ABVector%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local ABVector = {}
-ABVector.__index = ABVector
-ABVector.className = "ABVector"
-setmetatable(ABVector, {__index = Vector})
-
-function ABVector.new()
-    local self = setmetatable(Vector.new(), ABVector)
-    return self
-end
-
-
-function ABVector:ensureCapacity(minCapacity)
-        Vector.ensureCapacity(self, minCapacity)
-end
-
-
-function ABVector:capacity()
-        return Vector.capacity(self)
-end
-
-
-function ABVector:size()
-        return Vector.size(self)
-end
-
-
-function ABVector:isEmpty()
-        return Vector.isEmpty(self)
-end
-
-
-function ABVector:contains(obj)
-        return Vector.contains(self, obj)
-end
-
-
-function ABVector:indexOf(obj)
-        return Vector.indexOf(self, obj)
-end
-
-
-function ABVector:lastIndexOf(obj)
-        return Vector.lastIndexOf(self, obj)
-end
-
-
-function ABVector:elementAt(index)
-        return Vector.elementAt(self, index)
-end
-
-
-function ABVector:firstElement()
-        return Vector.firstElement(self)
-end
-
-
-function ABVector:lastElement()
-        return Vector.lastElement(self)
-end
-
-
-function ABVector:setElementAt(obj, index)
-        Vector.setElementAt(self, obj, index)
-end
-
-
-function ABVector:removeElementAt(index)
-        Vector.removeElementAt(self, index)
-end
-
-
-function ABVector:addElement(obj)
-        Vector.addElement(self, obj)
-end
-
-
-function ABVector:insertElementAt(obj, index)
-        Vector.insertElementAt(self, obj, index)
-end
-
-
-function ABVector:removeElement(obj)
-        return Vector.removeElement(self, obj)
-end
-
-
-function ABVector:removeAllElements()
-        Vector.removeAllElements(self)
-end
-
-
-function ABVector:clone()
-        return Vector.clone(self)
-end
-
-
-function ABVector:toArray()
-        return Vector.toArray(self)
-end
-
-
-function ABVector:set(index, element)
-        return Vector.set(self, index, element)
-end
-
-
-function ABVector:add(element)
-        return Vector.add(self, element)
-end
-
-
-function ABVector:remove(obj)
-        return Vector.remove(self, obj)
-end
-
-
--- Java overloaded method: Lua keeps the last definition
-function ABVector:add(index, element)
-        Vector.add(self, index, element)
-end
-
-
--- Java overloaded method: Lua keeps the last definition
-function ABVector:remove(index)
-        return Vector.remove(self, index)
-end
+(define (ABVector.jinit_0 this)
+  (void))
+(define (ABVector.jnew_0)
+  (define this (new ABVector% [jclass "ABVector"]))
+  (ABVector.jinit_0 this)
+  this)
 
 
-function ABVector:clear()
-        Vector.clear(self)
-end
-
-
-function ABVector:equals(obj)
-        return Vector.equals(self, obj)
-end
-ABVector.__eq = function(self, other) return self:equals(other) end
-
-
-function ABVector:hashCode()
-        return Vector.hashCode(self)
-end
-
-
-function ABVector:toString()
-        return tostring(Vector)
-end
-ABVector.__tostring = function(self) return self:toString() end
-
-
-function ABVector:removeRange(fromIndex, toIndex)
-        Vector.removeRange(self, fromIndex, toIndex)
-end
-
-return ABVector
 

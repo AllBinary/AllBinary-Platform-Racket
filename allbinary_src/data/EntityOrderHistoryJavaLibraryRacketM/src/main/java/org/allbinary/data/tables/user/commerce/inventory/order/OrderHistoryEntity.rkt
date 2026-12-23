@@ -1,435 +1,403 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.data.tables.user.commerce.inventory.order
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.data.tables.user.commerce.inventory.order
 
--- local Calendar = require("java.util.Calendar")
--- local HashMap = require("java.util.HashMap")
--- local Random = require("java.util.Random")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
-local StoreFrontData = require("org.allbinary.business.context.modules.storefront.StoreFrontData")
-local StoreFrontFactory = require("org.allbinary.business.context.modules.storefront.StoreFrontFactory")
-local StoreFrontInterface = require("org.allbinary.business.context.modules.storefront.StoreFrontInterface")
-local EntryData = require("org.allbinary.business.entry.EntryData")
-local HistoryDbInitInfo = require("org.allbinary.business.init.db.HistoryDbInitInfo")
-local UserData = require("org.allbinary.business.user.UserData")
-local BillingAddressData = require("org.allbinary.business.user.address.BillingAddressData")
-local ShippingAddressData = require("org.allbinary.business.user.address.ShippingAddressData")
-local StreetAddress = require("org.allbinary.business.user.address.StreetAddress")
-local Basket = require("org.allbinary.business.user.commerce.inventory.basket.Basket")
-local BasketInterface = require("org.allbinary.business.user.commerce.inventory.basket.BasketInterface")
-local Order = require("org.allbinary.business.user.commerce.inventory.order.Order")
-local OrderData = require("org.allbinary.business.user.commerce.inventory.order.OrderData")
-local OrderHistory = require("org.allbinary.business.user.commerce.inventory.order.OrderHistory")
-local OrderHistoryData = require("org.allbinary.business.user.commerce.inventory.order.OrderHistoryData")
-local Money = require("org.allbinary.business.user.commerce.money.Money")
-local PaymentData = require("org.allbinary.business.user.commerce.money.payment.PaymentData")
-local PaymentInterface = require("org.allbinary.business.user.commerce.money.payment.PaymentInterface")
-local TaxFactory = require("org.allbinary.business.user.commerce.money.tax.TaxFactory")
-local ShippingMethodData = require("org.allbinary.business.user.commerce.shipping.ShippingMethodData")
-local ShippingMethods = require("org.allbinary.business.user.commerce.shipping.ShippingMethods")
-local ShippingInterface = require("org.allbinary.business.user.commerce.shipping.modules.ShippingInterface")
-local OrderHistoryIdGenerator = require("org.allbinary.data.generator.OrderHistoryIdGenerator")
-local TableDataFactory = require("org.allbinary.data.tables.TableDataFactory")
-local BillingAddressesEntity = require("org.allbinary.data.tables.user.address.billing.BillingAddressesEntity")
-local ShippingAddressesEntity = require("org.allbinary.data.tables.user.address.shipping.ShippingAddressesEntity")
-local PaymentEntity = require("org.allbinary.data.tables.user.commerce.money.payment.PaymentEntity")
-local StdUtil = require("org.allbinary.logic.StdUtil")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local AbSqlBean = require("org.allbinary.logic.communication.sql.AbSqlBean")
-local SuperCrypt = require("org.allbinary.logic.control.crypt.SuperCrypt")
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local StringUtil = require("org.allbinary.logic.string.StringUtil")
-local AbeClientInformationInterface = require("org.allbinary.logic.system.security.licensing.AbeClientInformationInterface")
-local ServiceClientInformationInterfaceFactory = require("org.allbinary.logic.system.security.licensing.ServiceClientInformationInterfaceFactory")
-local OrderHistoryEntityInterface = require("org.allbinary.data.tables.user.commerce.inventory.order.OrderHistoryEntityInterface")
+(require racket/class racket/lazy-require
+  "../../../../../../../../allbinary_java.rkt"
+  "../../../../../../../../java/util/Calendar.rkt"
+  "../../../../../../../../java/util/HashMap.rkt"
+  "../../../../../../../../java/util/Random.rkt"
+  "../../../../../../../../org/allbinary/logic/communication/sql/AbSqlBean.rkt"
+  "../../../../../../../../java/lang/Integer.rkt"
+  "../../../../../../../../java/lang/Long.rkt"
+  "../../../../../../../../java/lang/Float.rkt"
+  "./OrderHistoryEntityInterface.rkt")
+(lazy-require ["../../../../../../../../org/allbinary/util/BasicArrayListD.rkt" (BasicArrayListD.jnew_0)])
+(lazy-require ["../../../../../../../../org/allbinary/business/context/modules/storefront/StoreFrontData.rkt" (StoreFrontData.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../org/allbinary/business/context/modules/storefront/StoreFrontFactory.rkt" (StoreFrontFactory.jm_getInstance_1)])
+(lazy-require ["../../../../../../../../org/allbinary/business/entry/EntryData.rkt" (EntryData.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../org/allbinary/business/init/db/HistoryDbInitInfo.rkt" (HistoryDbInitInfo.jnew_0)])
+(lazy-require ["../../../../../../../../org/allbinary/business/user/UserData.rkt" (UserData.jstatic_USERNAME)])
+(lazy-require ["../../../../../../../../org/allbinary/business/user/address/BillingAddressData.rkt" (BillingAddressData.jstatic_NAME BillingAddressData.jstatic_STREET BillingAddressData.jstatic_CITY BillingAddressData.jstatic_STATE BillingAddressData.jstatic_CODE BillingAddressData.jstatic_COUNTRY)])
+(lazy-require ["../../../../../../../../org/allbinary/business/user/address/ShippingAddressData.rkt" (ShippingAddressData.jstatic_NAME ShippingAddressData.jstatic_STREET ShippingAddressData.jstatic_CITY ShippingAddressData.jstatic_STATE ShippingAddressData.jstatic_CODE ShippingAddressData.jstatic_COUNTRY)])
+(lazy-require ["../../../../../../../../org/allbinary/business/user/commerce/inventory/basket/Basket.rkt" (Basket.jnew_0)])
+(lazy-require ["../../../../../../../../org/allbinary/business/user/commerce/inventory/order/OrderData.rkt" (OrderData.jstatic_ID OrderData.jstatic_CUSTOMERCOMMENT OrderData.jstatic_CUSTOMERCANCELCOMMENT OrderData.jstatic_STORECOMMENT OrderData.jstatic_STORECANCELCOMMENT)])
+(lazy-require ["../../../../../../../../org/allbinary/business/user/commerce/inventory/order/OrderHistory.rkt" (OrderHistory.jnew_2)])
+(lazy-require ["../../../../../../../../org/allbinary/business/user/commerce/inventory/order/OrderHistoryData.rkt" (OrderHistoryData.jstatic_PREPROCESSING OrderHistoryData.jstatic_CANCELLED OrderHistoryData.jstatic_SHIPPED OrderHistoryData.jstatic_SHIPPEDDATE OrderHistoryData.jstatic_ORDERDATE OrderHistoryData.jstatic_TRANSDATE OrderHistoryData.jstatic_CANCELDATE OrderHistoryData.jstatic_STATUS OrderHistoryData.jstatic_SUBTOTAL OrderHistoryData.jstatic_SHIPPINGCOST OrderHistoryData.jstatic_TAX OrderHistoryData.jstatic_TOTAL)])
+(lazy-require ["../../../../../../../../org/allbinary/business/user/commerce/money/Money.rkt" (Money.jnew_0)])
+(lazy-require ["../../../../../../../../org/allbinary/business/user/commerce/money/payment/PaymentData.rkt" (PaymentData.jstatic_METHOD PaymentData.jstatic_NAME PaymentData.jstatic_TYPE PaymentData.jstatic_EXPIRATION PaymentData.jstatic_NUMBER)])
+(lazy-require ["../../../../../../../../org/allbinary/business/user/commerce/money/tax/TaxFactory.rkt" (TaxFactory.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../org/allbinary/business/user/commerce/shipping/ShippingMethodData.rkt" (ShippingMethodData.jstatic_NAME)])
+(lazy-require ["../../../../../../../../org/allbinary/business/user/commerce/shipping/ShippingMethods.rkt" (ShippingMethods.jnew_2)])
+(lazy-require ["../../../../../../../../org/allbinary/data/generator/OrderHistoryIdGenerator.rkt" (OrderHistoryIdGenerator.jnew_0)])
+(lazy-require ["../../../../../../../../org/allbinary/data/tables/TableDataFactory.rkt" (TableDataFactory.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../org/allbinary/data/tables/user/address/billing/BillingAddressesEntity.rkt" (BillingAddressesEntity.jnew_1)])
+(lazy-require ["../../../../../../../../org/allbinary/data/tables/user/address/shipping/ShippingAddressesEntity.rkt" (ShippingAddressesEntity.jnew_1)])
+(lazy-require ["../../../../../../../../org/allbinary/data/tables/user/commerce/money/payment/PaymentEntity.rkt" (PaymentEntity.jnew_0)])
+(lazy-require ["../../../../../../../../org/allbinary/logic/StdUtil.rkt" (StdUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../org/allbinary/logic/control/crypt/SuperCrypt.rkt" (SuperCrypt.jnew_1 SuperCrypt.jstatic_KEYMAX)])
+(lazy-require ["../../../../../../../../org/allbinary/logic/string/StringMaker.rkt" (StringMaker.jnew_0)])
+(lazy-require ["../../../../../../../../org/allbinary/logic/string/StringUtil.rkt" (StringUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../org/allbinary/logic/system/security/licensing/ServiceClientInformationInterfaceFactory.rkt" (ServiceClientInformationInterfaceFactory.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.rkt" (LogConfigTypeFactory.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.rkt" (LogConfigTypes.jstatic_LOGGING)])
+(provide (all-defined-out))
+(provide (all-from-out "../../../../../../../../org/allbinary/logic/communication/sql/AbSqlBean.rkt"))
+(provide (all-from-out "./OrderHistoryEntityInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define OrderHistoryEntity%
+  (class AbSqlBean%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.data.tables.user.commerce.inventory.order.OrderHistoryEntity")
+    (inherit/super jm_updateWhere_3 jm_getRows_1 jm_getRowsWhereBetween_4 jm_getRowsWhereBetween_3 jm_getRow_1 jm_createTable_1)
+    (define/public (jm_insert_2 _userName _order)
+    (let ([_vector JR.null][_paymentInterface JR.null][_billingAddress JR.null][_shippingAddress JR.null][_abeClientInformation JR.null][_storeFrontInterface JR.null][_shippingInterface JR.null][_shippingCost JR.null][_basketInterface JR.null][_subTotal JR.null][_taxRate JR.null][_tax JR.null][_total JR.null][_empty JR.null][_ZERO JR.null][_calendar JR.null][_time JR.null][_random JR.null])
+      (let/ec jreturn
+        (set! _vector (BasicArrayListD.jnew_0))
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLLOGGING (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.concat "Command Failed: " (JR.str _vector)) this (JR.get-field f_INSERT this) _e)))))])
+            (set! _paymentInterface (JR.send (PaymentEntity.jnew_0) jm_getDefault_1 _userName))
+            (set! _billingAddress (JR.send (BillingAddressesEntity.jnew_1 _userName) jm_getDefault_0))
+            (set! _shippingAddress (JR.send (ShippingAddressesEntity.jnew_1 _userName) jm_getDefault_0))
+            (set! _abeClientInformation (ServiceClientInformationInterfaceFactory.jm_getInstance_0))
+            (set! _storeFrontInterface (StoreFrontFactory.jm_getInstance_1 (JR.send _order jm_getStoreName_0)))
+            (set! _shippingInterface (JR.send (ShippingMethods.jnew_2 _abeClientInformation _storeFrontInterface) jm_getShippingInterface_1 (JR.send _order jm_getShippingMethod_0)))
+            (set! _shippingCost (JR.send _shippingInterface jm_getCost_1 _order))
+            (set! _basketInterface (JR.send _order jm_getBasket_0))
+            (set! _subTotal (JR.send _basketInterface jm_getSubTotal_0))
+            (set! _taxRate (JR.send (JR.send (TaxFactory.jm_getInstance_0) jm_getInstance_2 _abeClientInformation _storeFrontInterface) jm_getTaxRate_2 _shippingAddress _storeFrontInterface))
+            (set! _tax (Money.jnew_0))
+            (set! _total (Money.jnew_0))
+            (JR.send _total jm_add_1 (JR.send _shippingCost jm_toString_0))
+            (JR.send _total jm_add_1 (JR.send _subTotal jm_toString_0))
+            (JR.send _tax jm_add_1 (JR.send _total jm_toString_0))
+            (JR.send _tax jm_multiply_1 _taxRate)
+            (JR.send _total jm_add_1 (JR.send _tax jm_toString_0))
+            (set! _empty (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
+            (JR.send _vector jm_add_1 (JR.send (OrderHistoryIdGenerator.jnew_0) jm_getNext_0))
+            (set! _ZERO (JR.get-field f_ZERO_STRING (TableDataFactory.jm_getInstance_0)))
+            (JR.send _vector jm_add_1 (JR.send _order jm_getId_0))
+            (JR.send _vector jm_add_1 _userName)
+            (JR.send _vector jm_add_1 (JR.send _order jm_getStoreName_0))
+            (set! _calendar (Calendar.jm_getInstance_0))
+            (set! _time (JR.copyString (JR.str (JR.send _calendar jm_getTimeInMillis_0))))
+            (JR.send _vector jm_add_1 _ZERO)
+            (JR.send _vector jm_add_1 _time)
+            (JR.send _vector jm_add_1 _ZERO)
+            (JR.send _vector jm_add_1 _ZERO)
+            (JR.send _vector jm_add_1 (OrderHistoryData.jstatic_PREPROCESSING))
+            (JR.send _vector jm_add_1 (JR.send _order jm_getPaymentMethod_0))
+            (if (not (JR.null? _paymentInterface))
+                (begin
+                (JR.send _vector jm_add_1 (JR.send _paymentInterface jm_getName_0))
+                (JR.send _vector jm_add_1 (JR.send _paymentInterface jm_getType_0))
+                (JR.send _vector jm_add_1 (JR.send _paymentInterface jm_getExpiration_0))
+                (set! _random (JR.send (Random.jnew_0) jm_nextInt_1 (SuperCrypt.jstatic_KEYMAX)))
+                (JR.send _vector jm_add_1 (JR.send (SuperCrypt.jnew_1 _random) jm_encrypt_1 (JR.send _paymentInterface jm_getNumber_0)))
+                (JR.send _vector jm_add_1 (JR.str _random)))
+                (begin
+                (JR.send _vector jm_add_1 _empty)
+                (JR.send _vector jm_add_1 _empty)
+                (JR.send _vector jm_add_1 _empty)
+                (JR.send _vector jm_add_1 _empty)
+                (JR.send _vector jm_add_1 _ZERO)))
+            (if (not (JR.null? _billingAddress))
+                (begin
+                (JR.send _vector jm_add_1 (JR.send _billingAddress jm_getName_0))
+                (JR.send _vector jm_add_1 (JR.send _billingAddress jm_getStreet_0))
+                (JR.send _vector jm_add_1 (JR.send _billingAddress jm_getCity_0))
+                (JR.send _vector jm_add_1 (JR.send _billingAddress jm_getState_0))
+                (JR.send _vector jm_add_1 (JR.send _billingAddress jm_getCode_0))
+                (JR.send _vector jm_add_1 (JR.send _billingAddress jm_getCountry_0)))
+                (begin
+                (JR.send _vector jm_add_1 _empty)
+                (JR.send _vector jm_add_1 _empty)
+                (JR.send _vector jm_add_1 _empty)
+                (JR.send _vector jm_add_1 _empty)
+                (JR.send _vector jm_add_1 _empty)
+                (JR.send _vector jm_add_1 _empty)))
+            (if (not (JR.null? _shippingAddress))
+                (begin
+                (JR.send _vector jm_add_1 (JR.send _shippingAddress jm_getName_0))
+                (JR.send _vector jm_add_1 (JR.send _shippingAddress jm_getStreet_0))
+                (JR.send _vector jm_add_1 (JR.send _shippingAddress jm_getCity_0))
+                (JR.send _vector jm_add_1 (JR.send _shippingAddress jm_getState_0))
+                (JR.send _vector jm_add_1 (JR.send _shippingAddress jm_getCode_0))
+                (JR.send _vector jm_add_1 (JR.send _shippingAddress jm_getCountry_0)))
+                (begin
+                (JR.send _vector jm_add_1 _empty)
+                (JR.send _vector jm_add_1 _empty)
+                (JR.send _vector jm_add_1 _empty)
+                (JR.send _vector jm_add_1 _empty)
+                (JR.send _vector jm_add_1 _empty)
+                (JR.send _vector jm_add_1 _empty)))
+            (JR.send _vector jm_add_1 (JR.send _order jm_getShippingMethod_0))
+            (JR.send _vector jm_add_1 (JR.send _subTotal jm_toString_0))
+            (JR.send _vector jm_add_1 (JR.send _shippingCost jm_toString_0))
+            (JR.send _vector jm_add_1 (JR.send _tax jm_toString_0))
+            (JR.send _vector jm_add_1 (JR.send _total jm_toString_0))
+            (JR.send _vector jm_add_1 (JR.send _order jm_getSpecial_0))
+            (JR.send _vector jm_add_1 (JR.send _order jm_getUserComments_0))
+            (JR.send _vector jm_add_1 (JR.send _order jm_getUserCancelComments_0))
+            (JR.send _vector jm_add_1 (JR.send _order jm_getStoreComments_0))
+            (JR.send _vector jm_add_1 (JR.send _order jm_getStoreCancelComments_0))
+            (JR.send this jm_insert_1 _vector)
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLLOGGING (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.get-field f_SUCCESS (JR.get-field f_commonStrings this)) this (JR.get-field f_INSERT this))))))))
+    (define/override (jm_insert_1 _values)
+    (let ()
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLLOGGING (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_FAILURE (JR.get-field f_commonStrings this)) this (JR.get-field f_INSERT this) _e)))))])
+            (super jm_insert_1 _values)
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLLOGGING (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.get-field f_SUCCESS (JR.get-field f_commonStrings this)) this (JR.get-field f_INSERT this))))))))
+    (define/public (jm_setStatus_2 _orderId _status)
+    (let ([_calendar JR.null][_time JR.null][_updateHashMap JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLLOGGING (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_FAILURE (JR.get-field f_commonStrings this)) this "setStatus" _e)))))])
+            (set! _calendar (Calendar.jm_getInstance_0))
+            (set! _time (JR.copyString (JR.str (JR.send _calendar jm_getTimeInMillis_0))))
+            (set! _updateHashMap (JR.send (StdUtil.jm_getInstance_0) jm_createHashMap_0))
+            (JR.send _updateHashMap jm_put_2 (OrderHistoryData.jstatic_STATUS) _status)
+            (if (= (JR.compareTo _status (OrderHistoryData.jstatic_CANCELLED)) 0)
+                (begin
+                (JR.send _updateHashMap jm_put_2 (OrderHistoryData.jstatic_CANCELDATE) _time))
+                (when (= (JR.compareTo _status (OrderHistoryData.jstatic_SHIPPED)) 0)
+                (begin
+                (JR.send _updateHashMap jm_put_2 (OrderHistoryData.jstatic_SHIPPEDDATE) _time))))
+            (super jm_updateWhere_3 (OrderData.jstatic_ID) _orderId _updateHashMap)))))
+    (define/public (jm_setPaymentMethod_2 _orderId _paymentMethod)
+    (let ([_calendar JR.null][_time JR.null][_updateHashMap JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLLOGGING (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_FAILURE (JR.get-field f_commonStrings this)) this "setPaymentMethod" _e)))))])
+            (set! _calendar (Calendar.jm_getInstance_0))
+            (set! _time (JR.copyString (JR.str (JR.send _calendar jm_getTimeInMillis_0))))
+            (set! _updateHashMap (JR.send (StdUtil.jm_getInstance_0) jm_createHashMap_0))
+            (JR.send _updateHashMap jm_put_2 (PaymentData.jstatic_METHOD) _paymentMethod)
+            (JR.send _updateHashMap jm_put_2 (OrderHistoryData.jstatic_TRANSDATE) _time)
+            (super jm_updateWhere_3 (OrderData.jstatic_ID) _orderId _updateHashMap)))))
+    (define/public (jm_getStoreOrders_1 _storeFrontInterface)
+    (let ([_orderReviewVector JR.null][_whereHashMap JR.null][_orderHashMapVector JR.null][_size JR.null][_orderReviewHashMap JR.null][_orderReview JR.null][_i JR.null])
+      (let/ec jreturn
+        (set! _orderReviewVector (BasicArrayListD.jnew_0))
+        (set! _whereHashMap (JR.send (StdUtil.jm_getInstance_0) jm_createHashMap_0))
+        (JR.send _whereHashMap jm_put_2 (JR.get-field f_NAME (StoreFrontData.jm_getInstance_0)) (JR.send _storeFrontInterface jm_getName_0))
+        (set! _orderHashMapVector (super jm_getRows_1 _whereHashMap))
+        (set! _size (JR.send _orderHashMapVector jm_size_0))
+        (begin
+            (set! _i 0)
+            (let/ec jbreak (let jloop () (when (< _i _size)
+                (let/ec jcontinue
+            (set! _orderReviewHashMap (JR.send _orderHashMapVector jm_get_1 _i))
+            (set! _orderReview (OrderHistory.jnew_2 (Basket.jnew_0) _orderReviewHashMap))
+            (JR.send _orderReviewVector jm_add_1 _orderReview))
+                (set! _i (JR.i32 (+ _i 1))) (jloop)))))
+        (jreturn _orderReviewVector))))
+    (define/public (jm_getOrders_1 _userName)
+    (let ([_orderReviewVector JR.null][_whereHashMap JR.null][_orderHashMapVector JR.null][_size JR.null][_orderReviewHashMap JR.null][_orderReview JR.null][_index JR.null])
+      (let/ec jreturn
+        (set! _orderReviewVector (BasicArrayListD.jnew_0))
+        (set! _whereHashMap (JR.send (StdUtil.jm_getInstance_0) jm_createHashMap_0))
+        (JR.send _whereHashMap jm_put_2 (UserData.jstatic_USERNAME) _userName)
+        (set! _orderHashMapVector (super jm_getRows_1 _whereHashMap))
+        (set! _size (JR.send _orderHashMapVector jm_size_0))
+        (begin
+            (set! _index 0)
+            (let/ec jbreak (let jloop () (when (< _index _size)
+                (let/ec jcontinue
+            (set! _orderReviewHashMap (JR.send _orderHashMapVector jm_get_1 _index))
+            (set! _orderReview (OrderHistory.jnew_2 (Basket.jnew_0) _orderReviewHashMap))
+            (JR.send _orderReviewVector jm_add_1 _orderReview))
+                (set! _index (JR.i32 (+ _index 1))) (jloop)))))
+        (jreturn _orderReviewVector))))
+    (define/public (jm_getOrders_3 _status _fromDate _toDate)
+    (let ([_orderReviewVector JR.null][_whereHashMap JR.null][_orderHashMapVector JR.null][_size JR.null][_orderReviewHashMap JR.null][_orderReview JR.null][_index JR.null])
+      (let/ec jreturn
+        (set! _orderReviewVector (BasicArrayListD.jnew_0))
+        (set! _whereHashMap (JR.send (StdUtil.jm_getInstance_0) jm_createHashMap_0))
+        (JR.send _whereHashMap jm_put_2 (OrderHistoryData.jstatic_STATUS) _status)
+        (set! _orderHashMapVector (super jm_getRowsWhereBetween_4 _whereHashMap (OrderHistoryData.jstatic_ORDERDATE) _fromDate _toDate))
+        (set! _size (JR.send _orderHashMapVector jm_size_0))
+        (begin
+            (set! _index 0)
+            (let/ec jbreak (let jloop () (when (< _index _size)
+                (let/ec jcontinue
+            (set! _orderReviewHashMap (JR.send _orderHashMapVector jm_get_1 _index))
+            (set! _orderReview (OrderHistory.jnew_2 (Basket.jnew_0) _orderReviewHashMap))
+            (JR.send _orderReviewVector jm_add_1 _orderReview))
+                (set! _index (JR.i32 (+ _index 1))) (jloop)))))
+        (jreturn _orderReviewVector))))
+    (define/public (jm_getOrders_2 _fromDate _toDate)
+    (let ([_orderReviewVector JR.null][_orderHashMapVector JR.null][_size JR.null][_orderReviewHashMap JR.null][_orderReview JR.null][_index JR.null])
+      (let/ec jreturn
+        (set! _orderReviewVector (BasicArrayListD.jnew_0))
+        (set! _orderHashMapVector (super jm_getRowsWhereBetween_3 (OrderHistoryData.jstatic_ORDERDATE) _fromDate _toDate))
+        (set! _size (JR.send _orderHashMapVector jm_size_0))
+        (begin
+            (set! _index 0)
+            (let/ec jbreak (let jloop () (when (< _index _size)
+                (let/ec jcontinue
+            (set! _orderReviewHashMap (JR.send _orderHashMapVector jm_get_1 _index))
+            (set! _orderReview (OrderHistory.jnew_2 (Basket.jnew_0) _orderReviewHashMap))
+            (JR.send _orderReviewVector jm_add_1 _orderReview))
+                (set! _index (JR.i32 (+ _index 1))) (jloop)))))
+        (jreturn _orderReviewVector))))
+    (define/public (jm_getOrder_1 _id)
+    (let ([_whereHashMap JR.null][_orderReviewHashMap JR.null][_orderHistory JR.null])
+      (let/ec jreturn
+        (set! _whereHashMap (JR.send (StdUtil.jm_getInstance_0) jm_createHashMap_0))
+        (JR.send _whereHashMap jm_put_2 (OrderData.jstatic_ID) _id)
+        (set! _orderReviewHashMap (super jm_getRow_1 _whereHashMap))
+        (if (not (JR.null? _orderReviewHashMap))
+            (begin
+            (set! _orderHistory (OrderHistory.jnew_2 (Basket.jnew_0) _orderReviewHashMap))
+            (jreturn _orderHistory))
+            (begin
+            (jreturn JR.null))))))
+    (define/public (jm_createTableStatement_0)
+    (let ([_entryData JR.null][_stringBuffer JR.null])
+      (let/ec jreturn
+        (set! _entryData (EntryData.jm_getInstance_0))
+        (set! _stringBuffer (StringMaker.jnew_0))
+        (JR.send _stringBuffer jm_append_1 "CREATE TABLE ")
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_tableName this))
+        (JR.send _stringBuffer jm_append_1 " (")
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_ID _entryData))
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_MAX_BIG_INT_UNSIGNED_NOT_NULL (JR.get-field f_sqlTypeStrings this)))
+        (JR.send _stringBuffer jm_append_1 (OrderData.jstatic_ID))
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_MAX_BIG_INT_UNSIGNED_NOT_NULL (JR.get-field f_sqlTypeStrings this)))
+        (JR.send _stringBuffer jm_append_1 (UserData.jstatic_USERNAME))
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_MAX_CHAR_COLUMN_NOT_NULL (JR.get-field f_sqlTypeStrings this)))
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_NAME (StoreFrontData.jm_getInstance_0)))
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_MAX_CHAR_COLUMN_NOT_NULL (JR.get-field f_sqlTypeStrings this)))
+        (JR.send _stringBuffer jm_append_1 (OrderHistoryData.jstatic_SHIPPEDDATE))
+        (JR.send _stringBuffer jm_append_1 " BIGINT(19) UNSIGNED ,")
+        (JR.send _stringBuffer jm_append_1 (OrderHistoryData.jstatic_ORDERDATE))
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_MAX_BIG_INT_UNSIGNED_NOT_NULL (JR.get-field f_sqlTypeStrings this)))
+        (JR.send _stringBuffer jm_append_1 (OrderHistoryData.jstatic_TRANSDATE))
+        (JR.send _stringBuffer jm_append_1 " BIGINT(19) UNSIGNED ,")
+        (JR.send _stringBuffer jm_append_1 (OrderHistoryData.jstatic_CANCELDATE))
+        (JR.send _stringBuffer jm_append_1 " BIGINT(19) UNSIGNED ,")
+        (JR.send _stringBuffer jm_append_1 (OrderHistoryData.jstatic_STATUS))
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_MAX_CHAR_COLUMN_NOT_NULL (JR.get-field f_sqlTypeStrings this)))
+        (JR.send _stringBuffer jm_append_1 (PaymentData.jstatic_METHOD))
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_MAX_CHAR_COLUMN_NOT_NULL (JR.get-field f_sqlTypeStrings this)))
+        (JR.send _stringBuffer jm_append_1 (PaymentData.jstatic_NAME))
+        (JR.send _stringBuffer jm_append_1 " VARCHAR(255) ,")
+        (JR.send _stringBuffer jm_append_1 (PaymentData.jstatic_TYPE))
+        (JR.send _stringBuffer jm_append_1 " VARCHAR(255) ,")
+        (JR.send _stringBuffer jm_append_1 (PaymentData.jstatic_EXPIRATION))
+        (JR.send _stringBuffer jm_append_1 " VARCHAR(255) ,")
+        (JR.send _stringBuffer jm_append_1 (PaymentData.jstatic_NUMBER))
+        (JR.send _stringBuffer jm_append_1 " VARCHAR(255) ,")
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_ENCRYPTION _entryData))
+        (JR.send _stringBuffer jm_append_1 " BIGINT(19) UNSIGNED ,")
+        (JR.send _stringBuffer jm_append_1 (BillingAddressData.jstatic_NAME))
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_MAX_CHAR_COLUMN_NOT_NULL (JR.get-field f_sqlTypeStrings this)))
+        (JR.send _stringBuffer jm_append_1 (BillingAddressData.jstatic_STREET))
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_MAX_CHAR_COLUMN_NOT_NULL (JR.get-field f_sqlTypeStrings this)))
+        (JR.send _stringBuffer jm_append_1 (BillingAddressData.jstatic_CITY))
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_MAX_CHAR_COLUMN_NOT_NULL (JR.get-field f_sqlTypeStrings this)))
+        (JR.send _stringBuffer jm_append_1 (BillingAddressData.jstatic_STATE))
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_MAX_CHAR_COLUMN_NOT_NULL (JR.get-field f_sqlTypeStrings this)))
+        (JR.send _stringBuffer jm_append_1 (BillingAddressData.jstatic_CODE))
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_MAX_CHAR_COLUMN_NOT_NULL (JR.get-field f_sqlTypeStrings this)))
+        (JR.send _stringBuffer jm_append_1 (BillingAddressData.jstatic_COUNTRY))
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_MAX_CHAR_COLUMN_NOT_NULL (JR.get-field f_sqlTypeStrings this)))
+        (JR.send _stringBuffer jm_append_1 (ShippingAddressData.jstatic_NAME))
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_MAX_CHAR_COLUMN_NOT_NULL (JR.get-field f_sqlTypeStrings this)))
+        (JR.send _stringBuffer jm_append_1 (ShippingAddressData.jstatic_STREET))
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_MAX_CHAR_COLUMN_NOT_NULL (JR.get-field f_sqlTypeStrings this)))
+        (JR.send _stringBuffer jm_append_1 (ShippingAddressData.jstatic_CITY))
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_MAX_CHAR_COLUMN_NOT_NULL (JR.get-field f_sqlTypeStrings this)))
+        (JR.send _stringBuffer jm_append_1 (ShippingAddressData.jstatic_STATE))
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_MAX_CHAR_COLUMN_NOT_NULL (JR.get-field f_sqlTypeStrings this)))
+        (JR.send _stringBuffer jm_append_1 (ShippingAddressData.jstatic_CODE))
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_MAX_CHAR_COLUMN_NOT_NULL (JR.get-field f_sqlTypeStrings this)))
+        (JR.send _stringBuffer jm_append_1 (ShippingAddressData.jstatic_COUNTRY))
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_MAX_CHAR_COLUMN_NOT_NULL (JR.get-field f_sqlTypeStrings this)))
+        (JR.send _stringBuffer jm_append_1 (ShippingMethodData.jstatic_NAME))
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_MAX_CHAR_COLUMN_NOT_NULL (JR.get-field f_sqlTypeStrings this)))
+        (JR.send _stringBuffer jm_append_1 (OrderHistoryData.jstatic_SUBTOTAL))
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_MAX_CHAR_COLUMN_NOT_NULL (JR.get-field f_sqlTypeStrings this)))
+        (JR.send _stringBuffer jm_append_1 (OrderHistoryData.jstatic_SHIPPINGCOST))
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_MAX_CHAR_COLUMN_NOT_NULL (JR.get-field f_sqlTypeStrings this)))
+        (JR.send _stringBuffer jm_append_1 (OrderHistoryData.jstatic_TAX))
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_MAX_CHAR_COLUMN_NOT_NULL (JR.get-field f_sqlTypeStrings this)))
+        (JR.send _stringBuffer jm_append_1 (OrderHistoryData.jstatic_TOTAL))
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_MAX_CHAR_COLUMN_NOT_NULL (JR.get-field f_sqlTypeStrings this)))
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_SPECIAL _entryData))
+        (JR.send _stringBuffer jm_append_1 " VARCHAR(255) ,")
+        (JR.send _stringBuffer jm_append_1 (OrderData.jstatic_CUSTOMERCOMMENT))
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_BLOB_NOT_NULL (JR.get-field f_sqlTypeStrings this)))
+        (JR.send _stringBuffer jm_append_1 (OrderData.jstatic_CUSTOMERCANCELCOMMENT))
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_BLOB_NOT_NULL (JR.get-field f_sqlTypeStrings this)))
+        (JR.send _stringBuffer jm_append_1 (OrderData.jstatic_STORECOMMENT))
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_BLOB_NOT_NULL (JR.get-field f_sqlTypeStrings this)))
+        (JR.send _stringBuffer jm_append_1 (OrderData.jstatic_STORECANCELCOMMENT))
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_BLOB_NOT_NULL (JR.get-field f_sqlTypeStrings this)))
+        (JR.send _stringBuffer jm_append_1 "PRIMARY KEY(")
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_ID _entryData))
+        (JR.send _stringBuffer jm_append_1 ") )")
+        (jreturn (JR.send _stringBuffer jm_toString_0)))))
+    (define/public (jm_createTable_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (super jm_createTable_1 (JR.send this jm_createTableStatement_0))))))
+    (define/override (jm_dropTable_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (super jm_dropTable_0)))))
+    (define/public (jm_update_2 _whereHashMap _orderHashMap)
+    (let ()
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (raise _e)))])
+            (JR.send this jm_updateWhere_2 _whereHashMap _orderHashMap)))))))
+(define (OrderHistoryEntity.jclassValue) OrderHistoryEntity%)
+(JR.registerType "OrderHistoryEntity" OrderHistoryEntity%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! OrderHistoryEntity% AbSqlBean% #f)
 
-local OrderHistoryEntity = {}
-OrderHistoryEntity.__index = OrderHistoryEntity
-OrderHistoryEntity.className = "OrderHistoryEntity"
-setmetatable(OrderHistoryEntity, {__index = AbSqlBean})
-
-function OrderHistoryEntity:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.tableName = "orderhistory"
-end
-
-
-function OrderHistoryEntity.new()
-    local self = setmetatable(AbSqlBean.new(HistoryDbInitInfo.new()), OrderHistoryEntity)
-    self:_init_fields()
-        -- super(...) made self above
-        self:setTableName(self.tableName)
-    return self
-end
-
-
-function OrderHistoryEntity:insert(userName, order)
-        local vector = BasicArrayListD.new()
-        local try_ok, try_error = pcall(function()
-            local paymentInterface = PaymentEntity.new():getDefault(userName)
-            local billingAddress = BillingAddressesEntity.new(userName):getDefault()
-            local shippingAddress = ShippingAddressesEntity.new(userName):getDefault()
-            local abeClientInformation = ServiceClientInformationInterfaceFactory.getInstance()
-            local storeFrontInterface = StoreFrontFactory.getInstance(order:getStoreName())
-            local shippingInterface = ShippingMethods.new(abeClientInformation, storeFrontInterface):getShippingInterface(order:getShippingMethod())
-            local shippingCost = shippingInterface:getCost(order)
-            local basketInterface = order:getBasket()
-            local subTotal = basketInterface:getSubTotal()
-            local taxRate = TaxFactory.getInstance():getInstance(abeClientInformation, storeFrontInterface):getTaxRate(shippingAddress, storeFrontInterface)
-            local tax = Money.new()
-            local total = Money.new()
-            total:add(tostring(shippingCost))
-            total:add(tostring(subTotal))
-            tax:add(tostring(total))
-            tax:multiply(taxRate)
-            total:add(tostring(tax))
-            local empty = StringUtil.getInstance().EMPTY_STRING
-            vector:add(OrderHistoryIdGenerator.new():getNext())
-            local ZERO = TableDataFactory.getInstance().ZERO_STRING
-            vector:add(order:getId())
-            vector:add(userName)
-            vector:add(order:getStoreName())
-            local calendar = Calendar.getInstance()
-            local time = tostring(tostring(calendar:getTimeInMillis()))
-            vector:add(ZERO)
-            vector:add(time)
-            vector:add(ZERO)
-            vector:add(ZERO)
-            vector:add(OrderHistoryData.PREPROCESSING)
-            vector:add(order:getPaymentMethod())
-            if paymentInterface ~= nil then
-                vector:add(paymentInterface:getName())
-                vector:add(paymentInterface:getType())
-                vector:add(paymentInterface:getExpiration())
-                local random = Random.new():nextInt(SuperCrypt.KEYMAX)
-                vector:add(SuperCrypt.new(random):encrypt(paymentInterface:getNumber()))
-                vector:add(tostring(random))
-            else
-                vector:add(empty)
-                vector:add(empty)
-                vector:add(empty)
-                vector:add(empty)
-                vector:add(ZERO)
-            end
-            if billingAddress ~= nil then
-                vector:add(billingAddress:getName())
-                vector:add(billingAddress:getStreet())
-                vector:add(billingAddress:getCity())
-                vector:add(billingAddress:getState())
-                vector:add(billingAddress:getCode())
-                vector:add(billingAddress:getCountry())
-            else
-                vector:add(empty)
-                vector:add(empty)
-                vector:add(empty)
-                vector:add(empty)
-                vector:add(empty)
-                vector:add(empty)
-            end
-            if shippingAddress ~= nil then
-                vector:add(shippingAddress:getName())
-                vector:add(shippingAddress:getStreet())
-                vector:add(shippingAddress:getCity())
-                vector:add(shippingAddress:getState())
-                vector:add(shippingAddress:getCode())
-                vector:add(shippingAddress:getCountry())
-            else
-                vector:add(empty)
-                vector:add(empty)
-                vector:add(empty)
-                vector:add(empty)
-                vector:add(empty)
-                vector:add(empty)
-            end
-            vector:add(order:getShippingMethod())
-            vector:add(tostring(subTotal))
-            vector:add(tostring(shippingCost))
-            vector:add(tostring(tax))
-            vector:add(tostring(total))
-            vector:add(order:getSpecial())
-            vector:add(order:getUserComments())
-            vector:add(order:getUserCancelComments())
-            vector:add(order:getStoreComments())
-            vector:add(order:getStoreCancelComments())
-            self:insert(vector)
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLLOGGING) then
-                self.logUtil:putF(self.commonStrings.SUCCESS, self, self.INSERT)
-            end
-        end)
-        if not try_ok then
-            local e = try_error
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLLOGGING) then
-                self.logUtil:put("Command Failed: " .. tostring(vector), self, self.INSERT, e)
-            end
-        end
-end
-
-
--- Java overloaded method: Lua keeps the last definition
-function OrderHistoryEntity:insert(values)
-        local try_ok, try_error = pcall(function()
-            AbSqlBean.insert(self, values)
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLLOGGING) then
-                self.logUtil:putF(self.commonStrings.SUCCESS, self, self.INSERT)
-            end
-        end)
-        if not try_ok then
-            local e = try_error
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLLOGGING) then
-                self.logUtil:put(self.commonStrings.FAILURE, self, self.INSERT, e)
-            end
-        end
-end
-
-
-function OrderHistoryEntity:setStatus(orderId, status)
-        local try_ok, try_error = pcall(function()
-            local calendar = Calendar.getInstance()
-            local time = tostring(tostring(calendar:getTimeInMillis()))
-            local updateHashMap = StdUtil.getInstance():createHashMap()
-            updateHashMap:put(OrderHistoryData.STATUS, status)
-            if ((status < OrderHistoryData.CANCELLED and -1) or (status > OrderHistoryData.CANCELLED and 1) or 0) == 0 then
-                updateHashMap:put(OrderHistoryData.CANCELDATE, time)
-            elseif ((status < OrderHistoryData.SHIPPED and -1) or (status > OrderHistoryData.SHIPPED and 1) or 0) == 0 then
-                updateHashMap:put(OrderHistoryData.SHIPPEDDATE, time)
-            end
-            AbSqlBean.updateWhere(self, OrderData.ID, orderId, updateHashMap)
-        end)
-        if not try_ok then
-            local e = try_error
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLLOGGING) then
-                self.logUtil:put(self.commonStrings.FAILURE, self, "setStatus", e)
-            end
-        end
-end
-
-
-function OrderHistoryEntity:setPaymentMethod(orderId, paymentMethod)
-        local try_ok, try_error = pcall(function()
-            local calendar = Calendar.getInstance()
-            local time = tostring(tostring(calendar:getTimeInMillis()))
-            local updateHashMap = StdUtil.getInstance():createHashMap()
-            updateHashMap:put(PaymentData.METHOD, paymentMethod)
-            updateHashMap:put(OrderHistoryData.TRANSDATE, time)
-            AbSqlBean.updateWhere(self, OrderData.ID, orderId, updateHashMap)
-        end)
-        if not try_ok then
-            local e = try_error
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLLOGGING) then
-                self.logUtil:put(self.commonStrings.FAILURE, self, "setPaymentMethod", e)
-            end
-        end
-end
-
-
--- throws Exception
-function OrderHistoryEntity:getStoreOrders(storeFrontInterface)
-        local orderReviewVector = BasicArrayListD.new()
-        local whereHashMap = StdUtil.getInstance():createHashMap()
-        whereHashMap:put(StoreFrontData.getInstance().NAME, storeFrontInterface:getName())
-        local orderHashMapVector = AbSqlBean.getRows(self, whereHashMap)
-        local size = orderHashMapVector:size()
-        for i = 0, size - 1 do
-            local orderReviewHashMap = orderHashMapVector:get(i)
-            local orderReview = OrderHistory.new(Basket.new(), orderReviewHashMap)
-            orderReviewVector:add(orderReview)
-        end
-        return orderReviewVector
-end
-
-
--- throws Exception
-function OrderHistoryEntity:getOrders(userName)
-        local orderReviewVector = BasicArrayListD.new()
-        local whereHashMap = StdUtil.getInstance():createHashMap()
-        whereHashMap:put(UserData.USERNAME, userName)
-        local orderHashMapVector = AbSqlBean.getRows(self, whereHashMap)
-        local size = orderHashMapVector:size()
-        for index = 0, size - 1 do
-            local orderReviewHashMap = orderHashMapVector:get(index)
-            local orderReview = OrderHistory.new(Basket.new(), orderReviewHashMap)
-            orderReviewVector:add(orderReview)
-        end
-        return orderReviewVector
-end
-
-
--- throws Exception
--- Java overloaded method: Lua keeps the last definition
-function OrderHistoryEntity:getOrders(status, fromDate, toDate)
-        local orderReviewVector = BasicArrayListD.new()
-        local whereHashMap = StdUtil.getInstance():createHashMap()
-        whereHashMap:put(OrderHistoryData.STATUS, status)
-        local orderHashMapVector = AbSqlBean.getRowsWhereBetween(self, whereHashMap, OrderHistoryData.ORDERDATE, fromDate, toDate)
-        local size = orderHashMapVector:size()
-        for index = 0, size - 1 do
-            local orderReviewHashMap = orderHashMapVector:get(index)
-            local orderReview = OrderHistory.new(Basket.new(), orderReviewHashMap)
-            orderReviewVector:add(orderReview)
-        end
-        return orderReviewVector
-end
-
-
--- throws Exception
--- Java overloaded method: Lua keeps the last definition
-function OrderHistoryEntity:getOrders(fromDate, toDate)
-        local orderReviewVector = BasicArrayListD.new()
-        local orderHashMapVector = AbSqlBean.getRowsWhereBetween(self, OrderHistoryData.ORDERDATE, fromDate, toDate)
-        local size = orderHashMapVector:size()
-        for index = 0, size - 1 do
-            local orderReviewHashMap = orderHashMapVector:get(index)
-            local orderReview = OrderHistory.new(Basket.new(), orderReviewHashMap)
-            orderReviewVector:add(orderReview)
-        end
-        return orderReviewVector
-end
-
-
--- throws Exception
-function OrderHistoryEntity:getOrder(id)
-        local whereHashMap = StdUtil.getInstance():createHashMap()
-        whereHashMap:put(OrderData.ID, id)
-        local orderReviewHashMap = AbSqlBean.getRow(self, whereHashMap)
-        if orderReviewHashMap ~= nil then
-            local orderHistory = OrderHistory.new(Basket.new(), orderReviewHashMap)
-            return orderHistory
-        else
-            return nil
-        end
-end
-
-
-function OrderHistoryEntity:createTableStatement()
-        local entryData = EntryData.getInstance()
-        local stringBuffer = StringMaker.new()
-        stringBuffer:append("CREATE TABLE ")
-        stringBuffer:append(self.tableName)
-        stringBuffer:append(" (")
-        stringBuffer:append(entryData.ID)
-        stringBuffer:append(self.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL)
-        stringBuffer:append(OrderData.ID)
-        stringBuffer:append(self.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL)
-        stringBuffer:append(UserData.USERNAME)
-        stringBuffer:append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
-        stringBuffer:append(StoreFrontData.getInstance().NAME)
-        stringBuffer:append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
-        stringBuffer:append(OrderHistoryData.SHIPPEDDATE)
-        stringBuffer:append(" BIGINT(19) UNSIGNED ,")
-        stringBuffer:append(OrderHistoryData.ORDERDATE)
-        stringBuffer:append(self.sqlTypeStrings.MAX_BIG_INT_UNSIGNED_NOT_NULL)
-        stringBuffer:append(OrderHistoryData.TRANSDATE)
-        stringBuffer:append(" BIGINT(19) UNSIGNED ,")
-        stringBuffer:append(OrderHistoryData.CANCELDATE)
-        stringBuffer:append(" BIGINT(19) UNSIGNED ,")
-        stringBuffer:append(OrderHistoryData.STATUS)
-        stringBuffer:append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
-        stringBuffer:append(PaymentData.METHOD)
-        stringBuffer:append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
-        stringBuffer:append(PaymentData.NAME)
-        stringBuffer:append(" VARCHAR(255) ,")
-        stringBuffer:append(PaymentData.TYPE)
-        stringBuffer:append(" VARCHAR(255) ,")
-        stringBuffer:append(PaymentData.EXPIRATION)
-        stringBuffer:append(" VARCHAR(255) ,")
-        stringBuffer:append(PaymentData.NUMBER)
-        stringBuffer:append(" VARCHAR(255) ,")
-        stringBuffer:append(entryData.ENCRYPTION)
-        stringBuffer:append(" BIGINT(19) UNSIGNED ,")
-        stringBuffer:append(BillingAddressData.NAME)
-        stringBuffer:append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
-        stringBuffer:append(BillingAddressData.STREET)
-        stringBuffer:append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
-        stringBuffer:append(BillingAddressData.CITY)
-        stringBuffer:append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
-        stringBuffer:append(BillingAddressData.STATE)
-        stringBuffer:append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
-        stringBuffer:append(BillingAddressData.CODE)
-        stringBuffer:append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
-        stringBuffer:append(BillingAddressData.COUNTRY)
-        stringBuffer:append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
-        stringBuffer:append(ShippingAddressData.NAME)
-        stringBuffer:append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
-        stringBuffer:append(ShippingAddressData.STREET)
-        stringBuffer:append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
-        stringBuffer:append(ShippingAddressData.CITY)
-        stringBuffer:append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
-        stringBuffer:append(ShippingAddressData.STATE)
-        stringBuffer:append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
-        stringBuffer:append(ShippingAddressData.CODE)
-        stringBuffer:append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
-        stringBuffer:append(ShippingAddressData.COUNTRY)
-        stringBuffer:append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
-        stringBuffer:append(ShippingMethodData.NAME)
-        stringBuffer:append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
-        stringBuffer:append(OrderHistoryData.SUBTOTAL)
-        stringBuffer:append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
-        stringBuffer:append(OrderHistoryData.SHIPPINGCOST)
-        stringBuffer:append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
-        stringBuffer:append(OrderHistoryData.TAX)
-        stringBuffer:append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
-        stringBuffer:append(OrderHistoryData.TOTAL)
-        stringBuffer:append(self.sqlTypeStrings.MAX_CHAR_COLUMN_NOT_NULL)
-        stringBuffer:append(entryData.SPECIAL)
-        stringBuffer:append(" VARCHAR(255) ,")
-        stringBuffer:append(OrderData.CUSTOMERCOMMENT)
-        stringBuffer:append(self.sqlTypeStrings.BLOB_NOT_NULL)
-        stringBuffer:append(OrderData.CUSTOMERCANCELCOMMENT)
-        stringBuffer:append(self.sqlTypeStrings.BLOB_NOT_NULL)
-        stringBuffer:append(OrderData.STORECOMMENT)
-        stringBuffer:append(self.sqlTypeStrings.BLOB_NOT_NULL)
-        stringBuffer:append(OrderData.STORECANCELCOMMENT)
-        stringBuffer:append(self.sqlTypeStrings.BLOB_NOT_NULL)
-        stringBuffer:append("PRIMARY KEY(")
-        stringBuffer:append(entryData.ID)
-        stringBuffer:append(") )")
-        return tostring(stringBuffer)
-end
+(define (OrderHistoryEntity.jinit_0 this)
+  (AbSqlBean.jinit_1 this (HistoryDbInitInfo.jnew_0))
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_tableName this "orderhistory")
+    (let ()
+      (let/ec jreturn
+        (void)
+        (JR.send this jm_setTableName_1 (JR.get-field f_tableName this)))))
+(define (OrderHistoryEntity.jnew_0)
+  (JR.clinitChain AbSqlBean%)
+  (define this (new OrderHistoryEntity% [jclass "OrderHistoryEntity"]))
+  (OrderHistoryEntity.jinit_0 this)
+  this)
 
 
-function OrderHistoryEntity:createTable()
-        return AbSqlBean.createTable(self, self:createTableStatement())
-end
-
-
-function OrderHistoryEntity:dropTable()
-        return AbSqlBean.dropTable(self)
-end
-
-
--- throws Exception
-function OrderHistoryEntity:update(whereHashMap, orderHashMap)
-        local try_ok, try_error = pcall(function()
-            self:updateWhere(whereHashMap, orderHashMap)
-        end)
-        if not try_ok then
-            local e = try_error
-            error(e, 0)
-        end
-end
-
-return OrderHistoryEntity
 

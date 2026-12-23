@@ -23,9 +23,11 @@
 (define PoolInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.util.cache.PoolInterface")
     (define/public (jm_remove_1 _key)
       (raise (JR.newException "AbstractMethodError" "remove")))))
 (define (PoolInterface.jclassValue) PoolInterface%)
+(JR.registerType "PoolInterface" PoolInterface%)
 
 (define (PoolInterface.jinit_0 this)
   (void))

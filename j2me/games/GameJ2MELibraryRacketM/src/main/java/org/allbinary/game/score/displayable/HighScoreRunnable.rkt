@@ -36,7 +36,7 @@
         (set! _commonStrings (CommonStrings.jm_getInstance_0))
         (set! _logUtil (LogUtil.jm_getInstance_0))
         (set! _highScoresCanvas (JR.get-field f_highScoresCanvas this))
-        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (JR.send _logUtil jm_put_4 (JR.get-field f_EXCEPTION _commonStrings) this (JR.get-field f_RUN _commonStrings) _e)))])
             (set! _isHTML (J2MEUtil.jm_isHTML_0))
             (when (not _isHTML)

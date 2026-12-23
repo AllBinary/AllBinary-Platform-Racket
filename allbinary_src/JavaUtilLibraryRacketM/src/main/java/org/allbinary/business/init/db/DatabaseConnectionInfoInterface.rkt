@@ -1,124 +1,72 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.business.init.db
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.business.init.db
+
+(require racket/class racket/lazy-require
+  "../../../../../allbinary_java.rkt")
+(provide (all-defined-out))
+
+(define DatabaseConnectionInfoInterface%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.business.init.db.DatabaseConnectionInfoInterface")
+    (define/public (jm_getUrl_0)
+      (raise (JR.newException "AbstractMethodError" "getUrl")))
+    (define/public (jm_getJdbcDriver_0)
+      (raise (JR.newException "AbstractMethodError" "getJdbcDriver")))
+    (define/public (jm_getName_0)
+      (raise (JR.newException "AbstractMethodError" "getName")))
+    (define/public (jm_getUserName_0)
+      (raise (JR.newException "AbstractMethodError" "getUserName")))
+    (define/public (jm_getPassword_0)
+      (raise (JR.newException "AbstractMethodError" "getPassword")))
+    (define/public (jm_getHost_0)
+      (raise (JR.newException "AbstractMethodError" "getHost")))
+    (define/public (jm_getSchema_0)
+      (raise (JR.newException "AbstractMethodError" "getSchema")))
+    (define/public (jm_getServer_0)
+      (raise (JR.newException "AbstractMethodError" "getServer")))
+    (define/public (jm_getPort_0)
+      (raise (JR.newException "AbstractMethodError" "getPort")))
+    (define/public (jm_setJdbcDriver_1 _value)
+      (raise (JR.newException "AbstractMethodError" "setJdbcDriver")))
+    (define/public (jm_setName_1 _value)
+      (raise (JR.newException "AbstractMethodError" "setName")))
+    (define/public (jm_setUserName_1 _value)
+      (raise (JR.newException "AbstractMethodError" "setUserName")))
+    (define/public (jm_setPassword_1 _value)
+      (raise (JR.newException "AbstractMethodError" "setPassword")))
+    (define/public (jm_setSchema_1 _value)
+      (raise (JR.newException "AbstractMethodError" "setSchema")))
+    (define/public (jm_setServer_1 _value)
+      (raise (JR.newException "AbstractMethodError" "setServer")))
+    (define/public (jm_setPort_1 _value)
+      (raise (JR.newException "AbstractMethodError" "setPort")))
+    (define/public (jm_getUserNameKey_0)
+      (raise (JR.newException "AbstractMethodError" "getUserNameKey")))
+    (define/public (jm_getPasswordKey_0)
+      (raise (JR.newException "AbstractMethodError" "getPasswordKey")))))
+(define (DatabaseConnectionInfoInterface.jclassValue) DatabaseConnectionInfoInterface%)
+(JR.registerType "DatabaseConnectionInfoInterface" DatabaseConnectionInfoInterface%)
+
+(define (DatabaseConnectionInfoInterface.jinit_0 this)
+  (void))
+(define (DatabaseConnectionInfoInterface.jnew_0)
+  (define this (new DatabaseConnectionInfoInterface% [jclass "DatabaseConnectionInfoInterface"]))
+  (DatabaseConnectionInfoInterface.jinit_0 this)
+  this)
 
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
-
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
--- Java interface
-local DatabaseConnectionInfoInterface = {}
-DatabaseConnectionInfoInterface.__index = DatabaseConnectionInfoInterface
-DatabaseConnectionInfoInterface.className = "DatabaseConnectionInfoInterface"
-
-
-function DatabaseConnectionInfoInterface:getUrl()
-    error("abstract method getUrl")
-end
-
-
-function DatabaseConnectionInfoInterface:getJdbcDriver()
-    error("abstract method getJdbcDriver")
-end
-
-
-function DatabaseConnectionInfoInterface:getName()
-    error("abstract method getName")
-end
-
-
-function DatabaseConnectionInfoInterface:getUserName()
-    error("abstract method getUserName")
-end
-
-
-function DatabaseConnectionInfoInterface:getPassword()
-    error("abstract method getPassword")
-end
-
-
-function DatabaseConnectionInfoInterface:getHost()
-    error("abstract method getHost")
-end
-
-
-function DatabaseConnectionInfoInterface:getSchema()
-    error("abstract method getSchema")
-end
-
-
-function DatabaseConnectionInfoInterface:getServer()
-    error("abstract method getServer")
-end
-
-
-function DatabaseConnectionInfoInterface:getPort()
-    error("abstract method getPort")
-end
-
-
-function DatabaseConnectionInfoInterface:setJdbcDriver(value)
-    error("abstract method setJdbcDriver")
-end
-
-
-function DatabaseConnectionInfoInterface:setName(value)
-    error("abstract method setName")
-end
-
-
-function DatabaseConnectionInfoInterface:setUserName(value)
-    error("abstract method setUserName")
-end
-
-
-function DatabaseConnectionInfoInterface:setPassword(value)
-    error("abstract method setPassword")
-end
-
-
-function DatabaseConnectionInfoInterface:setSchema(value)
-    error("abstract method setSchema")
-end
-
-
-function DatabaseConnectionInfoInterface:setServer(value)
-    error("abstract method setServer")
-end
-
-
-function DatabaseConnectionInfoInterface:setPort(value)
-    error("abstract method setPort")
-end
-
-
-function DatabaseConnectionInfoInterface:getUserNameKey()
-    error("abstract method getUserNameKey")
-end
-
-
-function DatabaseConnectionInfoInterface:getPasswordKey()
-    error("abstract method getPasswordKey")
-end
-
-return DatabaseConnectionInfoInterface
 

@@ -22,17 +22,19 @@
 (define TiledLayerFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.graphics.geography.map.racetrack.TiledLayerFactory")
     (define/public (jm_getInstance_1 _raceTrackData)
     (let ([_mapArray JR.null])
       (let/ec jreturn
-        (set! _mapArray (send _raceTrackData jm_getMapArray_0))
-        (jreturn (TiledLayer.jnew_5 (JR.length (vector-ref _mapArray 0)) (JR.length _mapArray) (send _raceTrackData jm_getTileSetImage_0) (send _raceTrackData jm_getCellWidth_0) (send _raceTrackData jm_getCellHeight_0))))))
+        (set! _mapArray (JR.send _raceTrackData jm_getMapArray_0))
+        (jreturn (TiledLayer.jnew_5 (JR.length (vector-ref _mapArray 0)) (JR.length _mapArray) (JR.send _raceTrackData jm_getTileSetImage_0) (JR.send _raceTrackData jm_getCellWidth_0) (JR.send _raceTrackData jm_getCellHeight_0))))))
     (define/public (jm_getMiniInstance_1 _raceTrackData)
     (let ([_mapArray JR.null])
       (let/ec jreturn
-        (set! _mapArray (send _raceTrackData jm_getMapArray_0))
-        (jreturn (TiledLayer.jnew_5 (JR.length (vector-ref _mapArray 0)) (JR.length _mapArray) (send _raceTrackData jm_getMiniTileSetImage_0) (send _raceTrackData jm_getMiniCellWidth_0) (send _raceTrackData jm_getMiniCellHeight_0))))))))
+        (set! _mapArray (JR.send _raceTrackData jm_getMapArray_0))
+        (jreturn (TiledLayer.jnew_5 (JR.length (vector-ref _mapArray 0)) (JR.length _mapArray) (JR.send _raceTrackData jm_getMiniTileSetImage_0) (JR.send _raceTrackData jm_getMiniCellWidth_0) (JR.send _raceTrackData jm_getMiniCellHeight_0))))))))
 (define (TiledLayerFactory.jclassValue) TiledLayerFactory%)
+(JR.registerType "TiledLayerFactory" TiledLayerFactory%)
 
 (define (TiledLayerFactory.jinit_0 this)
   (void))

@@ -1,70 +1,50 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.business.category.hierarchy
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.business.category.hierarchy
 
-local CategoryInterface = require("org.allbinary.business.category.CategoryInterface")
+(require racket/class racket/lazy-require
+  "../../../../../allbinary_java.rkt")
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define CategoryHierarchyInterface%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.business.category.hierarchy.CategoryHierarchyInterface")
+    (define/public (jm_getLevel_0)
+      (raise (JR.newException "AbstractMethodError" "getLevel")))
+    (define/public (jm_getLevelString_0)
+      (raise (JR.newException "AbstractMethodError" "getLevelString")))
+    (define/public (jm_getRoot_0)
+      (raise (JR.newException "AbstractMethodError" "getRoot")))
+    (define/public (jm_getParent_0)
+      (raise (JR.newException "AbstractMethodError" "getParent")))
+    (define/public (jm_setLevel_1 _level)
+      (raise (JR.newException "AbstractMethodError" "setLevel")))
+    (define/public (jm_setRoot_1 _categoryInterface)
+      (raise (JR.newException "AbstractMethodError" "setRoot")))
+    (define/public (jm_setParent_1 _categoryInterface)
+      (raise (JR.newException "AbstractMethodError" "setParent")))))
+(define (CategoryHierarchyInterface.jclassValue) CategoryHierarchyInterface%)
+(JR.registerType "CategoryHierarchyInterface" CategoryHierarchyInterface%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
--- Java interface
-local CategoryHierarchyInterface = {}
-CategoryHierarchyInterface.__index = CategoryHierarchyInterface
-CategoryHierarchyInterface.className = "CategoryHierarchyInterface"
-
-
-function CategoryHierarchyInterface:getLevel()
-    error("abstract method getLevel")
-end
-
-
-function CategoryHierarchyInterface:getLevelString()
-    error("abstract method getLevelString")
-end
-
-
-function CategoryHierarchyInterface:getRoot()
-    error("abstract method getRoot")
-end
-
-
-function CategoryHierarchyInterface:getParent()
-    error("abstract method getParent")
-end
+(define (CategoryHierarchyInterface.jinit_0 this)
+  (void))
+(define (CategoryHierarchyInterface.jnew_0)
+  (define this (new CategoryHierarchyInterface% [jclass "CategoryHierarchyInterface"]))
+  (CategoryHierarchyInterface.jinit_0 this)
+  this)
 
 
-function CategoryHierarchyInterface:setLevel(level)
-    error("abstract method setLevel")
-end
-
-
-function CategoryHierarchyInterface:setRoot(categoryInterface)
-    error("abstract method setRoot")
-end
-
-
-function CategoryHierarchyInterface:setParent(categoryInterface)
-    error("abstract method setParent")
-end
-
-return CategoryHierarchyInterface
 

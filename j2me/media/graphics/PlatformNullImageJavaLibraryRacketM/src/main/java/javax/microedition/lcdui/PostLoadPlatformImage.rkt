@@ -23,8 +23,10 @@
 ;PlatformNullImageJavaLibrary
 (define PostLoadPlatformImage%
   (class PlatformImage%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "javax.microedition.lcdui.PostLoadPlatformImage")))
 (define (PostLoadPlatformImage.jclassValue) PostLoadPlatformImage%)
+(JR.registerType "PostLoadPlatformImage" PostLoadPlatformImage%)
 
 (JR.registerClass! PostLoadPlatformImage% PlatformImage% #f)
 

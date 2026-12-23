@@ -20,8 +20,10 @@
 
 (define PlayersSingletonFactory%
   (class JObject%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.input.form.PlayersSingletonFactory")))
 (define (PlayersSingletonFactory.jclassValue) PlayersSingletonFactory%)
+(JR.registerType "PlayersSingletonFactory" PlayersSingletonFactory%)
 
 (define PlayersSingletonFactory.jcell_total 'jnone)
 (define (PlayersSingletonFactory.jstatic_total)

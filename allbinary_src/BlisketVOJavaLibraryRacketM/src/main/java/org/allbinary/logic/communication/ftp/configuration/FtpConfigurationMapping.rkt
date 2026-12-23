@@ -1,77 +1,68 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.logic.communication.ftp.configuration
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.communication.ftp.configuration
 
--- local HashMap = require("java.util.HashMap")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
-local TableMappingInterface = require("org.allbinary.data.tables.TableMappingInterface")
-local StdUtil = require("org.allbinary.logic.StdUtil")
+(require racket/class racket/lazy-require
+  "../../../../../../allbinary_java.rkt"
+  "../../../../../../java/util/HashMap.rkt"
+  "../../../../../../org/allbinary/data/tables/TableMappingInterface.rkt")
+(lazy-require ["../../../../../../org/allbinary/util/BasicArrayListD.rkt" (BasicArrayListD.jnew_0)])
+(lazy-require ["../../../../../../org/allbinary/logic/StdUtil.rkt" (StdUtil.jm_getInstance_0)])
+(lazy-require ["./FtpConfigurationData.rkt" (FtpConfigurationData.jstatic_SERVER FtpConfigurationData.jstatic_USERNAME FtpConfigurationData.jstatic_PASSWORD FtpConfigurationData.jstatic_PATH FtpConfigurationData.jstatic_NAME)])
+(provide (all-defined-out))
+(provide (all-from-out "../../../../../../org/allbinary/data/tables/TableMappingInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define FtpConfigurationMapping%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.communication.ftp.configuration.FtpConfigurationMapping")
+    (field [f_ftpConfigurationInterface JR.null])
+    (define/public (jm_toHashMap_0)
+    (let ([_hashMap JR.null])
+      (let/ec jreturn
+        (set! _hashMap (JR.send (StdUtil.jm_getInstance_0) jm_createHashMap_0))
+        (JR.send _hashMap jm_put_2 (FtpConfigurationData.jstatic_SERVER) (JR.send (JR.get-field f_ftpConfigurationInterface this) jm_getServer_0))
+        (JR.send _hashMap jm_put_2 (FtpConfigurationData.jstatic_USERNAME) (JR.send (JR.get-field f_ftpConfigurationInterface this) jm_getUserName_0))
+        (JR.send _hashMap jm_put_2 (FtpConfigurationData.jstatic_PASSWORD) (JR.send (JR.get-field f_ftpConfigurationInterface this) jm_getPassword_0))
+        (JR.send _hashMap jm_put_2 (FtpConfigurationData.jstatic_PATH) (JR.send (JR.get-field f_ftpConfigurationInterface this) jm_getPath_0))
+        (jreturn _hashMap))))
+    (define/public (jm_getKey_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (FtpConfigurationData.jstatic_NAME)))))
+    (define/public (jm_toVector_0)
+    (let ([_vector JR.null])
+      (let/ec jreturn
+        (set! _vector (BasicArrayListD.jnew_0))
+        (JR.send _vector jm_add_1 (JR.send (JR.get-field f_ftpConfigurationInterface this) jm_getServer_0))
+        (JR.send _vector jm_add_1 (JR.send (JR.get-field f_ftpConfigurationInterface this) jm_getUserName_0))
+        (JR.send _vector jm_add_1 (JR.send (JR.get-field f_ftpConfigurationInterface this) jm_getPassword_0))
+        (JR.send _vector jm_add_1 (JR.send (JR.get-field f_ftpConfigurationInterface this) jm_getPath_0))
+        (jreturn _vector))))))
+(define (FtpConfigurationMapping.jclassValue) FtpConfigurationMapping%)
+(JR.registerType "FtpConfigurationMapping" FtpConfigurationMapping%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local FtpConfigurationMapping = {}
-FtpConfigurationMapping.__index = FtpConfigurationMapping
-FtpConfigurationMapping.className = "FtpConfigurationMapping"
-
-function FtpConfigurationMapping:_init_fields()
-    self.ftpConfigurationInterface = nil
-end
-
-
-function FtpConfigurationMapping.new(ftpConfigurationInterface)
-    local self = setmetatable({}, FtpConfigurationMapping)
-    self:_init_fields()
-        self.ftpConfigurationInterface = ftpConfigurationInterface
-    return self
-end
-
-
-function FtpConfigurationMapping:toHashMap()
-        local hashMap = StdUtil.getInstance():createHashMap()
-        hashMap:put(FtpConfigurationData.SERVER, self.ftpConfigurationInterface:getServer())
-        hashMap:put(FtpConfigurationData.USERNAME, self.ftpConfigurationInterface:getUserName())
-        hashMap:put(FtpConfigurationData.PASSWORD, self.ftpConfigurationInterface:getPassword())
-        hashMap:put(FtpConfigurationData.PATH, self.ftpConfigurationInterface:getPath())
-        return hashMap
-end
-
-
--- throws Exception
-function FtpConfigurationMapping:getKey()
-        return FtpConfigurationData.NAME
-end
+(define (FtpConfigurationMapping.jinit_1 this _ftpConfigurationInterface)
+    
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_ftpConfigurationInterface this _ftpConfigurationInterface))))
+(define (FtpConfigurationMapping.jnew_1 _ftpConfigurationInterface)
+  (define this (new FtpConfigurationMapping% [jclass "FtpConfigurationMapping"]))
+  (FtpConfigurationMapping.jinit_1 this _ftpConfigurationInterface)
+  this)
 
 
--- throws Exception
-function FtpConfigurationMapping:toVector()
-        local vector = BasicArrayListD.new()
-        vector:add(self.ftpConfigurationInterface:getServer())
-        vector:add(self.ftpConfigurationInterface:getUserName())
-        vector:add(self.ftpConfigurationInterface:getPassword())
-        vector:add(self.ftpConfigurationInterface:getPath())
-        return vector
-end
-
-return FtpConfigurationMapping
 

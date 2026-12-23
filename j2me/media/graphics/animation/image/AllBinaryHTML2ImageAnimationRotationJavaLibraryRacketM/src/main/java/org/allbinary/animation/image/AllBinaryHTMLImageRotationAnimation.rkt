@@ -1,162 +1,143 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.animation.image
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.animation.image
 
--- local Graphics = require("javax.microedition.lcdui.Graphics")
--- local Image = require("javax.microedition.lcdui.Image")
-local AnimationBehavior = require("org.allbinary.animation.AnimationBehavior")
-local AngleInfo = require("org.allbinary.math.AngleInfo")
-local BasicColor = require("org.allbinary.graphics.color.BasicColor")
-local ImageCopyUtil = require("org.allbinary.media.image.ImageCopyUtil")
-local ImageModifierUtil = require("org.allbinary.media.image.ImageModifierUtil")
-local ImageRotationUtil = require("org.allbinary.media.image.ImageRotationUtil")
-local PlaynMutableImage = require("org.microemu.device.playn.PlaynMutableImage")
-local Canvas = require("playn.core.Canvas")
-local ImageImpl = require("playn.core.ImageImpl")
-local PlayN = require("playn.core.PlayN")
-local HtmlGraphics = require("playn.html.HtmlGraphics")
-local HtmlImage = require("playn.html.HtmlImage")
-local ImageBaseRotationAnimation = require("org.allbinary.animation.image.ImageBaseRotationAnimation")
+(require racket/class racket/lazy-require
+  "../../../../allbinary_java.rkt"
+  "./ImageBaseRotationAnimation.rkt")
+(lazy-require ["../../../../org/allbinary/media/image/ImageCopyUtil.rkt" (ImageCopyUtil.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/media/image/ImageModifierUtil.rkt" (ImageModifierUtil.jm_getInstanceOrCreate_0)])
+(lazy-require ["../../../../org/allbinary/media/image/ImageRotationUtil.rkt" (ImageRotationUtil.jm_getInstance_0)])
+(lazy-require ["../../../../playn/core/PlayN.rkt" (PlayN.jm_getInstance_0)])
+(lazy-require ["./AlphaBaseProcessor.rkt" (AlphaBaseProcessor.jm_getInstance_0)])
+(lazy-require ["./AlphaProcessor.rkt" (AlphaProcessor.jm_getInstance_0)])
+(provide (all-defined-out))
+(provide (all-from-out "./ImageBaseRotationAnimation.rkt"))
 
-local function java_new_array(default, size, ...)
-    local array = {n = size}
-    for index = 1, size do
-        if select("#", ...) > 0 then array[index] = java_new_array(default, ...) else array[index] = default end
-    end
-    return array
-end
+(define AllBinaryHTMLImageRotationAnimation%
+  (class ImageBaseRotationAnimation%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.animation.image.AllBinaryHTMLImageRotationAnimation")
+    (field [f_imageRotationUtil JR.null])
+    (field [f_imageModifierUtil JR.null])
+    (field [f_originalImage JR.null])
+    (field [f_twoImages JR.null])
+    (field [f_canvasSurfaceArray JR.null])
+    (field [f_imageToShow JR.null])
+    (field [f_bufferedImageIndex 0])
+    (field [f_alphaProcessor JR.null])
+    (define/public (jm_getCanvasSurface_1 _image)
+    (let ([_htmlImage JR.null][_canvasImage JR.null][_playN JR.null][_htmlGraphics JR.null][_canvas JR.null])
+      (let/ec jreturn
+        (set! _htmlImage _image)
+        (set! _canvasImage (JR.send _htmlImage jm_getImage_0))
+        (set! _playN (PlayN.jm_getInstance_0))
+        (set! _htmlGraphics (JR.send _playN jm_graphics_0))
+        (set! _canvas (JR.send _htmlGraphics jm_get_1 _canvasImage))
+        (JR.send _canvas jm_translate_2 (JR.idiv (JR.send (JR.get-field f_originalImage this) jm_getWidth_0) 2) (JR.idiv (JR.send (JR.get-field f_originalImage this) jm_getHeight_0) 2))
+        (jreturn _canvas))))
+    (define/override (jm_setBasicColorP_1 _basicColor)
+    (let ([_changed JR.null])
+      (let/ec jreturn
+        (set! _changed #f)
+        (when (or (JR.null? (JR.send this jm_getBasicColorP_0)) (not (= (JR.valueCall (JR.send this jm_getBasicColorP_0) 'jm_intValue_0) (JR.valueCall _basicColor 'jm_intValue_0))))
+            (begin
+            (set! _changed #t)))
+        (super jm_setBasicColorP_1 _basicColor)
+        (when _changed
+            (begin
+            (JR.send this jm_updateImage_0))))))
+    (define/override (jm_setAlpha_1 _alpha)
+    (let ([_changed JR.null])
+      (let/ec jreturn
+        (set! _changed #f)
+        (when (not (eq? (JR.get-field f_alphaP this) _alpha))
+            (begin
+            (set! _changed #t)))
+        (super jm_setAlpha_1 _alpha)
+        (when _changed
+            (begin
+            (JR.set-field! f_alphaProcessor this (AlphaProcessor.jm_getInstance_0))
+            (JR.send this jm_updateImage_0))))))
+    (define/override (jm_nextRotation_0)
+    (let ()
+      (let/ec jreturn
+        (super jm_nextRotation_0)
+        (JR.send this jm_updateImage_0))))
+    (define/override (jm_previousRotation_0)
+    (let ()
+      (let/ec jreturn
+        (super jm_previousRotation_0)
+        (JR.send this jm_updateImage_0))))
+    (define/public (jm_updateImage_0)
+    (let ([_canvasSurface JR.null])
+      (let/ec jreturn
+        (set! _canvasSurface (vector-ref (JR.get-field f_canvasSurfaceArray this) (JR.get-field f_bufferedImageIndex this)))
+        (JR.send _canvasSurface jm_save_0)
+        (JR.send (JR.get-field f_imageRotationUtil this) jm_rotateImageCanvasSurfaceClear_4 (JR.get-field f_originalImage this) (vector-ref (JR.get-field f_twoImages this) (JR.get-field f_bufferedImageIndex this)) _canvasSurface (JR.i32 (+ (JR.send (JR.get-field f_angleInfo this) jm_getAngle_0) 90)))
+        (JR.send (JR.get-field f_alphaProcessor this) jm_setAlpha_4 (JR.get-field f_imageModifierUtil this) (JR.get-field f_originalImage this) (vector-ref (JR.get-field f_twoImages this) (JR.get-field f_bufferedImageIndex this)) (JR.get-field f_alphaP this))
+        (JR.send (JR.get-field f_imageRotationUtil this) jm_drawImage_3 (JR.get-field f_originalImage this) (JR.get-field f_imageToShow this) _canvasSurface)
+        (JR.send _canvasSurface jm_restore_0)
+        (JR.send this jm_swap_0))))
+    (define/override (jm_setFrame_1 _index)
+    (let ()
+      (let/ec jreturn
+        (super jm_setFrame_1 _index)
+        (JR.send this jm_updateImage_0))))
+    (define/public (jm_swap_0)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_imageToShow this (vector-ref (JR.get-field f_twoImages this) (JR.get-field f_bufferedImageIndex this)))
+        (if (= (JR.get-field f_bufferedImageIndex this) 0)
+            (begin
+            (JR.set-field! f_bufferedImageIndex this 1))
+            (begin
+            (JR.set-field! f_bufferedImageIndex this 0))))))
+    (define/override (jm_paintXY_3 _graphics _x _y)
+    (let ()
+      (let/ec jreturn
+        (JR.send _graphics jm_drawImage_4 (JR.get-field f_imageToShow this) _x _y (JR.get-field f_anchor this)))))))
+(define (AllBinaryHTMLImageRotationAnimation.jclassValue) AllBinaryHTMLImageRotationAnimation%)
+(JR.registerType "AllBinaryHTMLImageRotationAnimation" AllBinaryHTMLImageRotationAnimation%)
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(JR.registerClass! AllBinaryHTMLImageRotationAnimation% ImageBaseRotationAnimation% #f)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local AllBinaryHTMLImageRotationAnimation = {}
-AllBinaryHTMLImageRotationAnimation.__index = AllBinaryHTMLImageRotationAnimation
-AllBinaryHTMLImageRotationAnimation.className = "AllBinaryHTMLImageRotationAnimation"
-setmetatable(AllBinaryHTMLImageRotationAnimation, {__index = ImageBaseRotationAnimation})
-
-function AllBinaryHTMLImageRotationAnimation:_init_fields()
-    self.imageRotationUtil = ImageRotationUtil.getInstance()
-    self.imageModifierUtil = ImageModifierUtil.getInstanceOrCreate()
-    self.originalImage = nil
-    self.twoImages = java_new_array(nil, 2)
-    self.canvasSurfaceArray = java_new_array(nil, 2)
-    self.imageToShow = nil
-    self.bufferedImageIndex = 0
-    self.alphaProcessor = AlphaBaseProcessor.getInstance()
-end
-
-
-function AllBinaryHTMLImageRotationAnimation.new(originalImage, image, angleInfo, totalAngle, animationBehavior)
-    local self = setmetatable(ImageBaseRotationAnimation.new(image, angleInfo, totalAngle, animationBehavior), AllBinaryHTMLImageRotationAnimation)
-    self:_init_fields()
-        -- super(...) made self above
-        self.originalImage = originalImage
-        self.imageToShow = image
-        self.twoImages[1] = image
-        self.twoImages[2] = ImageCopyUtil.getInstance():createImage(image)
-        self.canvasSurfaceArray[1] = self:getCanvasSurface(self.twoImages[1])
-        self.canvasSurfaceArray[2] = self:getCanvasSurface(self.twoImages[2])
-    return self
-end
-
-
-function AllBinaryHTMLImageRotationAnimation:getCanvasSurface(image)
-        local htmlImage = image
-        local canvasImage = htmlImage:getImage()
-        local playN = PlayN.getInstance()
-        local htmlGraphics = playN:graphics()
-        local canvas = htmlGraphics:get(canvasImage)
-        canvas:translate(self.originalImage:getWidth() / 2, self.originalImage:getHeight() / 2)
-        return canvas
-end
-
-
-function AllBinaryHTMLImageRotationAnimation:setBasicColorP(basicColor)
-        local changed = false
-        if self:getBasicColorP() == nil or math.tointeger(self:getBasicColorP() // 1) ~= math.tointeger(basicColor // 1) then
-            changed = true
-        end
-        ImageBaseRotationAnimation.setBasicColorP(self, basicColor)
-        if changed then
-            self:updateImage()
-        end
-end
-
-
-function AllBinaryHTMLImageRotationAnimation:setAlpha(alpha)
-        local changed = false
-        if self.alphaP ~= alpha then
-            changed = true
-        end
-        ImageBaseRotationAnimation.setAlpha(self, alpha)
-        if changed then
-            self.alphaProcessor = AlphaProcessor.getInstance()
-            self:updateImage()
-        end
-end
-
-
-function AllBinaryHTMLImageRotationAnimation:nextRotation()
-        ImageBaseRotationAnimation.nextRotation(self)
-        self:updateImage()
-end
-
-
-function AllBinaryHTMLImageRotationAnimation:previousRotation()
-        ImageBaseRotationAnimation.previousRotation(self)
-        self:updateImage()
-end
-
-
-function AllBinaryHTMLImageRotationAnimation:updateImage()
-        local canvasSurface = self.canvasSurfaceArray[self.bufferedImageIndex + 1]
-        canvasSurface:save()
-        self.imageRotationUtil:rotateImageCanvasSurfaceClear(self.originalImage, self.twoImages[self.bufferedImageIndex + 1], canvasSurface, self.angleInfo:getAngle() + 90)
-        self.alphaProcessor:setAlpha(self.imageModifierUtil, self.originalImage, self.twoImages[self.bufferedImageIndex + 1], self.alphaP)
-        self.imageRotationUtil:drawImage(self.originalImage, self.imageToShow, canvasSurface)
-        canvasSurface:restore()
-        self:swap()
-end
-
-
-function AllBinaryHTMLImageRotationAnimation:setFrame(index)
-        ImageBaseRotationAnimation.setFrame(self, index)
-        self:updateImage()
-end
+(define (AllBinaryHTMLImageRotationAnimation.jinit_5 this _originalImage _image _angleInfo _totalAngle _animationBehavior)
+  (ImageBaseRotationAnimation.jinit_4 this _image _angleInfo _totalAngle _animationBehavior)
+    (set-field! f_imageRotationUtil this (ImageRotationUtil.jm_getInstance_0))
+    (set-field! f_imageModifierUtil this (ImageModifierUtil.jm_getInstanceOrCreate_0))
+    
+    (set-field! f_twoImages this (JR.newArray JR.null 2))
+    (set-field! f_canvasSurfaceArray this (JR.newArray JR.null 2))
+    
+    
+    (set-field! f_alphaProcessor this (AlphaBaseProcessor.jm_getInstance_0))
+    (let ()
+      (let/ec jreturn
+        (void)
+        (JR.set-field! f_originalImage this _originalImage)
+        (JR.set-field! f_imageToShow this _image)
+        (vector-set! (JR.get-field f_twoImages this) 0 _image)
+        (vector-set! (JR.get-field f_twoImages this) 1 (JR.send (ImageCopyUtil.jm_getInstance_0) jm_createImage_1 _image))
+        (vector-set! (JR.get-field f_canvasSurfaceArray this) 0 (JR.send this jm_getCanvasSurface_1 (vector-ref (JR.get-field f_twoImages this) 0)))
+        (vector-set! (JR.get-field f_canvasSurfaceArray this) 1 (JR.send this jm_getCanvasSurface_1 (vector-ref (JR.get-field f_twoImages this) 1))))))
+(define (AllBinaryHTMLImageRotationAnimation.jnew_5 _originalImage _image _angleInfo _totalAngle _animationBehavior)
+  (JR.clinitChain ImageBaseRotationAnimation%)
+  (define this (new AllBinaryHTMLImageRotationAnimation% [jclass "AllBinaryHTMLImageRotationAnimation"]))
+  (AllBinaryHTMLImageRotationAnimation.jinit_5 this _originalImage _image _angleInfo _totalAngle _animationBehavior)
+  this)
 
 
-function AllBinaryHTMLImageRotationAnimation:swap()
-        self.imageToShow = self.twoImages[self.bufferedImageIndex + 1]
-        if self.bufferedImageIndex == 0 then
-            self.bufferedImageIndex = 1
-        else
-            self.bufferedImageIndex = 0
-        end
-end
-
-
-function AllBinaryHTMLImageRotationAnimation:paintXY(graphics, x, y)
-        graphics:drawImage(self.imageToShow, x, y, self.anchor)
-end
-
-return AllBinaryHTMLImageRotationAnimation
 

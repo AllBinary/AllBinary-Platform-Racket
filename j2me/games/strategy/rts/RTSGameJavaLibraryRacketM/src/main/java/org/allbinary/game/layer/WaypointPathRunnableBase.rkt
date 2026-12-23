@@ -29,6 +29,7 @@
 (define WaypointPathRunnableBase%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.layer.WaypointPathRunnableBase")
     (field [f_layerDistanceUtil JR.null])
     (field [f_pathFindingLayer JR.null])
     (field [f_targetPathFindingLayer JR.null])
@@ -37,41 +38,41 @@
     (define/public (jm_isRunning_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_runningP this)))))
+        (jreturn (JR.get-field f_runningP this)))))
     (define/public (jm_setRunning_1 _isRunning)
     (let ()
       (let/ec jreturn
-        (set-field! f_runningP this _isRunning))))
+        (JR.set-field! f_runningP this _isRunning))))
     (define/public (jm_setThread_1 _thread)
     (let ()
       (let/ec jreturn (void))))
     (define/public (jm_setTargetLayer_1 _waypointLayer)
     (let ()
       (let/ec jreturn
-        (set-field! f_targetPathFindingLayer this _waypointLayer)
-        (send this jm_setPriority_0))))
+        (JR.set-field! f_targetPathFindingLayer this _waypointLayer)
+        (JR.send this jm_setPriority_0))))
     (define/public (jm_setPriority_0)
     (let ([_pathFindingLayer JR.null][_targetLayer JR.null][_distance JR.null][_distanceCategory JR.null])
       (let/ec jreturn
-        (set! _pathFindingLayer (get-field f_pathFindingLayer this))
-        (set! _targetLayer (get-field f_targetPathFindingLayer this))
+        (set! _pathFindingLayer (JR.get-field f_pathFindingLayer this))
+        (set! _targetLayer (JR.get-field f_targetPathFindingLayer this))
         (when (not (JR.null? _targetLayer))
             (begin
-            (set! _distance (send (get-field f_layerDistanceUtil this) jm_getDistance_2 _targetLayer _pathFindingLayer))
+            (set! _distance (JR.send (JR.get-field f_layerDistanceUtil this) jm_getDistance_2 _targetLayer _pathFindingLayer))
             (set! _distanceCategory (JR.idiv _distance 70))
-            (set-field! f_priorityP this _distanceCategory))))))
+            (JR.set-field! f_priorityP this _distanceCategory))))))
     (define/public (jm_getTargetLayer_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_targetPathFindingLayer this)))))
+        (jreturn (JR.get-field f_targetPathFindingLayer this)))))
     (define/public (jm_setUnitLayer_1 _unitLayer)
     (let ()
       (let/ec jreturn
-        (set-field! f_pathFindingLayer this _unitLayer))))
+        (JR.set-field! f_pathFindingLayer this _unitLayer))))
     (define/public (jm_getPriority_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_priorityP this)))))
+        (jreturn (JR.get-field f_priorityP this)))))
     (define/public (jm_isDone_0)
     (let ()
       (let/ec jreturn
@@ -83,6 +84,7 @@
     (let ()
       (let/ec jreturn (void))))))
 (define (WaypointPathRunnableBase.jclassValue) WaypointPathRunnableBase%)
+(JR.registerType "WaypointPathRunnableBase" WaypointPathRunnableBase%)
 
 (define (WaypointPathRunnableBase.jinit_0 this)
     (set-field! f_layerDistanceUtil this (LayerDistanceUtil.jm_getInstance_0))

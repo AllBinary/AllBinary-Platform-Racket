@@ -63,7 +63,6 @@
 
 (define MineLayer.jcell_NAME 'jnone)
 (define (MineLayer.jstatic_NAME)
-  (JR.clinitChain SimpleWeaponLayer%)
   (when (eq? MineLayer.jcell_NAME 'jnone) (set! MineLayer.jcell_NAME "MineLayer"))
   MineLayer.jcell_NAME)
 (define (MineLayer.jsetstatic_NAME value)

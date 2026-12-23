@@ -1,72 +1,65 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.input.automation.module.generic
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.input.automation.module.generic
 
-local InputAutomationModuleFactoryInterface = require("org.allbinary.input.automation.module.InputAutomationModuleFactoryInterface")
-local InputAutomationModuleServiceFactory = require("org.allbinary.input.automation.module.osgi.InputAutomationModuleServiceFactory")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
+(require racket/class racket/lazy-require
+  "../../../../../../allbinary_java.rkt"
+  "../../../../../../org/allbinary/input/automation/module/osgi/InputAutomationModuleServiceFactory.rkt")
+(lazy-require ["../../../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["./GenericModuleFactory.rkt" (GenericModuleFactory.jnew_0)])
+(provide (all-defined-out))
+(provide (all-from-out "../../../../../../org/allbinary/input/automation/module/osgi/InputAutomationModuleServiceFactory.rkt"))
 
-local function java_new_array(default, size, ...)
-    local array = {n = size}
-    for index = 1, size do
-        if select("#", ...) > 0 then array[index] = java_new_array(default, ...) else array[index] = default end
-    end
-    return array
-end
+(define InputAutomationGenericModuleServiceFactory%
+  (class InputAutomationModuleServiceFactory%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.input.automation.module.generic.InputAutomationGenericModuleServiceFactory")))
+(define (InputAutomationGenericModuleServiceFactory.jclassValue) InputAutomationGenericModuleServiceFactory%)
+(JR.registerType "InputAutomationGenericModuleServiceFactory" InputAutomationGenericModuleServiceFactory%)
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(JR.registerClass! InputAutomationGenericModuleServiceFactory% InputAutomationModuleServiceFactory% #f)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define InputAutomationGenericModuleServiceFactory.jcell_inputAutomationGenericModuleServiceFactory 'jnone)
+(define (InputAutomationGenericModuleServiceFactory.jstatic_inputAutomationGenericModuleServiceFactory)
+  (JR.clinitChain InputAutomationModuleServiceFactory%)
+  (when (eq? InputAutomationGenericModuleServiceFactory.jcell_inputAutomationGenericModuleServiceFactory 'jnone) (set! InputAutomationGenericModuleServiceFactory.jcell_inputAutomationGenericModuleServiceFactory (InputAutomationGenericModuleServiceFactory.jnew_0)))
+  InputAutomationGenericModuleServiceFactory.jcell_inputAutomationGenericModuleServiceFactory)
+(define (InputAutomationGenericModuleServiceFactory.jsetstatic_inputAutomationGenericModuleServiceFactory value)
+  (JR.clinitChain InputAutomationModuleServiceFactory%) (set! InputAutomationGenericModuleServiceFactory.jcell_inputAutomationGenericModuleServiceFactory value))
 
-local InputAutomationGenericModuleServiceFactory = {}
-InputAutomationGenericModuleServiceFactory.__index = InputAutomationGenericModuleServiceFactory
-InputAutomationGenericModuleServiceFactory.className = "InputAutomationGenericModuleServiceFactory"
-setmetatable(InputAutomationGenericModuleServiceFactory, {__index = InputAutomationModuleServiceFactory})
+(define (InputAutomationGenericModuleServiceFactory.jinit_0 this)
+  (InputAutomationModuleServiceFactory.jinit_0 this)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (let ([_inputAutomationModuleInterfaceArray JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this (JR.get-field f_CONSTRUCTOR (JR.get-field f_commonStrings this)) _e)))])
+            (set! _inputAutomationModuleInterfaceArray (JR.newArray JR.null 1))
+            (vector-set! _inputAutomationModuleInterfaceArray 0 (GenericModuleFactory.jnew_0))
+            (JR.send this jm_setInputAutomationModuleInterfaceArray_1 _inputAutomationModuleInterfaceArray)))))
+(define (InputAutomationGenericModuleServiceFactory.jnew_0)
+  (JR.clinitChain InputAutomationModuleServiceFactory%)
+  (define this (new InputAutomationGenericModuleServiceFactory% [jclass "InputAutomationGenericModuleServiceFactory"]))
+  (InputAutomationGenericModuleServiceFactory.jinit_0 this)
+  this)
 
-function InputAutomationGenericModuleServiceFactory:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-end
-
-
-function InputAutomationGenericModuleServiceFactory.new()
-    local self = setmetatable(InputAutomationModuleServiceFactory.new(), InputAutomationGenericModuleServiceFactory)
-    self:_init_fields()
-        local try_ok, try_error = pcall(function()
-            local inputAutomationModuleInterfaceArray = java_new_array(nil, 1)
-            inputAutomationModuleInterfaceArray[1] = GenericModuleFactory.new()
-            self:setInputAutomationModuleInterfaceArray(inputAutomationModuleInterfaceArray)
-        end)
-        if not try_ok then
-            local e = try_error
-            self.logUtil:put(self.commonStrings.EXCEPTION, self, self.commonStrings.CONSTRUCTOR, e)
-        end
-    return self
-end
+(define (InputAutomationGenericModuleServiceFactory.jm_getInstance_0)
+  (JR.clinitChain InputAutomationModuleServiceFactory%)
+    (let ()
+      (let/ec jreturn
+        (jreturn (InputAutomationGenericModuleServiceFactory.jstatic_inputAutomationGenericModuleServiceFactory)))))
 
 
-function InputAutomationGenericModuleServiceFactory.getInstance()
-        return InputAutomationGenericModuleServiceFactory.inputAutomationGenericModuleServiceFactory
-end
-
-InputAutomationGenericModuleServiceFactory.inputAutomationGenericModuleServiceFactory = InputAutomationGenericModuleServiceFactory.new()
-
-return InputAutomationGenericModuleServiceFactory
 

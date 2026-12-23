@@ -1,65 +1,61 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.input.automation.module.generic
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.input.automation.module.generic
 
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
-local ProfileActionScriptConditionInterface = require("org.allbinary.input.automation.actions.script.condition.ProfileActionScriptConditionInterface")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
+(require racket/class racket/lazy-require
+  "../../../../../../allbinary_java.rkt"
+  "../../../../../../java/lang/Long.rkt")
+(lazy-require ["../../../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define CaptureWorkerUtil%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.input.automation.module.generic.CaptureWorkerUtil")
+    (field [f_logUtil JR.null])))
+(define (CaptureWorkerUtil.jclassValue) CaptureWorkerUtil%)
+(JR.registerType "CaptureWorkerUtil" CaptureWorkerUtil%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define (CaptureWorkerUtil.jinit_0 this)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (let ()
+      (let/ec jreturn (void))))
+(define (CaptureWorkerUtil.jnew_0)
+  (define this (new CaptureWorkerUtil% [jclass "CaptureWorkerUtil"]))
+  (CaptureWorkerUtil.jinit_0 this)
+  this)
 
-local CaptureWorkerUtil = {}
-CaptureWorkerUtil.__index = CaptureWorkerUtil
-CaptureWorkerUtil.className = "CaptureWorkerUtil"
+(define (CaptureWorkerUtil.jm_processProfileActionConditions_2 _vector _frame)
+    (let ([_logUtil JR.null][_commonStrings JR.null][_size JR.null][_profileActionConditionInterface JR.null][_index JR.null])
+      (let/ec jreturn
+        (set! _logUtil (LogUtil.jm_getInstance_0))
+        (set! _commonStrings (CommonStrings.jm_getInstance_0))
+        (JR.send _logUtil jm_putF_3 (JR.get-field f_START _commonStrings) "CaptureWorkerUtil" "processProfileActionConditions")
+        (set! _size (JR.send _vector jm_size_0))
+        (begin
+            (set! _index 0)
+            (let/ec jbreak (let jloop () (when (< _index _size)
+                (let/ec jcontinue
+            (set! _profileActionConditionInterface (JR.send _vector jm_get_1 _index))
+            (if (JR.send _profileActionConditionInterface jm_shouldProcess_1 _frame)
+                (begin
+                (JR.send _profileActionConditionInterface jm_process_1 _frame))
+                (begin
+                (void))))
+                (set! _index (JR.i32 (+ _index 1))) (jloop))))))))
 
-function CaptureWorkerUtil:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-end
 
-
-function CaptureWorkerUtil.new()
-    local self = setmetatable({}, CaptureWorkerUtil)
-    self:_init_fields()
-    return self
-end
-
-
--- throws Exception
-function CaptureWorkerUtil.processProfileActionConditions(vector, frame)
-        local logUtil = LogUtil.getInstance()
-        local commonStrings = CommonStrings.getInstance()
-        logUtil:putF(commonStrings.START, "CaptureWorkerUtil", "processProfileActionConditions")
-        local size = vector:size()
-        for index = 0, size - 1 do
-            local profileActionConditionInterface = vector:get(index)
-            if profileActionConditionInterface:shouldProcess(frame) then
-                profileActionConditionInterface:process(frame)
-            else
-            end
-        end
-end
-
-return CaptureWorkerUtil
 

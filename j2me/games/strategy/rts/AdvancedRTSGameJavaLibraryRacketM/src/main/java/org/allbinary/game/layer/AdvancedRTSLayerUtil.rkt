@@ -23,13 +23,15 @@
 (define AdvancedRTSLayerUtil%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.layer.AdvancedRTSLayerUtil")
     (define/public (jm_createFakeRTSLayerHashtable_1 _baseRaceTrackGeographicMap)
     (let ([_hashtable JR.null])
       (let/ec jreturn
-        (set! _hashtable (send (RTSLayerUtil.jm_getInstance_0) jm_createFakeRTSLayerHashtable_1 _baseRaceTrackGeographicMap))
-        (send _hashtable jm_put_2 (WorkWaypoint.jstatic_ID) (send (SmallIntegerSingletonFactory.jm_getInstance_0) jm_getAt_1 50))
+        (set! _hashtable (JR.send (RTSLayerUtil.jm_getInstance_0) jm_createFakeRTSLayerHashtable_1 _baseRaceTrackGeographicMap))
+        (JR.send _hashtable jm_put_2 (WorkWaypoint.jstatic_ID) (JR.send (SmallIntegerSingletonFactory.jm_getInstance_0) jm_getAt_1 50))
         (jreturn _hashtable))))))
 (define (AdvancedRTSLayerUtil.jclassValue) AdvancedRTSLayerUtil%)
+(JR.registerType "AdvancedRTSLayerUtil" AdvancedRTSLayerUtil%)
 
 (define AdvancedRTSLayerUtil.jcell_instance 'jnone)
 (define (AdvancedRTSLayerUtil.jstatic_instance)

@@ -1,59 +1,60 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.logic.java.anyType
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.java.anyType
 
--- local Method = require("java.lang.reflect.Method")
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
+(require racket/class racket/lazy-require
+  "../../../../../allbinary_java.rkt")
+(lazy-require ["../../../../../org/allbinary/logic/string/StringMaker.rkt" (StringMaker.jnew_0)])
+(lazy-require ["./ParamsUtil.rkt" (ParamsUtil.jm_viewParams_1)])
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define MethodUtil%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.java.anyType.MethodUtil")))
+(define (MethodUtil.jclassValue) MethodUtil%)
+(JR.registerType "MethodUtil" MethodUtil%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define (MethodUtil.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
+(define (MethodUtil.jnew_0)
+  (define this (new MethodUtil% [jclass "MethodUtil"]))
+  (MethodUtil.jinit_0 this)
+  this)
 
-local MethodUtil = {}
-MethodUtil.__index = MethodUtil
-MethodUtil.className = "MethodUtil"
+(define (MethodUtil.jm_viewAll_2 _myClass _lineBreak)
+    (let ([_stringBuffer JR.null][_method JR.null][_index JR.null])
+      (let/ec jreturn
+        (set! _stringBuffer (StringMaker.jnew_0))
+        (set! _method (JR.send _myClass jm_getMethods_0))
+        (JR.send _stringBuffer jm_append_1 "Methods: ")
+        (JR.send _stringBuffer jm_append_1 _lineBreak)
+        (begin
+            (set! _index 0)
+            (let/ec jbreak (let jloop () (when (< _index (JR.length _method))
+                (let/ec jcontinue
+            (JR.send _stringBuffer jm_append_1 (JR.send (JR.send (vector-ref _method _index) jm_getReturnType_0) jm_getName_0))
+            (JR.send _stringBuffer jm_append_1 " ")
+            (JR.send _stringBuffer jm_append_1 (JR.send (vector-ref _method _index) jm_getName_0))
+            (JR.send _stringBuffer jm_append_1 "(")
+            (ParamsUtil.jm_viewParams_1 (JR.send (vector-ref _method _index) jm_getParameterTypes_0))
+            (JR.send _stringBuffer jm_append_1 ")")
+            (JR.send _stringBuffer jm_append_1 _lineBreak))
+                (set! _index (JR.i32 (+ _index 1))) (jloop)))))
+        (jreturn (JR.send _stringBuffer jm_toString_0)))))
 
 
-function MethodUtil.new()
-    local self = setmetatable({}, MethodUtil)
-    return self
-end
-
-
-function MethodUtil.viewAll(myClass, lineBreak)
-        local stringBuffer = StringMaker.new()
-        local method = myClass:getMethods()
-        stringBuffer:append("Methods: ")
-        stringBuffer:append(lineBreak)
-        for index = 0, (method.n or #method) - 1 do
-            stringBuffer:append(method[index + 1]:getReturnType():getName())
-            stringBuffer:append(" ")
-            stringBuffer:append(method[index + 1]:getName())
-            stringBuffer:append("(")
-            ParamsUtil.viewParams(method[index + 1]:getParameterTypes())
-            stringBuffer:append(")")
-            stringBuffer:append(lineBreak)
-        end
-        return tostring(stringBuffer)
-end
-
-return MethodUtil
 

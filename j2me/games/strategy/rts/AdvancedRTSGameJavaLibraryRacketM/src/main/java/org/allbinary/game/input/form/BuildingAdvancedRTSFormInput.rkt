@@ -34,6 +34,7 @@
 (define BuildingAdvancedRTSFormInput%
   (class BuildingRTSFormInput%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.input.form.BuildingAdvancedRTSFormInput")
     (field [f_atLeastOneHouseGameNotificationEvent JR.null])
     (field [f_BUILD_BUILDING_RTS_LAYER_EVENT JR.null])
     (define/override (jm_setAllBinaryGameLayerManager_1 _allBinaryGameLayerManager)
@@ -41,12 +42,12 @@
       (let/ec jreturn
         (super jm_setAllBinaryGameLayerManager_1 _allBinaryGameLayerManager)
         (set! _geographicMapCompositeInterface _allBinaryGameLayerManager)
-        (set! _geographicMapInterface (vector-ref (send _geographicMapCompositeInterface jm_getGeographicMapInterface_0) 0))
-        (send (get-field f_atLeastOneHouseGameNotificationEvent this) jm_setBasicColorP_1 (send _geographicMapInterface jm_getForegroundBasicColor_0)))))
+        (set! _geographicMapInterface (vector-ref (JR.send _geographicMapCompositeInterface jm_getGeographicMapInterface_0) 0))
+        (JR.send (JR.get-field f_atLeastOneHouseGameNotificationEvent this) jm_setBasicColorP_1 (JR.send _geographicMapInterface jm_getForegroundBasicColor_0)))))
     (define/override (jm_isPositionBlocked_0)
     (let ()
       (let/ec jreturn
-        (if (or (send (DropCellPositionHistory.jm_getInstance_0) jm_isCellPositionWithDrop_1 (send this jm_getSelectedGeographicCellPosition_0)) (send (WaypointCellPositionHistory.jm_getInstance_0) jm_isCellPositionWithDrop_1 (send this jm_getSelectedGeographicCellPosition_0)))
+        (if (or (JR.send (DropCellPositionHistory.jm_getInstance_0) jm_isCellPositionWithDrop_1 (JR.send this jm_getSelectedGeographicCellPosition_0)) (JR.send (WaypointCellPositionHistory.jm_getInstance_0) jm_isCellPositionWithDrop_1 (JR.send this jm_getSelectedGeographicCellPosition_0)))
             (begin
             (jreturn #t))
             (begin
@@ -55,26 +56,27 @@
     (let ([_advancedRTSPlayerLayerInterface JR.null][_advancedPlayerOwnedRTSLayers JR.null][_totalHouses JR.null])
       (let/ec jreturn
         (set! _advancedRTSPlayerLayerInterface _rtsPlayerLayerInterface)
-        (set! _advancedPlayerOwnedRTSLayers (send _advancedRTSPlayerLayerInterface jm_getAdvancedPlayerOwnedRTSLayers_0))
-        (set! _totalHouses (JR.className (send _advancedPlayerOwnedRTSLayers jm_getHouseList_0)))
-        (when (and (< _totalHouses 1) (< (JR.className (send _layerInterface jm_getName_0)) 0))
+        (set! _advancedPlayerOwnedRTSLayers (JR.send _advancedRTSPlayerLayerInterface jm_getAdvancedPlayerOwnedRTSLayers_0))
+        (set! _totalHouses (JR.send (JR.send _advancedPlayerOwnedRTSLayers jm_getHouseList_0) jm_size_0))
+        (when (and (< _totalHouses 1) (< (JR.send (JR.send _layerInterface jm_getName_0) jm_indexOf_1 " House") 0))
             (begin
-            (send _rtsPlayerLayerInterface jm_add_1 (ErrorSound.jm_getInstance_0))
-            (when (not (send _rtsPlayerLayerInterface jm_implmentsArtificialIntelligenceCompositeInterface_0))
+            (JR.send _rtsPlayerLayerInterface jm_add_1 (ErrorSound.jm_getInstance_0))
+            (when (not (JR.send _rtsPlayerLayerInterface jm_implmentsArtificialIntelligenceCompositeInterface_0))
                 (begin
-                (send (GameNotificationEventHandler.jm_getInstance_0) jm_fireEvent_1 (get-field f_atLeastOneHouseGameNotificationEvent this))))
+                (JR.send (GameNotificationEventHandler.jm_getInstance_0) jm_fireEvent_1 (JR.get-field f_atLeastOneHouseGameNotificationEvent this))))
             (jreturn #f)))
         (jreturn (super jm_isBuildAttemptValid_2 _rtsPlayerLayerInterface _layerInterface)))))
     (define/override (jm_add_3 _rtsPlayerLayerInterface _layerManager _layerInterface)
     (let ()
       (let/ec jreturn
-        (send (get-field f_BUILD_BUILDING_RTS_LAYER_EVENT this) jm_setRtsLayer_1 _layerInterface)
-        (send (BuildingEventHandler.jm_getInstance_0) jm_fireEvent_1 (get-field f_BUILD_BUILDING_RTS_LAYER_EVENT this))
-        (when (send _rtsPlayerLayerInterface jm_isLocalPlayer_0)
+        (JR.send (JR.get-field f_BUILD_BUILDING_RTS_LAYER_EVENT this) jm_setRtsLayer_1 _layerInterface)
+        (JR.send (BuildingEventHandler.jm_getInstance_0) jm_fireEvent_1 (JR.get-field f_BUILD_BUILDING_RTS_LAYER_EVENT this))
+        (when (JR.send _rtsPlayerLayerInterface jm_isLocalPlayer_0)
             (begin
-            (send (LocalPlayerBuildingEventHandler.jm_getInstance_0) jm_fireEvent_1 (get-field f_BUILD_BUILDING_RTS_LAYER_EVENT this))))
+            (JR.send (LocalPlayerBuildingEventHandler.jm_getInstance_0) jm_fireEvent_1 (JR.get-field f_BUILD_BUILDING_RTS_LAYER_EVENT this))))
         (super jm_add_3 _rtsPlayerLayerInterface _layerManager _layerInterface))))))
 (define (BuildingAdvancedRTSFormInput.jclassValue) BuildingAdvancedRTSFormInput%)
+(JR.registerType "BuildingAdvancedRTSFormInput" BuildingAdvancedRTSFormInput%)
 
 (JR.registerClass! BuildingAdvancedRTSFormInput% BuildingRTSFormInput% #f)
 
@@ -86,7 +88,7 @@
       (let/ec jreturn
         (void)
         (set! _basicColorFactory (BasicColorFactory.jm_getInstance_0))
-        (set-field! f_atLeastOneHouseGameNotificationEvent this (GameNotificationEvent.jnew_5 this "Build At Least One House First" (send (SmallIntegerSingletonFactory.jm_getInstance_0) jm_getAt_1 2) (get-field f_WHITE _basicColorFactory) (get-field f_FALSE (BooleanFactory.jm_getInstance_0)))))))
+        (JR.set-field! f_atLeastOneHouseGameNotificationEvent this (GameNotificationEvent.jnew_5 this "Build At Least One House First" (JR.send (SmallIntegerSingletonFactory.jm_getInstance_0) jm_getAt_1 2) (JR.get-field f_WHITE _basicColorFactory) (JR.get-field f_FALSE (BooleanFactory.jm_getInstance_0)))))))
 (define (BuildingAdvancedRTSFormInput.jnew_2 _groupInterface _isUnitProducer)
   (JR.clinitChain BuildingRTSFormInput%)
   (define this (new BuildingAdvancedRTSFormInput% [jclass "BuildingAdvancedRTSFormInput"]))

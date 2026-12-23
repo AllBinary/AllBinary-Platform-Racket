@@ -52,7 +52,7 @@
     (define/public (jm_run_0)
     (let ([_commonStrings JR.null])
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (set! _commonStrings (CommonStrings.jm_getInstance_0))
             (PreLogUtil.jm_put_3 (JR.get-field f_EXCEPTION _commonStrings) this (JR.get-field f_RUN _commonStrings))))])
             (JR.send (JR.get-field f_player this) jm_start_0)))))))

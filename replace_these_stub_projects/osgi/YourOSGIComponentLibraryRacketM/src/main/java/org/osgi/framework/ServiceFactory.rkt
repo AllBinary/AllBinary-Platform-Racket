@@ -1,22 +1,24 @@
--- Generated Code Do Not Modify
--- package org.osgi.framework
+#lang racket/base
+;; Generated Code Do Not Modify
+;; package org.osgi.framework
+
+(require racket/class racket/lazy-require
+  "../../../allbinary_java.rkt")
+(provide (all-defined-out))
+
+(define ServiceFactory%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.osgi.framework.ServiceFactory")))
+(define (ServiceFactory.jclassValue) ServiceFactory%)
+(JR.registerType "ServiceFactory" ServiceFactory%)
+
+(define (ServiceFactory.jinit_0 this)
+  (void))
+(define (ServiceFactory.jnew_0)
+  (define this (new ServiceFactory% [jclass "ServiceFactory"]))
+  (ServiceFactory.jinit_0 this)
+  this)
 
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
-
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
--- Java interface
-local ServiceFactory = {}
-ServiceFactory.__index = ServiceFactory
-ServiceFactory.className = "ServiceFactory"
-
-return ServiceFactory
 

@@ -1,86 +1,75 @@
--- Generated Code Do Not Modify
--- package org.allbinary.graphics
+#lang racket/base
+;; Generated Code Do Not Modify
+;; package org.allbinary.graphics
 
--- local Image = require("javax.microedition.lcdui.Image")
-local DisposalUtil = require("org.allbinary.DisposalUtil")
-local PlatformBitmapBase = require("org.allbinary.platform.graphics.PlatformBitmapBase")
-local SwtImmutableImage = require("org.microemu.device.swt.SwtImmutableImage")
-local SwtMutableImage = require("org.microemu.device.swt.SwtMutableImage")
+(require racket/class racket/lazy-require
+  "../../../allbinary_java.rkt"
+  "../../../org/allbinary/platform/graphics/PlatformBitmapBase.rkt")
+(lazy-require ["../../../org/allbinary/DisposalUtil.rkt" (DisposalUtil.jm_getInstance_0)])
+(provide (all-defined-out))
+(provide (all-from-out "../../../org/allbinary/platform/graphics/PlatformBitmapBase.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define OpenGLBitmap%
+  (class PlatformBitmapBase%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.OpenGLBitmap")
+    (field [f_image JR.null])
+    (define/override (jm_getImage_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_image this)))))
+    (define/public (jm_getDepth_0)
+    (let ([_immutableImage JR.null][_mutableImage JR.null])
+      (let/ec jreturn
+        (if (JR.send (JR.get-field f_image this) jm_isMutable_0)
+            (begin
+            (set! _mutableImage (JR.get-field f_image this))
+            (jreturn (JR.send _mutableImage jm_getDepth_0)))
+            (begin
+            (set! _immutableImage (JR.get-field f_image this))
+            (jreturn (JR.send _immutableImage jm_getDepth_0)))))))
+    (define/public (jm_getPixels_7 _pixels _offset _stride _x _y _width _height)
+    (let ([_immutableImage JR.null][_mutableImage JR.null])
+      (let/ec jreturn
+        (if (JR.send (JR.get-field f_image this) jm_isMutable_0)
+            (begin
+            (set! _mutableImage (JR.get-field f_image this))
+            (JR.send _mutableImage jm_getRGB_7 _pixels _offset _stride _x _y _width _height))
+            (begin
+            (set! _immutableImage (JR.get-field f_image this))
+            (JR.send _immutableImage jm_getRGB_7 _pixels _offset _stride _x _y _width _height))))))
+    (define/public (jm_setPixels_7 _pixels _offset _stride _x _y _width _height)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_image this) jm_setRGB2_7 _pixels _offset _height _x _y _width _height))))
+    (define/override (jm_getWidth_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.send (JR.get-field f_image this) jm_getWidth_0)))))
+    (define/override (jm_getHeight_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.send (JR.get-field f_image this) jm_getHeight_0)))))
+    (define/public (jm_recycle_0)
+    (let ()
+      (let/ec jreturn
+        (JR.send (DisposalUtil.jm_getInstance_0) jm_disposeImage_1 (JR.get-field f_image this)))))))
+(define (OpenGLBitmap.jclassValue) OpenGLBitmap%)
+(JR.registerType "OpenGLBitmap" OpenGLBitmap%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! OpenGLBitmap% PlatformBitmapBase% #f)
 
-local OpenGLBitmap = {}
-OpenGLBitmap.__index = OpenGLBitmap
-OpenGLBitmap.className = "OpenGLBitmap"
-setmetatable(OpenGLBitmap, {__index = PlatformBitmapBase})
-
-function OpenGLBitmap:_init_fields()
-    self.image = nil
-end
-
-
-function OpenGLBitmap.new(bitmap)
-    local self = setmetatable(PlatformBitmapBase.new(), OpenGLBitmap)
-    self:_init_fields()
-        self.image = bitmap
-    return self
-end
-
-
-function OpenGLBitmap:getImage()
-        return self.image
-end
-
-
-function OpenGLBitmap:getDepth()
-        if self.image:isMutable() then
-            local mutableImage = self.image
-            return mutableImage:getDepth()
-        else
-            local immutableImage = self.image
-            return immutableImage:getDepth()
-        end
-end
-
-
-function OpenGLBitmap:getPixels(pixels, offset, stride, x, y, width, height)
-        if self.image:isMutable() then
-            local mutableImage = self.image
-            mutableImage:getRGB(pixels, offset, stride, x, y, width, height)
-        else
-            local immutableImage = self.image
-            immutableImage:getRGB(pixels, offset, stride, x, y, width, height)
-        end
-end
-
-
-function OpenGLBitmap:setPixels(pixels, offset, stride, x, y, width, height)
-        self.image:setRGB2(pixels, offset, height, x, y, width, height)
-end
-
-
-function OpenGLBitmap:getWidth()
-        return self.image:getWidth()
-end
-
-
-function OpenGLBitmap:getHeight()
-        return self.image:getHeight()
-end
+(define (OpenGLBitmap.jinit_1 this _bitmap)
+  (PlatformBitmapBase.jinit_0 this)
+    
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_image this _bitmap))))
+(define (OpenGLBitmap.jnew_1 _bitmap)
+  (JR.clinitChain PlatformBitmapBase%)
+  (define this (new OpenGLBitmap% [jclass "OpenGLBitmap"]))
+  (OpenGLBitmap.jinit_1 this _bitmap)
+  this)
 
 
-function OpenGLBitmap:recycle()
-        DisposalUtil.getInstance():disposeImage(self.image)
-end
-
-return OpenGLBitmap
 

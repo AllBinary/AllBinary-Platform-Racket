@@ -1,158 +1,144 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.animation.image
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.animation.image
 
-local Matrix = require("android.graphics.Matrix")
--- local Image = require("javax.microedition.lcdui.Image")
--- local Graphics = require("javax.microedition.lcdui.Graphics")
-local AngleInfo = require("org.allbinary.math.AngleInfo")
-local AnimationBehavior = require("org.allbinary.animation.AnimationBehavior")
-local BasicColor = require("org.allbinary.graphics.color.BasicColor")
-local AndroidImageUtil = require("org.allbinary.media.image.AndroidImageUtil")
-local ImageCopyUtil = require("org.allbinary.media.image.ImageCopyUtil")
-local ImageModifierUtil = require("org.allbinary.media.image.ImageModifierUtil")
-local ImageBaseRotationAnimation = require("org.allbinary.animation.image.ImageBaseRotationAnimation")
+(require racket/class racket/lazy-require
+  "../../../../allbinary_java.rkt"
+  "./ImageBaseRotationAnimation.rkt")
+(lazy-require ["../../../../android/graphics/Matrix.rkt" (Matrix.jnew_0)])
+(lazy-require ["../../../../org/allbinary/media/image/AndroidImageUtil.rkt" (AndroidImageUtil.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/media/image/ImageCopyUtil.rkt" (ImageCopyUtil.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/media/image/ImageModifierUtil.rkt" (ImageModifierUtil.jm_getInstanceOrCreate_0)])
+(provide (all-defined-out))
+(provide (all-from-out "./ImageBaseRotationAnimation.rkt"))
 
-local function java_new_array(default, size, ...)
-    local array = {n = size}
-    for index = 1, size do
-        if select("#", ...) > 0 then array[index] = java_new_array(default, ...) else array[index] = default end
-    end
-    return array
-end
+(define AllBinaryNoFlickerAndroidImageRotationAnimation%
+  (class ImageBaseRotationAnimation%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.animation.image.AllBinaryNoFlickerAndroidImageRotationAnimation")
+    (field [f_imageModifierUtil JR.null])
+    (field [f_androidImageUtil JR.null])
+    (field [f_matrix JR.null])
+    (field [f_halfWidth 0])
+    (field [f_halfHeight 0])
+    (field [f_increment 0])
+    (field [f_originalImage JR.null])
+    (field [f_twoImages JR.null])
+    (field [f_imageToShow JR.null])
+    (field [f_bufferedImageIndex 0])
+    (define/override (jm_setBasicColorP_1 _basicColor)
+    (let ([_changed JR.null])
+      (let/ec jreturn
+        (set! _changed #f)
+        (when (or (JR.null? (JR.send this jm_getBasicColorP_0)) (not (= (JR.valueCall (JR.send this jm_getBasicColorP_0) 'jm_intValue_0) (JR.valueCall _basicColor 'jm_intValue_0))))
+            (begin
+            (JR.send (JR.get-field f_imageModifierUtil this) jm_setColor_4 (JR.get-field f_originalImage this) (JR.get-field f_imageToShow this) 0 _basicColor)
+            (set! _changed #t)))
+        (super jm_setBasicColorP_1 _basicColor)
+        (when _changed
+            (begin
+            (JR.send (JR.get-field f_matrix this) jm_setRotate_3 (JR.f32 0.0) (JR.f32 (JR.get-field f_halfWidth this)) (JR.f32 (JR.get-field f_halfHeight this)))
+            (JR.send this jm_updateImage_0))))))
+    (define/override (jm_changeBasicColor_1 _basicColor)
+    (let ()
+      (let/ec jreturn
+        (JR.send this jm_setBasicColorP_1 _basicColor))))
+    (define/override (jm_setAlpha_1 _alpha)
+    (let ([_changed JR.null])
+      (let/ec jreturn
+        (set! _changed #f)
+        (when (not (eq? (JR.get-field f_alphaP this) _alpha))
+            (begin
+            (set! _changed #t)))
+        (super jm_setAlpha_1 _alpha)
+        (JR.send (JR.get-field f_imageModifierUtil this) jm_setAlpha_4 (JR.get-field f_originalImage this) (JR.get-field f_imageToShow this) 0 (JR.get-field f_alphaP this))
+        (when _changed
+            (begin
+            (JR.send (JR.get-field f_matrix this) jm_setRotate_3 (JR.f32 0.0) (JR.f32 (JR.get-field f_halfWidth this)) (JR.f32 (JR.get-field f_halfHeight this)))
+            (JR.send this jm_updateImage_0))))))
+    (define/override (jm_nextRotation_0)
+    (let ()
+      (let/ec jreturn
+        (super jm_nextRotation_0)
+        (JR.send (JR.get-field f_matrix this) jm_setRotate_3 (JR.f32 (JR.get-field f_increment this)) (JR.f32 (JR.get-field f_halfWidth this)) (JR.f32 (JR.get-field f_halfHeight this)))
+        (JR.send this jm_updateImage_0))))
+    (define/override (jm_previousRotation_0)
+    (let ()
+      (let/ec jreturn
+        (super jm_previousRotation_0)
+        (JR.send (JR.get-field f_matrix this) jm_setRotate_3 (JR.f32 (JR.i32 (- (JR.get-field f_increment this)))) (JR.f32 (JR.get-field f_halfWidth this)) (JR.f32 (JR.get-field f_halfHeight this)))
+        (JR.send this jm_updateImage_0))))
+    (define/public (jm_updateImage_0)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_androidImageUtil this) jm_rotate_4 (vector-ref (JR.get-field f_twoImages this) (JR.get-field f_bufferedImageIndex this)) (JR.get-field f_originalImage this) (JR.get-field f_matrix this) (JR.get-field f_paint (JR.get-field f_imageModifierUtil this)))
+        (JR.send this jm_swap_0))))
+    (define/override (jm_setFrame_1 _index)
+    (let ([_currentFrame JR.null][_newFrame JR.null])
+      (let/ec jreturn
+        (set! _currentFrame (JR.send (JR.get-field f_circularIndexUtil this) jm_getIndex_0))
+        (JR.send (JR.get-field f_circularIndexUtil this) jm_setIndex_1 _index)
+        (set! _newFrame (JR.send (JR.get-field f_circularIndexUtil this) jm_getIndex_0))
+        (JR.send (JR.get-field f_angleInfo this) jm_adjustAngle_1 _newFrame)
+        (JR.send (JR.get-field f_matrix this) jm_setRotate_3 (JR.f32 (* (JR.f32 (JR.i32 (- _newFrame _currentFrame))) (JR.f32 (JR.get-field f_increment this)))) (JR.f32 (JR.get-field f_halfWidth this)) (JR.f32 (JR.get-field f_halfHeight this)))
+        (JR.send this jm_updateImage_0))))
+    (define/public (jm_swap_0)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_imageToShow this (vector-ref (JR.get-field f_twoImages this) (JR.get-field f_bufferedImageIndex this)))
+        (if (= (JR.get-field f_bufferedImageIndex this) 0)
+            (begin
+            (JR.set-field! f_bufferedImageIndex this 1))
+            (begin
+            (JR.set-field! f_bufferedImageIndex this 0))))))
+    (define/override (jm_paintXY_3 _graphics _x _y)
+    (let ()
+      (let/ec jreturn
+        (JR.send _graphics jm_drawImage_4 (JR.get-field f_imageToShow this) _x _y (JR.get-field f_anchor this)))))))
+(define (AllBinaryNoFlickerAndroidImageRotationAnimation.jclassValue) AllBinaryNoFlickerAndroidImageRotationAnimation%)
+(JR.registerType "AllBinaryNoFlickerAndroidImageRotationAnimation" AllBinaryNoFlickerAndroidImageRotationAnimation%)
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(JR.registerClass! AllBinaryNoFlickerAndroidImageRotationAnimation% ImageBaseRotationAnimation% #f)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local AllBinaryNoFlickerAndroidImageRotationAnimation = {}
-AllBinaryNoFlickerAndroidImageRotationAnimation.__index = AllBinaryNoFlickerAndroidImageRotationAnimation
-AllBinaryNoFlickerAndroidImageRotationAnimation.className = "AllBinaryNoFlickerAndroidImageRotationAnimation"
-setmetatable(AllBinaryNoFlickerAndroidImageRotationAnimation, {__index = ImageBaseRotationAnimation})
-
-function AllBinaryNoFlickerAndroidImageRotationAnimation:_init_fields()
-    self.imageModifierUtil = ImageModifierUtil.getInstanceOrCreate()
-    self.androidImageUtil = AndroidImageUtil.getInstance()
-    self.matrix = Matrix.new()
-    self.halfWidth = nil
-    self.halfHeight = nil
-    self.increment = nil
-    self.originalImage = nil
-    self.twoImages = java_new_array(nil, 2)
-    self.imageToShow = nil
-    self.bufferedImageIndex = 0
-end
-
-
-function AllBinaryNoFlickerAndroidImageRotationAnimation.new(originalImage, image, angleInfo, totalAngle, animationBehavior)
-    local self = setmetatable(ImageBaseRotationAnimation.new(image, angleInfo, totalAngle, animationBehavior), AllBinaryNoFlickerAndroidImageRotationAnimation)
-    self:_init_fields()
-        -- super(...) made self above
-        self.originalImage = originalImage
-        self.halfWidth = (((image:getWidth()) // (1 << (1))))
-        self.halfHeight = (((image:getHeight()) // (1 << (1))))
-        self.increment = java_int((self.angleInfo:getAngleIncrementInfo():getAngleIncrement()))
-        self.imageToShow = image
-        self.twoImages[1] = image
-        self.twoImages[2] = ImageCopyUtil.getInstance():createImage(image)
-    return self
-end
-
-
-function AllBinaryNoFlickerAndroidImageRotationAnimation:setBasicColorP(basicColor)
-        local changed = false
-        if self:getBasicColorP() == nil or math.tointeger(self:getBasicColorP() // 1) ~= math.tointeger(basicColor // 1) then
-            self.imageModifierUtil:setColor(self.originalImage, self.imageToShow, 0, basicColor)
-            changed = true
-        end
-        ImageBaseRotationAnimation.setBasicColorP(self, basicColor)
-        if changed then
-            self.matrix:setRotate(0.0, (self.halfWidth + 0.0), (self.halfHeight + 0.0))
-            self:updateImage()
-        end
-end
-
-
-function AllBinaryNoFlickerAndroidImageRotationAnimation:changeBasicColor(basicColor)
-        self:setBasicColorP(basicColor)
-end
-
-
-function AllBinaryNoFlickerAndroidImageRotationAnimation:setAlpha(alpha)
-        local changed = false
-        if self.alphaP ~= alpha then
-            changed = true
-        end
-        ImageBaseRotationAnimation.setAlpha(self, alpha)
-        self.imageModifierUtil:setAlpha(self.originalImage, self.imageToShow, 0, self.alphaP)
-        if changed then
-            self.matrix:setRotate(0.0, (self.halfWidth + 0.0), (self.halfHeight + 0.0))
-            self:updateImage()
-        end
-end
-
-
-function AllBinaryNoFlickerAndroidImageRotationAnimation:nextRotation()
-        ImageBaseRotationAnimation.nextRotation(self)
-        self.matrix:setRotate((self.increment + 0.0), (self.halfWidth + 0.0), (self.halfHeight + 0.0))
-        self:updateImage()
-end
-
-
-function AllBinaryNoFlickerAndroidImageRotationAnimation:previousRotation()
-        ImageBaseRotationAnimation.previousRotation(self)
-        self.matrix:setRotate((-self.increment + 0.0), (self.halfWidth + 0.0), (self.halfHeight + 0.0))
-        self:updateImage()
-end
-
-
-function AllBinaryNoFlickerAndroidImageRotationAnimation:updateImage()
-        self.androidImageUtil:rotate(self.twoImages[self.bufferedImageIndex + 1], self.originalImage, self.matrix, self.imageModifierUtil.paint)
-        self:swap()
-end
-
-
-function AllBinaryNoFlickerAndroidImageRotationAnimation:setFrame(index)
-        local currentFrame = self.circularIndexUtil:getIndex()
-        self.circularIndexUtil:setIndex(index)
-        local newFrame = self.circularIndexUtil:getIndex()
-        self.angleInfo:adjustAngle(newFrame)
-        self.matrix:setRotate(((newFrame - currentFrame) + 0.0) * (self.increment + 0.0), (self.halfWidth + 0.0), (self.halfHeight + 0.0))
-        self:updateImage()
-end
-
-
-function AllBinaryNoFlickerAndroidImageRotationAnimation:swap()
-        self.imageToShow = self.twoImages[self.bufferedImageIndex + 1]
-        if self.bufferedImageIndex == 0 then
-            self.bufferedImageIndex = 1
-        else
-            self.bufferedImageIndex = 0
-        end
-end
+(define (AllBinaryNoFlickerAndroidImageRotationAnimation.jinit_5 this _originalImage _image _angleInfo _totalAngle _animationBehavior)
+  (ImageBaseRotationAnimation.jinit_4 this _image _angleInfo _totalAngle _animationBehavior)
+    (set-field! f_imageModifierUtil this (ImageModifierUtil.jm_getInstanceOrCreate_0))
+    (set-field! f_androidImageUtil this (AndroidImageUtil.jm_getInstance_0))
+    (set-field! f_matrix this (Matrix.jnew_0))
+    
+    
+    
+    
+    (set-field! f_twoImages this (JR.newArray JR.null 2))
+    
+    
+    (let ()
+      (let/ec jreturn
+        (void)
+        (JR.set-field! f_originalImage this _originalImage)
+        (JR.set-field! f_halfWidth this (arithmetic-shift (JR.send _image jm_getWidth_0) (- (bitwise-and 1 31))))
+        (JR.set-field! f_halfHeight this (arithmetic-shift (JR.send _image jm_getHeight_0) (- (bitwise-and 1 31))))
+        (JR.set-field! f_increment this (JR.castIntegral 'SHORT (JR.send (JR.send (JR.get-field f_angleInfo this) jm_getAngleIncrementInfo_0) jm_getAngleIncrement_0)))
+        (JR.set-field! f_imageToShow this _image)
+        (vector-set! (JR.get-field f_twoImages this) 0 _image)
+        (vector-set! (JR.get-field f_twoImages this) 1 (JR.send (ImageCopyUtil.jm_getInstance_0) jm_createImage_1 _image)))))
+(define (AllBinaryNoFlickerAndroidImageRotationAnimation.jnew_5 _originalImage _image _angleInfo _totalAngle _animationBehavior)
+  (JR.clinitChain ImageBaseRotationAnimation%)
+  (define this (new AllBinaryNoFlickerAndroidImageRotationAnimation% [jclass "AllBinaryNoFlickerAndroidImageRotationAnimation"]))
+  (AllBinaryNoFlickerAndroidImageRotationAnimation.jinit_5 this _originalImage _image _angleInfo _totalAngle _animationBehavior)
+  this)
 
 
-function AllBinaryNoFlickerAndroidImageRotationAnimation:paintXY(graphics, x, y)
-        graphics:drawImage(self.imageToShow, x, y, self.anchor)
-end
-
-return AllBinaryNoFlickerAndroidImageRotationAnimation
 

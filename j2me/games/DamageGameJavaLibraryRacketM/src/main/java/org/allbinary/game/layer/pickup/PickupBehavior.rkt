@@ -37,7 +37,7 @@
     (define/public (jm_doPickup_1 _pickupProcessorInterface)
     (let ([_healthInterfaceCompositeInterface JR.null][_commonStrings JR.null])
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (set! _commonStrings (CommonStrings.jm_getInstance_0))
             (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION _commonStrings) this "doPickup" _e)))])
             (set! _healthInterfaceCompositeInterface (JR.get-field f_ownerLayerInterface this))
@@ -47,7 +47,7 @@
     (define/public (jm_doPickupLayer_1 _pickupLayerInterface)
     (let ([_pickedUpLayerInterfaceFactoryInterface JR.null][_pickedUpLayerType JR.null][_pickedUpLayerTypeFactory JR.null][_pickupProcessorInterface JR.null][_collidableDestroyableDamageableLayer JR.null][_commonStrings JR.null])
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (set! _commonStrings (CommonStrings.jm_getInstance_0))
             (PreLogUtil.jm_putOE_4 (JR.get-field f_EXCEPTION _commonStrings) this "doPickup" _e)))])
             (set! _pickedUpLayerInterfaceFactoryInterface (JR.send _pickupLayerInterface jm_getPickedUpLayerInterfaceFactoryInterface_0))

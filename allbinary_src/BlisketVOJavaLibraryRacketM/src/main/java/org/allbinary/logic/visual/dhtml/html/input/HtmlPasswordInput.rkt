@@ -1,44 +1,48 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.logic.visual.dhtml.html.input
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.visual.dhtml.html.input
 
-local HtmlLengthInput = require("org.allbinary.logic.visual.dhtml.html.input.HtmlLengthInput")
+(require racket/class racket/lazy-require
+  "../../../../../../../allbinary_java.rkt"
+  "../../../../../../../java/lang/Integer.rkt"
+  "./HtmlLengthInput.rkt")
+(lazy-require ["./HtmlInputData.rkt" (HtmlInputData.jm_getInstance_0)])
+(provide (all-defined-out))
+(provide (all-from-out "./HtmlLengthInput.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define HtmlPasswordInput%
+  (class HtmlLengthInput%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.visual.dhtml.html.input.HtmlPasswordInput")))
+(define (HtmlPasswordInput.jclassValue) HtmlPasswordInput%)
+(JR.registerType "HtmlPasswordInput" HtmlPasswordInput%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! HtmlPasswordInput% HtmlLengthInput% #f)
 
-local HtmlPasswordInput = {}
-HtmlPasswordInput.__index = HtmlPasswordInput
-HtmlPasswordInput.className = "HtmlPasswordInput"
-setmetatable(HtmlPasswordInput, {__index = HtmlLengthInput})
+(define (HtmlPasswordInput.jinit_4 this _before _name _value _after)
+  (HtmlLengthInput.jinit_5 this _before (JR.get-field f_PASSWORD (HtmlInputData.jm_getInstance_0)) _name _value _after)
+    (let ()
+      (let/ec jreturn
+        (void)
+        (JR.send this jm_setSize_1 32)
+        (JR.send this jm_setMaxLength_1 128))))
+(define (HtmlPasswordInput.jnew_4 _before _name _value _after)
+  (JR.clinitChain HtmlLengthInput%)
+  (define this (new HtmlPasswordInput% [jclass "HtmlPasswordInput"]))
+  (HtmlPasswordInput.jinit_4 this _before _name _value _after)
+  this)
 
 
-function HtmlPasswordInput.new(before, name, value, after)
-    local self = setmetatable(HtmlLengthInput.new(before, HtmlInputData.getInstance().PASSWORD, name, value, after), HtmlPasswordInput)
-        -- super(...) made self above
-        self:setSize(32)
-        self:setMaxLength(128)
-    return self
-end
-
-return HtmlPasswordInput
 

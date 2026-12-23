@@ -21,9 +21,11 @@
 (define SelectRTSLayerVisitorFactoryInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.input.SelectRTSLayerVisitorFactoryInterface")
     (define/public (jm_create_1 _selectedRTSLayersPlayerGameInput)
       (raise (JR.newException "AbstractMethodError" "create")))))
 (define (SelectRTSLayerVisitorFactoryInterface.jclassValue) SelectRTSLayerVisitorFactoryInterface%)
+(JR.registerType "SelectRTSLayerVisitorFactoryInterface" SelectRTSLayerVisitorFactoryInterface%)
 
 (define (SelectRTSLayerVisitorFactoryInterface.jinit_0 this)
   (void))

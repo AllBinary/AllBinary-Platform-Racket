@@ -27,37 +27,39 @@
 (define PathFindingNodeCost%
   (class PathFindingNode%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.graphics.geography.pathfinding.PathFindingNodeCost")
     (field [f_commonSeps JR.null])
     (field [f_pathFindingNodeCostInfoP JR.null])
     (define/public (jm_getPathFindingNodeCostInfo_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_pathFindingNodeCostInfoP this)))))
+        (jreturn (JR.get-field f_pathFindingNodeCostInfoP this)))))
     (define/public (jm_setPathFindingNodeCostInfo_1 _pathFindingNodeCostInfo)
     (let ()
       (let/ec jreturn
-        (set-field! f_pathFindingNodeCostInfoP this _pathFindingNodeCostInfo))))
+        (JR.set-field! f_pathFindingNodeCostInfoP this _pathFindingNodeCostInfo))))
     (define/public (jm_compareTo_1 _pathFindingNodeCost)
     (let ()
       (let/ec jreturn
-        (jreturn (send (get-field f_pathFindingNodeCostInfoP this) jm_compareTo_1 (get-field f_pathFindingNodeCostInfoP _pathFindingNodeCost))))))
+        (jreturn (JR.send (JR.get-field f_pathFindingNodeCostInfoP this) jm_compareTo_1 (JR.get-field f_pathFindingNodeCostInfoP _pathFindingNodeCost))))))
     (define/override (jm_toString_0)
     (let ([_stringBuffer JR.null][_pathFindingNode JR.null])
       (let/ec jreturn
         (set! _stringBuffer (StringMaker.jnew_0))
-        (send _stringBuffer jm_append_1 (JR.className this))
-        (send _stringBuffer jm_append_1 (get-field f_COLON_SEP (CommonLabels.jm_getInstance_0)))
-        (send _stringBuffer jm_append_1 (send (send this jm_getPathFindingNodeCostInfo_0) jm_toString_0))
-        (send _stringBuffer jm_append_1 " Path: ")
-        (send _stringBuffer jm_append_1 (JR.toString (get-field f_geographicMapCellPosition this)))
-        (set! _pathFindingNode (get-field f_parent this))
+        (JR.send _stringBuffer jm_append_1 (JR.javaClass this))
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_COLON_SEP (CommonLabels.jm_getInstance_0)))
+        (JR.send _stringBuffer jm_append_1 (JR.send (JR.send this jm_getPathFindingNodeCostInfo_0) jm_toString_0))
+        (JR.send _stringBuffer jm_append_1 " Path: ")
+        (JR.send _stringBuffer jm_append_1 (JR.toString (JR.get-field f_geographicMapCellPosition this)))
+        (set! _pathFindingNode (JR.get-field f_parent this))
         (let/ec jbreak (let jloop () (when (not (JR.null? _pathFindingNode))
                 (let/ec jcontinue
-            (send _stringBuffer jm_append_1 (JR.toString (get-field f_geographicMapCellPosition _pathFindingNode)))
-            (send _stringBuffer jm_append_1 (get-field f_SPACE (get-field f_commonSeps this)))
-            (set! _pathFindingNode (get-field f_parent _pathFindingNode))) (jloop))))
-        (jreturn (send _stringBuffer jm_toString_0)))))))
+            (JR.send _stringBuffer jm_append_1 (JR.toString (JR.get-field f_geographicMapCellPosition _pathFindingNode)))
+            (JR.send _stringBuffer jm_append_1 (JR.get-field f_SPACE (JR.get-field f_commonSeps this)))
+            (set! _pathFindingNode (JR.get-field f_parent _pathFindingNode))) (jloop))))
+        (jreturn (JR.send _stringBuffer jm_toString_0)))))))
 (define (PathFindingNodeCost.jclassValue) PathFindingNodeCost%)
+(JR.registerType "PathFindingNodeCost" PathFindingNodeCost%)
 
 (JR.registerClass! PathFindingNodeCost% PathFindingNode% #f)
 
@@ -76,11 +78,11 @@
     (let ()
       (let/ec jreturn
         (void)
-        (set-field! f_pathFindingNodeCostInfoP this _pathFindingNodeCostInfo)
-        (when (JR.null? (get-field f_geographicMapCellPosition this))
+        (JR.set-field! f_pathFindingNodeCostInfoP this _pathFindingNodeCostInfo)
+        (when (JR.null? (JR.get-field f_geographicMapCellPosition this))
             (begin
             (raise (JR.newException "Exception" "No GeographicMapCellPosition"))))
-        (when (JR.null? (send this jm_getPathFindingNodeCostInfo_0))
+        (when (JR.null? (JR.send this jm_getPathFindingNodeCostInfo_0))
             (begin
             (raise (JR.newException "Exception" "No PathFindingNodeCostInfo")))))))
 (define (PathFindingNodeCost.jnew_3 _parent _geographicMapCellPosition _pathFindingNodeCostInfo)

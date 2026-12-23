@@ -1,79 +1,69 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.media.image.io
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.media.image.io
 
--- local BufferedImage = require("java.awt.image.BufferedImage")
--- local IIOImage = require("javax.imageio.IIOImage")
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local CacheableInterface = require("org.allbinary.logic.util.cache.CacheableInterface")
+(require racket/class racket/lazy-require
+  "../../../../../allbinary_java.rkt"
+  "../../../../../java/awt/image/BufferedImage.rkt"
+  "../../../../../org/allbinary/logic/util/cache/CacheableInterface.rkt")
+(lazy-require ["../../../../../org/allbinary/logic/string/StringMaker.rkt" (StringMaker.jnew_0)])
+(provide (all-defined-out))
+(provide (all-from-out "../../../../../org/allbinary/logic/util/cache/CacheableInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define IIOImageCacheable%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.image.io.IIOImageCacheable")
+    (field [f_key JR.null])
+    (field [f_iioImage JR.null])
+    (define/public (jm_getKey_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_key this)))))
+    (define/public (jm_setBufferedImage_1 _bufferedImage)
+    (let ()
+      (let/ec jreturn
+        (JR.send this jm_setIioImage_1 (IIOImage.jnew_3 _bufferedImage JR.null JR.null)))))
+    (define/public (jm_getIioImage_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_iioImage this)))))
+    (define/public (jm_setIioImage_1 _iioImage)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_iioImage this _iioImage))))
+    (define/override (jm_toString_0)
+    (let ([_stringBuffer JR.null])
+      (let/ec jreturn
+        (set! _stringBuffer (StringMaker.jnew_0))
+        (JR.send _stringBuffer jm_append_1 (JR.javaClass this))
+        (JR.send _stringBuffer jm_append_1 " Reusable IIOImage")
+        (jreturn (JR.send _stringBuffer jm_toString_0)))))))
+(define (IIOImageCacheable.jclassValue) IIOImageCacheable%)
+(JR.registerType "IIOImageCacheable" IIOImageCacheable%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local IIOImageCacheable = {}
-IIOImageCacheable.__index = IIOImageCacheable
-IIOImageCacheable.className = "IIOImageCacheable"
-
-function IIOImageCacheable:_init_fields()
-    self.key = nil
-    self.iioImage = nil
-end
-
-
-function IIOImageCacheable.new(key)
-    local self = setmetatable({}, IIOImageCacheable)
-    self:_init_fields()
-        self.key = key
-    return self
-end
-
-
-function IIOImageCacheable:getKey()
-        return self.key
-end
-
-
-function IIOImageCacheable:setBufferedImage(bufferedImage)
-        self:setIioImage(IIOImage.new(bufferedImage, nil, nil))
-end
-
-
-function IIOImageCacheable:getIioImage()
-        return self.iioImage
-end
-
-
-function IIOImageCacheable:setIioImage(iioImage)
-        self.iioImage = iioImage
-end
+(define (IIOImageCacheable.jinit_1 this _key)
+    
+    
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_key this _key))))
+(define (IIOImageCacheable.jnew_1 _key)
+  (define this (new IIOImageCacheable% [jclass "IIOImageCacheable"]))
+  (IIOImageCacheable.jinit_1 this _key)
+  this)
 
 
-function IIOImageCacheable:toString()
-        local stringBuffer = StringMaker.new()
-        stringBuffer:append(getmetatable(self).className)
-        stringBuffer:append(" Reusable IIOImage")
-        return tostring(stringBuffer)
-end
-IIOImageCacheable.__tostring = function(self) return self:toString() end
-
-return IIOImageCacheable
 

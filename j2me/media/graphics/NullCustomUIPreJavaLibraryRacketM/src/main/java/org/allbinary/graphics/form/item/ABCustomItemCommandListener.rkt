@@ -8,8 +8,10 @@
 
 (define ABCustomItemCommandListener%
   (class JObject%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.form.item.ABCustomItemCommandListener")))
 (define (ABCustomItemCommandListener.jclassValue) ABCustomItemCommandListener%)
+(JR.registerType "ABCustomItemCommandListener" ABCustomItemCommandListener%)
 
 (define (ABCustomItemCommandListener.jinit_0 this)
   (void))

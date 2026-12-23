@@ -1,76 +1,63 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.business.time
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.business.time
+
+(require racket/class racket/lazy-require
+  "../../../../allbinary_java.rkt"
+  "../../../../java/lang/Long.rkt")
+(provide (all-defined-out))
+
+(define Time%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.business.time.Time")
+    (field [f_timeLong JR.null])
+    (define/public (jm_getLong_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_timeLong this)))))
+    (define/public (jm_getlong_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.i64 (JR.toIntegral (JR.get-field f_timeLong this)))))))
+    (define/override (jm_toString_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.str (JR.send this jm_getLong_0))))))))
+(define (Time.jclassValue) Time%)
+(JR.registerType "Time" Time%)
+
+(define (Time.jinit_1 this jp1)
+      (cond
+        [(and (or (JR.null? jp1) (string? jp1)))
+         ((lambda (_time)
+    
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_timeLong this _time)))) jp1)]
+        [else
+         ((lambda (_time)
+    
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_timeLong this _time)))) jp1)]))
+
+(define (Time.jnew_1 jp1)
+  (define this (new Time% [jclass "Time"]))
+  (Time.jinit_1 this jp1)
+  this)
 
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
-
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local Time = {}
-Time.__index = Time
-Time.className = "Time"
-
-function Time:_init_fields()
-    self.timeLong = nil
-end
-
-function Time.new(...)
-    local count = select("#", ...)
-    if count == 1 then return Time._new1(...)
-    elseif count == 1 then return Time._new1(...)
-    end
-end
-
-
-function Time._new1(time)
-    local self = setmetatable({}, Time)
-    self:_init_fields()
-        self.timeLong = time
-    return self
-end
-
-
-function Time._new1(time)
-    local self = setmetatable({}, Time)
-    self:_init_fields()
-        self.timeLong = time
-    return self
-end
-
-
-function Time:getLong()
-        return self.timeLong
-end
-
-
-function Time:getlong()
-        return math.tointeger(self.timeLong // 1)
-end
-
-
-function Time:toString()
-        return tostring(self:getLong())
-end
-Time.__tostring = function(self) return self:toString() end
-
-return Time
 

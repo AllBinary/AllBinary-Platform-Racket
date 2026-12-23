@@ -1,52 +1,53 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.logic.string
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.string
+
+(require racket/class racket/lazy-require
+  "../../../../allbinary_java.rkt")
+(provide (all-defined-out))
+
+(define ServletStrings%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.string.ServletStrings")
+    (field [f_DOPOST JR.null])
+    (field [f_DOGET JR.null])
+    (field [f_REQUEST_EXCEPTION JR.null])))
+(define (ServletStrings.jclassValue) ServletStrings%)
+(JR.registerType "ServletStrings" ServletStrings%)
+
+(define ServletStrings.jcell_instance 'jnone)
+(define (ServletStrings.jstatic_instance)
+  (when (eq? ServletStrings.jcell_instance 'jnone) (set! ServletStrings.jcell_instance (ServletStrings.jnew_0)))
+  ServletStrings.jcell_instance)
+(define (ServletStrings.jsetstatic_instance value) (set! ServletStrings.jcell_instance value))
+
+(define (ServletStrings.jinit_0 this)
+    (set-field! f_DOPOST this "doPost")
+    (set-field! f_DOGET this "doGet")
+    (set-field! f_REQUEST_EXCEPTION this "Request Failed")
+  (void))
+(define (ServletStrings.jnew_0)
+  (define this (new ServletStrings% [jclass "ServletStrings"]))
+  (ServletStrings.jinit_0 this)
+  this)
+
+(define (ServletStrings.jm_getInstance_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (ServletStrings.jstatic_instance)))))
 
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
-
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local ServletStrings = {}
-ServletStrings.__index = ServletStrings
-ServletStrings.className = "ServletStrings"
-
-function ServletStrings:_init_fields()
-    self.DOPOST = "doPost"
-    self.DOGET = "doGet"
-    self.REQUEST_EXCEPTION = "Request Failed"
-end
-
-function ServletStrings.new()
-    local self = setmetatable({}, ServletStrings)
-    self:_init_fields()
-    return self
-end
-
-
-function ServletStrings.getInstance()
-        return ServletStrings.instance
-end
-
-ServletStrings.instance = ServletStrings.new()
-
-return ServletStrings
 

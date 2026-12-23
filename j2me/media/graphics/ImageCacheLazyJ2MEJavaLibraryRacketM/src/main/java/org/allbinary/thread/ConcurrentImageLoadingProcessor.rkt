@@ -1,100 +1,102 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2022 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.thread
+#lang racket/base
+;; 
+;; AllBinary Open License Version 1 
+;; Copyright (c) 2022 AllBinary 
+;;  
+;; By agreeing to this license you and any business entity you represent are 
+;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;  
+;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;  
+;; Created By: Travis Berthelot 
+;;   
+;; Generated Code Do Not Modify
+;; package org.allbinary.thread
 
-local ProgressCanvas = require("org.allbinary.graphics.canvas.transition.progress.ProgressCanvas")
-local ProgressCanvasFactory = require("org.allbinary.graphics.canvas.transition.progress.ProgressCanvasFactory")
-local ImageCache = require("org.allbinary.image.ImageCache")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
-local BaseImageLoadingProcessor = require("org.allbinary.thread.BaseImageLoadingProcessor")
+(require racket/class racket/lazy-require
+  "../../../allbinary_java.rkt"
+  "./BaseImageLoadingProcessor.rkt"
+  "./ABRunnable.rkt")
+(lazy-require ["../../../org/allbinary/graphics/canvas/transition/progress/ProgressCanvasFactory.rkt" (ProgressCanvasFactory.jm_getInstance_0)])
+(lazy-require ["../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
+(lazy-require ["./ImageThreadPool.rkt" (ImageThreadPool.jm_getInstance_0)])
+(provide (all-defined-out))
+(provide (all-from-out "./BaseImageLoadingProcessor.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define ConcurrentImageLoadingProcessor%
+  (class BaseImageLoadingProcessor%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.thread.ConcurrentImageLoadingProcessor")
+    (field [f_logUtil JR.null])
+    (field [f_runnable JR.null])
+    (define/override (jm_runTask_0)
+    (let ()
+      (let/ec jreturn
+        (when (not (JR.send (JR.get-field f_runnable this) jm_isRunning_0))
+            (begin
+            (JR.send (ImageThreadPool.jm_getInstance_0) jm_runTask_1 (JR.get-field f_runnable this)))))))))
+(define (ConcurrentImageLoadingProcessor.jclassValue) ConcurrentImageLoadingProcessor%)
+(JR.registerType "ConcurrentImageLoadingProcessor" ConcurrentImageLoadingProcessor%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! ConcurrentImageLoadingProcessor% BaseImageLoadingProcessor% #f)
 
-local ConcurrentImageLoadingProcessor = {}
-ConcurrentImageLoadingProcessor.__index = ConcurrentImageLoadingProcessor
-ConcurrentImageLoadingProcessor.className = "ConcurrentImageLoadingProcessor"
-setmetatable(ConcurrentImageLoadingProcessor, {__index = BaseImageLoadingProcessor})
-local ImageCacheRunnable = {}
-    ImageCacheRunnable.__index = ImageCacheRunnable
-    ImageCacheRunnable.className = "ImageCacheRunnable"
-    setmetatable(ImageCacheRunnable, {__index = ABRunnable})
-    ConcurrentImageLoadingProcessor.ImageCacheRunnable = ImageCacheRunnable
-
-    function ImageCacheRunnable:_init_fields()
-        self.imageCache = nil
-    end
+(define (ConcurrentImageLoadingProcessor.jinit_1 this _imageCache)
+  (BaseImageLoadingProcessor.jinit_0 this)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_runnable this (ConcurrentImageLoadingProcessor_ImageCacheRunnable.jnew_2 this _imageCache)))))
+(define (ConcurrentImageLoadingProcessor.jnew_1 _imageCache)
+  (JR.clinitChain BaseImageLoadingProcessor%)
+  (define this (new ConcurrentImageLoadingProcessor% [jclass "ConcurrentImageLoadingProcessor"]))
+  (ConcurrentImageLoadingProcessor.jinit_1 this _imageCache)
+  this)
 
-    function ConcurrentImageLoadingProcessor.new(imageCache)
-        local self = setmetatable(ABRunnable.new(), ConcurrentImageLoadingProcessor)
-        self:_init_fields()
-            self.imageCache = imageCache
-        return self
-    end
-    
+(define ConcurrentImageLoadingProcessor_ImageCacheRunnable%
+  (class ABRunnable%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.thread.ConcurrentImageLoadingProcessor_ImageCacheRunnable")
+    (field [f_jouter JR.null])
+    (field [f_imageCache JR.null])
+    (define/override (jm_run_0)
+    (let ([_logUtil JR.null][_progressCanvas JR.null][_commonStrings JR.null])
+      (let/ec jreturn
+            (set! _logUtil (LogUtil.jm_getInstance_0))
+            (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+                (JR.send this jm_setRunning_1 #f)
+                (set! _commonStrings (CommonStrings.jm_getInstance_0))
+                (JR.send _logUtil jm_put_4 (JR.get-field f_EXCEPTION _commonStrings) this (JR.get-field f_RUN _commonStrings) _e)))])
+                (JR.send this jm_setRunning_1 #t)
+                (JR.send (JR.get-field f_imageCache this) jm_waitForLoadNow_0)
+                (JR.send (JR.get-field f_imageCache this) jm_loadImages_0)
+                (JR.send (JR.get-field f_imageCache this) jm_loadRemainingAnimations_0)
+                (JR.send this jm_setRunning_1 #f)
+                (set! _progressCanvas (ProgressCanvasFactory.jm_getInstance_0))
+                (when (not (JR.get-field f_inProgress _progressCanvas))
+                    (begin
+                    (JR.send _progressCanvas jm_endFromInitialLazyLoadingComplete_0)))))))))
+(define (ConcurrentImageLoadingProcessor_ImageCacheRunnable.jclassValue) ConcurrentImageLoadingProcessor_ImageCacheRunnable%)
+(JR.registerType "ConcurrentImageLoadingProcessor_ImageCacheRunnable" ConcurrentImageLoadingProcessor_ImageCacheRunnable%)
 
-    function ConcurrentImageLoadingProcessor:run()
-            local logUtil = LogUtil.getInstance()
-            local try_ok, try_error = pcall(function()
-                self:setRunning(true)
-                self.imageCache:waitForLoadNow()
-                self.imageCache:loadImages()
-                self.imageCache:loadRemainingAnimations()
-                self:setRunning(false)
-                local progressCanvas = ProgressCanvasFactory.getInstance()
-                if not progressCanvas.inProgress then
-                    progressCanvas:endFromInitialLazyLoadingComplete()
-                end
-            end)
-            if not try_ok then
-                local e = try_error
-                self:setRunning(false)
-                local commonStrings = CommonStrings.getInstance()
-                logUtil:put(commonStrings.EXCEPTION, self, commonStrings.RUN, e)
-            end
-    end
+(JR.registerClass! ConcurrentImageLoadingProcessor_ImageCacheRunnable% ABRunnable% #f)
+
+(define (ConcurrentImageLoadingProcessor_ImageCacheRunnable.jinit_2 this _jouter _imageCache)
+  (ABRunnable.jinit_0 this)
+        
+        
+    (let ()
+      (let/ec jreturn
+            (JR.set-field! f_jouter this _jouter)
+            (JR.set-field! f_imageCache this _imageCache))))
+(define (ConcurrentImageLoadingProcessor_ImageCacheRunnable.jnew_2 _jouter _imageCache)
+  (JR.clinitChain ABRunnable%)
+  (define this (new ConcurrentImageLoadingProcessor_ImageCacheRunnable% [jclass "ConcurrentImageLoadingProcessor_ImageCacheRunnable"]))
+  (ConcurrentImageLoadingProcessor_ImageCacheRunnable.jinit_2 this _jouter _imageCache)
+  this)
 
 
-function ConcurrentImageLoadingProcessor:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.runnable = nil
-end
 
-
-function ConcurrentImageLoadingProcessor.new(imageCache)
-    local self = setmetatable(BaseImageLoadingProcessor.new(), ConcurrentImageLoadingProcessor)
-    self:_init_fields()
-        self.runnable = ImageCacheRunnable.new(imageCache)
-    return self
-end
-
-
-function ConcurrentImageLoadingProcessor:runTask()
-        if not self.runnable:isRunning() then
-            ImageThreadPool.getInstance():runTask(self.runnable)
-        end
-end
-
-return ConcurrentImageLoadingProcessor
 

@@ -25,6 +25,7 @@
 (define RTSLayerCompositePaintable%
   (class Paintable%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.layer.RTSLayerCompositePaintable")
     (field [f_upgradeCost JR.null])
     (field [f_downGradeCost JR.null])
     (field [f_UPGRADE JR.null])
@@ -33,51 +34,52 @@
     (define/public (jm_update_1 _rtsLayer)
     (let ()
       (let/ec jreturn
-        (if (send _rtsLayer jm_isUpgradeable_0)
+        (if (JR.send _rtsLayer jm_isUpgradeable_0)
             (begin
-            (send this jm_setUpgradeCost_1 (send (send (send (StringMaker.jnew_0) jm_append_1 (get-field f_UPGRADE this)) jm_appendint_1 (send _rtsLayer jm_getUpgradeCost_0)) jm_toString_0)))
+            (JR.send this jm_setUpgradeCost_1 (JR.send (JR.send (JR.send (StringMaker.jnew_0) jm_append_1 (JR.get-field f_UPGRADE this)) jm_appendint_1 (JR.send _rtsLayer jm_getUpgradeCost_0)) jm_toString_0)))
             (begin
-            (send this jm_setUpgradeCost_1 (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))))
-        (if (send _rtsLayer jm_isDowngradeable_0)
+            (JR.send this jm_setUpgradeCost_1 (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))))
+        (if (JR.send _rtsLayer jm_isDowngradeable_0)
             (begin
-            (send this jm_setDownGradeCost_1 (send (send (send (StringMaker.jnew_0) jm_append_1 (get-field f_DOWNGRADE this)) jm_appendint_1 (send _rtsLayer jm_getDowngradeCost_0)) jm_toString_0)))
+            (JR.send this jm_setDownGradeCost_1 (JR.send (JR.send (JR.send (StringMaker.jnew_0) jm_append_1 (JR.get-field f_DOWNGRADE this)) jm_appendint_1 (JR.send _rtsLayer jm_getDowngradeCost_0)) jm_toString_0)))
             (begin
-            (send this jm_setDownGradeCost_1 (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0))))))))
+            (JR.send this jm_setDownGradeCost_1 (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0))))))))
     (define/override (jm_paint_1 _graphics)
     (let ()
       (let/ec jreturn
-        (send _graphics jm_drawString_4 (send this jm_getDownGradeCost_0) (get-field f_textX (get-field f_upgradableRTSLayerHudPaintable this)) (get-field f_costY1 (get-field f_upgradableRTSLayerHudPaintable this)) 0)
-        (send _graphics jm_drawString_4 (send this jm_getUpgradeCost_0) (get-field f_textX (get-field f_upgradableRTSLayerHudPaintable this)) (get-field f_costY (get-field f_upgradableRTSLayerHudPaintable this)) 0))))
+        (JR.send _graphics jm_drawString_4 (JR.send this jm_getDownGradeCost_0) (JR.get-field f_textX (JR.get-field f_upgradableRTSLayerHudPaintable this)) (JR.get-field f_costY1 (JR.get-field f_upgradableRTSLayerHudPaintable this)) 0)
+        (JR.send _graphics jm_drawString_4 (JR.send this jm_getUpgradeCost_0) (JR.get-field f_textX (JR.get-field f_upgradableRTSLayerHudPaintable this)) (JR.get-field f_costY (JR.get-field f_upgradableRTSLayerHudPaintable this)) 0))))
     (define/public (jm_setUpgradeCost_1 _upgradeCost)
     (let ()
       (let/ec jreturn
-        (set-field! f_upgradeCost this _upgradeCost))))
+        (JR.set-field! f_upgradeCost this _upgradeCost))))
     (define/public (jm_getUpgradeCost_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_upgradeCost this)))))
+        (jreturn (JR.get-field f_upgradeCost this)))))
     (define/public (jm_setDownGradeCost_1 _downGradeCost)
     (let ()
       (let/ec jreturn
-        (set-field! f_downGradeCost this _downGradeCost))))
+        (JR.set-field! f_downGradeCost this _downGradeCost))))
     (define/public (jm_getDownGradeCost_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_downGradeCost this)))))))
+        (jreturn (JR.get-field f_downGradeCost this)))))))
 (define (RTSLayerCompositePaintable.jclassValue) RTSLayerCompositePaintable%)
+(JR.registerType "RTSLayerCompositePaintable" RTSLayerCompositePaintable%)
 
 (JR.registerClass! RTSLayerCompositePaintable% Paintable% #f)
 
 (define (RTSLayerCompositePaintable.jinit_1 this _upgradableRTSLayerHudPaintable)
   (Paintable.jinit_0 this)
-    (set-field! f_upgradeCost this (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
-    (set-field! f_downGradeCost this (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
+    (set-field! f_upgradeCost this (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
+    (set-field! f_downGradeCost this (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
     (set-field! f_UPGRADE this "Up: $")
     (set-field! f_DOWNGRADE this "Down: $-")
     
     (let ()
       (let/ec jreturn
-        (set-field! f_upgradableRTSLayerHudPaintable this _upgradableRTSLayerHudPaintable))))
+        (JR.set-field! f_upgradableRTSLayerHudPaintable this _upgradableRTSLayerHudPaintable))))
 (define (RTSLayerCompositePaintable.jnew_1 _upgradableRTSLayerHudPaintable)
   (JR.clinitChain Paintable%)
   (define this (new RTSLayerCompositePaintable% [jclass "RTSLayerCompositePaintable"]))

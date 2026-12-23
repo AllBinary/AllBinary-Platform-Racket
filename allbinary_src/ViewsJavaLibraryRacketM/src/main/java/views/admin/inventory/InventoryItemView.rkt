@@ -1,190 +1,192 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package views.admin.inventory
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package views.admin.inventory
 
--- local HashMap = require("java.util.HashMap")
--- local Set = require("java.util.Set")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
--- local HttpServletRequest = require("javax.servlet.http.HttpServletRequest")
-local StoreFrontFactory = require("org.allbinary.business.context.modules.storefront.StoreFrontFactory")
-local StoreFrontInterface = require("org.allbinary.business.context.modules.storefront.StoreFrontInterface")
-local BasicItem = require("org.allbinary.business.user.commerce.inventory.item.BasicItem")
-local BasicItemData = require("org.allbinary.business.user.commerce.inventory.item.BasicItemData")
-local BasicItemView = require("org.allbinary.business.user.commerce.inventory.item.BasicItemView")
-local ItemInterface = require("org.allbinary.business.user.commerce.inventory.item.ItemInterface")
-local DownloadableItem = require("org.allbinary.business.user.commerce.inventory.item.download.DownloadableItem")
-local DownloadableItemView = require("org.allbinary.business.user.commerce.inventory.item.download.DownloadableItemView")
-local StdUtil = require("org.allbinary.logic.StdUtil")
-local HttpFileUploadUtil = require("org.allbinary.logic.communication.http.file.upload.HttpFileUploadUtil")
-local HttpRequestUtil = require("org.allbinary.logic.communication.http.request.HttpRequestUtil")
-local MultipartRequestParams = require("org.allbinary.logic.communication.http.request.MultipartRequestParams")
-local RequestMapInterface = require("org.allbinary.logic.communication.http.request.RequestMapInterface")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local AbPathData = require("org.allbinary.logic.io.path.AbPathData")
-local PathUtil = require("org.allbinary.logic.io.path.PathUtil")
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local MediaData = require("org.allbinary.logic.visual.media.MediaData")
-local TransformInfoInterface = require("org.allbinary.logic.visual.transform.info.TransformInfoInterface")
-local FileItem = require("org.apache.commons.fileupload.FileItem")
-local HttpStoreComponentView = require("views.business.context.modules.storefront.HttpStoreComponentView")
+(require racket/class racket/lazy-require
+  "../../../allbinary_java.rkt"
+  "../../../java/util/HashMap.rkt"
+  "../../../java/util/Set.rkt"
+  "../../../org/allbinary/logic/communication/http/request/RequestMapInterface.rkt"
+  "../../../views/business/context/modules/storefront/HttpStoreComponentView.rkt")
+(lazy-require ["../../../org/allbinary/util/BasicArrayListD.rkt" (BasicArrayListD.jnew_0)])
+(lazy-require ["../../../org/allbinary/business/context/modules/storefront/StoreFrontFactory.rkt" (StoreFrontFactory.jm_getInstance_1)])
+(lazy-require ["../../../org/allbinary/business/user/commerce/inventory/item/BasicItem.rkt" (BasicItem.jnew_1)])
+(lazy-require ["../../../org/allbinary/business/user/commerce/inventory/item/BasicItemData.rkt" (BasicItemData.jm_getInstance_0)])
+(lazy-require ["../../../org/allbinary/business/user/commerce/inventory/item/BasicItemView.rkt" (BasicItemView.jnew_2)])
+(lazy-require ["../../../org/allbinary/business/user/commerce/inventory/item/download/DownloadableItemView.rkt" (DownloadableItemView.jnew_1)])
+(lazy-require ["../../../org/allbinary/logic/communication/http/file/upload/HttpFileUploadUtil.rkt" (HttpFileUploadUtil.jm_getInstance_0)])
+(lazy-require ["../../../org/allbinary/logic/communication/http/request/HttpRequestUtil.rkt" (HttpRequestUtil.jm_getInstance_0)])
+(lazy-require ["../../../org/allbinary/logic/communication/http/request/MultipartRequestParams.rkt" (MultipartRequestParams.jnew_1)])
+(lazy-require ["../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../org/allbinary/logic/io/path/AbPathData.rkt" (AbPathData.jm_getInstance_0)])
+(lazy-require ["../../../org/allbinary/logic/io/path/PathUtil.rkt" (PathUtil.jm_getInstance_0)])
+(lazy-require ["../../../org/allbinary/logic/string/StringMaker.rkt" (StringMaker.jnew_0)])
+(lazy-require ["../../../org/allbinary/logic/visual/media/MediaData.rkt" (MediaData.jm_get_1)])
+(lazy-require ["../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.rkt" (LogConfigTypeFactory.jm_getInstance_0)])
+(lazy-require ["../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.rkt" (LogConfigTypes.jstatic_LOGGING)])
+(lazy-require ["./InventoryUploadMediaUtil.rkt" (InventoryUploadMediaUtil.jnew_2)])
+(provide (all-defined-out))
+(provide (all-from-out "../../../views/business/context/modules/storefront/HttpStoreComponentView.rkt"))
+(provide (all-from-out "../../../org/allbinary/logic/communication/http/request/RequestMapInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define InventoryItemView%
+  (class HttpStoreComponentView%
+    (super-new)
+    (define/override (jm_getClass_0) "views.admin.inventory.InventoryItemView")
+    (field [f_basicItemData JR.null])
+    (field [f_request JR.null])
+    (field [f_imageFileName JR.null])
+    (field [f_mediaData JR.null])
+    (field [f_itemInterface JR.null])
+    (field [f_downloadableItemVector JR.null])
+    (field [f_requestHashMap JR.null])
+    (define/override (jm_getTypeId_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (InventoryItemView.jstatic_TYPE_ID)))))
+    (define/public (jm_getFormData_0)
+    (let ([_imageFileItemObject JR.null][_fileItem JR.null][_pathData JR.null][_pathUtil JR.null][_stringBuffer JR.null])
+      (let/ec jreturn
+        (JR.send this jm_setRequestHashMap_1 (JR.send (MultipartRequestParams.jnew_1 (JR.get-field f_request this)) jm_toHashMap_0))
+        (set! _imageFileItemObject (JR.send (JR.send this jm_getRequestHashMap_0) jm_get_1 (JR.get-field f_IMAGE (JR.get-field f_basicItemData this))))
+        (when (JR.send (HttpFileUploadUtil.jm_getInstance_0) jm_isValid_1 _imageFileItemObject)
+            (begin
+            (set! _fileItem _imageFileItemObject)
+            (when (and (not (JR.null? _fileItem)) (> (JR.send _fileItem jm_getSize_0) 1))
+                (begin
+                (JR.set-field! f_imageFileName this (JR.send (HttpRequestUtil.jm_getInstance_0) jm_generateFileName_1 (JR.send _fileItem jm_getName_0)))
+                (set! _pathData (AbPathData.jm_getInstance_0))
+                (set! _pathUtil (PathUtil.jm_getInstance_0))
+                (JR.set-field! f_mediaData this (MediaData.jm_get_1 (JR.send _pathData jm_getExtension_1 (JR.get-field f_imageFileName this))))
+                (JR.set-field! f_imageFileName this (JR.send _pathUtil jm_getWithoutExtension_1 (JR.get-field f_imageFileName this)))
+                (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_VIEWERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                    (begin
+                    (set! _stringBuffer (StringMaker.jnew_0))
+                    (JR.send _stringBuffer jm_append_1 "Uploaded File Data: ")
+                    (JR.send _stringBuffer jm_append_1 (JR.get-field f_imageFileName this))
+                    (JR.send _stringBuffer jm_append_1 " Extension: ")
+                    (JR.send _stringBuffer jm_append_1 (JR.send (JR.get-field f_mediaData this) jm_getName_0))
+                    (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.send _stringBuffer jm_toString_0) this "getFormData()")))))))
+        (JR.set-field! f_itemInterface this (BasicItem.jnew_1 (JR.send this jm_getRequestHashMap_0))))))
+    (define/public (jm_addDomNodeInterfaces_0)
+    (let ([_vector JR.null][_downloadableItem JR.null][_size JR.null][_index JR.null])
+      (let/ec jreturn
+        (set! _vector (BasicArrayListD.jnew_0))
+        (set! _downloadableItem JR.null)
+        (set! _size (JR.send (JR.get-field f_downloadableItemVector this) jm_size_0))
+        (begin
+            (set! _index 0)
+            (let/ec jbreak (let jloop () (when (< _index _size)
+                (let/ec jcontinue
+            (set! _downloadableItem (JR.send (JR.get-field f_downloadableItemVector this) jm_get_1 _index))
+            (JR.send _vector jm_add_1 (DownloadableItemView.jnew_1 _downloadableItem)))
+                (set! _index (JR.i32 (+ _index 1))) (jloop)))))
+        (JR.send this jm_addDomNodeInterface_1 (BasicItemView.jnew_2 (JR.get-field f_itemInterface this) _vector)))))
+    (define/public (jm_getItemInterface_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_itemInterface this)))))
+    (define/override (jm_view_0)
+    (let ()
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_VIEWERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this "view()" _e)))
+            (raise _e)))])
+            (JR.send this jm_addDomNodeInterfaces_0)
+            (jreturn (super jm_view_0))))))
+    (define/public (jm_processImageFiles_0)
+    (let ([_set JR.null][_fieldNameArray JR.null][_size JR.null][_fieldName JR.null][_storeFrontInterface JR.null][_inventoryUploadMediaUtil JR.null][_fileItem JR.null][_index JR.null])
+      (let/ec jreturn
+        (set! _set (JR.send (JR.send this jm_getRequestHashMap_0) jm_keySet_0))
+        (set! _fieldNameArray (JR.send _set jm_toArray_0))
+        (set! _size (JR.length _fieldNameArray))
+        (begin
+            (set! _index 0)
+            (let/ec jbreak (let jloop () (when (< _index _size)
+                (let/ec jcontinue
+            (set! _fieldName (vector-ref _fieldNameArray _index))
+            (when (eq? (JR.compareTo _fieldName (JR.get-field f_IMAGE (JR.get-field f_basicItemData this))) 0)
+                (begin
+                (set! _storeFrontInterface (StoreFrontFactory.jm_getInstance_1 (JR.send (JR.send this jm_getWeblisketSession_0) jm_getStoreName_0)))
+                (set! _inventoryUploadMediaUtil (InventoryUploadMediaUtil.jnew_2 _storeFrontInterface (JR.get-field f_itemInterface this)))
+                (set! _fileItem (JR.send (JR.send this jm_getRequestHashMap_0) jm_get_1 (JR.get-field f_IMAGE (JR.get-field f_basicItemData this))))
+                (JR.set-field! f_itemInterface this (JR.send _inventoryUploadMediaUtil jm_saveFiles_3 (JR.send _fileItem jm_get_0) (JR.get-field f_imageFileName this) (JR.get-field f_mediaData this))))))
+                (set! _index (JR.i32 (+ _index 1))) (jloop))))))))
+    (define/public (jm_setRequestHashMap_1 _requestHashMap)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_requestHashMap this _requestHashMap))))
+    (define/public (jm_getRequestHashMap_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_requestHashMap this)))))))
+(define (InventoryItemView.jclassValue) InventoryItemView%)
+(JR.registerType "InventoryItemView" InventoryItemView%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! InventoryItemView% HttpStoreComponentView% #f)
 
-local InventoryItemView = {}
-InventoryItemView.__index = InventoryItemView
-InventoryItemView.className = "InventoryItemView"
-setmetatable(InventoryItemView, {__index = HttpStoreComponentView})
+(define InventoryItemView.jcell_TYPE_ID 'jnone)
+(define (InventoryItemView.jstatic_TYPE_ID)
+  (JR.clinitChain HttpStoreComponentView%)
+  (when (eq? InventoryItemView.jcell_TYPE_ID 'jnone) (set! InventoryItemView.jcell_TYPE_ID 10))
+  InventoryItemView.jcell_TYPE_ID)
+(define (InventoryItemView.jsetstatic_TYPE_ID value)
+  (JR.clinitChain HttpStoreComponentView%) (set! InventoryItemView.jcell_TYPE_ID value))
 
-function InventoryItemView:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.basicItemData = BasicItemData.getInstance()
-    self.request = nil
-    self.imageFileName = nil
-    self.mediaData = nil
-    self.itemInterface = nil
-    self.downloadableItemVector = nil
-    self.requestHashMap = nil
-end
+(define (InventoryItemView.jinit_1 this _transformInfoInterface)
+  (HttpStoreComponentView.jinit_1 this _transformInfoInterface)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_basicItemData this (BasicItemData.jm_getInstance_0))
+    
+    
+    
+    
+    
+    
+    (let ()
+      (let/ec jreturn
+        (void)
+        (JR.set-field! f_request this (JR.send (JR.send this jm_getPageContext_0) jm_getRequest_0))
+        (JR.send this jm_getFormData_0))))
+(define (InventoryItemView.jnew_1 _transformInfoInterface)
+  (JR.clinitChain HttpStoreComponentView%)
+  (define this (new InventoryItemView% [jclass "InventoryItemView"]))
+  (InventoryItemView.jinit_1 this _transformInfoInterface)
+  this)
 
-function InventoryItemView.new(...)
-    local count = select("#", ...)
-    if count == 1 then return InventoryItemView._new1(...)
-    elseif count == 2 then return InventoryItemView._new2(...)
-    end
-end
-
-
-function InventoryItemView._new1(transformInfoInterface)
-    local self = setmetatable(HttpStoreComponentView.new(transformInfoInterface), InventoryItemView)
-    self:_init_fields()
-        -- super(...) made self above
-        self.request = self:getPageContext():getRequest()
-        self:getFormData()
-    return self
-end
-
-
-function InventoryItemView._new2(transformInfoInterface, empty)
-    local self = setmetatable(HttpStoreComponentView.new(transformInfoInterface), InventoryItemView)
-    self:_init_fields()
-        -- super(...) made self above
-        self.request = self:getPageContext():getRequest()
-    return self
-end
-
-
-function InventoryItemView:getTypeId()
-        return InventoryItemView.TYPE_ID
-end
-
-
--- throws Exception
-function InventoryItemView:getFormData()
-        self:setRequestHashMap(MultipartRequestParams.new(self.request):toHashMap())
-        local imageFileItemObject = self:getRequestHashMap():get(self.basicItemData.IMAGE)
-        if HttpFileUploadUtil.getInstance():isValid(imageFileItemObject) then
-            local fileItem = imageFileItemObject
-            if fileItem ~= nil and fileItem:getSize() > 1 then
-                self.imageFileName = HttpRequestUtil.getInstance():generateFileName(fileItem:getName())
-                local pathData = AbPathData.getInstance()
-                local pathUtil = PathUtil.getInstance()
-                self.mediaData = MediaData.get(pathData:getExtension(self.imageFileName))
-                self.imageFileName = pathUtil:getWithoutExtension(self.imageFileName)
-                if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().VIEWERROR) then
-                    local stringBuffer = StringMaker.new()
-                    stringBuffer:append("Uploaded File Data: ")
-                    stringBuffer:append(self.imageFileName)
-                    stringBuffer:append(" Extension: ")
-                    stringBuffer:append(self.mediaData:getName())
-                    self.logUtil:putF(tostring(stringBuffer), self, "getFormData()")
-                end
-            end
-        end
-        self.itemInterface = BasicItem.new(self:getRequestHashMap())
-end
+(define (InventoryItemView.jinit_2 this _transformInfoInterface _empty)
+  (HttpStoreComponentView.jinit_1 this _transformInfoInterface)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_basicItemData this (BasicItemData.jm_getInstance_0))
+    
+    
+    
+    
+    
+    
+    (let ()
+      (let/ec jreturn
+        (void)
+        (JR.set-field! f_request this (JR.send (JR.send this jm_getPageContext_0) jm_getRequest_0)))))
+(define (InventoryItemView.jnew_2 _transformInfoInterface _empty)
+  (JR.clinitChain HttpStoreComponentView%)
+  (define this (new InventoryItemView% [jclass "InventoryItemView"]))
+  (InventoryItemView.jinit_2 this _transformInfoInterface _empty)
+  this)
 
 
-function InventoryItemView:addDomNodeInterfaces()
-        local vector = BasicArrayListD.new()
-        local downloadableItem = nil
-        local size = self.downloadableItemVector:size()
-        for index = 0, size - 1 do
-            downloadableItem = self.downloadableItemVector:get(index)
-            vector:add(DownloadableItemView.new(downloadableItem))
-        end
-        self:addDomNodeInterface(BasicItemView.new(self.itemInterface, vector))
-end
-
-
-function InventoryItemView:getItemInterface()
-        return self.itemInterface
-end
-
-
--- throws Exception
-function InventoryItemView:view()
-        local try_ok, try_error = pcall(function()
-            self:addDomNodeInterfaces()
-            return HttpStoreComponentView.view(self)
-        end)
-        if not try_ok then
-            local e = try_error
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().VIEWERROR) then
-                self.logUtil:put(self.commonStrings.EXCEPTION, self, "view()", e)
-            end
-            error(e, 0)
-        end
-end
-
-
--- throws Exception
-function InventoryItemView:processImageFiles()
-        local set = self:getRequestHashMap():keySet()
-        local fieldNameArray = set:toArray()
-        local size = (fieldNameArray.n or #fieldNameArray)
-        for index = 0, size - 1 do
-            local fieldName = fieldNameArray[index + 1]
-            if ((fieldName < self.basicItemData.IMAGE and -1) or (fieldName > self.basicItemData.IMAGE and 1) or 0) == 0 then
-                local storeFrontInterface = StoreFrontFactory.getInstance(self:getWeblisketSession():getStoreName())
-                local inventoryUploadMediaUtil = InventoryUploadMediaUtil.new(storeFrontInterface, self.itemInterface)
-                local fileItem = self:getRequestHashMap():get(self.basicItemData.IMAGE)
-                self.itemInterface = inventoryUploadMediaUtil:saveFiles(fileItem:get(), self.imageFileName, self.mediaData)
-            end
-        end
-end
-
-
-function InventoryItemView:setRequestHashMap(requestHashMap)
-        self.requestHashMap = requestHashMap
-end
-
-
-function InventoryItemView:getRequestHashMap()
-        return self.requestHashMap
-end
-
-InventoryItemView.TYPE_ID = 10
-
-return InventoryItemView
 

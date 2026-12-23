@@ -1,68 +1,62 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.animation.image
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.animation.image
 
--- local Image = require("javax.microedition.lcdui.Image")
--- local NullImage = require("javax.microedition.lcdui.NullImage")
-local GameFeatureImageCacheFactory = require("org.allbinary.image.GameFeatureImageCacheFactory")
-local Animation = require("org.allbinary.animation.Animation")
-local AnimationBehaviorFactory = require("org.allbinary.animation.AnimationBehaviorFactory")
-local ScreenRelationalUtil = require("org.allbinary.graphics.displayable.ScreenRelationalUtil")
-local PrimitiveIntUtil = require("org.allbinary.logic.math.PrimitiveIntUtil")
-local ImageScaleUtil = require("org.allbinary.media.image.ImageScaleUtil")
-local AndroidImageInterface = require("org.microemu.android.device.AndroidImageInterface")
-local BaseImageAnimationFactory = require("org.allbinary.animation.image.BaseImageAnimationFactory")
+(require racket/class racket/lazy-require
+  "../../../../allbinary_java.rkt"
+  "./BaseImageAnimationFactory.rkt")
+(lazy-require ["../../../../javax/microedition/lcdui/NullImage.rkt" (NullImage.jstatic_NULL_IMAGE)])
+(lazy-require ["../../../../org/allbinary/image/GameFeatureImageCacheFactory.rkt" (GameFeatureImageCacheFactory.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/graphics/displayable/ScreenRelationalUtil.rkt" (ScreenRelationalUtil.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/logic/math/PrimitiveIntUtil.rkt" (PrimitiveIntUtil.jm_getArrayInstance_0)])
+(lazy-require ["../../../../org/allbinary/media/image/ImageScaleUtil.rkt" (ImageScaleUtil.jm_getInstance_0)])
+(lazy-require ["./ImageAnimation.rkt" (ImageAnimation.jnew_2)])
+(provide (all-defined-out))
+(provide (all-from-out "./BaseImageAnimationFactory.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define AllBinaryScreenRelationalImageAnimationInterfaceFactory%
+  (class BaseImageAnimationFactory%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.animation.image.AllBinaryScreenRelationalImageAnimationInterfaceFactory")
+    (field [f_lastImage JR.null])
+    (define/override (jm_getInstance_1 _instanceId)
+    (let ()
+      (let/ec jreturn
+        (jreturn (ImageAnimation.jnew_2 (JR.get-field f_lastImage this) (JR.send (JR.get-field f_animationBehaviorFactory this) jm_getOrCreateInstance_0))))))))
+(define (AllBinaryScreenRelationalImageAnimationInterfaceFactory.jclassValue) AllBinaryScreenRelationalImageAnimationInterfaceFactory%)
+(JR.registerType "AllBinaryScreenRelationalImageAnimationInterfaceFactory" AllBinaryScreenRelationalImageAnimationInterfaceFactory%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! AllBinaryScreenRelationalImageAnimationInterfaceFactory% BaseImageAnimationFactory% #f)
 
-local AllBinaryScreenRelationalImageAnimationInterfaceFactory = {}
-AllBinaryScreenRelationalImageAnimationInterfaceFactory.__index = AllBinaryScreenRelationalImageAnimationInterfaceFactory
-AllBinaryScreenRelationalImageAnimationInterfaceFactory.className = "AllBinaryScreenRelationalImageAnimationInterfaceFactory"
-setmetatable(AllBinaryScreenRelationalImageAnimationInterfaceFactory, {__index = BaseImageAnimationFactory})
-
-function AllBinaryScreenRelationalImageAnimationInterfaceFactory:_init_fields()
-    self.lastImage = NullImage.NULL_IMAGE
-end
-
-
-function AllBinaryScreenRelationalImageAnimationInterfaceFactory.new(image, animationBehaviorFactory)
-    local self = setmetatable(BaseImageAnimationFactory.new(image, PrimitiveIntUtil.getArrayInstance(), 0, 0, 0, 0, animationBehaviorFactory), AllBinaryScreenRelationalImageAnimationInterfaceFactory)
-    self:_init_fields()
-        -- super(...) made self above
-        if self.lastImage ~= NullImage.NULL_IMAGE then
-            local androidImageInterface = self.lastImage
-            androidImageInterface:getBitmap():recycle()
-        end
-        local scale = ScreenRelationalUtil.getInstance():getScaleImage(image)
-        self.lastImage = ImageScaleUtil.getInstance():createImage(GameFeatureImageCacheFactory.getInstance(), self:getImage(), scale, scale, false)
-    return self
-end
+(define (AllBinaryScreenRelationalImageAnimationInterfaceFactory.jinit_2 this _image _animationBehaviorFactory)
+  (BaseImageAnimationFactory.jinit_7 this _image (PrimitiveIntUtil.jm_getArrayInstance_0) 0 0 0 0 _animationBehaviorFactory)
+    (set-field! f_lastImage this (NullImage.jstatic_NULL_IMAGE))
+    (let ([_androidImageInterface JR.null][_scale JR.null])
+      (let/ec jreturn
+        (void)
+        (when (not (eq? (JR.get-field f_lastImage this) (NullImage.jstatic_NULL_IMAGE)))
+            (begin
+            (set! _androidImageInterface (JR.get-field f_lastImage this))
+            (JR.send (JR.send _androidImageInterface jm_getBitmap_0) jm_recycle_0)))
+        (set! _scale (JR.send (ScreenRelationalUtil.jm_getInstance_0) jm_getScaleImage_1 _image))
+        (JR.set-field! f_lastImage this (JR.send (ImageScaleUtil.jm_getInstance_0) jm_createImage_5 (GameFeatureImageCacheFactory.jm_getInstance_0) (JR.send this jm_getImage_0) _scale _scale #f)))))
+(define (AllBinaryScreenRelationalImageAnimationInterfaceFactory.jnew_2 _image _animationBehaviorFactory)
+  (JR.clinitChain BaseImageAnimationFactory%)
+  (define this (new AllBinaryScreenRelationalImageAnimationInterfaceFactory% [jclass "AllBinaryScreenRelationalImageAnimationInterfaceFactory"]))
+  (AllBinaryScreenRelationalImageAnimationInterfaceFactory.jinit_2 this _image _animationBehaviorFactory)
+  this)
 
 
--- throws Exception
-function AllBinaryScreenRelationalImageAnimationInterfaceFactory:getInstance(instanceId)
-        return ImageAnimation.new(self.lastImage, self.animationBehaviorFactory:getOrCreateInstance())
-end
-
-return AllBinaryScreenRelationalImageAnimationInterfaceFactory
 

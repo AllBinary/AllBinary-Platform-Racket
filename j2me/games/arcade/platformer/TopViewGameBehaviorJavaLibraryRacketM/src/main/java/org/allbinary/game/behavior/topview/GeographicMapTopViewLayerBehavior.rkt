@@ -24,6 +24,7 @@
 (define GeographicMapTopViewLayerBehavior%
   (class TopViewGameLayerBehavior%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.behavior.topview.GeographicMapTopViewLayerBehavior")
     (define/public (jm_getGeographicMapCellPositionIfNotSolidBlockOrOffMapLocation_6 _geographicMapInterfaceArray _geographicMapCellTypeArray _velocityProperties _layer _x _y)
     (let ()
       (let/ec jreturn
@@ -61,8 +62,8 @@
             (set! _index 0)
             (let/ec jbreak (let jloop () (when (< _index _size)
                 (let/ec jcontinue
-            (set! _basicTopViewGeographicMapCellTypeFactory (JR.className (vector-ref _geographicMapInterfaceArray _index)))
-            (when (JR.className (get-field f_BLOCK_CELL_TYPE _basicTopViewGeographicMapCellTypeFactory))
+            (set! _basicTopViewGeographicMapCellTypeFactory (JR.send (vector-ref _geographicMapInterfaceArray _index) jm_getGeographicMapCellTypeFactory_0))
+            (when (JR.send (JR.get-field f_BLOCK_CELL_TYPE _basicTopViewGeographicMapCellTypeFactory) jm_isType_1 (vector-ref _geographicMapCellTypeArray _index))
                 (begin
                 (jreturn #t))))
                 (set! _index (JR.i32 (+ _index 1))) (jloop)))))
@@ -76,13 +77,14 @@
             (set! _index 0)
             (let/ec jbreak (let jloop () (when (< _index _size)
                 (let/ec jcontinue
-            (set! _basicTopViewGeographicMapCellTypeFactory (JR.className (vector-ref _geographicMapInterfaceArray _index)))
-            (when (JR.className (get-field f_OFF_MAP_CELL_TYPE _basicTopViewGeographicMapCellTypeFactory))
+            (set! _basicTopViewGeographicMapCellTypeFactory (JR.send (vector-ref _geographicMapInterfaceArray _index) jm_getGeographicMapCellTypeFactory_0))
+            (when (JR.send (JR.get-field f_OFF_MAP_CELL_TYPE _basicTopViewGeographicMapCellTypeFactory) jm_isType_1 (vector-ref _geographicMapCellTypeArray _index))
                 (begin
                 (jreturn #t))))
                 (set! _index (JR.i32 (+ _index 1))) (jloop)))))
         (jreturn #f))))))
 (define (GeographicMapTopViewLayerBehavior.jclassValue) GeographicMapTopViewLayerBehavior%)
+(JR.registerType "GeographicMapTopViewLayerBehavior" GeographicMapTopViewLayerBehavior%)
 
 (JR.registerClass! GeographicMapTopViewLayerBehavior% TopViewGameLayerBehavior% #f)
 

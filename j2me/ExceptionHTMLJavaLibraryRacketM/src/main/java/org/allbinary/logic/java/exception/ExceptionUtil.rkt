@@ -22,13 +22,17 @@
 (define ExceptionUtil%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.java.exception.ExceptionUtil")
     (field [f_NONE JR.null])
     (define/public (jm_getStackTrace_1 _e)
     (let ()
       (let/ec jreturn
-        (send _e jm_printStackTrace_0)
-        (jreturn (get-field f_NONE this)))))))
+        (when (not (JR.null? _e))
+            (begin
+            (JR.send _e jm_printStackTrace_0)))
+        (jreturn (JR.get-field f_NONE this)))))))
 (define (ExceptionUtil.jclassValue) ExceptionUtil%)
+(JR.registerType "ExceptionUtil" ExceptionUtil%)
 
 (define ExceptionUtil.jcell_instance 'jnone)
 (define (ExceptionUtil.jstatic_instance)

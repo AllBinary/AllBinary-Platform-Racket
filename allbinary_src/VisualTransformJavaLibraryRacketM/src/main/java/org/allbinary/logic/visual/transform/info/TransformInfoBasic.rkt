@@ -1,228 +1,170 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.logic.visual.transform.info
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.visual.transform.info
+
+(require racket/class racket/lazy-require
+  "../../../../../../allbinary_java.rkt"
+  "../../../../../../java/util/HashMap.rkt"
+  "../../../../../../org/allbinary/business/context/AbContext.rkt"
+  "./TransformInfoHttpInterface.rkt")
+(provide (all-defined-out))
+(provide (all-from-out "../../../../../../org/allbinary/business/context/AbContext.rkt"))
+(provide (all-from-out "./TransformInfoHttpInterface.rkt"))
+
+;Hack class should not exist
+(define TransformInfoBasic%
+  (class AbContext%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.visual.transform.info.TransformInfoBasic")
+    (field [f_storeFrontInterface JR.null])
+    (define/public (jm_getStoreName_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.send (JR.get-field f_storeFrontInterface this) jm_getName_0)))))
+    (define/public (jm_log_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_NOT_IMPLEMENTED (JR.get-field f_commonStrings this))))))
+    (define/public (jm_override_1 _hashMap)
+    (let ()
+      (let/ec jreturn (void))))
+    (define/public (jm_getName_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn JR.null))))
+    (define/public (jm_getObjectFile_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn JR.null))))
+    (define/public (jm_getObject_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn JR.null))))
+    (define/public (jm_getObjectConfigInterface_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn JR.null))))
+    (define/public (jm_setObjectConfigInterface_1 _transformInfoObjectConfigInterface)
+    (let ()
+      (let/ec jreturn (void))))
+    (define/public (jm_getTemplateFilePath_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn JR.null))))
+    (define/public (jm_getTemplateFile_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn JR.null))))
+    (define/public (jm_getTemplate_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn JR.null))))
+    (define/public (jm_getDataFilePath_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn JR.null))))
+    (define/public (jm_getDataFile_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn JR.null))))
+    (define/public (jm_getDataDocument_0)
+    (let ()
+      (let/ec jreturn
+        (raise (JR.newException "Exception" (JR.get-field f_NOT_IMPLEMENTED (JR.get-field f_commonStrings this)))))))
+    (define/public (jm_setName_1 _value)
+    (let ()
+      (let/ec jreturn (void))))
+    (define/public (jm_setStoreName_1 _value)
+    (let ()
+      (let/ec jreturn (void))))
+    (define/public (jm_setObjectFile_1 _value)
+    (let ()
+      (let/ec jreturn (void))))
+    (define/public (jm_setObject_1 _anyType)
+    (let ()
+      (let/ec jreturn (void))))
+    (define/public (jm_setObjectConfigFile_1 _value)
+    (let ()
+      (let/ec jreturn (void))))
+    (define/public (jm_setTemplateFile_1 _value)
+    (let ()
+      (let/ec jreturn (void))))
+    (define/public (jm_setTemplate_1 _value)
+    (let ()
+      (let/ec jreturn (void))))
+    (define/public (jm_setDataFile_1 _value)
+    (let ()
+      (let/ec jreturn (void))))
+    (define/public (jm_setData_1 _value)
+    (let ()
+      (let/ec jreturn (void))))
+    (define/public (jm_setChild_0)
+    (let ()
+      (let/ec jreturn (void))))
+    (define/public (jm_isChild_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn #t))))
+    (define/public (jm_getImportUriPath_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn JR.null))))
+    (define/public (jm_setImportUriPath_1 _importUriPath)
+    (let ()
+      (let/ec jreturn (void))))
+    (define/public (jm_getKey_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn JR.null))))
+    (define/public (jm_toVector_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn JR.null))))
+    (define/public (jm_toHashMap_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn JR.null))))
+    (define/override (jm_getWeblisketSession_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (super jm_getWeblisketSession_0)))))
+    (define/override (jm_getPageContext_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (super jm_getPageContext_0)))))
+    (define/override (jm_getPropertiesHashMap_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (super jm_getPropertiesHashMap_0)))))))
+(define (TransformInfoBasic.jclassValue) TransformInfoBasic%)
+(JR.registerType "TransformInfoBasic" TransformInfoBasic%)
+
+(JR.registerClass! TransformInfoBasic% AbContext% #f)
+
+(define (TransformInfoBasic.jinit_3 this _storeFrontInterface _propertiesHashMap _pageContext)
+  (AbContext.jinit_2 this _propertiesHashMap _pageContext)
+    
+    (let ()
+      (let/ec jreturn
+        (void)
+        (JR.set-field! f_storeFrontInterface this _storeFrontInterface))))
+(define (TransformInfoBasic.jnew_3 _storeFrontInterface _propertiesHashMap _pageContext)
+  (JR.clinitChain AbContext%)
+  (define this (new TransformInfoBasic% [jclass "TransformInfoBasic"]))
+  (TransformInfoBasic.jinit_3 this _storeFrontInterface _propertiesHashMap _pageContext)
+  this)
 
--- local HashMap = require("java.util.HashMap")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
--- local PageContext = require("javax.servlet.jsp.PageContext")
-local AbContext = require("org.allbinary.business.context.AbContext")
-local StoreFrontInterface = require("org.allbinary.business.context.modules.storefront.StoreFrontInterface")
-local AbPath = require("org.allbinary.logic.io.path.AbPath")
-local TransformInfoObjectConfigInterface = require("org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigInterface")
-local Document = require("org.w3c.dom.Document")
-local WeblisketSessionInterface = require("org.allbinary.logic.communication.http.request.session.WeblisketSessionInterface")
-local TransformInfoHttpInterface = require("org.allbinary.logic.visual.transform.info.TransformInfoHttpInterface")
 
--- Java library Throwable. tostring gives the message like Java getMessage.
-local function java_exception(className, message, cause)
-    if cause == nil and type(message) == "table" then
-        cause = message
-        message = tostring(message)
-    end
-    local exception = {className = className, message = message, cause = cause}
-    function exception:getMessage() return self.message end
-    function exception:getCause() return self.cause end
-    function exception:printStackTrace() print(debug.traceback(tostring(self))) end
-    return setmetatable(exception, {__tostring = function(self) if self.message ~= nil then return tostring(self.message) end return self.className end})
-end
-
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
-
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
---Hack class should not exist
-local TransformInfoBasic = {}
-TransformInfoBasic.__index = TransformInfoBasic
-TransformInfoBasic.className = "TransformInfoBasic"
-setmetatable(TransformInfoBasic, {__index = AbContext})
-
-function TransformInfoBasic:_init_fields()
-    self.storeFrontInterface = nil
-end
-
-
-function TransformInfoBasic.new(storeFrontInterface, propertiesHashMap, pageContext)
-    local self = setmetatable(AbContext.new(propertiesHashMap, pageContext), TransformInfoBasic)
-    self:_init_fields()
-        -- super(...) made self above
-        self.storeFrontInterface = storeFrontInterface
-    return self
-end
-
-
-function TransformInfoBasic:getStoreName()
-        return self.storeFrontInterface:getName()
-end
-
-
-function TransformInfoBasic:log()
-        return self.commonStrings.NOT_IMPLEMENTED
-end
-
-
-function TransformInfoBasic:override(hashMap)
-end
-
-
-function TransformInfoBasic:getName()
-        return nil
-end
-
-
-function TransformInfoBasic:getObjectFile()
-        return nil
-end
-
-
-function TransformInfoBasic:getObject()
-        return nil
-end
-
-
-function TransformInfoBasic:getObjectConfigInterface()
-        return nil
-end
-
-
-function TransformInfoBasic:setObjectConfigInterface(transformInfoObjectConfigInterface)
-end
-
-
-function TransformInfoBasic:getTemplateFilePath()
-        return nil
-end
-
-
-function TransformInfoBasic:getTemplateFile()
-        return nil
-end
-
-
-function TransformInfoBasic:getTemplate()
-        return nil
-end
-
-
-function TransformInfoBasic:getDataFilePath()
-        return nil
-end
-
-
-function TransformInfoBasic:getDataFile()
-        return nil
-end
-
-
--- throws Exception
-function TransformInfoBasic:getDataDocument()
-        error(java_exception("Exception", self.commonStrings.NOT_IMPLEMENTED), 0)
-end
-
-
-function TransformInfoBasic:setName(value)
-end
-
-
-function TransformInfoBasic:setStoreName(value)
-end
-
-
-function TransformInfoBasic:setObjectFile(value)
-end
-
-
-function TransformInfoBasic:setObject(anyType)
-end
-
-
-function TransformInfoBasic:setObjectConfigFile(value)
-end
-
-
-function TransformInfoBasic:setTemplateFile(value)
-end
-
-
-function TransformInfoBasic:setTemplate(value)
-end
-
-
-function TransformInfoBasic:setDataFile(value)
-end
-
-
-function TransformInfoBasic:setData(value)
-end
-
-
-function TransformInfoBasic:setChild()
-end
-
-
-function TransformInfoBasic:isChild()
-        return true
-end
-
-
-function TransformInfoBasic:getImportUriPath()
-        return nil
-end
-
-
-function TransformInfoBasic:setImportUriPath(importUriPath)
-end
-
-
--- throws Exception
-function TransformInfoBasic:getKey()
-        return nil
-end
-
-
--- throws Exception
-function TransformInfoBasic:toVector()
-        return nil
-end
-
-
--- throws Exception
-function TransformInfoBasic:toHashMap()
-        return nil
-end
-
-
-function TransformInfoBasic:getWeblisketSession()
-        return AbContext.getWeblisketSession(self)
-end
-
-
-function TransformInfoBasic:getPageContext()
-        return AbContext.getPageContext(self)
-end
-
-
-function TransformInfoBasic:getPropertiesHashMap()
-        return AbContext.getPropertiesHashMap(self)
-end
-
-return TransformInfoBasic
 

@@ -1,137 +1,123 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.logic.system.security.crypt.jcehelper
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.system.security.crypt.jcehelper
 
--- local Provider = require("java.security.Provider")
--- local Security = require("java.security.Security")
--- local KeySpec = require("java.security.spec.KeySpec")
--- local Cipher = require("javax.crypto.Cipher")
--- local SecretKey = require("javax.crypto.SecretKey")
--- local SecretKeyFactory = require("javax.crypto.SecretKeyFactory")
-local CryptInterface = require("org.allbinary.init.crypt.jcehelper.CryptInterface")
-local PreLogUtil = require("org.allbinary.logic.communication.log.PreLogUtil")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
+(require racket/class racket/lazy-require
+  "../../../../../../../allbinary_java.rkt"
+  "../../../../../../../java/security/Provider.rkt"
+  "../../../../../../../java/security/Security.rkt"
+  "../../../../../../../java/security/spec/KeySpec.rkt"
+  "../../../../../../../javax/crypto/Cipher.rkt"
+  "../../../../../../../javax/crypto/SecretKey.rkt"
+  "../../../../../../../javax/crypto/SecretKeyFactory.rkt"
+  "../../../../../../../org/allbinary/init/crypt/jcehelper/CryptInterface.rkt")
+(lazy-require ["../../../../../../../org/allbinary/logic/communication/log/PreLogUtil.rkt" (PreLogUtil.jm_put_3 PreLogUtil.jm_putOE_4)])
+(lazy-require ["../../../../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
+(lazy-require ["../../../../../../../com/sun/crypto/provider/SunJCE.rkt" (SunJCE.jnew_0)])
+(lazy-require ["./KeySpecFactory.rkt" (KeySpecFactory.jm_getInstance_0)])
+(provide (all-defined-out))
+(provide (all-from-out "../../../../../../../org/allbinary/init/crypt/jcehelper/CryptInterface.rkt"))
 
-local function java_new_array(default, size, ...)
-    local array = {n = size}
-    for index = 1, size do
-        if select("#", ...) > 0 then array[index] = java_new_array(default, ...) else array[index] = default end
-    end
-    return array
-end
+(define AbBasicCrypt%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.system.security.crypt.jcehelper.AbBasicCrypt")
+    (field [f_cipher JR.null])
+    (field [f_secretKey JR.null])
+    (field [f_algorithm JR.null])
+    (field [f_key JR.null])
+    (define/public (jm_init_0)
+    (let ([_sunJce JR.null][_keySpec JR.null][_keyFactory JR.null][_commonStrings JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (set! _commonStrings (CommonStrings.jm_getInstance_0))
+            (PreLogUtil.jm_putOE_4 "init Failed" this (JR.get-field f_INIT _commonStrings) _e)))])
+            (set! _sunJce (SunJCE.jnew_0))
+            (Security.jm_addProvider_1 _sunJce)
+            (set! _keySpec (JR.send (KeySpecFactory.jm_getInstance_0) jm_getInstance_2 (JR.get-field f_algorithm this) (JR.get-field f_key this)))
+            (set! _keyFactory (SecretKeyFactory.jm_getInstance_1 (JR.get-field f_algorithm this)))
+            (JR.set-field! f_secretKey this (JR.send _keyFactory jm_generateSecret_1 _keySpec))
+            (JR.set-field! f_cipher this (Cipher.jm_getInstance_1 (JR.get-field f_algorithm this)))))))
+    (define/public (jm_encrypt_1 _array)
+    (let ([_ivArray JR.null][_encrypted JR.null][_result JR.null][_index JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (PreLogUtil.jm_putOE_4 "Encrypt Failed" this "encrypt" _e)
+            (jreturn JR.null)))])
+            (JR.send (JR.get-field f_cipher this) jm_init_2 (Cipher.jstatic_ENCRYPT_MODE) (JR.get-field f_secretKey this))
+            (set! _ivArray (JR.send (JR.get-field f_secretKey this) jm_getEncoded_0))
+            (set! _encrypted (JR.send (JR.get-field f_cipher this) jm_doFinal_1 _array))
+            (set! _result (JR.newTypedArray #\B 0 (JR.i32 (+ (JR.length _ivArray) (JR.length _encrypted)))))
+            (PreLogUtil.jm_put_3 (JR.concat "ivArray Length: " (JR.str (JR.length _ivArray))) this "encrypt")
+            (begin
+                (set! _index 0)
+                (let/ec jbreak (let jloop () (when (< _index (JR.length _ivArray))
+                    (let/ec jcontinue
+                (vector-set! _result _index (vector-ref _ivArray _index)))
+                    (set! _index (JR.i32 (+ _index 1))) (jloop)))))
+            (begin
+                (set! _index 0)
+                (let/ec jbreak (let jloop () (when (< _index (JR.length _encrypted))
+                    (let/ec jcontinue
+                (vector-set! _result (JR.i32 (+ _index (JR.length _ivArray))) (vector-ref _encrypted _index)))
+                    (set! _index (JR.i32 (+ _index 1))) (jloop)))))
+            (jreturn _result)))))
+    (define/public (jm_decrypt_1 _array)
+    (let ([_ivArray JR.null][_index JR.null][_result JR.null][_decrypted JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (PreLogUtil.jm_putOE_4 "decrypt Failed" this "decrypt" _e)
+            (jreturn JR.null)))])
+            (JR.send (JR.get-field f_cipher this) jm_init_2 (Cipher.jstatic_DECRYPT_MODE) (JR.get-field f_secretKey this))
+            (set! _ivArray (JR.newTypedArray #\B 0 8))
+            (begin
+                (set! _index 0)
+                (let/ec jbreak (let jloop () (when (< _index 8)
+                    (let/ec jcontinue
+                (vector-set! _ivArray _index (vector-ref _array _index)))
+                    (set! _index (JR.i32 (+ _index 1))) (jloop)))))
+            (PreLogUtil.jm_put_3 (JR.concat "ivArray Length: " (JR.str (JR.length _ivArray))) this "encrypt")
+            (set! _result (JR.newTypedArray #\B 0 (JR.i32 (- (JR.length _array) (JR.length _ivArray)))))
+            (begin
+                (set! _index (JR.length _ivArray))
+                (let/ec jbreak (let jloop () (when (< _index (JR.length _array))
+                    (let/ec jcontinue
+                (vector-set! _result (JR.i32 (- _index (JR.length _ivArray))) (vector-ref _array _index)))
+                    (set! _index (JR.i32 (+ _index 1))) (jloop)))))
+            (set! _decrypted (JR.send (JR.get-field f_cipher this) jm_doFinal_1 _result))
+            (jreturn _result)))))))
+(define (AbBasicCrypt.jclassValue) AbBasicCrypt%)
+(JR.registerType "AbBasicCrypt" AbBasicCrypt%)
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
-
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local AbBasicCrypt = {}
-AbBasicCrypt.__index = AbBasicCrypt
-AbBasicCrypt.className = "AbBasicCrypt"
-
-function AbBasicCrypt:_init_fields()
-    self.cipher = nil
-    self.secretKey = nil
-    self.algorithm = nil
-    self.key = nil
-end
+(define (AbBasicCrypt.jinit_2 this _algorithm _key)
+    
+    
+    
+    
+    (let ([_commonStrings JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (set! _commonStrings (CommonStrings.jm_getInstance_0))
+            (PreLogUtil.jm_putOE_4 (JR.get-field f_EXCEPTION _commonStrings) this "AbCrypt(alg,key)" _e)))])
+            (JR.set-field! f_algorithm this _algorithm)
+            (JR.set-field! f_key this (JR.getBytes _key))
+            (JR.send this jm_init_0)))))
+(define (AbBasicCrypt.jnew_2 _algorithm _key)
+  (define this (new AbBasicCrypt% [jclass "AbBasicCrypt"]))
+  (AbBasicCrypt.jinit_2 this _algorithm _key)
+  this)
 
 
-function AbBasicCrypt.new(algorithm, key)
-    local self = setmetatable({}, AbBasicCrypt)
-    self:_init_fields()
-        local try_ok, try_error = pcall(function()
-            self.algorithm = algorithm
-            self.key = key:getBytes()
-            self:init()
-        end)
-        if not try_ok then
-            local e = try_error
-            local commonStrings = CommonStrings.getInstance()
-            PreLogUtil.putOE(commonStrings.EXCEPTION, self, "AbCrypt(alg,key)", e)
-        end
-    return self
-end
-
-
-function AbBasicCrypt:init()
-        local try_ok, try_error = pcall(function()
-            local sunJce = SunJCE.new()
-            Security.addProvider(sunJce)
-            local keySpec = KeySpecFactory.getInstance():getInstance(self.algorithm, self.key)
-            local keyFactory = SecretKeyFactory.getInstance(self.algorithm)
-            self.secretKey = keyFactory:generateSecret(keySpec)
-            self.cipher = Cipher.getInstance(self.algorithm)
-        end)
-        if not try_ok then
-            local e = try_error
-            local commonStrings = CommonStrings.getInstance()
-            PreLogUtil.putOE("init Failed", self, commonStrings.INIT, e)
-        end
-end
-
-
-function AbBasicCrypt:encrypt(array)
-        local try_ok, try_error = pcall(function()
-            self.cipher:init(Cipher.ENCRYPT_MODE, self.secretKey)
-            local ivArray = self.secretKey:getEncoded()
-            local encrypted = self.cipher:doFinal(array)
-            local result = java_new_array(0, (ivArray.n or #ivArray) + (encrypted.n or #encrypted))
-            PreLogUtil.put("ivArray Length: " .. tostring((ivArray.n or #ivArray)), self, "encrypt")
-            for index = 0, (ivArray.n or #ivArray) - 1 do
-                result[index + 1] = ivArray[index + 1]
-            end
-            for index = 0, (encrypted.n or #encrypted) - 1 do
-                result[index + (ivArray.n or #ivArray) + 1] = encrypted[index + 1]
-            end
-            return result
-        end)
-        if not try_ok then
-            local e = try_error
-            PreLogUtil.putOE("Encrypt Failed", self, "encrypt", e)
-            return nil
-        end
-end
-
-
-function AbBasicCrypt:decrypt(array)
-        local try_ok, try_error = pcall(function()
-            self.cipher:init(Cipher.DECRYPT_MODE, self.secretKey)
-            local ivArray = java_new_array(0, 8)
-            for index = 0, 8 - 1 do
-                ivArray[index + 1] = array[index + 1]
-            end
-            PreLogUtil.put("ivArray Length: " .. tostring((ivArray.n or #ivArray)), self, "encrypt")
-            local result = java_new_array(0, (array.n or #array) - (ivArray.n or #ivArray))
-            for index = (ivArray.n or #ivArray), (array.n or #array) - 1 do
-                result[index - (ivArray.n or #ivArray) + 1] = array[index + 1]
-            end
-            local decrypted = self.cipher:doFinal(result)
-            return result
-        end)
-        if not try_ok then
-            local e = try_error
-            PreLogUtil.putOE("decrypt Failed", self, "decrypt", e)
-            return nil
-        end
-end
-
-return AbBasicCrypt
 

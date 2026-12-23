@@ -22,6 +22,7 @@
 (define PathFinderGraphVisitorBase%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.graphics.geography.pathfinding.PathFinderGraphVisitorBase")
     (define/public (jm_visit_3 _graph _startPathFindingNodeList _endPathFindingNodeList)
     (let ()
       (let/ec jreturn
@@ -39,6 +40,7 @@
       (let/ec jreturn
         (raise (JR.newException "RuntimeException")))))))
 (define (PathFinderGraphVisitorBase.jclassValue) PathFinderGraphVisitorBase%)
+(JR.registerType "PathFinderGraphVisitorBase" PathFinderGraphVisitorBase%)
 
 (define (PathFinderGraphVisitorBase.jinit_0 this)
   (void))

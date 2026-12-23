@@ -1,52 +1,53 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2022 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.thread
+#lang racket/base
+;; 
+;; AllBinary Open License Version 1 
+;; Copyright (c) 2022 AllBinary 
+;;  
+;; By agreeing to this license you and any business entity you represent are 
+;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;  
+;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;  
+;; Created By: Travis Berthelot 
+;;   
+;; Generated Code Do Not Modify
+;; package org.allbinary.thread
+
+(require racket/class racket/lazy-require
+  "../../../allbinary_java.rkt")
+(provide (all-defined-out))
+
+(define ThreadPoolStrings%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.thread.ThreadPoolStrings")
+    (field [f_ADD_TASK JR.null])
+    (field [f_START_TASK JR.null])
+    (field [f_COMPLETE_TASK JR.null])))
+(define (ThreadPoolStrings.jclassValue) ThreadPoolStrings%)
+(JR.registerType "ThreadPoolStrings" ThreadPoolStrings%)
+
+(define ThreadPoolStrings.jcell_instance 'jnone)
+(define (ThreadPoolStrings.jstatic_instance)
+  (when (eq? ThreadPoolStrings.jcell_instance 'jnone) (set! ThreadPoolStrings.jcell_instance (ThreadPoolStrings.jnew_0)))
+  ThreadPoolStrings.jcell_instance)
+(define (ThreadPoolStrings.jsetstatic_instance value) (set! ThreadPoolStrings.jcell_instance value))
+
+(define (ThreadPoolStrings.jinit_0 this)
+    (set-field! f_ADD_TASK this "addTask")
+    (set-field! f_START_TASK this "Started Task: ")
+    (set-field! f_COMPLETE_TASK this "Completed Task: ")
+  (void))
+(define (ThreadPoolStrings.jnew_0)
+  (define this (new ThreadPoolStrings% [jclass "ThreadPoolStrings"]))
+  (ThreadPoolStrings.jinit_0 this)
+  this)
+
+(define (ThreadPoolStrings.jm_getInstance_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (ThreadPoolStrings.jstatic_instance)))))
 
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
-
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local ThreadPoolStrings = {}
-ThreadPoolStrings.__index = ThreadPoolStrings
-ThreadPoolStrings.className = "ThreadPoolStrings"
-
-function ThreadPoolStrings:_init_fields()
-    self.ADD_TASK = "addTask"
-    self.START_TASK = "Started Task: "
-    self.COMPLETE_TASK = "Completed Task: "
-end
-
-function ThreadPoolStrings.new()
-    local self = setmetatable({}, ThreadPoolStrings)
-    self:_init_fields()
-    return self
-end
-
-
-function ThreadPoolStrings.getInstance()
-        return ThreadPoolStrings.instance
-end
-
-ThreadPoolStrings.instance = ThreadPoolStrings.new()
-
-return ThreadPoolStrings
 

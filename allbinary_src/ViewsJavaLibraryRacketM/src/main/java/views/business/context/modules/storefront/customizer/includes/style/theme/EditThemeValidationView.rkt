@@ -1,124 +1,104 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package views.business.context.modules.storefront.customizer.includes.style.theme
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package views.business.context.modules.storefront.customizer.includes.style.theme
 
-local CategoryFactoryInterface = require("org.allbinary.business.category.CategoryFactoryInterface")
-local CategoryInterface = require("org.allbinary.business.category.CategoryInterface")
-local StoreThemeCategoryFactory = require("org.allbinary.business.category.store.theme.StoreThemeCategoryFactory")
-local StoreThemeCategoryInterface = require("org.allbinary.business.category.store.theme.StoreThemeCategoryInterface")
-local StoreThemeCategoryPathValidationView = require("org.allbinary.business.category.store.theme.StoreThemeCategoryPathValidationView")
-local CategoryLoaderFactory = require("org.allbinary.data.tree.category.CategoryLoaderFactory")
-local CategoryLoaderInterface = require("org.allbinary.data.tree.category.CategoryLoaderInterface")
-local DomNodeInterface = require("org.allbinary.data.tree.dom.DomNodeInterface")
-local DomDocumentHelper = require("org.allbinary.data.tree.dom.document.DomDocumentHelper")
-local XmlDocumentHelper = require("org.allbinary.data.tree.dom.document.XmlDocumentHelper")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local ValidationComponentInterface = require("org.allbinary.logic.control.validate.ValidationComponentInterface")
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local TransformInfoInterface = require("org.allbinary.logic.visual.transform.info.TransformInfoInterface")
-local Document = require("org.w3c.dom.Document")
-local Node = require("org.w3c.dom.Node")
-local ThemeCustomizerView = require("views.business.context.modules.storefront.customizer.includes.style.theme.ThemeCustomizerView")
+(require racket/class racket/lazy-require
+  "../../../../../../../../../allbinary_java.rkt"
+  "../../../../../../../../../org/allbinary/logic/control/validate/ValidationComponentInterface.rkt"
+  "../../../../../../../../../java/lang/Boolean.rkt"
+  "./ThemeCustomizerView.rkt")
+(lazy-require ["../../../../../../../../../org/allbinary/business/category/store/theme/StoreThemeCategoryFactory.rkt" (StoreThemeCategoryFactory.jnew_1)])
+(lazy-require ["../../../../../../../../../org/allbinary/business/category/store/theme/StoreThemeCategoryPathValidationView.rkt" (StoreThemeCategoryPathValidationView.jnew_1)])
+(lazy-require ["../../../../../../../../../org/allbinary/data/tree/category/CategoryLoaderFactory.rkt" (CategoryLoaderFactory.jm_getInstance_1)])
+(lazy-require ["../../../../../../../../../org/allbinary/data/tree/dom/document/DomDocumentHelper.rkt" (DomDocumentHelper.jm_create_0)])
+(lazy-require ["../../../../../../../../../org/allbinary/data/tree/dom/document/XmlDocumentHelper.rkt" (XmlDocumentHelper.jm_toString_1)])
+(lazy-require ["../../../../../../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../../org/allbinary/logic/string/StringMaker.rkt" (StringMaker.jnew_0)])
+(lazy-require ["../../../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.rkt" (LogConfigTypeFactory.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.rkt" (LogConfigTypes.jstatic_LOGGING)])
+(provide (all-defined-out))
+(provide (all-from-out "./ThemeCustomizerView.rkt"))
+(provide (all-from-out "../../../../../../../../../org/allbinary/logic/control/validate/ValidationComponentInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define EditThemeValidationView%
+  (class ThemeCustomizerView%
+    (super-new)
+    (define/override (jm_getClass_0) "views.business.context.modules.storefront.customizer.includes.style.theme.EditThemeValidationView")
+    (define/public (jm_isValid_0)
+    (let ([_isValid JR.null][_categoryFactoryInterface JR.null][_categoryLoaderInterface JR.null][_rootStoreThemeCategoryInterface JR.null][_storeThemeCategoryInterface JR.null][_domNodeInterface JR.null][_document JR.null][_documentString JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_VIEWERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 "Failed to validate" this (JR.get-field f_IS_VALID (JR.get-field f_commonStrings this)) _e)))
+            (jreturn #f)))])
+            (set! _isValid #t)
+            (set! _categoryFactoryInterface (StoreThemeCategoryFactory.jnew_1 (JR.send this jm_getTransformInfoInterface_0)))
+            (set! _categoryLoaderInterface (CategoryLoaderFactory.jm_getInstance_1 _categoryFactoryInterface))
+            (set! _rootStoreThemeCategoryInterface (JR.send _categoryFactoryInterface jm_getRootInstance_0))
+            (set! _storeThemeCategoryInterface (JR.send _categoryLoaderInterface jm_getAll_1 _rootStoreThemeCategoryInterface))
+            (JR.set-field! f_validationInterface this (StoreThemeCategoryPathValidationView.jnew_1 _storeThemeCategoryInterface))
+            (set! _isValid (JR.send (JR.get-field f_validationInterface this) jm_isValid_0))
+            (set! _domNodeInterface (JR.get-field f_validationInterface this))
+            (set! _document (DomDocumentHelper.jm_create_0))
+            (JR.send _document jm_appendChild_1 (JR.send _domNodeInterface jm_toXmlNode_1 _document))
+            (set! _documentString (XmlDocumentHelper.jm_toString_1 _document))
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_VIEWERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat "Setting Data: " _documentString) this (JR.get-field f_CONSTRUCTOR (JR.get-field f_commonStrings this)))))
+            (JR.send (JR.send this jm_getTransformInfoInterface_0) jm_setData_1 _documentString)
+            (jreturn _isValid)))))
+    (define/public (jm_validationInfo_0)
+    (let ([_stringBuffer JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_VIEWERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 "Failed to generate validation error info" this "validationInfo()" _e)))
+            (jreturn "Error Getting Validation Info")))])
+            (set! _stringBuffer (StringMaker.jnew_0))
+            (JR.send _stringBuffer jm_append_1 (JR.send (JR.get-field f_validationInterface this) jm_validationInfo_0))
+            (jreturn (JR.send _stringBuffer jm_toString_0))))))
+    (define/public (jm_toValidationInfoDoc_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn JR.null))))
+    (define/public (jm_toValidationInfoNode_1 _document)
+    (let ()
+      (let/ec jreturn
+        (jreturn JR.null))))
+    (define/override (jm_getTransformInfoInterface_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (super jm_getTransformInfoInterface_0)))))))
+(define (EditThemeValidationView.jclassValue) EditThemeValidationView%)
+(JR.registerType "EditThemeValidationView" EditThemeValidationView%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! EditThemeValidationView% ThemeCustomizerView% #f)
 
-local EditThemeValidationView = {}
-EditThemeValidationView.__index = EditThemeValidationView
-EditThemeValidationView.className = "EditThemeValidationView"
-setmetatable(EditThemeValidationView, {__index = ThemeCustomizerView})
-
-function EditThemeValidationView:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-end
-
-
-function EditThemeValidationView.new(transformInfoInterface)
-    local self = setmetatable(ThemeCustomizerView.new(transformInfoInterface), EditThemeValidationView)
-    self:_init_fields()
-        -- super(...) made self above
-    return self
-end
-
-
-function EditThemeValidationView:isValid()
-        local try_ok, try_error = pcall(function()
-            local isValid = true
-            local categoryFactoryInterface = StoreThemeCategoryFactory.new(self:getTransformInfoInterface())
-            local categoryLoaderInterface = CategoryLoaderFactory.getInstance(categoryFactoryInterface)
-            local rootStoreThemeCategoryInterface = categoryFactoryInterface:getRootInstance()
-            local storeThemeCategoryInterface = categoryLoaderInterface:getAll(rootStoreThemeCategoryInterface)
-            self.validationInterface = StoreThemeCategoryPathValidationView.new(storeThemeCategoryInterface)
-            isValid = self.validationInterface:isValid()
-            local domNodeInterface = self.validationInterface
-            local document = DomDocumentHelper.create()
-            document:appendChild(domNodeInterface:toXmlNode(document))
-            local documentString = XmlDocumentHelper.toString(document)
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().VIEWERROR) then
-                self.logUtil:putF("Setting Data: " .. documentString, self, self.commonStrings.CONSTRUCTOR)
-            end
-            self:getTransformInfoInterface():setData(documentString)
-            return isValid
-        end)
-        if not try_ok then
-            local e = try_error
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().VIEWERROR) then
-                self.logUtil:put("Failed to validate", self, self.commonStrings.IS_VALID, e)
-            end
-            return false
-        end
-end
-
-
-function EditThemeValidationView:validationInfo()
-        local try_ok, try_error = pcall(function()
-            local stringBuffer = StringMaker.new()
-            stringBuffer:append(self.validationInterface:validationInfo())
-            return tostring(stringBuffer)
-        end)
-        if not try_ok then
-            local e = try_error
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().VIEWERROR) then
-                self.logUtil:put("Failed to generate validation error info", self, "validationInfo()", e)
-            end
-            return "Error Getting Validation Info"
-        end
-end
+(define (EditThemeValidationView.jinit_1 this _transformInfoInterface)
+  (ThemeCustomizerView.jinit_1 this _transformInfoInterface)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (let ()
+      (let/ec jreturn
+        (void))))
+(define (EditThemeValidationView.jnew_1 _transformInfoInterface)
+  (JR.clinitChain ThemeCustomizerView%)
+  (define this (new EditThemeValidationView% [jclass "EditThemeValidationView"]))
+  (EditThemeValidationView.jinit_1 this _transformInfoInterface)
+  this)
 
 
-function EditThemeValidationView:toValidationInfoDoc()
-        return nil
-end
-
-
-function EditThemeValidationView:toValidationInfoNode(document)
-        return nil
-end
-
-
--- throws Exception
-function EditThemeValidationView:getTransformInfoInterface()
-        return ThemeCustomizerView.getTransformInfoInterface(self)
-end
-
-return EditThemeValidationView
 

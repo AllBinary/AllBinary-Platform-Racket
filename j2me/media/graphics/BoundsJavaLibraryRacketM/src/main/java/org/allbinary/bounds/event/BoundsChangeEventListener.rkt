@@ -23,9 +23,11 @@
 (define BoundsChangeEventListener%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.bounds.event.BoundsChangeEventListener")
     (define/public (jm_onBoundsChangeEvent_1 _boundsChangeEvent)
       (raise (JR.newException "AbstractMethodError" "onBoundsChangeEvent")))))
 (define (BoundsChangeEventListener.jclassValue) BoundsChangeEventListener%)
+(JR.registerType "BoundsChangeEventListener" BoundsChangeEventListener%)
 
 (define (BoundsChangeEventListener.jinit_0 this)
   (void))

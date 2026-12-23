@@ -1,22 +1,24 @@
--- Generated Code Do Not Modify
--- package org.osgi.framework
+#lang racket/base
+;; Generated Code Do Not Modify
+;; package org.osgi.framework
+
+(require racket/class racket/lazy-require
+  "../../../allbinary_java.rkt")
+(provide (all-defined-out))
+
+(define BundleActivator%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.osgi.framework.BundleActivator")))
+(define (BundleActivator.jclassValue) BundleActivator%)
+(JR.registerType "BundleActivator" BundleActivator%)
+
+(define (BundleActivator.jinit_0 this)
+  (void))
+(define (BundleActivator.jnew_0)
+  (define this (new BundleActivator% [jclass "BundleActivator"]))
+  (BundleActivator.jinit_0 this)
+  this)
 
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
-
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
--- Java interface
-local BundleActivator = {}
-BundleActivator.__index = BundleActivator
-BundleActivator.className = "BundleActivator"
-
-return BundleActivator
 

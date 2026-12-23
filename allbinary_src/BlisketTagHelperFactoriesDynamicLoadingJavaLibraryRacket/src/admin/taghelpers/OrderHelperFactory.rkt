@@ -1,52 +1,57 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package admin.taghelpers
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package admin.taghelpers
 
--- local HashMap = require("java.util.HashMap")
--- local PageContext = require("javax.servlet.jsp.PageContext")
-local LicensingException = require("org.allbinary.logic.system.security.licensing.LicensingException")
-local TagHelperFactoryInterface = require("admin.taghelpers.TagHelperFactoryInterface")
+(require racket/class racket/lazy-require
+  "../../allbinary_java.rkt"
+  "../../java/util/HashMap.rkt"
+  "./TagHelperFactoryInterface.rkt")
+(lazy-require ["./HelperFactory.rkt" (HelperFactory.jm_getInstance_4)])
+(provide (all-defined-out))
+(provide (all-from-out "./TagHelperFactoryInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define OrderHelperFactory%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "admin.taghelpers.OrderHelperFactory")
+    (define/public (jm_getInstance_2 _hashMap _pageContext)
+    (let ()
+      (let/ec jreturn
+        (jreturn (HelperFactory.jm_getInstance_4 (OrderHelperFactory.jstatic_FACTORYNAME) (OrderHelperFactory.jstatic_CLASSNAME) _hashMap _pageContext)))))))
+(define (OrderHelperFactory.jclassValue) OrderHelperFactory%)
+(JR.registerType "OrderHelperFactory" OrderHelperFactory%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define OrderHelperFactory.jcell_CLASSNAME 'jnone)
+(define (OrderHelperFactory.jstatic_CLASSNAME)
+  (when (eq? OrderHelperFactory.jcell_CLASSNAME 'jnone) (set! OrderHelperFactory.jcell_CLASSNAME "admin.taghelpers.OrderHelper"))
+  OrderHelperFactory.jcell_CLASSNAME)
+(define (OrderHelperFactory.jsetstatic_CLASSNAME value) (set! OrderHelperFactory.jcell_CLASSNAME value))
 
-local OrderHelperFactory = {}
-OrderHelperFactory.__index = OrderHelperFactory
-OrderHelperFactory.className = "OrderHelperFactory"
+(define OrderHelperFactory.jcell_FACTORYNAME 'jnone)
+(define (OrderHelperFactory.jstatic_FACTORYNAME)
+  (when (eq? OrderHelperFactory.jcell_FACTORYNAME 'jnone) (set! OrderHelperFactory.jcell_FACTORYNAME "OrderHelperFactory"))
+  OrderHelperFactory.jcell_FACTORYNAME)
+(define (OrderHelperFactory.jsetstatic_FACTORYNAME value) (set! OrderHelperFactory.jcell_FACTORYNAME value))
+
+(define (OrderHelperFactory.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
+(define (OrderHelperFactory.jnew_0)
+  (define this (new OrderHelperFactory% [jclass "OrderHelperFactory"]))
+  (OrderHelperFactory.jinit_0 this)
+  this)
 
 
-function OrderHelperFactory.new()
-    local self = setmetatable({}, OrderHelperFactory)
-    return self
-end
-
-
--- throws LicensingException
-function OrderHelperFactory:getInstance(hashMap, pageContext)
-        return HelperFactory.getInstance(OrderHelperFactory.FACTORYNAME, OrderHelperFactory.CLASSNAME, hashMap, pageContext)
-end
-
-OrderHelperFactory.CLASSNAME = "admin.taghelpers.OrderHelper"
-OrderHelperFactory.FACTORYNAME = "OrderHelperFactory"
-
-return OrderHelperFactory
 

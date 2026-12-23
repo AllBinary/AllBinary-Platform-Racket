@@ -1,55 +1,48 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.logic.visual.transform.data
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.visual.transform.data
 
--- local PageContext = require("javax.servlet.jsp.PageContext")
-local WeblisketSession = require("org.allbinary.logic.communication.http.request.session.WeblisketSession")
-local SearchRequest = require("org.allbinary.logic.control.search.SearchRequest")
+(require racket/class racket/lazy-require
+  "../../../../../../allbinary_java.rkt")
+(lazy-require ["./TransformStoreDocument.rkt" (TransformStoreDocument.jnew_2 TransformStoreDocument.jnew_1)])
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define TransformStoreDocumentFactory%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.visual.transform.data.TransformStoreDocumentFactory")))
+(define (TransformStoreDocumentFactory.jclassValue) TransformStoreDocumentFactory%)
+(JR.registerType "TransformStoreDocumentFactory" TransformStoreDocumentFactory%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define (TransformStoreDocumentFactory.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
+(define (TransformStoreDocumentFactory.jnew_0)
+  (define this (new TransformStoreDocumentFactory% [jclass "TransformStoreDocumentFactory"]))
+  (TransformStoreDocumentFactory.jinit_0 this)
+  this)
 
-local TransformStoreDocumentFactory = {}
-TransformStoreDocumentFactory.__index = TransformStoreDocumentFactory
-TransformStoreDocumentFactory.className = "TransformStoreDocumentFactory"
+(define (TransformStoreDocumentFactory.jm_getInstance_2 _pageContext _weblisketSession)
+    (let ()
+      (let/ec jreturn
+        (jreturn (TransformStoreDocument.jnew_2 _pageContext _weblisketSession)))))
 
-
-function TransformStoreDocumentFactory.new()
-    local self = setmetatable({}, TransformStoreDocumentFactory)
-    return self
-end
-
-
--- throws Exception
-function TransformStoreDocumentFactory.getInstance(pageContext, weblisketSession)
-        return TransformStoreDocument.new(pageContext, weblisketSession)
-end
+(define (TransformStoreDocumentFactory.jm_getInstance_1 _searchRequest)
+    (let ()
+      (let/ec jreturn
+        (jreturn (TransformStoreDocument.jnew_1 _searchRequest)))))
 
 
--- throws Exception
--- Java overloaded method: Lua keeps the last definition
-function TransformStoreDocumentFactory.getInstance(searchRequest)
-        return TransformStoreDocument.new(searchRequest)
-end
-
-return TransformStoreDocumentFactory
 

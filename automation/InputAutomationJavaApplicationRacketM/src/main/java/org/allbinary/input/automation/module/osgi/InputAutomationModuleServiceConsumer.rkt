@@ -1,44 +1,45 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.input.automation.module.osgi
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.input.automation.module.osgi
 
-local BundleContext = require("org.osgi.framework.BundleContext")
-local InputAutomationModuleServiceInterface = require("bundle.input.automation.module.InputAutomationModuleServiceInterface")
-local InputAutomationServiceConsumer = require("org.allbinary.osgi.service.InputAutomationServiceConsumer")
+(require racket/class racket/lazy-require
+  "../../../../../../allbinary_java.rkt"
+  "../../../../../../org/allbinary/osgi/service/InputAutomationServiceConsumer.rkt")
+(lazy-require ["./InputAutomationModuleOSGIServiceVisitor.rkt" (InputAutomationModuleOSGIServiceVisitor.jnew_0)])
+(provide (all-defined-out))
+(provide (all-from-out "../../../../../../org/allbinary/osgi/service/InputAutomationServiceConsumer.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define InputAutomationModuleServiceConsumer%
+  (class InputAutomationServiceConsumer%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.input.automation.module.osgi.InputAutomationModuleServiceConsumer")))
+(define (InputAutomationModuleServiceConsumer.jclassValue) InputAutomationModuleServiceConsumer%)
+(JR.registerType "InputAutomationModuleServiceConsumer" InputAutomationModuleServiceConsumer%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! InputAutomationModuleServiceConsumer% InputAutomationServiceConsumer% #f)
 
-local InputAutomationModuleServiceConsumer = {}
-InputAutomationModuleServiceConsumer.__index = InputAutomationModuleServiceConsumer
-InputAutomationModuleServiceConsumer.className = "InputAutomationModuleServiceConsumer"
-setmetatable(InputAutomationModuleServiceConsumer, {__index = InputAutomationServiceConsumer})
+(define (InputAutomationModuleServiceConsumer.jinit_1 this _bundleContext)
+  (InputAutomationServiceConsumer.jinit_3 this "bundle.input.automation.module.InputAutomationModuleServiceInterface" _bundleContext (InputAutomationModuleOSGIServiceVisitor.jnew_0))
+    (let ()
+      (let/ec jreturn
+        (void))))
+(define (InputAutomationModuleServiceConsumer.jnew_1 _bundleContext)
+  (JR.clinitChain InputAutomationServiceConsumer%)
+  (define this (new InputAutomationModuleServiceConsumer% [jclass "InputAutomationModuleServiceConsumer"]))
+  (InputAutomationModuleServiceConsumer.jinit_1 this _bundleContext)
+  this)
 
 
-function InputAutomationModuleServiceConsumer.new(bundleContext)
-    local self = setmetatable(InputAutomationServiceConsumer.new(InputAutomationModuleServiceInterface:getName(), bundleContext, InputAutomationModuleOSGIServiceVisitor.new()), InputAutomationModuleServiceConsumer)
-        -- super(...) made self above
-    return self
-end
-
-return InputAutomationModuleServiceConsumer
 

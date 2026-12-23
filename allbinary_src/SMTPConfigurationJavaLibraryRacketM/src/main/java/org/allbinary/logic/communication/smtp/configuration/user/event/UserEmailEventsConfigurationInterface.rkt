@@ -1,55 +1,43 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.logic.communication.smtp.configuration.user.event
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.communication.smtp.configuration.user.event
 
--- local HashMap = require("java.util.HashMap")
-local UserInterface = require("org.allbinary.business.user.UserInterface")
-local UserEmailEventListenerInterface = require("org.allbinary.logic.communication.smtp.event.UserEmailEventListenerInterface")
-local UserEmailEventNameData = require("org.allbinary.logic.communication.smtp.event.UserEmailEventNameData")
-local AbeClientInformationInterface = require("org.allbinary.logic.system.security.licensing.AbeClientInformationInterface")
+(require racket/class racket/lazy-require
+  "../../../../../../../../allbinary_java.rkt"
+  "../../../../../../../../java/util/HashMap.rkt")
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define UserEmailEventsConfigurationInterface%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.communication.smtp.configuration.user.event.UserEmailEventsConfigurationInterface")
+    (define/public (jm_getEventConfigurationHashMap_0)
+      (raise (JR.newException "AbstractMethodError" "getEventConfigurationHashMap")))
+    (define/public (jm_addUserEmailEventConfiguration_1 _userEmailEventConfigurationInterface)
+      (raise (JR.newException "AbstractMethodError" "addUserEmailEventConfiguration")))
+    (define/public (jm_getEventListener_3 _abeClientInformation _userEmailEventNameData _userInterface)
+      (raise (JR.newException "AbstractMethodError" "getEventListener")))))
+(define (UserEmailEventsConfigurationInterface.jclassValue) UserEmailEventsConfigurationInterface%)
+(JR.registerType "UserEmailEventsConfigurationInterface" UserEmailEventsConfigurationInterface%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
--- Java interface
-local UserEmailEventsConfigurationInterface = {}
-UserEmailEventsConfigurationInterface.__index = UserEmailEventsConfigurationInterface
-UserEmailEventsConfigurationInterface.className = "UserEmailEventsConfigurationInterface"
-
-
-function UserEmailEventsConfigurationInterface:getEventConfigurationHashMap()
-    error("abstract method getEventConfigurationHashMap")
-end
-
-
-function UserEmailEventsConfigurationInterface:addUserEmailEventConfiguration(userEmailEventConfigurationInterface)
-    error("abstract method addUserEmailEventConfiguration")
-end
+(define (UserEmailEventsConfigurationInterface.jinit_0 this)
+  (void))
+(define (UserEmailEventsConfigurationInterface.jnew_0)
+  (define this (new UserEmailEventsConfigurationInterface% [jclass "UserEmailEventsConfigurationInterface"]))
+  (UserEmailEventsConfigurationInterface.jinit_0 this)
+  this)
 
 
--- throws Exception
-function UserEmailEventsConfigurationInterface:getEventListener(abeClientInformation, userEmailEventNameData, userInterface)
-    error("abstract method getEventListener")
-end
-
-return UserEmailEventsConfigurationInterface
 

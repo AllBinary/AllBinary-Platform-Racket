@@ -33,6 +33,7 @@
 (define RTSPlayerLayerInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.layer.RTSPlayerLayerInterface")
     (define/public (jm_getCapital_0)
       (raise (JR.newException "AbstractMethodError" "getCapital")))
     (define/public (jm_getRTSFormInput_0)
@@ -44,6 +45,7 @@
     (define/public (jm_implmentsArtificialIntelligenceCompositeInterface_0)
       (raise (JR.newException "AbstractMethodError" "implmentsArtificialIntelligenceCompositeInterface")))))
 (define (RTSPlayerLayerInterface.jclassValue) RTSPlayerLayerInterface%)
+(JR.registerType "RTSPlayerLayerInterface" RTSPlayerLayerInterface%)
 
 (define (RTSPlayerLayerInterface.jinit_0 this)
   (void))

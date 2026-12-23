@@ -1,102 +1,89 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.business.category.properties.root.store.theme
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.business.category.properties.root.store.theme
 
--- local HashMap = require("java.util.HashMap")
-local CategoryPropertiesFactoryInterface = require("org.allbinary.business.category.properties.CategoryPropertiesFactoryInterface")
-local CategoryPropertiesInterface = require("org.allbinary.business.category.properties.CategoryPropertiesInterface")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local AbPath = require("org.allbinary.logic.io.path.AbPath")
-local TransformInfoInterface = require("org.allbinary.logic.visual.transform.info.TransformInfoInterface")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
-local Node = require("org.w3c.dom.Node")
+(require racket/class racket/lazy-require
+  "../../../../../../../../allbinary_java.rkt"
+  "../../../../../../../../java/util/HashMap.rkt"
+  "../../../../../../../../org/allbinary/business/category/properties/CategoryPropertiesFactoryInterface.rkt")
+(lazy-require ["../../../../../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.rkt" (LogConfigTypeFactory.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.rkt" (LogConfigTypes.jstatic_LOGGING)])
+(lazy-require ["./RootStoreThemeCategoryProperties.rkt" (RootStoreThemeCategoryProperties.jnew_1 RootStoreThemeCategoryProperties.jnew_2)])
+(provide (all-defined-out))
+(provide (all-from-out "../../../../../../../../org/allbinary/business/category/properties/CategoryPropertiesFactoryInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define RootStoreThemeCategoryPropertiesFactory%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.business.category.properties.root.store.theme.RootStoreThemeCategoryPropertiesFactory")
+    (field [f_logUtil JR.null])
+    (field [f_categoryPropertiesInterface JR.null])
+    (define/public (jm_getInstance_0)
+    (let ([_commonStrings JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (set! _commonStrings (CommonStrings.jm_getInstance_0))
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_ENTITYFACTORYERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION _commonStrings) this (JR.get-field f_GET_INSTANCE _commonStrings) _e)))
+            (jreturn JR.null)))])
+            (jreturn (JR.get-field f_categoryPropertiesInterface this))))))))
+(define (RootStoreThemeCategoryPropertiesFactory.jclassValue) RootStoreThemeCategoryPropertiesFactory%)
+(JR.registerType "RootStoreThemeCategoryPropertiesFactory" RootStoreThemeCategoryPropertiesFactory%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define (RootStoreThemeCategoryPropertiesFactory.jinit_1 this _transformInfoInterface)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_categoryPropertiesInterface this (RootStoreThemeCategoryProperties.jnew_1 _transformInfoInterface)))))
+(define (RootStoreThemeCategoryPropertiesFactory.jnew_1 _transformInfoInterface)
+  (define this (new RootStoreThemeCategoryPropertiesFactory% [jclass "RootStoreThemeCategoryPropertiesFactory"]))
+  (RootStoreThemeCategoryPropertiesFactory.jinit_1 this _transformInfoInterface)
+  this)
 
-local RootStoreThemeCategoryPropertiesFactory = {}
-RootStoreThemeCategoryPropertiesFactory.__index = RootStoreThemeCategoryPropertiesFactory
-RootStoreThemeCategoryPropertiesFactory.className = "RootStoreThemeCategoryPropertiesFactory"
+(define (RootStoreThemeCategoryPropertiesFactory.jinit_2 this jp1 jp2)
+      (cond
+        [(and (JR.namedInstance? jp1 "TransformInfoInterface") (JR.namedInstance? jp2 "AbPath"))
+         ((lambda (_transformInfoInterface _abPath)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_categoryPropertiesInterface this (RootStoreThemeCategoryProperties.jnew_2 _transformInfoInterface _abPath))))) jp1 jp2)]
+        [(and (JR.namedInstance? jp1 "TransformInfoInterface") (JR.namedInstance? jp2 "Node"))
+         ((lambda (_transformInfoInterface _node)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_categoryPropertiesInterface this (RootStoreThemeCategoryProperties.jnew_2 _transformInfoInterface _node))))) jp1 jp2)]
+        [else
+         ((lambda (_transformInfoInterface _categoryPropertiesHashMap)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_categoryPropertiesInterface this (RootStoreThemeCategoryProperties.jnew_2 _transformInfoInterface _categoryPropertiesHashMap))))) jp1 jp2)]))
 
-function RootStoreThemeCategoryPropertiesFactory:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.categoryPropertiesInterface = nil
-end
-
-function RootStoreThemeCategoryPropertiesFactory.new(...)
-    local count = select("#", ...)
-    if count == 1 then return RootStoreThemeCategoryPropertiesFactory._new1(...)
-    elseif count == 2 then return RootStoreThemeCategoryPropertiesFactory._new2(...)
-    elseif count == 2 then return RootStoreThemeCategoryPropertiesFactory._new2(...)
-    elseif count == 2 then return RootStoreThemeCategoryPropertiesFactory._new2(...)
-    end
-end
-
-
-function RootStoreThemeCategoryPropertiesFactory._new1(transformInfoInterface)
-    local self = setmetatable({}, RootStoreThemeCategoryPropertiesFactory)
-    self:_init_fields()
-        self.categoryPropertiesInterface = RootStoreThemeCategoryProperties.new(transformInfoInterface)
-    return self
-end
-
-
-function RootStoreThemeCategoryPropertiesFactory._new2(transformInfoInterface, abPath)
-    local self = setmetatable({}, RootStoreThemeCategoryPropertiesFactory)
-    self:_init_fields()
-        self.categoryPropertiesInterface = RootStoreThemeCategoryProperties.new(transformInfoInterface, abPath)
-    return self
-end
-
-
-function RootStoreThemeCategoryPropertiesFactory._new2(transformInfoInterface, node)
-    local self = setmetatable({}, RootStoreThemeCategoryPropertiesFactory)
-    self:_init_fields()
-        self.categoryPropertiesInterface = RootStoreThemeCategoryProperties.new(transformInfoInterface, node)
-    return self
-end
-
-
-function RootStoreThemeCategoryPropertiesFactory._new2(transformInfoInterface, categoryPropertiesHashMap)
-    local self = setmetatable({}, RootStoreThemeCategoryPropertiesFactory)
-    self:_init_fields()
-        self.categoryPropertiesInterface = RootStoreThemeCategoryProperties.new(transformInfoInterface, categoryPropertiesHashMap)
-    return self
-end
+(define (RootStoreThemeCategoryPropertiesFactory.jnew_2 jp1 jp2)
+  (define this (new RootStoreThemeCategoryPropertiesFactory% [jclass "RootStoreThemeCategoryPropertiesFactory"]))
+  (RootStoreThemeCategoryPropertiesFactory.jinit_2 this jp1 jp2)
+  this)
 
 
-function RootStoreThemeCategoryPropertiesFactory:getInstance()
-        local try_ok, try_error = pcall(function()
-            return self.categoryPropertiesInterface
-        end)
-        if not try_ok then
-            local e = try_error
-            local commonStrings = CommonStrings.getInstance()
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().ENTITYFACTORYERROR) then
-                self.logUtil:put(commonStrings.EXCEPTION, self, commonStrings.GET_INSTANCE, e)
-            end
-            return nil
-        end
-end
-
-return RootStoreThemeCategoryPropertiesFactory
 

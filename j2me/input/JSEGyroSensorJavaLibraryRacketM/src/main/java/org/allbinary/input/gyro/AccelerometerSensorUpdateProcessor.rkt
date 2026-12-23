@@ -28,22 +28,24 @@
 (define AccelerometerSensorUpdateProcessor%
   (class Processor%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.input.gyro.AccelerometerSensorUpdateProcessor")
     (define/override (jm_process_0)
     (let ([_sensorFeatureFactory JR.null])
       (let/ec jreturn
         (set! _sensorFeatureFactory (SensorFeatureFactory.jm_getInstance_0))
-        (if (send (Features.jm_getInstance_0) jm_isFeature_1 (get-field f_ORIENTATION_SENSORS _sensorFeatureFactory))
+        (if (JR.send (Features.jm_getInstance_0) jm_isFeature_1 (JR.get-field f_ORIENTATION_SENSORS _sensorFeatureFactory))
             (begin
-            (send (AccelerometerSensorFactory.jm_getInstance_0) jm_setCompleteMotionGestureInputEventListener_1 (SingleKeyPressGameKeyFromMotionGestureEventListener.jnew_0)))
-            (if (send (Features.jm_getInstance_0) jm_isFeature_1 (get-field f_SIMULATED_ORIENTATION_SENSORS _sensorFeatureFactory))
+            (JR.send (AccelerometerSensorFactory.jm_getInstance_0) jm_setCompleteMotionGestureInputEventListener_1 (SingleKeyPressGameKeyFromMotionGestureEventListener.jnew_0)))
+            (if (JR.send (Features.jm_getInstance_0) jm_isFeature_1 (JR.get-field f_SIMULATED_ORIENTATION_SENSORS _sensorFeatureFactory))
             (begin
-            (send (AccelerometerSensorFactory.jm_getInstance_0) jm_setCompleteMotionGestureInputEventListener_1 (SingleKeyPressGameKeyFromMotionGestureEventListener.jnew_0)))
-            (if (send (Features.jm_getInstance_0) jm_isFeature_1 (get-field f_NO_ORIENTATION _sensorFeatureFactory))
+            (JR.send (AccelerometerSensorFactory.jm_getInstance_0) jm_setCompleteMotionGestureInputEventListener_1 (SingleKeyPressGameKeyFromMotionGestureEventListener.jnew_0)))
+            (if (JR.send (Features.jm_getInstance_0) jm_isFeature_1 (JR.get-field f_NO_ORIENTATION _sensorFeatureFactory))
             (begin
-            (send (AccelerometerSensorFactory.jm_getInstance_0) jm_setCompleteMotionGestureInputEventListener_1 (NoCompleteMotionGestureInputEventListener.jm_getInstance_0)))
+            (JR.send (AccelerometerSensorFactory.jm_getInstance_0) jm_setCompleteMotionGestureInputEventListener_1 (NoCompleteMotionGestureInputEventListener.jm_getInstance_0)))
             (begin
             (raise (JR.newException "Exception" "Sensor Feature Not Set")))))))))))
 (define (AccelerometerSensorUpdateProcessor.jclassValue) AccelerometerSensorUpdateProcessor%)
+(JR.registerType "AccelerometerSensorUpdateProcessor" AccelerometerSensorUpdateProcessor%)
 
 (JR.registerClass! AccelerometerSensorUpdateProcessor% Processor% #f)
 

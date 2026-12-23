@@ -107,7 +107,7 @@
     (define/public (jm_getLevel_0)
     (let ()
       (let/ec jreturn
-        (jreturn 0.0))))
+        (jreturn (JR.f32 0.0)))))
     (define/public (jm_getLineInfo_0)
     (let ()
       (let/ec jreturn

@@ -30,34 +30,35 @@
 (define RaceTrackPickupLayer%
   (class PickupLayer%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.layer.pickup.RaceTrackPickupLayer")
     (field [f_viewPositionEventHandler JR.null])
     (define/public (jm_setTiledLayer_1 _tiledLayer)
     (let ([_viewPosition JR.null])
       (let/ec jreturn
-        (set! _viewPosition (send this jm_getViewPosition_0))
-        (send _viewPosition jm_setTiledLayer_1 _tiledLayer)
-        (send (get-field f_viewPositionEventHandler this) jm_addListener_1 this))))
+        (set! _viewPosition (JR.send this jm_getViewPosition_0))
+        (JR.send _viewPosition jm_setTiledLayer_1 _tiledLayer)
+        (JR.send (JR.get-field f_viewPositionEventHandler this) jm_addListener_1 this))))
     (define/override (jm_setDestroyed_1 _destroyed)
     (let ()
       (let/ec jreturn
         (super jm_setDestroyed_1 _destroyed)
-        (when (send this jm_isDestroyed_0)
+        (when (JR.send this jm_isDestroyed_0)
             (begin
-            (send (get-field f_viewPositionEventHandler this) jm_removeListener_1 this))))))))
+            (JR.send (JR.get-field f_viewPositionEventHandler this) jm_removeListener_1 this))))))))
 (define (RaceTrackPickupLayer.jclassValue) RaceTrackPickupLayer%)
+(JR.registerType "RaceTrackPickupLayer" RaceTrackPickupLayer%)
 
 (JR.registerClass! RaceTrackPickupLayer% PickupLayer% #f)
 
 (define RaceTrackPickupLayer.jcell_NAME 'jnone)
 (define (RaceTrackPickupLayer.jstatic_NAME)
-  (JR.clinitChain PickupLayer%)
   (when (eq? RaceTrackPickupLayer.jcell_NAME 'jnone) (set! RaceTrackPickupLayer.jcell_NAME "RaceTrackPickupLayer"))
   RaceTrackPickupLayer.jcell_NAME)
 (define (RaceTrackPickupLayer.jsetstatic_NAME value)
   (JR.clinitChain PickupLayer%) (set! RaceTrackPickupLayer.jcell_NAME value))
 
 (define (RaceTrackPickupLayer.jinit_0 this)
-  (PickupLayer.jinit_7 this (RaceTrackPickupLayer.jstatic_NAME) (RemoteInfo.jstatic_REMOTE_INFO) 0 (CountedPickedUpLayerInterfaceFactory.jstatic_NULL_COUNTED_PICKUP_LAYER_FACTORY) (JR.className (NullAnimationFactory.jm_getFactoryInstance_0)) (Rectangle.jnew_3 (get-field f_ZERO_ZERO (PointFactory.jm_getInstance_0)) 0 0) (TileLayerPositionIntoViewPosition.jnew_0))
+  (PickupLayer.jinit_7 this (RaceTrackPickupLayer.jstatic_NAME) (RemoteInfo.jstatic_REMOTE_INFO) 0 (CountedPickedUpLayerInterfaceFactory.jstatic_NULL_COUNTED_PICKUP_LAYER_FACTORY) (JR.send (NullAnimationFactory.jm_getFactoryInstance_0) jm_getInstance_1 0) (Rectangle.jnew_3 (JR.get-field f_ZERO_ZERO (PointFactory.jm_getInstance_0)) 0 0) (TileLayerPositionIntoViewPosition.jnew_0))
     (set-field! f_viewPositionEventHandler this (ViewPositionEventHandler.jm_getInstance_0))
     (let ()
       (let/ec jreturn

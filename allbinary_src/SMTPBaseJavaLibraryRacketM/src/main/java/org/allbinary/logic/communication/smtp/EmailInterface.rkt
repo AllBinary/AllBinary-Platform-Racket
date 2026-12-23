@@ -1,54 +1,46 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.logic.communication.smtp
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.communication.smtp
 
--- local MimeMessage = require("javax.mail.internet.MimeMessage")
-local DomNodeInterface = require("org.allbinary.data.tree.dom.DomNodeInterface")
-local DomDocumentMappingInterface = require("org.allbinary.data.tree.dom.document.mapping.DomDocumentMappingInterface")
+(require racket/class racket/lazy-require
+  "../../../../../allbinary_java.rkt"
+  "../../../../../org/allbinary/data/tree/dom/DomNodeInterface.rkt"
+  "../../../../../org/allbinary/data/tree/dom/document/mapping/DomDocumentMappingInterface.rkt")
+(provide (all-defined-out))
+(provide (all-from-out "../../../../../org/allbinary/data/tree/dom/DomNodeInterface.rkt"))
+(provide (all-from-out "../../../../../org/allbinary/data/tree/dom/document/mapping/DomDocumentMappingInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define EmailInterface%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.communication.smtp.EmailInterface")
+    (define/public (jm_getDebugInfo_0)
+      (raise (JR.newException "AbstractMethodError" "getDebugInfo")))
+    (define/public (jm_getMimeMessage_0)
+      (raise (JR.newException "AbstractMethodError" "getMimeMessage")))
+    (define/public (jm_log_0)
+      (raise (JR.newException "AbstractMethodError" "log")))))
+(define (EmailInterface.jclassValue) EmailInterface%)
+(JR.registerType "EmailInterface" EmailInterface%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
--- Java interface
-local EmailInterface = {}
-EmailInterface.__index = EmailInterface
-EmailInterface.className = "EmailInterface"
-setmetatable(EmailInterface, {__index = DomNodeInterface})
-
-
-function EmailInterface:getDebugInfo()
-    error("abstract method getDebugInfo")
-end
-
-
-function EmailInterface:getMimeMessage()
-    error("abstract method getMimeMessage")
-end
+(define (EmailInterface.jinit_0 this)
+  (void))
+(define (EmailInterface.jnew_0)
+  (define this (new EmailInterface% [jclass "EmailInterface"]))
+  (EmailInterface.jinit_0 this)
+  this)
 
 
--- throws Exception
-function EmailInterface:log()
-    error("abstract method log")
-end
-
-return EmailInterface
 

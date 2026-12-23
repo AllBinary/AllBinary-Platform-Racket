@@ -252,7 +252,6 @@
 
 (define CollidableDestroyableDamageableLayer.jcell_READYFOREXPLOSION 'jnone)
 (define (CollidableDestroyableDamageableLayer.jstatic_READYFOREXPLOSION)
-  (JR.clinitChain CollidableCompositeLayer%)
   (when (eq? CollidableDestroyableDamageableLayer.jcell_READYFOREXPLOSION 'jnone) (set! CollidableDestroyableDamageableLayer.jcell_READYFOREXPLOSION "ReadyForExplosion: "))
   CollidableDestroyableDamageableLayer.jcell_READYFOREXPLOSION)
 (define (CollidableDestroyableDamageableLayer.jsetstatic_READYFOREXPLOSION value)

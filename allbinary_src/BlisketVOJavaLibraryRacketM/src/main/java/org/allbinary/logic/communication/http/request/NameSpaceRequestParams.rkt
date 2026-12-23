@@ -1,370 +1,344 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.logic.communication.http.request
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.communication.http.request
 
--- local HashMap = require("java.util.HashMap")
--- local Set = require("java.util.Set")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
--- local HttpServletRequest = require("javax.servlet.http.HttpServletRequest")
--- local PageContext = require("javax.servlet.jsp.PageContext")
-local DomData = require("org.allbinary.data.tree.dom.DomData")
-local DomNodeHelper = require("org.allbinary.data.tree.dom.DomNodeHelper")
-local DomSearchHelper = require("org.allbinary.data.tree.dom.DomSearchHelper")
-local ModDomHelper = require("org.allbinary.data.tree.dom.ModDomHelper")
-local DomDocumentHelper = require("org.allbinary.data.tree.dom.document.DomDocumentHelper")
-local XmlDocumentHelper = require("org.allbinary.data.tree.dom.document.XmlDocumentHelper")
-local StdUtil = require("org.allbinary.logic.StdUtil")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local StringUtil = require("org.allbinary.logic.string.StringUtil")
-local CommonSeps = require("org.allbinary.string.CommonSeps")
-local Document = require("org.w3c.dom.Document")
-local Node = require("org.w3c.dom.Node")
-local RequestParams = require("org.allbinary.logic.communication.http.request.RequestParams")
+(require racket/class racket/lazy-require
+  "../../../../../../allbinary_java.rkt"
+  "../../../../../../java/util/HashMap.rkt"
+  "../../../../../../java/util/Set.rkt"
+  "./RequestParams.rkt")
+(lazy-require ["../../../../../../org/allbinary/data/tree/dom/DomData.rkt" (DomData.jstatic_INDEX DomData.jstatic_VALUE)])
+(lazy-require ["../../../../../../org/allbinary/data/tree/dom/DomNodeHelper.rkt" (DomNodeHelper.jm_getTextNodeValue_1)])
+(lazy-require ["../../../../../../org/allbinary/data/tree/dom/DomSearchHelper.rkt" (DomSearchHelper.jm_getNodeNoThrow_2 DomSearchHelper.jm_getAllNodesNoThrow_2)])
+(lazy-require ["../../../../../../org/allbinary/data/tree/dom/ModDomHelper.rkt" (ModDomHelper.jm_createNameValueNodes_3 ModDomHelper.jm_createTextNode_3)])
+(lazy-require ["../../../../../../org/allbinary/data/tree/dom/document/DomDocumentHelper.rkt" (DomDocumentHelper.jm_create_0)])
+(lazy-require ["../../../../../../org/allbinary/data/tree/dom/document/XmlDocumentHelper.rkt" (XmlDocumentHelper.jm_toString_1)])
+(lazy-require ["../../../../../../org/allbinary/logic/StdUtil.rkt" (StdUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/logic/string/StringMaker.rkt" (StringMaker.jnew_0)])
+(lazy-require ["../../../../../../org/allbinary/logic/string/StringUtil.rkt" (StringUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/string/CommonSeps.rkt" (CommonSeps.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.rkt" (LogConfigTypeFactory.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.rkt" (LogConfigTypes.jstatic_LOGGING)])
+(lazy-require ["./NameSpaceRequestParamData.rkt" (NameSpaceRequestParamData.jstatic_VALUE NameSpaceRequestParamData.jstatic_NAME NameSpaceRequestParamData.jstatic_DOCUMENT)])
+(lazy-require ["./NameSpaceRequestParam.rkt" (NameSpaceRequestParam.jnew_2)])
+(provide (all-defined-out))
+(provide (all-from-out "./RequestParams.rkt"))
 
--- Java library Throwable. tostring gives the message like Java getMessage.
-local function java_exception(className, message, cause)
-    if cause == nil and type(message) == "table" then
-        cause = message
-        message = tostring(message)
-    end
-    local exception = {className = className, message = message, cause = cause}
-    function exception:getMessage() return self.message end
-    function exception:getCause() return self.cause end
-    function exception:printStackTrace() print(debug.traceback(tostring(self))) end
-    return setmetatable(exception, {__tostring = function(self) if self.message ~= nil then return tostring(self.message) end return self.className end})
-end
+;containing string values and other hashmaps of the like
+(define NameSpaceRequestParams%
+  (class RequestParams%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.communication.http.request.NameSpaceRequestParams")
+    (define/public (jm_createPackageNode_3 _document _packageName _packagePropertiesHashMap)
+    (let ([_node JR.null][_propertyKeySet JR.null][_propertyKeySetArray JR.null][_size JR.null][_propertyName JR.null][_propertyValue JR.null][_propertyNode JR.null][_index JR.null])
+      (let/ec jreturn
+        (set! _node (JR.send _document jm_createElement_1 _packageName))
+        (set! _propertyKeySet (JR.send _packagePropertiesHashMap jm_keySet_0))
+        (set! _propertyKeySetArray (JR.send _propertyKeySet jm_toArray_0))
+        (set! _size (JR.length _propertyKeySetArray))
+        (begin
+            (set! _index 0)
+            (let/ec jbreak (let jloop () (when (< _index _size)
+                (let/ec jcontinue
+            (set! _propertyName (vector-ref _propertyKeySetArray _index))
+            (set! _propertyValue (JR.send _packagePropertiesHashMap jm_get_1 _propertyName))
+            (set! _propertyNode (ModDomHelper.jm_createTextNode_3 _document _propertyName _propertyValue))
+            (JR.send _node jm_appendChild_1 _propertyNode))
+                (set! _index (JR.i32 (+ _index 1))) (jloop)))))
+        (jreturn _node))))
+    (define/public (jm_createPackageMultiNode_4 _document _nameSpaceRequestParam _packageName _packagePropertiesHashMap)
+    (let ([_beginIndex JR.null][_indexValue JR.null][_multiElementPackage JR.null][_selectedValue JR.null][_propertyValue JR.null][_nextNode JR.null][_indexNode JR.null])
+      (let/ec jreturn
+        (set! _beginIndex (JR.indexOf _packageName (char->integer #\[)))
+        (set! _indexValue (JR.substring _packageName (JR.i32 (+ _beginIndex 1)) (JR.i32 (- (string-length _packageName) 1))))
+        (set! _multiElementPackage (JR.substring _packageName 0 _beginIndex))
+        (set! _selectedValue (JR.send _nameSpaceRequestParam jm_getValue_0))
+        (set! _propertyValue (JR.send _packagePropertiesHashMap jm_get_1 (DomData.jstatic_VALUE)))
+        (when (not (eq? (JR.compareTo _propertyValue (NameSpaceRequestParamData.jstatic_VALUE)) 0))
+            (begin
+            (set! _selectedValue _propertyValue)))
+        (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_HTTPREQUEST (LogConfigTypeFactory.jm_getInstance_0)))
+            (begin
+            (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat (JR.concat (JR.concat (JR.concat (JR.concat "\nAppending Multinode Element: " _multiElementPackage) "[") _indexValue) "] ") _selectedValue) this "createPackageMultiNode")))
+        (set! _nextNode (ModDomHelper.jm_createNameValueNodes_3 _document _multiElementPackage _selectedValue))
+        (set! _indexNode (ModDomHelper.jm_createTextNode_3 _document (DomData.jstatic_INDEX) _indexValue))
+        (JR.send _nextNode jm_appendChild_1 _indexNode)
+        (jreturn _nextNode))))
+    (define/public (jm_getRootNode_3 _rootElementPackage _packagePropertiesHashMap _document)
+    (let ([_rootNode JR.null][_node JR.null])
+      (let/ec jreturn
+        (set! _rootNode (DomSearchHelper.jm_getNodeNoThrow_2 _rootElementPackage (JR.send _document jm_getChildNodes_0)))
+        (if (JR.null? _rootNode)
+            (begin
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_HTTPREQUEST (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat (JR.concat (JR.concat (JR.concat "\nAppending Document Root: " "\nElementName: ") _rootElementPackage) "\nProperties: ") (JR.send _packagePropertiesHashMap jm_toString_0)) this "getRootNode")))
+            (set! _node (JR.send this jm_createPackageNode_3 _document _rootElementPackage _packagePropertiesHashMap))
+            (JR.send _document jm_appendChild_1 _node)
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_HTTPREQUEST (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat "\nAppended Document Created: " (XmlDocumentHelper.jm_toString_1 _document)) this "getRootNode")))
+            (jreturn _node))
+            (begin
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_HTTPREQUEST (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_putF_3 "\nUsing Existing Root Node" this "getRootNode")))
+            (jreturn _rootNode))))))
+    (define/public (jm_addNewProperties_3 _document _node _nextPackagePropertiesHashMap)
+    (let ([_propertyNameSet JR.null][_propertyNameSetArray JR.null][_size JR.null][_nextPropertyName JR.null][_propertyValue JR.null][_valueNode JR.null][_newPropertyNode JR.null][_existingElementNodeTextNodeValue JR.null][_index JR.null])
+      (let/ec jreturn
+        (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_HTTPREQUEST (LogConfigTypeFactory.jm_getInstance_0)))
+            (begin
+            (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.send (JR.send (JR.send (JR.send (JR.send (StringMaker.jnew_0) jm_append_1 "\nAdding Any New Properties: ") jm_append_1 (JR.send _nextPackagePropertiesHashMap jm_toString_0)) jm_append_1 "\nto node: ") jm_append_1 (JR.send _node jm_getNodeName_0)) jm_toString_0) this "addNewProperties")))
+        (set! _propertyNameSet (JR.send _nextPackagePropertiesHashMap jm_keySet_0))
+        (set! _propertyNameSetArray (JR.send _propertyNameSet jm_toArray_0))
+        (set! _size (JR.length _propertyNameSetArray))
+        (begin
+            (set! _index 0)
+            (let/ec jbreak (let jloop () (when (< _index _size)
+                (let/ec jcontinue
+            (set! _nextPropertyName (vector-ref _propertyNameSetArray _index))
+            (set! _propertyValue (JR.send (StringUtil.jm_getInstance_0) jm_getNonNull_1 (JR.send _nextPackagePropertiesHashMap jm_get_1 _nextPropertyName)))
+            (set! _valueNode (DomSearchHelper.jm_getNodeNoThrow_2 _nextPropertyName (JR.send _node jm_getChildNodes_0)))
+            (if (not (JR.null? _valueNode))
+                (begin
+                (set! _existingElementNodeTextNodeValue (DomNodeHelper.jm_getTextNodeValue_1 _valueNode))
+                (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_HTTPREQUEST (LogConfigTypeFactory.jm_getInstance_0)))
+                    (begin
+                    (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat (JR.concat (JR.concat (JR.concat (JR.concat (JR.concat (JR.concat (JR.concat "\nIf property: \"" _nextPropertyName) " is the same as:\n") "Node: ") (JR.str (JR.send _node jm_getNodeName_0))) " then: ") _propertyValue) "==") _existingElementNodeTextNodeValue) this "addNewProperties")))
+                (when (not (eq? (JR.compareTo _propertyValue _existingElementNodeTextNodeValue) 0))
+                    (begin
+                    (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_HTTPREQUEST (LogConfigTypeFactory.jm_getInstance_0)))
+                        (begin
+                        (JR.send (JR.get-field f_logUtil this) jm_putF_3 "At least one Property from NameSpaceRequest Package was different from Node" this "addNewProperties")))
+                    (raise (JR.newException "Exception" "Property Modifications Should Not Occur")))))
+                (begin
+                (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_HTTPREQUEST (LogConfigTypeFactory.jm_getInstance_0)))
+                    (begin
+                    (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat (JR.concat (JR.concat "Adding a new Property: " _nextPropertyName) "=") _propertyValue) this "addNewProperties")))
+                (set! _newPropertyNode (ModDomHelper.jm_createTextNode_3 _document _nextPropertyName _propertyValue))
+                (JR.send _node jm_appendChild_1 _newPropertyNode))))
+                (set! _index (JR.i32 (+ _index 1))) (jloop)))))
+        (jreturn _node))))
+    (define/public (jm_isElementValueTextNodeEqual_2 _nextPackagePropertiesHashMap _node)
+    (let ([_propertyValue JR.null][_valueNode JR.null][_existingElementNodeTextNodeValue JR.null])
+      (let/ec jreturn
+        (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_HTTPREQUEST (LogConfigTypeFactory.jm_getInstance_0)))
+            (begin
+            (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat (JR.concat (JR.concat "\nComparing the value property in: " (JR.send _nextPackagePropertiesHashMap jm_toString_0)) "\nto node child leaves of node: ") (JR.str (JR.send _node jm_getNodeName_0))) this "isElementValueTextNodeEqual")))
+        (set! _propertyValue (JR.send _nextPackagePropertiesHashMap jm_get_1 (DomData.jstatic_VALUE)))
+        (set! _valueNode (DomSearchHelper.jm_getNodeNoThrow_2 (DomData.jstatic_VALUE) (JR.send _node jm_getChildNodes_0)))
+        (if (not (JR.null? _valueNode))
+            (begin
+            (set! _existingElementNodeTextNodeValue (DomNodeHelper.jm_getTextNodeValue_1 _valueNode))
+            (when (eq? (JR.compareTo _propertyValue _existingElementNodeTextNodeValue) 0)
+                (begin
+                (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_HTTPREQUEST (LogConfigTypeFactory.jm_getInstance_0)))
+                    (begin
+                    (JR.send (JR.get-field f_logUtil this) jm_putF_3 "Value Node is the same" this "isElementValueTextNodeEqual")))
+                (jreturn #t))))
+            (begin
+            (jreturn #t)))
+        (jreturn #f))))
+    (define/public (jm_isElementValueTextNodeUnique_2 _nextPackagePropertiesHashMap _elementNodeVector)
+    (let ([_size JR.null][_existingElementNode JR.null][_index JR.null])
+      (let/ec jreturn
+        (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_HTTPREQUEST (LogConfigTypeFactory.jm_getInstance_0)))
+            (begin
+            (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat (JR.concat "\nComparing Properties of: " (JR.str (JR.send _elementNodeVector jm_size_0))) " Nodes") this "isElementValueTextNodeUnique")))
+        (set! _size (JR.send _elementNodeVector jm_size_0))
+        (begin
+            (set! _index 0)
+            (let/ec jbreak (let jloop () (when (< _index _size)
+                (let/ec jcontinue
+            (set! _existingElementNode (JR.send _elementNodeVector jm_get_1 _index))
+            (when (JR.send this jm_isElementValueTextNodeEqual_2 _nextPackagePropertiesHashMap _existingElementNode)
+                (begin
+                (jreturn _index))))
+                (set! _index (JR.i32 (+ _index 1))) (jloop)))))
+        (jreturn (JR.i32 (- 1))))))
+    (define/public (jm_addChildren_3 _document _rootNode _nameSpaceRequestParam)
+    (let ([_node JR.null][_packageVector JR.null][_size JR.null][_nextPackageName JR.null][_nextPackagePropertiesHashMap JR.null][_elementNodeVector JR.null][_isElementValueTextNodeUniqueIndex JR.null][_nodeNameDuplicateNode JR.null][_nextNode JR.null][_index JR.null])
+      (let/ec jreturn
+        (set! _node _rootNode)
+        (set! _packageVector (JR.send _nameSpaceRequestParam jm_getPackages_0))
+        (set! _size (JR.send _packageVector jm_size_0))
+        (begin
+            (set! _index 1)
+            (let/ec jbreak (let jloop () (when (< _index _size)
+                (let/ec jcontinue
+            (set! _nextPackageName (JR.send _packageVector jm_get_1 _index))
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_HTTPREQUEST (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.send (JR.send (JR.send (JR.send (JR.send (StringMaker.jnew_0) jm_append_1 "\nTrying to Add Child to Node: ") jm_append_1 (JR.send _node jm_getNodeName_0)) jm_append_1 "\nwith new PackageName: ") jm_append_1 _nextPackageName) jm_toString_0) this "addChildren")))
+            (set! _nextPackagePropertiesHashMap (JR.send _nameSpaceRequestParam jm_getPackageProperties_1 _index))
+            (set! _elementNodeVector (DomSearchHelper.jm_getAllNodesNoThrow_2 _nextPackageName (JR.send _node jm_getChildNodes_0)))
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_HTTPREQUEST (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat (JR.concat "\nDocument Contains " (JR.str (JR.send _elementNodeVector jm_size_0))) " Node(s) With Same Name") this "addChildren")))
+            (set! _isElementValueTextNodeUniqueIndex (JR.send this jm_isElementValueTextNodeUnique_2 _nextPackagePropertiesHashMap _elementNodeVector))
+            (if (and (or (= (JR.send _elementNodeVector jm_size_0) 0) (= _isElementValueTextNodeUniqueIndex (JR.i32 (- 1)))) (not (JR.endsWith _nextPackageName (JR.get-field f_BRACKET_CLOSE (CommonSeps.jm_getInstance_0)))))
+                (begin
+                (set! _nextNode (JR.send this jm_createPackageNode_3 _document _nextPackageName _nextPackagePropertiesHashMap))
+                (JR.send _node jm_appendChild_1 _nextNode)
+                (set! _node _nextNode)
+                (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_HTTPREQUEST (LogConfigTypeFactory.jm_getInstance_0)))
+                    (begin
+                    (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat "\nAppended Package: " (JR.str (JR.send _node jm_getNodeName_0))) this "addChildren")
+                    (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat "\nAppended Document Created: " (XmlDocumentHelper.jm_toString_1 _document)) this "addChildren"))))
+                (if (JR.endsWith _nextPackageName (JR.get-field f_BRACKET_CLOSE (CommonSeps.jm_getInstance_0)))
+                (begin
+                (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_HTTPREQUEST (LogConfigTypeFactory.jm_getInstance_0)))
+                    (begin
+                    (JR.send (JR.get-field f_logUtil this) jm_putF_3 "Package is MultiNode: just append" this "addChildren")))
+                (set! _nextNode (JR.send this jm_createPackageMultiNode_4 _document _nameSpaceRequestParam _nextPackageName _nextPackagePropertiesHashMap))
+                (JR.send _node jm_appendChild_1 _nextNode)
+                (set! _node _nextNode)
+                (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_HTTPREQUEST (LogConfigTypeFactory.jm_getInstance_0)))
+                    (begin
+                    (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat "\nAppended Multinode Element: " (XmlDocumentHelper.jm_toString_1 _document)) this "addChildren"))))
+                (begin
+                (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_HTTPREQUEST (LogConfigTypeFactory.jm_getInstance_0)))
+                    (begin
+                    (JR.send (JR.get-field f_logUtil this) jm_putF_3 "Value Node already exists: Now compare (properties to leaf nodes)" this "addChildren")))
+                (set! _nodeNameDuplicateNode (JR.send _elementNodeVector jm_get_1 _isElementValueTextNodeUniqueIndex))
+                (set! _node (JR.send this jm_addNewProperties_3 _document _nodeNameDuplicateNode _nextPackagePropertiesHashMap))
+                (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_HTTPREQUEST (LogConfigTypeFactory.jm_getInstance_0)))
+                    (begin
+                    (JR.send (JR.get-field f_logUtil this) jm_putF_3 "\nDuplicate Node Found: Moving to next child ^" this "addChildre")))))))
+                (set! _index (JR.i32 (+ _index 1))) (jloop)))))
+        (jreturn _document))))
+    (define/public (jm_addNameSpace_3 _key _value _document)
+    (let ([_nameSpaceRequestParam JR.null][_packageVector JR.null][_size JR.null][_packageName JR.null][_packagePropertiesHashMap JR.null][_rootNode JR.null][_index JR.null])
+      (let/ec jreturn
+        (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_HTTPREQUEST (LogConfigTypeFactory.jm_getInstance_0)))
+            (begin
+            (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.send (JR.send (JR.send (JR.send (JR.send (StringMaker.jnew_0) jm_append_1 "NameSpace key: ") jm_append_1 _key) jm_append_1 " Value: ") jm_append_1 _value) jm_toString_0) this "addNameSpace")))
+        (set! _nameSpaceRequestParam (NameSpaceRequestParam.jnew_2 _key _value))
+        (set! _packageVector (JR.send _nameSpaceRequestParam jm_getPackages_0))
+        (set! _size (JR.send _packageVector jm_size_0))
+        (begin
+            (set! _index 0)
+            (let/ec jbreak (let jloop () (when (< _index _size)
+                (let/ec jcontinue
+            (set! _packageName (JR.send _packageVector jm_get_1 _index))
+            (set! _packagePropertiesHashMap (JR.send _nameSpaceRequestParam jm_getPackageProperties_1 (JR.send _packageVector jm_indexOf_1 _packageName)))
+            (set! _rootNode (JR.send this jm_getRootNode_3 _packageName _packagePropertiesHashMap _document))
+            (when (< _index (JR.i32 (- _size 1)))
+                (begin
+                (jreturn (JR.send this jm_addChildren_3 _document _rootNode _nameSpaceRequestParam)))))
+                (set! _index (JR.i32 (+ _index 1))) (jloop)))))
+        (jreturn _document))))
+    (define/override (jm_toHashMap_0)
+    (let ([_document JR.null][_hashMap JR.null][_keys JR.null][_keyArray JR.null][_keySize JR.null][_key JR.null][_anyType JR.null][_className JR.null][_values JR.null][_value JR.null][_i JR.null])
+      (let/ec jreturn
+        (set! _document (DomDocumentHelper.jm_create_0))
+        (set! _hashMap (JR.send (StdUtil.jm_getInstance_0) jm_createHashMap_0))
+        (set! _keys (JR.send (JR.send this jm_getMap_0) jm_keySet_0))
+        (set! _keyArray (JR.send _keys jm_toArray_0))
+        (set! _keySize (JR.length _keyArray))
+        (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_HTTPREQUEST (LogConfigTypeFactory.jm_getInstance_0)))
+            (begin
+            (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat "NameSpace Request Size: " (JR.str (JR.send _keys jm_size_0))) this "toHashMap")))
+        (begin
+            (set! _i 0)
+            (let/ec jbreak (let jloop () (when (< _i _keySize)
+                (let/ec jcontinue
+            (set! _key (vector-ref _keyArray _i))
+            (set! _anyType (JR.send (JR.send this jm_getMap_0) jm_get_1 _key))
+            (set! _className (JR.javaClass _anyType))
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_HTTPREQUEST (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat "Request Param Class: " _className) this "toHashMap")))
+            (if (string? (JR.send (JR.send this jm_getMap_0) jm_get_1 _key))
+                (begin
+                (set! _value (JR.send (JR.send this jm_getMap_0) jm_get_1 _key))
+                (if (< (JR.indexOf _key (NameSpaceRequestParamData.jstatic_NAME)) 0)
+                    (begin
+                    (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_HTTPREQUEST (LogConfigTypeFactory.jm_getInstance_0)))
+                        (begin
+                        (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat (JR.concat (JR.concat "Not NameSpace key: " _key) " Value: ") _value) this "toHashMap()")))
+                    (JR.send _hashMap jm_put_2 (JR.copyString _key) (JR.copyString _value)))
+                    (begin
+                    (set! _document (JR.send this jm_addNameSpace_3 (JR.copyString _key) (JR.copyString _value) _document)))))
+                (when (vector? (JR.send (JR.send this jm_getMap_0) jm_get_1 _key))
+                (begin
+                (set! _values (JR.send (JR.send this jm_getMap_0) jm_get_1 _key))
+                (if (< (JR.indexOf _key (NameSpaceRequestParamData.jstatic_NAME)) 0)
+                    (begin
+                    (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_HTTPREQUEST (LogConfigTypeFactory.jm_getInstance_0)))
+                        (begin
+                        (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat (JR.concat (JR.concat "Not NameSpace key: " _key) " Value: ") (vector-ref _values 0)) this "toHashMap()")))
+                    (JR.send _hashMap jm_put_2 (JR.copyString _key) (JR.copyString (vector-ref _values 0))))
+                    (begin
+                    (set! _document (JR.send this jm_addNameSpace_3 (JR.copyString _key) (JR.copyString (vector-ref _values 0)) _document))))))))
+                (set! _i (JR.i32 (+ _i 1))) (jloop)))))
+        (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_HTTPREQUEST (LogConfigTypeFactory.jm_getInstance_0)))
+            (begin
+            (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat (JR.concat (JR.concat (JR.concat (JR.concat "NameSpaceRequestParams: " (JR.toString (JR.send this jm_getMap_0))) "\ntoHashMap(): ") (JR.send _hashMap jm_toString_0)) "\nDocument Created: ") (XmlDocumentHelper.jm_toString_1 _document)) this "toHashMap()")))
+        (JR.send _hashMap jm_put_2 (NameSpaceRequestParamData.jstatic_DOCUMENT) _document)
+        (jreturn _hashMap))))))
+(define (NameSpaceRequestParams.jclassValue) NameSpaceRequestParams%)
+(JR.registerType "NameSpaceRequestParams" NameSpaceRequestParams%)
 
-local function java_instanceof(object, class)
-    local metatable = getmetatable(object)
-    while metatable do
-        if metatable == class then return true end
-        local parent = getmetatable(metatable)
-        metatable = parent and parent.__index
-    end
-    return false
-end
+(JR.registerClass! NameSpaceRequestParams% RequestParams% #f)
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define (NameSpaceRequestParams.jinit_0 this)
+  (RequestParams.jinit_0 this)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (let ()
+      (let/ec jreturn
+        (void)
+        (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_HTTPREQUEST (LogConfigTypeFactory.jm_getInstance_0)))
+            (begin
+            (JR.send (JR.get-field f_logUtil this) jm_putF_3 "Constructing empty" this (JR.get-field f_CONSTRUCTOR (JR.get-field f_commonStrings this))))))))
+(define (NameSpaceRequestParams.jnew_0)
+  (JR.clinitChain RequestParams%)
+  (define this (new NameSpaceRequestParams% [jclass "NameSpaceRequestParams"]))
+  (NameSpaceRequestParams.jinit_0 this)
+  this)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define (NameSpaceRequestParams.jinit_1 this jp1)
+      (cond
+        [(and (JR.namedInstance? jp1 "HttpServletRequest"))
+         ((lambda (_httpServletRequest)
+  (RequestParams.jinit_1 this _httpServletRequest)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (let ()
+      (let/ec jreturn
+        (void)
+        (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_HTTPREQUEST (LogConfigTypeFactory.jm_getInstance_0)))
+            (begin
+            (JR.send (JR.get-field f_logUtil this) jm_putF_3 "Constructing from HttpServletRequest" this (JR.get-field f_CONSTRUCTOR (JR.get-field f_commonStrings this)))))))) jp1)]
+        [else
+         ((lambda (_pageContext)
+  (RequestParams.jinit_1 this _pageContext)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (let ()
+      (let/ec jreturn
+        (void)
+        (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_HTTPREQUEST (LogConfigTypeFactory.jm_getInstance_0)))
+            (begin
+            (JR.send (JR.get-field f_logUtil this) jm_putF_3 "Constructing from PageContext" this (JR.get-field f_CONSTRUCTOR (JR.get-field f_commonStrings this)))))))) jp1)]))
 
---containing string values and other hashmaps of the like
-local NameSpaceRequestParams = {}
-NameSpaceRequestParams.__index = NameSpaceRequestParams
-NameSpaceRequestParams.className = "NameSpaceRequestParams"
-setmetatable(NameSpaceRequestParams, {__index = RequestParams})
-
-function NameSpaceRequestParams:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-end
-
-function NameSpaceRequestParams.new(...)
-    local count = select("#", ...)
-    if count == 0 then return NameSpaceRequestParams._new0(...)
-    elseif count == 1 then return NameSpaceRequestParams._new1(...)
-    elseif count == 1 then return NameSpaceRequestParams._new1(...)
-    end
-end
-
-
-function NameSpaceRequestParams._new0()
-    local self = setmetatable(RequestParams.new(), NameSpaceRequestParams)
-    self:_init_fields()
-        -- super(...) made self above
-        if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().HTTPREQUEST) then
-            self.logUtil:putF("Constructing empty", self, self.commonStrings.CONSTRUCTOR)
-        end
-    return self
-end
+(define (NameSpaceRequestParams.jnew_1 jp1)
+  (JR.clinitChain RequestParams%)
+  (define this (new NameSpaceRequestParams% [jclass "NameSpaceRequestParams"]))
+  (NameSpaceRequestParams.jinit_1 this jp1)
+  this)
 
 
-function NameSpaceRequestParams._new1(httpServletRequest)
-    local self = setmetatable(RequestParams.new(httpServletRequest), NameSpaceRequestParams)
-    self:_init_fields()
-        -- super(...) made self above
-        if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().HTTPREQUEST) then
-            self.logUtil:putF("Constructing from HttpServletRequest", self, self.commonStrings.CONSTRUCTOR)
-        end
-    return self
-end
-
-
-function NameSpaceRequestParams._new1(pageContext)
-    local self = setmetatable(RequestParams.new(pageContext), NameSpaceRequestParams)
-    self:_init_fields()
-        -- super(...) made self above
-        if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().HTTPREQUEST) then
-            self.logUtil:putF("Constructing from PageContext", self, self.commonStrings.CONSTRUCTOR)
-        end
-    return self
-end
-
-
--- throws Exception
-function NameSpaceRequestParams:createPackageNode(document, packageName, packagePropertiesHashMap)
-        local node = document:createElement(packageName)
-        local propertyKeySet = packagePropertiesHashMap:keySet()
-        local propertyKeySetArray = propertyKeySet:toArray()
-        local size = (propertyKeySetArray.n or #propertyKeySetArray)
-        for index = 0, size - 1 do
-            local propertyName = propertyKeySetArray[index + 1]
-            local propertyValue = packagePropertiesHashMap:get(propertyName)
-            local propertyNode = ModDomHelper.createTextNode(document, propertyName, propertyValue)
-            node:appendChild(propertyNode)
-        end
-        return node
-end
-
-
--- throws Exception
-function NameSpaceRequestParams:createPackageMultiNode(document, nameSpaceRequestParam, packageName, packagePropertiesHashMap)
-        local beginIndex = ((string.find(packageName, "[", 1, true) or 0) - 1)
-        local indexValue = string.sub(packageName, (beginIndex + 1) + 1, #packageName - 1)
-        local multiElementPackage = string.sub(packageName, (0) + 1, beginIndex)
-        local selectedValue = nameSpaceRequestParam:getValue()
-        local propertyValue = packagePropertiesHashMap:get(DomData.VALUE)
-        if ((propertyValue < NameSpaceRequestParamData.VALUE and -1) or (propertyValue > NameSpaceRequestParamData.VALUE and 1) or 0) ~= 0 then
-            selectedValue = propertyValue
-        end
-        if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().HTTPREQUEST) then
-            self.logUtil:putF("\nAppending Multinode Element: " .. multiElementPackage .. "[" .. indexValue .. "] " .. selectedValue, self, "createPackageMultiNode")
-        end
-        local nextNode = ModDomHelper.createNameValueNodes(document, multiElementPackage, selectedValue)
-        local indexNode = ModDomHelper.createTextNode(document, DomData.INDEX, indexValue)
-        nextNode:appendChild(indexNode)
-        return nextNode
-end
-
-
--- throws Exception
-function NameSpaceRequestParams:getRootNode(rootElementPackage, packagePropertiesHashMap, document)
-        local rootNode = DomSearchHelper.getNodeNoThrow(rootElementPackage, document:getChildNodes())
-        if rootNode == nil then
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().HTTPREQUEST) then
-                self.logUtil:putF("\nAppending Document Root: " .. "\nElementName: " .. rootElementPackage .. "\nProperties: " .. tostring(packagePropertiesHashMap), self, "getRootNode")
-            end
-            local node = self:createPackageNode(document, rootElementPackage, packagePropertiesHashMap)
-            document:appendChild(node)
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().HTTPREQUEST) then
-                self.logUtil:putF("\nAppended Document Created: " .. XmlDocumentHelper.toString(document), self, "getRootNode")
-            end
-            return node
-        else
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().HTTPREQUEST) then
-                self.logUtil:putF("\nUsing Existing Root Node", self, "getRootNode")
-            end
-            return rootNode
-        end
-end
-
-
--- throws Exception
-function NameSpaceRequestParams:addNewProperties(document, node, nextPackagePropertiesHashMap)
-        if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().HTTPREQUEST) then
-            self.logUtil:putF(tostring(StringMaker.new():append("\nAdding Any New Properties: "):append(tostring(nextPackagePropertiesHashMap)):append("\nto node: "):append(node:getNodeName())), self, "addNewProperties")
-        end
-        local propertyNameSet = nextPackagePropertiesHashMap:keySet()
-        local propertyNameSetArray = propertyNameSet:toArray()
-        local size = (propertyNameSetArray.n or #propertyNameSetArray)
-        for index = 0, size - 1 do
-            local nextPropertyName = propertyNameSetArray[index + 1]
-            local propertyValue = StringUtil.getInstance():getNonNull(nextPackagePropertiesHashMap:get(nextPropertyName))
-            local valueNode = DomSearchHelper.getNodeNoThrow(nextPropertyName, node:getChildNodes())
-            if valueNode ~= nil then
-                local existingElementNodeTextNodeValue = DomNodeHelper.getTextNodeValue(valueNode)
-                if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().HTTPREQUEST) then
-                    self.logUtil:putF("\nIf property: \"" .. nextPropertyName .. " is the same as:\n" .. "Node: " .. tostring(node:getNodeName()) .. " then: " .. propertyValue .. "==" .. existingElementNodeTextNodeValue, self, "addNewProperties")
-                end
-                if ((propertyValue < existingElementNodeTextNodeValue and -1) or (propertyValue > existingElementNodeTextNodeValue and 1) or 0) ~= 0 then
-                    if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().HTTPREQUEST) then
-                        self.logUtil:putF("At least one Property from NameSpaceRequest Package was different from Node", self, "addNewProperties")
-                    end
-                    error(java_exception("Exception", "Property Modifications Should Not Occur"), 0)
-                end
-            else
-                if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().HTTPREQUEST) then
-                    self.logUtil:putF("Adding a new Property: " .. nextPropertyName .. "=" .. propertyValue, self, "addNewProperties")
-                end
-                local newPropertyNode = ModDomHelper.createTextNode(document, nextPropertyName, propertyValue)
-                node:appendChild(newPropertyNode)
-            end
-        end
-        return node
-end
-
-
--- throws Exception
-function NameSpaceRequestParams:isElementValueTextNodeEqual(nextPackagePropertiesHashMap, node)
-        if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().HTTPREQUEST) then
-            self.logUtil:putF("\nComparing the value property in: " .. tostring(nextPackagePropertiesHashMap) .. "\nto node child leaves of node: " .. tostring(node:getNodeName()), self, "isElementValueTextNodeEqual")
-        end
-        local propertyValue = nextPackagePropertiesHashMap:get(DomData.VALUE)
-        local valueNode = DomSearchHelper.getNodeNoThrow(DomData.VALUE, node:getChildNodes())
-        if valueNode ~= nil then
-            local existingElementNodeTextNodeValue = DomNodeHelper.getTextNodeValue(valueNode)
-            if ((propertyValue < existingElementNodeTextNodeValue and -1) or (propertyValue > existingElementNodeTextNodeValue and 1) or 0) == 0 then
-                if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().HTTPREQUEST) then
-                    self.logUtil:putF("Value Node is the same", self, "isElementValueTextNodeEqual")
-                end
-                return true
-            end
-        else
-            return true
-        end
-        return false
-end
-
-
--- throws Exception
-function NameSpaceRequestParams:isElementValueTextNodeUnique(nextPackagePropertiesHashMap, elementNodeVector)
-        if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().HTTPREQUEST) then
-            self.logUtil:putF("\nComparing Properties of: " .. tostring(elementNodeVector:size()) .. " Nodes", self, "isElementValueTextNodeUnique")
-        end
-        local size = elementNodeVector:size()
-        for index = 0, size - 1 do
-            local existingElementNode = elementNodeVector:get(index)
-            if self:isElementValueTextNodeEqual(nextPackagePropertiesHashMap, existingElementNode) then
-                return index
-            end
-        end
-        return -1
-end
-
-
--- throws Exception
-function NameSpaceRequestParams:addChildren(document, rootNode, nameSpaceRequestParam)
-        local node = rootNode
-        local packageVector = nameSpaceRequestParam:getPackages()
-        local size = packageVector:size()
-        for index = 1, size - 1 do
-            local nextPackageName = packageVector:get(index)
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().HTTPREQUEST) then
-                self.logUtil:putF(tostring(StringMaker.new():append("\nTrying to Add Child to Node: "):append(node:getNodeName()):append("\nwith new PackageName: "):append(nextPackageName)), self, "addChildren")
-            end
-            local nextPackagePropertiesHashMap = nameSpaceRequestParam:getPackageProperties(index)
-            local elementNodeVector = DomSearchHelper.getAllNodesNoThrow(nextPackageName, node:getChildNodes())
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().HTTPREQUEST) then
-                self.logUtil:putF("\nDocument Contains " .. tostring(elementNodeVector:size()) .. " Node(s) With Same Name", self, "addChildren")
-            end
-            local isElementValueTextNodeUniqueIndex = self:isElementValueTextNodeUnique(nextPackagePropertiesHashMap, elementNodeVector)
-            if (elementNodeVector:size() == 0 or isElementValueTextNodeUniqueIndex == -1) and not (CommonSeps.getInstance().BRACKET_CLOSE == "" or string.sub(nextPackageName, -#CommonSeps.getInstance().BRACKET_CLOSE) == CommonSeps.getInstance().BRACKET_CLOSE) then
-                local nextNode = self:createPackageNode(document, nextPackageName, nextPackagePropertiesHashMap)
-                node:appendChild(nextNode)
-                node = nextNode
-                if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().HTTPREQUEST) then
-                    self.logUtil:putF("\nAppended Package: " .. tostring(node:getNodeName()), self, "addChildren")
-                    self.logUtil:putF("\nAppended Document Created: " .. XmlDocumentHelper.toString(document), self, "addChildren")
-                end
-            elseif (CommonSeps.getInstance().BRACKET_CLOSE == "" or string.sub(nextPackageName, -#CommonSeps.getInstance().BRACKET_CLOSE) == CommonSeps.getInstance().BRACKET_CLOSE) then
-                if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().HTTPREQUEST) then
-                    self.logUtil:putF("Package is MultiNode: just append", self, "addChildren")
-                end
-                local nextNode = self:createPackageMultiNode(document, nameSpaceRequestParam, nextPackageName, nextPackagePropertiesHashMap)
-                node:appendChild(nextNode)
-                node = nextNode
-                if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().HTTPREQUEST) then
-                    self.logUtil:putF("\nAppended Multinode Element: " .. XmlDocumentHelper.toString(document), self, "addChildren")
-                end
-            else
-                if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().HTTPREQUEST) then
-                    self.logUtil:putF("Value Node already exists: Now compare (properties to leaf nodes)", self, "addChildren")
-                end
-                local nodeNameDuplicateNode = elementNodeVector:get(isElementValueTextNodeUniqueIndex)
-                node = self:addNewProperties(document, nodeNameDuplicateNode, nextPackagePropertiesHashMap)
-                if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().HTTPREQUEST) then
-                    self.logUtil:putF("\nDuplicate Node Found: Moving to next child ^", self, "addChildre")
-                end
-            end
-        end
-        return document
-end
-
-
--- throws Exception
-function NameSpaceRequestParams:addNameSpace(key, value, document)
-        if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().HTTPREQUEST) then
-            self.logUtil:putF(tostring(StringMaker.new():append("NameSpace key: "):append(key):append(" Value: "):append(value)), self, "addNameSpace")
-        end
-        local nameSpaceRequestParam = NameSpaceRequestParam.new(key, value)
-        local packageVector = nameSpaceRequestParam:getPackages()
-        local size = packageVector:size()
-        for index = 0, size - 1 do
-            local packageName = packageVector:get(index)
-            local packagePropertiesHashMap = nameSpaceRequestParam:getPackageProperties(packageVector:indexOf(packageName))
-            local rootNode = self:getRootNode(packageName, packagePropertiesHashMap, document)
-            if index < size - 1 then
-                return self:addChildren(document, rootNode, nameSpaceRequestParam)
-            end
-        end
-        return document
-end
-
-
--- throws Exception
-function NameSpaceRequestParams:toHashMap()
-        local document = DomDocumentHelper.create()
-        local hashMap = StdUtil.getInstance():createHashMap()
-        local keys = self:getMap():keySet()
-        local keyArray = keys:toArray()
-        local keySize = (keyArray.n or #keyArray)
-        if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().HTTPREQUEST) then
-            self.logUtil:putF("NameSpace Request Size: " .. tostring(keys:size()), self, "toHashMap")
-        end
-        for i = 0, keySize - 1 do
-            local key = keyArray[i + 1]
-            local anyType = self:getMap():get(key)
-            local className = getmetatable(anyType).className
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().HTTPREQUEST) then
-                self.logUtil:putF("Request Param Class: " .. className, self, "toHashMap")
-            end
-            if java_instanceof(self:getMap():get(key), String) then
-                local value = self:getMap():get(key)
-                if ((string.find(key, NameSpaceRequestParamData.NAME, 1, true) or 0) - 1) < 0 then
-                    if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().HTTPREQUEST) then
-                        self.logUtil:putF("Not NameSpace key: " .. key .. " Value: " .. value, self, "toHashMap()")
-                    end
-                    hashMap:put(tostring(key), tostring(value))
-                else
-                    document = self:addNameSpace(tostring(key), tostring(value), document)
-                end
-            elseif java_instanceof(self:getMap():get(key), table) then
-                local values = self:getMap():get(key)
-                if ((string.find(key, NameSpaceRequestParamData.NAME, 1, true) or 0) - 1) < 0 then
-                    if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().HTTPREQUEST) then
-                        self.logUtil:putF("Not NameSpace key: " .. key .. " Value: " .. tostring(values[1]), self, "toHashMap()")
-                    end
-                    hashMap:put(tostring(key), tostring(values[1]))
-                else
-                    document = self:addNameSpace(tostring(key), tostring(values[1]), document)
-                end
-            end
-        end
-        if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().HTTPREQUEST) then
-            self.logUtil:putF("NameSpaceRequestParams: " .. tostring(self:getMap()) .. "\ntoHashMap(): " .. tostring(hashMap) .. "\nDocument Created: " .. XmlDocumentHelper.toString(document), self, "toHashMap()")
-        end
-        hashMap:put(NameSpaceRequestParamData.DOCUMENT, document)
-        return hashMap
-end
-
-return NameSpaceRequestParams
 

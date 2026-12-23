@@ -1,78 +1,68 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.logic.visual.transform.template
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.visual.transform.template
 
--- local HashMap = require("java.util.HashMap")
--- local PageContext = require("javax.servlet.jsp.PageContext")
-local TransformInfoEntity = require("org.allbinary.data.tables.transform.info.TransformInfoEntity")
-local TransformInfoEntityBuilder = require("org.allbinary.data.tables.transform.info.TransformInfoEntityBuilder")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local AbeClientInformationInterface = require("org.allbinary.logic.system.security.licensing.AbeClientInformationInterface")
-local TransformInfoInterface = require("org.allbinary.logic.visual.transform.info.TransformInfoInterface")
-local TransformInfoObjectFactory = require("org.allbinary.logic.visual.transform.info.TransformInfoObjectFactory")
+(require racket/class racket/lazy-require
+  "../../../../../../allbinary_java.rkt"
+  "../../../../../../java/util/HashMap.rkt")
+(lazy-require ["../../../../../../org/allbinary/data/tables/transform/info/TransformInfoEntityBuilder.rkt" (TransformInfoEntityBuilder.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/logic/visual/transform/info/TransformInfoObjectFactory.rkt" (TransformInfoObjectFactory.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.rkt" (LogConfigTypeFactory.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.rkt" (LogConfigTypes.jstatic_LOGGING)])
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define TransformTemplateFactory%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.visual.transform.template.TransformTemplateFactory")
+    (field [f_logUtil JR.null])
+    (define/public (jm_getInstance_4 _abeClientInformation _templateName _propertiesHashMap _pageContext)
+    (let ([_transformInfoEntity JR.null][_transformInfoInterface JR.null][_error JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (set! _error "Failed To Get Instance")
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_TAGHELPERFACTORYERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.concat (JR.concat _error _templateName) "->TemplateFactory") this "getInstance(viewName, HashMap, PageContext)" _e)))
+            (raise _e)))])
+            (set! _transformInfoEntity (TransformInfoEntityBuilder.jm_getInstance_0))
+            (set! _transformInfoInterface (JR.send _transformInfoEntity jm_get_3 _templateName _propertiesHashMap _pageContext))
+            (jreturn (JR.send (TransformInfoObjectFactory.jm_getInstance_0) jm_getInstance_2 _abeClientInformation _transformInfoInterface))))))))
+(define (TransformTemplateFactory.jclassValue) TransformTemplateFactory%)
+(JR.registerType "TransformTemplateFactory" TransformTemplateFactory%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define TransformTemplateFactory.jcell_instance 'jnone)
+(define (TransformTemplateFactory.jstatic_instance)
+  (when (eq? TransformTemplateFactory.jcell_instance 'jnone) (set! TransformTemplateFactory.jcell_instance (TransformTemplateFactory.jnew_0)))
+  TransformTemplateFactory.jcell_instance)
+(define (TransformTemplateFactory.jsetstatic_instance value) (set! TransformTemplateFactory.jcell_instance value))
 
-local TransformTemplateFactory = {}
-TransformTemplateFactory.__index = TransformTemplateFactory
-TransformTemplateFactory.className = "TransformTemplateFactory"
+(define (TransformTemplateFactory.jinit_0 this)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (let ()
+      (let/ec jreturn (void))))
+(define (TransformTemplateFactory.jnew_0)
+  (define this (new TransformTemplateFactory% [jclass "TransformTemplateFactory"]))
+  (TransformTemplateFactory.jinit_0 this)
+  this)
 
-function TransformTemplateFactory:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-end
-
-
-function TransformTemplateFactory.getInstance()
-        return TransformTemplateFactory.instance
-end
-
-
-function TransformTemplateFactory.new()
-    local self = setmetatable({}, TransformTemplateFactory)
-    self:_init_fields()
-    return self
-end
+(define (TransformTemplateFactory.jm_getInstance_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (TransformTemplateFactory.jstatic_instance)))))
 
 
--- throws Exception
--- Java overloaded method: Lua keeps the last definition
-function TransformTemplateFactory:getInstance(abeClientInformation, templateName, propertiesHashMap, pageContext)
-        local try_ok, try_error = pcall(function()
-            local transformInfoEntity = TransformInfoEntityBuilder.getInstance()
-            local transformInfoInterface = transformInfoEntity:get(templateName, propertiesHashMap, pageContext)
-            return TransformInfoObjectFactory.getInstance():getInstance(abeClientInformation, transformInfoInterface)
-        end)
-        if not try_ok then
-            local e = try_error
-            local error = "Failed To Get Instance"
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().TAGHELPERFACTORYERROR) then
-                self.logUtil:put(error .. templateName .. "->TemplateFactory", self, "getInstance(viewName, HashMap, PageContext)", e)
-            end
-            error(e, 0)
-        end
-end
-
-TransformTemplateFactory.instance = TransformTemplateFactory.new()
-
-return TransformTemplateFactory
 

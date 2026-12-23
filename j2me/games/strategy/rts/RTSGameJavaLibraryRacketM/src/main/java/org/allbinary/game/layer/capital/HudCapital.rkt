@@ -23,22 +23,24 @@
 (define HudCapital%
   (class Capital%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.layer.capital.HudCapital")
     (field [f_capitalGraphic JR.null])
     (define/override (jm_removeMoney_1 _points)
     (let ()
       (let/ec jreturn
         (super jm_removeMoney_1 _points)
-        (send (get-field f_capitalGraphic this) jm_reduce_1 _points))))
+        (JR.send (JR.get-field f_capitalGraphic this) jm_reduce_1 _points))))
     (define/override (jm_getTotalMoney_0)
     (let ()
       (let/ec jreturn
-        (jreturn (send (get-field f_capitalGraphic this) jm_get_0)))))
+        (jreturn (JR.send (JR.get-field f_capitalGraphic this) jm_get_0)))))
     (define/override (jm_addMoney_1 _points)
     (let ()
       (let/ec jreturn
         (super jm_addMoney_1 _points)
-        (send (get-field f_capitalGraphic this) jm_add_1 _points))))))
+        (JR.send (JR.get-field f_capitalGraphic this) jm_add_1 _points))))))
 (define (HudCapital.jclassValue) HudCapital%)
+(JR.registerType "HudCapital" HudCapital%)
 
 (JR.registerClass! HudCapital% Capital% #f)
 
@@ -47,7 +49,7 @@
     
     (let ()
       (let/ec jreturn
-        (set-field! f_capitalGraphic this _moneyGraphic))))
+        (JR.set-field! f_capitalGraphic this _moneyGraphic))))
 (define (HudCapital.jnew_1 _moneyGraphic)
   (JR.clinitChain Capital%)
   (define this (new HudCapital% [jclass "HudCapital"]))

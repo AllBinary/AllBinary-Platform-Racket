@@ -1,102 +1,80 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package views.admin.payment.gateways
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package views.admin.payment.gateways
 
-local ValidationComponentInterface = require("org.allbinary.logic.control.validate.ValidationComponentInterface")
-local TransformInfoInterface = require("org.allbinary.logic.visual.transform.info.TransformInfoInterface")
-local Document = require("org.w3c.dom.Document")
-local Node = require("org.w3c.dom.Node")
-local HttpStoreComponentView = require("views.business.context.modules.storefront.HttpStoreComponentView")
+(require racket/class racket/lazy-require
+  "../../../../allbinary_java.rkt"
+  "../../../../org/allbinary/logic/control/validate/ValidationComponentInterface.rkt"
+  "../../../../views/business/context/modules/storefront/HttpStoreComponentView.rkt"
+  "../../../../java/lang/Boolean.rkt")
+(lazy-require ["./SelectNewView.rkt" (SelectNewView.jnew_1)])
+(provide (all-defined-out))
+(provide (all-from-out "../../../../views/business/context/modules/storefront/HttpStoreComponentView.rkt"))
+(provide (all-from-out "../../../../org/allbinary/logic/control/validate/ValidationComponentInterface.rkt"))
 
--- Java library Throwable. tostring gives the message like Java getMessage.
-local function java_exception(className, message, cause)
-    if cause == nil and type(message) == "table" then
-        cause = message
-        message = tostring(message)
-    end
-    local exception = {className = className, message = message, cause = cause}
-    function exception:getMessage() return self.message end
-    function exception:getCause() return self.cause end
-    function exception:printStackTrace() print(debug.traceback(tostring(self))) end
-    return setmetatable(exception, {__tostring = function(self) if self.message ~= nil then return tostring(self.message) end return self.className end})
-end
+(define SelectNewValidationView%
+  (class HttpStoreComponentView%
+    (super-new)
+    (define/override (jm_getClass_0) "views.admin.payment.gateways.SelectNewValidationView")
+    (define/public (jm_isValid_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn #t))))
+    (define/public (jm_toValidationInfoDoc_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn JR.null))))
+    (define/public (jm_toValidationInfoNode_1 _document)
+    (let ()
+      (let/ec jreturn
+        (jreturn JR.null))))
+    (define/public (jm_validationInfo_0)
+    (let ()
+      (let/ec jreturn
+        (raise (JR.newException "Exception" "validationInfo")))))
+    (define/override (jm_toXmlDoc_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn JR.null))))
+    (define/public (jm_toXmlNode_1 _document)
+    (let ()
+      (let/ec jreturn
+        (jreturn JR.null))))
+    (define/override (jm_view_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.send (SelectNewView.jnew_1 (JR.send this jm_getTransformInfoInterface_0)) jm_view_0)))))
+    (define/override (jm_getTransformInfoInterface_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (super jm_getTransformInfoInterface_0)))))))
+(define (SelectNewValidationView.jclassValue) SelectNewValidationView%)
+(JR.registerType "SelectNewValidationView" SelectNewValidationView%)
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(JR.registerClass! SelectNewValidationView% HttpStoreComponentView% #f)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local SelectNewValidationView = {}
-SelectNewValidationView.__index = SelectNewValidationView
-SelectNewValidationView.className = "SelectNewValidationView"
-setmetatable(SelectNewValidationView, {__index = HttpStoreComponentView})
-
-
-function SelectNewValidationView.new(transformInfoInterface)
-    local self = setmetatable(HttpStoreComponentView.new(transformInfoInterface), SelectNewValidationView)
-        -- super(...) made self above
-    return self
-end
-
-
-function SelectNewValidationView:isValid()
-        return true
-end
-
-
-function SelectNewValidationView:toValidationInfoDoc()
-        return nil
-end
-
-
-function SelectNewValidationView:toValidationInfoNode(document)
-        return nil
-end
-
-
--- throws Exception
-function SelectNewValidationView:validationInfo()
-        error(java_exception("Exception", "validationInfo"), 0)
-end
-
-
-function SelectNewValidationView:toXmlDoc()
-        return nil
-end
+(define (SelectNewValidationView.jinit_1 this _transformInfoInterface)
+  (HttpStoreComponentView.jinit_1 this _transformInfoInterface)
+    (let ()
+      (let/ec jreturn
+        (void))))
+(define (SelectNewValidationView.jnew_1 _transformInfoInterface)
+  (JR.clinitChain HttpStoreComponentView%)
+  (define this (new SelectNewValidationView% [jclass "SelectNewValidationView"]))
+  (SelectNewValidationView.jinit_1 this _transformInfoInterface)
+  this)
 
 
-function SelectNewValidationView:toXmlNode(document)
-        return nil
-end
-
-
--- throws Exception
-function SelectNewValidationView:view()
-        return SelectNewView.new(self:getTransformInfoInterface()):view()
-end
-
-
--- throws Exception
-function SelectNewValidationView:getTransformInfoInterface()
-        return HttpStoreComponentView.getTransformInfoInterface(self)
-end
-
-return SelectNewValidationView
 

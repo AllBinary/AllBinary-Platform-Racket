@@ -1,77 +1,74 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2025 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.logic
+#lang racket/base
+;; 
+;; AllBinary Open License Version 1 
+;; Copyright (c) 2025 AllBinary 
+;;  
+;; By agreeing to this license you and any business entity you represent are 
+;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;  
+;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;  
+;; Created By: Travis Berthelot 
+;;   
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic
 
-local ABHashMap = require("org.allbinary.util.ABHashMap")
-local ABHashtable = require("org.allbinary.util.ABHashtable")
-local ABStack = require("org.allbinary.util.ABStack")
-local ABVector = require("org.allbinary.util.ABVector")
+(require racket/class racket/lazy-require
+  "../../../allbinary_java.rkt")
+(lazy-require ["../../../org/allbinary/util/ABHashMap.rkt" (ABHashMap.jnew_0)])
+(lazy-require ["../../../org/allbinary/util/ABHashtable.rkt" (ABHashtable.jnew_0)])
+(lazy-require ["../../../org/allbinary/util/ABStack.rkt" (ABStack.jnew_0)])
+(lazy-require ["../../../org/allbinary/util/ABVector.rkt" (ABVector.jnew_0)])
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+;ActualPlatform
+(define StdUtil%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.StdUtil")
+    (field [f_EMPTY_VECTOR JR.null])
+    (field [f_NULL_TABLE JR.null])
+    (field [f_NULL_MAP JR.null])
+    (define/public (jm_createStack_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (ABStack.jnew_0)))))
+    (define/public (jm_createVector_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (ABVector.jnew_0)))))
+    (define/public (jm_createHashtable_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (ABHashtable.jnew_0)))))
+    (define/public (jm_createHashMap_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (ABHashMap.jnew_0)))))))
+(define (StdUtil.jclassValue) StdUtil%)
+(JR.registerType "StdUtil" StdUtil%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define StdUtil.jcell_instance 'jnone)
+(define (StdUtil.jstatic_instance)
+  (when (eq? StdUtil.jcell_instance 'jnone) (set! StdUtil.jcell_instance (StdUtil.jnew_0)))
+  StdUtil.jcell_instance)
+(define (StdUtil.jsetstatic_instance value) (set! StdUtil.jcell_instance value))
 
---ActualPlatform
-local StdUtil = {}
-StdUtil.__index = StdUtil
-StdUtil.className = "StdUtil"
+(define (StdUtil.jinit_0 this)
+    (set-field! f_EMPTY_VECTOR this (JR.send this jm_createVector_0))
+    (set-field! f_NULL_TABLE this (JR.send this jm_createHashtable_0))
+    (set-field! f_NULL_MAP this (JR.send this jm_createHashMap_0))
+  (void))
+(define (StdUtil.jnew_0)
+  (define this (new StdUtil% [jclass "StdUtil"]))
+  (StdUtil.jinit_0 this)
+  this)
 
-function StdUtil:_init_fields()
-    self.EMPTY_VECTOR = self:createVector()
-    self.NULL_TABLE = self:createHashtable()
-    self.NULL_MAP = self:createHashMap()
-end
-
-function StdUtil.new()
-    local self = setmetatable({}, StdUtil)
-    self:_init_fields()
-    return self
-end
-
-
-function StdUtil.getInstance()
-        return StdUtil.instance
-end
+(define (StdUtil.jm_getInstance_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (StdUtil.jstatic_instance)))))
 
 
-function StdUtil:createStack()
-        return ABStack.new()
-end
-
-
-function StdUtil:createVector()
-        return ABVector.new()
-end
-
-
-function StdUtil:createHashtable()
-        return ABHashtable.new()
-end
-
-
-function StdUtil:createHashMap()
-        return ABHashMap.new()
-end
-
-StdUtil.instance = StdUtil.new()
-
-return StdUtil
 

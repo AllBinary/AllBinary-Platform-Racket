@@ -1,71 +1,52 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.input.automation.module.actions.script.condition.processors.output
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.input.automation.module.actions.script.condition.processors.output
 
-local ProfileActionScriptOutputInterface = require("org.allbinary.input.automation.module.actions.script.condition.processors.output.ProfileActionScriptOutputInterface")
+(require racket/class racket/lazy-require
+  "../../../../../../../../../../allbinary_java.rkt"
+  "./ProfileActionScriptOutputInterface.rkt")
+(provide (all-defined-out))
+(provide (all-from-out "./ProfileActionScriptOutputInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define ImageActionScriptOutputInterface%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.input.automation.module.actions.script.condition.processors.output.ImageActionScriptOutputInterface")
+    (define/public (jm_getImageTypes_0)
+      (raise (JR.newException "AbstractMethodError" "getImageTypes")))
+    (define/public (jm_setImageTypes_1 _imageTypes)
+      (raise (JR.newException "AbstractMethodError" "setImageTypes")))
+    (define/public (jm_isSaved_0)
+      (raise (JR.newException "AbstractMethodError" "isSaved")))
+    (define/public (jm_setSaved_1 _saved)
+      (raise (JR.newException "AbstractMethodError" "setSaved")))
+    (define/public (jm_isDisplay_0)
+      (raise (JR.newException "AbstractMethodError" "isDisplay")))
+    (define/public (jm_setDisplay_1 _display)
+      (raise (JR.newException "AbstractMethodError" "setDisplay")))
+    (define/public (jm_log_0)
+      (raise (JR.newException "AbstractMethodError" "log")))))
+(define (ImageActionScriptOutputInterface.jclassValue) ImageActionScriptOutputInterface%)
+(JR.registerType "ImageActionScriptOutputInterface" ImageActionScriptOutputInterface%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
--- Java interface
-local ImageActionScriptOutputInterface = {}
-ImageActionScriptOutputInterface.__index = ImageActionScriptOutputInterface
-ImageActionScriptOutputInterface.className = "ImageActionScriptOutputInterface"
-setmetatable(ImageActionScriptOutputInterface, {__index = ProfileActionScriptOutputInterface})
-
-
-function ImageActionScriptOutputInterface:getImageTypes()
-    error("abstract method getImageTypes")
-end
-
-
-function ImageActionScriptOutputInterface:setImageTypes(imageTypes)
-    error("abstract method setImageTypes")
-end
-
-
-function ImageActionScriptOutputInterface:isSaved()
-    error("abstract method isSaved")
-end
-
-
-function ImageActionScriptOutputInterface:setSaved(saved)
-    error("abstract method setSaved")
-end
+(define (ImageActionScriptOutputInterface.jinit_0 this)
+  (void))
+(define (ImageActionScriptOutputInterface.jnew_0)
+  (define this (new ImageActionScriptOutputInterface% [jclass "ImageActionScriptOutputInterface"]))
+  (ImageActionScriptOutputInterface.jinit_0 this)
+  this)
 
 
-function ImageActionScriptOutputInterface:isDisplay()
-    error("abstract method isDisplay")
-end
-
-
-function ImageActionScriptOutputInterface:setDisplay(display)
-    error("abstract method setDisplay")
-end
-
-
-function ImageActionScriptOutputInterface:log()
-    error("abstract method log")
-end
-
-return ImageActionScriptOutputInterface
 

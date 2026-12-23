@@ -1,152 +1,144 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.logic.visual.transform.template.customizer.includes.style.css.template.retail
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.visual.transform.template.customizer.includes.style.css.template.retail
 
--- local HashMap = require("java.util.HashMap")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
-local DomNodeInterface = require("org.allbinary.data.tree.dom.DomNodeInterface")
-local StdUtil = require("org.allbinary.logic.StdUtil")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local Validation = require("org.allbinary.logic.control.validate.Validation")
-local ValidationInterface = require("org.allbinary.logic.control.validate.ValidationInterface")
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local StyleData = require("org.allbinary.logic.visual.dhtml.style.StyleData")
-local StylesData = require("org.allbinary.logic.visual.dhtml.style.StylesData")
-local StylesValidationFactory = require("org.allbinary.logic.visual.dhtml.style.StylesValidationFactory")
-local Document = require("org.w3c.dom.Document")
-local Node = require("org.w3c.dom.Node")
+(require racket/class racket/lazy-require
+  "../../../../../../../../../../../../allbinary_java.rkt"
+  "../../../../../../../../../../../../java/util/HashMap.rkt"
+  "../../../../../../../../../../../../org/allbinary/data/tree/dom/DomNodeInterface.rkt"
+  "../../../../../../../../../../../../org/allbinary/logic/control/validate/Validation.rkt"
+  "../../../../../../../../../../../../java/lang/Boolean.rkt")
+(lazy-require ["../../../../../../../../../../../../org/allbinary/util/BasicArrayListD.rkt" (BasicArrayListD.jnew_0)])
+(lazy-require ["../../../../../../../../../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../../../../../org/allbinary/logic/string/StringMaker.rkt" (StringMaker.jnew_0)])
+(lazy-require ["../../../../../../../../../../../../org/allbinary/logic/visual/dhtml/style/StyleData.rkt" (StyleData.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../../../../../org/allbinary/logic/visual/dhtml/style/StylesData.rkt" (StylesData.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../../../../../org/allbinary/logic/visual/dhtml/style/StylesValidationFactory.rkt" (StylesValidationFactory.jm_getInstance_0 StylesValidationFactory.jm_getInstance_1)])
+(lazy-require ["../../../../../../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.rkt" (LogConfigTypeFactory.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.rkt" (LogConfigTypes.jstatic_LOGGING)])
+(provide (all-defined-out))
+(provide (all-from-out "../../../../../../../../../../../../org/allbinary/logic/control/validate/Validation.rkt"))
+(provide (all-from-out "../../../../../../../../../../../../org/allbinary/data/tree/dom/DomNodeInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define CssStyleValidation%
+  (class Validation%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.visual.transform.template.customizer.includes.style.css.template.retail.CssStyleValidation")
+    (field [f_logUtil JR.null])
+    (field [f_cssStyleElementVector JR.null])
+    (define/override (jm_isValid_0)
+    (let ([_isValid JR.null][_size JR.null][_styleValidationInterface JR.null][_i JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLTAGSERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 "Failed to validate form" this (JR.get-field f_IS_VALID (JR.get-field f_commonStrings this)) _e)))
+            (jreturn #f)))])
+            (set! _isValid #t)
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_VIEW (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.get-field f_START (JR.get-field f_commonStrings this)) this (JR.get-field f_IS_VALID (JR.get-field f_commonStrings this)))))
+            (set! _size (JR.send (JR.get-field f_cssStyleElementVector this) jm_size_0))
+            (begin
+                (set! _i 0)
+                (let/ec jbreak (let jloop () (when (< _i _size)
+                    (let/ec jcontinue
+                (set! _styleValidationInterface (JR.send (JR.get-field f_cssStyleElementVector this) jm_get_1 _i))
+                (when (not (JR.valueCall (JR.send _styleValidationInterface jm_isValid_0) 'jm_booleanValue_0))
+                    (begin
+                    (set! _isValid #f))))
+                    (set! _i (JR.i32 (+ _i 1))) (jloop)))))
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_VIEW (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat "End: " (JR.str _isValid)) this (JR.get-field f_IS_VALID (JR.get-field f_commonStrings this)))))
+            (jreturn _isValid)))))
+    (define/override (jm_validationInfo_0)
+    (let ([_stringBuffer JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_VIEWERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 "Failed to generate validation error info" this "validationInfo()" _e)))
+            (jreturn "Error Validating Form")))])
+            (set! _stringBuffer (StringMaker.jnew_0))
+            (jreturn (JR.send _stringBuffer jm_toString_0))))))
+    (define/override (jm_toValidationInfoDoc_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn JR.null))))
+    (define/override (jm_toValidationInfoNode_1 _document)
+    (let ()
+      (let/ec jreturn
+        (jreturn JR.null))))
+    (define/public (jm_toXmlNode_1 _document)
+    (let ([_node JR.null][_styleNode JR.null][_size JR.null][_styleDomNodeInterface JR.null][_i JR.null])
+      (let/ec jreturn
+        (set! _node (JR.send _document jm_createElement_1 (JR.get-field f_NAME (StylesData.jm_getInstance_0))))
+        (set! _styleNode (JR.send _document jm_createElement_1 (JR.get-field f_NAME (StyleData.jm_getInstance_0))))
+        (JR.send _node jm_appendChild_1 _styleNode)
+        (set! _size (JR.send (JR.get-field f_cssStyleElementVector this) jm_size_0))
+        (begin
+            (set! _i 0)
+            (let/ec jbreak (let jloop () (when (< _i _size)
+                (let/ec jcontinue
+            (set! _styleDomNodeInterface (JR.send (JR.get-field f_cssStyleElementVector this) jm_get_1 _i))
+            (JR.send _styleNode jm_appendChild_1 (JR.send _styleDomNodeInterface jm_toXmlNode_1 _document)))
+                (set! _i (JR.i32 (+ _i 1))) (jloop)))))
+        (jreturn _node))))))
+(define (CssStyleValidation.jclassValue) CssStyleValidation%)
+(JR.registerType "CssStyleValidation" CssStyleValidation%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! CssStyleValidation% Validation% #f)
 
-local CssStyleValidation = {}
-CssStyleValidation.__index = CssStyleValidation
-CssStyleValidation.className = "CssStyleValidation"
-setmetatable(CssStyleValidation, {__index = Validation})
+(define (CssStyleValidation.jinit_0 this)
+  (Validation.jinit_0 this)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_cssStyleElementVector this (BasicArrayListD.jnew_0)))))
+(define (CssStyleValidation.jnew_0)
+  (JR.clinitChain Validation%)
+  (define this (new CssStyleValidation% [jclass "CssStyleValidation"]))
+  (CssStyleValidation.jinit_0 this)
+  this)
 
-function CssStyleValidation:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.cssStyleElementVector = nil
-end
+(define (CssStyleValidation.jinit_1 this jp1)
+      (cond
+        [(and (JR.namedInstance? jp1 "Document"))
+         ((lambda (_document)
+  (Validation.jinit_0 this)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_cssStyleElementVector this (JR.send (StylesValidationFactory.jm_getInstance_0) jm_getInstance_1 _document))))) jp1)]
+        [else
+         ((lambda (_hashMap)
+  (Validation.jinit_0 this)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_cssStyleElementVector this (StylesValidationFactory.jm_getInstance_1 _hashMap))))) jp1)]))
 
-function CssStyleValidation.new(...)
-    local count = select("#", ...)
-    if count == 0 then return CssStyleValidation._new0(...)
-    elseif count == 1 then return CssStyleValidation._new1(...)
-    elseif count == 1 then return CssStyleValidation._new1(...)
-    end
-end
-
-
-function CssStyleValidation._new0()
-    local self = setmetatable(Validation.new(), CssStyleValidation)
-    self:_init_fields()
-        self.cssStyleElementVector = BasicArrayListD.new()
-    return self
-end
-
-
-function CssStyleValidation._new1(document)
-    local self = setmetatable(Validation.new(), CssStyleValidation)
-    self:_init_fields()
-        self.cssStyleElementVector = StylesValidationFactory.getInstance():getInstance(document)
-    return self
-end
-
-
-function CssStyleValidation._new1(hashMap)
-    local self = setmetatable(Validation.new(), CssStyleValidation)
-    self:_init_fields()
-        self.cssStyleElementVector = StylesValidationFactory.getInstance(hashMap)
-    return self
-end
+(define (CssStyleValidation.jnew_1 jp1)
+  (JR.clinitChain Validation%)
+  (define this (new CssStyleValidation% [jclass "CssStyleValidation"]))
+  (CssStyleValidation.jinit_1 this jp1)
+  this)
 
 
-function CssStyleValidation:isValid()
-        local try_ok, try_error = pcall(function()
-            local isValid = true
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().VIEW) then
-                self.logUtil:putF(self.commonStrings.START, self, self.commonStrings.IS_VALID)
-            end
-            local size = self.cssStyleElementVector:size()
-            for i = 0, size - 1 do
-                local styleValidationInterface = self.cssStyleElementVector:get(i)
-                if not styleValidationInterface:isValid() then
-                    isValid = false
-                end
-            end
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().VIEW) then
-                self.logUtil:putF("End: " .. tostring(isValid), self, self.commonStrings.IS_VALID)
-            end
-            return isValid
-        end)
-        if not try_ok then
-            local e = try_error
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLTAGSERROR) then
-                self.logUtil:put("Failed to validate form", self, self.commonStrings.IS_VALID, e)
-            end
-            return false
-        end
-end
-
-
-function CssStyleValidation:validationInfo()
-        local try_ok, try_error = pcall(function()
-            local stringBuffer = StringMaker.new()
-            return tostring(stringBuffer)
-        end)
-        if not try_ok then
-            local e = try_error
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().VIEWERROR) then
-                self.logUtil:put("Failed to generate validation error info", self, "validationInfo()", e)
-            end
-            return "Error Validating Form"
-        end
-end
-
-
-function CssStyleValidation:toValidationInfoDoc()
-        return nil
-end
-
-
-function CssStyleValidation:toValidationInfoNode(document)
-        return nil
-end
-
-
--- throws Exception
-function CssStyleValidation:toXmlNode(document)
-        local node = document:createElement(StylesData.getInstance().NAME)
-        local styleNode = document:createElement(StyleData.getInstance().NAME)
-        node:appendChild(styleNode)
-        local size = self.cssStyleElementVector:size()
-        for i = 0, size - 1 do
-            local styleDomNodeInterface = self.cssStyleElementVector:get(i)
-            styleNode:appendChild(styleDomNodeInterface:toXmlNode(document))
-        end
-        return node
-end
-
-return CssStyleValidation
 

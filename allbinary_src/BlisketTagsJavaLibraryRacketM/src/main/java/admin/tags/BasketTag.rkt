@@ -1,162 +1,156 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package admin.tags
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package admin.tags
 
--- local Method = require("java.lang.reflect.Method")
--- local HashMap = require("java.util.HashMap")
--- local JspTagException = require("javax.servlet.jsp.JspTagException")
-local BasketHelperFactory = require("admin.taghelpers.BasketHelperFactory")
-local BasketRequestHelperFactory = require("admin.taghelpers.BasketRequestHelperFactory")
-local StoreFrontData = require("org.allbinary.business.context.modules.storefront.StoreFrontData")
-local BasketData = require("org.allbinary.business.user.commerce.inventory.basket.BasketData")
-local StdUtil = require("org.allbinary.logic.StdUtil")
-local AbResponseHandler = require("org.allbinary.logic.communication.http.request.AbResponseHandler")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local LicensingException = require("org.allbinary.logic.system.security.licensing.LicensingException")
-local CustomTagSupport = require("tags.CustomTagSupport")
+(require racket/class racket/lazy-require
+  "../../allbinary_java.rkt"
+  "../../java/util/HashMap.rkt"
+  "../../tags/CustomTagSupport.rkt"
+  "../../java/lang/Boolean.rkt")
+(lazy-require ["../../admin/taghelpers/BasketHelperFactory.rkt" (BasketHelperFactory.jnew_0)])
+(lazy-require ["../../admin/taghelpers/BasketRequestHelperFactory.rkt" (BasketRequestHelperFactory.jnew_0)])
+(lazy-require ["../../org/allbinary/business/context/modules/storefront/StoreFrontData.rkt" (StoreFrontData.jm_getInstance_0)])
+(lazy-require ["../../org/allbinary/business/user/commerce/inventory/basket/BasketData.rkt" (BasketData.jstatic_INSERT BasketData.jstatic_DELETE BasketData.jstatic_ADJUST BasketData.jstatic_ISEMPTY)])
+(lazy-require ["../../org/allbinary/logic/StdUtil.rkt" (StdUtil.jm_getInstance_0)])
+(lazy-require ["../../org/allbinary/logic/communication/http/request/AbResponseHandler.rkt" (AbResponseHandler.jm_sendJspTagLicensingRedirect_2 AbResponseHandler.jm_sendJspTagRedirect_2)])
+(lazy-require ["../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.rkt" (LogConfigTypeFactory.jm_getInstance_0)])
+(lazy-require ["../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.rkt" (LogConfigTypes.jstatic_LOGGING)])
+(provide (all-defined-out))
+(provide (all-from-out "../../tags/CustomTagSupport.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define BasketTag%
+  (class CustomTagSupport%
+    (super-new)
+    (define/override (jm_getClass_0) "admin.tags.BasketTag")
+    (field [f_logUtil JR.null])
+    (field [f_command JR.null])
+    (field [f_storeName JR.null])
+    (field [f_propertiesHashMap JR.null])
+    (define/public (jm_setCommand_1 _command)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_command this _command))))
+    (define/public (jm_setStoreName_1 _value)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_storeName this _value))))
+    (define/public (jm_isBasketEmpty_0)
+    (let ([_anyType JR.null][_method JR.null][_emptyBoolean JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "LicensingException")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (raise _e)))][(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLTAGSERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this "isBasketEmpty()" _e)))
+            (jreturn #t)))])
+            (set! _anyType (JR.send (BasketHelperFactory.jnew_0) jm_getInstance_2 (JR.get-field f_propertiesHashMap this) (JR.get-field f_pageContext this)))
+            (set! _method (JR.send (JR.javaClass _anyType) jm_getMethod_2 "isBasketEmpty" JR.null))
+            (set! _emptyBoolean (JR.send _method jm_invoke_2 _anyType JR.null))
+            (jreturn _emptyBoolean)))))
+    (define/public (jm_addItemToBasket_0)
+    (let ([_anyType JR.null][_method JR.null][_emptyBoolean JR.null][_error JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "LicensingException")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (raise _e)))][(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (set! _error "Failed to add item from Basket")
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLTAGSERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this "addItemToBasket()" _e)))
+            (jreturn #f)))])
+            (set! _anyType (JR.send (BasketRequestHelperFactory.jnew_0) jm_getInstance_2 (JR.get-field f_propertiesHashMap this) (JR.get-field f_pageContext this)))
+            (set! _method (JR.send (JR.javaClass _anyType) jm_getMethod_2 "addItemToBasket" JR.null))
+            (set! _emptyBoolean (JR.send _method jm_invoke_2 _anyType JR.null))
+            (jreturn _emptyBoolean)))))
+    (define/public (jm_removeItemFromBasket_0)
+    (let ([_anyType JR.null][_method JR.null][_emptyBoolean JR.null][_error JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "LicensingException")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (raise _e)))][(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (set! _error "Failed to remove item from Basket")
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLTAGSERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this "removeItemFromBasket()" _e)))
+            (jreturn #f)))])
+            (set! _anyType (JR.send (BasketRequestHelperFactory.jnew_0) jm_getInstance_2 (JR.get-field f_propertiesHashMap this) (JR.get-field f_pageContext this)))
+            (set! _method (JR.send (JR.javaClass _anyType) jm_getMethod_2 "removeItemFromBasket" JR.null))
+            (set! _emptyBoolean (JR.send _method jm_invoke_2 _anyType JR.null))
+            (jreturn _emptyBoolean)))))
+    (define/public (jm_adjustBasket_0)
+    (let ([_anyType JR.null][_method JR.null][_emptyBoolean JR.null][_error JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "LicensingException")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (raise _e)))][(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (set! _error "Failed to Adjust Basket")
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLTAGSERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this "adjustBasket()" _e)))
+            (jreturn #f)))])
+            (set! _anyType (JR.send (BasketRequestHelperFactory.jnew_0) jm_getInstance_2 (JR.get-field f_propertiesHashMap this) (JR.get-field f_pageContext this)))
+            (set! _method (JR.send (JR.javaClass _anyType) jm_getMethod_2 "adjustBasket" JR.null))
+            (set! _emptyBoolean (JR.send _method jm_invoke_2 _anyType JR.null))
+            (jreturn _emptyBoolean)))))
+    (define/public (jm_doStartTag_0)
+    (let ()
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "LicensingException")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (AbResponseHandler.jm_sendJspTagLicensingRedirect_2 (JR.get-field f_pageContext this) _e)
+            (jreturn (CustomTagSupport.jstatic_SKIP_BODY))))][(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (AbResponseHandler.jm_sendJspTagRedirect_2 (JR.get-field f_pageContext this) _e)
+            (jreturn (CustomTagSupport.jstatic_SKIP_BODY))))])
+            (when (not (JR.null? (JR.get-field f_command this)))
+                (begin
+                (JR.set-field! f_propertiesHashMap this (JR.send (StdUtil.jm_getInstance_0) jm_createHashMap_0))
+                (JR.send (JR.get-field f_propertiesHashMap this) jm_put_2 (JR.get-field f_NAME (StoreFrontData.jm_getInstance_0)) (JR.get-field f_storeName this))
+                (if (eq? (JR.compareTo (JR.get-field f_command this) (BasketData.jstatic_INSERT)) 0)
+                    (begin
+                    (when (not (JR.send this jm_addItemToBasket_0))
+                        (begin
+                        (JR.send (JR.send (JR.get-field f_pageContext this) jm_getOut_0) jm_println_1 "Item is not currently being sold.<p/>"))))
+                    (if (eq? (JR.compareTo (JR.get-field f_command this) (BasketData.jstatic_DELETE)) 0)
+                    (begin
+                    (JR.send this jm_removeItemFromBasket_0))
+                    (if (eq? (JR.compareTo (JR.get-field f_command this) (BasketData.jstatic_ADJUST)) 0)
+                    (begin
+                    (JR.send this jm_adjustBasket_0))
+                    (when (eq? (JR.compareTo (JR.get-field f_command this) (BasketData.jstatic_ISEMPTY)) 0)
+                    (begin
+                    (if (JR.send this jm_isBasketEmpty_0)
+                        (begin
+                        (jreturn (JR.get-field f_EVAL_BODY_INCLUDE this)))
+                        (begin
+                        (jreturn (CustomTagSupport.jstatic_SKIP_BODY)))))))))))
+            (jreturn (CustomTagSupport.jstatic_SKIP_BODY))))))))
+(define (BasketTag.jclassValue) BasketTag%)
+(JR.registerType "BasketTag" BasketTag%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! BasketTag% CustomTagSupport% #f)
 
-local BasketTag = {}
-BasketTag.__index = BasketTag
-BasketTag.className = "BasketTag"
-setmetatable(BasketTag, {__index = CustomTagSupport})
-
-function BasketTag:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.command = nil
-    self.storeName = nil
-    self.propertiesHashMap = nil
-end
-
-
-function BasketTag.new()
-    local self = setmetatable(CustomTagSupport.new(), BasketTag)
-    self:_init_fields()
-    return self
-end
+(define (BasketTag.jinit_0 this)
+  (CustomTagSupport.jinit_0 this)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    
+    
+    
+    (let ()
+      (let/ec jreturn (void))))
+(define (BasketTag.jnew_0)
+  (JR.clinitChain CustomTagSupport%)
+  (define this (new BasketTag% [jclass "BasketTag"]))
+  (BasketTag.jinit_0 this)
+  this)
 
 
-function BasketTag:setCommand(command)
-        self.command = command
-end
-
-
-function BasketTag:setStoreName(value)
-        self.storeName = value
-end
-
-
--- throws LicensingException
-function BasketTag:isBasketEmpty()
-        local try_ok, try_error = pcall(function()
-            local anyType = BasketHelperFactory.new():getInstance(self.propertiesHashMap, self.pageContext)
-            local method = getmetatable(anyType):getMethod("isBasketEmpty", nil)
-            local emptyBoolean = method:invoke(anyType, nil)
-            return emptyBoolean
-        end)
-        if not try_ok then
-            local e = try_error
-            error(e, 0)
-        end
-end
-
-
--- throws LicensingException
-function BasketTag:addItemToBasket()
-        local try_ok, try_error = pcall(function()
-            local anyType = BasketRequestHelperFactory.new():getInstance(self.propertiesHashMap, self.pageContext)
-            local method = getmetatable(anyType):getMethod("addItemToBasket", nil)
-            local emptyBoolean = method:invoke(anyType, nil)
-            return emptyBoolean
-        end)
-        if not try_ok then
-            local e = try_error
-            error(e, 0)
-        end
-end
-
-
--- throws LicensingException
-function BasketTag:removeItemFromBasket()
-        local try_ok, try_error = pcall(function()
-            local anyType = BasketRequestHelperFactory.new():getInstance(self.propertiesHashMap, self.pageContext)
-            local method = getmetatable(anyType):getMethod("removeItemFromBasket", nil)
-            local emptyBoolean = method:invoke(anyType, nil)
-            return emptyBoolean
-        end)
-        if not try_ok then
-            local e = try_error
-            error(e, 0)
-        end
-end
-
-
--- throws LicensingException
-function BasketTag:adjustBasket()
-        local try_ok, try_error = pcall(function()
-            local anyType = BasketRequestHelperFactory.new():getInstance(self.propertiesHashMap, self.pageContext)
-            local method = getmetatable(anyType):getMethod("adjustBasket", nil)
-            local emptyBoolean = method:invoke(anyType, nil)
-            return emptyBoolean
-        end)
-        if not try_ok then
-            local e = try_error
-            error(e, 0)
-        end
-end
-
-
--- throws JspTagException
-function BasketTag:doStartTag()
-        local try_ok, try_error = pcall(function()
-            if self.command ~= nil then
-                self.propertiesHashMap = StdUtil.getInstance():createHashMap()
-                self.propertiesHashMap:put(StoreFrontData.getInstance().NAME, self.storeName)
-                if ((self.command < BasketData.INSERT and -1) or (self.command > BasketData.INSERT and 1) or 0) == 0 then
-                    if not self:addItemToBasket() then
-                        self.pageContext:getOut():println("Item is not currently being sold.<p/>")
-                    end
-                elseif ((self.command < BasketData.DELETE and -1) or (self.command > BasketData.DELETE and 1) or 0) == 0 then
-                    self:removeItemFromBasket()
-                elseif ((self.command < BasketData.ADJUST and -1) or (self.command > BasketData.ADJUST and 1) or 0) == 0 then
-                    self:adjustBasket()
-                elseif ((self.command < BasketData.ISEMPTY and -1) or (self.command > BasketData.ISEMPTY and 1) or 0) == 0 then
-                    if self:isBasketEmpty() then
-                        return self.EVAL_BODY_INCLUDE
-                    else
-                        return self.SKIP_BODY
-                    end
-                end
-            end
-            return self.SKIP_BODY
-        end)
-        if not try_ok then
-            local e = try_error
-            AbResponseHandler.sendJspTagLicensingRedirect(self.pageContext, e)
-            return self.SKIP_BODY
-        end
-end
-
-return BasketTag
 

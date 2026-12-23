@@ -1,502 +1,484 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.logic.visual.transform.info
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.visual.transform.info
+
+(require racket/class racket/lazy-require
+  "../../../../../../allbinary_java.rkt"
+  "../../../../../../java/util/Calendar.rkt"
+  "../../../../../../java/util/HashMap.rkt"
+  "../../../../../../java/lang/Long.rkt"
+  "./TransformInfoInterface.rkt")
+(lazy-require ["../../../../../../org/allbinary/util/BasicArrayListD.rkt" (BasicArrayListD.jnew_0)])
+(lazy-require ["../../../../../../org/allbinary/business/context/modules/storefront/StoreFrontData.rkt" (StoreFrontData.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/business/entry/EntryData.rkt" (EntryData.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/data/tree/dom/document/DomDocumentHelper.rkt" (DomDocumentHelper.jm_create_1 DomDocumentHelper.jm_create_0)])
+(lazy-require ["../../../../../../org/allbinary/data/tree/dom/document/XmlDocumentHelper.rkt" (XmlDocumentHelper.jm_toString_1)])
+(lazy-require ["../../../../../../org/allbinary/globals/FREEBLISKET_PATH_GLOBALS.rkt" (FREEBLISKET_PATH_GLOBALS.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/globals/URLGLOBALS.rkt" (URLGLOBALS.jm_getMainPath_0)])
+(lazy-require ["../../../../../../org/allbinary/logic/StdUtil.rkt" (StdUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/logic/control/crypt/Encoder.rkt" (Encoder.jm_encode_1)])
+(lazy-require ["../../../../../../org/allbinary/logic/control/crypt/file/CryptFileReader.rkt" (CryptFileReader.jnew_2)])
+(lazy-require ["../../../../../../org/allbinary/logic/io/OutputTypeData.rkt" (OutputTypeData.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/logic/io/path/AbFilePath.rkt" (AbFilePath.jnew_1)])
+(lazy-require ["../../../../../../org/allbinary/logic/io/path/AbPath.rkt" (AbPath.jnew_2)])
+(lazy-require ["../../../../../../org/allbinary/logic/io/path/AbPathData.rkt" (AbPathData.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/logic/string/StringMaker.rkt" (StringMaker.jnew_0)])
+(lazy-require ["../../../../../../org/allbinary/logic/string/StringUtil.rkt" (StringUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/logic/string/StringValidationUtil.rkt" (StringValidationUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/logic/system/security/licensing/ServiceClientInformationInterfaceFactory.rkt" (ServiceClientInformationInterfaceFactory.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/logic/visual/transform/info/data/TransformInfoDataData.rkt" (TransformInfoDataData.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/logic/visual/transform/info/objectConfig/TransformInfoObjectConfig.rkt" (TransformInfoObjectConfig.jnew_1)])
+(lazy-require ["../../../../../../org/allbinary/logic/visual/transform/info/objectConfig/TransformInfoObjectConfigAndManipulatorFactory.rkt" (TransformInfoObjectConfigAndManipulatorFactory.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/logic/visual/transform/info/template/TransformInfoTemplateData.rkt" (TransformInfoTemplateData.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/logic/visual/transform/info/viewObject/TransformInfoObjectData.rkt" (TransformInfoObjectData.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/string/CommonSeps.rkt" (CommonSeps.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.rkt" (LogConfigTypeFactory.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.rkt" (LogConfigTypes.jstatic_LOGGING)])
+(lazy-require ["./TransformInfoData.rkt" (TransformInfoData.jm_getInstance_0)])
+(provide (all-defined-out))
+(provide (all-from-out "./TransformInfoInterface.rkt"))
+
+(define TransformInfo%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.visual.transform.info.TransformInfo")
+    (field [f_logUtil JR.null])
+    (field [f_commonStrings JR.null])
+    (field [f_abeClientInformation JR.null])
+    (field [f_isChild #f])
+    (field [f_name JR.null])
+    (field [f_storeName JR.null])
+    (field [f_objectFileName JR.null])
+    (field [f_anyType JR.null])
+    (field [f_objectConfigFileName JR.null])
+    (field [f_objectConfigInterface JR.null])
+    (field [f_template JR.null])
+    (field [f_templateFileName JR.null])
+    (field [f_dataFileName JR.null])
+    (field [f_data JR.null])
+    (define/public (jm_override_1 _hashMap)
+    (let ([_transformInfoData JR.null][_stringValidationUtil JR.null][_aName JR.null][_stringBuffer JR.null][_aStoreName JR.null][_aObjectFileName JR.null][_fileAbPath JR.null][_aObject JR.null][_fileDataString JR.null][_objectConfigFileName JR.null][_type JR.null][_aTemplateFileName JR.null][_aTemplate JR.null][_aDataFileName JR.null][_aData JR.null])
+      (let/ec jreturn
+        (set! _transformInfoData (TransformInfoData.jm_getInstance_0))
+        (set! _stringValidationUtil (StringValidationUtil.jm_getInstance_0))
+        (set! _aName (JR.send _hashMap jm_get_1 (JR.get-field f_NAME _transformInfoData)))
+        (when (not (JR.send _stringValidationUtil jm_isEmpty_1 _aName))
+            (begin
+            (JR.set-field! f_name this _aName)))
+        (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_VIEW (LogConfigTypeFactory.jm_getInstance_0)))
+            (begin
+            (set! _stringBuffer (StringMaker.jnew_0))
+            (JR.send _stringBuffer jm_append_1 "TransformInfo properties overridden for: ")
+            (JR.send _stringBuffer jm_append_1 (JR.send this jm_getName_0))
+            (JR.send _stringBuffer jm_append_1 "\n properties: ")
+            (JR.send _stringBuffer jm_append_1 (JR.send _hashMap jm_toString_0))
+            (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.send _stringBuffer jm_toString_0) this "override(HashMap hashMap)")))
+        (set! _aStoreName (JR.send _hashMap jm_get_1 (JR.get-field f_NAME (StoreFrontData.jm_getInstance_0))))
+        (when (not (JR.send _stringValidationUtil jm_isEmpty_1 _aStoreName))
+            (begin
+            (JR.set-field! f_storeName this _aStoreName)))
+        (set! _aObjectFileName (JR.send _hashMap jm_get_1 (JR.get-field f_OBJECTFILENAME _transformInfoData)))
+        (when (not (JR.send _stringValidationUtil jm_isEmpty_1 _aObjectFileName))
+            (begin
+            (JR.set-field! f_objectFileName this _aObjectFileName)))
+        (set! _stringBuffer (StringMaker.jnew_0))
+        (JR.send _stringBuffer jm_append_1 (URLGLOBALS.jm_getMainPath_0))
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_XSLPATH (FREEBLISKET_PATH_GLOBALS.jm_getInstance_0)))
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_storeName this))
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_SEPARATOR (AbPathData.jm_getInstance_0)))
+        (set! _fileAbPath (AbPath.jnew_2 (JR.send _stringBuffer jm_toString_0) (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0))))
+        (set! _aObject (JR.send _hashMap jm_get_1 (JR.get-field f_OBJECT _transformInfoData)))
+        (when (not (JR.send _stringValidationUtil jm_isEmpty_1 _aObject))
+            (begin
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_VIEW (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat "TransformInfo override view Object for: " (JR.send this jm_getName_0)) this "override(HashMap hashMap)")))
+            (set! _fileDataString (JR.send (CryptFileReader.jnew_2 (JR.get-field f_UNCRYPTED_EXTENSION (TransformInfoObjectData.jm_getInstance_0)) (JR.get-field f_ENCRYPTED_EXTENSION (TransformInfoObjectData.jm_getInstance_0))) jm_get_1 (AbPath.jnew_2 (JR.send _fileAbPath jm_toString_0) _aObject)))
+            (when (not (JR.null? _fileDataString))
+                (begin
+                (JR.set-field! f_anyType this _fileDataString)))))
+        (when (not (JR.send _stringValidationUtil jm_isEmpty_1 (JR.send _hashMap jm_get_1 (JR.get-field f_OBJECTCONFIG _transformInfoData))))
+            (begin
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_VIEW (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat "TransformInfo override ObjectConfig for: " (JR.send this jm_getName_0)) this "override(HashMap hashMap)")))
+            (JR.send this jm_setObjectConfig_1 (JR.send _hashMap jm_get_1 (JR.get-field f_OBJECTCONFIG _transformInfoData)))))
+        (set! _objectConfigFileName (JR.send _hashMap jm_get_1 (JR.get-field f_OBJECTCONFIGFILENAME _transformInfoData)))
+        (when (not (JR.send _stringValidationUtil jm_isEmpty_1 _objectConfigFileName))
+            (begin
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_VIEW (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat "TransformInfo override ObjectConfig File for: " (JR.send this jm_getName_0)) this "override(HashMap hashMap)")))
+            (JR.send this jm_setObjectConfigFile_1 _objectConfigFileName)))
+        (set! _type (JR.send _hashMap jm_get_1 (JR.get-field f_NAME (OutputTypeData.jm_getInstance_0))))
+        (when (not (JR.send _stringValidationUtil jm_isEmpty_1 _type))
+            (begin
+            (when (JR.null? (JR.send this jm_getObjectConfigInterface_0))
+                (begin
+                (JR.send this jm_setObjectConfigInterface_1 (TransformInfoObjectConfig.jnew_1 this))))
+            (JR.send (JR.send this jm_getObjectConfigInterface_0) jm_setOutputTypeName_1 _type)))
+        (set! _aTemplateFileName (JR.send _hashMap jm_get_1 (JR.get-field f_TEMPLATEFILENAME _transformInfoData)))
+        (when (not (JR.send _stringValidationUtil jm_isEmpty_1 _aTemplateFileName))
+            (begin
+            (JR.set-field! f_templateFileName this _aTemplateFileName)))
+        (set! _aTemplate (JR.send _hashMap jm_get_1 (JR.get-field f_TEMPLATE _transformInfoData)))
+        (when (not (JR.send _stringValidationUtil jm_isEmpty_1 _aTemplate))
+            (begin
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_VIEW (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat "TransformInfo override Template for: " (JR.send this jm_getName_0)) this "override(HashMap hashMap)")))
+            (set! _fileDataString (JR.send (CryptFileReader.jnew_2 (JR.get-field f_UNCRYPTED_EXTENSION (TransformInfoTemplateData.jm_getInstance_0)) (JR.get-field f_ENCRYPTED_EXTENSION (TransformInfoTemplateData.jm_getInstance_0))) jm_get_1 (AbPath.jnew_2 (JR.send _fileAbPath jm_toString_0) _aTemplate)))
+            (when (not (JR.send _stringValidationUtil jm_isEmpty_1 _fileDataString))
+                (begin
+                (JR.set-field! f_template this _fileDataString)))))
+        (set! _aDataFileName (JR.send _hashMap jm_get_1 (JR.get-field f_DATAFILENAME _transformInfoData)))
+        (when (not (JR.send _stringValidationUtil jm_isEmpty_1 _aDataFileName))
+            (begin
+            (JR.set-field! f_dataFileName this _aDataFileName)))
+        (set! _aData (JR.send _hashMap jm_get_1 (JR.get-field f_DATA _transformInfoData)))
+        (when (not (JR.send _stringValidationUtil jm_isEmpty_1 _aData))
+            (begin
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_VIEW (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat "TransformInfo override Data for: " (JR.send this jm_getName_0)) this "override(HashMap hashMap)")))
+            (set! _fileDataString (JR.send (CryptFileReader.jnew_2 (JR.get-field f_UNCRYPTED_EXTENSION (TransformInfoDataData.jm_getInstance_0)) (JR.get-field f_ENCRYPTED_EXTENSION (TransformInfoDataData.jm_getInstance_0))) jm_get_1 (AbPath.jnew_2 (JR.send _fileAbPath jm_toString_0) _aData)))
+            (when (not (JR.send _stringValidationUtil jm_isEmpty_1 _fileDataString))
+                (begin
+                (JR.set-field! f_data this _fileDataString)))))
+        (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_VIEW (LogConfigTypeFactory.jm_getInstance_0)))
+            (begin
+            (set! _stringBuffer (StringMaker.jnew_0))
+            (JR.send _stringBuffer jm_append_1 "Name: ")
+            (JR.send _stringBuffer jm_append_1 _aName)
+            (JR.send _stringBuffer jm_append_1 "\nTemp Object File: ")
+            (JR.send _stringBuffer jm_append_1 _aObject)
+            (JR.send _stringBuffer jm_append_1 "\nTemp Object Config File: ")
+            (JR.send _stringBuffer jm_append_1 (JR.send (JR.send this jm_getObjectConfigFilePath_0) jm_toString_0))
+            (JR.send _stringBuffer jm_append_1 "\nTemp Template File: ")
+            (JR.send _stringBuffer jm_append_1 _aTemplate)
+            (JR.send _stringBuffer jm_append_1 "\nTemp Data File: ")
+            (JR.send _stringBuffer jm_append_1 _aData)
+            (JR.send _stringBuffer jm_append_1 "\nStore Name: ")
+            (JR.send _stringBuffer jm_append_1 _aStoreName)
+            (JR.send _stringBuffer jm_append_1 "\nObjectFile: ")
+            (JR.send _stringBuffer jm_append_1 (JR.send this jm_getObjectFile_0))
+            (JR.send _stringBuffer jm_append_1 "->TransformInfo")
+            (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.send _stringBuffer jm_toString_0) this "TransformInfoInterface(HashMap)")))
+        (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_TAGHELPERFACTORY (LogConfigTypeFactory.jm_getInstance_0)))
+            (begin
+            (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.send this jm_log_0) this "override"))))))
+    (define/public (jm_log_0)
+    (let ([_stringBuffer JR.null])
+      (let/ec jreturn
+        (set! _stringBuffer (StringMaker.jnew_0))
+        (JR.send _stringBuffer jm_append_1 "Name: ")
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_name this))
+        (JR.send _stringBuffer jm_append_1 "\nObject File: ")
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_objectFileName this))
+        (JR.send _stringBuffer jm_append_1 "\nObject Config File Path: ")
+        (JR.send _stringBuffer jm_append_1 (JR.send this jm_getObjectConfigFile_0))
+        (JR.send _stringBuffer jm_append_1 "\nTemplate File: ")
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_templateFileName this))
+        (JR.send _stringBuffer jm_append_1 "\nData File: ")
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_dataFileName this))
+        (JR.send _stringBuffer jm_append_1 "\nStore Name: ")
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_storeName this))
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_NEW_LINE (CommonSeps.jm_getInstance_0)))
+        (JR.send _stringBuffer jm_append_1 (JR.send this jm_getObjectFile_0))
+        (JR.send _stringBuffer jm_append_1 "->TransformInfo")
+        (JR.send _stringBuffer jm_append_1 "TransformInfoInterface(HashMap)")
+        (jreturn (JR.send _stringBuffer jm_toString_0)))))
+    (define/public (jm_setName_1 _value)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_name this _value))))
+    (define/public (jm_setStoreName_1 _value)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_storeName this _value))))
+    (define/public (jm_getStoreName_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_storeName this)))))
+    (define/public (jm_setObject_1 _anyType)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_anyType this _anyType))))
+    (define/public (jm_setObjectFile_1 _value)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_objectFileName this _value))))
+    (define/public (jm_setTemplate_1 _value)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_template this _value))))
+    (define/public (jm_setTemplateFile_1 _value)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_templateFileName this _value))))
+    (define/public (jm_setObjectConfigFileName_1 _value)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_objectConfigFileName this _value))))
+    (define/public (jm_setObjectConfigFile_1 _value)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_objectConfigFileName this _value)
+        (JR.send this jm_setObjectConfigInterface_1 (JR.send (TransformInfoObjectConfigAndManipulatorFactory.jm_getInstance_0) jm_getInstance_3 (JR.get-field f_abeClientInformation this) this (JR.send this jm_getObjectConfigFilePath_0))))))
+    (define/public (jm_setObjectConfig_1 _value)
+    (let ([_document JR.null])
+      (let/ec jreturn
+        (set! _document (DomDocumentHelper.jm_create_1 _value))
+        (JR.send this jm_setObjectConfigInterface_1 (JR.send (TransformInfoObjectConfigAndManipulatorFactory.jm_getInstance_0) jm_getInstance_3 (JR.get-field f_abeClientInformation this) this _document)))))
+    (define/public (jm_setDataFile_1 _value)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_dataFileName this _value))))
+    (define/public (jm_setData_1 _value)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_data this _value))))
+    (define/public (jm_getName_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_name this)))))
+    (define/public (jm_getObject_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_anyType this)))))
+    (define/public (jm_getObjectFile_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_objectFileName this)))))
+    (define/public (jm_getTemplate_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_template this)))))
+    (define/public (jm_getTemplateFile_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_templateFileName this)))))
+    (define/public (jm_getTemplateFilePath_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (AbFilePath.jnew_1 (JR.send this jm_getTemplateFile_0))))))
+    (define/public (jm_getObjectConfigFilePath_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (AbFilePath.jnew_1 (JR.send this jm_getObjectConfigFile_0))))))
+    (define/public (jm_getDataFilePath_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (AbFilePath.jnew_1 (JR.send this jm_getDataFile_0))))))
+    (define/public (jm_getObjectConfigFile_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_objectConfigFileName this)))))
+    (define/public (jm_getData_0)
+    (let ([_stringValidationUtil JR.null][_dataFileString JR.null][_fileData JR.null][_stringBuffer JR.null])
+      (let/ec jreturn
+        (set! _stringValidationUtil (StringValidationUtil.jm_getInstance_0))
+        (set! _dataFileString (JR.send this jm_getDataFile_0))
+        (when (not (JR.send _stringValidationUtil jm_isEmpty_1 _dataFileString))
+            (begin
+            (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+                (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_VIEWERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                    (begin
+                    (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.concat "Could Not Load Data from: " (JR.str (JR.send this jm_getDataFile_0))) this "getData()" _e)))))])
+                (set! _fileData (JR.send (CryptFileReader.jnew_2 (JR.get-field f_UNCRYPTED_EXTENSION (TransformInfoDataData.jm_getInstance_0)) (JR.get-field f_ENCRYPTED_EXTENSION (TransformInfoDataData.jm_getInstance_0))) jm_get_1 (JR.send this jm_getDataFilePath_0)))
+                (when (not (JR.send _stringValidationUtil jm_isEmpty_1 (JR.get-field f_data this)))
+                    (begin
+                    (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_VIEW (LogConfigTypeFactory.jm_getInstance_0)))
+                        (begin
+                        (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat "Data File overriding existing data: " (JR.str (JR.send this jm_getDataFilePath_0))) this "getData()")))))
+                (JR.set-field! f_data this _fileData))))
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_VIEWERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.concat "Could Not Preview Data: " (JR.get-field f_data this)) this "getData()" _e)))))])
+            (if (not (JR.send _stringValidationUtil jm_isEmpty_1 (JR.get-field f_data this)))
+                (begin
+                (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_VIEWERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                    (begin
+                    (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat "Data: " (XmlDocumentHelper.jm_toString_1 (DomDocumentHelper.jm_create_1 (JR.get-field f_data this)))) this "getData()"))))
+                (begin
+                (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_VIEWERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                    (begin
+                    (set! _stringBuffer (StringMaker.jnew_0))
+                    (JR.send _stringBuffer jm_append_1 "Name: ")
+                    (JR.send _stringBuffer jm_append_1 (JR.get-field f_name this))
+                    (JR.send _stringBuffer jm_append_1 "\nEmpty Data For: ")
+                    (JR.send _stringBuffer jm_append_1 _dataFileString)
+                    (JR.send _stringBuffer jm_append_1 "\nPath: ")
+                    (JR.send _stringBuffer jm_append_1 (JR.send (JR.send this jm_getDataFilePath_0) jm_toFileSystemString_0))
+                    (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_VIEWERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                        (begin
+                        (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.send _stringBuffer jm_toString_0) this "getData()"))))))))
+        (jreturn (JR.get-field f_data this)))))
+    (define/public (jm_getDataDocument_0)
+    (let ([_localData JR.null][_stringValidationUtil JR.null][_document JR.null])
+      (let/ec jreturn
+        (set! _localData (JR.send this jm_getData_0))
+        (set! _stringValidationUtil (StringValidationUtil.jm_getInstance_0))
+        (if (JR.send _stringValidationUtil jm_isEmpty_1 _localData)
+            (begin
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_VIEWERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_putF_3 "No Data So Creating New Document" this "getDataDocument()")))
+            (jreturn (DomDocumentHelper.jm_create_0)))
+            (begin
+            (set! _document (DomDocumentHelper.jm_create_1 _localData))
+            (jreturn _document))))))
+    (define/public (jm_getDataFile_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_dataFileName this)))))
+    (define/public (jm_toHashMap_0)
+    (let ([_transformInfoData JR.null][_hashMap JR.null][_calendar JR.null][_time JR.null])
+      (let/ec jreturn
+        (set! _transformInfoData (TransformInfoData.jm_getInstance_0))
+        (set! _hashMap (JR.send (StdUtil.jm_getInstance_0) jm_createHashMap_0))
+        (JR.send _hashMap jm_put_2 (JR.get-field f_NAME _transformInfoData) (JR.get-field f_name this))
+        (JR.send _hashMap jm_put_2 (JR.get-field f_NAME (StoreFrontData.jm_getInstance_0)) (JR.get-field f_storeName this))
+        (JR.send _hashMap jm_put_2 (JR.get-field f_OBJECTFILENAME _transformInfoData) (JR.get-field f_objectFileName this))
+        (JR.send _hashMap jm_put_2 (JR.get-field f_OBJECT _transformInfoData) (JR.get-field f_anyType this))
+        (JR.send _hashMap jm_put_2 (JR.get-field f_OBJECTCONFIGFILENAME _transformInfoData) (JR.send this jm_getObjectConfigFile_0))
+        (JR.send _hashMap jm_put_2 (JR.get-field f_OBJECTCONFIG _transformInfoData) (Encoder.jm_encode_1 (JR.getBytes (JR.send (JR.send this jm_getObjectConfigInterface_0) jm_toString_0))))
+        (JR.send _hashMap jm_put_2 (JR.get-field f_TEMPLATEFILENAME _transformInfoData) (JR.get-field f_templateFileName this))
+        (JR.send _hashMap jm_put_2 (JR.get-field f_TEMPLATE _transformInfoData) (JR.get-field f_template this))
+        (JR.send _hashMap jm_put_2 (JR.get-field f_DATAFILENAME _transformInfoData) (JR.get-field f_dataFileName this))
+        (JR.send _hashMap jm_put_2 (JR.get-field f_DATA _transformInfoData) (Encoder.jm_encode_1 (JR.getBytes (JR.get-field f_data this))))
+        (set! _calendar (Calendar.jm_getInstance_0))
+        (set! _time (JR.copyString (JR.str (JR.send _calendar jm_getTimeInMillis_0))))
+        (JR.send _hashMap jm_put_2 (JR.get-field f_LASTMODIFIED (EntryData.jm_getInstance_0)) _time)
+        (jreturn _hashMap))))
+    (define/public (jm_toVector_0)
+    (let ([_vector JR.null][_calendar JR.null][_time JR.null])
+      (let/ec jreturn
+        (set! _vector (BasicArrayListD.jnew_0))
+        (JR.send _vector jm_add_1 (JR.get-field f_name this))
+        (JR.send _vector jm_add_1 (JR.get-field f_storeName this))
+        (JR.send _vector jm_add_1 (JR.get-field f_objectFileName this))
+        (JR.send _vector jm_add_1 (JR.get-field f_anyType this))
+        (JR.send _vector jm_add_1 (JR.send this jm_getObjectConfigFile_0))
+        (JR.send _vector jm_add_1 (Encoder.jm_encode_1 (JR.getBytes (JR.send (JR.send this jm_getObjectConfigInterface_0) jm_toString_0))))
+        (JR.send _vector jm_add_1 (JR.get-field f_templateFileName this))
+        (JR.send _vector jm_add_1 (JR.get-field f_template this))
+        (JR.send _vector jm_add_1 (JR.get-field f_dataFileName this))
+        (JR.send _vector jm_add_1 (Encoder.jm_encode_1 (JR.getBytes (JR.get-field f_data this))))
+        (set! _calendar (Calendar.jm_getInstance_0))
+        (set! _time (JR.copyString (JR.str (JR.send _calendar jm_getTimeInMillis_0))))
+        (JR.send _vector jm_add_1 _time)
+        (JR.send _vector jm_add_1 _time)
+        (jreturn _vector))))
+    (define/public (jm_getKey_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.send this jm_getName_0)))))
+    (define/public (jm_setChild_0)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_isChild this #t))))
+    (define/public (jm_isChild_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_isChild this)))))
+    (define/public (jm_getObjectConfigInterface_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_objectConfigInterface this)))))
+    (define/public (jm_setObjectConfigInterface_1 _objectConfigInterface)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_objectConfigInterface this _objectConfigInterface))))))
+(define (TransformInfo.jclassValue) TransformInfo%)
+(JR.registerType "TransformInfo" TransformInfo%)
+
+(define (TransformInfo.jinit_0 this)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    (set-field! f_abeClientInformation this (ServiceClientInformationInterfaceFactory.jm_getInstance_0))
+    (set-field! f_isChild this #f)
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    (set-field! f_data this (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
+    (let ()
+      (let/ec jreturn (void))))
+(define (TransformInfo.jnew_0)
+  (define this (new TransformInfo% [jclass "TransformInfo"]))
+  (TransformInfo.jinit_0 this)
+  this)
+
+(define (TransformInfo.jinit_1 this _name)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    (set-field! f_abeClientInformation this (ServiceClientInformationInterfaceFactory.jm_getInstance_0))
+    (set-field! f_isChild this #f)
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    (set-field! f_data this (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
+    (let ()
+      (let/ec jreturn
+        (JR.send this jm_setName_1 _name))))
+(define (TransformInfo.jnew_1 _name)
+  (define this (new TransformInfo% [jclass "TransformInfo"]))
+  (TransformInfo.jinit_1 this _name)
+  this)
+
+(define (TransformInfo.jinit_5 this _name _objectFileName _objectConfigFileName _templateFileName _dataFileName)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    (set-field! f_abeClientInformation this (ServiceClientInformationInterfaceFactory.jm_getInstance_0))
+    (set-field! f_isChild this #f)
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    (set-field! f_data this (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
+    (let ()
+      (let/ec jreturn
+        (JR.send this jm_setName_1 _name)
+        (JR.send this jm_setObjectFile_1 _objectFileName)
+        (JR.send this jm_setObjectConfigFile_1 _objectConfigFileName)
+        (JR.send this jm_setTemplateFile_1 _templateFileName)
+        (JR.send this jm_setDataFile_1 _dataFileName))))
+(define (TransformInfo.jnew_5 _name _objectFileName _objectConfigFileName _templateFileName _dataFileName)
+  (define this (new TransformInfo% [jclass "TransformInfo"]))
+  (TransformInfo.jinit_5 this _name _objectFileName _objectConfigFileName _templateFileName _dataFileName)
+  this)
 
--- local Calendar = require("java.util.Calendar")
--- local HashMap = require("java.util.HashMap")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
-local StoreFrontData = require("org.allbinary.business.context.modules.storefront.StoreFrontData")
-local EntryData = require("org.allbinary.business.entry.EntryData")
-local DomDocumentHelper = require("org.allbinary.data.tree.dom.document.DomDocumentHelper")
-local XmlDocumentHelper = require("org.allbinary.data.tree.dom.document.XmlDocumentHelper")
-local FREEBLISKET_PATH_GLOBALS = require("org.allbinary.globals.FREEBLISKET_PATH_GLOBALS")
-local URLGLOBALS = require("org.allbinary.globals.URLGLOBALS")
-local StdUtil = require("org.allbinary.logic.StdUtil")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local Encoder = require("org.allbinary.logic.control.crypt.Encoder")
-local CryptFileReader = require("org.allbinary.logic.control.crypt.file.CryptFileReader")
-local OutputTypeData = require("org.allbinary.logic.io.OutputTypeData")
-local AbFilePath = require("org.allbinary.logic.io.path.AbFilePath")
-local AbPath = require("org.allbinary.logic.io.path.AbPath")
-local AbPathData = require("org.allbinary.logic.io.path.AbPathData")
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local StringUtil = require("org.allbinary.logic.string.StringUtil")
-local StringValidationUtil = require("org.allbinary.logic.string.StringValidationUtil")
-local AbeClientInformationInterface = require("org.allbinary.logic.system.security.licensing.AbeClientInformationInterface")
-local ServiceClientInformationInterfaceFactory = require("org.allbinary.logic.system.security.licensing.ServiceClientInformationInterfaceFactory")
-local TransformInfoDataData = require("org.allbinary.logic.visual.transform.info.data.TransformInfoDataData")
-local TransformInfoObjectConfig = require("org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfig")
-local TransformInfoObjectConfigAndManipulatorFactory = require("org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigAndManipulatorFactory")
-local TransformInfoObjectConfigInterface = require("org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigInterface")
-local TransformInfoTemplateData = require("org.allbinary.logic.visual.transform.info.template.TransformInfoTemplateData")
-local TransformInfoObjectData = require("org.allbinary.logic.visual.transform.info.viewObject.TransformInfoObjectData")
-local CommonSeps = require("org.allbinary.string.CommonSeps")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
-local Document = require("org.w3c.dom.Document")
-local TransformInfoInterface = require("org.allbinary.logic.visual.transform.info.TransformInfoInterface")
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
-
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local TransformInfo = {}
-TransformInfo.__index = TransformInfo
-TransformInfo.className = "TransformInfo"
-
-function TransformInfo:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.commonStrings = CommonStrings.getInstance()
-    self.abeClientInformation = ServiceClientInformationInterfaceFactory.getInstance()
-    self.isChild = false
-    self.name = nil
-    self.storeName = nil
-    self.objectFileName = nil
-    self.anyType = nil
-    self.objectConfigFileName = nil
-    self.objectConfigInterface = nil
-    self.template = nil
-    self.templateFileName = nil
-    self.dataFileName = nil
-    self.data = StringUtil.getInstance().EMPTY_STRING
-end
-
-function TransformInfo.new(...)
-    local count = select("#", ...)
-    if count == 0 then return TransformInfo._new0(...)
-    elseif count == 1 then return TransformInfo._new1(...)
-    elseif count == 5 then return TransformInfo._new5(...)
-    end
-end
-
-
-function TransformInfo._new0()
-    local self = setmetatable({}, TransformInfo)
-    self:_init_fields()
-    return self
-end
-
-
-function TransformInfo._new1(name)
-    local self = setmetatable({}, TransformInfo)
-    self:_init_fields()
-        self:setName(name)
-    return self
-end
-
-
-function TransformInfo._new5(name, objectFileName, objectConfigFileName, templateFileName, dataFileName)
-    local self = setmetatable({}, TransformInfo)
-    self:_init_fields()
-        self:setName(name)
-        self:setObjectFile(objectFileName)
-        self:setObjectConfigFile(objectConfigFileName)
-        self:setTemplateFile(templateFileName)
-        self:setDataFile(dataFileName)
-    return self
-end
-
-
--- throws Exception
-function TransformInfo:override(hashMap)
-        local transformInfoData = TransformInfoData.getInstance()
-        local stringValidationUtil = StringValidationUtil.getInstance()
-        local aName = hashMap:get(transformInfoData.NAME)
-        if not stringValidationUtil:isEmpty(aName) then
-            self.name = aName
-        end
-        if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().VIEW) then
-            local stringBuffer = StringMaker.new()
-            stringBuffer:append("TransformInfo properties overridden for: ")
-            stringBuffer:append(self:getName())
-            stringBuffer:append("\n properties: ")
-            stringBuffer:append(tostring(hashMap))
-            self.logUtil:putF(tostring(stringBuffer), self, "override(HashMap hashMap)")
-        end
-        local aStoreName = hashMap:get(StoreFrontData.getInstance().NAME)
-        if not stringValidationUtil:isEmpty(aStoreName) then
-            self.storeName = aStoreName
-        end
-        local aObjectFileName = hashMap:get(transformInfoData.OBJECTFILENAME)
-        if not stringValidationUtil:isEmpty(aObjectFileName) then
-            self.objectFileName = aObjectFileName
-        end
-        local stringBuffer = StringMaker.new()
-        stringBuffer:append(self.URLGLOBALS:getMainPath())
-        stringBuffer:append(self.FREEBLISKET_PATH_GLOBALS:getInstance().XSLPATH)
-        stringBuffer:append(self.storeName)
-        stringBuffer:append(AbPathData.getInstance().SEPARATOR)
-        local fileAbPath = AbPath.new(tostring(stringBuffer), StringUtil.getInstance().EMPTY_STRING)
-        local aObject = hashMap:get(transformInfoData.OBJECT)
-        if not stringValidationUtil:isEmpty(aObject) then
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().VIEW) then
-                self.logUtil:putF("TransformInfo override view Object for: " .. self:getName(), self, "override(HashMap hashMap)")
-            end
-            local fileDataString = CryptFileReader.new(TransformInfoObjectData.getInstance().UNCRYPTED_EXTENSION, TransformInfoObjectData.getInstance().ENCRYPTED_EXTENSION):get(AbPath.new(tostring(fileAbPath), aObject))
-            if fileDataString ~= nil then
-                self.anyType = fileDataString
-            end
-        end
-        if not stringValidationUtil:isEmpty(hashMap:get(transformInfoData.OBJECTCONFIG)) then
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().VIEW) then
-                self.logUtil:putF("TransformInfo override ObjectConfig for: " .. self:getName(), self, "override(HashMap hashMap)")
-            end
-            self:setObjectConfig(hashMap:get(transformInfoData.OBJECTCONFIG))
-        end
-        local objectConfigFileName = hashMap:get(transformInfoData.OBJECTCONFIGFILENAME)
-        if not stringValidationUtil:isEmpty(objectConfigFileName) then
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().VIEW) then
-                self.logUtil:putF("TransformInfo override ObjectConfig File for: " .. self:getName(), self, "override(HashMap hashMap)")
-            end
-            self:setObjectConfigFile(objectConfigFileName)
-        end
-        local type = hashMap:get(OutputTypeData.getInstance().NAME)
-        if not stringValidationUtil:isEmpty(type) then
-            if self:getObjectConfigInterface() == nil then
-                self:setObjectConfigInterface(TransformInfoObjectConfig.new(self))
-            end
-            self:getObjectConfigInterface():setOutputTypeName(type)
-        end
-        local aTemplateFileName = hashMap:get(transformInfoData.TEMPLATEFILENAME)
-        if not stringValidationUtil:isEmpty(aTemplateFileName) then
-            self.templateFileName = aTemplateFileName
-        end
-        local aTemplate = hashMap:get(transformInfoData.TEMPLATE)
-        if not stringValidationUtil:isEmpty(aTemplate) then
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().VIEW) then
-                self.logUtil:putF("TransformInfo override Template for: " .. self:getName(), self, "override(HashMap hashMap)")
-            end
-            local fileDataString = CryptFileReader.new(TransformInfoTemplateData.getInstance().UNCRYPTED_EXTENSION, TransformInfoTemplateData.getInstance().ENCRYPTED_EXTENSION):get(AbPath.new(tostring(fileAbPath), aTemplate))
-            if not stringValidationUtil:isEmpty(fileDataString) then
-                self.template = fileDataString
-            end
-        end
-        local aDataFileName = hashMap:get(transformInfoData.DATAFILENAME)
-        if not stringValidationUtil:isEmpty(aDataFileName) then
-            self.dataFileName = aDataFileName
-        end
-        local aData = hashMap:get(transformInfoData.DATA)
-        if not stringValidationUtil:isEmpty(aData) then
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().VIEW) then
-                self.logUtil:putF("TransformInfo override Data for: " .. self:getName(), self, "override(HashMap hashMap)")
-            end
-            local fileDataString = CryptFileReader.new(TransformInfoDataData.getInstance().UNCRYPTED_EXTENSION, TransformInfoDataData.getInstance().ENCRYPTED_EXTENSION):get(AbPath.new(tostring(fileAbPath), aData))
-            if not stringValidationUtil:isEmpty(fileDataString) then
-                self.data = fileDataString
-            end
-        end
-        if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().VIEW) then
-            stringBuffer = StringMaker.new()
-            stringBuffer:append("Name: ")
-            stringBuffer:append(aName)
-            stringBuffer:append("\nTemp Object File: ")
-            stringBuffer:append(aObject)
-            stringBuffer:append("\nTemp Object Config File: ")
-            stringBuffer:append(tostring(self:getObjectConfigFilePath()))
-            stringBuffer:append("\nTemp Template File: ")
-            stringBuffer:append(aTemplate)
-            stringBuffer:append("\nTemp Data File: ")
-            stringBuffer:append(aData)
-            stringBuffer:append("\nStore Name: ")
-            stringBuffer:append(aStoreName)
-            stringBuffer:append("\nObjectFile: ")
-            stringBuffer:append(self:getObjectFile())
-            stringBuffer:append("->TransformInfo")
-            self.logUtil:putF(tostring(stringBuffer), self, "TransformInfoInterface(HashMap)")
-        end
-        if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().TAGHELPERFACTORY) then
-            self.logUtil:putF(self:log(), self, "override")
-        end
-end
-
-
-function TransformInfo:log()
-        local stringBuffer = StringMaker.new()
-        stringBuffer:append("Name: ")
-        stringBuffer:append(self.name)
-        stringBuffer:append("\nObject File: ")
-        stringBuffer:append(self.objectFileName)
-        stringBuffer:append("\nObject Config File Path: ")
-        stringBuffer:append(self:getObjectConfigFile())
-        stringBuffer:append("\nTemplate File: ")
-        stringBuffer:append(self.templateFileName)
-        stringBuffer:append("\nData File: ")
-        stringBuffer:append(self.dataFileName)
-        stringBuffer:append("\nStore Name: ")
-        stringBuffer:append(self.storeName)
-        stringBuffer:append(CommonSeps.getInstance().NEW_LINE)
-        stringBuffer:append(self:getObjectFile())
-        stringBuffer:append("->TransformInfo")
-        stringBuffer:append("TransformInfoInterface(HashMap)")
-        return tostring(stringBuffer)
-end
-
-
-function TransformInfo:setName(value)
-        self.name = value
-end
-
-
-function TransformInfo:setStoreName(value)
-        self.storeName = value
-end
-
-
-function TransformInfo:getStoreName()
-        return self.storeName
-end
-
-
-function TransformInfo:setObject(anyType)
-        self.anyType = anyType
-end
-
-
-function TransformInfo:setObjectFile(value)
-        self.objectFileName = value
-end
-
-
-function TransformInfo:setTemplate(value)
-        self.template = value
-end
-
-
-function TransformInfo:setTemplateFile(value)
-        self.templateFileName = value
-end
-
-
--- throws Exception
-function TransformInfo:setObjectConfigFileName(value)
-        self.objectConfigFileName = value
-end
-
-
--- throws Exception
-function TransformInfo:setObjectConfigFile(value)
-        self.objectConfigFileName = value
-        self:setObjectConfigInterface(TransformInfoObjectConfigAndManipulatorFactory.getInstance():getInstance(self.abeClientInformation, self, self:getObjectConfigFilePath()))
-end
-
-
--- throws Exception
-function TransformInfo:setObjectConfig(value)
-        local document = DomDocumentHelper.create(value)
-        self:setObjectConfigInterface(TransformInfoObjectConfigAndManipulatorFactory.getInstance():getInstance(self.abeClientInformation, self, document))
-end
-
-
-function TransformInfo:setDataFile(value)
-        self.dataFileName = value
-end
-
-
-function TransformInfo:setData(value)
-        self.data = value
-end
-
-
-function TransformInfo:getName()
-        return self.name
-end
-
-
-function TransformInfo:getObject()
-        return self.anyType
-end
-
-
-function TransformInfo:getObjectFile()
-        return self.objectFileName
-end
-
-
-function TransformInfo:getTemplate()
-        return self.template
-end
-
-
-function TransformInfo:getTemplateFile()
-        return self.templateFileName
-end
-
-
--- throws Exception
-function TransformInfo:getTemplateFilePath()
-        return AbFilePath.new(self:getTemplateFile())
-end
-
-
--- throws Exception
-function TransformInfo:getObjectConfigFilePath()
-        return AbFilePath.new(self:getObjectConfigFile())
-end
-
-
--- throws Exception
-function TransformInfo:getDataFilePath()
-        return AbFilePath.new(self:getDataFile())
-end
-
-
-function TransformInfo:getObjectConfigFile()
-        return self.objectConfigFileName
-end
-
-
-function TransformInfo:getData()
-        local stringValidationUtil = StringValidationUtil.getInstance()
-        local dataFileString = self:getDataFile()
-        if not stringValidationUtil:isEmpty(dataFileString) then
-            local try_ok, try_error = pcall(function()
-                local fileData = CryptFileReader.new(TransformInfoDataData.getInstance().UNCRYPTED_EXTENSION, TransformInfoDataData.getInstance().ENCRYPTED_EXTENSION):get(self:getDataFilePath())
-                if not stringValidationUtil:isEmpty(self.data) then
-                    if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().VIEW) then
-                        self.logUtil:putF("Data File overriding existing data: " .. tostring(self:getDataFilePath()), self, "getData()")
-                    end
-                end
-                self.data = fileData
-            end)
-            if not try_ok then
-                local e = try_error
-                if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().VIEWERROR) then
-                    self.logUtil:put("Could Not Load Data from: " .. tostring(self:getDataFile()), self, "getData()", e)
-                end
-            end
-        end
-        local try_ok, try_error = pcall(function()
-            if not stringValidationUtil:isEmpty(self.data) then
-                if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().VIEWERROR) then
-                    self.logUtil:putF("Data: " .. XmlDocumentHelper.toString(DomDocumentHelper.create(self.data)), self, "getData()")
-                end
-            else
-                if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().VIEWERROR) then
-                    local stringBuffer = StringMaker.new()
-                    stringBuffer:append("Name: ")
-                    stringBuffer:append(self.name)
-                    stringBuffer:append("\nEmpty Data For: ")
-                    stringBuffer:append(dataFileString)
-                    stringBuffer:append("\nPath: ")
-                    stringBuffer:append(self:getDataFilePath():toFileSystemString())
-                    if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().VIEWERROR) then
-                        self.logUtil:putF(tostring(stringBuffer), self, "getData()")
-                    end
-                end
-            end
-        end)
-        if not try_ok then
-            local e = try_error
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().VIEWERROR) then
-                self.logUtil:put("Could Not Preview Data: " .. self.data, self, "getData()", e)
-            end
-        end
-        return self.data
-end
-
-
--- throws Exception
-function TransformInfo:getDataDocument()
-        local localData = self:getData()
-        local stringValidationUtil = StringValidationUtil.getInstance()
-        if stringValidationUtil:isEmpty(localData) then
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().VIEWERROR) then
-                self.logUtil:putF("No Data So Creating New Document", self, "getDataDocument()")
-            end
-            return DomDocumentHelper.create()
-        else
-            local document = DomDocumentHelper.create(localData)
-            return document
-        end
-end
-
-
-function TransformInfo:getDataFile()
-        return self.dataFileName
-end
-
-
-function TransformInfo:toHashMap()
-        local transformInfoData = TransformInfoData.getInstance()
-        local hashMap = StdUtil.getInstance():createHashMap()
-        hashMap:put(transformInfoData.NAME, self.name)
-        hashMap:put(StoreFrontData.getInstance().NAME, self.storeName)
-        hashMap:put(transformInfoData.OBJECTFILENAME, self.objectFileName)
-        hashMap:put(transformInfoData.OBJECT, self.anyType)
-        hashMap:put(transformInfoData.OBJECTCONFIGFILENAME, self:getObjectConfigFile())
-        hashMap:put(transformInfoData.OBJECTCONFIG, Encoder.encode({string.byte(tostring(self:getObjectConfigInterface()), 1, -1)}))
-        hashMap:put(transformInfoData.TEMPLATEFILENAME, self.templateFileName)
-        hashMap:put(transformInfoData.TEMPLATE, self.template)
-        hashMap:put(transformInfoData.DATAFILENAME, self.dataFileName)
-        hashMap:put(transformInfoData.DATA, Encoder.encode({string.byte(self.data, 1, -1)}))
-        local calendar = Calendar.getInstance()
-        local time = tostring(tostring(calendar:getTimeInMillis()))
-        hashMap:put(EntryData.getInstance().LASTMODIFIED, time)
-        return hashMap
-end
-
-
-function TransformInfo:toVector()
-        local vector = BasicArrayListD.new()
-        vector:add(self.name)
-        vector:add(self.storeName)
-        vector:add(self.objectFileName)
-        vector:add(self.anyType)
-        vector:add(self:getObjectConfigFile())
-        vector:add(Encoder.encode({string.byte(tostring(self:getObjectConfigInterface()), 1, -1)}))
-        vector:add(self.templateFileName)
-        vector:add(self.template)
-        vector:add(self.dataFileName)
-        vector:add(Encoder.encode({string.byte(self.data, 1, -1)}))
-        local calendar = Calendar.getInstance()
-        local time = tostring(tostring(calendar:getTimeInMillis()))
-        vector:add(time)
-        vector:add(time)
-        return vector
-end
-
-
-function TransformInfo:getKey()
-        return self:getName()
-end
-
-
-function TransformInfo:setChild()
-        self.isChild = true
-end
-
-
-function TransformInfo:isChild()
-        return self.isChild
-end
-
-
-function TransformInfo:getObjectConfigInterface()
-        return self.objectConfigInterface
-end
-
-
-function TransformInfo:setObjectConfigInterface(objectConfigInterface)
-        self.objectConfigInterface = objectConfigInterface
-end
-
-return TransformInfo
 

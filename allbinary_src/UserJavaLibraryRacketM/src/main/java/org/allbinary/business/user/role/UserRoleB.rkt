@@ -1,86 +1,83 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.business.user.role
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.business.user.role
 
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
-local UserFactoryInterface = require("org.allbinary.business.user.UserFactoryInterface")
-local StdUtil = require("org.allbinary.logic.StdUtil")
-local StringValidationUtil = require("org.allbinary.logic.string.StringValidationUtil")
-local UserRole = require("org.allbinary.business.user.role.UserRole")
+(require racket/class racket/lazy-require
+  "../../../../../allbinary_java.rkt"
+  "./UserRole.rkt")
+(lazy-require ["../../../../../org/allbinary/util/BasicArrayListD.rkt" (BasicArrayListD.jnew_0)])
+(lazy-require ["../../../../../org/allbinary/logic/string/StringValidationUtil.rkt" (StringValidationUtil.jm_getInstance_0)])
+(lazy-require ["./UserRoleFactory.rkt" (UserRoleFactory.jm_getInstance_0)])
+(provide (all-defined-out))
+(provide (all-from-out "./UserRole.rkt"))
 
--- Java library Throwable. tostring gives the message like Java getMessage.
-local function java_exception(className, message, cause)
-    if cause == nil and type(message) == "table" then
-        cause = message
-        message = tostring(message)
-    end
-    local exception = {className = className, message = message, cause = cause}
-    function exception:getMessage() return self.message end
-    function exception:getCause() return self.cause end
-    function exception:printStackTrace() print(debug.traceback(tostring(self))) end
-    return setmetatable(exception, {__tostring = function(self) if self.message ~= nil then return tostring(self.message) end return self.className end})
-end
+(define UserRoleB%
+  (class UserRole%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.business.user.role.UserRoleB")))
+(define (UserRoleB.jclassValue) UserRoleB%)
+(JR.registerType "UserRoleB" UserRoleB%)
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(JR.registerClass! UserRoleB% UserRole% #f)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define UserRoleB.jcell_roleVector 'jnone)
+(define (UserRoleB.jstatic_roleVector)
+  (JR.clinitChain UserRole%)
+  (when (eq? UserRoleB.jcell_roleVector 'jnone) (set! UserRoleB.jcell_roleVector (BasicArrayListD.jnew_0)))
+  UserRoleB.jcell_roleVector)
+(define (UserRoleB.jsetstatic_roleVector value)
+  (JR.clinitChain UserRole%) (set! UserRoleB.jcell_roleVector value))
 
-local UserRoleB = {}
-UserRoleB.__index = UserRoleB
-UserRoleB.className = "UserRoleB"
-setmetatable(UserRoleB, {__index = UserRole})
+(define (UserRoleB.jinit_2 this _aBasicUserRole _aUserFactoryInterface)
+  (UserRole.jinit_2 this _aBasicUserRole _aUserFactoryInterface)
+    (let ()
+      (let/ec jreturn
+        (void)
+        (JR.send (UserRoleB.jstatic_roleVector) jm_add_1 this))))
+(define (UserRoleB.jnew_2 _aBasicUserRole _aUserFactoryInterface)
+  (JR.clinitChain UserRole%)
+  (define this (new UserRoleB% [jclass "UserRoleB"]))
+  (UserRoleB.jinit_2 this _aBasicUserRole _aUserFactoryInterface)
+  this)
+
+(define (UserRoleB.jm_getRole_1 _role)
+  (JR.clinitChain UserRole%)
+    (let ([_roleVector JR.null][_size JR.null][_userRole JR.null][_index JR.null])
+      (let/ec jreturn
+        (UserRoleFactory.jm_getInstance_0)
+        (when (not (JR.send (StringValidationUtil.jm_getInstance_0) jm_isEmpty_1 _role))
+            (begin
+            (set! _roleVector (UserRoleB.jm_getAll_0))
+            (set! _size (JR.send _roleVector jm_size_0))
+            (begin
+                (set! _index 0)
+                (let/ec jbreak (let jloop () (when (< _index _size)
+                    (let/ec jcontinue
+                (set! _userRole (JR.send _roleVector jm_get_1 _index))
+                (when (eq? (JR.compareTo _role (JR.send _userRole jm_toString_0)) 0)
+                    (begin
+                    (jreturn _userRole))))
+                    (set! _index (JR.i32 (+ _index 1))) (jloop)))))))
+        (raise (JR.newException "Exception" (JR.concat "Unable to get role - Unknown Role = " _role))))))
+
+(define (UserRoleB.jm_getAll_0)
+  (JR.clinitChain UserRole%)
+    (let ()
+      (let/ec jreturn
+        (UserRoleFactory.jm_getInstance_0)
+        (jreturn (UserRoleB.jstatic_roleVector)))))
 
 
-function UserRoleB.new(aBasicUserRole, aUserFactoryInterface)
-    local self = setmetatable(UserRole.new(aBasicUserRole, aUserFactoryInterface), UserRoleB)
-        -- super(...) made self above
-        UserRoleB.roleVector:add(self)
-    return self
-end
-
-
--- throws Exception
-function UserRoleB.getRole(role)
-        UserRoleFactory.getInstance()
-        if not StringValidationUtil.getInstance():isEmpty(role) then
-            local roleVector = UserRoleB.getAll()
-            local size = roleVector:size()
-            for index = 0, size - 1 do
-                local userRole = roleVector:get(index)
-                if ((role < tostring(userRole) and -1) or (role > tostring(userRole) and 1) or 0) == 0 then
-                    return userRole
-                end
-            end
-        end
-        error(java_exception("Exception", "Unable to get role - Unknown Role = " .. role), 0)
-end
-
-
-function UserRoleB.getAll()
-        UserRoleFactory.getInstance()
-        return UserRoleB.roleVector
-end
-
-UserRoleB.roleVector = BasicArrayListD.new()
-
-return UserRoleB
 

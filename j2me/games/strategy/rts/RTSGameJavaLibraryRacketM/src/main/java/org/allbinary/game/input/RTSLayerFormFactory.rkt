@@ -23,11 +23,13 @@
 (define RTSLayerFormFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.input.RTSLayerFormFactory")
     (define/public (jm_getInstance_1 _rtsLayer)
     (let ()
       (let/ec jreturn
         (raise (JR.newException "RuntimeException")))))))
 (define (RTSLayerFormFactory.jclassValue) RTSLayerFormFactory%)
+(JR.registerType "RTSLayerFormFactory" RTSLayerFormFactory%)
 
 (define (RTSLayerFormFactory.jinit_0 this)
   (void))

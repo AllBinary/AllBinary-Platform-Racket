@@ -39,6 +39,7 @@
 (define ScrollMapPlayerGameInput%
   (class PlayerGameInput%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.input.ScrollMapPlayerGameInput")
     (field [f_inputProcessorArray JR.null])
     (field [f_border 0])
     (field [f_inputList JR.null])
@@ -50,133 +51,133 @@
     (define/public (jm_move_2 _dx _dy)
     (let ([_terrainTiledLayer JR.null])
       (let/ec jreturn
-        (set! _terrainTiledLayer (send (get-field f_geographicMapInterface this) jm_getAllBinaryTiledLayer_0))
-        (send _terrainTiledLayer jm_moveDXY_2 (JR.i32 (- _dx)) (JR.i32 (- _dy)))
-        (send (get-field f_scrollMapEvent this) jm_setDxDy_2 (JR.i32 (- _dx)) (JR.i32 (- _dy)))
-        (send (ScrollMapEventHandler.jm_getInstance_0) jm_fireEvent_1 (get-field f_scrollMapEvent this)))))
+        (set! _terrainTiledLayer (JR.send (JR.get-field f_geographicMapInterface this) jm_getAllBinaryTiledLayer_0))
+        (JR.send _terrainTiledLayer jm_moveDXY_2 (JR.i32 (- _dx)) (JR.i32 (- _dy)))
+        (JR.send (JR.get-field f_scrollMapEvent this) jm_setDxDy_2 (JR.i32 (- _dx)) (JR.i32 (- _dy)))
+        (JR.send (ScrollMapEventHandler.jm_getInstance_0) jm_fireEvent_1 (JR.get-field f_scrollMapEvent this)))))
     (define/public (jm_init_0)
     (let ()
       (let/ec jreturn
-        (set-field! f_maxBottom this (send this jm_getSpecialHeight_0))
-        (set-field! f_maxRight this (send this jm_getSpecialWidth_0)))))
+        (JR.set-field! f_maxBottom this (JR.send this jm_getSpecialHeight_0))
+        (JR.set-field! f_maxRight this (JR.send this jm_getSpecialWidth_0)))))
     (define/public (jm_scrollMiddleX_0)
     (let ([_terrainTiledLayer JR.null][_displayInfo JR.null][_diffX JR.null])
       (let/ec jreturn
-        (set! _terrainTiledLayer (send (get-field f_geographicMapInterface this) jm_getAllBinaryTiledLayer_0))
+        (set! _terrainTiledLayer (JR.send (JR.get-field f_geographicMapInterface this) jm_getAllBinaryTiledLayer_0))
         (set! _displayInfo (DisplayInfoSingleton.jm_getInstance_0))
-        (send this jm_move_2 (JR.i32 (- (send _terrainTiledLayer jm_getXP_0))) 0)
-        (if (< (send _terrainTiledLayer jm_getWidth_0) (send _displayInfo jm_getLastWidth_0))
+        (JR.send this jm_move_2 (JR.i32 (- (JR.send _terrainTiledLayer jm_getXP_0))) 0)
+        (if (< (JR.send _terrainTiledLayer jm_getWidth_0) (JR.send _displayInfo jm_getLastWidth_0))
             (begin
-            (set! _diffX (arithmetic-shift (JR.i32 (- (send _displayInfo jm_getLastWidth_0) (send _terrainTiledLayer jm_getWidth_0))) (- (bitwise-and 1 31))))
-            (send this jm_move_2 (JR.i32 (- _diffX)) 0))
+            (set! _diffX (arithmetic-shift (JR.i32 (- (JR.send _displayInfo jm_getLastWidth_0) (JR.send _terrainTiledLayer jm_getWidth_0))) (- (bitwise-and 1 31))))
+            (JR.send this jm_move_2 (JR.i32 (- _diffX)) 0))
             (begin
-            (set! _diffX (arithmetic-shift (JR.i32 (- (send _terrainTiledLayer jm_getWidth_0) (send _displayInfo jm_getLastWidth_0))) (- (bitwise-and 1 31))))
-            (send this jm_move_2 _diffX 0))))))
+            (set! _diffX (arithmetic-shift (JR.i32 (- (JR.send _terrainTiledLayer jm_getWidth_0) (JR.send _displayInfo jm_getLastWidth_0))) (- (bitwise-and 1 31))))
+            (JR.send this jm_move_2 _diffX 0))))))
     (define/public (jm_scrollY_1 _anchor)
     (let ([_terrainTiledLayer JR.null][_displayInfo JR.null][_diffY JR.null])
       (let/ec jreturn
-        (set! _terrainTiledLayer (send (get-field f_geographicMapInterface this) jm_getAllBinaryTiledLayer_0))
+        (set! _terrainTiledLayer (JR.send (JR.get-field f_geographicMapInterface this) jm_getAllBinaryTiledLayer_0))
         (set! _displayInfo (DisplayInfoSingleton.jm_getInstance_0))
         (if (= _anchor (Graphics.jstatic_TOP))
             (begin
-            (JR.className (get-field f_logUtil this)))
+            (JR.send (JR.get-field f_logUtil this) jm_putF_3 "Top" this "scrollY"))
             (if (= _anchor (Graphics.jstatic_BOTTOM))
             (begin
-            (JR.className (get-field f_logUtil this))
-            (set! _diffY (JR.i32 (- (send _terrainTiledLayer jm_getHeight_0) (send _displayInfo jm_getLastHeight_0))))
-            (send this jm_move_2 0 _diffY))
+            (JR.send (JR.get-field f_logUtil this) jm_putF_3 "Bottom" this "scrollY")
+            (set! _diffY (JR.i32 (- (JR.send _terrainTiledLayer jm_getHeight_0) (JR.send _displayInfo jm_getLastHeight_0))))
+            (JR.send this jm_move_2 0 _diffY))
             (if (= _anchor (Graphics.jstatic_VCENTER))
             (begin
-            (JR.className (get-field f_logUtil this))
-            (set! _diffY (JR.idiv (JR.i32 (- (send _terrainTiledLayer jm_getHeight_0) (send _displayInfo jm_getLastHeight_0))) 2))
-            (send this jm_move_2 0 _diffY))
+            (JR.send (JR.get-field f_logUtil this) jm_putF_3 "Center" this "scrollY")
+            (set! _diffY (JR.idiv (JR.i32 (- (JR.send _terrainTiledLayer jm_getHeight_0) (JR.send _displayInfo jm_getLastHeight_0))) 2))
+            (JR.send this jm_move_2 0 _diffY))
             (begin
             (raise (JR.newException "Exception" "No Such Anchor Supported")))))))))
     (define/public (jm_up_0)
     (let ([_y JR.null])
       (let/ec jreturn
-        (set! _y (JR.i32 (- (JR.className (send (get-field f_geographicMapInterface this) jm_getAllBinaryTiledLayer_0)) 10)))
-        (when (send this jm_keepOnMapMinY_1 _y)
+        (set! _y (JR.i32 (- (JR.send (JR.send (JR.get-field f_geographicMapInterface this) jm_getAllBinaryTiledLayer_0) jm_getYP_0) 10)))
+        (when (JR.send this jm_keepOnMapMinY_1 _y)
             (begin
-            (send this jm_move_2 0 (JR.i32 (- 10))))))))
+            (JR.send this jm_move_2 0 (JR.i32 (- 10))))))))
     (define/public (jm_down_0)
     (let ([_y JR.null])
       (let/ec jreturn
-        (set! _y (JR.i32 (+ (JR.i32 (- (JR.className (send (get-field f_geographicMapInterface this) jm_getAllBinaryTiledLayer_0)))) 10)))
-        (when (send this jm_keepOnMapMaxY_1 _y)
+        (set! _y (JR.i32 (+ (JR.i32 (- (JR.send (JR.send (JR.get-field f_geographicMapInterface this) jm_getAllBinaryTiledLayer_0) jm_getYP_0))) 10)))
+        (when (JR.send this jm_keepOnMapMaxY_1 _y)
             (begin
-            (send this jm_move_2 0 10))))))
+            (JR.send this jm_move_2 0 10))))))
     (define/public (jm_right_0)
     (let ([_x JR.null])
       (let/ec jreturn
-        (set! _x (JR.i32 (+ (JR.className (send (get-field f_geographicMapInterface this) jm_getAllBinaryTiledLayer_0)) 10)))
-        (when (send this jm_keepOnMapMinX_1 _x)
+        (set! _x (JR.i32 (+ (JR.send (JR.send (JR.get-field f_geographicMapInterface this) jm_getAllBinaryTiledLayer_0) jm_getYP_0) 10)))
+        (when (JR.send this jm_keepOnMapMinX_1 _x)
             (begin
-            (send this jm_move_2 10 0))))))
+            (JR.send this jm_move_2 10 0))))))
     (define/public (jm_left_0)
     (let ([_x JR.null])
       (let/ec jreturn
-        (set! _x (JR.i32 (- (JR.i32 (- (JR.className (send (get-field f_geographicMapInterface this) jm_getAllBinaryTiledLayer_0)))) 10)))
-        (when (send this jm_keepOnMapMaxX_1 _x)
+        (set! _x (JR.i32 (- (JR.i32 (- (JR.send (JR.send (JR.get-field f_geographicMapInterface this) jm_getAllBinaryTiledLayer_0) jm_getYP_0))) 10)))
+        (when (JR.send this jm_keepOnMapMaxX_1 _x)
             (begin
-            (send this jm_move_2 (JR.i32 (- 10)) 0))))))
+            (JR.send this jm_move_2 (JR.i32 (- 10)) 0))))))
     (define/public (jm_initInputProcessors_0)
     (let ()
       (let/ec jreturn
-        (vector-set! (get-field f_inputProcessorArray this) (Canvas.jstatic_UP) (ScrollMapUpGameInputProcessor.jnew_1 this))
-        (vector-set! (get-field f_inputProcessorArray this) (Canvas.jstatic_DOWN) (ScrollMapDownGameInputProcessor.jnew_1 this))
-        (vector-set! (get-field f_inputProcessorArray this) (Canvas.jstatic_KEY_NUM9) (ScrollMapRightGameInputProcessor.jnew_1 this))
-        (vector-set! (get-field f_inputProcessorArray this) (Canvas.jstatic_KEY_NUM7) (ScrollMapLeftGameInputProcessor.jnew_1 this))
-        (GameInputProcessorUtil.jm_init_1 (get-field f_inputProcessorArray this)))))
+        (vector-set! (JR.get-field f_inputProcessorArray this) (Canvas.jstatic_UP) (ScrollMapUpGameInputProcessor.jnew_1 this))
+        (vector-set! (JR.get-field f_inputProcessorArray this) (Canvas.jstatic_DOWN) (ScrollMapDownGameInputProcessor.jnew_1 this))
+        (vector-set! (JR.get-field f_inputProcessorArray this) (Canvas.jstatic_KEY_NUM9) (ScrollMapRightGameInputProcessor.jnew_1 this))
+        (vector-set! (JR.get-field f_inputProcessorArray this) (Canvas.jstatic_KEY_NUM7) (ScrollMapLeftGameInputProcessor.jnew_1 this))
+        (GameInputProcessorUtil.jm_init_1 (JR.get-field f_inputProcessorArray this)))))
     (define/public (jm_processInputKey_1 _key)
     (let ()
       (let/ec jreturn
-        (JR.className (vector-ref (get-field f_inputProcessorArray this) _key)))))
+        (JR.send (vector-ref (JR.get-field f_inputProcessorArray this) _key) jm_processEvent_2 (AllBinaryGameLayerManager.jm_getNullInstance_0) (GameKeyEvent.jstatic_NONE)))))
     (define/public (jm_processInput_1 _layerManager)
     (let ([_size JR.null][_key JR.null][_gameKeyEvent JR.null][_index JR.null])
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (_e)
-            (JR.className (get-field f_logUtil this)))])
-            (set! _size (send (get-field f_inputList this) jm_size_0))
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this (JR.get-field f_PROCESS_INPUT (JR.get-field f_gameInputStrings this)) _e)))])
+            (set! _size (JR.send (JR.get-field f_inputList this) jm_size_0))
             (set! _key 0)
             (begin
                 (set! _index 0)
                 (let/ec jbreak (let jloop () (when (< _index _size)
                     (let/ec jcontinue
-                (set! _gameKeyEvent (send (get-field f_inputList this) jm_get_1 _index))
-                (set! _key (send _gameKeyEvent jm_getKey_0))
-                (send this jm_processInputKey_1 _key))
+                (set! _gameKeyEvent (JR.send (JR.get-field f_inputList this) jm_get_1 _index))
+                (set! _key (JR.send _gameKeyEvent jm_getKey_0))
+                (JR.send this jm_processInputKey_1 _key))
                     (set! _index (JR.i32 (+ _index 1))) (jloop)))))
-            (if (get-field f_isSingleKeyProcessing this)
+            (if (JR.get-field f_isSingleKeyProcessing this)
                 (begin
-                (send this jm_clear_0))
+                (JR.send this jm_clear_0))
                 (begin
-                (send this jm_update_0)))))))
+                (JR.send this jm_update_0)))))))
     (define/public (jm_getSpecialHeight_0)
     (let ([_terrainTiledLayer JR.null][_displayInfo JR.null])
       (let/ec jreturn
-        (set! _terrainTiledLayer (send (get-field f_geographicMapInterface this) jm_getAllBinaryTiledLayer_0))
+        (set! _terrainTiledLayer (JR.send (JR.get-field f_geographicMapInterface this) jm_getAllBinaryTiledLayer_0))
         (set! _displayInfo (DisplayInfoSingleton.jm_getInstance_0))
-        (if (> (send _terrainTiledLayer jm_getHeight_0) (send _displayInfo jm_getLastHeight_0))
+        (if (> (JR.send _terrainTiledLayer jm_getHeight_0) (JR.send _displayInfo jm_getLastHeight_0))
             (begin
-            (jreturn (JR.i32 (- (send _terrainTiledLayer jm_getHeight_0) (send _displayInfo jm_getLastHeight_0)))))
+            (jreturn (JR.i32 (- (JR.send _terrainTiledLayer jm_getHeight_0) (JR.send _displayInfo jm_getLastHeight_0)))))
             (begin
-            (jreturn (JR.i32 (+ (JR.i32 (- (send _displayInfo jm_getLastHeight_0) (send _terrainTiledLayer jm_getHeight_0))) (send _terrainTiledLayer jm_getCellHeight_0)))))))))
+            (jreturn (JR.i32 (+ (JR.i32 (- (JR.send _displayInfo jm_getLastHeight_0) (JR.send _terrainTiledLayer jm_getHeight_0))) (JR.send _terrainTiledLayer jm_getCellHeight_0)))))))))
     (define/public (jm_getSpecialWidth_0)
     (let ([_terrainTiledLayer JR.null][_displayInfo JR.null])
       (let/ec jreturn
-        (set! _terrainTiledLayer (send (get-field f_geographicMapInterface this) jm_getAllBinaryTiledLayer_0))
+        (set! _terrainTiledLayer (JR.send (JR.get-field f_geographicMapInterface this) jm_getAllBinaryTiledLayer_0))
         (set! _displayInfo (DisplayInfoSingleton.jm_getInstance_0))
-        (if (> (send _terrainTiledLayer jm_getWidth_0) (send _displayInfo jm_getLastWidth_0))
+        (if (> (JR.send _terrainTiledLayer jm_getWidth_0) (JR.send _displayInfo jm_getLastWidth_0))
             (begin
-            (jreturn (JR.i32 (- (send _terrainTiledLayer jm_getWidth_0) (send _displayInfo jm_getLastWidth_0)))))
+            (jreturn (JR.i32 (- (JR.send _terrainTiledLayer jm_getWidth_0) (JR.send _displayInfo jm_getLastWidth_0)))))
             (begin
-            (jreturn (JR.i32 (+ (JR.i32 (- (send _displayInfo jm_getLastWidth_0) (send _terrainTiledLayer jm_getWidth_0))) (send _terrainTiledLayer jm_getCellWidth_0)))))))))
+            (jreturn (JR.i32 (+ (JR.i32 (- (JR.send _displayInfo jm_getLastWidth_0) (JR.send _terrainTiledLayer jm_getWidth_0))) (JR.send _terrainTiledLayer jm_getCellWidth_0)))))))))
     (define/public (jm_keepOnMapMaxY_1 _newY)
     (let ([_y JR.null])
       (let/ec jreturn
-        (set! _y (JR.className (send (get-field f_geographicMapInterface this) jm_getAllBinaryTiledLayer_0)))
-        (if (> _y (JR.i32 (+ (get-field f_maxBottom this) (get-field f_border this))))
+        (set! _y (JR.send (JR.send (JR.get-field f_geographicMapInterface this) jm_getAllBinaryTiledLayer_0) jm_getYP_0))
+        (if (> _y (JR.i32 (+ (JR.get-field f_maxBottom this) (JR.get-field f_border this))))
             (begin
             (jreturn #f))
             (begin
@@ -184,8 +185,8 @@
     (define/public (jm_keepOnMapMinY_1 _newY)
     (let ([_y JR.null])
       (let/ec jreturn
-        (set! _y (JR.className (send (get-field f_geographicMapInterface this) jm_getAllBinaryTiledLayer_0)))
-        (if (< _y (JR.i32 (- (get-field f_border this))))
+        (set! _y (JR.send (JR.send (JR.get-field f_geographicMapInterface this) jm_getAllBinaryTiledLayer_0) jm_getYP_0))
+        (if (< _y (JR.i32 (- (JR.get-field f_border this))))
             (begin
             (jreturn #f))
             (begin
@@ -193,8 +194,8 @@
     (define/public (jm_keepOnMapMaxX_1 _newX)
     (let ([_x JR.null])
       (let/ec jreturn
-        (set! _x (JR.className (send (get-field f_geographicMapInterface this) jm_getAllBinaryTiledLayer_0)))
-        (if (< _x (JR.i32 (- (JR.i32 (- (get-field f_maxRight this))) (get-field f_border this))))
+        (set! _x (JR.send (JR.send (JR.get-field f_geographicMapInterface this) jm_getAllBinaryTiledLayer_0) jm_getXP_0))
+        (if (< _x (JR.i32 (- (JR.i32 (- (JR.get-field f_maxRight this))) (JR.get-field f_border this))))
             (begin
             (jreturn #f))
             (begin
@@ -202,22 +203,23 @@
     (define/public (jm_keepOnMapMinX_1 _newX)
     (let ([_x JR.null])
       (let/ec jreturn
-        (set! _x (JR.className (send (get-field f_geographicMapInterface this) jm_getAllBinaryTiledLayer_0)))
-        (if (> _x (get-field f_border this))
+        (set! _x (JR.send (JR.send (JR.get-field f_geographicMapInterface this) jm_getAllBinaryTiledLayer_0) jm_getXP_0))
+        (if (> _x (JR.get-field f_border this))
             (begin
             (jreturn #f))
             (begin
             (jreturn #t))))))))
 (define (ScrollMapPlayerGameInput.jclassValue) ScrollMapPlayerGameInput%)
+(JR.registerType "ScrollMapPlayerGameInput" ScrollMapPlayerGameInput%)
 
 (JR.registerClass! ScrollMapPlayerGameInput% PlayerGameInput% #f)
 
 (define (ScrollMapPlayerGameInput.jinit_3 this _geographicMapInterface _list _playerInputId)
   (PlayerGameInput.jinit_3 this _list (BasicArrayListD.jnew_0) _playerInputId)
-    (set-field! f_inputProcessorArray this (JR.newArray JR.null (get-field f_MAX (InputFactory.jm_getInstance_0))))
+    (set-field! f_inputProcessorArray this (JR.newArray JR.null (JR.get-field f_MAX (InputFactory.jm_getInstance_0))))
     (set-field! f_border this 150)
     
-    (set-field! f_isSingleKeyProcessing this (or (send (Features.jm_getInstance_0) jm_isFeature_1 (get-field f_SINGLE_KEY_REPEAT_PRESS (InputFeatureFactory.jm_getInstance_0))) (send (Features.jm_getInstance_0) jm_isFeature_1 (get-field f_SINGLE_KEY_PRESS (InputFeatureFactory.jm_getInstance_0)))))
+    (set-field! f_isSingleKeyProcessing this (or (JR.send (Features.jm_getInstance_0) jm_isFeature_1 (JR.get-field f_SINGLE_KEY_REPEAT_PRESS (InputFeatureFactory.jm_getInstance_0))) (JR.send (Features.jm_getInstance_0) jm_isFeature_1 (JR.get-field f_SINGLE_KEY_PRESS (InputFeatureFactory.jm_getInstance_0)))))
     
     
     
@@ -225,10 +227,10 @@
     (let ()
       (let/ec jreturn
         (void)
-        (send this jm_initInputProcessors_0)
-        (set-field! f_geographicMapInterface this _geographicMapInterface)
-        (set-field! f_inputList this _list)
-        (send this jm_init_0))))
+        (JR.send this jm_initInputProcessors_0)
+        (JR.set-field! f_geographicMapInterface this _geographicMapInterface)
+        (JR.set-field! f_inputList this _list)
+        (JR.send this jm_init_0))))
 (define (ScrollMapPlayerGameInput.jnew_3 _geographicMapInterface _list _playerInputId)
   (JR.clinitChain PlayerGameInput%)
   (define this (new ScrollMapPlayerGameInput% [jclass "ScrollMapPlayerGameInput"]))

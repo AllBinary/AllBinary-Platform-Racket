@@ -1,64 +1,61 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2009 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.android.input.motion
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2009 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.android.input.motion
 
-local MotionEvent = require("android.view.MotionEvent")
-local BasicMotionGesturesHandler = require("org.allbinary.input.motion.gesture.observer.BasicMotionGesturesHandler")
-local GameMotionGestureListener = require("org.allbinary.input.motion.gesture.observer.GameMotionGestureListener")
-local MotionGestureReceiveInterfaceFactory = require("org.allbinary.input.motion.gesture.observer.MotionGestureReceiveInterfaceFactory")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
-local MotionEventProcessor = require("org.allbinary.android.input.motion.MotionEventProcessor")
+(require racket/class racket/lazy-require
+  "../../../../../allbinary_java.rkt"
+  "./MotionEventProcessor.rkt")
+(lazy-require ["../../../../../org/allbinary/input/motion/gesture/observer/BasicMotionGesturesHandler.rkt" (BasicMotionGesturesHandler.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/input/motion/gesture/observer/GameMotionGestureListener.rkt" (GameMotionGestureListener.jnew_1)])
+(lazy-require ["../../../../../org/allbinary/input/motion/gesture/observer/MotionGestureReceiveInterfaceFactory.rkt" (MotionGestureReceiveInterfaceFactory.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
+(provide (all-defined-out))
+(provide (all-from-out "./MotionEventProcessor.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define BaseGameInputMotionEventProcessor%
+  (class MotionEventProcessor%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.android.input.motion.BaseGameInputMotionEventProcessor")
+    (field [f_commonStrings JR.null])
+    (field [f_gameMotionGestureListener JR.null])
+    (define/override (jm_process_1 _motionEvent)
+    (let ()
+      (let/ec jreturn (void))))
+    (define/public (jm_addListener_0)
+    (let ([_motionGesturesHandler JR.null])
+      (let/ec jreturn
+        (set! _motionGesturesHandler (BasicMotionGesturesHandler.jm_getInstance_0))
+        (JR.send _motionGesturesHandler jm_addListenerInterface_1 (JR.get-field f_gameMotionGestureListener this)))))))
+(define (BaseGameInputMotionEventProcessor.jclassValue) BaseGameInputMotionEventProcessor%)
+(JR.registerType "BaseGameInputMotionEventProcessor" BaseGameInputMotionEventProcessor%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! BaseGameInputMotionEventProcessor% MotionEventProcessor% #f)
 
-local BaseGameInputMotionEventProcessor = {}
-BaseGameInputMotionEventProcessor.__index = BaseGameInputMotionEventProcessor
-BaseGameInputMotionEventProcessor.className = "BaseGameInputMotionEventProcessor"
-setmetatable(BaseGameInputMotionEventProcessor, {__index = MotionEventProcessor})
-
-function BaseGameInputMotionEventProcessor:_init_fields()
-    self.commonStrings = CommonStrings.getInstance()
-    self.gameMotionGestureListener = nil
-end
-
-
-function BaseGameInputMotionEventProcessor.new()
-    local self = setmetatable(MotionEventProcessor.new(), BaseGameInputMotionEventProcessor)
-    self:_init_fields()
-        self.gameMotionGestureListener = GameMotionGestureListener.new(MotionGestureReceiveInterfaceFactory.getInstance())
-        self:addListener()
-    return self
-end
+(define (BaseGameInputMotionEventProcessor.jinit_0 this)
+  (MotionEventProcessor.jinit_0 this)
+    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_gameMotionGestureListener this (GameMotionGestureListener.jnew_1 (MotionGestureReceiveInterfaceFactory.jm_getInstance_0)))
+        (JR.send this jm_addListener_0))))
+(define (BaseGameInputMotionEventProcessor.jnew_0)
+  (JR.clinitChain MotionEventProcessor%)
+  (define this (new BaseGameInputMotionEventProcessor% [jclass "BaseGameInputMotionEventProcessor"]))
+  (BaseGameInputMotionEventProcessor.jinit_0 this)
+  this)
 
 
-function BaseGameInputMotionEventProcessor:process(motionEvent)
-end
-
-
-function BaseGameInputMotionEventProcessor:addListener()
-        local motionGesturesHandler = BasicMotionGesturesHandler.getInstance()
-        motionGesturesHandler:addListenerInterface(self.gameMotionGestureListener)
-end
-
-return BaseGameInputMotionEventProcessor
 

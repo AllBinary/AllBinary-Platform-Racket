@@ -1,59 +1,48 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.logic.visual.transform
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.visual.transform
 
-local DomDocumentMappingInterface = require("org.allbinary.data.tree.dom.document.mapping.DomDocumentMappingInterface")
-local TransformDocumentInterface = require("org.allbinary.logic.visual.transform.data.TransformDocumentInterface")
-local CompositeTransformInfoInterface = require("org.allbinary.logic.visual.transform.info.CompositeTransformInfoInterface")
+(require racket/class racket/lazy-require
+  "../../../../../allbinary_java.rkt"
+  "../../../../../org/allbinary/data/tree/dom/document/mapping/DomDocumentMappingInterface.rkt"
+  "../../../../../org/allbinary/logic/visual/transform/info/CompositeTransformInfoInterface.rkt")
+(provide (all-defined-out))
+(provide (all-from-out "../../../../../org/allbinary/data/tree/dom/document/mapping/DomDocumentMappingInterface.rkt"))
+(provide (all-from-out "../../../../../org/allbinary/logic/visual/transform/info/CompositeTransformInfoInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define TransformInterface%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.visual.transform.TransformInterface")
+    (define/public (jm_getTypeId_0)
+      (raise (JR.newException "AbstractMethodError" "getTypeId")))
+    (define/public (jm_setTransformDocumentInterface_1 _viewDocumentInterface)
+      (raise (JR.newException "AbstractMethodError" "setTransformDocumentInterface")))
+    (define/public (jm_getTransformDocumentInterface_0)
+      (raise (JR.newException "AbstractMethodError" "getTransformDocumentInterface")))
+    (define/public (jm_view_0)
+      (raise (JR.newException "AbstractMethodError" "view")))))
+(define (TransformInterface.jclassValue) TransformInterface%)
+(JR.registerType "TransformInterface" TransformInterface%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
--- Java interface
-local TransformInterface = {}
-TransformInterface.__index = TransformInterface
-TransformInterface.className = "TransformInterface"
-setmetatable(TransformInterface, {__index = DomDocumentMappingInterface})
-
-
-function TransformInterface:getTypeId()
-    error("abstract method getTypeId")
-end
-
-
-function TransformInterface:setTransformDocumentInterface(viewDocumentInterface)
-    error("abstract method setTransformDocumentInterface")
-end
-
-
-function TransformInterface:getTransformDocumentInterface()
-    error("abstract method getTransformDocumentInterface")
-end
+(define (TransformInterface.jinit_0 this)
+  (void))
+(define (TransformInterface.jnew_0)
+  (define this (new TransformInterface% [jclass "TransformInterface"]))
+  (TransformInterface.jinit_0 this)
+  this)
 
 
--- throws Exception
-function TransformInterface:view()
-    error("abstract method view")
-end
-
-return TransformInterface
 

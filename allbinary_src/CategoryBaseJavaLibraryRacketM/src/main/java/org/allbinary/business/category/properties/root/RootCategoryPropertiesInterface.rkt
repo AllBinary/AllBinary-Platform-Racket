@@ -1,47 +1,40 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.business.category.properties.root
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.business.category.properties.root
 
-local AbPath = require("org.allbinary.logic.io.path.AbPath")
+(require racket/class racket/lazy-require
+  "../../../../../../allbinary_java.rkt")
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define RootCategoryPropertiesInterface%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.business.category.properties.root.RootCategoryPropertiesInterface")
+    (define/public (jm_setRootFilePath_1 _value)
+      (raise (JR.newException "AbstractMethodError" "setRootFilePath")))
+    (define/public (jm_getRootFilePath_0)
+      (raise (JR.newException "AbstractMethodError" "getRootFilePath")))))
+(define (RootCategoryPropertiesInterface.jclassValue) RootCategoryPropertiesInterface%)
+(JR.registerType "RootCategoryPropertiesInterface" RootCategoryPropertiesInterface%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
--- Java interface
-local RootCategoryPropertiesInterface = {}
-RootCategoryPropertiesInterface.__index = RootCategoryPropertiesInterface
-RootCategoryPropertiesInterface.className = "RootCategoryPropertiesInterface"
-
-
--- throws Exception
-function RootCategoryPropertiesInterface:setRootFilePath(value)
-    error("abstract method setRootFilePath")
-end
+(define (RootCategoryPropertiesInterface.jinit_0 this)
+  (void))
+(define (RootCategoryPropertiesInterface.jnew_0)
+  (define this (new RootCategoryPropertiesInterface% [jclass "RootCategoryPropertiesInterface"]))
+  (RootCategoryPropertiesInterface.jinit_0 this)
+  this)
 
 
--- throws Exception
-function RootCategoryPropertiesInterface:getRootFilePath()
-    error("abstract method getRootFilePath")
-end
-
-return RootCategoryPropertiesInterface
 

@@ -34,12 +34,12 @@
         (JR.send this jm_ensureCapacity_1 (JR.i32 (+ (JR.get-field f_currentIndex this) 1)))
         (JR.arraycopy (JR.get-field f_objectArray this) _index (JR.get-field f_objectArray this) (JR.i32 (+ _index 1)) (JR.i32 (- (JR.get-field f_currentIndex this) _index)))
         (vector-set! (JR.get-field f_objectArray this) _index _element)
-        (JR.set-field! f_currentIndex this (JR.i32 (+ (JR.get-field f_currentIndex this) 1))))))
+        (JR.update! (JR.get-field f_currentIndex this) jold (JR.i32 (+ jold 1))))))
     (define/public (jm_add_1 _anyType)
     (let ()
       (let/ec jreturn
         (JR.send this jm_ensureCapacity_1 (JR.i32 (+ (JR.get-field f_currentIndex this) 1)))
-        (vector-set! (JR.get-field f_objectArray this) (let ([jvalue (JR.get-field f_currentIndex this)]) (JR.set-field! f_currentIndex this (JR.i32 (+ (JR.get-field f_currentIndex this) 1))) jvalue) _anyType)
+        (vector-set! (JR.get-field f_objectArray this) (JR.update-post! (JR.get-field f_currentIndex this) jold (JR.i32 (+ jold 1))) _anyType)
         (jreturn #t))))
     (define/public (jm_removeAt_1 _index)
     (let ([_stringBuffer JR.null][_oldValue JR.null][_numMoved JR.null])
@@ -57,7 +57,7 @@
         (when (> _numMoved 0)
             (begin
             (JR.arraycopy (JR.get-field f_objectArray this) (JR.i32 (+ _index 1)) (JR.get-field f_objectArray this) _index _numMoved)))
-        (vector-set! (JR.get-field f_objectArray this) (let ([jvalue (JR.i32 (- (JR.get-field f_currentIndex this) 1))]) (JR.set-field! f_currentIndex this jvalue) jvalue) JR.null)
+        (vector-set! (JR.get-field f_objectArray this) (JR.update! (JR.get-field f_currentIndex this) jold (JR.i32 (- jold 1))) JR.null)
         (jreturn _oldValue))))
     (define/public (jm_remove_1 _anyType)
     (let ([_numMoved JR.null][_index JR.null])
@@ -74,7 +74,7 @@
                     (when (> _numMoved 0)
                         (begin
                         (JR.arraycopy (JR.get-field f_objectArray this) (JR.i32 (+ _index 1)) (JR.get-field f_objectArray this) _index _numMoved)))
-                    (vector-set! (JR.get-field f_objectArray this) (let ([jvalue (JR.i32 (- (JR.get-field f_currentIndex this) 1))]) (JR.set-field! f_currentIndex this jvalue) jvalue) JR.null)
+                    (vector-set! (JR.get-field f_objectArray this) (JR.update! (JR.get-field f_currentIndex this) jold (JR.i32 (- jold 1))) JR.null)
                     (jreturn #t))))
                     (set! _index (JR.i32 (+ _index 1))) (jloop))))))
             (begin
@@ -88,7 +88,7 @@
                     (when (> _numMoved 0)
                         (begin
                         (JR.arraycopy (JR.get-field f_objectArray this) (JR.i32 (+ _index 1)) (JR.get-field f_objectArray this) _index _numMoved)))
-                    (vector-set! (JR.get-field f_objectArray this) (let ([jvalue (JR.i32 (- (JR.get-field f_currentIndex this) 1))]) (JR.set-field! f_currentIndex this jvalue) jvalue) JR.null)
+                    (vector-set! (JR.get-field f_objectArray this) (JR.update! (JR.get-field f_currentIndex this) jold (JR.i32 (- jold 1))) JR.null)
                     (jreturn #t))))
                     (set! _index (JR.i32 (+ _index 1))) (jloop)))))))
         (jreturn #f))))
@@ -117,7 +117,7 @@
             (set! _index 0)
             (let/ec jbreak (let jloop () (when (< _index _listSize)
                 (let/ec jcontinue
-            (vector-set! (JR.get-field f_objectArray this) (let ([jvalue (JR.get-field f_currentIndex this)]) (JR.set-field! f_currentIndex this (JR.i32 (+ (JR.get-field f_currentIndex this) 1))) jvalue) (vector-ref (JR.get-field f_objectArray _list) _index)))
+            (vector-set! (JR.get-field f_objectArray this) (JR.update-post! (JR.get-field f_currentIndex this) jold (JR.i32 (+ jold 1))) (vector-ref (JR.get-field f_objectArray _list) _index)))
                 (set! _index (JR.i32 (+ _index 1))) (jloop)))))
         (jreturn #t))))
     (define/public (jm_addAllList_1 _list)
@@ -131,7 +131,7 @@
         (set! _numSize (JR.length _newObjectArray))
         (JR.send this jm_ensureCapacity_1 (JR.i32 (+ (JR.get-field f_currentIndex this) _numSize)))
         (JR.arraycopy _newObjectArray 0 (JR.get-field f_objectArray this) (JR.get-field f_currentIndex this) _numSize)
-        (JR.set-field! f_currentIndex this (JR.i32 (+ (JR.get-field f_currentIndex this) _numSize)))
+        (JR.update! (JR.get-field f_currentIndex this) jold (JR.i32 (+ jold _numSize)))
         (jreturn (not (= _numSize 0))))))
     (define/public (jm_ensureCapacity_1 _minSize)
     (let ([_oldCapacity JR.null][_newCapacity JR.null])

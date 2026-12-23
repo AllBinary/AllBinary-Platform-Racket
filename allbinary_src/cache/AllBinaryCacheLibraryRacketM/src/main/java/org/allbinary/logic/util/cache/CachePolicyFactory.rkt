@@ -23,6 +23,7 @@
 (define CachePolicyFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.util.cache.CachePolicyFactory")
     (field [f_NAME JR.null])
     (field [f_MAX_TIME_THOUSAND_MAX JR.null])
     (field [f_THIRTY_MINUTES_TEN_THOUSAND_MAX JR.null])
@@ -31,6 +32,7 @@
     (field [f_ONE_MINUTE_TEN_MAX JR.null])
     (field [f_ONE_MINUTE_ONE_HUNDRED_MAX JR.null])))
 (define (CachePolicyFactory.jclassValue) CachePolicyFactory%)
+(JR.registerType "CachePolicyFactory" CachePolicyFactory%)
 
 (define CachePolicyFactory.jcell_instance 'jnone)
 (define (CachePolicyFactory.jstatic_instance)
@@ -40,12 +42,12 @@
 
 (define (CachePolicyFactory.jinit_0 this)
     (set-field! f_NAME this "lru")
-    (set-field! f_MAX_TIME_THOUSAND_MAX this (CachePolicy.jnew_3 (get-field f_NAME this) (Long.jstatic_MAX_VALUE) 1000))
-    (set-field! f_THIRTY_MINUTES_TEN_THOUSAND_MAX this (CachePolicy.jnew_3 (get-field f_NAME this) (JR.i32 (* (JR.i32 (* 1000 60)) 30)) 10000))
-    (set-field! f_THIRTY_MINUTES_FIFTY_THOUSAND_MAX this (CachePolicy.jnew_3 (get-field f_NAME this) (JR.i32 (* (JR.i32 (* 1000 60)) 30)) 100000))
-    (set-field! f_ONE_MINUTE_FIVE_MAX this (CachePolicy.jnew_3 (get-field f_NAME this) (JR.i32 (* (JR.i32 (* 1000 60)) 1)) 5))
-    (set-field! f_ONE_MINUTE_TEN_MAX this (CachePolicy.jnew_3 (get-field f_NAME this) (JR.i32 (* (JR.i32 (* 1000 60)) 1)) 10))
-    (set-field! f_ONE_MINUTE_ONE_HUNDRED_MAX this (CachePolicy.jnew_3 (get-field f_NAME this) (JR.i32 (* (JR.i32 (* 1000 60)) 1)) 100))
+    (set-field! f_MAX_TIME_THOUSAND_MAX this (CachePolicy.jnew_3 (JR.get-field f_NAME this) (Long.jstatic_MAX_VALUE) 1000))
+    (set-field! f_THIRTY_MINUTES_TEN_THOUSAND_MAX this (CachePolicy.jnew_3 (JR.get-field f_NAME this) (JR.i32 (* (JR.i32 (* 1000 60)) 30)) 10000))
+    (set-field! f_THIRTY_MINUTES_FIFTY_THOUSAND_MAX this (CachePolicy.jnew_3 (JR.get-field f_NAME this) (JR.i32 (* (JR.i32 (* 1000 60)) 30)) 100000))
+    (set-field! f_ONE_MINUTE_FIVE_MAX this (CachePolicy.jnew_3 (JR.get-field f_NAME this) (JR.i32 (* (JR.i32 (* 1000 60)) 1)) 5))
+    (set-field! f_ONE_MINUTE_TEN_MAX this (CachePolicy.jnew_3 (JR.get-field f_NAME this) (JR.i32 (* (JR.i32 (* 1000 60)) 1)) 10))
+    (set-field! f_ONE_MINUTE_ONE_HUNDRED_MAX this (CachePolicy.jnew_3 (JR.get-field f_NAME this) (JR.i32 (* (JR.i32 (* 1000 60)) 1)) 100))
   (void))
 (define (CachePolicyFactory.jnew_0)
   (define this (new CachePolicyFactory% [jclass "CachePolicyFactory"]))

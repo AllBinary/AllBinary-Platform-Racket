@@ -22,16 +22,18 @@
 (define PrimaryWaypointHelper%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.input.form.PrimaryWaypointHelper")
     (field [f_waypointLayer JR.null])
     (define/public (jm_getWaypointLayer_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_waypointLayer this)))))
+        (jreturn (JR.get-field f_waypointLayer this)))))
     (define/public (jm_setWaypointLayer_1 _waypointLayer)
     (let ()
       (let/ec jreturn
-        (set-field! f_waypointLayer this _waypointLayer))))))
+        (JR.set-field! f_waypointLayer this _waypointLayer))))))
 (define (PrimaryWaypointHelper.jclassValue) PrimaryWaypointHelper%)
+(JR.registerType "PrimaryWaypointHelper" PrimaryWaypointHelper%)
 
 (define PrimaryWaypointHelper.jcell_instance 'jnone)
 (define (PrimaryWaypointHelper.jstatic_instance)

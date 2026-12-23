@@ -23,18 +23,20 @@
 (define TerrainEventCircularStaticPool%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.terrain.TerrainEventCircularStaticPool")
     (field [f_EVENT_POOL JR.null])
     (define/public (jm_init_0)
     (let ()
       (let/ec jreturn
-        (send (get-field f_EVENT_POOL this) jm_initAllBinaryEventCircularPool_1 (TerrainEventFactory.jnew_0)))))
+        (JR.send (JR.get-field f_EVENT_POOL this) jm_initAllBinaryEventCircularPool_1 (TerrainEventFactory.jnew_0)))))
     (define/public (jm_getNext_1 _basicTerrainInfo)
     (let ([_trackingEvent JR.null])
       (let/ec jreturn
-        (set! _trackingEvent (send (get-field f_EVENT_POOL this) jm_getNextInstance_0))
-        (send _trackingEvent jm_setBasicTerrainInfoForCircularStaticPool_1 _basicTerrainInfo)
+        (set! _trackingEvent (JR.send (JR.get-field f_EVENT_POOL this) jm_getNextInstance_0))
+        (JR.send _trackingEvent jm_setBasicTerrainInfoForCircularStaticPool_1 _basicTerrainInfo)
         (jreturn _trackingEvent))))))
 (define (TerrainEventCircularStaticPool.jclassValue) TerrainEventCircularStaticPool%)
+(JR.registerType "TerrainEventCircularStaticPool" TerrainEventCircularStaticPool%)
 
 (define TerrainEventCircularStaticPool.jcell_instance 'jnone)
 (define (TerrainEventCircularStaticPool.jstatic_instance)

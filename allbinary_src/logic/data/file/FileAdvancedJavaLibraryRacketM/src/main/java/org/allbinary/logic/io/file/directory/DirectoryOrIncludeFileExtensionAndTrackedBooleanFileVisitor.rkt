@@ -1,112 +1,115 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---   
--- Generated Code Do Not Modify
--- package org.allbinary.logic.io.file.directory
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;   
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.io.file.directory
 
-local GitProcessHelper = require("org.allbinary.java.runtime.process.git.GitProcessHelper")
-local AbFile = require("org.allbinary.logic.io.file.AbFile")
-local CommonDataFileStrings = require("org.allbinary.logic.io.file.CommonDataFileStrings")
-local IncludeFileExtensionsBooleanFileVisitor = require("org.allbinary.logic.io.file.visitor.IncludeFileExtensionsBooleanFileVisitor")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
+(require racket/class racket/lazy-require
+  "../../../../../../allbinary_java.rkt"
+  "../../../../../../org/allbinary/logic/io/file/visitor/IncludeFileExtensionsBooleanFileVisitor.rkt"
+  "../../../../../../java/lang/System.rkt"
+  "../../../../../../java/lang/Boolean.rkt")
+(lazy-require ["../../../../../../org/allbinary/java/runtime/process/git/GitProcessHelper.rkt" (GitProcessHelper.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/logic/io/file/AbFile.rkt" (AbFile.jm_createAbFileFromRawPath_1)])
+(lazy-require ["../../../../../../org/allbinary/logic/io/file/CommonDataFileStrings.rkt" (CommonDataFileStrings.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/util/BasicArrayListD.rkt" (BasicArrayListD.jnew_0)])
+(lazy-require ["./TrackedStrings.rkt" (TrackedStrings.jm_getInstance_0)])
+(provide (all-defined-out))
+(provide (all-from-out "../../../../../../org/allbinary/logic/io/file/visitor/IncludeFileExtensionsBooleanFileVisitor.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor%
+  (class IncludeFileExtensionsBooleanFileVisitor%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.io.file.directory.DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor")
+    (field [f_trackedStrings JR.null])
+    (field [f_gitProcessHelper JR.null])
+    (field [f_includesString JR.null])
+    (define/override (jm_visit_1 _file)
+    (let ()
+      (let/ec jreturn
+        (when (JR.send _file jm_isDirectory_0)
+            (begin
+            (jreturn #t)))
+        (if (or (JR.null? (JR.get-field f_includesString this)) (>= (JR.send (JR.send _file jm_getAbsolutePath_0) jm_indexOf_1 (JR.get-field f_includesString this)) 0))
+            (begin
+            (jreturn (super jm_visit_1 _file)))
+            (begin
+            (jreturn #f))))))
+    (define/override (jm_visit_2 _file _fileNameString)
+    (let ([_filePath JR.null])
+      (let/ec jreturn
+        (set! _filePath (JR.send _file jm_getPath_0))
+        (when (super jm_visit_2 _file _fileNameString)
+            (begin
+            (if (not (or (or (JR.contains _filePath (JR.get-field f_APPLICATION (JR.get-field f_trackedStrings this))) (JR.contains _filePath (JR.get-field f_APP (JR.get-field f_trackedStrings this)))) (JR.contains _filePath (JR.get-field f_HTML_TEMP (JR.get-field f_trackedStrings this)))))
+                (begin
+                (if (not (or (JR.contains _filePath (JR.get-field f_TARGET_PATH_WINDOWS (JR.get-field f_trackedStrings this))) (JR.contains _filePath (JR.get-field f_TARGET_PATH_UNIX (JR.get-field f_trackedStrings this)))))
+                    (begin
+                    (if (JR.send (JR.get-field f_gitProcessHelper this) jm_isTracked_1 _file)
+                        (begin
+                        (jreturn #t))
+                        (begin
+                        (void))))
+                    (begin
+                    (void))))
+                (begin
+                (void)))))
+        (jreturn #f))))))
+(define (DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor.jclassValue) DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor%)
+(JR.registerType "DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor" DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor% IncludeFileExtensionsBooleanFileVisitor% #f)
 
-local DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor = {}
-DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor.__index = DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor
-DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor.className = "DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor"
-setmetatable(DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor, {__index = IncludeFileExtensionsBooleanFileVisitor})
+(define (DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor.jinit_1 this _filterStringBasicArrayList)
+  (IncludeFileExtensionsBooleanFileVisitor.jinit_1 this _filterStringBasicArrayList)
+    (set-field! f_trackedStrings this (TrackedStrings.jm_getInstance_0))
+    (set-field! f_gitProcessHelper this (GitProcessHelper.jm_getInstance_0))
+    
+    (let ()
+      (let/ec jreturn
+        (void)
+        (JR.set-field! f_includesString this JR.null))))
+(define (DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor.jnew_1 _filterStringBasicArrayList)
+  (JR.clinitChain IncludeFileExtensionsBooleanFileVisitor%)
+  (define this (new DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor% [jclass "DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor"]))
+  (DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor.jinit_1 this _filterStringBasicArrayList)
+  this)
 
-function DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor:_init_fields()
-    self.trackedStrings = TrackedStrings.getInstance()
-    self.gitProcessHelper = GitProcessHelper.getInstance()
-    self.includesString = nil
-end
+(define (DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor.jinit_2 this _filterStringBasicArrayList _includesString)
+  (IncludeFileExtensionsBooleanFileVisitor.jinit_1 this _filterStringBasicArrayList)
+    (set-field! f_trackedStrings this (TrackedStrings.jm_getInstance_0))
+    (set-field! f_gitProcessHelper this (GitProcessHelper.jm_getInstance_0))
+    
+    (let ()
+      (let/ec jreturn
+        (void)
+        (JR.set-field! f_includesString this _includesString))))
+(define (DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor.jnew_2 _filterStringBasicArrayList _includesString)
+  (JR.clinitChain IncludeFileExtensionsBooleanFileVisitor%)
+  (define this (new DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor% [jclass "DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor"]))
+  (DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor.jinit_2 this _filterStringBasicArrayList _includesString)
+  this)
 
-function DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor.new(...)
-    local count = select("#", ...)
-    if count == 1 then return DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor._new1(...)
-    elseif count == 2 then return DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor._new2(...)
-    end
-end
-
-
-function DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor._new1(filterStringBasicArrayList)
-    local self = setmetatable(IncludeFileExtensionsBooleanFileVisitor.new(filterStringBasicArrayList), DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor)
-    self:_init_fields()
-        -- super(...) made self above
-        self.includesString = nil
-    return self
-end
-
-
-function DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor._new2(filterStringBasicArrayList, includesString)
-    local self = setmetatable(IncludeFileExtensionsBooleanFileVisitor.new(filterStringBasicArrayList), DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor)
-    self:_init_fields()
-        -- super(...) made self above
-        self.includesString = includesString
-    return self
-end
-
-
-function DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor:visit(file)
-        if file:isDirectory() then
-            return true
-        end
-        if self.includesString == nil or file:getAbsolutePath():indexOf(self.includesString) >= 0 then
-            return IncludeFileExtensionsBooleanFileVisitor.visit(self, file)
-        else
-            return false
-        end
-end
+(define (DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor.jm_main_1 _args)
+  (JR.clinitChain IncludeFileExtensionsBooleanFileVisitor%)
+    (let ([_commonFileStrings JR.null][_list JR.null][_filePath JR.null][_result JR.null])
+      (let/ec jreturn
+        (set! _commonFileStrings (CommonDataFileStrings.jm_getInstance_0))
+        (set! _list (BasicArrayListD.jnew_0))
+        (JR.send _list jm_add_1 (JR.get-field f_JAVA _commonFileStrings))
+        (set! _filePath "G:\\mnt\\bc\\mydev\\games\\ZeptoRacer\\platform\\j2se\\ZeptoRacerStaticPathsJ2SEM\\target\\dependency\\org\\allbinary\\logic\\system\\security\\licensing\\ZeptoRacerPCClientInformation.java")
+        (set! _result (JR.send (DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor.jnew_1 _list) jm_visit_1 (AbFile.jm_createAbFileFromRawPath_1 _filePath)))
+        (JR.println (JR.concat (JR.concat _filePath " is Tracked: ") (JR.boolean _result))))))
 
 
--- Java overloaded method: Lua keeps the last definition
-function DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor:visit(file, fileNameString)
-        local filePath = file:getPath()
-        if IncludeFileExtensionsBooleanFileVisitor.visit(self, file, fileNameString) then
-            if not ((string.find(filePath, self.trackedStrings.APPLICATION, 1, true) ~= nil) or (string.find(filePath, self.trackedStrings.APP, 1, true) ~= nil) or (string.find(filePath, self.trackedStrings.HTML_TEMP, 1, true) ~= nil)) then
-                if not ((string.find(filePath, self.trackedStrings.TARGET_PATH_WINDOWS, 1, true) ~= nil) or (string.find(filePath, self.trackedStrings.TARGET_PATH_UNIX, 1, true) ~= nil)) then
-                    if self.gitProcessHelper:isTracked(file) then
-                        return true
-                    else
-                    end
-                else
-                end
-            else
-            end
-        end
-        return false
-end
-
-
-function DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor.main(args)
-        local commonFileStrings = CommonDataFileStrings.getInstance()
-        local list = BasicArrayListD.new()
-        list:add(commonFileStrings.JAVA)
-        local filePath = "G:\\mnt\\bc\\mydev\\games\\ZeptoRacer\\platform\\j2se\\ZeptoRacerStaticPathsJ2SEM\\target\\dependency\\org\\allbinary\\logic\\system\\security\\licensing\\ZeptoRacerPCClientInformation.java"
-        local result = DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor.new(list):visit(AbFile.createAbFileFromRawPath(filePath))
-        print(filePath .. " is Tracked: " .. tostring(result))
-end
-
-return DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor
 

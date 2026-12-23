@@ -9,10 +9,12 @@
 (define CustomDisplayable%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.form.CustomDisplayable")
     (define/public (jm_setTitle_1 _title)
     (let ()
       (let/ec jreturn (void))))))
 (define (CustomDisplayable.jclassValue) CustomDisplayable%)
+(JR.registerType "CustomDisplayable" CustomDisplayable%)
 
 (define (CustomDisplayable.jinit_0 this)
   (void))

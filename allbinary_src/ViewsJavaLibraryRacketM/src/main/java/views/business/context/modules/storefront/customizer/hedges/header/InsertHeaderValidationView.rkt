@@ -1,127 +1,109 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package views.business.context.modules.storefront.customizer.hedges.header
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package views.business.context.modules.storefront.customizer.hedges.header
 
--- local HashMap = require("java.util.HashMap")
-local StoreFrontFactory = require("org.allbinary.business.context.modules.storefront.StoreFrontFactory")
-local StoreFrontInterface = require("org.allbinary.business.context.modules.storefront.StoreFrontInterface")
-local DomNodeInterface = require("org.allbinary.data.tree.dom.DomNodeInterface")
-local URLGLOBALS = require("org.allbinary.globals.URLGLOBALS")
-local MultipartRequestParams = require("org.allbinary.logic.communication.http.request.MultipartRequestParams")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local ValidationComponentInterface = require("org.allbinary.logic.control.validate.ValidationComponentInterface")
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local TransformInfoInterface = require("org.allbinary.logic.visual.transform.info.TransformInfoInterface")
-local HeadingValidation = require("org.allbinary.logic.visual.transform.template.customizer.hedges.heading.HeadingValidation")
-local LogoData = require("org.allbinary.logic.visual.transform.template.customizer.widgets.logo.LogoData")
-local Document = require("org.w3c.dom.Document")
-local Node = require("org.w3c.dom.Node")
-local CustomizerUtil = require("views.business.context.modules.storefront.customizer.CustomizerUtil")
-local TopBarView = require("views.business.context.modules.storefront.customizer.hedges.header.TopBarView")
+(require racket/class racket/lazy-require
+  "../../../../../../../../allbinary_java.rkt"
+  "../../../../../../../../java/util/HashMap.rkt"
+  "../../../../../../../../org/allbinary/logic/control/validate/ValidationComponentInterface.rkt"
+  "../../../../../../../../java/lang/Boolean.rkt"
+  "./TopBarView.rkt")
+(lazy-require ["../../../../../../../../org/allbinary/business/context/modules/storefront/StoreFrontFactory.rkt" (StoreFrontFactory.jm_getInstance_1)])
+(lazy-require ["../../../../../../../../org/allbinary/globals/URLGLOBALS.rkt" (URLGLOBALS.jm_getWebappPath_0)])
+(lazy-require ["../../../../../../../../org/allbinary/logic/communication/http/request/MultipartRequestParams.rkt" (MultipartRequestParams.jnew_1)])
+(lazy-require ["../../../../../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../org/allbinary/logic/string/StringMaker.rkt" (StringMaker.jnew_0)])
+(lazy-require ["../../../../../../../../org/allbinary/logic/visual/transform/template/customizer/hedges/heading/HeadingValidation.rkt" (HeadingValidation.jnew_1)])
+(lazy-require ["../../../../../../../../org/allbinary/logic/visual/transform/template/customizer/widgets/logo/LogoData.rkt" (LogoData.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../views/business/context/modules/storefront/customizer/CustomizerUtil.rkt" (CustomizerUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.rkt" (LogConfigTypeFactory.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.rkt" (LogConfigTypes.jstatic_LOGGING)])
+(provide (all-defined-out))
+(provide (all-from-out "./TopBarView.rkt"))
+(provide (all-from-out "../../../../../../../../org/allbinary/logic/control/validate/ValidationComponentInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define InsertHeaderValidationView%
+  (class TopBarView%
+    (super-new)
+    (define/override (jm_getClass_0) "views.business.context.modules.storefront.customizer.hedges.header.InsertHeaderValidationView")
+    (field [f_LOGOPATH JR.null])
+    (define/override (jm_toXmlDoc_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn JR.null))))
+    (define/public (jm_isValid_0)
+    (let ([_isValid JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_VIEWERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 "Failed to validate" this (JR.get-field f_IS_VALID (JR.get-field f_commonStrings this)) _e)))
+            (jreturn #f)))])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_VIEW (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_putF_3 "topbarValidation" this (JR.get-field f_IS_VALID (JR.get-field f_commonStrings this)))))
+            (set! _isValid (JR.send (JR.get-field f_heading this) jm_isValid_0))
+            (when (eq? _isValid #t)
+                (begin
+                (JR.send (CustomizerUtil.jm_getInstance_0) jm_insert_2 (JR.send this jm_getTransformInfoInterface_0) this)))
+            (jreturn _isValid)))))
+    (define/public (jm_validationInfo_0)
+    (let ([_stringBuffer JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_VIEWERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 "Failed to generate validation error info" this "validationInfo()" _e)))
+            (jreturn "Error Getting Validation Info")))])
+            (set! _stringBuffer (StringMaker.jnew_0))
+            (JR.send _stringBuffer jm_append_1 (JR.send (JR.get-field f_heading this) jm_validationInfo_0))
+            (jreturn (JR.send _stringBuffer jm_toString_0))))))
+    (define/public (jm_toValidationInfoDoc_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn JR.null))))
+    (define/public (jm_toValidationInfoNode_1 _document)
+    (let ()
+      (let/ec jreturn
+        (jreturn JR.null))))
+    (define/override (jm_getTransformInfoInterface_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (super jm_getTransformInfoInterface_0)))))))
+(define (InsertHeaderValidationView.jclassValue) InsertHeaderValidationView%)
+(JR.registerType "InsertHeaderValidationView" InsertHeaderValidationView%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! InsertHeaderValidationView% TopBarView% #f)
 
-local InsertHeaderValidationView = {}
-InsertHeaderValidationView.__index = InsertHeaderValidationView
-InsertHeaderValidationView.className = "InsertHeaderValidationView"
-setmetatable(InsertHeaderValidationView, {__index = TopBarView})
-
-function InsertHeaderValidationView:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.LOGOPATH = "logo/"
-end
-
-
-function InsertHeaderValidationView.new(transformInfoInterface)
-    local self = setmetatable(TopBarView.new(transformInfoInterface), InsertHeaderValidationView)
-    self:_init_fields()
-        -- super(...) made self above
-        local multipartRequestHashMap = MultipartRequestParams.new(self:getPageContext()):toHashMap()
-        local storeFrontInterface = StoreFrontFactory.getInstance(self:getWeblisketSession():getStoreName())
-        local fullPath = tostring(self.URLGLOBALS:getWebappPath() + storeFrontInterface:getCurrentHostNamePath()) .. self.LOGOPATH
-        multipartRequestHashMap:put(LogoData.getInstance().IMAGEPATH, fullPath)
-        self.heading = HeadingValidation.new(multipartRequestHashMap)
-    return self
-end
-
-
--- throws Exception
-function InsertHeaderValidationView:toXmlDoc()
-        return nil
-end
-
-
-function InsertHeaderValidationView:isValid()
-        local try_ok, try_error = pcall(function()
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().VIEW) then
-                self.logUtil:putF("topbarValidation", self, self.commonStrings.IS_VALID)
-            end
-            local isValid = self.heading:isValid()
-            if isValid == true then
-                CustomizerUtil.getInstance():insert(self:getTransformInfoInterface(), self)
-            end
-            return isValid
-        end)
-        if not try_ok then
-            local e = try_error
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().VIEWERROR) then
-                self.logUtil:put("Failed to validate", self, self.commonStrings.IS_VALID, e)
-            end
-            return false
-        end
-end
-
-
-function InsertHeaderValidationView:validationInfo()
-        local try_ok, try_error = pcall(function()
-            local stringBuffer = StringMaker.new()
-            stringBuffer:append(self.heading:validationInfo())
-            return tostring(stringBuffer)
-        end)
-        if not try_ok then
-            local e = try_error
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().VIEWERROR) then
-                self.logUtil:put("Failed to generate validation error info", self, "validationInfo()", e)
-            end
-            return "Error Getting Validation Info"
-        end
-end
+(define (InsertHeaderValidationView.jinit_1 this _transformInfoInterface)
+  (TopBarView.jinit_1 this _transformInfoInterface)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_LOGOPATH this "logo/")
+    (let ([_multipartRequestHashMap JR.null][_storeFrontInterface JR.null][_fullPath JR.null])
+      (let/ec jreturn
+        (void)
+        (set! _multipartRequestHashMap (JR.send (MultipartRequestParams.jnew_1 (JR.send this jm_getPageContext_0)) jm_toHashMap_0))
+        (set! _storeFrontInterface (StoreFrontFactory.jm_getInstance_1 (JR.send (JR.send this jm_getWeblisketSession_0) jm_getStoreName_0)))
+        (set! _fullPath (JR.concat (JR.concat (URLGLOBALS.jm_getWebappPath_0) (JR.send _storeFrontInterface jm_getCurrentHostNamePath_0)) (JR.get-field f_LOGOPATH this)))
+        (JR.send _multipartRequestHashMap jm_put_2 (JR.get-field f_IMAGEPATH (LogoData.jm_getInstance_0)) _fullPath)
+        (JR.set-field! f_heading this (HeadingValidation.jnew_1 _multipartRequestHashMap)))))
+(define (InsertHeaderValidationView.jnew_1 _transformInfoInterface)
+  (JR.clinitChain TopBarView%)
+  (define this (new InsertHeaderValidationView% [jclass "InsertHeaderValidationView"]))
+  (InsertHeaderValidationView.jinit_1 this _transformInfoInterface)
+  this)
 
 
-function InsertHeaderValidationView:toValidationInfoDoc()
-        return nil
-end
-
-
-function InsertHeaderValidationView:toValidationInfoNode(document)
-        return nil
-end
-
-
--- throws Exception
-function InsertHeaderValidationView:getTransformInfoInterface()
-        return TopBarView.getTransformInfoInterface(self)
-end
-
-return InsertHeaderValidationView
 

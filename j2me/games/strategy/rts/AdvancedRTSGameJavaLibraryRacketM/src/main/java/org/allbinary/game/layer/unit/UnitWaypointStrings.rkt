@@ -22,6 +22,7 @@
 (define UnitWaypointStrings%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.layer.unit.UnitWaypointStrings")
     (field [f_PATHING JR.null])
     (field [f_WANDERING JR.null])
     (field [f_THINKING JR.null])
@@ -41,6 +42,7 @@
     (field [f_VISITED_MOST_OF_THE_PATH JR.null])
     (field [f_RETURNING_AS_WAYPOINT_PATH_LIST JR.null])))
 (define (UnitWaypointStrings.jclassValue) UnitWaypointStrings%)
+(JR.registerType "UnitWaypointStrings" UnitWaypointStrings%)
 
 (define UnitWaypointStrings.jcell_instance 'jnone)
 (define (UnitWaypointStrings.jstatic_instance)
@@ -62,7 +64,7 @@
     (set-field! f_ALL_VISITED this "All Visited")
     (set-field! f_ALREADY_THERE_SHORT this "Again?")
     (set-field! f_ALREADY_THERE this "Already There")
-    (set-field! f_NEXT_PATH_NODE this (JR.concat (get-field f_NEXT (CommonLabels.jm_getInstance_0)) " Path Node"))
+    (set-field! f_NEXT_PATH_NODE this (JR.concat (JR.get-field f_NEXT (CommonLabels.jm_getInstance_0)) " Path Node"))
     (set-field! f__ALL_VISITED_SHORT this " Arrived")
     (set-field! f__ALREADY_THERE_SHORT this " Again?")
     (set-field! f_VISITED_MOST_OF_THE_PATH this " visited most of the path")

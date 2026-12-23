@@ -24,11 +24,13 @@
 (define StaticTileLayerViewPositionFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.view.StaticTileLayerViewPositionFactory")
     (define/public (jm_getInstance_0)
     (let ()
       (let/ec jreturn
         (jreturn (StaticTileLayerIntoPositionViewPosition.jnew_0)))))))
 (define (StaticTileLayerViewPositionFactory.jclassValue) StaticTileLayerViewPositionFactory%)
+(JR.registerType "StaticTileLayerViewPositionFactory" StaticTileLayerViewPositionFactory%)
 
 (define (StaticTileLayerViewPositionFactory.jinit_0 this)
   (void))

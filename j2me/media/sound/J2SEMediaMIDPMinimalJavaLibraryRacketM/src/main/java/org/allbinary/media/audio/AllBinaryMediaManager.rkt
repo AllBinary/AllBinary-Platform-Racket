@@ -97,12 +97,12 @@
 (define (AllBinaryMediaManager.jm_createPlayer_1 _resource)
     (let ([_inputStream JR.null][_bufferedInputStream JR.null][_logUtil JR.null][_commonString JR.null])
       (let/ec jreturn
-        (if (JR.startsWith _resource (Manager.jstatic_TONE_DEVICE_LOCATOR))
+        (if (and (and (not (JR.null? _resource)) (not (JR.null? (Manager.jstatic_TONE_DEVICE_LOCATOR)))) (JR.startsWith _resource (Manager.jstatic_TONE_DEVICE_LOCATOR)))
             (begin
             (jreturn (AllBinaryMediaManager.jm_createPlayerFromInputStream_2 (ByteArrayInputStream.jnew_1 (JR.get-field f_NULL_BYTE_ARRAY (NullUtil.jm_getInstance_0))) (JR.send (JR.get-field f_MIME_AUDIO_TONE (AudioContentTypeDataFactory.jm_getInstance_0)) jm_getName_0))))
             (if (JR.send (Features.jm_getInstance_0) jm_isFeature_1 (JR.get-field f_SOUND (GameFeatureFactory.jm_getInstance_0)))
             (begin
-            (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
                 (set! _logUtil (LogUtil.jm_getInstance_0))
                 (set! _commonString (CommonStrings.jm_getInstance_0))
                 (JR.send _logUtil jm_put_4 (JR.get-field f_EXCEPTION _commonString) (AllBinaryMediaManager.jstatic_THIS) (AllBinaryMediaManager.jstatic_CREATE_PLAYER) _e)

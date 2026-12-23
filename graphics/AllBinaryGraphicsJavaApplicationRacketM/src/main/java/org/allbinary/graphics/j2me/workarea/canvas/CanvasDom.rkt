@@ -1,259 +1,289 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.graphics.j2me.workarea.canvas
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.graphics.j2me.workarea.canvas
 
--- local HashMap = require("java.util.HashMap")
-local VectorCenterGenerator = require("org.allbinary.animation.vector.VectorCenterGenerator")
-local DomHelper = require("org.allbinary.dom.DomHelper")
-local GPoint = require("org.allbinary.graphics.GPoint")
-local GraphicsStrings = require("org.allbinary.graphics.GraphicsStrings")
-local PointFactory = require("org.allbinary.graphics.PointFactory")
-local WorkAreaJPanel = require("org.allbinary.graphics.j2me.workarea.WorkAreaJPanel")
-local GraphicItemFactory = require("org.allbinary.graphics.j2me.workarea.tools.GraphicItemFactory")
-local GraphicItemInterface = require("org.allbinary.graphics.j2me.workarea.tools.GraphicItemInterface")
-local LinesGraphicItem = require("org.allbinary.graphics.j2me.workarea.tools.LinesGraphicItem")
-local StdUtil = require("org.allbinary.logic.StdUtil")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local Node = require("org.w3c.dom.Node")
+(require racket/class racket/lazy-require
+  "../../../../../../allbinary_java.rkt"
+  "../../../../../../java/util/HashMap.rkt"
+  "../../../../../../java/lang/Integer.rkt"
+  "../../../../../../java/lang/Double.rkt"
+  "../../../../../../java/lang/Boolean.rkt")
+(lazy-require ["../../../../../../org/allbinary/animation/vector/VectorCenterGenerator.rkt" (VectorCenterGenerator.jnew_0)])
+(lazy-require ["../../../../../../org/allbinary/dom/DomHelper.rkt" (DomHelper.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/graphics/GraphicsStrings.rkt" (GraphicsStrings.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/graphics/PointFactory.rkt" (PointFactory.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/graphics/j2me/workarea/WorkAreaJPanel.rkt" (WorkAreaJPanel.jm_getDocument_0)])
+(lazy-require ["../../../../../../org/allbinary/graphics/j2me/workarea/tools/GraphicItemFactory.rkt" (GraphicItemFactory.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/graphics/j2me/workarea/tools/LinesGraphicItem.rkt" (LinesGraphicItem.jm_getStaticName_0)])
+(lazy-require ["../../../../../../org/allbinary/logic/StdUtil.rkt" (StdUtil.jm_getInstance_0)])
+(lazy-require ["./IntegerDimension.rkt" (IntegerDimension.jnew_2)])
+(lazy-require ["./Grid.rkt" (Grid.jnew_0 Grid.jnew_1)])
+(provide (all-defined-out))
 
--- Java library Throwable. tostring gives the message like Java getMessage.
-local function java_exception(className, message, cause)
-    if cause == nil and type(message) == "table" then
-        cause = message
-        message = tostring(message)
-    end
-    local exception = {className = className, message = message, cause = cause}
-    function exception:getMessage() return self.message end
-    function exception:getCause() return self.cause end
-    function exception:printStackTrace() print(debug.traceback(tostring(self))) end
-    return setmetatable(exception, {__tostring = function(self) if self.message ~= nil then return tostring(self.message) end return self.className end})
-end
+(define CanvasDom%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.j2me.workarea.canvas.CanvasDom")
+    (field [f_graphicsStrings JR.null])
+    (field [f_graphicItemHashMap JR.null])
+    (field [f_angle 0.0])
+    (field [f_dimension JR.null])
+    (field [f_grid JR.null])
+    (define/public (jm_getAngle_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_angle this)))))
+    (define/public (jm_getGraphicItemHashMap_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_graphicItemHashMap this)))))
+    (define/public (jm_setAngle_1 _angle)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_angle this _angle))))
+    (define/public (jm_setWorkArea_2 _x _y)
+    (let ()
+      (let/ec jreturn
+        (JR.send this jm_setDimension_1 (IntegerDimension.jnew_2 _x _y)))))
+    (define/public (jm_setGrid_2 _gridX _gridY)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_grid (JR.get-field f_grid this) (JR.send (PointFactory.jm_getInstance_0) jm_createXY_2 _gridX _gridY)))))
+    (define/public (jm_getPointNode_2 _point _pointName)
+    (let ([_document JR.null][_pointNode JR.null][_xNode JR.null][_xTextNode JR.null][_yNode JR.null][_yTextNode JR.null])
+      (let/ec jreturn
+        (set! _document (WorkAreaJPanel.jm_getDocument_0))
+        (set! _pointNode (JR.send _document jm_createElement_1 _pointName))
+        (set! _xNode (JR.send _document jm_createElement_1 (CanvasDom.jstatic_X)))
+        (set! _xTextNode (JR.send _document jm_createTextNode_1 (JR.str (JR.send _point jm_getX_0))))
+        (JR.send _xNode jm_appendChild_1 _xTextNode)
+        (set! _yNode (JR.send _document jm_createElement_1 (CanvasDom.jstatic_Y)))
+        (set! _yTextNode (JR.send _document jm_createTextNode_1 (JR.str (JR.send _point jm_getY_0))))
+        (JR.send _yNode jm_appendChild_1 _yTextNode)
+        (JR.send _pointNode jm_appendChild_1 _xNode)
+        (JR.send _pointNode jm_appendChild_1 _yNode)
+        (jreturn _pointNode))))
+    (define/public (jm_toDom_0)
+    (let ([_document JR.null][_frameNode JR.null][_angleNode JR.null][_angleTextNode JR.null][_sizeNode JR.null][_zoomNode JR.null][_zoomTextNode JR.null][_gridNode JR.null][_gridSizeNode JR.null][_enableNode JR.null][_enableTextNode JR.null][_possibleNode JR.null][_possibleTextNode JR.null][_realSizeNode JR.null][_vectorCenterGenerator JR.null][_widthNode JR.null][_widthTextNode JR.null][_heightNode JR.null][_heightTextNode JR.null][_graphicItemNode JR.null][_graphicItemArray JR.null][_size JR.null][_item JR.null][_index JR.null])
+      (let/ec jreturn
+        (set! _document (WorkAreaJPanel.jm_getDocument_0))
+        (set! _frameNode (JR.send _document jm_createElement_1 (CanvasDom.jstatic_FRAME)))
+        (set! _angleNode (JR.send _document jm_createElement_1 (CanvasDom.jstatic_ROTATE)))
+        (set! _angleTextNode (JR.send _document jm_createTextNode_1 (JR.str (JR.send this jm_getAngle_0))))
+        (JR.send _angleNode jm_appendChild_1 _angleTextNode)
+        (set! _sizeNode (JR.send this jm_getPointNode_2 (JR.send (PointFactory.jm_getInstance_0) jm_createXY_2 (JR.send (JR.send this jm_getDimension_0) jm_getWidth_0) (JR.send (JR.send this jm_getDimension_0) jm_getHeight_0)) (CanvasDom.jstatic_SIZE)))
+        (set! _zoomNode (JR.send _document jm_createElement_1 (CanvasDom.jstatic_ZOOM)))
+        (set! _zoomTextNode (JR.send _document jm_createTextNode_1 (JR.str (JR.send (JR.send this jm_getGrid_0) jm_getZoom_0))))
+        (JR.send _zoomNode jm_appendChild_1 _zoomTextNode)
+        (set! _gridNode (JR.send _document jm_createElement_1 (CanvasDom.jstatic_GRID)))
+        (set! _gridSizeNode (JR.send this jm_getPointNode_2 (JR.get-field f_grid (JR.send this jm_getGrid_0)) (CanvasDom.jstatic_SIZE)))
+        (JR.send _gridNode jm_appendChild_1 _gridSizeNode)
+        (set! _enableNode (JR.send _document jm_createElement_1 (CanvasDom.jstatic_ENABLED)))
+        (set! _enableTextNode (JR.send _document jm_createTextNode_1 (JR.str (JR.send (JR.send this jm_getGrid_0) jm_isGridOn_0))))
+        (JR.send _enableNode jm_appendChild_1 _enableTextNode)
+        (JR.send _gridNode jm_appendChild_1 _enableNode)
+        (set! _possibleNode (JR.send _document jm_createElement_1 (CanvasDom.jstatic_POSSIBLE)))
+        (set! _possibleTextNode (JR.send _document jm_createTextNode_1 (JR.str (JR.send (JR.send this jm_getGrid_0) jm_isGridPossible_0))))
+        (JR.send _possibleNode jm_appendChild_1 _possibleTextNode)
+        (JR.send _gridNode jm_appendChild_1 _possibleNode)
+        (set! _realSizeNode (JR.send _document jm_createElement_1 (CanvasDom.jstatic_REAL_SIZE)))
+        (set! _vectorCenterGenerator (VectorCenterGenerator.jnew_0))
+        (JR.send _vectorCenterGenerator jm_calculate_1 (JR.send this jm_getGraphicItemHashMap_0))
+        (set! _widthNode (JR.send _document jm_createElement_1 (JR.get-field f_WIDTH (JR.get-field f_graphicsStrings this))))
+        (set! _widthTextNode (JR.send _document jm_createTextNode_1 (JR.str (JR.send _vectorCenterGenerator jm_getWidth_0))))
+        (JR.send _widthNode jm_appendChild_1 _widthTextNode)
+        (JR.send _realSizeNode jm_appendChild_1 _widthNode)
+        (set! _heightNode (JR.send _document jm_createElement_1 (JR.get-field f_HEIGHT (JR.get-field f_graphicsStrings this))))
+        (set! _heightTextNode (JR.send _document jm_createTextNode_1 (JR.str (JR.send _vectorCenterGenerator jm_getHeight_0))))
+        (JR.send _heightNode jm_appendChild_1 _heightTextNode)
+        (JR.send _realSizeNode jm_appendChild_1 _heightNode)
+        (JR.send _frameNode jm_appendChild_1 _angleNode)
+        (JR.send _frameNode jm_appendChild_1 _sizeNode)
+        (JR.send _frameNode jm_appendChild_1 _zoomNode)
+        (JR.send _frameNode jm_appendChild_1 _gridNode)
+        (JR.send _frameNode jm_appendChild_1 _realSizeNode)
+        (set! _graphicItemNode (JR.send _document jm_createElement_1 (CanvasDom.jstatic_GRAPHICITEMS)))
+        (set! _graphicItemArray (JR.send (JR.send (JR.send this jm_getGraphicItemHashMap_0) jm_keySet_0) jm_toArray_0))
+        (set! _size (JR.length _graphicItemArray))
+        (begin
+            (set! _index 0)
+            (let/ec jbreak (let jloop () (when (< _index _size)
+                (let/ec jcontinue
+            (set! _item (JR.send (JR.get-field f_graphicItemHashMap this) jm_get_1 (vector-ref _graphicItemArray _index)))
+            (when (eq? (JR.send _item jm_getName_0) (LinesGraphicItem.jm_getStaticName_0))
+                (begin
+                (when (JR.send _item jm_isValid_0)
+                    (begin
+                    (JR.send _graphicItemNode jm_appendChild_1 (JR.send _item jm_toDom_1 this)))))))
+                (set! _index (JR.i32 (+ _index 1))) (jloop)))))
+        (JR.send _frameNode jm_appendChild_1 _graphicItemNode)
+        (jreturn _frameNode))))
+    (define/public (jm_getDimension_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_dimension this)))))
+    (define/public (jm_setDimension_1 _dimension)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_dimension this _dimension))))
+    (define/public (jm_getGrid_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_grid this)))))))
+(define (CanvasDom.jclassValue) CanvasDom%)
+(JR.registerType "CanvasDom" CanvasDom%)
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define CanvasDom.jcell_FRAME 'jnone)
+(define (CanvasDom.jstatic_FRAME)
+  (when (eq? CanvasDom.jcell_FRAME 'jnone) (set! CanvasDom.jcell_FRAME "frame"))
+  CanvasDom.jcell_FRAME)
+(define (CanvasDom.jsetstatic_FRAME value) (set! CanvasDom.jcell_FRAME value))
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define CanvasDom.jcell_ROTATE 'jnone)
+(define (CanvasDom.jstatic_ROTATE)
+  (when (eq? CanvasDom.jcell_ROTATE 'jnone) (set! CanvasDom.jcell_ROTATE "rotate"))
+  CanvasDom.jcell_ROTATE)
+(define (CanvasDom.jsetstatic_ROTATE value) (set! CanvasDom.jcell_ROTATE value))
 
-local CanvasDom = {}
-CanvasDom.__index = CanvasDom
-CanvasDom.className = "CanvasDom"
+(define CanvasDom.jcell_SIZE 'jnone)
+(define (CanvasDom.jstatic_SIZE)
+  (when (eq? CanvasDom.jcell_SIZE 'jnone) (set! CanvasDom.jcell_SIZE "size"))
+  CanvasDom.jcell_SIZE)
+(define (CanvasDom.jsetstatic_SIZE value) (set! CanvasDom.jcell_SIZE value))
 
-function CanvasDom:_init_fields()
-    self.graphicsStrings = GraphicsStrings.getInstance()
-    self.graphicItemHashMap = nil
-    self.angle = nil
-    self.dimension = nil
-    self.grid = nil
-end
+(define CanvasDom.jcell_X 'jnone)
+(define (CanvasDom.jstatic_X)
+  (when (eq? CanvasDom.jcell_X 'jnone) (set! CanvasDom.jcell_X "X"))
+  CanvasDom.jcell_X)
+(define (CanvasDom.jsetstatic_X value) (set! CanvasDom.jcell_X value))
 
-function CanvasDom.new(...)
-    local count = select("#", ...)
-    if count == 1 then return CanvasDom._new1(...)
-    elseif count == 1 then return CanvasDom._new1(...)
-    end
-end
+(define CanvasDom.jcell_Y 'jnone)
+(define (CanvasDom.jstatic_Y)
+  (when (eq? CanvasDom.jcell_Y 'jnone) (set! CanvasDom.jcell_Y "Y"))
+  CanvasDom.jcell_Y)
+(define (CanvasDom.jsetstatic_Y value) (set! CanvasDom.jcell_Y value))
 
+(define CanvasDom.jcell_ZOOM 'jnone)
+(define (CanvasDom.jstatic_ZOOM)
+  (when (eq? CanvasDom.jcell_ZOOM 'jnone) (set! CanvasDom.jcell_ZOOM "zoom"))
+  CanvasDom.jcell_ZOOM)
+(define (CanvasDom.jsetstatic_ZOOM value) (set! CanvasDom.jcell_ZOOM value))
 
-function CanvasDom._new1(canvasNode)
-    local self = setmetatable({}, CanvasDom)
-    self:_init_fields()
-        self.grid = Grid.new()
-        self.grid.grid = PointFactory.getInstance():createXY(0, 0)
-        self.dimension = IntegerDimension.new(0, 0)
-        local name = canvasNode:getNodeName()
-        if ((name < CanvasDom.FRAME and -1) or (name > CanvasDom.FRAME and 1) or 0) == 0 then
-            self.graphicItemHashMap = StdUtil.getInstance():createHashMap()
-            local angleNode = DomHelper.getInstance():searchNodeList(self.ROTATE, canvasNode:getChildNodes())
-            local angleTextNode = angleNode:getFirstChild()
-            local angle = (angleTextNode:getNodeValue() + 0.0)
-            self:setAngle(angle)
-            local sizeNode = DomHelper.getInstance():searchNodeList(self.SIZE, canvasNode:getChildNodes())
-            local xNode = DomHelper.getInstance():searchNodeList(self.X, sizeNode:getChildNodes())
-            local xTextNode = xNode:getFirstChild()
-            local x = math.tointeger(xTextNode:getNodeValue() // 1)
-            local yNode = DomHelper.getInstance():searchNodeList(self.Y, sizeNode:getChildNodes())
-            local yTextNode = yNode:getFirstChild()
-            local y = math.tointeger(yTextNode:getNodeValue() // 1)
-            self:setWorkArea(x, y)
-            local zoomNode = DomHelper.getInstance():searchNodeList(self.ZOOM, canvasNode:getChildNodes())
-            local zoomTextNode = zoomNode:getFirstChild()
-            self.grid:setZoom(math.tointeger(zoomTextNode:getNodeValue() // 1))
-            local gridNode = DomHelper.getInstance():searchNodeList(self.GRID, canvasNode:getChildNodes())
-            local gridSizeNode = DomHelper.getInstance():searchNodeList(self.SIZE, gridNode:getChildNodes())
-            local gridXNode = DomHelper.getInstance():searchNodeList(self.X, gridSizeNode:getChildNodes())
-            local gridXTextNode = gridXNode:getFirstChild()
-            local gridX = math.tointeger(gridXTextNode:getNodeValue() // 1)
-            local gridYNode = DomHelper.getInstance():searchNodeList(self.Y, gridSizeNode:getChildNodes())
-            local gridYTextNode = gridYNode:getFirstChild()
-            local gridY = math.tointeger(gridYTextNode:getNodeValue() // 1)
-            self:setGrid(gridX, gridY)
-            local enableNode = DomHelper.getInstance():searchNodeList(self.ENABLED, gridNode:getChildNodes())
-            local enableTextNode = enableNode:getFirstChild()
-            self.grid:showGrid(enableTextNode:getNodeValue())
-            local possibleNode = DomHelper.getInstance():searchNodeList(self.POSSIBLE, gridNode:getChildNodes())
-            local possibleTextNode = possibleNode:getFirstChild()
-            self.grid.isGridPossible = possibleTextNode:getNodeValue()
-            local graphicItemNodeList = DomHelper.getInstance():getChildrenWithoutTextNodes(self.GRAPHICITEMS, canvasNode:getChildNodes())
-            if graphicItemNodeList ~= nil then
-                self.graphicItemHashMap = GraphicItemFactory.getInstance():getInstance(graphicItemNodeList)
-            end
-        else
-            error(java_exception("Exception", "Frame Element Not Found but Found: " .. name), 0)
-        end
-    return self
-end
+(define CanvasDom.jcell_GRID 'jnone)
+(define (CanvasDom.jstatic_GRID)
+  (when (eq? CanvasDom.jcell_GRID 'jnone) (set! CanvasDom.jcell_GRID "grid"))
+  CanvasDom.jcell_GRID)
+(define (CanvasDom.jsetstatic_GRID value) (set! CanvasDom.jcell_GRID value))
 
+(define CanvasDom.jcell_ENABLED 'jnone)
+(define (CanvasDom.jstatic_ENABLED)
+  (when (eq? CanvasDom.jcell_ENABLED 'jnone) (set! CanvasDom.jcell_ENABLED "enabled"))
+  CanvasDom.jcell_ENABLED)
+(define (CanvasDom.jsetstatic_ENABLED value) (set! CanvasDom.jcell_ENABLED value))
 
-function CanvasDom._new1(canvasJPanel)
-    local self = setmetatable({}, CanvasDom)
-    self:_init_fields()
-        self.angle = canvasJPanel:getAngle()
-        self.graphicItemHashMap = canvasJPanel:getGraphicItemHashMap()
-        self.dimension = canvasJPanel:getCanvasDimension()
-        self.grid = Grid.new(canvasJPanel:getGrid())
-        self.angle = canvasJPanel:getAngle()
-    return self
-end
+(define CanvasDom.jcell_POSSIBLE 'jnone)
+(define (CanvasDom.jstatic_POSSIBLE)
+  (when (eq? CanvasDom.jcell_POSSIBLE 'jnone) (set! CanvasDom.jcell_POSSIBLE "possible"))
+  CanvasDom.jcell_POSSIBLE)
+(define (CanvasDom.jsetstatic_POSSIBLE value) (set! CanvasDom.jcell_POSSIBLE value))
 
+(define CanvasDom.jcell_GRAPHICITEMS 'jnone)
+(define (CanvasDom.jstatic_GRAPHICITEMS)
+  (when (eq? CanvasDom.jcell_GRAPHICITEMS 'jnone) (set! CanvasDom.jcell_GRAPHICITEMS "graphicItems"))
+  CanvasDom.jcell_GRAPHICITEMS)
+(define (CanvasDom.jsetstatic_GRAPHICITEMS value) (set! CanvasDom.jcell_GRAPHICITEMS value))
 
-function CanvasDom:getAngle()
-        return self.angle
-end
+(define CanvasDom.jcell_REAL_SIZE 'jnone)
+(define (CanvasDom.jstatic_REAL_SIZE)
+  (when (eq? CanvasDom.jcell_REAL_SIZE 'jnone) (set! CanvasDom.jcell_REAL_SIZE "realSize"))
+  CanvasDom.jcell_REAL_SIZE)
+(define (CanvasDom.jsetstatic_REAL_SIZE value) (set! CanvasDom.jcell_REAL_SIZE value))
 
+(define (CanvasDom.jinit_1 this jp1)
+      (cond
+        [(and (JR.namedInstance? jp1 "Node"))
+         ((lambda (_canvasNode)
+    (set-field! f_graphicsStrings this (GraphicsStrings.jm_getInstance_0))
+    
+    
+    
+    
+    (let ([_name JR.null][_angleNode JR.null][_angleTextNode JR.null][_angle JR.null][_sizeNode JR.null][_xNode JR.null][_xTextNode JR.null][_x JR.null][_yNode JR.null][_yTextNode JR.null][_y JR.null][_zoomNode JR.null][_zoomTextNode JR.null][_gridNode JR.null][_gridSizeNode JR.null][_gridXNode JR.null][_gridXTextNode JR.null][_gridX JR.null][_gridYNode JR.null][_gridYTextNode JR.null][_gridY JR.null][_enableNode JR.null][_enableTextNode JR.null][_possibleNode JR.null][_possibleTextNode JR.null][_graphicItemNodeList JR.null])
+      (let/ec jreturn
+        (JR.set-field! f_grid this (Grid.jnew_0))
+        (JR.set-field! f_grid (JR.get-field f_grid this) (JR.send (PointFactory.jm_getInstance_0) jm_createXY_2 0 0))
+        (JR.set-field! f_dimension this (IntegerDimension.jnew_2 0 0))
+        (set! _name (JR.send _canvasNode jm_getNodeName_0))
+        (if (eq? (JR.compareTo _name (CanvasDom.jstatic_FRAME)) 0)
+            (begin
+            (JR.set-field! f_graphicItemHashMap this (JR.send (StdUtil.jm_getInstance_0) jm_createHashMap_0))
+            (set! _angleNode (JR.send (DomHelper.jm_getInstance_0) jm_searchNodeList_2 (CanvasDom.jstatic_ROTATE) (JR.send _canvasNode jm_getChildNodes_0)))
+            (set! _angleTextNode (JR.send _angleNode jm_getFirstChild_0))
+            (set! _angle (JR.toDouble (JR.send _angleTextNode jm_getNodeValue_0)))
+            (JR.send this jm_setAngle_1 _angle)
+            (set! _sizeNode (JR.send (DomHelper.jm_getInstance_0) jm_searchNodeList_2 (CanvasDom.jstatic_SIZE) (JR.send _canvasNode jm_getChildNodes_0)))
+            (set! _xNode (JR.send (DomHelper.jm_getInstance_0) jm_searchNodeList_2 (CanvasDom.jstatic_X) (JR.send _sizeNode jm_getChildNodes_0)))
+            (set! _xTextNode (JR.send _xNode jm_getFirstChild_0))
+            (set! _x (JR.i32 (JR.toIntegral (JR.send _xTextNode jm_getNodeValue_0))))
+            (set! _yNode (JR.send (DomHelper.jm_getInstance_0) jm_searchNodeList_2 (CanvasDom.jstatic_Y) (JR.send _sizeNode jm_getChildNodes_0)))
+            (set! _yTextNode (JR.send _yNode jm_getFirstChild_0))
+            (set! _y (JR.i32 (JR.toIntegral (JR.send _yTextNode jm_getNodeValue_0))))
+            (JR.send this jm_setWorkArea_2 _x _y)
+            (set! _zoomNode (JR.send (DomHelper.jm_getInstance_0) jm_searchNodeList_2 (CanvasDom.jstatic_ZOOM) (JR.send _canvasNode jm_getChildNodes_0)))
+            (set! _zoomTextNode (JR.send _zoomNode jm_getFirstChild_0))
+            (JR.send (JR.get-field f_grid this) jm_setZoom_1 (JR.i32 (JR.toIntegral (JR.send _zoomTextNode jm_getNodeValue_0))))
+            (set! _gridNode (JR.send (DomHelper.jm_getInstance_0) jm_searchNodeList_2 (CanvasDom.jstatic_GRID) (JR.send _canvasNode jm_getChildNodes_0)))
+            (set! _gridSizeNode (JR.send (DomHelper.jm_getInstance_0) jm_searchNodeList_2 (CanvasDom.jstatic_SIZE) (JR.send _gridNode jm_getChildNodes_0)))
+            (set! _gridXNode (JR.send (DomHelper.jm_getInstance_0) jm_searchNodeList_2 (CanvasDom.jstatic_X) (JR.send _gridSizeNode jm_getChildNodes_0)))
+            (set! _gridXTextNode (JR.send _gridXNode jm_getFirstChild_0))
+            (set! _gridX (JR.i32 (JR.toIntegral (JR.send _gridXTextNode jm_getNodeValue_0))))
+            (set! _gridYNode (JR.send (DomHelper.jm_getInstance_0) jm_searchNodeList_2 (CanvasDom.jstatic_Y) (JR.send _gridSizeNode jm_getChildNodes_0)))
+            (set! _gridYTextNode (JR.send _gridYNode jm_getFirstChild_0))
+            (set! _gridY (JR.i32 (JR.toIntegral (JR.send _gridYTextNode jm_getNodeValue_0))))
+            (JR.send this jm_setGrid_2 _gridX _gridY)
+            (set! _enableNode (JR.send (DomHelper.jm_getInstance_0) jm_searchNodeList_2 (CanvasDom.jstatic_ENABLED) (JR.send _gridNode jm_getChildNodes_0)))
+            (set! _enableTextNode (JR.send _enableNode jm_getFirstChild_0))
+            (JR.send (JR.get-field f_grid this) jm_showGrid_1 (JR.send _enableTextNode jm_getNodeValue_0))
+            (set! _possibleNode (JR.send (DomHelper.jm_getInstance_0) jm_searchNodeList_2 (CanvasDom.jstatic_POSSIBLE) (JR.send _gridNode jm_getChildNodes_0)))
+            (set! _possibleTextNode (JR.send _possibleNode jm_getFirstChild_0))
+            (JR.set-field! f_isGridPossible (JR.get-field f_grid this) (JR.send _possibleTextNode jm_getNodeValue_0))
+            (set! _graphicItemNodeList (JR.send (DomHelper.jm_getInstance_0) jm_getChildrenWithoutTextNodes_2 (CanvasDom.jstatic_GRAPHICITEMS) (JR.send _canvasNode jm_getChildNodes_0)))
+            (when (not (JR.null? _graphicItemNodeList))
+                (begin
+                (JR.set-field! f_graphicItemHashMap this (JR.send (GraphicItemFactory.jm_getInstance_0) jm_getInstance_1 _graphicItemNodeList)))))
+            (begin
+            (raise (JR.newException "Exception" (JR.concat "Frame Element Not Found but Found: " _name)))))))) jp1)]
+        [else
+         ((lambda (_canvasJPanel)
+    (set-field! f_graphicsStrings this (GraphicsStrings.jm_getInstance_0))
+    
+    
+    
+    
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_angle this (JR.send _canvasJPanel jm_getAngle_0))
+        (JR.set-field! f_graphicItemHashMap this (JR.send _canvasJPanel jm_getGraphicItemHashMap_0))
+        (JR.set-field! f_dimension this (JR.send _canvasJPanel jm_getCanvasDimension_0))
+        (JR.set-field! f_grid this (Grid.jnew_1 (JR.send _canvasJPanel jm_getGrid_0)))
+        (JR.set-field! f_angle this (JR.send _canvasJPanel jm_getAngle_0))))) jp1)]))
 
-function CanvasDom:getGraphicItemHashMap()
-        return self.graphicItemHashMap
-end
-
-
-function CanvasDom:setAngle(angle)
-        self.angle = angle
-end
-
-
--- throws Exception
-function CanvasDom:setWorkArea(x, y)
-        self:setDimension(IntegerDimension.new(x, y))
-end
-
-
--- throws Exception
-function CanvasDom:setGrid(gridX, gridY)
-        self.grid.grid = PointFactory.getInstance():createXY(gridX, gridY)
-end
-
-
-function CanvasDom:getPointNode(point, pointName)
-        local document = WorkAreaJPanel.getDocument()
-        local pointNode = document:createElement(pointName)
-        local xNode = document:createElement(self.X)
-        local xTextNode = document:createTextNode(tostring(point:getX()))
-        xNode:appendChild(xTextNode)
-        local yNode = document:createElement(self.Y)
-        local yTextNode = document:createTextNode(tostring(point:getY()))
-        yNode:appendChild(yTextNode)
-        pointNode:appendChild(xNode)
-        pointNode:appendChild(yNode)
-        return pointNode
-end
-
-
--- throws Exception
-function CanvasDom:toDom()
-        local document = WorkAreaJPanel.getDocument()
-        local frameNode = document:createElement(self.FRAME)
-        local angleNode = document:createElement(self.ROTATE)
-        local angleTextNode = document:createTextNode(tostring(self:getAngle()))
-        angleNode:appendChild(angleTextNode)
-        local sizeNode = self:getPointNode(PointFactory.getInstance():createXY(self:getDimension():getWidth(), self:getDimension():getHeight()), self.SIZE)
-        local zoomNode = document:createElement(self.ZOOM)
-        local zoomTextNode = document:createTextNode(tostring(self:getGrid():getZoom()))
-        zoomNode:appendChild(zoomTextNode)
-        local gridNode = document:createElement(self.GRID)
-        local gridSizeNode = self:getPointNode(self:getGrid().grid, self.SIZE)
-        gridNode:appendChild(gridSizeNode)
-        local enableNode = document:createElement(self.ENABLED)
-        local enableTextNode = document:createTextNode(tostring(self:getGrid():isGridOn()))
-        enableNode:appendChild(enableTextNode)
-        gridNode:appendChild(enableNode)
-        local possibleNode = document:createElement(self.POSSIBLE)
-        local possibleTextNode = document:createTextNode(tostring(self:getGrid():isGridPossible()))
-        possibleNode:appendChild(possibleTextNode)
-        gridNode:appendChild(possibleNode)
-        local realSizeNode = document:createElement(CanvasDom.REAL_SIZE)
-        local vectorCenterGenerator = VectorCenterGenerator.new()
-        vectorCenterGenerator:calculate(self:getGraphicItemHashMap())
-        local widthNode = document:createElement(self.graphicsStrings.WIDTH)
-        local widthTextNode = document:createTextNode(tostring(vectorCenterGenerator:getWidth()))
-        widthNode:appendChild(widthTextNode)
-        realSizeNode:appendChild(widthNode)
-        local heightNode = document:createElement(self.graphicsStrings.HEIGHT)
-        local heightTextNode = document:createTextNode(tostring(vectorCenterGenerator:getHeight()))
-        heightNode:appendChild(heightTextNode)
-        realSizeNode:appendChild(heightNode)
-        frameNode:appendChild(angleNode)
-        frameNode:appendChild(sizeNode)
-        frameNode:appendChild(zoomNode)
-        frameNode:appendChild(gridNode)
-        frameNode:appendChild(realSizeNode)
-        local graphicItemNode = document:createElement(self.GRAPHICITEMS)
-        local graphicItemArray = self:getGraphicItemHashMap():keySet():toArray()
-        local size = (graphicItemArray.n or #graphicItemArray)
-        for index = 0, size - 1 do
-            local item = self.graphicItemHashMap:get(graphicItemArray[index + 1])
-            if item:getName() == LinesGraphicItem.getStaticName() then
-                if item:isValid() then
-                    graphicItemNode:appendChild(item:toDom(self))
-                end
-            end
-        end
-        frameNode:appendChild(graphicItemNode)
-        return frameNode
-end
+(define (CanvasDom.jnew_1 jp1)
+  (define this (new CanvasDom% [jclass "CanvasDom"]))
+  (CanvasDom.jinit_1 this jp1)
+  this)
 
 
-function CanvasDom:getDimension()
-        return self.dimension
-end
-
-
-function CanvasDom:setDimension(dimension)
-        self.dimension = dimension
-end
-
-
-function CanvasDom:getGrid()
-        return self.grid
-end
-
-CanvasDom.FRAME = "frame"
-CanvasDom.ROTATE = "rotate"
-CanvasDom.SIZE = "size"
-CanvasDom.X = "X"
-CanvasDom.Y = "Y"
-CanvasDom.ZOOM = "zoom"
-CanvasDom.GRID = "grid"
-CanvasDom.ENABLED = "enabled"
-CanvasDom.POSSIBLE = "possible"
-CanvasDom.GRAPHICITEMS = "graphicItems"
-CanvasDom.REAL_SIZE = "realSize"
-
-return CanvasDom
 

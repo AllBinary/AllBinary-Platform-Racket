@@ -22,11 +22,13 @@
 (define PlatformTextureBaseFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.platform.opengles.PlatformTextureBaseFactory")
     (field [f_commonStrings JR.null])
     (define/public (jm_load_6 _gl _target _level _image _border _flip)
     (let ()
       (let/ec jreturn (void))))))
 (define (PlatformTextureBaseFactory.jclassValue) PlatformTextureBaseFactory%)
+(JR.registerType "PlatformTextureBaseFactory" PlatformTextureBaseFactory%)
 
 (define PlatformTextureBaseFactory.jcell_NULL_PLATFORM_TEXTURE_BASE_FACTORY 'jnone)
 (define (PlatformTextureBaseFactory.jstatic_NULL_PLATFORM_TEXTURE_BASE_FACTORY)

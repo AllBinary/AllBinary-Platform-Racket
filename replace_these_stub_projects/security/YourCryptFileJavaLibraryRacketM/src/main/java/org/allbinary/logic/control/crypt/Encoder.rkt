@@ -1,37 +1,35 @@
--- Generated Code Do Not Modify
--- package org.allbinary.logic.control.crypt
+#lang racket/base
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.control.crypt
+
+(require racket/class racket/lazy-require
+  "../../../../../allbinary_java.rkt")
+(provide (all-defined-out))
+
+(define Encoder%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.control.crypt.Encoder")))
+(define (Encoder.jclassValue) Encoder%)
+(JR.registerType "Encoder" Encoder%)
+
+(define (Encoder.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
+(define (Encoder.jnew_0)
+  (define this (new Encoder% [jclass "Encoder"]))
+  (Encoder.jinit_0 this)
+  this)
+
+(define (Encoder.jm_encode_1 _value)
+    (let ()
+      (let/ec jreturn
+        (jreturn JR.null))))
+
+(define (Encoder.jm_decode_1 _value)
+    (let ()
+      (let/ec jreturn
+        (jreturn JR.null))))
 
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
-
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local Encoder = {}
-Encoder.__index = Encoder
-Encoder.className = "Encoder"
-
-
-function Encoder.new()
-    local self = setmetatable({}, Encoder)
-    return self
-end
-
-
-function Encoder.encode(value)
-        return nil
-end
-
-
-function Encoder.decode(value)
-        return nil
-end
-
-return Encoder
 

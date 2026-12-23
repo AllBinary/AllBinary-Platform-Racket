@@ -1,45 +1,47 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package admin.tags
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package admin.tags
 
-local PermissionItemsHelperFactory = require("admin.taghelpers.PermissionItemsHelperFactory")
-local PermissionItemsRequestHelperFactory = require("admin.taghelpers.PermissionItemsRequestHelperFactory")
-local TableTag = require("admin.tags.TableTag")
+(require racket/class racket/lazy-require
+  "../../allbinary_java.rkt"
+  "./TableTag.rkt")
+(lazy-require ["../../admin/taghelpers/PermissionItemsHelperFactory.rkt" (PermissionItemsHelperFactory.jnew_0)])
+(lazy-require ["../../admin/taghelpers/PermissionItemsRequestHelperFactory.rkt" (PermissionItemsRequestHelperFactory.jnew_0)])
+(provide (all-defined-out))
+(provide (all-from-out "./TableTag.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define PermissionItemsTag%
+  (class TableTag%
+    (super-new)
+    (define/override (jm_getClass_0) "admin.tags.PermissionItemsTag")))
+(define (PermissionItemsTag.jclassValue) PermissionItemsTag%)
+(JR.registerType "PermissionItemsTag" PermissionItemsTag%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! PermissionItemsTag% TableTag% #f)
 
-local PermissionItemsTag = {}
-PermissionItemsTag.__index = PermissionItemsTag
-PermissionItemsTag.className = "PermissionItemsTag"
-setmetatable(PermissionItemsTag, {__index = TableTag})
+(define (PermissionItemsTag.jinit_0 this)
+  (TableTag.jinit_0 this)
+    (let ()
+      (let/ec jreturn
+        (JR.send this jm_setTagHelperFactory_1 (PermissionItemsHelperFactory.jnew_0))
+        (JR.send this jm_setTagRequestHelperFactory_1 (PermissionItemsRequestHelperFactory.jnew_0)))))
+(define (PermissionItemsTag.jnew_0)
+  (JR.clinitChain TableTag%)
+  (define this (new PermissionItemsTag% [jclass "PermissionItemsTag"]))
+  (PermissionItemsTag.jinit_0 this)
+  this)
 
 
-function PermissionItemsTag.new()
-    local self = setmetatable(TableTag.new(), PermissionItemsTag)
-        self:setTagHelperFactory(PermissionItemsHelperFactory.new())
-        self:setTagRequestHelperFactory(PermissionItemsRequestHelperFactory.new())
-    return self
-end
-
-return PermissionItemsTag
 

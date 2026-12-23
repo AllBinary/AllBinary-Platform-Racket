@@ -1,55 +1,57 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.logic.java.number
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.java.number
 
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local CommonPhoneStrings = require("org.allbinary.string.CommonPhoneStrings")
+(require racket/class racket/lazy-require
+  "../../../../../allbinary_java.rkt")
+(lazy-require ["../../../../../org/allbinary/logic/string/StringMaker.rkt" (StringMaker.jnew_0)])
+(lazy-require ["../../../../../org/allbinary/string/CommonPhoneStrings.rkt" (CommonPhoneStrings.jm_getInstance_0)])
+(lazy-require ["./LongData.rkt" (LongData.jstatic_MAX_LONG_LENGTH)])
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define LongUtil%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.java.number.LongUtil")))
+(define (LongUtil.jclassValue) LongUtil%)
+(JR.registerType "LongUtil" LongUtil%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define (LongUtil.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
+(define (LongUtil.jnew_0)
+  (define this (new LongUtil% [jclass "LongUtil"]))
+  (LongUtil.jinit_0 this)
+  this)
 
-local LongUtil = {}
-LongUtil.__index = LongUtil
-LongUtil.className = "LongUtil"
+(define (LongUtil.jm_fillIn_1 _end)
+    (let ([_frameStringBuffer JR.null][_commonPhoneStrings JR.null][_size JR.null][_index JR.null])
+      (let/ec jreturn
+        (set! _frameStringBuffer (StringMaker.jnew_0))
+        (when (< (JR.valueCall _frameStringBuffer 'jm_length_0) (LongData.jstatic_MAX_LONG_LENGTH))
+            (begin
+            (set! _commonPhoneStrings (CommonPhoneStrings.jm_getInstance_0))
+            (set! _size (JR.i32 (- (LongData.jstatic_MAX_LONG_LENGTH) (JR.valueCall _frameStringBuffer 'jm_length_0))))
+            (begin
+                (set! _index 0)
+                (let/ec jbreak (let jloop () (when (< _index _size)
+                    (let/ec jcontinue
+                (JR.send _frameStringBuffer jm_append_1 (JR.get-field f_ZERO _commonPhoneStrings)))
+                    (set! _index (JR.i32 (+ _index 1))) (jloop)))))))
+        (JR.send _frameStringBuffer jm_append_1 _end)
+        (jreturn (JR.send _frameStringBuffer jm_toString_0)))))
 
 
-function LongUtil.new()
-    local self = setmetatable({}, LongUtil)
-    return self
-end
-
-
-function LongUtil.fillIn(end_)
-        local frameStringBuffer = StringMaker.new()
-        if frameStringBuffer:length() < LongData.MAX_LONG_LENGTH then
-            local commonPhoneStrings = CommonPhoneStrings.getInstance()
-            local size = LongData.MAX_LONG_LENGTH - frameStringBuffer:length()
-            for index = 0, size - 1 do
-                frameStringBuffer:append(commonPhoneStrings.ZERO)
-            end
-        end
-        frameStringBuffer:append(end_)
-        return tostring(frameStringBuffer)
-end
-
-return LongUtil
 

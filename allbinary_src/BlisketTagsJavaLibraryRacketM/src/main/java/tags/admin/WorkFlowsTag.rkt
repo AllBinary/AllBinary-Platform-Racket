@@ -1,101 +1,93 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package tags.admin
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package tags.admin
 
--- local JspTagException = require("javax.servlet.jsp.JspTagException")
-local AbResponseHandler = require("org.allbinary.logic.communication.http.request.AbResponseHandler")
-local StoreValidationTransformTag = require("tags.StoreValidationTransformTag")
+(require racket/class racket/lazy-require
+  "../../allbinary_java.rkt"
+  "../../tags/StoreValidationTransformTag.rkt")
+(lazy-require ["../../org/allbinary/logic/communication/http/request/AbResponseHandler.rkt" (AbResponseHandler.jm_sendJspTagRedirect_2)])
+(lazy-require ["../../org/allbinary/globals/GLOBALS2.rkt" (GLOBALS2.jstatic_NEW GLOBALS2.jstatic_VIEW GLOBALS2.jstatic_EDIT GLOBALS2.jstatic_BACKUP GLOBALS2.jstatic_RESTORE)])
+(provide (all-defined-out))
+(provide (all-from-out "../../tags/StoreValidationTransformTag.rkt"))
 
--- Java library Throwable. tostring gives the message like Java getMessage.
-local function java_exception(className, message, cause)
-    if cause == nil and type(message) == "table" then
-        cause = message
-        message = tostring(message)
-    end
-    local exception = {className = className, message = message, cause = cause}
-    function exception:getMessage() return self.message end
-    function exception:getCause() return self.cause end
-    function exception:printStackTrace() print(debug.traceback(tostring(self))) end
-    return setmetatable(exception, {__tostring = function(self) if self.message ~= nil then return tostring(self.message) end return self.className end})
-end
+(define WorkFlowsTag%
+  (class StoreValidationTransformTag%
+    (super-new)
+    (define/override (jm_getClass_0) "tags.admin.WorkFlowsTag")
+    (define/override (jm_doStartTag_0)
+    (let ()
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (AbResponseHandler.jm_sendJspTagRedirect_2 (JR.get-field f_pageContext this) _e)
+            (jreturn (StoreValidationTransformTag.jstatic_SKIP_BODY))))])
+            (when (not (JR.null? (JR.send this jm_getCommand_0)))
+                (begin
+                (if (eq? (JR.send (JR.send this jm_getCommand_0) jm_compareTo_1 (GLOBALS2.jstatic_NEW)) 0)
+                    (begin
+                    (JR.send this jm_setName_1 "New WorkFlow View")
+                    (JR.send this jm_setObjectFile_1 "views.admin.workflow.NewView"))
+                    (if (eq? (JR.send (JR.send this jm_getCommand_0) jm_compareTo_1 (JR.get-field f_INSERT (JR.get-field f_commonStrings this))) 0)
+                    (begin
+                    (JR.send this jm_setName_1 "Add Validation WorkFlow View")
+                    (JR.send this jm_setObjectFile_1 "views.admin.workflow.AddValidationView"))
+                    (if (eq? (JR.send (JR.send this jm_getCommand_0) jm_compareTo_1 (GLOBALS2.jstatic_VIEW)) 0)
+                    (begin
+                    (JR.send this jm_setName_1 "Validation WorkFlow View")
+                    (JR.send this jm_setObjectFile_1 "views.admin.workflow.WorkflowsValidationView"))
+                    (if (eq? (JR.send (JR.send this jm_getCommand_0) jm_compareTo_1 (GLOBALS2.jstatic_EDIT)) 0)
+                    (begin
+                    (JR.send this jm_setName_1 "Validation WorkFlow View")
+                    (JR.send this jm_setObjectFile_1 "views.admin.workflow.EditValidationView"))
+                    (if (eq? (JR.send (JR.send this jm_getCommand_0) jm_compareTo_1 (JR.get-field f_UPDATE (JR.get-field f_commonStrings this))) 0)
+                    (begin
+                    (JR.send this jm_setName_1 "Update Validation WorkFlow View")
+                    (JR.send this jm_setObjectFile_1 "views.admin.workflow.UpdateValidationView"))
+                    (if (eq? (JR.send (JR.send this jm_getCommand_0) jm_compareTo_1 (JR.get-field f_DELETE (JR.get-field f_commonStrings this))) 0)
+                    (begin
+                    (JR.send this jm_setName_1 "Delete Validation WorkFlow View")
+                    (JR.send this jm_setObjectFile_1 "views.admin.workflow.DeleteValidationView"))
+                    (if (eq? (JR.send (JR.send this jm_getCommand_0) jm_compareTo_1 (GLOBALS2.jstatic_BACKUP)) 0)
+                    (begin
+                    (raise (JR.newException "Exception" "View not implemented")))
+                    (if (eq? (JR.send (JR.send this jm_getCommand_0) jm_compareTo_1 (GLOBALS2.jstatic_RESTORE)) 0)
+                    (begin
+                    (raise (JR.newException "Exception" "View not implemented")))
+                    (if (eq? (JR.send (JR.send this jm_getCommand_0) jm_compareTo_1 (JR.get-field f_DROP (JR.get-field f_commonStrings this))) 0)
+                    (begin
+                    (raise (JR.newException "Exception" "View not implemented")))
+                    (if (eq? (JR.send (JR.send this jm_getCommand_0) jm_compareTo_1 (JR.get-field f_CREATE (JR.get-field f_commonStrings this))) 0)
+                    (begin
+                    (raise (JR.newException "Exception" "View not implemented")))
+                    (begin
+                    (raise (JR.newException "Exception" (JR.concat "No Such View Command: " (JR.str (JR.send this jm_getCommand_0))))))))))))))))
+                (jreturn (super jm_doStartTag_0))))
+            (raise (JR.newException "Exception" "Command Null"))))))))
+(define (WorkFlowsTag.jclassValue) WorkFlowsTag%)
+(JR.registerType "WorkFlowsTag" WorkFlowsTag%)
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(JR.registerClass! WorkFlowsTag% StoreValidationTransformTag% #f)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local WorkFlowsTag = {}
-WorkFlowsTag.__index = WorkFlowsTag
-WorkFlowsTag.className = "WorkFlowsTag"
-setmetatable(WorkFlowsTag, {__index = StoreValidationTransformTag})
+(define (WorkFlowsTag.jinit_0 this)
+  (StoreValidationTransformTag.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
+(define (WorkFlowsTag.jnew_0)
+  (JR.clinitChain StoreValidationTransformTag%)
+  (define this (new WorkFlowsTag% [jclass "WorkFlowsTag"]))
+  (WorkFlowsTag.jinit_0 this)
+  this)
 
 
-function WorkFlowsTag.new()
-    local self = setmetatable(StoreValidationTransformTag.new(), WorkFlowsTag)
-    return self
-end
-
-
--- throws JspTagException
-function WorkFlowsTag:doStartTag()
-        local try_ok, try_error = pcall(function()
-            if self:getCommand() ~= nil then
-                if self:getCommand():compareTo(org.allbinary.globals.GLOBALS2.NEW) == 0 then
-                    self:setName("New WorkFlow View")
-                    self:setObjectFile("views.admin.workflow.NewView")
-                elseif self:getCommand():compareTo(self.commonStrings.INSERT) == 0 then
-                    self:setName("Add Validation WorkFlow View")
-                    self:setObjectFile("views.admin.workflow.AddValidationView")
-                elseif self:getCommand():compareTo(org.allbinary.globals.GLOBALS2.VIEW) == 0 then
-                    self:setName("Validation WorkFlow View")
-                    self:setObjectFile("views.admin.workflow.WorkflowsValidationView")
-                elseif self:getCommand():compareTo(org.allbinary.globals.GLOBALS2.EDIT) == 0 then
-                    self:setName("Validation WorkFlow View")
-                    self:setObjectFile("views.admin.workflow.EditValidationView")
-                elseif self:getCommand():compareTo(self.commonStrings.UPDATE) == 0 then
-                    self:setName("Update Validation WorkFlow View")
-                    self:setObjectFile("views.admin.workflow.UpdateValidationView")
-                elseif self:getCommand():compareTo(self.commonStrings.DELETE) == 0 then
-                    self:setName("Delete Validation WorkFlow View")
-                    self:setObjectFile("views.admin.workflow.DeleteValidationView")
-                elseif self:getCommand():compareTo(org.allbinary.globals.GLOBALS2.BACKUP) == 0 then
-                    error(java_exception("Exception", "View not implemented"), 0)
-                elseif self:getCommand():compareTo(org.allbinary.globals.GLOBALS2.RESTORE) == 0 then
-                    error(java_exception("Exception", "View not implemented"), 0)
-                elseif self:getCommand():compareTo(self.commonStrings.DROP) == 0 then
-                    error(java_exception("Exception", "View not implemented"), 0)
-                elseif self:getCommand():compareTo(self.commonStrings.CREATE) == 0 then
-                    error(java_exception("Exception", "View not implemented"), 0)
-                else
-                    error(java_exception("Exception", "No Such View Command: " .. tostring(self:getCommand())), 0)
-                end
-                return StoreValidationTransformTag.doStartTag(self)
-            end
-            error(java_exception("Exception", "Command Null"), 0)
-        end)
-        if not try_ok then
-            local e = try_error
-            AbResponseHandler.sendJspTagRedirect(self.pageContext, e)
-            return self.SKIP_BODY
-        end
-end
-
-return WorkFlowsTag
 

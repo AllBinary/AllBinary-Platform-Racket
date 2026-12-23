@@ -21,9 +21,11 @@
 (define TimeFiredInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.ag.ai.scroller.TimeFiredInterface")
     (define/public (jm_getLastFireTime_0)
       (raise (JR.newException "AbstractMethodError" "getLastFireTime")))))
 (define (TimeFiredInterface.jclassValue) TimeFiredInterface%)
+(JR.registerType "TimeFiredInterface" TimeFiredInterface%)
 
 (define (TimeFiredInterface.jinit_0 this)
   (void))

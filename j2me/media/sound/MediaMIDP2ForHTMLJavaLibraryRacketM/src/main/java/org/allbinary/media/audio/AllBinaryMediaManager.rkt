@@ -1,105 +1,103 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.media.audio
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.media.audio
 
--- local Manager = require("javax.microedition.media.Manager")
--- local MediaException = require("javax.microedition.media.MediaException")
--- local Player = require("javax.microedition.media.Player")
-local TsUtil = require("org.allbinary.TsUtil")
-local Features = require("org.allbinary.game.configuration.feature.Features")
-local GameFeatureFactory = require("org.allbinary.game.configuration.feature.GameFeatureFactory")
-local ProgressCanvasFactory = require("org.allbinary.graphics.canvas.transition.progress.ProgressCanvasFactory")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
+(require racket/class racket/lazy-require
+  "../../../../allbinary_java.rkt")
+(lazy-require ["../../../../javax/microedition/media/Manager.rkt" (Manager.jm_createPlayer_1 Manager.jm_playTone_3 Manager.jstatic_TONE_DEVICE_LOCATOR)])
+(lazy-require ["../../../../org/allbinary/TsUtil.rkt" (TsUtil.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/game/configuration/feature/Features.rkt" (Features.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/game/configuration/feature/GameFeatureFactory.rkt" (GameFeatureFactory.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/graphics/canvas/transition/progress/ProgressCanvasFactory.rkt" (ProgressCanvasFactory.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
+(lazy-require ["./Sounds.rkt" (Sounds.jnew_1)])
+(lazy-require ["./NoPlayer.rkt" (NoPlayer.jstatic_NO_PLAYER)])
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+;MediaMIDP2ForHTMLJavaLibrary
+(define AllBinaryMediaManager%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.audio.AllBinaryMediaManager")))
+(define (AllBinaryMediaManager.jclassValue) AllBinaryMediaManager%)
+(JR.registerType "AllBinaryMediaManager" AllBinaryMediaManager%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define AllBinaryMediaManager.jcell_THIS 'jnone)
+(define (AllBinaryMediaManager.jstatic_THIS)
+  (when (eq? AllBinaryMediaManager.jcell_THIS 'jnone) (set! AllBinaryMediaManager.jcell_THIS "AllBinaryMediaManagerHTML5"))
+  AllBinaryMediaManager.jcell_THIS)
+(define (AllBinaryMediaManager.jsetstatic_THIS value) (set! AllBinaryMediaManager.jcell_THIS value))
 
---MediaMIDP2ForHTMLJavaLibrary
-local AllBinaryMediaManager = {}
-AllBinaryMediaManager.__index = AllBinaryMediaManager
-AllBinaryMediaManager.className = "AllBinaryMediaManager"
+(define (AllBinaryMediaManager.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
+(define (AllBinaryMediaManager.jnew_0)
+  (define this (new AllBinaryMediaManager% [jclass "AllBinaryMediaManager"]))
+  (AllBinaryMediaManager.jinit_0 this)
+  this)
+
+(define (AllBinaryMediaManager.jm_isMuted_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn #f))))
+
+(define (AllBinaryMediaManager.jm_setMuted_1 _aMuted)
+    (let ()
+      (let/ec jreturn (void))))
+
+(define (AllBinaryMediaManager.jm_update_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn #t))))
+
+(define (AllBinaryMediaManager.jm_init_1 _soundsFactoryInterface)
+    (let ([_logUtil JR.null][_commonString JR.null])
+      (let/ec jreturn
+        (set! _logUtil (LogUtil.jm_getInstance_0))
+        (set! _commonString (CommonStrings.jm_getInstance_0))
+        (JR.send _logUtil jm_putF_3 (JR.get-field f_START _commonString) (AllBinaryMediaManager.jstatic_THIS) (JR.get-field f_INIT _commonString))
+        (JR.send (ProgressCanvasFactory.jm_getInstance_0) jm_addNormalPortion_2 50 "Media Manager")
+        (JR.send (Sounds.jnew_1 _soundsFactoryInterface) jm_init_0))))
+
+(define (AllBinaryMediaManager.jm_shutdown_1 _soundsFactoryInterface)
+    (let ()
+      (let/ec jreturn
+        (JR.send (Sounds.jnew_1 _soundsFactoryInterface) jm_stopAll_0)
+        (JR.send (Sounds.jnew_1 _soundsFactoryInterface) jm_closeAll_0)
+        (JR.send (TsUtil.jm_getInstance_0) jm_gc_0))))
+
+(define (AllBinaryMediaManager.jm_createPlayer_1 _resource)
+    (let ()
+      (let/ec jreturn
+        (if (JR.send (Features.jm_getInstance_0) jm_isFeature_1 (JR.get-field f_SOUND (GameFeatureFactory.jm_getInstance_0)))
+            (begin
+            (if (= (JR.send (TsUtil.jm_getInstance_0) jm_compareTo_2 _resource (Manager.jstatic_TONE_DEVICE_LOCATOR)) 0)
+                (begin
+                (jreturn (Manager.jm_createPlayer_1 _resource)))
+                (begin
+                (jreturn (Manager.jm_createPlayer_1 (JR.substring _resource 0 (JR.i32 (- (string-length _resource) 4))))))))
+            (begin
+            (jreturn (NoPlayer.jstatic_NO_PLAYER)))))))
+
+(define (AllBinaryMediaManager.jm_playTone_3 _frequency _time _volume)
+    (let ()
+      (let/ec jreturn
+        (when (JR.send (Features.jm_getInstance_0) jm_isFeature_1 (JR.get-field f_SOUND (GameFeatureFactory.jm_getInstance_0)))
+            (begin
+            (Manager.jm_playTone_3 _frequency _time _volume))))))
 
 
-function AllBinaryMediaManager.new()
-    local self = setmetatable({}, AllBinaryMediaManager)
-    return self
-end
-
-
-function AllBinaryMediaManager.isMuted()
-        return false
-end
-
-
-function AllBinaryMediaManager.setMuted(aMuted)
-end
-
-
-function AllBinaryMediaManager.update()
-        return true
-end
-
-
--- throws Exception
-function AllBinaryMediaManager.init(soundsFactoryInterface)
-        local logUtil = LogUtil.getInstance()
-        local commonString = CommonStrings.getInstance()
-        logUtil:putF(commonString.START, AllBinaryMediaManager.THIS, commonString.INIT)
-        ProgressCanvasFactory.getInstance():addNormalPortion(50, "Media Manager")
-        Sounds.new(soundsFactoryInterface):init()
-end
-
-
--- throws Exception
-function AllBinaryMediaManager.shutdown(soundsFactoryInterface)
-        Sounds.new(soundsFactoryInterface):stopAll()
-        Sounds.new(soundsFactoryInterface):closeAll()
-        TsUtil.getInstance():gc()
-end
-
-
--- throws Exception
-function AllBinaryMediaManager.createPlayer(resource)
-        if Features.getInstance():isFeature(GameFeatureFactory.getInstance().SOUND) then
-            if TsUtil.getInstance():compareTo(resource, Manager.TONE_DEVICE_LOCATOR) == 0 then
-                return Manager.createPlayer(resource)
-            else
-                return Manager.createPlayer(string.sub(resource, (0) + 1, #resource - 4))
-            end
-        else
-            return NoPlayer.NO_PLAYER
-        end
-end
-
-
--- throws MediaException
-function AllBinaryMediaManager.playTone(frequency, time, volume)
-        if Features.getInstance():isFeature(GameFeatureFactory.getInstance().SOUND) then
-            Manager.playTone(frequency, time, volume)
-        end
-end
-
-AllBinaryMediaManager.THIS = "AllBinaryMediaManagerHTML5"
-
-return AllBinaryMediaManager
 

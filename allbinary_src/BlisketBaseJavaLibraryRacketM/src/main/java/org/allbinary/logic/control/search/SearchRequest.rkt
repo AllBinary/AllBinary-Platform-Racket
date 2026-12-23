@@ -1,118 +1,106 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.logic.control.search
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.control.search
 
--- local HashMap = require("java.util.HashMap")
--- local PageContext = require("javax.servlet.jsp.PageContext")
-local AbContext = require("org.allbinary.business.context.AbContext")
-local StoreFrontInterface = require("org.allbinary.business.context.modules.storefront.StoreFrontInterface")
-local ModDomHelper = require("org.allbinary.data.tree.dom.ModDomHelper")
-local Document = require("org.w3c.dom.Document")
-local Node = require("org.w3c.dom.Node")
+(require racket/class racket/lazy-require
+  "../../../../../allbinary_java.rkt"
+  "../../../../../java/util/HashMap.rkt"
+  "../../../../../org/allbinary/business/context/AbContext.rkt")
+(lazy-require ["../../../../../org/allbinary/data/tree/dom/ModDomHelper.rkt" (ModDomHelper.jm_createNameValueNodes_3)])
+(lazy-require ["./SearchData.rkt" (SearchData.jstatic_FILENAME)])
+(provide (all-defined-out))
+(provide (all-from-out "../../../../../org/allbinary/business/context/AbContext.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define SearchRequest%
+  (class AbContext%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.control.search.SearchRequest")
+    (field [f_xslFile JR.null])
+    (field [f_pageName JR.null])
+    (field [f_contentType JR.null])
+    (field [f_searchParams JR.null])
+    (field [f_storeFront JR.null])
+    (define/public (jm_setStoreFront_1 _storeFront)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_storeFront this _storeFront))))
+    (define/public (jm_setParams_1 _searchParams)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_searchParams this _searchParams))))
+    (define/public (jm_setXslFile_1 _value)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_xslFile this _value))))
+    (define/public (jm_setFileBaseName_1 _value)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_pageName this _value))))
+    (define/public (jm_setContentType_1 _value)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_contentType this _value))))
+    (define/public (jm_getStoreFront_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_storeFront this)))))
+    (define/public (jm_getParams_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_searchParams this)))))
+    (define/public (jm_getXslFile_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_xslFile this)))))
+    (define/public (jm_getFileBaseName_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_pageName this)))))
+    (define/public (jm_getContentType_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_contentType this)))))
+    (define/public (jm_getFileBaseNameNode_1 _document)
+    (let ()
+      (let/ec jreturn
+        (jreturn (ModDomHelper.jm_createNameValueNodes_3 _document (SearchData.jstatic_FILENAME) (JR.send this jm_getFileBaseName_0))))))))
+(define (SearchRequest.jclassValue) SearchRequest%)
+(JR.registerType "SearchRequest" SearchRequest%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! SearchRequest% AbContext% #f)
 
-local SearchRequest = {}
-SearchRequest.__index = SearchRequest
-SearchRequest.className = "SearchRequest"
-setmetatable(SearchRequest, {__index = AbContext})
-
-function SearchRequest:_init_fields()
-    self.xslFile = nil
-    self.pageName = nil
-    self.contentType = nil
-    self.searchParams = nil
-    self.storeFront = nil
-end
-
-
-function SearchRequest.new(storeFront, searchParams, xslFile, contentType, propertiesHashMap, pageContext)
-    local self = setmetatable(AbContext.new(propertiesHashMap, pageContext), SearchRequest)
-    self:_init_fields()
-        -- super(...) made self above
-        self.storeFront = storeFront
-        self.searchParams = searchParams
-        self.xslFile = xslFile
-        self.pageName = self.pageName
-        self.contentType = contentType
-    return self
-end
-
-
-function SearchRequest:setStoreFront(storeFront)
-        self.storeFront = storeFront
-end
-
-
-function SearchRequest:setParams(searchParams)
-        self.searchParams = searchParams
-end
-
-
-function SearchRequest:setXslFile(value)
-        self.xslFile = value
-end
-
-
-function SearchRequest:setFileBaseName(value)
-        self.pageName = value
-end
-
-
-function SearchRequest:setContentType(value)
-        self.contentType = value
-end
-
-
-function SearchRequest:getStoreFront()
-        return self.storeFront
-end
-
-
-function SearchRequest:getParams()
-        return self.searchParams
-end
-
-
-function SearchRequest:getXslFile()
-        return self.xslFile
-end
-
-
-function SearchRequest:getFileBaseName()
-        return self.pageName
-end
-
-
-function SearchRequest:getContentType()
-        return self.contentType
-end
+(define (SearchRequest.jinit_6 this _storeFront _searchParams _xslFile _contentType _propertiesHashMap _pageContext)
+  (AbContext.jinit_2 this _propertiesHashMap _pageContext)
+    
+    
+    
+    
+    
+    (let ()
+      (let/ec jreturn
+        (void)
+        (JR.set-field! f_storeFront this _storeFront)
+        (JR.set-field! f_searchParams this _searchParams)
+        (JR.set-field! f_xslFile this _xslFile)
+        (JR.set-field! f_pageName this (JR.get-field f_pageName this))
+        (JR.set-field! f_contentType this _contentType))))
+(define (SearchRequest.jnew_6 _storeFront _searchParams _xslFile _contentType _propertiesHashMap _pageContext)
+  (JR.clinitChain AbContext%)
+  (define this (new SearchRequest% [jclass "SearchRequest"]))
+  (SearchRequest.jinit_6 this _storeFront _searchParams _xslFile _contentType _propertiesHashMap _pageContext)
+  this)
 
 
--- throws Exception
-function SearchRequest:getFileBaseNameNode(document)
-        return ModDomHelper.createNameValueNodes(document, SearchData.FILENAME, self:getFileBaseName())
-end
-
-return SearchRequest
 

@@ -1,51 +1,50 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.logic.visual.dhtml.html.head.meta
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.visual.dhtml.html.head.meta
+
+(require racket/class racket/lazy-require
+  "../../../../../../../../allbinary_java.rkt")
+(provide (all-defined-out))
+
+(define HtmlMetasData%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.visual.dhtml.html.head.meta.HtmlMetasData")
+    (field [f_NAME JR.null])))
+(define (HtmlMetasData.jclassValue) HtmlMetasData%)
+(JR.registerType "HtmlMetasData" HtmlMetasData%)
+
+(define HtmlMetasData.jcell_instance 'jnone)
+(define (HtmlMetasData.jstatic_instance)
+  (when (eq? HtmlMetasData.jcell_instance 'jnone) (set! HtmlMetasData.jcell_instance (HtmlMetasData.jnew_0)))
+  HtmlMetasData.jcell_instance)
+(define (HtmlMetasData.jsetstatic_instance value) (set! HtmlMetasData.jcell_instance value))
+
+(define (HtmlMetasData.jinit_0 this)
+    (set-field! f_NAME this "HTMLMETAS_NAME")
+    (let ()
+      (let/ec jreturn (void))))
+(define (HtmlMetasData.jnew_0)
+  (define this (new HtmlMetasData% [jclass "HtmlMetasData"]))
+  (HtmlMetasData.jinit_0 this)
+  this)
+
+(define (HtmlMetasData.jm_getInstance_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (HtmlMetasData.jstatic_instance)))))
 
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
-
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local HtmlMetasData = {}
-HtmlMetasData.__index = HtmlMetasData
-HtmlMetasData.className = "HtmlMetasData"
-
-function HtmlMetasData:_init_fields()
-    self.NAME = "HTMLMETAS_NAME"
-end
-
-
-function HtmlMetasData.new()
-    local self = setmetatable({}, HtmlMetasData)
-    self:_init_fields()
-    return self
-end
-
-
-function HtmlMetasData.getInstance()
-        return HtmlMetasData.instance
-end
-
-HtmlMetasData.instance = HtmlMetasData.new()
-
-return HtmlMetasData
 

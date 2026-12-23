@@ -21,8 +21,10 @@
 
 (define UpgradeSound%
   (class CompositeSound%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.audio.UpgradeSound")))
 (define (UpgradeSound.jclassValue) UpgradeSound%)
+(JR.registerType "UpgradeSound" UpgradeSound%)
 
 (JR.registerClass! UpgradeSound% CompositeSound% #f)
 

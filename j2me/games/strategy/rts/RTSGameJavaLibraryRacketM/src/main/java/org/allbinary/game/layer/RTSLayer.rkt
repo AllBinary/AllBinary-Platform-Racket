@@ -56,6 +56,7 @@
 (define RTSLayer%
   (class MultiPlayerGameLayer%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.layer.RTSLayer")
     (inherit/super jm_paintFirst_1)
     (field [f_debug #f])
     (field [f_showMoreCaptionStates #f])
@@ -97,47 +98,47 @@
     (let ([_geographicMapCompositeInterface JR.null][_geographicMapInterface JR.null][_tiledLayer JR.null][_viewPosition2 JR.null])
       (let/ec jreturn
         (super jm_setAllBinaryGameLayerManager_1 _allBinaryGameLayerManager)
-        (set! _geographicMapCompositeInterface (get-field f_allBinaryGameLayerManagerP this))
-        (set! _geographicMapInterface (vector-ref (send _geographicMapCompositeInterface jm_getGeographicMapInterface_0) 0))
-        (set! _tiledLayer (send _geographicMapInterface jm_getAllBinaryTiledLayer_0))
-        (set! _viewPosition2 (send this jm_getViewPosition_0))
-        (send _viewPosition2 jm_setTiledLayer_1 _tiledLayer)
-        (send this jm_updateWaypointBehavior_1 _geographicMapInterface))))
+        (set! _geographicMapCompositeInterface (JR.get-field f_allBinaryGameLayerManagerP this))
+        (set! _geographicMapInterface (vector-ref (JR.send _geographicMapCompositeInterface jm_getGeographicMapInterface_0) 0))
+        (set! _tiledLayer (JR.send _geographicMapInterface jm_getAllBinaryTiledLayer_0))
+        (set! _viewPosition2 (JR.send this jm_getViewPosition_0))
+        (JR.send _viewPosition2 jm_setTiledLayer_1 _tiledLayer)
+        (JR.send this jm_updateWaypointBehavior_1 _geographicMapInterface))))
     (define/public (jm_updateWaypointBehavior_1 _geographicMapInterface)
     (let ()
       (let/ec jreturn
-        (send (get-field f_geographicMapCellPositionAreaBase this) jm_update_1 _geographicMapInterface))))
+        (JR.send (JR.get-field f_geographicMapCellPositionAreaBase this) jm_update_1 _geographicMapInterface))))
     (define/public (jm_construct_1 _rtsPlayerLayerInterface)
     (let ()
       (let/ec jreturn
-        (send (ViewPositionEventHandler.jm_getInstance_0) jm_addListener_1 this)
-        (set-field! f_animationInterface this (get-field f_buildAnimationInterface this))
-        (set-field! f_hackVerticleBuild this 0))))
+        (JR.send (ViewPositionEventHandler.jm_getInstance_0) jm_addListener_1 this)
+        (JR.set-field! f_animationInterface this (JR.get-field f_buildAnimationInterface this))
+        (JR.set-field! f_hackVerticleBuild this 0))))
     (define/public (jm_select_0)
     (let ()
       (let/ec jreturn
-        (set-field! f_rangeAnimation this (get-field f_initRangeAnimation this))
-        (set-field! f_sensorRangeAnimation this (get-field f_initSensorRangeAnimation this))
-        (send this jm_setSelected_1 #t))))
+        (JR.set-field! f_rangeAnimation this (JR.get-field f_initRangeAnimation this))
+        (JR.set-field! f_sensorRangeAnimation this (JR.get-field f_initSensorRangeAnimation this))
+        (JR.send this jm_setSelected_1 #t))))
     (define/public (jm_deselect_0)
     (let ([_animation JR.null])
       (let/ec jreturn
-        (set! _animation (JR.className (NullAnimationFactory.jm_getFactoryInstance_0)))
-        (set-field! f_rangeAnimation this _animation)
-        (set-field! f_sensorRangeAnimation this _animation)
-        (send this jm_setSelected_1 #f))))
+        (set! _animation (JR.send (NullAnimationFactory.jm_getFactoryInstance_0) jm_getInstance_1 0))
+        (JR.set-field! f_rangeAnimation this _animation)
+        (JR.set-field! f_sensorRangeAnimation this _animation)
+        (JR.send this jm_setSelected_1 #f))))
     (define/public (jm_setSelected_1 _selected)
     (let ()
       (let/ec jreturn
-        (set-field! f_selected this _selected))))
+        (JR.set-field! f_selected this _selected))))
     (define/public (jm_isSelected_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_selected this)))))
+        (jreturn (JR.get-field f_selected this)))))
     (define/public (jm_getPercentComplete_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_percentCompleteP this)))))
+        (jreturn (JR.get-field f_percentCompleteP this)))))
     (define/public (jm_getScrollSelectionForm_0)
     (let ()
       (let/ec jreturn
@@ -145,21 +146,21 @@
     (define/public (jm_initInputProcessors_0)
     (let ()
       (let/ec jreturn
-        (GameInputProcessorUtil.jm_init_1 (get-field f_inputProcessorArray this)))))
+        (GameInputProcessorUtil.jm_init_1 (JR.get-field f_inputProcessorArray this)))))
     (define/public (jm_processBuiltTick_1 _allBinaryLayerManager)
     (let ()
       (let/ec jreturn
-        (set-field! f_animationInterface this (get-field f_indexedButShouldBeRotationAnimationInterface this)))))
+        (JR.set-field! f_animationInterface this (JR.get-field f_indexedButShouldBeRotationAnimationInterface this)))))
     (define/override (jm_processTick_1 _allBinaryLayerManager)
     (let ()
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (_e)
-            (JR.className (get-field f_logUtil this)))])
-            (if (send this jm_isCompleted_0)
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this "processTick" _e)))])
+            (if (JR.send this jm_isCompleted_0)
                 (begin
-                (send this jm_processBuiltTick_1 _allBinaryLayerManager))
+                (JR.send this jm_processBuiltTick_1 _allBinaryLayerManager))
                 (begin
-                (send this jm_build_0)))))))
+                (JR.send this jm_build_0)))))))
     (define/override (jm_processInput_1 _layerManager)
     (let ()
       (let/ec jreturn (void))))
@@ -176,10 +177,10 @@
     (let ([_viewPosition JR.null][_viewX JR.null][_viewY JR.null])
       (let/ec jreturn
         (super jm_paintFirst_1 _graphics)
-        (set! _viewPosition (send this jm_getViewPosition_0))
-        (set! _viewX (send _viewPosition jm_getX_0))
-        (set! _viewY (send _viewPosition jm_getY_0))
-        (send (send this jm_getAnimationInterface_0) jm_paintXY_3 _graphics _viewX _viewY))))
+        (set! _viewPosition (JR.send this jm_getViewPosition_0))
+        (set! _viewX (JR.send _viewPosition jm_getX_0))
+        (set! _viewY (JR.send _viewPosition jm_getY_0))
+        (JR.send (JR.send this jm_getAnimationInterface_0) jm_paintXY_3 _graphics _viewX _viewY))))
     (define/override (jm_damage_2 _damage _damageType)
     (let ()
       (let/ec jreturn (void))))
@@ -190,15 +191,15 @@
     (define/public (jm_downgrade_0)
     (let ()
       (let/ec jreturn
-        (send (get-field f_rtsLayerUtil this) jm_downgrade_1 this))))
+        (JR.send (JR.get-field f_rtsLayerUtil this) jm_downgrade_1 this))))
     (define/public (jm_upgrade_0)
     (let ()
       (let/ec jreturn
-        (send (get-field f_rtsLayerUtil this) jm_upgrade_1 this))))
+        (JR.send (JR.get-field f_rtsLayerUtil this) jm_upgrade_1 this))))
     (define/public (jm_isCompleted_0)
     (let ()
       (let/ec jreturn
-        (if (< (get-field f_hackVerticleBuild this) (get-field f_BUILD_VALUE this))
+        (if (< (JR.get-field f_hackVerticleBuild this) (JR.get-field f_BUILD_VALUE this))
             (begin
             (jreturn #f))
             (begin
@@ -206,13 +207,13 @@
     (define/public (jm_build_0)
     (let ()
       (let/ec jreturn
-        (when (send (get-field f_buildFrameTimeHelper this) jm_isTimeTNT_0)
+        (when (JR.send (JR.get-field f_buildFrameTimeHelper this) jm_isTimeTNT_0)
             (begin
-            (set-field! f_animationInterface this (get-field f_buildAnimationInterface this))
-            (send (get-field f_verticleBuildAnimationInterface this) jm_nextFrame_0)
-            (set-field! f_hackVerticleBuild this (JR.i32 (+ (get-field f_hackVerticleBuild this) 1)))))
-        (set-field! f_percentCompleteP this (JR.idiv (JR.i32 (* 100 (get-field f_hackVerticleBuild this))) (get-field f_BUILD_VALUE this)))
-        (send (send this jm_getHudPaintable_0) jm_updateInfo_0))))
+            (JR.set-field! f_animationInterface this (JR.get-field f_buildAnimationInterface this))
+            (JR.send (JR.get-field f_verticleBuildAnimationInterface this) jm_nextFrame_0)
+            (JR.update! (JR.get-field f_hackVerticleBuild this) jold (JR.i32 (+ jold 1)))))
+        (JR.set-field! f_percentCompleteP this (JR.idiv (JR.i32 (* 100 (JR.get-field f_hackVerticleBuild this))) (JR.get-field f_BUILD_VALUE this)))
+        (JR.send (JR.send this jm_getHudPaintable_0) jm_updateInfo_0))))
     (define/public (jm_isSelfUpgradeable_0)
     (let ()
       (let/ec jreturn
@@ -220,19 +221,19 @@
     (define/public (jm_getCost_0)
     (let ()
       (let/ec jreturn
-        (jreturn (send (get-field f_rtsLayerUtil this) jm_getCost_1 this)))))
+        (jreturn (JR.send (JR.get-field f_rtsLayerUtil this) jm_getCost_1 this)))))
     (define/public (jm_getDowngradeCost_0)
     (let ()
       (let/ec jreturn
-        (jreturn (send (get-field f_rtsLayerUtil this) jm_getDowngradeCost_1 this)))))
+        (jreturn (JR.send (JR.get-field f_rtsLayerUtil this) jm_getDowngradeCost_1 this)))))
     (define/public (jm_getUpgradeCost_0)
     (let ()
       (let/ec jreturn
-        (jreturn (send (get-field f_rtsLayerUtil this) jm_getUpgradeCost_1 this)))))
+        (jreturn (JR.send (JR.get-field f_rtsLayerUtil this) jm_getUpgradeCost_1 this)))))
     (define/public (jm_isUpgradeable_0)
     (let ()
       (let/ec jreturn
-        (if (< (send this jm_getLevel_0) (send this jm_getMaxLevel_0))
+        (if (< (JR.send this jm_getLevel_0) (JR.send this jm_getMaxLevel_0))
             (begin
             (jreturn #t))
             (begin
@@ -240,7 +241,7 @@
     (define/public (jm_isDowngradeable_0)
     (let ()
       (let/ec jreturn
-        (if (> (send this jm_getLevel_0) 1)
+        (if (> (JR.send this jm_getLevel_0) 1)
             (begin
             (jreturn #t))
             (begin
@@ -248,29 +249,29 @@
     (define/public (jm_getLevel_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_level this)))))
+        (jreturn (JR.get-field f_level this)))))
     (define/public (jm_setLevel_1 _level)
     (let ()
       (let/ec jreturn
-        (set-field! f_level this _level))))
+        (JR.set-field! f_level this _level))))
     (define/public (jm_getVerticleBuildAnimationInterface_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_verticleBuildAnimationInterface this)))))
+        (jreturn (JR.get-field f_verticleBuildAnimationInterface this)))))
     (define/public (jm_getAnimationInterface_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_animationInterface this)))))
+        (jreturn (JR.get-field f_animationInterface this)))))
     (define/public (jm_setAnimationInterface_1 _animationInterface)
     (let ()
       (let/ec jreturn
-        (set-field! f_animationInterface this _animationInterface))))
+        (JR.set-field! f_animationInterface this _animationInterface))))
     (define/public (jm_setTarget_1 _targetGameLayer)
     (let ([_anotherTargetDistance JR.null][_waypointBehaviorBase JR.null])
       (let/ec jreturn
-        (set! _anotherTargetDistance (send (get-field f_layerDistanceUtil this) jm_getDistance_2 this _targetGameLayer))
-        (set! _waypointBehaviorBase (send this jm_getWaypointBehavior_0))
-        (send _waypointBehaviorBase jm_setTargetWithDistance_2 _targetGameLayer _anotherTargetDistance))))
+        (set! _anotherTargetDistance (JR.send (JR.get-field f_layerDistanceUtil this) jm_getDistance_2 this _targetGameLayer))
+        (set! _waypointBehaviorBase (JR.send this jm_getWaypointBehavior_0))
+        (JR.send _waypointBehaviorBase jm_setTargetWithDistance_2 _targetGameLayer _anotherTargetDistance))))
     (define/public (jm_createHudPaintable_0)
     (let ()
       (let/ec jreturn
@@ -282,43 +283,43 @@
     (define/public (jm_getMaxLevel_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_maxLevel this)))))
+        (jreturn (JR.get-field f_maxLevel this)))))
     (define/public (jm_setMaxLevel_1 _maxLevel)
     (let ()
       (let/ec jreturn
-        (set-field! f_maxLevel this _maxLevel))))
+        (JR.set-field! f_maxLevel this _maxLevel))))
     (define/public (jm_getHealthInterface_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_healthInterface this)))))
+        (jreturn (JR.get-field f_healthInterface this)))))
     (define/public (jm_setHealthInterface_1 _healthInterface)
     (let ()
       (let/ec jreturn
-        (set-field! f_healthInterface this _healthInterface))))
+        (JR.set-field! f_healthInterface this _healthInterface))))
     (define/public (jm_getRTSFormInput_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_rtsFormInput this)))))
+        (jreturn (JR.get-field f_rtsFormInput this)))))
     (define/override (jm_isDestroyed_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_destroyed this)))))
+        (jreturn (JR.get-field f_destroyed this)))))
     (define/public (jm_setDestroyed_1 _destroyed)
     (let ()
       (let/ec jreturn
-        (set-field! f_destroyed this _destroyed)
-        (when (send this jm_isDestroyed_0)
+        (JR.set-field! f_destroyed this _destroyed)
+        (when (JR.send this jm_isDestroyed_0)
             (begin
-            (send (DestroyedLayerProcessor.jm_getInstance_0) jm_add_1 this)
-            (send (ViewPositionEventHandler.jm_getInstance_0) jm_removeListener_1 this))))))
+            (JR.send (DestroyedLayerProcessor.jm_getInstance_0) jm_add_1 this)
+            (JR.send (ViewPositionEventHandler.jm_getInstance_0) jm_removeListener_1 this))))))
     (define/public (jm_getEndGeographicMapCellPositionList_0)
     (let ()
       (let/ec jreturn
-        (jreturn (send (get-field f_geographicMapCellPositionAreaBase this) jm_getOccupyingGeographicMapCellPositionList_0)))))
+        (jreturn (JR.send (JR.get-field f_geographicMapCellPositionAreaBase this) jm_getOccupyingGeographicMapCellPositionList_0)))))
     (define/public (jm_getGeographicMapCellPositionArea_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_geographicMapCellPositionAreaBase this)))))
+        (jreturn (JR.get-field f_geographicMapCellPositionAreaBase this)))))
     (define/public (jm_shouldHandleStartSameAsEnd_0)
     (let ()
       (let/ec jreturn
@@ -337,19 +338,19 @@
     (define/public (jm_getRTSLayer2LogHelper_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_rtsLayer2LogHelper this)))))
+        (jreturn (JR.get-field f_rtsLayer2LogHelper this)))))
     (define/public (jm_getWaypointLogHelper_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_waypointLogHelperP this)))))
+        (jreturn (JR.get-field f_waypointLogHelperP this)))))
     (define/public (jm_getWaypoint2LogHelper_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_waypoint2LogHelperP this)))))
+        (jreturn (JR.get-field f_waypoint2LogHelperP this)))))
     (define/public (jm_getWaypointRunnableLogHelper_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_waypointRunnableLogHelperP this)))))
+        (jreturn (JR.get-field f_waypointRunnableLogHelperP this)))))
     (define/public (jm_shouldAddWaypointFromBuilding_0)
     (let ()
       (let/ec jreturn
@@ -361,7 +362,7 @@
     (define/public (jm_isShowMoreCaptionStates_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_showMoreCaptionStates this)))))
+        (jreturn (JR.get-field f_showMoreCaptionStates this)))))
     (define/public (jm_init_2 _geographicMapCellHistory _geographicMapCellPositionBasicArrayList)
     (let ()
       (let/ec jreturn (void))))
@@ -422,26 +423,26 @@
     (define/public (jm_getRootName_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_rootName this)))))
+        (jreturn (JR.get-field f_rootName this)))))
     (define/public (jm_getRotationAnimationInterface_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_indexedButShouldBeRotationAnimationInterface this)))))
+        (jreturn (JR.get-field f_indexedButShouldBeRotationAnimationInterface this)))))
     (define/public (jm_setFrame_1 _index)
     (let ()
       (let/ec jreturn
-        (send (send this jm_getRotationAnimationInterface_0) jm_setFrame_1 _index))))
+        (JR.send (JR.send this jm_getRotationAnimationInterface_0) jm_setFrame_1 _index))))
     (define/public (jm_setRotationAnimationInterface_1 _rotationAnimationInterface)
     (let ()
       (let/ec jreturn
-        (set-field! f_indexedButShouldBeRotationAnimationInterface this _rotationAnimationInterface))))))
+        (JR.set-field! f_indexedButShouldBeRotationAnimationInterface this _rotationAnimationInterface))))))
 (define (RTSLayer.jclassValue) RTSLayer%)
+(JR.registerType "RTSLayer" RTSLayer%)
 
 (JR.registerClass! RTSLayer% MultiPlayerGameLayer% #f)
 
 (define RTSLayer.jcell_id 'jnone)
 (define (RTSLayer.jstatic_id)
-  (JR.clinitChain MultiPlayerGameLayer%)
   (when (eq? RTSLayer.jcell_id 'jnone) (set! RTSLayer.jcell_id 0))
   RTSLayer.jcell_id)
 (define (RTSLayer.jsetstatic_id value)
@@ -449,7 +450,6 @@
 
 (define RTSLayer.jcell_MAIN_INDEX 'jnone)
 (define (RTSLayer.jstatic_MAIN_INDEX)
-  (JR.clinitChain MultiPlayerGameLayer%)
   (when (eq? RTSLayer.jcell_MAIN_INDEX 'jnone) (set! RTSLayer.jcell_MAIN_INDEX 0))
   RTSLayer.jcell_MAIN_INDEX)
 (define (RTSLayer.jsetstatic_MAIN_INDEX value)
@@ -457,7 +457,6 @@
 
 (define RTSLayer.jcell_SECONDARY_INDEX 'jnone)
 (define (RTSLayer.jstatic_SECONDARY_INDEX)
-  (JR.clinitChain MultiPlayerGameLayer%)
   (when (eq? RTSLayer.jcell_SECONDARY_INDEX 'jnone) (set! RTSLayer.jcell_SECONDARY_INDEX 1))
   RTSLayer.jcell_SECONDARY_INDEX)
 (define (RTSLayer.jsetstatic_SECONDARY_INDEX value)
@@ -466,8 +465,8 @@
 (define (RTSLayer.jinit_16 this _remoteInfo _groupInterface _rootName _name _healthInterface _rtsFormInput _animationInterfaceFactoryInterface _emptyAnimationInterfaceFactoryInterface _baseAnimationInterfaceFactoryInterface _buildAnimationInterfaceFactoryInterface _verticleBuildAnimationInterfaceFactoryInterface _proceduralAnimationInterfaceFactoryInterface _rectangle _x _y _viewPosition)
   (MultiPlayerGameLayer.jinit_5 this _remoteInfo _groupInterface _name _rectangle _viewPosition)
     (set-field! f_debug this #t)
-    (set-field! f_showMoreCaptionStates this (get-field f_debug this))
-    (set-field! f_inputProcessorArray this (JR.newArray JR.null (get-field f_MAX (InputFactory.jm_getInstance_0))))
+    (set-field! f_showMoreCaptionStates this (JR.get-field f_debug this))
+    (set-field! f_inputProcessorArray this (JR.newArray JR.null (JR.get-field f_MAX (InputFactory.jm_getInstance_0))))
     (set-field! f_rtsLayer2LogHelper this (RTSLayer2LogHelper.jm_getInstance_0))
     (set-field! f_waypointLogHelperP this (WaypointLogHelper.jm_getInstance_0))
     (set-field! f_waypoint2LogHelperP this (Waypoint2LogHelper.jm_getInstance_0))
@@ -488,13 +487,13 @@
     
     (set-field! f_fireTimeHelper this (TimeDelayHelper.jnew_1 700))
     
-    (set-field! f_hashtable this (send (StdUtil.jm_getInstance_0) jm_createHashtable_0))
+    (set-field! f_hashtable this (JR.send (StdUtil.jm_getInstance_0) jm_createHashtable_0))
     (set-field! f_BUILD_VALUE this 63)
     
     (set-field! f_healthInterface this (Health.jstatic_NULL_HEALTH))
     (set-field! f_level this 1)
     (set-field! f_maxLevel this 1)
-    (set-field! f_hackVerticleBuild this (get-field f_BUILD_VALUE this))
+    (set-field! f_hackVerticleBuild this (JR.get-field f_BUILD_VALUE this))
     (set-field! f_slightAngle this 0)
     
     (set-field! f_destroyed this #f)
@@ -504,25 +503,25 @@
     (let ([_animation JR.null])
       (let/ec jreturn
         (void)
-        (send this jm_initInputProcessors_0)
-        (set-field! f_rootName this _rootName)
-        (set-field! f_healthInterface this _healthInterface)
-        (set-field! f_rtsFormInput this _rtsFormInput)
-        (send this jm_setPosition_3 _x _y (get-field f_z this))
-        (set-field! f_verticleBuildAnimationInterface this (send _verticleBuildAnimationInterfaceFactoryInterface jm_getInstance_1 0))
-        (set-field! f_buildAnimationInterface this (send _buildAnimationInterfaceFactoryInterface jm_getInstance_1 0))
-        (set-field! f_baseAnimationInterface this (send _baseAnimationInterfaceFactoryInterface jm_getInstance_1 0))
-        (set-field! f_emptyAnimationInterface this (send _emptyAnimationInterfaceFactoryInterface jm_getInstance_1 0))
-        (set-field! f_indexedButShouldBeRotationAnimationInterface this (send _animationInterfaceFactoryInterface jm_getInstance_1 0))
-        (set-field! f_initAnimationInterface this (get-field f_indexedButShouldBeRotationAnimationInterface this))
-        (set-field! f_destroyAnimationInterface this (send _proceduralAnimationInterfaceFactoryInterface jm_getInstanceAnimation_1 (get-field f_indexedButShouldBeRotationAnimationInterface this)))
-        (set! _animation (JR.className (NullAnimationFactory.jm_getFactoryInstance_0)))
-        (set-field! f_rangeAnimation this _animation)
-        (set-field! f_initRangeAnimation this _animation)
-        (set-field! f_sensorRangeAnimation this _animation)
-        (set-field! f_initSensorRangeAnimation this _animation)
-        (set-field! f_animationInterface this (get-field f_initAnimationInterface this))
-        (set-field! f_geographicMapCellPositionAreaBase this (GeographicMapCellPositionArea.jnew_1 this)))))
+        (JR.send this jm_initInputProcessors_0)
+        (JR.set-field! f_rootName this _rootName)
+        (JR.set-field! f_healthInterface this _healthInterface)
+        (JR.set-field! f_rtsFormInput this _rtsFormInput)
+        (JR.send this jm_setPosition_3 _x _y (JR.get-field f_z this))
+        (JR.set-field! f_verticleBuildAnimationInterface this (JR.send _verticleBuildAnimationInterfaceFactoryInterface jm_getInstance_1 0))
+        (JR.set-field! f_buildAnimationInterface this (JR.send _buildAnimationInterfaceFactoryInterface jm_getInstance_1 0))
+        (JR.set-field! f_baseAnimationInterface this (JR.send _baseAnimationInterfaceFactoryInterface jm_getInstance_1 0))
+        (JR.set-field! f_emptyAnimationInterface this (JR.send _emptyAnimationInterfaceFactoryInterface jm_getInstance_1 0))
+        (JR.set-field! f_indexedButShouldBeRotationAnimationInterface this (JR.send _animationInterfaceFactoryInterface jm_getInstance_1 0))
+        (JR.set-field! f_initAnimationInterface this (JR.get-field f_indexedButShouldBeRotationAnimationInterface this))
+        (JR.set-field! f_destroyAnimationInterface this (JR.send _proceduralAnimationInterfaceFactoryInterface jm_getInstanceAnimation_1 (JR.get-field f_indexedButShouldBeRotationAnimationInterface this)))
+        (set! _animation (JR.send (NullAnimationFactory.jm_getFactoryInstance_0) jm_getInstance_1 0))
+        (JR.set-field! f_rangeAnimation this _animation)
+        (JR.set-field! f_initRangeAnimation this _animation)
+        (JR.set-field! f_sensorRangeAnimation this _animation)
+        (JR.set-field! f_initSensorRangeAnimation this _animation)
+        (JR.set-field! f_animationInterface this (JR.get-field f_initAnimationInterface this))
+        (JR.set-field! f_geographicMapCellPositionAreaBase this (GeographicMapCellPositionArea.jnew_1 this)))))
 (define (RTSLayer.jnew_16 _remoteInfo _groupInterface _rootName _name _healthInterface _rtsFormInput _animationInterfaceFactoryInterface _emptyAnimationInterfaceFactoryInterface _baseAnimationInterfaceFactoryInterface _buildAnimationInterfaceFactoryInterface _verticleBuildAnimationInterfaceFactoryInterface _proceduralAnimationInterfaceFactoryInterface _rectangle _x _y _viewPosition)
   (JR.clinitChain MultiPlayerGameLayer%)
   (define this (new RTSLayer% [jclass "RTSLayer"]))
@@ -535,7 +534,7 @@
       (let/ec jreturn
         (set! _nullAnimationInterfaceFactoryInterface (NullAnimationFactory.jm_getFactoryInstance_0))
         (set! _nullIndexedAnimationInterfaceFactoryInterface (NullIndexedAnimationFactory.jm_getFactoryInstance_0))
-        (jreturn (RTSLayer.jnew_16 (RemoteInfo.jstatic_REMOTE_INFO) (get-field f_NULL_GROUP_ARRAY (GroupFactory.jm_getInstance_0)) (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)) (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)) (Health.jstatic_NULL_HEALTH) (NullRTSFormInputFactory.jm_getInstance_0) _nullAnimationInterfaceFactoryInterface _nullIndexedAnimationInterfaceFactoryInterface _nullAnimationInterfaceFactoryInterface _nullAnimationInterfaceFactoryInterface _nullIndexedAnimationInterfaceFactoryInterface (NullIndexedAnimationFactory.jm_getFactoryInstance_0) (RectangleFactory.jstatic_SINGLETON) 0 0 (TileLayerPositionIntoViewPosition.jnew_0))))))
+        (jreturn (RTSLayer.jnew_16 (RemoteInfo.jstatic_REMOTE_INFO) (JR.get-field f_NULL_GROUP_ARRAY (GroupFactory.jm_getInstance_0)) (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)) (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)) (Health.jstatic_NULL_HEALTH) (NullRTSFormInputFactory.jm_getInstance_0) _nullAnimationInterfaceFactoryInterface _nullIndexedAnimationInterfaceFactoryInterface _nullAnimationInterfaceFactoryInterface _nullAnimationInterfaceFactoryInterface _nullIndexedAnimationInterfaceFactoryInterface (NullIndexedAnimationFactory.jm_getFactoryInstance_0) (RectangleFactory.jstatic_SINGLETON) 0 0 (TileLayerPositionIntoViewPosition.jnew_0))))))
 
 (define (RTSLayer.jm_getMinStaticType_0)
   (JR.clinitChain MultiPlayerGameLayer%)
@@ -553,7 +552,7 @@
   (JR.clinitChain MultiPlayerGameLayer%)
     (let ()
       (let/ec jreturn
-        (when (and (>= (send _layerInterface jm_getType_0) (RTSLayer.jm_getMinStaticType_0)) (<= (send _layerInterface jm_getType_0) (RTSLayer.jm_getMaxStaticType_0)))
+        (when (and (>= (JR.send _layerInterface jm_getType_0) (RTSLayer.jm_getMinStaticType_0)) (<= (JR.send _layerInterface jm_getType_0) (RTSLayer.jm_getMaxStaticType_0)))
             (begin
             (jreturn #t)))
         (jreturn #f))))

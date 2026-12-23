@@ -1,87 +1,68 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.data.tree.dom.document
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.data.tree.dom.document
 
--- local Transformer = require("javax.xml.transform.Transformer")
--- local TransformerFactory = require("javax.xml.transform.TransformerFactory")
--- local DOMSource = require("javax.xml.transform.dom.DOMSource")
--- local StreamResult = require("javax.xml.transform.stream.StreamResult")
-local AbDataOutputStream = require("org.allbinary.logic.io.AbDataOutputStream")
-local AbFileInputStream = require("org.allbinary.logic.io.AbFileInputStream")
-local DataOutputStreamFactory = require("org.allbinary.logic.io.DataOutputStreamFactory")
-local StreamUtil = require("org.allbinary.logic.io.StreamUtil")
-local AbFile = require("org.allbinary.logic.io.file.AbFile")
-local Document = require("org.w3c.dom.Document")
+(require racket/class racket/lazy-require
+  "../../../../../../allbinary_java.rkt")
+(lazy-require ["../../../../../../org/allbinary/logic/io/AbFileInputStream.rkt" (AbFileInputStream.jm_createFromAbFile_1)])
+(lazy-require ["../../../../../../org/allbinary/logic/io/DataOutputStreamFactory.rkt" (DataOutputStreamFactory.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/logic/io/StreamUtil.rkt" (StreamUtil.jm_getInstance_0)])
+(lazy-require ["./DomDocumentHelper.rkt" (DomDocumentHelper.jm_create_1)])
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define DomDocumentFileHelper%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.data.tree.dom.document.DomDocumentFileHelper")))
+(define (DomDocumentFileHelper.jclassValue) DomDocumentFileHelper%)
+(JR.registerType "DomDocumentFileHelper" DomDocumentFileHelper%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define (DomDocumentFileHelper.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
+(define (DomDocumentFileHelper.jnew_0)
+  (define this (new DomDocumentFileHelper% [jclass "DomDocumentFileHelper"]))
+  (DomDocumentFileHelper.jinit_0 this)
+  this)
 
-local DomDocumentFileHelper = {}
-DomDocumentFileHelper.__index = DomDocumentFileHelper
-DomDocumentFileHelper.className = "DomDocumentFileHelper"
+(define (DomDocumentFileHelper.jm_createDocument_1 _xmlFile)
+    (let ()
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (raise _e)))])
+            (jreturn (DomDocumentHelper.jm_create_1 (AbFileInputStream.jm_createFromAbFile_1 _xmlFile)))))))
+
+(define (DomDocumentFileHelper.jm_save_2 _file _document)
+    (let ([_dataOutputStream JR.null][_copyTransformerFactory JR.null][_copyTransformer JR.null][_domSource JR.null][_streamResult JR.null])
+      (let/ec jreturn
+        (set! _dataOutputStream JR.null)
+        (dynamic-wind void (lambda () (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (raise _e)))])
+            (set! _copyTransformerFactory (TransformerFactory.jm_newInstance_0))
+            (set! _copyTransformer (JR.send _copyTransformerFactory jm_newTransformer_0))
+            (set! _domSource (DOMSource.jnew_1 _document))
+            (when (JR.send _file jm_isFile_0)
+                (begin
+                (JR.send _file jm_delete_0)))
+            (JR.send _file jm_createNewFile_0)
+            (set! _dataOutputStream (JR.send (DataOutputStreamFactory.jm_getInstance_0) jm_getInstanceForAbFile_1 _file))
+            (set! _streamResult (StreamResult.jnew_1 _dataOutputStream))
+            (JR.send _copyTransformer jm_transform_2 _domSource _streamResult)
+            (JR.send _dataOutputStream jm_flush_0)))
+            (lambda ()
+            (JR.send (StreamUtil.jm_getInstance_0) jm_close_1 _dataOutputStream))))))
 
 
-function DomDocumentFileHelper.new()
-    local self = setmetatable({}, DomDocumentFileHelper)
-    return self
-end
-
-
--- throws Exception
-function DomDocumentFileHelper.createDocument(xmlFile)
-        local try_ok, try_error = pcall(function()
-            return DomDocumentHelper.create(AbFileInputStream.createFromAbFile(xmlFile))
-        end)
-        if not try_ok then
-            local e = try_error
-            error(e, 0)
-        end
-end
-
-
--- throws Exception
-function DomDocumentFileHelper.save(file, document)
-        local dataOutputStream = nil
-        local try_ok, try_error = pcall(function()
-            local copyTransformerFactory = TransformerFactory.newInstance()
-            local copyTransformer = copyTransformerFactory:newTransformer()
-            local domSource = DOMSource.new(document)
-            if file:isFile() then
-                file:delete()
-            end
-            file:createNewFile()
-            dataOutputStream = DataOutputStreamFactory.getInstance():getInstanceForAbFile(file)
-            local streamResult = StreamResult.new(dataOutputStream)
-            copyTransformer:transform(domSource, streamResult)
-            dataOutputStream:flush()
-        end)
-        if not try_ok then
-            local e = try_error
-            error(e, 0)
-        end
-        do -- finally
-            StreamUtil.getInstance():close(dataOutputStream)
-        end
-end
-
-return DomDocumentFileHelper
 

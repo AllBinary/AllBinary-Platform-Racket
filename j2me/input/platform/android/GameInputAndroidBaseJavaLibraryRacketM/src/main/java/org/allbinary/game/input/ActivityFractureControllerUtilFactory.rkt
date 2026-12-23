@@ -1,39 +1,41 @@
--- Generated Code Do Not Modify
--- package org.allbinary.game.input
+#lang racket/base
+;; Generated Code Do Not Modify
+;; package org.allbinary.game.input
 
-local AndroidInfoFactory = require("org.allbinary.android.AndroidInfoFactory")
+(require racket/class racket/lazy-require
+  "../../../../allbinary_java.rkt")
+(lazy-require ["../../../../org/allbinary/android/AndroidInfoFactory.rkt" (AndroidInfoFactory.jm_getInstance_0)])
+(lazy-require ["./AndroidAPI12KeyFactory.rkt" (AndroidAPI12KeyFactory.jm_getAPI12Instance_0)])
+(lazy-require ["./AndroidAPI9KeyFactory.rkt" (AndroidAPI9KeyFactory.jm_getInstance_0)])
+(lazy-require ["./AndroidAPI1KeyFactory.rkt" (AndroidAPI1KeyFactory.jm_getInstance_0)])
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define ActivityFractureControllerUtilFactory%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.input.ActivityFractureControllerUtilFactory")))
+(define (ActivityFractureControllerUtilFactory.jclassValue) ActivityFractureControllerUtilFactory%)
+(JR.registerType "ActivityFractureControllerUtilFactory" ActivityFractureControllerUtilFactory%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define (ActivityFractureControllerUtilFactory.jinit_0 this)
+  (void))
+(define (ActivityFractureControllerUtilFactory.jnew_0)
+  (define this (new ActivityFractureControllerUtilFactory% [jclass "ActivityFractureControllerUtilFactory"]))
+  (ActivityFractureControllerUtilFactory.jinit_0 this)
+  this)
 
-local ActivityFractureControllerUtilFactory = {}
-ActivityFractureControllerUtilFactory.__index = ActivityFractureControllerUtilFactory
-ActivityFractureControllerUtilFactory.className = "ActivityFractureControllerUtilFactory"
+(define (ActivityFractureControllerUtilFactory.jm_getInstance_0)
+    (let ([_SDK_VERSION JR.null])
+      (let/ec jreturn
+        (set! _SDK_VERSION (JR.send (AndroidInfoFactory.jm_getInstance_0) jm_getVersion_0))
+        (if (<= _SDK_VERSION 8)
+            (begin
+            (jreturn (AndroidAPI1KeyFactory.jm_getInstance_0)))
+            (if (<= _SDK_VERSION 11)
+            (begin
+            (jreturn (AndroidAPI9KeyFactory.jm_getInstance_0)))
+            (begin
+            (jreturn (AndroidAPI12KeyFactory.jm_getAPI12Instance_0))))))))
 
-function ActivityFractureControllerUtilFactory.new()
-    local self = setmetatable({}, ActivityFractureControllerUtilFactory)
-    return self
-end
 
-
-function ActivityFractureControllerUtilFactory.getInstance()
-        local SDK_VERSION = AndroidInfoFactory.getInstance():getVersion()
-        if SDK_VERSION <= 8 then
-            return AndroidAPI1KeyFactory.getInstance()
-        elseif SDK_VERSION <= 11 then
-            return AndroidAPI9KeyFactory.getInstance()
-        else
-            return AndroidAPI12KeyFactory.getAPI12Instance()
-        end
-end
-
-return ActivityFractureControllerUtilFactory
 

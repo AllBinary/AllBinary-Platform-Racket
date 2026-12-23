@@ -1,65 +1,65 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package tags.generic
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package tags.generic
 
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local InputOutputTypeData = require("org.allbinary.logic.io.InputOutputTypeData")
-local TransformTag = require("tags.TransformTag")
+(require racket/class racket/lazy-require
+  "../../allbinary_java.rkt"
+  "../../tags/TransformTag.rkt")
+(lazy-require ["../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../org/allbinary/logic/io/InputOutputTypeData.rkt" (InputOutputTypeData.jm_getInstance_0)])
+(lazy-require ["../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.rkt" (LogConfigTypeFactory.jm_getInstance_0)])
+(lazy-require ["../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.rkt" (LogConfigTypes.jstatic_LOGGING)])
+(provide (all-defined-out))
+(provide (all-from-out "../../tags/TransformTag.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define GenericViewTag%
+  (class TransformTag%
+    (super-new)
+    (define/override (jm_getClass_0) "tags.generic.GenericViewTag")
+    (field [f_output JR.null])
+    (field [f_file JR.null])
+    (define/public (jm_setOutput_1 _value)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_output this _value)
+        (JR.send (JR.send this jm_getPropertiesHashMap_0) jm_put_2 (JR.get-field f_NAME (InputOutputTypeData.jm_getInstance_0)) (JR.get-field f_output this)))))
+    (define/public (jm_setFile_1 _value)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_file this _value)
+        (JR.send (JR.send this jm_getPropertiesHashMap_0) jm_put_2 (JR.get-field f_FILE (InputOutputTypeData.jm_getInstance_0)) (JR.get-field f_file this)))))))
+(define (GenericViewTag.jclassValue) GenericViewTag%)
+(JR.registerType "GenericViewTag" GenericViewTag%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! GenericViewTag% TransformTag% #f)
 
-local GenericViewTag = {}
-GenericViewTag.__index = GenericViewTag
-GenericViewTag.className = "GenericViewTag"
-setmetatable(GenericViewTag, {__index = TransformTag})
-
-function GenericViewTag:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.output = nil
-    self.file = nil
-end
-
-
-function GenericViewTag.new()
-    local self = setmetatable(TransformTag.new(), GenericViewTag)
-    self:_init_fields()
-        if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().JSPTAG) then
-            self.logUtil:putF(self.commonStrings.START, self, self.commonStrings.CONSTRUCTOR)
-        end
-    return self
-end
+(define (GenericViewTag.jinit_0 this)
+  (TransformTag.jinit_0 this)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    
+    
+    (let ()
+      (let/ec jreturn
+        (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_JSPTAG (LogConfigTypeFactory.jm_getInstance_0)))
+            (begin
+            (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.get-field f_START (JR.get-field f_commonStrings this)) this (JR.get-field f_CONSTRUCTOR (JR.get-field f_commonStrings this))))))))
+(define (GenericViewTag.jnew_0)
+  (JR.clinitChain TransformTag%)
+  (define this (new GenericViewTag% [jclass "GenericViewTag"]))
+  (GenericViewTag.jinit_0 this)
+  this)
 
 
-function GenericViewTag:setOutput(value)
-        self.output = value
-        self:getPropertiesHashMap():put(InputOutputTypeData.getInstance().NAME, self.output)
-end
-
-
-function GenericViewTag:setFile(value)
-        self.file = value
-        self:getPropertiesHashMap():put(InputOutputTypeData.getInstance().FILE, self.file)
-end
-
-return GenericViewTag
 

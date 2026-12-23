@@ -23,12 +23,14 @@
 (define GeologicalGeographicMapCellPositionFactoryInitVisitor%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.layer.geological.resources.GeologicalGeographicMapCellPositionFactoryInitVisitor")
     (define/public (jm_visit_2 _tiledLayer _cellPosition)
     (let ([_geologicalGeographicMapCellPosition JR.null])
       (let/ec jreturn
         (set! _geologicalGeographicMapCellPosition _cellPosition)
-        (JR.className (send _geologicalGeographicMapCellPosition jm_getGeologicalResource_0)))))))
+        (JR.send (JR.send _geologicalGeographicMapCellPosition jm_getGeologicalResource_0) jm_init_0))))))
 (define (GeologicalGeographicMapCellPositionFactoryInitVisitor.jclassValue) GeologicalGeographicMapCellPositionFactoryInitVisitor%)
+(JR.registerType "GeologicalGeographicMapCellPositionFactoryInitVisitor" GeologicalGeographicMapCellPositionFactoryInitVisitor%)
 
 (define (GeologicalGeographicMapCellPositionFactoryInitVisitor.jinit_0 this)
   (void))

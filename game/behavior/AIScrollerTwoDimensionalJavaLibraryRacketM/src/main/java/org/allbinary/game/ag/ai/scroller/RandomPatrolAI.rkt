@@ -25,28 +25,30 @@
 (define RandomPatrolAI%
   (class BasePatrolAI%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.ag.ai.scroller.RandomPatrolAI")
     (inherit/super jm_update_0 jm_processKeyAI_1)
     (field [f_changedDirection #f])
     (define/public (jm_updateRandomDistance_0)
     (let ()
       (let/ec jreturn
-        (set-field! f_currentDistance this (send (MyRandomFactory.jm_getInstance_0) jm_getAbsoluteNextInt_1 (JR.className (get-field f_maxDistance this)))))))
+        (JR.set-field! f_currentDistance this (JR.send (MyRandomFactory.jm_getInstance_0) jm_getAbsoluteNextInt_1 (JR.valueCall (JR.get-field f_maxDistance this) 'jm_intValue_0))))))
     (define/override (jm_processAI_1 _allBinaryLayerManager)
     (let ()
       (let/ec jreturn
         (super jm_update_0)
-        (super jm_processKeyAI_1 (get-field f_keyDirection this))
-        (when (get-field f_changedDirection this)
+        (super jm_processKeyAI_1 (JR.get-field f_keyDirection this))
+        (when (JR.get-field f_changedDirection this)
             (begin
             (super jm_processKeyAI_1 (Canvas.jstatic_KEY_NUM1))
-            (send this jm_updateRandomDistance_0)
-            (set-field! f_changedDirection this #f))))))
+            (JR.send this jm_updateRandomDistance_0)
+            (JR.set-field! f_changedDirection this #f))))))
     (define/override (jm_nextDirection_0)
     (let ()
       (let/ec jreturn
         (super jm_nextDirection_0)
-        (set-field! f_changedDirection this #t))))))
+        (JR.set-field! f_changedDirection this #t))))))
 (define (RandomPatrolAI.jclassValue) RandomPatrolAI%)
+(JR.registerType "RandomPatrolAI" RandomPatrolAI%)
 
 (JR.registerClass! RandomPatrolAI% BasePatrolAI% #f)
 
@@ -56,7 +58,7 @@
     (let ()
       (let/ec jreturn
         (void)
-        (send this jm_updateRandomDistance_0))))
+        (JR.send this jm_updateRandomDistance_0))))
 (define (RandomPatrolAI.jnew_3 _hashtable _ownerLayerInterface _gameInput)
   (JR.clinitChain BasePatrolAI%)
   (define this (new RandomPatrolAI% [jclass "RandomPatrolAI"]))

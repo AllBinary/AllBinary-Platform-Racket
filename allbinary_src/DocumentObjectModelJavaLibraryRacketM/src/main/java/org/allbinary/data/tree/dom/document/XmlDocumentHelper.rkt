@@ -1,159 +1,118 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2022 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.data.tree.dom.document
+#lang racket/base
+;; 
+;; AllBinary Open License Version 1 
+;; Copyright (c) 2022 AllBinary 
+;;  
+;; By agreeing to this license you and any business entity you represent are 
+;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;  
+;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;  
+;; Created By: Travis Berthelot 
+;;   
+;; Generated Code Do Not Modify
+;; package org.allbinary.data.tree.dom.document
 
--- local ByteArrayOutputStream = require("java.io.ByteArrayOutputStream")
--- local StringReader = require("java.io.StringReader")
--- local StringWriter = require("java.io.StringWriter")
--- local Writer = require("java.io.Writer")
--- local DocumentBuilderFactory = require("javax.xml.parsers.DocumentBuilderFactory")
--- local OutputKeys = require("javax.xml.transform.OutputKeys")
--- local Transformer = require("javax.xml.transform.Transformer")
--- local TransformerConfigurationException = require("javax.xml.transform.TransformerConfigurationException")
--- local TransformerFactory = require("javax.xml.transform.TransformerFactory")
--- local DOMSource = require("javax.xml.transform.dom.DOMSource")
--- local StreamResult = require("javax.xml.transform.stream.StreamResult")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local BooleanFactory = require("org.allbinary.logic.java.bool.BooleanFactory")
-local CharacterSetData = require("org.allbinary.logic.java.characters.CharacterSetData")
-local Document = require("org.w3c.dom.Document")
-local InputSource = require("org.xml.sax.InputSource")
+(require racket/class racket/lazy-require
+  "../../../../../../allbinary_java.rkt"
+  "../../../../../../java/io/ByteArrayOutputStream.rkt"
+  "../../../../../../java/io/StringReader.rkt"
+  "../../../../../../java/io/StringWriter.rkt"
+  "../../../../../../java/io/Writer.rkt")
+(lazy-require ["../../../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/logic/java/bool/BooleanFactory.rkt" (BooleanFactory.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/logic/java/characters/CharacterSetData.rkt" (CharacterSetData.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/data/tree/dom/XslHelper.rkt" (XslHelper.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/xml/sax/InputSource.rkt" (InputSource.jnew_1)])
+(provide (all-defined-out))
 
--- Java library java.io.ByteArrayOutputStream
-local function java_byte_array_output_stream()
-    local stream = {buffer = {}}
-    function stream:write(value, offset, length)
-        if type(value) == "table" then
-            local first = (offset or 0) + 1
-            local last = first + (length or #value) - 1
-            for index = first, last do self.buffer[#self.buffer + 1] = string.char(value[index] % 256) end
-        elseif type(value) == "number" then
-            self.buffer[#self.buffer + 1] = string.char(value % 256)
-        else
-            self.buffer[#self.buffer + 1] = tostring(value)
-        end
-    end
-    function stream:toString() return table.concat(self.buffer) end
-    function stream:size() return #table.concat(self.buffer) end
-    function stream:reset() self.buffer = {} end
-    function stream:flush() end
-    function stream:close() end
-    return setmetatable(stream, {__tostring = function(self) return table.concat(self.buffer) end})
-end
+(define XmlDocumentHelper%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.data.tree.dom.document.XmlDocumentHelper")
+    (field [f_logUtil JR.null])
+    (field [f_INDENT_NUMBER JR.null])
+    (field [f_indent 0])
+    (field [f_ignoreDeclaration #f])
+    (define/public (jm_init_2 _indent _ignoreDeclaration)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_indent this _indent)
+        (JR.set-field! f_ignoreDeclaration this _ignoreDeclaration))))
+    (define/public (jm_createTransformer_2 _indent _ignoreDeclaration)
+    (let ([_booleanFactory JR.null][_transformerFactory JR.null][_transformer JR.null])
+      (let/ec jreturn
+        (set! _booleanFactory (BooleanFactory.jm_getInstance_0))
+        (set! _transformerFactory (JR.send (XslHelper.jm_getInstance_0) jm_newTransformerFactory_0))
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "IllegalArgumentException")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (void)))])
+            (JR.send _transformerFactory jm_setAttribute_2 (JR.get-field f_INDENT_NUMBER this) _indent))
+        (set! _transformer (JR.send _transformerFactory jm_newTransformer_0))
+        (JR.send _transformer jm_setOutputProperty_2 (OutputKeys.jstatic_ENCODING) (JR.get-field f_UTF_8 (CharacterSetData.jm_getInstance_0)))
+        (JR.send _transformer jm_setOutputProperty_2 (OutputKeys.jstatic_OMIT_XML_DECLARATION) (if _ignoreDeclaration (JR.get-field f_YES _booleanFactory) (JR.get-field f_NO _booleanFactory)))
+        (JR.send _transformer jm_setOutputProperty_2 (OutputKeys.jstatic_INDENT) (JR.get-field f_YES _booleanFactory))
+        (jreturn _transformer))))
+    (define/public (jm_createTransformer_0)
+    (let ([_currentIndent JR.null][_currentIgnoreDeclaration JR.null])
+      (let/ec jreturn
+        (set! _currentIndent 0)
+        (set! _currentIgnoreDeclaration #f)
+        (JR.synchronized this (lambda () (void)
+            (set! _currentIndent (JR.get-field f_indent this))
+            (set! _currentIgnoreDeclaration (JR.get-field f_ignoreDeclaration this))))
+        (jreturn (JR.send this jm_createTransformer_2 _currentIndent _currentIgnoreDeclaration)))))
+    (define/public (jm_format_1 _xmlString)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.send this jm_formatWithTransformer_2 _xmlString (JR.send this jm_createTransformer_0))))))
+    (define/public (jm_formatWithTransformer_2 _xmlString _transformer)
+    (let ([_src JR.null][_document JR.null][_out JR.null])
+      (let/ec jreturn
+        (set! _src (InputSource.jnew_1 (StringReader.jnew_1 _xmlString)))
+        (set! _document (JR.send (JR.send (DocumentBuilderFactory.jm_newInstance_0) jm_newDocumentBuilder_0) jm_parse_1 _src))
+        (set! _out (StringWriter.jnew_0))
+        (JR.send _transformer jm_transform_2 (DOMSource.jnew_1 _document) (StreamResult.jnew_1 _out))
+        (jreturn (JR.send _out jm_toString_0)))))))
+(define (XmlDocumentHelper.jclassValue) XmlDocumentHelper%)
+(JR.registerType "XmlDocumentHelper" XmlDocumentHelper%)
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define XmlDocumentHelper.jcell_instance 'jnone)
+(define (XmlDocumentHelper.jstatic_instance)
+  (when (eq? XmlDocumentHelper.jcell_instance 'jnone) (set! XmlDocumentHelper.jcell_instance (XmlDocumentHelper.jnew_0)))
+  XmlDocumentHelper.jcell_instance)
+(define (XmlDocumentHelper.jsetstatic_instance value) (set! XmlDocumentHelper.jcell_instance value))
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define (XmlDocumentHelper.jinit_0 this)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_INDENT_NUMBER this "indent-number")
+    
+    
+    (let ()
+      (let/ec jreturn
+        (JR.send this jm_init_2 4 #t))))
+(define (XmlDocumentHelper.jnew_0)
+  (define this (new XmlDocumentHelper% [jclass "XmlDocumentHelper"]))
+  (XmlDocumentHelper.jinit_0 this)
+  this)
 
-local XmlDocumentHelper = {}
-XmlDocumentHelper.__index = XmlDocumentHelper
-XmlDocumentHelper.className = "XmlDocumentHelper"
+(define (XmlDocumentHelper.jm_getInstance_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (XmlDocumentHelper.jstatic_instance)))))
 
-function XmlDocumentHelper:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.INDENT_NUMBER = "indent-number"
-    self.indent = 0
-    self.ignoreDeclaration = false
-end
-
-
-function XmlDocumentHelper.getInstance()
-        return XmlDocumentHelper.instance
-end
-
-
-function XmlDocumentHelper.new()
-    local self = setmetatable({}, XmlDocumentHelper)
-    self:_init_fields()
-        self:init(4, true)
-    return self
-end
-
-
-function XmlDocumentHelper:init(indent, ignoreDeclaration)
-        self.indent = indent
-        self.ignoreDeclaration = ignoreDeclaration
-end
-
-
--- throws TransformerConfigurationException
-function XmlDocumentHelper:createTransformer(indent, ignoreDeclaration)
-        local booleanFactory = BooleanFactory.getInstance()
-        local transformerFactory = TransformerFactory.newInstance()
-        transformerFactory:setAttribute(self.INDENT_NUMBER, indent)
-        local transformer = transformerFactory:newTransformer()
-        transformer:setOutputProperty(OutputKeys.ENCODING, CharacterSetData.getInstance().UTF_8)
-        transformer:setOutputProperty(OutputKeys.OMIT_XML_DECLARATION, (function() if ignoreDeclaration then return booleanFactory.YES else return booleanFactory.NO end end)())
-        transformer:setOutputProperty(OutputKeys.INDENT, booleanFactory.YES)
-        return transformer
-end
-
-
--- throws TransformerConfigurationException
--- Java overloaded method: Lua keeps the last definition
-function XmlDocumentHelper:createTransformer()
-        local currentIndent = 0
-        local currentIgnoreDeclaration = false
-        do -- synchronized (self)
-            currentIndent = self.indent
-            currentIgnoreDeclaration = self.ignoreDeclaration
-        end
-        return self:createTransformer(currentIndent, currentIgnoreDeclaration)
-end
+(define (XmlDocumentHelper.jm_toString_1 _document)
+    (let ([_domSource JR.null][_byteArrayOutputStream JR.null][_streamResult JR.null][_copyTransformerFactory JR.null][_copyTransformer JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (raise _e)))])
+            (set! _domSource (DOMSource.jnew_1 _document))
+            (set! _byteArrayOutputStream (ByteArrayOutputStream.jnew_0))
+            (set! _streamResult (StreamResult.jnew_1 _byteArrayOutputStream))
+            (set! _copyTransformerFactory (JR.send (XslHelper.jm_getInstance_0) jm_newTransformerFactory_0))
+            (set! _copyTransformer (JR.send _copyTransformerFactory jm_newTransformer_0))
+            (JR.send _copyTransformer jm_transform_2 _domSource _streamResult)
+            (jreturn (JR.send _byteArrayOutputStream jm_toString_0))))))
 
 
--- throws Exception
-function XmlDocumentHelper:format(xmlString)
-        return self:formatWithTransformer(xmlString, self:createTransformer())
-end
-
-
--- throws Exception
-function XmlDocumentHelper:formatWithTransformer(xmlString, transformer)
-        local src = InputSource.new(StringReader.new(xmlString))
-        local document = DocumentBuilderFactory.newInstance():newDocumentBuilder():parse(src)
-        local out = StringWriter.new()
-        transformer:transform(DOMSource.new(document), StreamResult.new(out))
-        return tostring(out)
-end
-
-
--- throws Exception
-function XmlDocumentHelper.toString(document)
-        local try_ok, try_error = pcall(function()
-            local domSource = DOMSource.new(document)
-            local byteArrayOutputStream = java_byte_array_output_stream()
-            local streamResult = StreamResult.new(byteArrayOutputStream)
-            local copyTransformerFactory = TransformerFactory.newInstance()
-            local copyTransformer = copyTransformerFactory:newTransformer()
-            copyTransformer:transform(domSource, streamResult)
-            return tostring(byteArrayOutputStream)
-        end)
-        if not try_ok then
-            local e = try_error
-            error(e, 0)
-        end
-end
-
-XmlDocumentHelper.instance = XmlDocumentHelper.new()
-
-return XmlDocumentHelper
 

@@ -1,86 +1,84 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.logic.communication.java.vm.stats
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.communication.java.vm.stats
 
--- local HashMap = require("java.util.HashMap")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
-local TableMappingInterface = require("org.allbinary.data.tables.TableMappingInterface")
-local StdUtil = require("org.allbinary.logic.StdUtil")
-local JvmStatistics = require("org.allbinary.logic.communication.java.vm.stats.JvmStatistics")
+(require racket/class racket/lazy-require
+  "../../../../../../../allbinary_java.rkt"
+  "../../../../../../../java/util/HashMap.rkt"
+  "../../../../../../../org/allbinary/data/tables/TableMappingInterface.rkt"
+  "./JvmStatistics.rkt")
+(lazy-require ["../../../../../../../org/allbinary/util/BasicArrayListD.rkt" (BasicArrayListD.jnew_0)])
+(lazy-require ["../../../../../../../org/allbinary/logic/StdUtil.rkt" (StdUtil.jm_getInstance_0)])
+(lazy-require ["./JvmStatisticsData.rkt" (JvmStatisticsData.jstatic_FREE_MEMORY_BYTES JvmStatisticsData.jstatic_FREE_MEMORY_KILOBYTES JvmStatisticsData.jstatic_FREE_MEMORY_MEGABYTES JvmStatisticsData.jstatic_MAX_MEMORY_BYTES JvmStatisticsData.jstatic_MAX_MEMORY_KILOBYTES JvmStatisticsData.jstatic_MAX_MEMORY_MEGABYTES JvmStatisticsData.jstatic_NUMBER_OF_THREADS JvmStatisticsData.jstatic_TOTAL_MEMORY_BYTES JvmStatisticsData.jstatic_TOTAL_MEMORY_KILOBYTES JvmStatisticsData.jstatic_TOTAL_MEMORY_MEGABYTES JvmStatisticsData.jstatic_NAME)])
+(provide (all-defined-out))
+(provide (all-from-out "./JvmStatistics.rkt"))
+(provide (all-from-out "../../../../../../../org/allbinary/data/tables/TableMappingInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define JvmStatisticsMapping%
+  (class JvmStatistics%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.communication.java.vm.stats.JvmStatisticsMapping")
+    (define/public (jm_toHashMap_0)
+    (let ([_hashMap JR.null])
+      (let/ec jreturn
+        (set! _hashMap (JR.send (StdUtil.jm_getInstance_0) jm_createHashMap_0))
+        (JR.send _hashMap jm_put_2 (JvmStatisticsData.jstatic_FREE_MEMORY_BYTES) (JR.send this jm_getFreeMemoryBytesString_0))
+        (JR.send _hashMap jm_put_2 (JvmStatisticsData.jstatic_FREE_MEMORY_KILOBYTES) (JR.send this jm_getFreeMemoryKilobytesString_0))
+        (JR.send _hashMap jm_put_2 (JvmStatisticsData.jstatic_FREE_MEMORY_MEGABYTES) (JR.send this jm_getFreeMemoryMegabytesString_0))
+        (JR.send _hashMap jm_put_2 (JvmStatisticsData.jstatic_MAX_MEMORY_BYTES) (JR.send this jm_getMaxMemoryBytesString_0))
+        (JR.send _hashMap jm_put_2 (JvmStatisticsData.jstatic_MAX_MEMORY_KILOBYTES) (JR.send this jm_getMaxMemoryKilobytesString_0))
+        (JR.send _hashMap jm_put_2 (JvmStatisticsData.jstatic_MAX_MEMORY_MEGABYTES) (JR.send this jm_getMaxMemoryMegabytesString_0))
+        (JR.send _hashMap jm_put_2 (JvmStatisticsData.jstatic_NUMBER_OF_THREADS) (JR.send this jm_getNumberOfThreadsString_0))
+        (JR.send _hashMap jm_put_2 (JvmStatisticsData.jstatic_TOTAL_MEMORY_BYTES) (JR.send this jm_getTotalMemoryBytesString_0))
+        (JR.send _hashMap jm_put_2 (JvmStatisticsData.jstatic_TOTAL_MEMORY_KILOBYTES) (JR.send this jm_getTotalMemoryKilobytesString_0))
+        (JR.send _hashMap jm_put_2 (JvmStatisticsData.jstatic_TOTAL_MEMORY_MEGABYTES) (JR.send this jm_getTotalMemoryMegabytesString_0))
+        (jreturn _hashMap))))
+    (define/public (jm_getKey_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JvmStatisticsData.jstatic_NAME)))))
+    (define/public (jm_toVector_0)
+    (let ([_vector JR.null])
+      (let/ec jreturn
+        (set! _vector (BasicArrayListD.jnew_0))
+        (JR.send _vector jm_add_1 (JR.send this jm_getFreeMemoryBytesString_0))
+        (JR.send _vector jm_add_1 (JR.send this jm_getFreeMemoryKilobytesString_0))
+        (JR.send _vector jm_add_1 (JR.send this jm_getFreeMemoryMegabytesString_0))
+        (JR.send _vector jm_add_1 (JR.send this jm_getMaxMemoryBytesString_0))
+        (JR.send _vector jm_add_1 (JR.send this jm_getMaxMemoryKilobytesString_0))
+        (JR.send _vector jm_add_1 (JR.send this jm_getMaxMemoryMegabytesString_0))
+        (JR.send _vector jm_add_1 (JR.send this jm_getNumberOfThreadsString_0))
+        (JR.send _vector jm_add_1 (JR.send this jm_getTotalMemoryBytesString_0))
+        (JR.send _vector jm_add_1 (JR.send this jm_getTotalMemoryKilobytesString_0))
+        (JR.send _vector jm_add_1 (JR.send this jm_getTotalMemoryMegabytesString_0))
+        (jreturn _vector))))))
+(define (JvmStatisticsMapping.jclassValue) JvmStatisticsMapping%)
+(JR.registerType "JvmStatisticsMapping" JvmStatisticsMapping%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! JvmStatisticsMapping% JvmStatistics% #f)
 
-local JvmStatisticsMapping = {}
-JvmStatisticsMapping.__index = JvmStatisticsMapping
-JvmStatisticsMapping.className = "JvmStatisticsMapping"
-setmetatable(JvmStatisticsMapping, {__index = JvmStatistics})
-
-
-function JvmStatisticsMapping.new()
-    local self = setmetatable(JvmStatistics.new(), JvmStatisticsMapping)
-        -- super(...) made self above
-    return self
-end
+(define (JvmStatisticsMapping.jinit_0 this)
+  (JvmStatistics.jinit_0 this)
+    (let ()
+      (let/ec jreturn
+        (void))))
+(define (JvmStatisticsMapping.jnew_0)
+  (JR.clinitChain JvmStatistics%)
+  (define this (new JvmStatisticsMapping% [jclass "JvmStatisticsMapping"]))
+  (JvmStatisticsMapping.jinit_0 this)
+  this)
 
 
-function JvmStatisticsMapping:toHashMap()
-        local hashMap = StdUtil.getInstance():createHashMap()
-        hashMap:put(JvmStatisticsData.FREE_MEMORY_BYTES, self:getFreeMemoryBytesString())
-        hashMap:put(JvmStatisticsData.FREE_MEMORY_KILOBYTES, self:getFreeMemoryKilobytesString())
-        hashMap:put(JvmStatisticsData.FREE_MEMORY_MEGABYTES, self:getFreeMemoryMegabytesString())
-        hashMap:put(JvmStatisticsData.MAX_MEMORY_BYTES, self:getMaxMemoryBytesString())
-        hashMap:put(JvmStatisticsData.MAX_MEMORY_KILOBYTES, self:getMaxMemoryKilobytesString())
-        hashMap:put(JvmStatisticsData.MAX_MEMORY_MEGABYTES, self:getMaxMemoryMegabytesString())
-        hashMap:put(JvmStatisticsData.NUMBER_OF_THREADS, self:getNumberOfThreadsString())
-        hashMap:put(JvmStatisticsData.TOTAL_MEMORY_BYTES, self:getTotalMemoryBytesString())
-        hashMap:put(JvmStatisticsData.TOTAL_MEMORY_KILOBYTES, self:getTotalMemoryKilobytesString())
-        hashMap:put(JvmStatisticsData.TOTAL_MEMORY_MEGABYTES, self:getTotalMemoryMegabytesString())
-        return hashMap
-end
-
-
--- throws Exception
-function JvmStatisticsMapping:getKey()
-        return JvmStatisticsData.NAME
-end
-
-
--- throws Exception
-function JvmStatisticsMapping:toVector()
-        local vector = BasicArrayListD.new()
-        vector:add(self:getFreeMemoryBytesString())
-        vector:add(self:getFreeMemoryKilobytesString())
-        vector:add(self:getFreeMemoryMegabytesString())
-        vector:add(self:getMaxMemoryBytesString())
-        vector:add(self:getMaxMemoryKilobytesString())
-        vector:add(self:getMaxMemoryMegabytesString())
-        vector:add(self:getNumberOfThreadsString())
-        vector:add(self:getTotalMemoryBytesString())
-        vector:add(self:getTotalMemoryKilobytesString())
-        vector:add(self:getTotalMemoryMegabytesString())
-        return vector
-end
-
-return JvmStatisticsMapping
 

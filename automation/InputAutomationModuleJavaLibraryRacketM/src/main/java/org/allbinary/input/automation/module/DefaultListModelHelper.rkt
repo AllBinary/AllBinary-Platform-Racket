@@ -1,76 +1,68 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.input.automation.module
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.input.automation.module
 
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
--- local swing = require("javax.swing")
-local StdUtil = require("org.allbinary.logic.StdUtil")
+(require racket/class racket/lazy-require
+  "../../../../../allbinary_java.rkt")
+(lazy-require ["../../../../../org/allbinary/util/BasicArrayListD.rkt" (BasicArrayListD.jnew_0)])
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define DefaultListModelHelper%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.input.automation.module.DefaultListModelHelper")
+    (field [f_defaultListModel JR.null])
+    (field [f_vector JR.null])
+    (define/public (jm_initDefaultModelList_0)
+    (let ([_size JR.null][_moduleName JR.null][_index JR.null])
+      (let/ec jreturn
+        (JR.set-field! f_defaultListModel this (DefaultListModel.jnew_0))
+        (set! _size (JR.send (JR.get-field f_vector this) jm_size_0))
+        (begin
+            (set! _index 0)
+            (let/ec jbreak (let jloop () (when (< _index _size)
+                (let/ec jcontinue
+            (set! _moduleName (JR.send (JR.get-field f_vector this) jm_get_1 _index))
+            (JR.send (JR.get-field f_defaultListModel this) jm_addElement_1 _moduleName))
+                (set! _index (JR.i32 (+ _index 1))) (jloop))))))))
+    (define/public (jm_getListModel_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_defaultListModel this)))))
+    (define/public (jm_add_1 _string)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_vector this) jm_add_1 _string))))
+    (define/public (jm_remove_1 _string)
+    (let ()
+      (let/ec jreturn
+        (JR.send (JR.get-field f_vector this) jm_remove_1 _string))))))
+(define (DefaultListModelHelper.jclassValue) DefaultListModelHelper%)
+(JR.registerType "DefaultListModelHelper" DefaultListModelHelper%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local DefaultListModelHelper = {}
-DefaultListModelHelper.__index = DefaultListModelHelper
-DefaultListModelHelper.className = "DefaultListModelHelper"
-
-function DefaultListModelHelper:_init_fields()
-    self.defaultListModel = nil
-    self.vector = nil
-end
-
-
-function DefaultListModelHelper.new()
-    local self = setmetatable({}, DefaultListModelHelper)
-    self:_init_fields()
-        self.vector = BasicArrayListD.new()
-        self.defaultListModel = DefaultListModel.new()
-    return self
-end
-
-
-function DefaultListModelHelper:initDefaultModelList()
-        self.defaultListModel = DefaultListModel.new()
-        local size = self.vector:size()
-        for index = 0, size - 1 do
-            local moduleName = self.vector:get(index)
-            self.defaultListModel:addElement(moduleName)
-        end
-end
-
-
-function DefaultListModelHelper:getListModel()
-        return self.defaultListModel
-end
-
-
-function DefaultListModelHelper:add(string)
-        self.vector:add(string)
-end
+(define (DefaultListModelHelper.jinit_0 this)
+    
+    
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_vector this (BasicArrayListD.jnew_0))
+        (JR.set-field! f_defaultListModel this (DefaultListModel.jnew_0)))))
+(define (DefaultListModelHelper.jnew_0)
+  (define this (new DefaultListModelHelper% [jclass "DefaultListModelHelper"]))
+  (DefaultListModelHelper.jinit_0 this)
+  this)
 
 
-function DefaultListModelHelper:remove(string)
-        self.vector:remove(string)
-end
-
-return DefaultListModelHelper
 

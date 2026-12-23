@@ -1,49 +1,50 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2022 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.thread
+#lang racket/base
+;; 
+;; AllBinary Open License Version 1 
+;; Copyright (c) 2022 AllBinary 
+;;  
+;; By agreeing to this license you and any business entity you represent are 
+;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;  
+;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;  
+;; Created By: Travis Berthelot 
+;;   
+;; Generated Code Do Not Modify
+;; package org.allbinary.thread
+
+(require racket/class racket/lazy-require
+  "../../../allbinary_java.rkt")
+(provide (all-defined-out))
+
+(define BaseImageLoadingProcessor%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.thread.BaseImageLoadingProcessor")
+    (define/public (jm_runTask_0)
+    (let ()
+      (let/ec jreturn (void))))))
+(define (BaseImageLoadingProcessor.jclassValue) BaseImageLoadingProcessor%)
+(JR.registerType "BaseImageLoadingProcessor" BaseImageLoadingProcessor%)
+
+(define BaseImageLoadingProcessor.jcell_instance 'jnone)
+(define (BaseImageLoadingProcessor.jstatic_instance)
+  (when (eq? BaseImageLoadingProcessor.jcell_instance 'jnone) (set! BaseImageLoadingProcessor.jcell_instance (BaseImageLoadingProcessor.jnew_0)))
+  BaseImageLoadingProcessor.jcell_instance)
+(define (BaseImageLoadingProcessor.jsetstatic_instance value) (set! BaseImageLoadingProcessor.jcell_instance value))
+
+(define (BaseImageLoadingProcessor.jinit_0 this)
+  (void))
+(define (BaseImageLoadingProcessor.jnew_0)
+  (define this (new BaseImageLoadingProcessor% [jclass "BaseImageLoadingProcessor"]))
+  (BaseImageLoadingProcessor.jinit_0 this)
+  this)
+
+(define (BaseImageLoadingProcessor.jm_getInstance_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (BaseImageLoadingProcessor.jstatic_instance)))))
 
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
-
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local BaseImageLoadingProcessor = {}
-BaseImageLoadingProcessor.__index = BaseImageLoadingProcessor
-BaseImageLoadingProcessor.className = "BaseImageLoadingProcessor"
-
-function BaseImageLoadingProcessor.new()
-    local self = setmetatable({}, BaseImageLoadingProcessor)
-    return self
-end
-
-
-function BaseImageLoadingProcessor.getInstance()
-        return BaseImageLoadingProcessor.instance
-end
-
-
-function BaseImageLoadingProcessor:runTask()
-end
-
-BaseImageLoadingProcessor.instance = BaseImageLoadingProcessor.new()
-
-return BaseImageLoadingProcessor
 

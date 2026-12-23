@@ -23,6 +23,7 @@
 (define NullPathFindingLayer%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.layer.NullPathFindingLayer")
     (define/public (jm_getName_0)
     (let ()
       (let/ec jreturn
@@ -160,6 +161,7 @@
       (let/ec jreturn
         (raise (JR.newException "RuntimeException")))))))
 (define (NullPathFindingLayer.jclassValue) NullPathFindingLayer%)
+(JR.registerType "NullPathFindingLayer" NullPathFindingLayer%)
 
 (define NullPathFindingLayer.jcell_NULL_PATH_FINDING_LAYER 'jnone)
 (define (NullPathFindingLayer.jstatic_NULL_PATH_FINDING_LAYER)

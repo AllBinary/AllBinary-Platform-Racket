@@ -1,171 +1,160 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package views.admin.orderhistory
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package views.admin.orderhistory
 
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
--- local HttpServletRequest = require("javax.servlet.http.HttpServletRequest")
-local UserData = require("org.allbinary.business.user.UserData")
-local OrderData = require("org.allbinary.business.user.commerce.inventory.order.OrderData")
-local OrderHistory = require("org.allbinary.business.user.commerce.inventory.order.OrderHistory")
-local OrderHistoryData = require("org.allbinary.business.user.commerce.inventory.order.OrderHistoryData")
-local UserName = require("org.allbinary.business.user.username.UserName")
-local OrderHistoryEntity = require("org.allbinary.data.tables.user.commerce.inventory.order.OrderHistoryEntity")
-local DomNodeInterface = require("org.allbinary.data.tree.dom.DomNodeInterface")
-local ModDomHelper = require("org.allbinary.data.tree.dom.ModDomHelper")
-local GLOBALS2 = require("org.allbinary.globals.GLOBALS2")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local ValidationComponentInterface = require("org.allbinary.logic.control.validate.ValidationComponentInterface")
-local TransformInfoInterface = require("org.allbinary.logic.visual.transform.info.TransformInfoInterface")
-local Document = require("org.w3c.dom.Document")
-local Node = require("org.w3c.dom.Node")
-local HttpStoreComponentView = require("views.business.context.modules.storefront.HttpStoreComponentView")
+(require racket/class racket/lazy-require
+  "../../../allbinary_java.rkt"
+  "../../../org/allbinary/data/tree/dom/DomNodeInterface.rkt"
+  "../../../org/allbinary/logic/control/validate/ValidationComponentInterface.rkt"
+  "../../../views/business/context/modules/storefront/HttpStoreComponentView.rkt"
+  "../../../java/lang/Boolean.rkt")
+(lazy-require ["../../../org/allbinary/business/user/UserData.rkt" (UserData.jstatic_USERNAME)])
+(lazy-require ["../../../org/allbinary/business/user/commerce/inventory/order/OrderData.rkt" (OrderData.jstatic_ORDERS)])
+(lazy-require ["../../../org/allbinary/business/user/commerce/inventory/order/OrderHistoryData.rkt" (OrderHistoryData.jstatic_PREPROCESSINGNAME OrderHistoryData.jstatic_PREPROCESSING OrderHistoryData.jstatic_PROCESSINGNAME OrderHistoryData.jstatic_PROCESSING OrderHistoryData.jstatic_CANCELLEDNAME OrderHistoryData.jstatic_CANCELLED OrderHistoryData.jstatic_PARTIALLYSHIPPEDNAME OrderHistoryData.jstatic_PARTIALLYSHIPPED OrderHistoryData.jstatic_SHIPPEDNAME OrderHistoryData.jstatic_SHIPPED)])
+(lazy-require ["../../../org/allbinary/business/user/username/UserName.rkt" (UserName.jm_getInstance_0)])
+(lazy-require ["../../../org/allbinary/data/tables/user/commerce/inventory/order/OrderHistoryEntity.rkt" (OrderHistoryEntity.jnew_0)])
+(lazy-require ["../../../org/allbinary/data/tree/dom/ModDomHelper.rkt" (ModDomHelper.jm_createNameValueNodes_3)])
+(lazy-require ["../../../org/allbinary/globals/GLOBALS2.rkt" (GLOBALS2.jstatic_VIEWNAME GLOBALS2.jstatic_VIEW)])
+(lazy-require ["../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.rkt" (LogConfigTypeFactory.jm_getInstance_0)])
+(lazy-require ["../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.rkt" (LogConfigTypes.jstatic_LOGGING)])
+(provide (all-defined-out))
+(provide (all-from-out "../../../views/business/context/modules/storefront/HttpStoreComponentView.rkt"))
+(provide (all-from-out "../../../org/allbinary/logic/control/validate/ValidationComponentInterface.rkt"))
+(provide (all-from-out "../../../org/allbinary/data/tree/dom/DomNodeInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define UserNameOrderHistoryView%
+  (class HttpStoreComponentView%
+    (super-new)
+    (define/override (jm_getClass_0) "views.admin.orderhistory.UserNameOrderHistoryView")
+    (field [f_request JR.null])
+    (field [f_userName JR.null])
+    (field [f_shipped JR.null])
+    (field [f_partiallyShipped JR.null])
+    (field [f_processing JR.null])
+    (field [f_preprocessing JR.null])
+    (field [f_cancelled JR.null])
+    (field [f_ON JR.null])
+    (define/public (jm_addDomNodeInterfaces_0)
+    (let ()
+      (let/ec jreturn
+        (JR.send this jm_addDomNodeInterface_1 this))))
+    (define/override (jm_view_0)
+    (let ()
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_TAGHELPERERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this "view()" _e)))
+            (raise _e)))])
+            (JR.send this jm_addDomNodeInterfaces_0)
+            (jreturn (super jm_view_0))))))
+    (define/public (jm_toXmlNode_1 _document)
+    (let ([_node JR.null][_orderHistoryEntity JR.null][_orderReviewVector JR.null][_size JR.null][_orderHistory JR.null][_orderHistoryNode JR.null][_orderNode JR.null][_index JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_XSLLOGGINGERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_FAILURE (JR.get-field f_commonStrings this)) this "toXmlNode" _e)))
+            (jreturn JR.null)))])
+            (set! _node (JR.send _document jm_createElement_1 (OrderData.jstatic_ORDERS)))
+            (set! _orderHistoryEntity (OrderHistoryEntity.jnew_0))
+            (set! _orderReviewVector (JR.send _orderHistoryEntity jm_getOrders_1 (JR.get-field f_userName this)))
+            (set! _size (JR.send _orderReviewVector jm_size_0))
+            (begin
+                (set! _index 0)
+                (let/ec jbreak (let jloop () (when (< _index _size)
+                    (let/ec jcontinue
+                (set! _orderHistory (JR.send _orderReviewVector jm_get_1 _index))
+                (set! _orderHistoryNode (JR.send _orderHistory jm_toXmlNode_1 _document))
+                (set! _orderNode (JR.send _document jm_createElement_1 (JR.send _orderHistory jm_getPaymentMethod_0)))
+                (JR.send _node jm_appendChild_1 (JR.send _orderHistory jm_toXmlNode_1 _document)))
+                    (set! _index (JR.i32 (+ _index 1))) (jloop)))))
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_VIEW (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_putF_3 "Attempt to View a users order history" this "view")))
+            (JR.send _node jm_appendChild_1 (ModDomHelper.jm_createNameValueNodes_3 _document (OrderHistoryData.jstatic_PREPROCESSINGNAME) (OrderHistoryData.jstatic_PREPROCESSING)))
+            (JR.send _node jm_appendChild_1 (ModDomHelper.jm_createNameValueNodes_3 _document (OrderHistoryData.jstatic_PROCESSINGNAME) (OrderHistoryData.jstatic_PROCESSING)))
+            (JR.send _node jm_appendChild_1 (ModDomHelper.jm_createNameValueNodes_3 _document (OrderHistoryData.jstatic_CANCELLEDNAME) (OrderHistoryData.jstatic_CANCELLED)))
+            (JR.send _node jm_appendChild_1 (ModDomHelper.jm_createNameValueNodes_3 _document (OrderHistoryData.jstatic_PARTIALLYSHIPPEDNAME) (OrderHistoryData.jstatic_PARTIALLYSHIPPED)))
+            (JR.send _node jm_appendChild_1 (ModDomHelper.jm_createNameValueNodes_3 _document (OrderHistoryData.jstatic_SHIPPEDNAME) (OrderHistoryData.jstatic_SHIPPED)))
+            (JR.send _node jm_appendChild_1 (ModDomHelper.jm_createNameValueNodes_3 _document (GLOBALS2.jstatic_VIEWNAME) (GLOBALS2.jstatic_VIEW)))
+            (jreturn _node)))))
+    (define/public (jm_isValid_0)
+    (let ()
+      (let/ec jreturn
+        (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_VIEW (LogConfigTypeFactory.jm_getInstance_0)))
+            (begin
+            (JR.send (JR.get-field f_logUtil this) jm_putF_3 "Started" this (JR.get-field f_IS_VALID (JR.get-field f_commonStrings this)))))
+        (when (eq? (JR.send (UserName.jm_getInstance_0) jm_isValid_1 (JR.get-field f_userName this)) #t)
+            (begin
+            (jreturn #t)))
+        (jreturn #f))))
+    (define/public (jm_toValidationInfoDoc_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn JR.null))))
+    (define/public (jm_toValidationInfoNode_1 _document)
+    (let ()
+      (let/ec jreturn
+        (jreturn JR.null))))
+    (define/public (jm_validationInfo_0)
+    (let ()
+      (let/ec jreturn
+        (when (JR.null? (JR.get-field f_userName this))
+            (begin
+            (jreturn "No User Name Specified<br />")))
+        (when (eq? (JR.send (UserName.jm_getInstance_0) jm_isValid_1 (JR.get-field f_userName this)) #f)
+            (begin
+            (jreturn "Invalid User Name<br />")))
+        (jreturn "Unknown Error<br />"))))
+    (define/override (jm_getTransformInfoInterface_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (super jm_getTransformInfoInterface_0)))))))
+(define (UserNameOrderHistoryView.jclassValue) UserNameOrderHistoryView%)
+(JR.registerType "UserNameOrderHistoryView" UserNameOrderHistoryView%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! UserNameOrderHistoryView% HttpStoreComponentView% #f)
 
-local UserNameOrderHistoryView = {}
-UserNameOrderHistoryView.__index = UserNameOrderHistoryView
-UserNameOrderHistoryView.className = "UserNameOrderHistoryView"
-setmetatable(UserNameOrderHistoryView, {__index = HttpStoreComponentView})
-
-function UserNameOrderHistoryView:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.request = nil
-    self.userName = nil
-    self.shipped = nil
-    self.partiallyShipped = nil
-    self.processing = nil
-    self.preprocessing = nil
-    self.cancelled = nil
-    self.ON = "on"
-end
-
-
-function UserNameOrderHistoryView.new(transformInfoInterface)
-    local self = setmetatable(HttpStoreComponentView.new(transformInfoInterface), UserNameOrderHistoryView)
-    self:_init_fields()
-        -- super(...) made self above
-        self.request = self:getPageContext():getRequest()
-        self.userName = self.request:getParameter(UserData.USERNAME)
-        self.preprocessing = self.request:getParameter(OrderHistoryData.PREPROCESSINGNAME)
-        self.shipped = self.request:getParameter(OrderHistoryData.SHIPPEDNAME)
-        self.partiallyShipped = self.request:getParameter(OrderHistoryData.PARTIALLYSHIPPEDNAME)
-        self.processing = self.request:getParameter(OrderHistoryData.PROCESSINGNAME)
-        self.cancelled = self.request:getParameter(OrderHistoryData.CANCELLEDNAME)
-    return self
-end
-
-
-function UserNameOrderHistoryView:addDomNodeInterfaces()
-        self:addDomNodeInterface(self)
-end
-
-
--- throws Exception
-function UserNameOrderHistoryView:view()
-        local try_ok, try_error = pcall(function()
-            self:addDomNodeInterfaces()
-            return HttpStoreComponentView.view(self)
-        end)
-        if not try_ok then
-            local e = try_error
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().TAGHELPERERROR) then
-                self.logUtil:put(self.commonStrings.EXCEPTION, self, "view()", e)
-            end
-            error(e, 0)
-        end
-end
-
-
-function UserNameOrderHistoryView:toXmlNode(document)
-        local try_ok, try_error = pcall(function()
-            local node = document:createElement(OrderData.ORDERS)
-            local orderHistoryEntity = OrderHistoryEntity.new()
-            local orderReviewVector = orderHistoryEntity:getOrders(self.userName)
-            local size = orderReviewVector:size()
-            for index = 0, size - 1 do
-                local orderHistory = orderReviewVector:get(index)
-                local orderHistoryNode = orderHistory:toXmlNode(document)
-                local orderNode = document:createElement(orderHistory:getPaymentMethod())
-                node:appendChild(orderHistory:toXmlNode(document))
-            end
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().VIEW) then
-                self.logUtil:putF("Attempt to View a users order history", self, "view")
-            end
-            node:appendChild(ModDomHelper.createNameValueNodes(document, OrderHistoryData.PREPROCESSINGNAME, OrderHistoryData.PREPROCESSING))
-            node:appendChild(ModDomHelper.createNameValueNodes(document, OrderHistoryData.PROCESSINGNAME, OrderHistoryData.PROCESSING))
-            node:appendChild(ModDomHelper.createNameValueNodes(document, OrderHistoryData.CANCELLEDNAME, OrderHistoryData.CANCELLED))
-            node:appendChild(ModDomHelper.createNameValueNodes(document, OrderHistoryData.PARTIALLYSHIPPEDNAME, OrderHistoryData.PARTIALLYSHIPPED))
-            node:appendChild(ModDomHelper.createNameValueNodes(document, OrderHistoryData.SHIPPEDNAME, OrderHistoryData.SHIPPED))
-            node:appendChild(ModDomHelper.createNameValueNodes(document, self.GLOBALS2.VIEWNAME, self.GLOBALS2.VIEW))
-            return node
-        end)
-        if not try_ok then
-            local e = try_error
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().XSLLOGGINGERROR) then
-                self.logUtil:put(self.commonStrings.FAILURE, self, "toXmlNode", e)
-            end
-            return nil
-        end
-end
-
-
-function UserNameOrderHistoryView:isValid()
-        if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().VIEW) then
-            self.logUtil:putF("Started", self, self.commonStrings.IS_VALID)
-        end
-        if UserName.getInstance():isValid(self.userName) == true then
-            return true
-        end
-        return false
-end
-
-
-function UserNameOrderHistoryView:toValidationInfoDoc()
-        return nil
-end
-
-
-function UserNameOrderHistoryView:toValidationInfoNode(document)
-        return nil
-end
-
-
-function UserNameOrderHistoryView:validationInfo()
-        if self.userName == nil then
-            return "No User Name Specified<br />"
-        end
-        if UserName.getInstance():isValid(self.userName) == false then
-            return "Invalid User Name<br />"
-        end
-        return "Unknown Error<br />"
-end
+(define (UserNameOrderHistoryView.jinit_1 this _transformInfoInterface)
+  (HttpStoreComponentView.jinit_1 this _transformInfoInterface)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    
+    
+    
+    
+    
+    
+    
+    (set-field! f_ON this "on")
+    (let ()
+      (let/ec jreturn
+        (void)
+        (JR.set-field! f_request this (JR.send (JR.send this jm_getPageContext_0) jm_getRequest_0))
+        (JR.set-field! f_userName this (JR.send (JR.get-field f_request this) jm_getParameter_1 (UserData.jstatic_USERNAME)))
+        (JR.set-field! f_preprocessing this (JR.send (JR.get-field f_request this) jm_getParameter_1 (OrderHistoryData.jstatic_PREPROCESSINGNAME)))
+        (JR.set-field! f_shipped this (JR.send (JR.get-field f_request this) jm_getParameter_1 (OrderHistoryData.jstatic_SHIPPEDNAME)))
+        (JR.set-field! f_partiallyShipped this (JR.send (JR.get-field f_request this) jm_getParameter_1 (OrderHistoryData.jstatic_PARTIALLYSHIPPEDNAME)))
+        (JR.set-field! f_processing this (JR.send (JR.get-field f_request this) jm_getParameter_1 (OrderHistoryData.jstatic_PROCESSINGNAME)))
+        (JR.set-field! f_cancelled this (JR.send (JR.get-field f_request this) jm_getParameter_1 (OrderHistoryData.jstatic_CANCELLEDNAME))))))
+(define (UserNameOrderHistoryView.jnew_1 _transformInfoInterface)
+  (JR.clinitChain HttpStoreComponentView%)
+  (define this (new UserNameOrderHistoryView% [jclass "UserNameOrderHistoryView"]))
+  (UserNameOrderHistoryView.jinit_1 this _transformInfoInterface)
+  this)
 
 
--- throws Exception
-function UserNameOrderHistoryView:getTransformInfoInterface()
-        return HttpStoreComponentView.getTransformInfoInterface(self)
-end
-
-return UserNameOrderHistoryView
 

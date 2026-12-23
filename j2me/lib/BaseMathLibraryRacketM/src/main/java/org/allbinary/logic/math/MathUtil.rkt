@@ -39,16 +39,16 @@
       (let/ec jreturn
         (when (= _x 0)
             (begin
-            (jreturn (JR.toDouble 0.0))))
+            (jreturn (JR.toDouble (JR.f32 0.0)))))
         (when (< _x 0)
             (begin
-            (jreturn (JR.toDouble (- 1.0)))))
+            (jreturn (JR.toDouble (- (JR.f32 1.0))))))
         (set! _result (JR.toDouble _x))
         (begin
             (set! _index 0)
             (let/ec jbreak (let jloop () (when (< _index (JR.get-field f_ACCURACY this))
                 (let/ec jcontinue
-            (set! _result (/ (+ _result (/ (JR.toDouble _x) _result)) 2.0)))
+            (set! _result (/ (+ _result (JR.fdiv (JR.toDouble _x) _result)) 2.0)))
                 (set! _index (JR.i32 (+ _index 1))) (jloop)))))
         (jreturn _result))))
     (define/public (jm_abs_1 _value)

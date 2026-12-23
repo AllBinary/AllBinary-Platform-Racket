@@ -1,162 +1,113 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.logic.communication.http.request
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.communication.http.request
 
--- local RequestDispatcher = require("javax.servlet.RequestDispatcher")
--- local ServletException = require("javax.servlet.ServletException")
--- local HttpServletRequest = require("javax.servlet.http.HttpServletRequest")
--- local HttpServletResponse = require("javax.servlet.http.HttpServletResponse")
--- local JspTagException = require("javax.servlet.jsp.JspTagException")
--- local PageContext = require("javax.servlet.jsp.PageContext")
-local FREEBLISKET_PATH_GLOBALS = require("org.allbinary.globals.FREEBLISKET_PATH_GLOBALS")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local LogConfigTypeFactory = require("org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory")
-local LogConfigTypes = require("org.allbinary.logic.communication.log.config.type.LogConfigTypes")
+(require racket/class racket/lazy-require
+  "../../../../../../allbinary_java.rkt")
+(lazy-require ["../../../../../../org/allbinary/globals/FREEBLISKET_PATH_GLOBALS.rkt" (FREEBLISKET_PATH_GLOBALS.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.rkt" (LogConfigTypeFactory.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.rkt" (LogConfigTypes.jstatic_LOGGING)])
+(provide (all-defined-out))
 
--- Java library Throwable. tostring gives the message like Java getMessage.
-local function java_exception(className, message, cause)
-    if cause == nil and type(message) == "table" then
-        cause = message
-        message = tostring(message)
-    end
-    local exception = {className = className, message = message, cause = cause}
-    function exception:getMessage() return self.message end
-    function exception:getCause() return self.cause end
-    function exception:printStackTrace() print(debug.traceback(tostring(self))) end
-    return setmetatable(exception, {__tostring = function(self) if self.message ~= nil then return tostring(self.message) end return self.className end})
-end
+(define AbResponseHandler%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.communication.http.request.AbResponseHandler")
+    (field [f_logUtil JR.null])))
+(define (AbResponseHandler.jclassValue) AbResponseHandler%)
+(JR.registerType "AbResponseHandler" AbResponseHandler%)
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define (AbResponseHandler.jinit_0 this)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (let ()
+      (let/ec jreturn (void))))
+(define (AbResponseHandler.jnew_0)
+  (define this (new AbResponseHandler% [jclass "AbResponseHandler"]))
+  (AbResponseHandler.jinit_0 this)
+  this)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define (AbResponseHandler.jm_sendJspTagRedirect_2 _pageContext _e)
+    (let ([_logUtil JR.null])
+      (let/ec jreturn
+        (set! _logUtil (LogUtil.jm_getInstance_0))
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e2 (JR.caughtThrowable jerror)])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_LICENSINGERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send _logUtil jm_put_4 "Exception in Redirect Handling" "AbResponseHandler" "sendJspRedirect" _e)))
+            (raise (JspTagException.jnew_0))))])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_JSPTAGERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send _logUtil jm_put_4 "Jsp Tag Exception" "AbResponseHandler" "sendJspRedirect()" _e)))
+            (AbResponseHandler.jm_sendRedirect_2 _pageContext (JR.get-field f_ERRORPAGE (FREEBLISKET_PATH_GLOBALS.jm_getInstance_0)))))))
 
-local AbResponseHandler = {}
-AbResponseHandler.__index = AbResponseHandler
-AbResponseHandler.className = "AbResponseHandler"
+(define (AbResponseHandler.jm_sendServletRedirect_2 _pageContext _e)
+    (let ([_logUtil JR.null])
+      (let/ec jreturn
+        (set! _logUtil (LogUtil.jm_getInstance_0))
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e2 (JR.caughtThrowable jerror)])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_LICENSINGERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send _logUtil jm_put_4 "Exception in Redirect Handling" "AbResponseHandler" "sendJspRedirect" _e)))
+            (raise (ServletException.jnew_0))))])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_JSPTAGERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send _logUtil jm_put_4 "Jsp Tag Exception" "AbResponseHandler" "sendJspRedirect()" _e)))
+            (AbResponseHandler.jm_sendRedirect_2 _pageContext (JR.get-field f_ERRORPAGE (FREEBLISKET_PATH_GLOBALS.jm_getInstance_0)))))))
 
-function AbResponseHandler:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-end
+(define (AbResponseHandler.jm_sendJspTagLicensingRedirect_2 _pageContext _e)
+    (let ([_logUtil JR.null])
+      (let/ec jreturn
+        (set! _logUtil (LogUtil.jm_getInstance_0))
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e2 (JR.caughtThrowable jerror)])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_LICENSINGERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send _logUtil jm_put_4 "Exception in Redirect Handling" "AbResponseHandler" "sendJspTagLicensingRedirect" _e)))
+            (raise (JspTagException.jnew_0))))])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_JSPTAGERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send _logUtil jm_put_4 "Licensing Exception" "AbResponseHandler" "sendJspTagLicensingRedirect()" _e)))
+            (AbResponseHandler.jm_sendRedirect_2 _pageContext (JR.get-field f_LICENSEERRORPAGE (FREEBLISKET_PATH_GLOBALS.jm_getInstance_0)))))))
 
+(define (AbResponseHandler.jm_sendServletLicensingRedirect_2 _pageContext _e)
+    (let ([_logUtil JR.null])
+      (let/ec jreturn
+        (set! _logUtil (LogUtil.jm_getInstance_0))
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e2 (JR.caughtThrowable jerror)])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_LICENSINGERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send _logUtil jm_put_4 "Exception in Redirect Handling" "AbResponseHandler" "sendServletLicensingRedirect" _e)))
+            (raise (ServletException.jnew_0))))])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_JSPTAGERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send _logUtil jm_put_4 "Licensing Exception" "AbResponseHandler" "sendServletLicensingRedirect()" _e)))
+            (AbResponseHandler.jm_sendRedirect_2 _pageContext (JR.get-field f_LICENSEERRORPAGE (FREEBLISKET_PATH_GLOBALS.jm_getInstance_0)))))))
 
-function AbResponseHandler.new()
-    local self = setmetatable({}, AbResponseHandler)
-    self:_init_fields()
-    return self
-end
-
-
--- throws JspTagException
-function AbResponseHandler.sendJspTagRedirect(pageContext, e)
-        local logUtil = LogUtil.getInstance()
-        local try_ok, try_error = pcall(function()
-            if LogConfigTypes.LOGGING:contains(LogConfigTypeFactory.getInstance().JSPTAGERROR) then
-                logUtil:put("Jsp Tag Exception", "AbResponseHandler", "sendJspRedirect()", e)
-            end
-            AbResponseHandler.sendRedirect(pageContext, self.FREEBLISKET_PATH_GLOBALS:getInstance().ERRORPAGE)
-        end)
-        if not try_ok then
-            local e2 = try_error
-            if LogConfigTypes.LOGGING:contains(LogConfigTypeFactory.getInstance().LICENSINGERROR) then
-                logUtil:put("Exception in Redirect Handling", "AbResponseHandler", "sendJspRedirect", e)
-            end
-            error(java_exception("JspTagException"), 0)
-        end
-end
-
-
--- throws ServletException
-function AbResponseHandler.sendServletRedirect(pageContext, e)
-        local logUtil = LogUtil.getInstance()
-        local try_ok, try_error = pcall(function()
-            if LogConfigTypes.LOGGING:contains(LogConfigTypeFactory.getInstance().JSPTAGERROR) then
-                logUtil:put("Jsp Tag Exception", "AbResponseHandler", "sendJspRedirect()", e)
-            end
-            AbResponseHandler.sendRedirect(pageContext, self.FREEBLISKET_PATH_GLOBALS:getInstance().ERRORPAGE)
-        end)
-        if not try_ok then
-            local e2 = try_error
-            if LogConfigTypes.LOGGING:contains(LogConfigTypeFactory.getInstance().LICENSINGERROR) then
-                logUtil:put("Exception in Redirect Handling", "AbResponseHandler", "sendJspRedirect", e)
-            end
-            error(java_exception("ServletException"), 0)
-        end
-end
-
-
--- throws JspTagException
-function AbResponseHandler.sendJspTagLicensingRedirect(pageContext, e)
-        local logUtil = LogUtil.getInstance()
-        local try_ok, try_error = pcall(function()
-            if LogConfigTypes.LOGGING:contains(LogConfigTypeFactory.getInstance().JSPTAGERROR) then
-                logUtil:put("Licensing Exception", "AbResponseHandler", "sendJspTagLicensingRedirect()", e)
-            end
-            AbResponseHandler.sendRedirect(pageContext, self.FREEBLISKET_PATH_GLOBALS:getInstance().LICENSEERRORPAGE)
-        end)
-        if not try_ok then
-            local e2 = try_error
-            if LogConfigTypes.LOGGING:contains(LogConfigTypeFactory.getInstance().LICENSINGERROR) then
-                logUtil:put("Exception in Redirect Handling", "AbResponseHandler", "sendJspTagLicensingRedirect", e)
-            end
-            error(java_exception("JspTagException"), 0)
-        end
-end
+(define (AbResponseHandler.jm_sendRedirect_2 _pageContext _page)
+    (let ([_request JR.null][_response JR.null][_requestDispatcher JR.null])
+      (let/ec jreturn
+        (set! _request (JR.send _pageContext jm_getRequest_0))
+        (set! _response (JR.send _pageContext jm_getResponse_0))
+        (set! _requestDispatcher (JR.send _request jm_getRequestDispatcher_1 _page))
+        (if (JR.send _response jm_isCommitted_0)
+            (begin
+            (JR.send _response jm_sendRedirect_1 _page))
+            (begin
+            (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+                (JR.send (JR.send _pageContext jm_getOut_0) jm_print_1 (JR.concat "Error: " _page))))])
+                (JR.send _requestDispatcher jm_forward_2 _request _response)))))))
 
 
--- throws ServletException
-function AbResponseHandler.sendServletLicensingRedirect(pageContext, e)
-        local logUtil = LogUtil.getInstance()
-        local try_ok, try_error = pcall(function()
-            if LogConfigTypes.LOGGING:contains(LogConfigTypeFactory.getInstance().JSPTAGERROR) then
-                logUtil:put("Licensing Exception", "AbResponseHandler", "sendServletLicensingRedirect()", e)
-            end
-            AbResponseHandler.sendRedirect(pageContext, self.FREEBLISKET_PATH_GLOBALS:getInstance().LICENSEERRORPAGE)
-        end)
-        if not try_ok then
-            local e2 = try_error
-            if LogConfigTypes.LOGGING:contains(LogConfigTypeFactory.getInstance().LICENSINGERROR) then
-                logUtil:put("Exception in Redirect Handling", "AbResponseHandler", "sendServletLicensingRedirect", e)
-            end
-            error(java_exception("ServletException"), 0)
-        end
-end
-
-
--- throws Exception
-function AbResponseHandler.sendRedirect(pageContext, page)
-        local request = pageContext:getRequest()
-        local response = pageContext:getResponse()
-        local requestDispatcher = request:getRequestDispatcher(page)
-        if response:isCommitted() then
-            response:sendRedirect(page)
-        else
-            local try_ok, try_error = pcall(function()
-                requestDispatcher:forward(request, response)
-            end)
-            if not try_ok then
-                local e = try_error
-                pageContext:getOut():print("Error: " .. page)
-            end
-        end
-end
-
-return AbResponseHandler
 

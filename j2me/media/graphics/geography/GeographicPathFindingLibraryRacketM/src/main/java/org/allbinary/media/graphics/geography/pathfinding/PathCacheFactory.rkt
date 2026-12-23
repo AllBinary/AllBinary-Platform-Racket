@@ -24,36 +24,38 @@
 (define PathCacheFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.graphics.geography.pathfinding.PathCacheFactory")
     (field [f_basicArrayListUtil JR.null])
     (field [f_hashtable JR.null])
     (define/public (jm_getSize_0)
     (let ()
       (let/ec jreturn
-        (jreturn (send (get-field f_hashtable this) jm_size_0)))))
+        (jreturn (JR.send (JR.get-field f_hashtable this) jm_size_0)))))
     (define/public (jm_add_2 _pathId _list)
     (let ()
       (let/ec jreturn
-        (send (get-field f_hashtable this) jm_put_2 _pathId _list))))
+        (JR.send (JR.get-field f_hashtable this) jm_put_2 _pathId _list))))
     (define/public (jm_remove_1 _pathId)
     (let ()
       (let/ec jreturn
-        (send (get-field f_hashtable this) jm_remove_1 _pathId))))
+        (JR.send (JR.get-field f_hashtable this) jm_remove_1 _pathId))))
     (define/public (jm_removeAll_0)
     (let ()
       (let/ec jreturn
-        (send (get-field f_hashtable this) jm_clear_0)
-        (when (> (send (get-field f_hashtable this) jm_size_0) 0)
+        (JR.send (JR.get-field f_hashtable this) jm_clear_0)
+        (when (> (JR.send (JR.get-field f_hashtable this) jm_size_0) 0)
             (begin
             (raise (JR.newException "Exception" "Did not clear")))))))
     (define/public (jm_getOrCreate_1 _pathIdInteger)
     (let ([_listCanBeNull JR.null])
       (let/ec jreturn
-        (set! _listCanBeNull (send (get-field f_hashtable this) jm_get_1 _pathIdInteger))
+        (set! _listCanBeNull (JR.send (JR.get-field f_hashtable this) jm_get_1 _pathIdInteger))
         (when (JR.null? _listCanBeNull)
             (begin
-            (set! _listCanBeNull (send (get-field f_basicArrayListUtil this) jm_getImmutableInstance_0))))
+            (set! _listCanBeNull (JR.send (JR.get-field f_basicArrayListUtil this) jm_getImmutableInstance_0))))
         (jreturn _listCanBeNull))))))
 (define (PathCacheFactory.jclassValue) PathCacheFactory%)
+(JR.registerType "PathCacheFactory" PathCacheFactory%)
 
 (define PathCacheFactory.jcell_pathFactory 'jnone)
 (define (PathCacheFactory.jstatic_pathFactory)
@@ -63,7 +65,7 @@
 
 (define (PathCacheFactory.jinit_0 this)
     (set-field! f_basicArrayListUtil this (BasicArrayListUtil.jm_getInstance_0))
-    (set-field! f_hashtable this (send (StdUtil.jm_getInstance_0) jm_createHashtable_0))
+    (set-field! f_hashtable this (JR.send (StdUtil.jm_getInstance_0) jm_createHashtable_0))
     (let ()
       (let/ec jreturn (void))))
 (define (PathCacheFactory.jnew_0)

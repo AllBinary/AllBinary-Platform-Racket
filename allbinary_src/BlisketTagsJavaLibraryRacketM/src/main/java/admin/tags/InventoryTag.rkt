@@ -1,84 +1,77 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package admin.tags
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package admin.tags
 
--- local JspTagException = require("javax.servlet.jsp.JspTagException")
--- local Tag = require("javax.servlet.jsp.tagext.Tag")
-local InventoryHelperFactory = require("admin.taghelpers.InventoryHelperFactory")
-local InventoryRequestHelperFactory = require("admin.taghelpers.InventoryRequestHelperFactory")
-local StoreFrontData = require("org.allbinary.business.context.modules.storefront.StoreFrontData")
-local AbResponseHandler = require("org.allbinary.logic.communication.http.request.AbResponseHandler")
-local TableTag = require("admin.tags.TableTag")
+(require racket/class racket/lazy-require
+  "../../allbinary_java.rkt"
+  "./TableTag.rkt")
+(lazy-require ["../../admin/taghelpers/InventoryHelperFactory.rkt" (InventoryHelperFactory.jnew_0)])
+(lazy-require ["../../admin/taghelpers/InventoryRequestHelperFactory.rkt" (InventoryRequestHelperFactory.jnew_0)])
+(lazy-require ["../../org/allbinary/business/context/modules/storefront/StoreFrontData.rkt" (StoreFrontData.jm_getInstance_0)])
+(lazy-require ["../../org/allbinary/logic/communication/http/request/AbResponseHandler.rkt" (AbResponseHandler.jm_sendJspTagRedirect_2)])
+(lazy-require ["../../org/allbinary/globals/GLOBALS2.rkt" (GLOBALS2.jstatic_BACKUP GLOBALS2.jstatic_RESTORE)])
+(lazy-require ["./ParentInventoryTagHelper.rkt" (ParentInventoryTagHelper.jm_getInstance_0)])
+(lazy-require ["./AbTagData.rkt" (AbTagData.jstatic_PARENT)])
+(provide (all-defined-out))
+(provide (all-from-out "./TableTag.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define InventoryTag%
+  (class TableTag%
+    (super-new)
+    (define/override (jm_getClass_0) "admin.tags.InventoryTag")
+    (field [f_storeName JR.null])
+    (define/public (jm_setStoreName_1 _value)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_storeName this _value))))
+    (define/override (jm_doStartTag_0)
+    (let ([_parentTag JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (AbResponseHandler.jm_sendJspTagRedirect_2 (JR.get-field f_pageContext this) _e)
+            (jreturn (TableTag.jstatic_SKIP_BODY))))])
+            (when (JR.send this jm_isEnabled_0)
+                (begin
+                (when (not (JR.null? (JR.send this jm_getCommand_0)))
+                    (begin
+                    (when (and (and (and (not (eq? (JR.send (JR.send this jm_getCommand_0) jm_compareTo_1 (GLOBALS2.jstatic_BACKUP)) 0)) (not (eq? (JR.send (JR.send this jm_getCommand_0) jm_compareTo_1 (GLOBALS2.jstatic_RESTORE)) 0))) (not (eq? (JR.send (JR.send this jm_getCommand_0) jm_compareTo_1 (JR.get-field f_CREATE (JR.get-field f_commonStrings this))) 0))) (not (eq? (JR.send (JR.send this jm_getCommand_0) jm_compareTo_1 (JR.get-field f_DROP (JR.get-field f_commonStrings this))) 0)))
+                        (begin
+                        (set! _parentTag (JR.send this jm_getParent_0))
+                        (JR.send (ParentInventoryTagHelper.jm_getInstance_0) jm_isValid_2 this _parentTag)
+                        (JR.send (JR.send this jm_getPropertiesHashMap_0) jm_put_2 (AbTagData.jstatic_PARENT) _parentTag)
+                        (JR.send (JR.send this jm_getPropertiesHashMap_0) jm_put_2 (JR.get-field f_NAME (StoreFrontData.jm_getInstance_0)) (JR.get-field f_storeName this))))
+                    (jreturn (super jm_doStartTag_0))))))
+            (jreturn (TableTag.jstatic_SKIP_BODY))))))))
+(define (InventoryTag.jclassValue) InventoryTag%)
+(JR.registerType "InventoryTag" InventoryTag%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! InventoryTag% TableTag% #f)
 
-local InventoryTag = {}
-InventoryTag.__index = InventoryTag
-InventoryTag.className = "InventoryTag"
-setmetatable(InventoryTag, {__index = TableTag})
-
-function InventoryTag:_init_fields()
-    self.storeName = nil
-end
-
-
-function InventoryTag.new()
-    local self = setmetatable(TableTag.new(), InventoryTag)
-    self:_init_fields()
-        -- super(...) made self above
-        self:setTagHelperFactory(InventoryHelperFactory.new())
-        self:setTagRequestHelperFactory(InventoryRequestHelperFactory.new())
-    return self
-end
+(define (InventoryTag.jinit_0 this)
+  (TableTag.jinit_0 this)
+    
+    (let ()
+      (let/ec jreturn
+        (void)
+        (JR.send this jm_setTagHelperFactory_1 (InventoryHelperFactory.jnew_0))
+        (JR.send this jm_setTagRequestHelperFactory_1 (InventoryRequestHelperFactory.jnew_0)))))
+(define (InventoryTag.jnew_0)
+  (JR.clinitChain TableTag%)
+  (define this (new InventoryTag% [jclass "InventoryTag"]))
+  (InventoryTag.jinit_0 this)
+  this)
 
 
-function InventoryTag:setStoreName(value)
-        self.storeName = value
-end
-
-
--- throws JspTagException
-function InventoryTag:doStartTag()
-        local try_ok, try_error = pcall(function()
-            if self:isEnabled() then
-                if self:getCommand() ~= nil then
-                    if self:getCommand():compareTo(org.allbinary.globals.GLOBALS2.BACKUP) ~= 0 and self:getCommand():compareTo(org.allbinary.globals.GLOBALS2.RESTORE) ~= 0 and self:getCommand():compareTo(self.commonStrings.CREATE) ~= 0 and self:getCommand():compareTo(self.commonStrings.DROP) ~= 0 then
-                        local parentTag = self:getParent()
-                        ParentInventoryTagHelper.getInstance():isValid(self, parentTag)
-                        self:getPropertiesHashMap():put(AbTagData.PARENT, parentTag)
-                        self:getPropertiesHashMap():put(StoreFrontData.getInstance().NAME, self.storeName)
-                    end
-                    return TableTag.doStartTag(self)
-                end
-            end
-            return self.SKIP_BODY
-        end)
-        if not try_ok then
-            local e = try_error
-            AbResponseHandler.sendJspTagRedirect(self.pageContext, e)
-            return self.SKIP_BODY
-        end
-end
-
-return InventoryTag
 

@@ -31,6 +31,7 @@
 (define FlockingAI%
   (class BasicAI%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.ag.ai.scroller.FlockingAI")
     (field [f_allowedDistance 0])
     (define/override (jm_processAI_1 _allBinaryLayerManager)
     (let ([_maxDistance JR.null][_farAllbinaryLayer JR.null][_groupLayerManagerListener JR.null][_list JR.null][_size JR.null][_allBinaryLayer JR.null][_ownerLayerInterface JR.null][_distance JR.null][_index JR.null])
@@ -38,53 +39,54 @@
         (set! _maxDistance 0)
         (set! _farAllbinaryLayer (AllBinaryLayer.jstatic_NULL_ALLBINARY_LAYER))
         (set! _groupLayerManagerListener (GroupLayerManagerListener.jm_getInstance_0))
-        (set! _list (send _groupLayerManagerListener jm_getList_1 (get-field f_ENEMY (BasicGroupFactory.jm_getInstance_0))))
-        (set! _size (send _list jm_size_0))
+        (set! _list (JR.send _groupLayerManagerListener jm_getList_1 (JR.get-field f_ENEMY (BasicGroupFactory.jm_getInstance_0))))
+        (set! _size (JR.send _list jm_size_0))
         (set! _allBinaryLayer JR.null)
         (set! _ownerLayerInterface JR.null)
         (begin
             (set! _index 0)
             (let/ec jbreak (let jloop () (when (< _index _size)
                 (let/ec jcontinue
-            (set! _allBinaryLayer (send _list jm_get_1 _index))
-            (when (not (= (send _allBinaryLayer jm_getType_0) (WeaponLayer.jm_getStaticType_0)))
+            (set! _allBinaryLayer (JR.send _list jm_get_1 _index))
+            (when (not (= (JR.send _allBinaryLayer jm_getType_0) (WeaponLayer.jm_getStaticType_0)))
                 (begin
-                (set! _distance (send this jm_getXYDistance_1 _allBinaryLayer))
+                (set! _distance (JR.send this jm_getXYDistance_1 _allBinaryLayer))
                 (when (> _distance _maxDistance)
                     (begin
                     (set! _maxDistance _distance)
                     (set! _farAllbinaryLayer _allBinaryLayer)
-                    (when (> _distance (get-field f_allowedDistance this))
+                    (when (> _distance (JR.get-field f_allowedDistance this))
                         (begin
                         (jbreak (void)))))))))
                 (set! _index (JR.i32 (+ _index 1))) (jloop)))))
-        (when (> _maxDistance (get-field f_allowedDistance this))
+        (when (> _maxDistance (JR.get-field f_allowedDistance this))
             (begin
             (when (not (eq? _farAllbinaryLayer (AllBinaryLayer.jstatic_NULL_ALLBINARY_LAYER)))
                 (begin
-                (set! _ownerLayerInterface (send this jm_getOwnerLayerInterface_0))
-                (if (< (send _farAllbinaryLayer jm_getXP_0) (send _ownerLayerInterface jm_getXP_0))
+                (set! _ownerLayerInterface (JR.send this jm_getOwnerLayerInterface_0))
+                (if (< (JR.send _farAllbinaryLayer jm_getXP_0) (JR.send _ownerLayerInterface jm_getXP_0))
                     (begin
-                    (send this jm_processKeyAI_1 (Canvas.jstatic_LEFT)))
-                    (if (> (send _farAllbinaryLayer jm_getXP_0) (send _ownerLayerInterface jm_getXP_0))
+                    (JR.send this jm_processKeyAI_1 (Canvas.jstatic_LEFT)))
+                    (if (> (JR.send _farAllbinaryLayer jm_getXP_0) (JR.send _ownerLayerInterface jm_getXP_0))
                     (begin
-                    (send this jm_processKeyAI_1 (Canvas.jstatic_RIGHT)))
-                    (if (> (send _farAllbinaryLayer jm_getYP_0) (send _ownerLayerInterface jm_getYP_0))
+                    (JR.send this jm_processKeyAI_1 (Canvas.jstatic_RIGHT)))
+                    (if (> (JR.send _farAllbinaryLayer jm_getYP_0) (JR.send _ownerLayerInterface jm_getYP_0))
                     (begin
-                    (send this jm_processKeyAI_1 (Canvas.jstatic_UP)))
-                    (when (< (send _farAllbinaryLayer jm_getYP_0) (send _ownerLayerInterface jm_getYP_0))
+                    (JR.send this jm_processKeyAI_1 (Canvas.jstatic_UP)))
+                    (when (< (JR.send _farAllbinaryLayer jm_getYP_0) (JR.send _ownerLayerInterface jm_getYP_0))
                     (begin
-                    (send this jm_processKeyAI_1 (Canvas.jstatic_DOWN))))))))))))))
+                    (JR.send this jm_processKeyAI_1 (Canvas.jstatic_DOWN))))))))))))))
     (define/public (jm_getXYDistance_1 _allBinaryLayer)
     (let ([_ownerLayerInterface JR.null][_xTotalDistance JR.null][_yTotalDistance JR.null][_mathUtil JR.null][_totalDistance JR.null])
       (let/ec jreturn
-        (set! _ownerLayerInterface (send this jm_getOwnerLayerInterface_0))
-        (set! _xTotalDistance (JR.i32 (- (JR.i32 (+ (send _allBinaryLayer jm_getXP_0) (send _allBinaryLayer jm_getHalfWidth_0))) (JR.i32 (+ (send _ownerLayerInterface jm_getXP_0) (send _ownerLayerInterface jm_getHalfWidth_0))))))
-        (set! _yTotalDistance (JR.i32 (- (JR.i32 (+ (send _allBinaryLayer jm_getYP_0) (send _allBinaryLayer jm_getHalfHeight_0))) (JR.i32 (+ (send _ownerLayerInterface jm_getYP_0) (send _ownerLayerInterface jm_getHalfHeight_0))))))
+        (set! _ownerLayerInterface (JR.send this jm_getOwnerLayerInterface_0))
+        (set! _xTotalDistance (JR.i32 (- (JR.i32 (+ (JR.send _allBinaryLayer jm_getXP_0) (JR.send _allBinaryLayer jm_getHalfWidth_0))) (JR.i32 (+ (JR.send _ownerLayerInterface jm_getXP_0) (JR.send _ownerLayerInterface jm_getHalfWidth_0))))))
+        (set! _yTotalDistance (JR.i32 (- (JR.i32 (+ (JR.send _allBinaryLayer jm_getYP_0) (JR.send _allBinaryLayer jm_getHalfHeight_0))) (JR.i32 (+ (JR.send _ownerLayerInterface jm_getYP_0) (JR.send _ownerLayerInterface jm_getHalfHeight_0))))))
         (set! _mathUtil (MathUtil.jm_getInstance_0))
-        (set! _totalDistance (JR.i32 (+ (send _mathUtil jm_abs_1 _xTotalDistance) (send _mathUtil jm_abs_1 _yTotalDistance))))
+        (set! _totalDistance (JR.i32 (+ (JR.send _mathUtil jm_abs_1 _xTotalDistance) (JR.send _mathUtil jm_abs_1 _yTotalDistance))))
         (jreturn _totalDistance))))))
 (define (FlockingAI.jclassValue) FlockingAI%)
+(JR.registerType "FlockingAI" FlockingAI%)
 
 (JR.registerClass! FlockingAI% BasicAI% #f)
 
@@ -94,8 +96,8 @@
     (let ([_allowedDistance JR.null])
       (let/ec jreturn
         (void)
-        (set! _allowedDistance (send _hashtable jm_get_1 (BasePatrolAI.jstatic_MAX_DISTANCE)))
-        (set-field! f_allowedDistance this (JR.i32 (JR.toIntegral _allowedDistance))))))
+        (set! _allowedDistance (JR.send _hashtable jm_get_1 (BasePatrolAI.jstatic_MAX_DISTANCE)))
+        (JR.set-field! f_allowedDistance this (JR.i32 (JR.toIntegral _allowedDistance))))))
 (define (FlockingAI.jnew_3 _hashtable _ownerLayerInterface _gameInput)
   (JR.clinitChain BasicAI%)
   (define this (new FlockingAI% [jclass "FlockingAI"]))

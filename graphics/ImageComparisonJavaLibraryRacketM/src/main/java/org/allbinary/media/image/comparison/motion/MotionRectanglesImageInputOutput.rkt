@@ -1,152 +1,147 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.media.image.comparison.motion
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.media.image.comparison.motion
 
--- local awt = require("java.awt")
--- local BufferedImage = require("java.awt.image.BufferedImage")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
-local ImageOutputData = require("org.allbinary.input.automation.ImageOutputData")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local LongUtil = require("org.allbinary.logic.java.number.LongUtil")
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local AutomaticCacheInterface = require("org.allbinary.logic.util.cache.AutomaticCacheInterface")
-local PoolInterface = require("org.allbinary.logic.util.cache.PoolInterface")
-local MediaDataFactory = require("org.allbinary.logic.visual.media.MediaDataFactory")
-local ImagePersistanceUtil = require("org.allbinary.media.image.ImagePersistanceUtil")
-local BufferedImageCacheable = require("org.allbinary.media.image.cache.BufferedImageCacheable")
-local BufferedImageInfo = require("org.allbinary.media.image.cache.BufferedImageInfo")
-local BufferedImageInfoFactory = require("org.allbinary.media.image.cache.BufferedImageInfoFactory")
-local BufferedImagePoolSingleton = require("org.allbinary.media.image.cache.BufferedImagePoolSingleton")
-local ImageComparisonResult = require("org.allbinary.media.image.comparison.ImageComparisonResult")
-local ImageIOInterface = require("org.allbinary.media.image.io.ImageIOInterface")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
+(require racket/class racket/lazy-require
+  "../../../../../../allbinary_java.rkt"
+  "../../../../../../java/awt/Graphics.rkt"
+  "../../../../../../java/awt/Rectangle.rkt"
+  "../../../../../../java/awt/Color.rkt"
+  "../../../../../../java/awt/image/BufferedImage.rkt"
+  "../../../../../../org/allbinary/media/image/io/ImageIOInterface.rkt"
+  "../../../../../../java/lang/Long.rkt")
+(lazy-require ["../../../../../../org/allbinary/input/automation/ImageOutputData.rkt" (ImageOutputData.jstatic_SAVE_PATH)])
+(lazy-require ["../../../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/logic/java/number/LongUtil.rkt" (LongUtil.jm_fillIn_1)])
+(lazy-require ["../../../../../../org/allbinary/logic/string/StringMaker.rkt" (StringMaker.jnew_0)])
+(lazy-require ["../../../../../../org/allbinary/logic/visual/media/MediaDataFactory.rkt" (MediaDataFactory.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/media/image/ImagePersistanceUtil.rkt" (ImagePersistanceUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/media/image/cache/BufferedImageInfoFactory.rkt" (BufferedImageInfoFactory.jm_getInstance_3)])
+(lazy-require ["../../../../../../org/allbinary/media/image/cache/BufferedImagePoolSingleton.rkt" (BufferedImagePoolSingleton.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
+(lazy-require ["./AllMotionRectanglesResultsCacheSingleton.rkt" (AllMotionRectanglesResultsCacheSingleton.jm_getInstance_0)])
+(lazy-require ["./ConsolidatedMotionRectanglesResultsCacheSingleton.rkt" (ConsolidatedMotionRectanglesResultsCacheSingleton.jm_getInstance_0)])
+(lazy-require ["./ConstrainedMotionRectanglesResultsCacheSingleton.rkt" (ConstrainedMotionRectanglesResultsCacheSingleton.jm_getInstance_0)])
+(provide (all-defined-out))
+(provide (all-from-out "../../../../../../org/allbinary/media/image/io/ImageIOInterface.rkt"))
 
-local function java_new_array(default, size, ...)
-    local array = {n = size}
-    for index = 1, size do
-        if select("#", ...) > 0 then array[index] = java_new_array(default, ...) else array[index] = default end
-    end
-    return array
-end
+(define MotionRectanglesImageInputOutput%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.image.comparison.motion.MotionRectanglesImageInputOutput")
+    (field [f_logUtil JR.null])
+    (field [f_NUMBER_OF_IMAGES 0])
+    (define/public (jm_save_1 _frame)
+    (let ([_commonStrings JR.null][_motionRectanglesResultsFrameCacheable JR.null][_motionRectangles JR.null])
+      (let/ec jreturn
+        (set! _commonStrings (CommonStrings.jm_getInstance_0))
+        (set! _motionRectanglesResultsFrameCacheable (JR.send (AllMotionRectanglesResultsCacheSingleton.jm_getInstance_0) jm_get_1 _frame))
+        (if (not (JR.null? _motionRectanglesResultsFrameCacheable))
+            (begin
+            (set! _motionRectangles (JR.send _motionRectanglesResultsFrameCacheable jm_getMotionRectangles_0))
+            (JR.send this jm_save_2 _motionRectangles _frame)
+            (set! _motionRectanglesResultsFrameCacheable (JR.send (ConsolidatedMotionRectanglesResultsCacheSingleton.jm_getInstance_0) jm_get_1 _frame))
+            (set! _motionRectangles (JR.send _motionRectanglesResultsFrameCacheable jm_getMotionRectangles_0))
+            (JR.send this jm_save_2 _motionRectangles _frame)
+            (set! _motionRectanglesResultsFrameCacheable (JR.send (ConstrainedMotionRectanglesResultsCacheSingleton.jm_getInstance_0) jm_get_1 _frame))
+            (set! _motionRectangles (JR.send _motionRectanglesResultsFrameCacheable jm_getMotionRectangles_0))
+            (JR.send this jm_save_2 _motionRectangles _frame))
+            (begin
+            (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat "No Motion Rectangle Results for Frame: " (JR.str _frame)) this (JR.get-field f_SAVE _commonStrings)))))))
+    (define/public (jm_save_2 _motionRectangles _frame)
+    (let ([_commonStrings JR.null][_filePathStringBuffer JR.null][_filePathStringBuffer1 JR.null][_filePathStringBuffer2 JR.null][_filePathStringBuffer3 JR.null][_bufferedImageCacheables JR.null][_imageComparisonInfo JR.null][_originalBufferedImage JR.null][_bufferedImageInfo JR.null][_poolInterface JR.null][_index JR.null][_bufferedImageGraphicsArray JR.null][_rectangelList JR.null][_size JR.null][_motionRectangle JR.null][_rectangle JR.null][_index2 JR.null][_imagePersistanceUtil JR.null])
+      (let/ec jreturn
+        (set! _commonStrings (CommonStrings.jm_getInstance_0))
+        (set! _filePathStringBuffer (StringMaker.jnew_0))
+        (JR.send _filePathStringBuffer jm_append_1 (ImageOutputData.jstatic_SAVE_PATH))
+        (JR.send _filePathStringBuffer jm_append_1 (LongUtil.jm_fillIn_1 (JR.str _frame)))
+        (JR.send _filePathStringBuffer jm_append_1 "_")
+        (JR.send _filePathStringBuffer jm_append_1 (JR.send _motionRectangles jm_getName_0))
+        (set! _filePathStringBuffer1 (StringMaker.jnew_0))
+        (JR.send _filePathStringBuffer1 jm_append_1 (JR.send _filePathStringBuffer jm_toString_0))
+        (JR.send _filePathStringBuffer1 jm_append_1 "_1")
+        (JR.send _filePathStringBuffer1 jm_append_1 (JR.send (JR.get-field f_JPG (MediaDataFactory.jm_getInstance_0)) jm_getExtension_0))
+        (set! _filePathStringBuffer2 (StringMaker.jnew_0))
+        (JR.send _filePathStringBuffer2 jm_append_1 (JR.send _filePathStringBuffer jm_toString_0))
+        (JR.send _filePathStringBuffer2 jm_append_1 "_2")
+        (JR.send _filePathStringBuffer2 jm_append_1 (JR.send (JR.get-field f_JPG (MediaDataFactory.jm_getInstance_0)) jm_getExtension_0))
+        (set! _filePathStringBuffer3 (StringMaker.jnew_0))
+        (JR.send _filePathStringBuffer3 jm_append_1 (JR.send _filePathStringBuffer jm_toString_0))
+        (JR.send _filePathStringBuffer3 jm_append_1 (JR.send (JR.get-field f_JPG (MediaDataFactory.jm_getInstance_0)) jm_getExtension_0))
+        (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat "Motion Image File Path 1: " (JR.send _filePathStringBuffer1 jm_toString_0)) this (JR.get-field f_SAVE _commonStrings))
+        (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat "Motion Image File Path 2: " (JR.send _filePathStringBuffer2 jm_toString_0)) this (JR.get-field f_SAVE _commonStrings))
+        (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat "Motion Image File Path 2: " (JR.send _filePathStringBuffer3 jm_toString_0)) this (JR.get-field f_SAVE _commonStrings))
+        (set! _bufferedImageCacheables (JR.newArray JR.null (JR.get-field f_NUMBER_OF_IMAGES this)))
+        (set! _imageComparisonInfo (JR.send _motionRectangles jm_getImageComparisonResult_0))
+        (set! _originalBufferedImage (vector-ref (JR.send _imageComparisonInfo jm_getBufferedImages_0) 0))
+        (set! _bufferedImageInfo (BufferedImageInfoFactory.jm_getInstance_3 (JR.get-field f_imageWidth _imageComparisonInfo) (JR.get-field f_imageHeight _imageComparisonInfo) (JR.send _originalBufferedImage jm_getType_0)))
+        (set! _poolInterface (BufferedImagePoolSingleton.jm_getInstance_0))
+        (begin
+            (set! _index 0)
+            (let/ec jbreak (let jloop () (when (< _index (JR.get-field f_NUMBER_OF_IMAGES this))
+                (let/ec jcontinue
+            (vector-set! _bufferedImageCacheables _index (JR.send _poolInterface jm_remove_1 _bufferedImageInfo)))
+                (set! _index (JR.i32 (+ _index 1))) (jloop)))))
+        (JR.send (JR.send (vector-ref _bufferedImageCacheables 0) jm_getBufferedImage_0) jm_setData_1 (JR.send (vector-ref (JR.send _imageComparisonInfo jm_getBufferedImages_0) 1) jm_getData_0))
+        (when (> (JR.get-field f_NUMBER_OF_IMAGES this) 1)
+            (begin
+            (JR.send (JR.send (vector-ref _bufferedImageCacheables 1) jm_getBufferedImage_0) jm_setData_1 (JR.send (vector-ref (JR.send _imageComparisonInfo jm_getBufferedImages_0) 1) jm_getData_0))))
+        (set! _bufferedImageGraphicsArray JR.null)
+        (set! _bufferedImageGraphicsArray (JR.newArray JR.null (JR.get-field f_NUMBER_OF_IMAGES this)))
+        (begin
+            (set! _index 0)
+            (let/ec jbreak (let jloop () (when (< _index (JR.get-field f_NUMBER_OF_IMAGES this))
+                (let/ec jcontinue
+            (vector-set! _bufferedImageGraphicsArray _index (JR.send (JR.send (vector-ref _bufferedImageCacheables _index) jm_getBufferedImage_0) jm_getGraphics_0)))
+                (set! _index (JR.i32 (+ _index 1))) (jloop)))))
+        (set! _rectangelList (JR.send _motionRectangles jm_getVector_0))
+        (set! _size (JR.send _rectangelList jm_size_0))
+        (begin
+            (set! _index2 0)
+            (let/ec jbreak (let jloop () (when (< _index2 _size)
+                (let/ec jcontinue
+            (set! _motionRectangle (JR.send _rectangelList jm_get_1 _index2))
+            (set! _rectangle (JR.send _motionRectangle jm_getRectangle_0))
+            (begin
+                (set! _index 0)
+                (let/ec jbreak (let jloop () (when (< _index (JR.get-field f_NUMBER_OF_IMAGES this))
+                    (let/ec jcontinue
+                (JR.send (vector-ref _bufferedImageGraphicsArray _index) jm_setColor_1 (Color.jstatic_ORANGE))
+                (JR.send (vector-ref _bufferedImageGraphicsArray _index) jm_drawRect_4 (JR.get-field f_x _rectangle) (JR.get-field f_y _rectangle) (JR.get-field f_width _rectangle) (JR.get-field f_height _rectangle)))
+                    (set! _index (JR.i32 (+ _index 1))) (jloop))))))
+                (set! _index2 (JR.i32 (+ _index2 1))) (jloop)))))
+        (set! _imagePersistanceUtil (ImagePersistanceUtil.jm_getInstance_0))
+        (when (> (JR.get-field f_NUMBER_OF_IMAGES this) 1)
+            (begin
+            (JR.send _imagePersistanceUtil jm_saveWithImageIO_2 (JR.send _filePathStringBuffer1 jm_toString_0) (JR.send (vector-ref _bufferedImageCacheables 1) jm_getBufferedImage_0))))
+        (JR.send _imagePersistanceUtil jm_saveWithImageIO_2 (JR.send _filePathStringBuffer2 jm_toString_0) (JR.send (vector-ref _bufferedImageCacheables 0) jm_getBufferedImage_0))
+        (when (> (JR.get-field f_NUMBER_OF_IMAGES this) 2)
+            (begin
+            (JR.send _imagePersistanceUtil jm_saveWithImageIO_2 (JR.send _filePathStringBuffer3 jm_toString_0) (JR.send (vector-ref _bufferedImageCacheables 2) jm_getBufferedImage_0)))))))))
+(define (MotionRectanglesImageInputOutput.jclassValue) MotionRectanglesImageInputOutput%)
+(JR.registerType "MotionRectanglesImageInputOutput" MotionRectanglesImageInputOutput%)
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
-
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local MotionRectanglesImageInputOutput = {}
-MotionRectanglesImageInputOutput.__index = MotionRectanglesImageInputOutput
-MotionRectanglesImageInputOutput.className = "MotionRectanglesImageInputOutput"
-
-function MotionRectanglesImageInputOutput:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.NUMBER_OF_IMAGES = 1
-end
+(define (MotionRectanglesImageInputOutput.jinit_0 this)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_NUMBER_OF_IMAGES this 1)
+    (let ()
+      (let/ec jreturn (void))))
+(define (MotionRectanglesImageInputOutput.jnew_0)
+  (define this (new MotionRectanglesImageInputOutput% [jclass "MotionRectanglesImageInputOutput"]))
+  (MotionRectanglesImageInputOutput.jinit_0 this)
+  this)
 
 
-function MotionRectanglesImageInputOutput.new()
-    local self = setmetatable({}, MotionRectanglesImageInputOutput)
-    self:_init_fields()
-    return self
-end
-
-
--- throws Exception
-function MotionRectanglesImageInputOutput:save(frame)
-        local commonStrings = CommonStrings.getInstance()
-        local motionRectanglesResultsFrameCacheable = (AllMotionRectanglesResultsCacheSingleton.getInstance()):get(frame)
-        if motionRectanglesResultsFrameCacheable ~= nil then
-            local motionRectangles = motionRectanglesResultsFrameCacheable:getMotionRectangles()
-            self:save(motionRectangles, frame)
-            motionRectanglesResultsFrameCacheable = (ConsolidatedMotionRectanglesResultsCacheSingleton.getInstance()):get(frame)
-            motionRectangles = motionRectanglesResultsFrameCacheable:getMotionRectangles()
-            self:save(motionRectangles, frame)
-            motionRectanglesResultsFrameCacheable = (ConstrainedMotionRectanglesResultsCacheSingleton.getInstance()):get(frame)
-            motionRectangles = motionRectanglesResultsFrameCacheable:getMotionRectangles()
-            self:save(motionRectangles, frame)
-        else
-            self.logUtil:putF("No Motion Rectangle Results for Frame: " .. tostring(frame), self, commonStrings.SAVE)
-        end
-end
-
-
--- throws Exception
--- Java overloaded method: Lua keeps the last definition
-function MotionRectanglesImageInputOutput:save(motionRectangles, frame)
-        local commonStrings = CommonStrings.getInstance()
-        local filePathStringBuffer = StringMaker.new()
-        filePathStringBuffer:append(ImageOutputData.SAVE_PATH)
-        filePathStringBuffer:append(LongUtil.fillIn(tostring(frame)))
-        filePathStringBuffer:append("_")
-        filePathStringBuffer:append(motionRectangles:getName())
-        local filePathStringBuffer1 = StringMaker.new()
-        filePathStringBuffer1:append(tostring(filePathStringBuffer))
-        filePathStringBuffer1:append("_1")
-        filePathStringBuffer1:append(MediaDataFactory.getInstance().JPG:getExtension())
-        local filePathStringBuffer2 = StringMaker.new()
-        filePathStringBuffer2:append(tostring(filePathStringBuffer))
-        filePathStringBuffer2:append("_2")
-        filePathStringBuffer2:append(MediaDataFactory.getInstance().JPG:getExtension())
-        local filePathStringBuffer3 = StringMaker.new()
-        filePathStringBuffer3:append(tostring(filePathStringBuffer))
-        filePathStringBuffer3:append(MediaDataFactory.getInstance().JPG:getExtension())
-        self.logUtil:putF("Motion Image File Path 1: " .. tostring(filePathStringBuffer1), self, commonStrings.SAVE)
-        self.logUtil:putF("Motion Image File Path 2: " .. tostring(filePathStringBuffer2), self, commonStrings.SAVE)
-        self.logUtil:putF("Motion Image File Path 2: " .. tostring(filePathStringBuffer3), self, commonStrings.SAVE)
-        local bufferedImageCacheables = java_new_array(nil, self.NUMBER_OF_IMAGES)
-        local imageComparisonInfo = motionRectangles:getImageComparisonResult()
-        local originalBufferedImage = imageComparisonInfo:getBufferedImages()[1]
-        local bufferedImageInfo = BufferedImageInfoFactory.getInstance(imageComparisonInfo.imageWidth, imageComparisonInfo.imageHeight, originalBufferedImage:getType())
-        local poolInterface = BufferedImagePoolSingleton.getInstance()
-        for index = 0, self.NUMBER_OF_IMAGES - 1 do
-            bufferedImageCacheables[index + 1] = poolInterface:remove(bufferedImageInfo)
-        end
-        bufferedImageCacheables[1]:getBufferedImage():setData(imageComparisonInfo:getBufferedImages()[2]:getData())
-        if self.NUMBER_OF_IMAGES > 1 then
-            bufferedImageCacheables[2]:getBufferedImage():setData(imageComparisonInfo:getBufferedImages()[2]:getData())
-        end
-        local bufferedImageGraphicsArray = nil
-        bufferedImageGraphicsArray = java_new_array(nil, self.NUMBER_OF_IMAGES)
-        for index = 0, self.NUMBER_OF_IMAGES - 1 do
-            bufferedImageGraphicsArray[index + 1] = bufferedImageCacheables[index + 1]:getBufferedImage():getGraphics()
-        end
-        local rectangelList = motionRectangles:getVector()
-        local size = rectangelList:size()
-        for index2 = 0, size - 1 do
-            local motionRectangle = rectangelList:get(index2)
-            local rectangle = motionRectangle:getRectangle()
-            for index = 0, self.NUMBER_OF_IMAGES - 1 do
-                bufferedImageGraphicsArray[index + 1]:setColor(Color.ORANGE)
-                bufferedImageGraphicsArray[index + 1]:drawRect(rectangle.x, rectangle.y, rectangle.width, rectangle.height)
-            end
-        end
-        local imagePersistanceUtil = ImagePersistanceUtil.getInstance()
-        if self.NUMBER_OF_IMAGES > 1 then
-            imagePersistanceUtil:saveWithImageIO(tostring(filePathStringBuffer1), bufferedImageCacheables[2]:getBufferedImage())
-        end
-        imagePersistanceUtil:saveWithImageIO(tostring(filePathStringBuffer2), bufferedImageCacheables[1]:getBufferedImage())
-        if self.NUMBER_OF_IMAGES > 2 then
-            imagePersistanceUtil:saveWithImageIO(tostring(filePathStringBuffer3), bufferedImageCacheables[3]:getBufferedImage())
-        end
-end
-
-return MotionRectanglesImageInputOutput
 

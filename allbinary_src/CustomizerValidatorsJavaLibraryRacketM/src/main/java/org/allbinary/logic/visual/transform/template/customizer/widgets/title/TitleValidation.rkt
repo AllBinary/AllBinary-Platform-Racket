@@ -1,128 +1,116 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.logic.visual.transform.template.customizer.widgets.title
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.visual.transform.template.customizer.widgets.title
 
--- local HashMap = require("java.util.HashMap")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local ValidationInterface = require("org.allbinary.logic.control.validate.ValidationInterface")
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local StringValidationUtil = require("org.allbinary.logic.string.StringValidationUtil")
-local Document = require("org.w3c.dom.Document")
-local Node = require("org.w3c.dom.Node")
-local TitleView = require("org.allbinary.logic.visual.transform.template.customizer.widgets.title.TitleView")
+(require racket/class racket/lazy-require
+  "../../../../../../../../../allbinary_java.rkt"
+  "../../../../../../../../../java/util/HashMap.rkt"
+  "../../../../../../../../../org/allbinary/logic/control/validate/ValidationInterface.rkt"
+  "../../../../../../../../../java/lang/Boolean.rkt"
+  "./TitleView.rkt")
+(lazy-require ["../../../../../../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../../org/allbinary/logic/string/StringMaker.rkt" (StringMaker.jnew_0)])
+(lazy-require ["../../../../../../../../../org/allbinary/logic/string/StringValidationUtil.rkt" (StringValidationUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.rkt" (LogConfigTypeFactory.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.rkt" (LogConfigTypes.jstatic_LOGGING)])
+(lazy-require ["./TitleData.rkt" (TitleData.jm_getInstance_0)])
+(provide (all-defined-out))
+(provide (all-from-out "./TitleView.rkt"))
+(provide (all-from-out "../../../../../../../../../org/allbinary/logic/control/validate/ValidationInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define TitleValidation%
+  (class TitleView%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.visual.transform.template.customizer.widgets.title.TitleValidation")
+    (define/public (jm_isValid_0)
+    (let ([_valid JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_VIEWERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 "Failed to validate form" this (JR.get-field f_IS_VALID (JR.get-field f_commonStrings this)) _e)))
+            (jreturn #f)))])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_VIEW (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_putF_3 "TitleValidation" this (JR.get-field f_IS_VALID (JR.get-field f_commonStrings this)))))
+            (set! _valid #t)
+            (when (not (JR.send (StringValidationUtil.jm_getInstance_0) jm_isValidRequired_3 (JR.send this jm_getTitle_0) 1 (JR.get-field f_MAXLEN (TitleData.jm_getInstance_0))))
+                (begin
+                (set! _valid #f)))
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_VIEW (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat "TitleValidation: " (JR.str _valid)) this (JR.get-field f_IS_VALID (JR.get-field f_commonStrings this)))))
+            (jreturn _valid)))))
+    (define/public (jm_validationInfo_0)
+    (let ([_stringBuffer JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_VIEWERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 "Failed to generate validation error info" this "validationInfo()" _e)))
+            (jreturn "Error Validating Form")))])
+            (set! _stringBuffer (StringMaker.jnew_0))
+            (JR.send _stringBuffer jm_append_1 "Title is not valid.")
+            (jreturn (JR.send _stringBuffer jm_toString_0))))))
+    (define/public (jm_toValidationInfoDoc_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn JR.null))))
+    (define/public (jm_toValidationInfoNode_1 _document)
+    (let ()
+      (let/ec jreturn
+        (jreturn JR.null))))))
+(define (TitleValidation.jclassValue) TitleValidation%)
+(JR.registerType "TitleValidation" TitleValidation%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! TitleValidation% TitleView% #f)
 
-local TitleValidation = {}
-TitleValidation.__index = TitleValidation
-TitleValidation.className = "TitleValidation"
-setmetatable(TitleValidation, {__index = TitleView})
+(define (TitleValidation.jinit_0 this)
+  (TitleView.jinit_0 this)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (let ()
+      (let/ec jreturn
+        (void))))
+(define (TitleValidation.jnew_0)
+  (JR.clinitChain TitleView%)
+  (define this (new TitleValidation% [jclass "TitleValidation"]))
+  (TitleValidation.jinit_0 this)
+  this)
 
-function TitleValidation:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-end
+(define (TitleValidation.jinit_1 this jp1)
+      (cond
+        [(and (JR.namedInstance? jp1 "Node"))
+         ((lambda (_node)
+  (TitleView.jinit_1 this _node)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (let ()
+      (let/ec jreturn
+        (void)))) jp1)]
+        [else
+         ((lambda (_hashMap)
+  (TitleView.jinit_1 this _hashMap)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (let ()
+      (let/ec jreturn
+        (void)))) jp1)]))
 
-function TitleValidation.new(...)
-    local count = select("#", ...)
-    if count == 0 then return TitleValidation._new0(...)
-    elseif count == 1 then return TitleValidation._new1(...)
-    elseif count == 1 then return TitleValidation._new1(...)
-    end
-end
-
-
-function TitleValidation._new0()
-    local self = setmetatable(TitleView.new(), TitleValidation)
-    self:_init_fields()
-        -- super(...) made self above
-    return self
-end
-
-
-function TitleValidation._new1(node)
-    local self = setmetatable(TitleView.new(node), TitleValidation)
-    self:_init_fields()
-        -- super(...) made self above
-    return self
-end
-
-
-function TitleValidation._new1(hashMap)
-    local self = setmetatable(TitleView.new(hashMap), TitleValidation)
-    self:_init_fields()
-        -- super(...) made self above
-    return self
-end
-
-
-function TitleValidation:isValid()
-        local try_ok, try_error = pcall(function()
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().VIEW) then
-                self.logUtil:putF("TitleValidation", self, self.commonStrings.IS_VALID)
-            end
-            local valid = true
-            if not StringValidationUtil.getInstance():isValidRequired(self:getTitle(), 1, TitleData.getInstance().MAXLEN) then
-                valid = false
-            end
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().VIEW) then
-                self.logUtil:putF("TitleValidation: " .. tostring(valid), self, self.commonStrings.IS_VALID)
-            end
-            return valid
-        end)
-        if not try_ok then
-            local e = try_error
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().VIEWERROR) then
-                self.logUtil:put("Failed to validate form", self, self.commonStrings.IS_VALID, e)
-            end
-            return false
-        end
-end
-
-
-function TitleValidation:validationInfo()
-        local try_ok, try_error = pcall(function()
-            local stringBuffer = StringMaker.new()
-            stringBuffer:append("Title is not valid.")
-            return tostring(stringBuffer)
-        end)
-        if not try_ok then
-            local e = try_error
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().VIEWERROR) then
-                self.logUtil:put("Failed to generate validation error info", self, "validationInfo()", e)
-            end
-            return "Error Validating Form"
-        end
-end
+(define (TitleValidation.jnew_1 jp1)
+  (JR.clinitChain TitleView%)
+  (define this (new TitleValidation% [jclass "TitleValidation"]))
+  (TitleValidation.jinit_1 this jp1)
+  this)
 
 
-function TitleValidation:toValidationInfoDoc()
-        return nil
-end
-
-
-function TitleValidation:toValidationInfoNode(document)
-        return nil
-end
-
-return TitleValidation
 

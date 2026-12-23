@@ -1,52 +1,52 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.business.context.modules.storefront.statistics.users
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.business.context.modules.storefront.statistics.users
+
+(require racket/class racket/lazy-require
+  "../../../../../../../../allbinary_java.rkt")
+(provide (all-defined-out))
+
+(define StoreFrontUsersStatisticsData%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.business.context.modules.storefront.statistics.users.StoreFrontUsersStatisticsData")
+    (field [f_NAME JR.null])
+    (field [f_NUMBEROFUSERS JR.null])))
+(define (StoreFrontUsersStatisticsData.jclassValue) StoreFrontUsersStatisticsData%)
+(JR.registerType "StoreFrontUsersStatisticsData" StoreFrontUsersStatisticsData%)
+
+(define StoreFrontUsersStatisticsData.jcell_instance 'jnone)
+(define (StoreFrontUsersStatisticsData.jstatic_instance)
+  (when (eq? StoreFrontUsersStatisticsData.jcell_instance 'jnone) (set! StoreFrontUsersStatisticsData.jcell_instance (StoreFrontUsersStatisticsData.jnew_0)))
+  StoreFrontUsersStatisticsData.jcell_instance)
+(define (StoreFrontUsersStatisticsData.jsetstatic_instance value) (set! StoreFrontUsersStatisticsData.jcell_instance value))
+
+(define (StoreFrontUsersStatisticsData.jinit_0 this)
+    (set-field! f_NAME this "STOREFRONT_USERS_STATISTICS_NAME")
+    (set-field! f_NUMBEROFUSERS this "STOREFRONT_USERS_STATISTICS_NUMBER_OF_USERS")
+    (let ()
+      (let/ec jreturn (void))))
+(define (StoreFrontUsersStatisticsData.jnew_0)
+  (define this (new StoreFrontUsersStatisticsData% [jclass "StoreFrontUsersStatisticsData"]))
+  (StoreFrontUsersStatisticsData.jinit_0 this)
+  this)
+
+(define (StoreFrontUsersStatisticsData.jm_getInstance_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (StoreFrontUsersStatisticsData.jstatic_instance)))))
 
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
-
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local StoreFrontUsersStatisticsData = {}
-StoreFrontUsersStatisticsData.__index = StoreFrontUsersStatisticsData
-StoreFrontUsersStatisticsData.className = "StoreFrontUsersStatisticsData"
-
-function StoreFrontUsersStatisticsData:_init_fields()
-    self.NAME = "STOREFRONT_USERS_STATISTICS_NAME"
-    self.NUMBEROFUSERS = "STOREFRONT_USERS_STATISTICS_NUMBER_OF_USERS"
-end
-
-
-function StoreFrontUsersStatisticsData.new()
-    local self = setmetatable({}, StoreFrontUsersStatisticsData)
-    self:_init_fields()
-    return self
-end
-
-
-function StoreFrontUsersStatisticsData.getInstance()
-        return StoreFrontUsersStatisticsData.instance
-end
-
-StoreFrontUsersStatisticsData.instance = StoreFrontUsersStatisticsData.new()
-
-return StoreFrontUsersStatisticsData
 

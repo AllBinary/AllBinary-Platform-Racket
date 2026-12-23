@@ -77,14 +77,14 @@
       (let/ec jreturn
         (when (< (JR.send this jm_getCurrentLevel_0) (JR.send this jm_getHighestLevel_0))
             (begin
-            (JR.set-field! f_currentLevel this (JR.i32 (+ (JR.get-field f_currentLevel this) 1)))))
+            (JR.update! (JR.get-field f_currentLevel this) jold (JR.i32 (+ jold 1)))))
         (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.send (JR.send (JR.send (JR.send (JR.send (StringMaker.jnew_0) jm_append_1 (JR.get-field f_NEXT (CommonLabels.jm_getInstance_0))) jm_append_1 (JR.get-field f_SPACE (CommonSeps.jm_getInstance_0))) jm_append_1 (JR.get-field f_NEW_LEVEL this)) jm_appendint_1 (JR.send this jm_getCurrentLevel_0)) jm_toString_0) this (JR.get-field f_NEXT_GAME_LEVEL this)))))
     (define/public (jm_previousGameLevel_0)
     (let ()
       (let/ec jreturn
         (when (> (JR.send this jm_getCurrentLevel_0) 1)
             (begin
-            (JR.set-field! f_currentLevel this (JR.i32 (- (JR.get-field f_currentLevel this) 1))))))))
+            (JR.update! (JR.get-field f_currentLevel this) jold (JR.i32 (- jold 1))))))))
     (define/public (jm_isLastLevel_0)
     (let ()
       (let/ec jreturn

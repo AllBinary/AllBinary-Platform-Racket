@@ -1,52 +1,52 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package workflows.template.data
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package workflows.template.data
 
--- local HashMap = require("java.util.HashMap")
--- local PageContext = require("javax.servlet.jsp.PageContext")
-local StoreFrontData = require("org.allbinary.business.context.modules.storefront.StoreFrontData")
-local StoreWorkFlowInterface = require("org.allbinary.logic.control.workflow.StoreWorkFlowInterface")
-local BasicWorkFlow = require("workflows.template.data.BasicWorkFlow")
+(require racket/class racket/lazy-require
+  "../../../allbinary_java.rkt"
+  "../../../java/util/HashMap.rkt"
+  "../../../org/allbinary/logic/control/workflow/StoreWorkFlowInterface.rkt"
+  "./BasicWorkFlow.rkt")
+(lazy-require ["../../../org/allbinary/business/context/modules/storefront/StoreFrontData.rkt" (StoreFrontData.jm_getInstance_0)])
+(provide (all-defined-out))
+(provide (all-from-out "./BasicWorkFlow.rkt"))
+(provide (all-from-out "../../../org/allbinary/logic/control/workflow/StoreWorkFlowInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define BasicStoreWorkFlow%
+  (class BasicWorkFlow%
+    (super-new)
+    (define/override (jm_getClass_0) "workflows.template.data.BasicStoreWorkFlow")
+    (define/public (jm_getStoreName_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.send (JR.send this jm_getPropertiesHashMap_0) jm_get_1 (JR.get-field f_NAME (StoreFrontData.jm_getInstance_0)))))))))
+(define (BasicStoreWorkFlow.jclassValue) BasicStoreWorkFlow%)
+(JR.registerType "BasicStoreWorkFlow" BasicStoreWorkFlow%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! BasicStoreWorkFlow% BasicWorkFlow% #f)
 
-local BasicStoreWorkFlow = {}
-BasicStoreWorkFlow.__index = BasicStoreWorkFlow
-BasicStoreWorkFlow.className = "BasicStoreWorkFlow"
-setmetatable(BasicStoreWorkFlow, {__index = BasicWorkFlow})
-
-
-function BasicStoreWorkFlow.new(propertiesHashMap, pageContext)
-    local self = setmetatable(BasicWorkFlow.new(propertiesHashMap, pageContext), BasicStoreWorkFlow)
-        -- super(...) made self above
-    return self
-end
+(define (BasicStoreWorkFlow.jinit_2 this _propertiesHashMap _pageContext)
+  (BasicWorkFlow.jinit_2 this _propertiesHashMap _pageContext)
+    (let ()
+      (let/ec jreturn
+        (void))))
+(define (BasicStoreWorkFlow.jnew_2 _propertiesHashMap _pageContext)
+  (JR.clinitChain BasicWorkFlow%)
+  (define this (new BasicStoreWorkFlow% [jclass "BasicStoreWorkFlow"]))
+  (BasicStoreWorkFlow.jinit_2 this _propertiesHashMap _pageContext)
+  this)
 
 
--- throws Exception
-function BasicStoreWorkFlow:getStoreName()
-        return self:getPropertiesHashMap():get(StoreFrontData.getInstance().NAME)
-end
-
-return BasicStoreWorkFlow
 

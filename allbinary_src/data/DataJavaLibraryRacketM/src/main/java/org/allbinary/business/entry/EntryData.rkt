@@ -1,59 +1,66 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.business.entry
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.business.entry
+
+(require racket/class racket/lazy-require
+  "../../../../allbinary_java.rkt")
+(provide (all-defined-out))
+
+(define EntryData%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.business.entry.EntryData")
+    (field [f_ID JR.null])
+    (field [f_ENCRYPTION JR.null])
+    (field [f_TIMECREATED JR.null])
+    (field [f_LASTMODIFIED JR.null])
+    (field [f_DEFAULT JR.null])
+    (field [f_SPECIAL JR.null])
+    (field [f_ENABLE JR.null])
+    (field [f_YES JR.null])
+    (field [f_NO JR.null])))
+(define (EntryData.jclassValue) EntryData%)
+(JR.registerType "EntryData" EntryData%)
+
+(define EntryData.jcell_instance 'jnone)
+(define (EntryData.jstatic_instance)
+  (when (eq? EntryData.jcell_instance 'jnone) (set! EntryData.jcell_instance (EntryData.jnew_0)))
+  EntryData.jcell_instance)
+(define (EntryData.jsetstatic_instance value) (set! EntryData.jcell_instance value))
+
+(define (EntryData.jinit_0 this)
+    (set-field! f_ID this "ENTRY_ID")
+    (set-field! f_ENCRYPTION this "ENTRY_ENCRYPTION")
+    (set-field! f_TIMECREATED this "ENTRY_TIMECREATED")
+    (set-field! f_LASTMODIFIED this "ENTRY_LASTMODIFIED")
+    (set-field! f_DEFAULT this "ENTRY_DEFAULT")
+    (set-field! f_SPECIAL this "ENTRY_SPECIAL")
+    (set-field! f_ENABLE this "ENTRY_ENABLE")
+    (set-field! f_YES this "Yes")
+    (set-field! f_NO this "No")
+    (let ()
+      (let/ec jreturn (void))))
+(define (EntryData.jnew_0)
+  (define this (new EntryData% [jclass "EntryData"]))
+  (EntryData.jinit_0 this)
+  this)
+
+(define (EntryData.jm_getInstance_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (EntryData.jstatic_instance)))))
 
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
-
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local EntryData = {}
-EntryData.__index = EntryData
-EntryData.className = "EntryData"
-
-function EntryData:_init_fields()
-    self.ID = "ENTRY_ID"
-    self.ENCRYPTION = "ENTRY_ENCRYPTION"
-    self.TIMECREATED = "ENTRY_TIMECREATED"
-    self.LASTMODIFIED = "ENTRY_LASTMODIFIED"
-    self.DEFAULT = "ENTRY_DEFAULT"
-    self.SPECIAL = "ENTRY_SPECIAL"
-    self.ENABLE = "ENTRY_ENABLE"
-    self.YES = "Yes"
-    self.NO = "No"
-end
-
-
-function EntryData.getInstance()
-        return EntryData.instance
-end
-
-
-function EntryData.new()
-    local self = setmetatable({}, EntryData)
-    self:_init_fields()
-    return self
-end
-
-EntryData.instance = EntryData.new()
-
-return EntryData
 

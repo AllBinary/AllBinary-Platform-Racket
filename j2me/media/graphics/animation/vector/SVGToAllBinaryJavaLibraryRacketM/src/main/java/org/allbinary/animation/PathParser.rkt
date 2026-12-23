@@ -13,8 +13,10 @@
 
 (define PathParser%
   (class JObject%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.animation.PathParser")))
 (define (PathParser.jclassValue) PathParser%)
+(JR.registerType "PathParser" PathParser%)
 
 (define (PathParser.jinit_0 this)
   (void))
@@ -35,25 +37,25 @@
             (set! _c (JR.charAt _d _i))
             (if (or (or (or (or (= _c 32) (= _c (char->integer #\,))) (= _c 9)) (= _c 10)) (= _c 13))
                 (begin
-                (when (> (send _sb jm_length_0) 0)
+                (when (> (JR.valueCall _sb 'jm_length_0) 0)
                     (begin
-                    (send _tokens jm_add_1 (send _sb jm_toString_0))
-                    (send _sb jm_setLength_1 0))))
+                    (JR.send _tokens jm_add_1 (JR.send _sb jm_toString_0))
+                    (JR.send _sb jm_setLength_1 0))))
                 (if (or (or (or (or (or (or (or (or (or (= _c (char->integer #\M)) (= _c (char->integer #\m))) (= _c (char->integer #\L))) (= _c (char->integer #\l))) (= _c (char->integer #\V))) (= _c (char->integer #\v))) (= _c (char->integer #\C))) (= _c (char->integer #\c))) (= _c (char->integer #\Z))) (= _c (char->integer #\z)))
                 (begin
-                (when (> (send _sb jm_length_0) 0)
+                (when (> (JR.valueCall _sb 'jm_length_0) 0)
                     (begin
-                    (send _tokens jm_add_1 (send _sb jm_toString_0))
-                    (send _sb jm_setLength_1 0)))
-                (send _tokens jm_add_1 (JR.charString _c)))
+                    (JR.send _tokens jm_add_1 (JR.send _sb jm_toString_0))
+                    (JR.send _sb jm_setLength_1 0)))
+                (JR.send _tokens jm_add_1 (JR.charString _c)))
                 (begin
-                (send _sb jm_append_1 _c)))))
+                (send _sb jm_append_1 (JR.charString _c))))))
                 (set! _i (JR.i32 (+ _i 1))) (jloop)))))
-        (when (> (send _sb jm_length_0) 0)
+        (when (> (JR.valueCall _sb 'jm_length_0) 0)
             (begin
-            (send _tokens jm_add_1 (send _sb jm_toString_0))))
-        (set! _res (JR.newArray JR.null (send _tokens jm_size_0)))
-        (send _tokens jm_toArrayType_1 _res)
+            (JR.send _tokens jm_add_1 (JR.send _sb jm_toString_0))))
+        (set! _res (JR.newArray JR.null (JR.send _tokens jm_size_0)))
+        (JR.send _tokens jm_toArrayType_1 _res)
         (jreturn _res))))
 
 (define (PathParser.jm_parsePath_4 _d _outX _outY _maxPoints)
@@ -73,8 +75,8 @@
             (set! _cmd (JR.charAt _tok 0))
             (if (or (= _cmd (char->integer #\M)) (= _cmd (char->integer #\m)))
                 (begin
-                (set! _x (send _fixedPoint jm_toFixed_1 (Double.jm_parseDouble_1 (vector-ref _tokens (let ([jvalue _idx]) (set! _idx (JR.i32 (+ _idx 1))) jvalue)))))
-                (set! _y (send _fixedPoint jm_toFixed_1 (Double.jm_parseDouble_1 (vector-ref _tokens (let ([jvalue _idx]) (set! _idx (JR.i32 (+ _idx 1))) jvalue)))))
+                (set! _x (JR.send _fixedPoint jm_toFixed_1 (Double.jm_parseDouble_1 (vector-ref _tokens (let ([jvalue _idx]) (set! _idx (JR.i32 (+ _idx 1))) jvalue)))))
+                (set! _y (JR.send _fixedPoint jm_toFixed_1 (Double.jm_parseDouble_1 (vector-ref _tokens (let ([jvalue _idx]) (set! _idx (JR.i32 (+ _idx 1))) jvalue)))))
                 (when (= _cmd (char->integer #\m))
                     (begin
                     (set! _x (JR.i32 (+ _x _curX)))
@@ -85,11 +87,11 @@
                 (set! _startY _y)
                 (vector-set! _outX (vector-ref _count 0) _curX)
                 (vector-set! _outY (vector-ref _count 0) _curY)
-                (vector-set! _count 0 (JR.i32 (+ (vector-ref _count 0) 1))))
+                (JR.update! (vector-ref _count 0) jold (JR.i32 (+ jold 1))))
                 (if (or (= _cmd (char->integer #\L)) (= _cmd (char->integer #\l)))
                 (begin
-                (set! _x (send _fixedPoint jm_toFixed_1 (Double.jm_parseDouble_1 (vector-ref _tokens (let ([jvalue _idx]) (set! _idx (JR.i32 (+ _idx 1))) jvalue)))))
-                (set! _y (send _fixedPoint jm_toFixed_1 (Double.jm_parseDouble_1 (vector-ref _tokens (let ([jvalue _idx]) (set! _idx (JR.i32 (+ _idx 1))) jvalue)))))
+                (set! _x (JR.send _fixedPoint jm_toFixed_1 (Double.jm_parseDouble_1 (vector-ref _tokens (let ([jvalue _idx]) (set! _idx (JR.i32 (+ _idx 1))) jvalue)))))
+                (set! _y (JR.send _fixedPoint jm_toFixed_1 (Double.jm_parseDouble_1 (vector-ref _tokens (let ([jvalue _idx]) (set! _idx (JR.i32 (+ _idx 1))) jvalue)))))
                 (when (= _cmd (char->integer #\l))
                     (begin
                     (set! _x (JR.i32 (+ _x _curX)))
@@ -98,25 +100,25 @@
                 (set! _curY _y)
                 (vector-set! _outX (vector-ref _count 0) _curX)
                 (vector-set! _outY (vector-ref _count 0) _curY)
-                (vector-set! _count 0 (JR.i32 (+ (vector-ref _count 0) 1))))
+                (JR.update! (vector-ref _count 0) jold (JR.i32 (+ jold 1))))
                 (if (or (= _cmd (char->integer #\V)) (= _cmd (char->integer #\v)))
                 (begin
-                (set! _y (send _fixedPoint jm_toFixed_1 (Double.jm_parseDouble_1 (vector-ref _tokens (let ([jvalue _idx]) (set! _idx (JR.i32 (+ _idx 1))) jvalue)))))
+                (set! _y (JR.send _fixedPoint jm_toFixed_1 (Double.jm_parseDouble_1 (vector-ref _tokens (let ([jvalue _idx]) (set! _idx (JR.i32 (+ _idx 1))) jvalue)))))
                 (when (= _cmd (char->integer #\v))
                     (begin
                     (set! _y (JR.i32 (+ _y _curY)))))
                 (set! _curY _y)
                 (vector-set! _outX (vector-ref _count 0) _curX)
                 (vector-set! _outY (vector-ref _count 0) _curY)
-                (vector-set! _count 0 (JR.i32 (+ (vector-ref _count 0) 1))))
+                (JR.update! (vector-ref _count 0) jold (JR.i32 (+ jold 1))))
                 (if (or (= _cmd (char->integer #\C)) (= _cmd (char->integer #\c)))
                 (begin
-                (set! _x1 (send _fixedPoint jm_toFixed_1 (Double.jm_parseDouble_1 (vector-ref _tokens (let ([jvalue _idx]) (set! _idx (JR.i32 (+ _idx 1))) jvalue)))))
-                (set! _y1 (send _fixedPoint jm_toFixed_1 (Double.jm_parseDouble_1 (vector-ref _tokens (let ([jvalue _idx]) (set! _idx (JR.i32 (+ _idx 1))) jvalue)))))
-                (set! _x2 (send _fixedPoint jm_toFixed_1 (Double.jm_parseDouble_1 (vector-ref _tokens (let ([jvalue _idx]) (set! _idx (JR.i32 (+ _idx 1))) jvalue)))))
-                (set! _y2 (send _fixedPoint jm_toFixed_1 (Double.jm_parseDouble_1 (vector-ref _tokens (let ([jvalue _idx]) (set! _idx (JR.i32 (+ _idx 1))) jvalue)))))
-                (set! _x3 (send _fixedPoint jm_toFixed_1 (Double.jm_parseDouble_1 (vector-ref _tokens (let ([jvalue _idx]) (set! _idx (JR.i32 (+ _idx 1))) jvalue)))))
-                (set! _y3 (send _fixedPoint jm_toFixed_1 (Double.jm_parseDouble_1 (vector-ref _tokens (let ([jvalue _idx]) (set! _idx (JR.i32 (+ _idx 1))) jvalue)))))
+                (set! _x1 (JR.send _fixedPoint jm_toFixed_1 (Double.jm_parseDouble_1 (vector-ref _tokens (let ([jvalue _idx]) (set! _idx (JR.i32 (+ _idx 1))) jvalue)))))
+                (set! _y1 (JR.send _fixedPoint jm_toFixed_1 (Double.jm_parseDouble_1 (vector-ref _tokens (let ([jvalue _idx]) (set! _idx (JR.i32 (+ _idx 1))) jvalue)))))
+                (set! _x2 (JR.send _fixedPoint jm_toFixed_1 (Double.jm_parseDouble_1 (vector-ref _tokens (let ([jvalue _idx]) (set! _idx (JR.i32 (+ _idx 1))) jvalue)))))
+                (set! _y2 (JR.send _fixedPoint jm_toFixed_1 (Double.jm_parseDouble_1 (vector-ref _tokens (let ([jvalue _idx]) (set! _idx (JR.i32 (+ _idx 1))) jvalue)))))
+                (set! _x3 (JR.send _fixedPoint jm_toFixed_1 (Double.jm_parseDouble_1 (vector-ref _tokens (let ([jvalue _idx]) (set! _idx (JR.i32 (+ _idx 1))) jvalue)))))
+                (set! _y3 (JR.send _fixedPoint jm_toFixed_1 (Double.jm_parseDouble_1 (vector-ref _tokens (let ([jvalue _idx]) (set! _idx (JR.i32 (+ _idx 1))) jvalue)))))
                 (when (= _cmd (char->integer #\c))
                     (begin
                     (set! _x1 (JR.i32 (+ _x1 _curX)))
@@ -125,7 +127,7 @@
                     (set! _y2 (JR.i32 (+ _y2 _curY)))
                     (set! _x3 (JR.i32 (+ _x3 _curX)))
                     (set! _y3 (JR.i32 (+ _y3 _curY)))))
-                (send (PGUtil.jm_getInstance_0) jm_flattenCubicBezier_12 _curX _curY _x1 _y1 _x2 _y2 _x3 _y3 _outX _outY _count _maxPoints)
+                (JR.send (PGUtil.jm_getInstance_0) jm_flattenCubicBezier_12 _curX _curY _x1 _y1 _x2 _y2 _x3 _y3 _outX _outY _count _maxPoints)
                 (set! _curX _x3)
                 (set! _curY _y3))
                 (when (or (= _cmd (char->integer #\Z)) (= _cmd (char->integer #\z)))
@@ -134,13 +136,13 @@
                 (set! _curY _startY)
                 (vector-set! _outX (vector-ref _count 0) _curX)
                 (vector-set! _outY (vector-ref _count 0) _curY)
-                (vector-set! _count 0 (JR.i32 (+ (vector-ref _count 0) 1)))))))))
+                (JR.update! (vector-ref _count 0) jold (JR.i32 (+ jold 1)))))))))
             (let/ec jbreak (let jloop () (when (and (< _idx (JR.length _tokens)) (not (PathParser.jm_isCommand_1 (vector-ref _tokens _idx))))
                     (let/ec jcontinue
                 (if (or (or (or (= _cmd (char->integer #\M)) (= _cmd (char->integer #\m))) (= _cmd (char->integer #\L))) (= _cmd (char->integer #\l)))
                     (begin
-                    (set! _x (send _fixedPoint jm_toFixed_1 (Double.jm_parseDouble_1 (vector-ref _tokens (let ([jvalue _idx]) (set! _idx (JR.i32 (+ _idx 1))) jvalue)))))
-                    (set! _y (send _fixedPoint jm_toFixed_1 (Double.jm_parseDouble_1 (vector-ref _tokens (let ([jvalue _idx]) (set! _idx (JR.i32 (+ _idx 1))) jvalue)))))
+                    (set! _x (JR.send _fixedPoint jm_toFixed_1 (Double.jm_parseDouble_1 (vector-ref _tokens (let ([jvalue _idx]) (set! _idx (JR.i32 (+ _idx 1))) jvalue)))))
+                    (set! _y (JR.send _fixedPoint jm_toFixed_1 (Double.jm_parseDouble_1 (vector-ref _tokens (let ([jvalue _idx]) (set! _idx (JR.i32 (+ _idx 1))) jvalue)))))
                     (when (or (= _cmd (char->integer #\m)) (= _cmd (char->integer #\l)))
                         (begin
                         (set! _x (JR.i32 (+ _x _curX)))
@@ -149,17 +151,17 @@
                     (set! _curY _y)
                     (vector-set! _outX (vector-ref _count 0) _curX)
                     (vector-set! _outY (vector-ref _count 0) _curY)
-                    (vector-set! _count 0 (JR.i32 (+ (vector-ref _count 0) 1))))
+                    (JR.update! (vector-ref _count 0) jold (JR.i32 (+ jold 1))))
                     (when (or (= _cmd (char->integer #\V)) (= _cmd (char->integer #\v)))
                     (begin
-                    (set! _y (send _fixedPoint jm_toFixed_1 (Double.jm_parseDouble_1 (vector-ref _tokens (let ([jvalue _idx]) (set! _idx (JR.i32 (+ _idx 1))) jvalue)))))
+                    (set! _y (JR.send _fixedPoint jm_toFixed_1 (Double.jm_parseDouble_1 (vector-ref _tokens (let ([jvalue _idx]) (set! _idx (JR.i32 (+ _idx 1))) jvalue)))))
                     (when (= _cmd (char->integer #\v))
                         (begin
                         (set! _y (JR.i32 (+ _y _curY)))))
                     (set! _curY _y)
                     (vector-set! _outX (vector-ref _count 0) _curX)
                     (vector-set! _outY (vector-ref _count 0) _curY)
-                    (vector-set! _count 0 (JR.i32 (+ (vector-ref _count 0) 1))))))) (jloop))))) (jloop))))
+                    (JR.update! (vector-ref _count 0) jold (JR.i32 (+ jold 1))))))) (jloop))))) (jloop))))
         (jreturn (vector-ref _count 0)))))
 
 (define (PathParser.jm_isCommand_1 _tok)

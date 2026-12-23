@@ -1,75 +1,83 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.logic.communication.http
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.communication.http
 
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
-local TsUtil = require("org.allbinary.TsUtil")
-local StdUtil = require("org.allbinary.logic.StdUtil")
+(require racket/class racket/lazy-require
+  "../../../../../allbinary_java.rkt")
+(lazy-require ["../../../../../org/allbinary/util/BasicArrayListD.rkt" (BasicArrayListD.jnew_0)])
+(lazy-require ["../../../../../org/allbinary/TsUtil.rkt" (TsUtil.jm_getInstance_0)])
+(lazy-require ["./AcceptableResponseFactory.rkt" (AcceptableResponseFactory.jm_getInstance_0)])
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define AcceptableResponseUtil%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.communication.http.AcceptableResponseUtil")
+    (field [f_candidateVector JR.null])
+    (field [f_tagNameVector JR.null])
+    (define/public (jm_get_1 _index)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.send (JR.get-field f_candidateVector this) jm_get_1 _index)))))
+    (define/public (jm_getTagName_1 _index)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.send (JR.get-field f_tagNameVector this) jm_get_1 _index)))))
+    (define/public (jm_size_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.send (JR.get-field f_candidateVector this) jm_size_0)))))))
+(define (AcceptableResponseUtil.jclassValue) AcceptableResponseUtil%)
+(JR.registerType "AcceptableResponseUtil" AcceptableResponseUtil%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define AcceptableResponseUtil.jclinit_done #f)
+(define (AcceptableResponseUtil.jclinit)
+  (unless AcceptableResponseUtil.jclinit_done
+    (set! AcceptableResponseUtil.jclinit_done #t)
+    (AcceptableResponseUtil.jinitializer)))
 
-local AcceptableResponseUtil = {}
-AcceptableResponseUtil.__index = AcceptableResponseUtil
-AcceptableResponseUtil.className = "AcceptableResponseUtil"
+(JR.registerClass! AcceptableResponseUtil% #f AcceptableResponseUtil.jclinit)
 
-function AcceptableResponseUtil:_init_fields()
-    self.candidateVector = BasicArrayListD.new()
-    self.tagNameVector = BasicArrayListD.new()
-end
+(define AcceptableResponseUtil.jcell_instance 'jnone)
+(define (AcceptableResponseUtil.jstatic_instance)
+  (AcceptableResponseUtil.jclinit)
+  (when (eq? AcceptableResponseUtil.jcell_instance 'jnone) (set! AcceptableResponseUtil.jcell_instance (AcceptableResponseUtil.jnew_0)))
+  AcceptableResponseUtil.jcell_instance)
+(define (AcceptableResponseUtil.jsetstatic_instance value)
+  (AcceptableResponseUtil.jclinit) (set! AcceptableResponseUtil.jcell_instance value))
 
-function AcceptableResponseUtil.new()
-    local self = setmetatable({}, AcceptableResponseUtil)
-    self:_init_fields()
-    return self
-end
+(define (AcceptableResponseUtil.jinit_0 this)
+    (set-field! f_candidateVector this (BasicArrayListD.jnew_0))
+    (set-field! f_tagNameVector this (BasicArrayListD.jnew_0))
+  (void))
+(define (AcceptableResponseUtil.jnew_0)
+  (AcceptableResponseUtil.jclinit)
+  (define this (new AcceptableResponseUtil% [jclass "AcceptableResponseUtil"]))
+  (AcceptableResponseUtil.jinit_0 this)
+  this)
 
+(define (AcceptableResponseUtil.jm_getInstance_0)
+  (AcceptableResponseUtil.jclinit)
+    (let ()
+      (let/ec jreturn
+        (jreturn (AcceptableResponseUtil.jstatic_instance)))))
 
-function AcceptableResponseUtil.getInstance()
-        return AcceptableResponseUtil.instance
-end
-
-
-function AcceptableResponseUtil:get(index)
-        return self.candidateVector:get(index)
-end
-
-
-function AcceptableResponseUtil:getTagName(index)
-        return self.tagNameVector:get(index)
-end
-
-
-function AcceptableResponseUtil:size()
-        return self.candidateVector:size()
-end
-
-AcceptableResponseUtil.instance = AcceptableResponseUtil.new()
+(define (AcceptableResponseUtil.jinitializer)
+    (let ()
+      (let/ec jreturn
+        (JR.send (TsUtil.jm_getInstance_0) jm_hashCode_1 (JR.get-field f_HTML (AcceptableResponseFactory.jm_getInstance_0))))))
 
 
-do -- Java static initializer
-        TsUtil.getInstance():hashCode(AcceptableResponseFactory.getInstance().HTML)
-end
-
-return AcceptableResponseUtil
 

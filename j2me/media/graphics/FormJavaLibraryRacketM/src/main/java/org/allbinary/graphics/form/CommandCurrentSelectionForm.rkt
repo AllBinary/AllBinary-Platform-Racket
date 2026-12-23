@@ -35,6 +35,19 @@
     (inherit/super jm_getSelectedIndex_0)
     (field [f_selectedAnimationArray JR.null])
     (field [f_unSelectedAnimationArray JR.null])
+    (define/public (jm_centeredLeft_1 _width)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.idiv (JR.i32 (- (JR.send (JR.get-field f_rectangle this) jm_getMaxX_0) _width)) 2)))))
+    (define/override (jm_getXVerticalForm_4 _index _item _dx _dy)
+    (let ([_buttonWidth JR.null])
+      (let/ec jreturn
+        (set! _buttonWidth (JR.i32 (- (JR.i32 (+ (JR.send _item jm_getMinimumWidth_0) (JR.get-field f_border this))) (CommandCurrentSelectionForm.jstatic_BUTTON_GAP))))
+        (jreturn (JR.i32 (+ (JR.i32 (+ (JR.i32 (- (JR.send this jm_centeredLeft_1 _buttonWidth) _dx)) (JR.get-field f_halfBorder this))) (CommandCurrentSelectionForm.jstatic_BUTTON_GAP)))))))
+    (define/override (jm_getSelectedIndexForPointVerticalDx_4 _index _item _dx _dy)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.send this jm_centeredLeft_1 (JR.i32 (+ (JR.send _item jm_getMinimumWidth_0) (JR.get-field f_border this))))))))
     (define/override (jm_updateMeasurement_1 _graphics)
     (let ()
       (let/ec jreturn
@@ -70,7 +83,7 @@
         (set! _selectedButtonColor (JR.get-field f_TRANSPARENT_RED _basicColorFactory))
         (set! _width (JR.send _item jm_getMinimumWidth_0))
         (set! _height (JR.send _item jm_getMinimumHeight_0))
-        (set! _adjustedBorder 3)
+        (set! _adjustedBorder (CommandCurrentSelectionForm.jstatic_BUTTON_GAP))
         (set! _offset (JR.i32 (- (JR.i32 (+ (JR.get-field f_halfBorder this) _adjustedBorder)))))
         (set! _rectWidth (JR.i32 (- (JR.i32 (+ _width (JR.get-field f_border this))) _adjustedBorder)))
         (set! _rectHeight (JR.i32 (- (JR.i32 (+ _height (JR.get-field f_border this))) _adjustedBorder)))
@@ -102,7 +115,7 @@
         (set! _selectedButtonColor (JR.get-field f_TRANSPARENT_RED _basicColorFactory))
         (set! _width (JR.send _item jm_getMinimumWidth_0))
         (set! _height (JR.send _item jm_getMinimumHeight_0))
-        (set! _adjustedBorder 3)
+        (set! _adjustedBorder (CommandCurrentSelectionForm.jstatic_BUTTON_GAP))
         (set! _offset (JR.i32 (- (JR.i32 (+ (JR.get-field f_halfBorder this) _adjustedBorder)))))
         (set! _rectWidth (JR.i32 (- (JR.i32 (+ _width (JR.get-field f_border this))) _adjustedBorder)))
         (set! _rectHeight (JR.i32 (- (JR.i32 (+ _height (JR.get-field f_border this))) _adjustedBorder)))
@@ -185,6 +198,13 @@
 (JR.registerType "CommandCurrentSelectionForm" CommandCurrentSelectionForm%)
 
 (JR.registerClass! CommandCurrentSelectionForm% ScrollCurrentSelectionForm% #f)
+
+(define CommandCurrentSelectionForm.jcell_BUTTON_GAP 'jnone)
+(define (CommandCurrentSelectionForm.jstatic_BUTTON_GAP)
+  (when (eq? CommandCurrentSelectionForm.jcell_BUTTON_GAP 'jnone) (set! CommandCurrentSelectionForm.jcell_BUTTON_GAP 3))
+  CommandCurrentSelectionForm.jcell_BUTTON_GAP)
+(define (CommandCurrentSelectionForm.jsetstatic_BUTTON_GAP value)
+  (JR.clinitChain ScrollCurrentSelectionForm%) (set! CommandCurrentSelectionForm.jcell_BUTTON_GAP value))
 
 (define (CommandCurrentSelectionForm.jinit_6 this _title _items _border _moveForSmallScreen _backgroundBasicColor _foregroundBasicColor)
   (ScrollCurrentSelectionForm.jinit_8 this _title _items (ItemPaintableFactory.jm_getInstance_0) _border (JR.i32 (- 3)) _moveForSmallScreen _backgroundBasicColor _foregroundBasicColor)

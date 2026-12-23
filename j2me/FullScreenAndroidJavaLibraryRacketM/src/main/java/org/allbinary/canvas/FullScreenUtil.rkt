@@ -1,66 +1,61 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.canvas
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.canvas
 
--- local Canvas = require("javax.microedition.lcdui.Canvas")
--- local CommandListener = require("javax.microedition.lcdui.CommandListener")
+(require racket/class racket/lazy-require
+  "../../../allbinary_java.rkt")
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define FullScreenUtil%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.canvas.FullScreenUtil")
+    (define/public (jm_initOnRun_2 _fullScreenInterface _commandListener)
+    (let ()
+      (let/ec jreturn (void))))
+    (define/public (jm_init_1 _fullScreenInterface)
+    (let ()
+      (let/ec jreturn (void))))
+    (define/public (jm_isScreenChange_1 _isFullScreen)
+    (let ()
+      (let/ec jreturn
+        (jreturn #f))))
+    (define/public (jm_isScreenChangeCanvas_1 _fullScreenInterface)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.send this jm_isScreenChange_1 (JR.send _fullScreenInterface jm_isFullScreenMode_0))))))))
+(define (FullScreenUtil.jclassValue) FullScreenUtil%)
+(JR.registerType "FullScreenUtil" FullScreenUtil%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define FullScreenUtil.jcell_instance 'jnone)
+(define (FullScreenUtil.jstatic_instance)
+  (when (eq? FullScreenUtil.jcell_instance 'jnone) (set! FullScreenUtil.jcell_instance (FullScreenUtil.jnew_0)))
+  FullScreenUtil.jcell_instance)
+(define (FullScreenUtil.jsetstatic_instance value) (set! FullScreenUtil.jcell_instance value))
 
-local FullScreenUtil = {}
-FullScreenUtil.__index = FullScreenUtil
-FullScreenUtil.className = "FullScreenUtil"
+(define (FullScreenUtil.jinit_0 this)
+  (void))
+(define (FullScreenUtil.jnew_0)
+  (define this (new FullScreenUtil% [jclass "FullScreenUtil"]))
+  (FullScreenUtil.jinit_0 this)
+  this)
 
-function FullScreenUtil.new()
-    local self = setmetatable({}, FullScreenUtil)
-    return self
-end
-
-
-function FullScreenUtil.getInstance()
-        return FullScreenUtil.instance
-end
-
-
--- throws Exception
-function FullScreenUtil:initOnRun(fullScreenInterface, commandListener)
-end
+(define (FullScreenUtil.jm_getInstance_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (FullScreenUtil.jstatic_instance)))))
 
 
-function FullScreenUtil:init(fullScreenInterface)
-end
-
-
-function FullScreenUtil:isScreenChange(isFullScreen)
-        return false
-end
-
-
-function FullScreenUtil:isScreenChangeCanvas(fullScreenInterface)
-        return self:isScreenChange(fullScreenInterface:isFullScreenMode())
-end
-
-FullScreenUtil.instance = FullScreenUtil.new()
-
-return FullScreenUtil
 

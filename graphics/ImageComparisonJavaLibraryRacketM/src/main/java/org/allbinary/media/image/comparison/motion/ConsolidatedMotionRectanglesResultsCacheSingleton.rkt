@@ -1,74 +1,80 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.media.image.comparison.motion
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.media.image.comparison.motion
 
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local CacheInterface = require("org.allbinary.logic.util.cache.CacheInterface")
-local CacheInterfaceFactory = require("org.allbinary.logic.util.cache.CacheInterfaceFactory")
-local CachePolicyFactory = require("org.allbinary.logic.util.cache.CachePolicyFactory")
-local CacheTypeFactory = require("org.allbinary.logic.util.cache.CacheTypeFactory")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
+(require racket/class racket/lazy-require
+  "../../../../../../allbinary_java.rkt")
+(lazy-require ["../../../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/logic/util/cache/CacheInterfaceFactory.rkt" (CacheInterfaceFactory.jm_getInstance_2)])
+(lazy-require ["../../../../../../org/allbinary/logic/util/cache/CachePolicyFactory.rkt" (CachePolicyFactory.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/logic/util/cache/CacheTypeFactory.rkt" (CacheTypeFactory.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define ConsolidatedMotionRectanglesResultsCacheSingleton%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.image.comparison.motion.ConsolidatedMotionRectanglesResultsCacheSingleton")
+    (field [f_logUtil JR.null])))
+(define (ConsolidatedMotionRectanglesResultsCacheSingleton.jclassValue) ConsolidatedMotionRectanglesResultsCacheSingleton%)
+(JR.registerType "ConsolidatedMotionRectanglesResultsCacheSingleton" ConsolidatedMotionRectanglesResultsCacheSingleton%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define ConsolidatedMotionRectanglesResultsCacheSingleton.jclinit_done #f)
+(define (ConsolidatedMotionRectanglesResultsCacheSingleton.jclinit)
+  (unless ConsolidatedMotionRectanglesResultsCacheSingleton.jclinit_done
+    (set! ConsolidatedMotionRectanglesResultsCacheSingleton.jclinit_done #t)
+    (ConsolidatedMotionRectanglesResultsCacheSingleton.jinitializer)))
 
-local ConsolidatedMotionRectanglesResultsCacheSingleton = {}
-ConsolidatedMotionRectanglesResultsCacheSingleton.__index = ConsolidatedMotionRectanglesResultsCacheSingleton
-ConsolidatedMotionRectanglesResultsCacheSingleton.className = "ConsolidatedMotionRectanglesResultsCacheSingleton"
+(JR.registerClass! ConsolidatedMotionRectanglesResultsCacheSingleton% #f ConsolidatedMotionRectanglesResultsCacheSingleton.jclinit)
 
-function ConsolidatedMotionRectanglesResultsCacheSingleton:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-end
+(define ConsolidatedMotionRectanglesResultsCacheSingleton.jcell_cacheInterface 'jnone)
+(define (ConsolidatedMotionRectanglesResultsCacheSingleton.jstatic_cacheInterface)
+  (ConsolidatedMotionRectanglesResultsCacheSingleton.jclinit)
+  (when (eq? ConsolidatedMotionRectanglesResultsCacheSingleton.jcell_cacheInterface 'jnone) (set! ConsolidatedMotionRectanglesResultsCacheSingleton.jcell_cacheInterface JR.null))
+  ConsolidatedMotionRectanglesResultsCacheSingleton.jcell_cacheInterface)
+(define (ConsolidatedMotionRectanglesResultsCacheSingleton.jsetstatic_cacheInterface value)
+  (ConsolidatedMotionRectanglesResultsCacheSingleton.jclinit) (set! ConsolidatedMotionRectanglesResultsCacheSingleton.jcell_cacheInterface value))
+
+(define (ConsolidatedMotionRectanglesResultsCacheSingleton.jinit_0 this)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (let ()
+      (let/ec jreturn (void))))
+(define (ConsolidatedMotionRectanglesResultsCacheSingleton.jnew_0)
+  (ConsolidatedMotionRectanglesResultsCacheSingleton.jclinit)
+  (define this (new ConsolidatedMotionRectanglesResultsCacheSingleton% [jclass "ConsolidatedMotionRectanglesResultsCacheSingleton"]))
+  (ConsolidatedMotionRectanglesResultsCacheSingleton.jinit_0 this)
+  this)
+
+(define (ConsolidatedMotionRectanglesResultsCacheSingleton.jm_getInstance_0)
+  (ConsolidatedMotionRectanglesResultsCacheSingleton.jclinit)
+    (let ()
+      (let/ec jreturn
+        (jreturn (ConsolidatedMotionRectanglesResultsCacheSingleton.jstatic_cacheInterface)))))
+
+(define (ConsolidatedMotionRectanglesResultsCacheSingleton.jinitializer)
+    (let ([_logUtil JR.null][_commonStrings JR.null][_STATIC_BLOCK JR.null][_instance JR.null])
+      (let/ec jreturn
+        (set! _logUtil (LogUtil.jm_getInstance_0))
+        (set! _commonStrings (CommonStrings.jm_getInstance_0))
+        (set! _STATIC_BLOCK "Static Block")
+        (set! _instance "MotionRectanglesResultsCacheSingleton")
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (JR.send _logUtil jm_put_4 (JR.get-field f_EXCEPTION _commonStrings) _instance _STATIC_BLOCK _e)))])
+            (JR.send _logUtil jm_putF_3 (JR.get-field f_START _commonStrings) _instance _STATIC_BLOCK)
+            (set! ConsolidatedMotionRectanglesResultsCacheSingleton.jcell_cacheInterface (CacheInterfaceFactory.jm_getInstance_2 (JR.get-field f_CACHE (CacheTypeFactory.jm_getInstance_0)) (JR.get-field f_ONE_MINUTE_FIVE_MAX (CachePolicyFactory.jm_getInstance_0))))
+            (JR.send _logUtil jm_putF_3 (JR.get-field f_END _commonStrings) _instance _STATIC_BLOCK)))))
 
 
-function ConsolidatedMotionRectanglesResultsCacheSingleton.new()
-    local self = setmetatable({}, ConsolidatedMotionRectanglesResultsCacheSingleton)
-    self:_init_fields()
-    return self
-end
-
-
-function ConsolidatedMotionRectanglesResultsCacheSingleton.getInstance()
-        return ConsolidatedMotionRectanglesResultsCacheSingleton.cacheInterface
-end
-
-ConsolidatedMotionRectanglesResultsCacheSingleton.cacheInterface = nil
-
-
-do -- Java static initializer
-        local logUtil = LogUtil.getInstance()
-        local commonStrings = CommonStrings.getInstance()
-        local STATIC_BLOCK = "Static Block"
-        local instance = "MotionRectanglesResultsCacheSingleton"
-        local try_ok, try_error = pcall(function()
-            logUtil:putF(commonStrings.START, instance, STATIC_BLOCK)
-            ConsolidatedMotionRectanglesResultsCacheSingleton.cacheInterface = CacheInterfaceFactory.getInstance(CacheTypeFactory.getInstance().CACHE, CachePolicyFactory.getInstance().ONE_MINUTE_FIVE_MAX)
-            logUtil:putF(commonStrings.END, instance, STATIC_BLOCK)
-        end)
-        if not try_ok then
-            local e = try_error
-            logUtil:put(commonStrings.EXCEPTION, instance, STATIC_BLOCK, e)
-        end
-end
-
-return ConsolidatedMotionRectanglesResultsCacheSingleton
 

@@ -73,7 +73,7 @@
     (define/public (jm_init_0)
     (let ([_gameFeatureFactory JR.null][_inputFeatureFactory JR.null][_sensorFeatureFactory JR.null][_touchFeatureFactory JR.null][_operatingSystemInterface JR.null])
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (PreLogUtil.jm_putOE_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this (JR.get-field f_INIT (JR.get-field f_commonStrings this)) _e)))])
             (set! _gameFeatureFactory (GameFeatureFactory.jm_getInstance_0))
             (set! _inputFeatureFactory (InputFeatureFactory.jm_getInstance_0))

@@ -1,126 +1,121 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package admin.tags
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package admin.tags
 
--- local Method = require("java.lang.reflect.Method")
--- local HashMap = require("java.util.HashMap")
--- local JspTagException = require("javax.servlet.jsp.JspTagException")
--- local TagSupport = require("javax.servlet.jsp.tagext.TagSupport")
-local OrderHelperFactory = require("admin.taghelpers.OrderHelperFactory")
-local StoreFrontData = require("org.allbinary.business.context.modules.storefront.StoreFrontData")
-local PaymentGatewayData = require("org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayData")
-local StdUtil = require("org.allbinary.logic.StdUtil")
-local AbResponseHandler = require("org.allbinary.logic.communication.http.request.AbResponseHandler")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local LicensingException = require("org.allbinary.logic.system.security.licensing.LicensingException")
-local CustomTagSupport = require("tags.CustomTagSupport")
+(require racket/class racket/lazy-require
+  "../../allbinary_java.rkt"
+  "../../java/util/HashMap.rkt"
+  "../../tags/CustomTagSupport.rkt"
+  "../../java/lang/Boolean.rkt")
+(lazy-require ["../../admin/taghelpers/OrderHelperFactory.rkt" (OrderHelperFactory.jnew_0)])
+(lazy-require ["../../org/allbinary/business/context/modules/storefront/StoreFrontData.rkt" (StoreFrontData.jm_getInstance_0)])
+(lazy-require ["../../org/allbinary/business/user/commerce/money/payment/gateway/PaymentGatewayData.rkt" (PaymentGatewayData.jstatic_NAME)])
+(lazy-require ["../../org/allbinary/logic/StdUtil.rkt" (StdUtil.jm_getInstance_0)])
+(lazy-require ["../../org/allbinary/logic/communication/http/request/AbResponseHandler.rkt" (AbResponseHandler.jm_sendJspTagLicensingRedirect_2 AbResponseHandler.jm_sendJspTagRedirect_2)])
+(lazy-require ["../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../org/allbinary/globals/GLOBALS2.rkt" (GLOBALS2.jstatic_PROCESS)])
+(lazy-require ["../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.rkt" (LogConfigTypeFactory.jm_getInstance_0)])
+(lazy-require ["../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.rkt" (LogConfigTypes.jstatic_LOGGING)])
+(provide (all-defined-out))
+(provide (all-from-out "../../tags/CustomTagSupport.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define OrderTag%
+  (class CustomTagSupport%
+    (super-new)
+    (define/override (jm_getClass_0) "admin.tags.OrderTag")
+    (field [f_logUtil JR.null])
+    (field [f_command JR.null])
+    (field [f_storeName JR.null])
+    (field [f_propertiesHashMap JR.null])
+    (define/public (jm_setCommand_1 _command)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_command this _command))))
+    (define/public (jm_setStoreName_1 _value)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_storeName this _value))))
+    (define/public (jm_process_0)
+    (let ([_anyType JR.null][_helperClass JR.null][_method JR.null][_result JR.null][_error JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "LicensingException")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (raise _e)))][(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (set! _error "Failed to Process Order: ")
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLTAGSERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this (JR.get-field f_PROCESS (JR.get-field f_commonStrings this)) _e)))
+            (jreturn _error)))])
+            (set! _anyType (JR.send (OrderHelperFactory.jnew_0) jm_getInstance_2 (JR.get-field f_propertiesHashMap this) (JR.get-field f_pageContext this)))
+            (set! _helperClass (JR.javaClass _anyType))
+            (set! _method (JR.send _helperClass jm_getMethod_2 (JR.get-field f_PROCESS (JR.get-field f_commonStrings this)) JR.null))
+            (set! _result (JR.send _method jm_invoke_2 _anyType JR.null))
+            (jreturn _result)))))
+    (define/public (jm_setPaymentGateway_0)
+    (let ([_anyType JR.null][_addressHelperClass JR.null][_method JR.null][_result JR.null][_error JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "LicensingException")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (raise _e)))][(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (set! _error "Failed to setPaymentGateway for Order")
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLTAGSERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this "setPaymentGateway()" _e)))
+            (jreturn #f)))])
+            (set! _anyType (JR.send (OrderHelperFactory.jnew_0) jm_getInstance_2 (JR.get-field f_propertiesHashMap this) (JR.get-field f_pageContext this)))
+            (set! _addressHelperClass (JR.javaClass _anyType))
+            (set! _method (JR.send _addressHelperClass jm_getMethod_2 "setPaymentGateway" JR.null))
+            (set! _result (JR.send _method jm_invoke_2 _anyType JR.null))
+            (jreturn _result)))))
+    (define/public (jm_doStartTag_0)
+    (let ()
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "LicensingException")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (AbResponseHandler.jm_sendJspTagLicensingRedirect_2 (JR.get-field f_pageContext this) _e)
+            (jreturn (CustomTagSupport.jstatic_SKIP_BODY))))][(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (AbResponseHandler.jm_sendJspTagRedirect_2 (JR.get-field f_pageContext this) _e)
+            (jreturn (CustomTagSupport.jstatic_SKIP_BODY))))])
+            (when (not (JR.null? (JR.get-field f_command this)))
+                (begin
+                (JR.set-field! f_propertiesHashMap this (JR.send (StdUtil.jm_getInstance_0) jm_createHashMap_0))
+                (JR.send (JR.get-field f_propertiesHashMap this) jm_put_2 (JR.get-field f_NAME (StoreFrontData.jm_getInstance_0)) (JR.get-field f_storeName this))
+                (if (eq? (JR.compareTo (JR.get-field f_command this) (GLOBALS2.jstatic_PROCESS)) 0)
+                    (begin
+                    (JR.send this jm_process_0))
+                    (when (eq? (JR.compareTo (JR.get-field f_command this) (JR.toString (PaymentGatewayData.jstatic_NAME))) 0)
+                    (begin
+                    (when (eq? (JR.send this jm_setPaymentGateway_0) #t)
+                        (begin
+                        (jreturn (TagSupport.jstatic_EVAL_BODY_INCLUDE)))))))))
+            (jreturn (TagSupport.jstatic_SKIP_BODY))))))))
+(define (OrderTag.jclassValue) OrderTag%)
+(JR.registerType "OrderTag" OrderTag%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! OrderTag% CustomTagSupport% #f)
 
-local OrderTag = {}
-OrderTag.__index = OrderTag
-OrderTag.className = "OrderTag"
-setmetatable(OrderTag, {__index = CustomTagSupport})
-
-function OrderTag:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.command = nil
-    self.storeName = nil
-    self.propertiesHashMap = nil
-end
-
-
-function OrderTag.new()
-    local self = setmetatable(CustomTagSupport.new(), OrderTag)
-    self:_init_fields()
-    return self
-end
+(define (OrderTag.jinit_0 this)
+  (CustomTagSupport.jinit_0 this)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    
+    
+    
+    (let ()
+      (let/ec jreturn (void))))
+(define (OrderTag.jnew_0)
+  (JR.clinitChain CustomTagSupport%)
+  (define this (new OrderTag% [jclass "OrderTag"]))
+  (OrderTag.jinit_0 this)
+  this)
 
 
-function OrderTag:setCommand(command)
-        self.command = command
-end
-
-
-function OrderTag:setStoreName(value)
-        self.storeName = value
-end
-
-
--- throws LicensingException
-function OrderTag:process()
-        local try_ok, try_error = pcall(function()
-            local anyType = OrderHelperFactory.new():getInstance(self.propertiesHashMap, self.pageContext)
-            local helperClass = getmetatable(anyType)
-            local method = helperClass:getMethod(self.commonStrings.PROCESS, nil)
-            local result = method:invoke(anyType, nil)
-            return result
-        end)
-        if not try_ok then
-            local e = try_error
-            error(e, 0)
-        end
-end
-
-
--- throws LicensingException
-function OrderTag:setPaymentGateway()
-        local try_ok, try_error = pcall(function()
-            local anyType = OrderHelperFactory.new():getInstance(self.propertiesHashMap, self.pageContext)
-            local addressHelperClass = getmetatable(anyType)
-            local method = addressHelperClass:getMethod("setPaymentGateway", nil)
-            local result = method:invoke(anyType, nil)
-            return result
-        end)
-        if not try_ok then
-            local e = try_error
-            error(e, 0)
-        end
-end
-
-
--- throws JspTagException
-function OrderTag:doStartTag()
-        local try_ok, try_error = pcall(function()
-            if self.command ~= nil then
-                self.propertiesHashMap = StdUtil.getInstance():createHashMap()
-                self.propertiesHashMap:put(StoreFrontData.getInstance().NAME, self.storeName)
-                if ((self.command < org.allbinary.globals.GLOBALS2.PROCESS and -1) or (self.command > org.allbinary.globals.GLOBALS2.PROCESS and 1) or 0) == 0 then
-                    self:process()
-                elseif ((self.command < tostring(PaymentGatewayData.NAME) and -1) or (self.command > tostring(PaymentGatewayData.NAME) and 1) or 0) == 0 then
-                    if self:setPaymentGateway() == true then
-                        return TagSupport.EVAL_BODY_INCLUDE
-                    end
-                end
-            end
-            return TagSupport.SKIP_BODY
-        end)
-        if not try_ok then
-            local e = try_error
-            AbResponseHandler.sendJspTagLicensingRedirect(self.pageContext, e)
-            return self.SKIP_BODY
-        end
-end
-
-return OrderTag
 

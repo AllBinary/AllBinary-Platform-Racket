@@ -116,7 +116,7 @@
 (define (Life.jm_createLife_0)
     (let ()
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (raise (JR.newException "RuntimeException"))))])
             (jreturn (Life.jnew_2 (JR.castIntegral 'SHORT 0) (JR.castIntegral 'SHORT 0)))))))
 

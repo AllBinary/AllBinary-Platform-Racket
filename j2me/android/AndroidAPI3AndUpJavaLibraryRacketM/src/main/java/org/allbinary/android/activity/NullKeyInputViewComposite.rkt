@@ -1,73 +1,59 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2025 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.android.activity
+#lang racket/base
+;; 
+;; AllBinary Open License Version 1 
+;; Copyright (c) 2025 AllBinary 
+;;  
+;; By agreeing to this license you and any business entity you represent are 
+;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;  
+;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;  
+;; Created By: Travis Berthelot 
+;;   
+;; Generated Code Do Not Modify
+;; package org.allbinary.android.activity
 
-local View = require("android.view.View")
-local KeyInputViewCompositeInterface = require("org.allbinary.android.activity.KeyInputViewCompositeInterface")
+(require racket/class racket/lazy-require
+  "../../../../allbinary_java.rkt"
+  "../../../../java/lang/Runnable.rkt"
+  "./KeyInputViewCompositeInterface.rkt")
+(provide (all-defined-out))
+(provide (all-from-out "./KeyInputViewCompositeInterface.rkt"))
 
--- Java library Throwable. tostring gives the message like Java getMessage.
-local function java_exception(className, message, cause)
-    if cause == nil and type(message) == "table" then
-        cause = message
-        message = tostring(message)
-    end
-    local exception = {className = className, message = message, cause = cause}
-    function exception:getMessage() return self.message end
-    function exception:getCause() return self.cause end
-    function exception:printStackTrace() print(debug.traceback(tostring(self))) end
-    return setmetatable(exception, {__tostring = function(self) if self.message ~= nil then return tostring(self.message) end return self.className end})
-end
+(define NullKeyInputViewComposite%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.android.activity.NullKeyInputViewComposite")
+    (define/public (jm_setKeyInputView_1 _keyInputView)
+    (let ()
+      (let/ec jreturn (void))))
+    (define/public (jm_getRootView_0)
+    (let ()
+      (let/ec jreturn
+        (raise (JR.newException "RuntimeException")))))
+    (define/public (jm_getView_0)
+    (let ()
+      (let/ec jreturn
+        (raise (JR.newException "RuntimeException")))))
+    (define/public (jm_runOnUiThread_1 _action)
+    (let ()
+      (let/ec jreturn (void))))))
+(define (NullKeyInputViewComposite.jclassValue) NullKeyInputViewComposite%)
+(JR.registerType "NullKeyInputViewComposite" NullKeyInputViewComposite%)
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define NullKeyInputViewComposite.jcell_NULL_KEY_INPUT_VIEW_COMPOSITE 'jnone)
+(define (NullKeyInputViewComposite.jstatic_NULL_KEY_INPUT_VIEW_COMPOSITE)
+  (when (eq? NullKeyInputViewComposite.jcell_NULL_KEY_INPUT_VIEW_COMPOSITE 'jnone) (set! NullKeyInputViewComposite.jcell_NULL_KEY_INPUT_VIEW_COMPOSITE (NullKeyInputViewComposite.jnew_0)))
+  NullKeyInputViewComposite.jcell_NULL_KEY_INPUT_VIEW_COMPOSITE)
+(define (NullKeyInputViewComposite.jsetstatic_NULL_KEY_INPUT_VIEW_COMPOSITE value) (set! NullKeyInputViewComposite.jcell_NULL_KEY_INPUT_VIEW_COMPOSITE value))
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local NullKeyInputViewComposite = {}
-NullKeyInputViewComposite.__index = NullKeyInputViewComposite
-NullKeyInputViewComposite.className = "NullKeyInputViewComposite"
-
-function NullKeyInputViewComposite.new()
-    local self = setmetatable({}, NullKeyInputViewComposite)
-    return self
-end
-
-
-function NullKeyInputViewComposite:setKeyInputView(keyInputView)
-end
-
-
-function NullKeyInputViewComposite:getRootView()
-        error(java_exception("RuntimeException"), 0)
-end
+(define (NullKeyInputViewComposite.jinit_0 this)
+  (void))
+(define (NullKeyInputViewComposite.jnew_0)
+  (define this (new NullKeyInputViewComposite% [jclass "NullKeyInputViewComposite"]))
+  (NullKeyInputViewComposite.jinit_0 this)
+  this)
 
 
-function NullKeyInputViewComposite:getView()
-        error(java_exception("RuntimeException"), 0)
-end
-
-
-function NullKeyInputViewComposite:runOnUiThread(action)
-end
-
-NullKeyInputViewComposite.NULL_KEY_INPUT_VIEW_COMPOSITE = NullKeyInputViewComposite.new()
-
-return NullKeyInputViewComposite
 

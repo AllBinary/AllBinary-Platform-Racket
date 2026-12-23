@@ -1,62 +1,49 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.business.context.modules.storefront.statistics.orders.history
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.business.context.modules.storefront.statistics.orders.history
 
-local Money = require("org.allbinary.business.user.commerce.money.Money")
-local TableMappingInterface = require("org.allbinary.data.tables.TableMappingInterface")
+(require racket/class racket/lazy-require
+  "../../../../../../../../../allbinary_java.rkt"
+  "../../../../../../../../../org/allbinary/data/tables/TableMappingInterface.rkt"
+  "../../../../../../../../../java/lang/Long.rkt")
+(provide (all-defined-out))
+(provide (all-from-out "../../../../../../../../../org/allbinary/data/tables/TableMappingInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define StoreFrontOrdersHistoryStatisticsInterface%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.business.context.modules.storefront.statistics.orders.history.StoreFrontOrdersHistoryStatisticsInterface")
+    (define/public (jm_getNumberOfOrders_0)
+      (raise (JR.newException "AbstractMethodError" "getNumberOfOrders")))
+    (define/public (jm_getSubTotal_0)
+      (raise (JR.newException "AbstractMethodError" "getSubTotal")))
+    (define/public (jm_getShippingCost_0)
+      (raise (JR.newException "AbstractMethodError" "getShippingCost")))
+    (define/public (jm_getTaxes_0)
+      (raise (JR.newException "AbstractMethodError" "getTaxes")))
+    (define/public (jm_getTotal_0)
+      (raise (JR.newException "AbstractMethodError" "getTotal")))))
+(define (StoreFrontOrdersHistoryStatisticsInterface.jclassValue) StoreFrontOrdersHistoryStatisticsInterface%)
+(JR.registerType "StoreFrontOrdersHistoryStatisticsInterface" StoreFrontOrdersHistoryStatisticsInterface%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
--- Java interface
-local StoreFrontOrdersHistoryStatisticsInterface = {}
-StoreFrontOrdersHistoryStatisticsInterface.__index = StoreFrontOrdersHistoryStatisticsInterface
-StoreFrontOrdersHistoryStatisticsInterface.className = "StoreFrontOrdersHistoryStatisticsInterface"
-setmetatable(StoreFrontOrdersHistoryStatisticsInterface, {__index = TableMappingInterface})
-
-
-function StoreFrontOrdersHistoryStatisticsInterface:getNumberOfOrders()
-    error("abstract method getNumberOfOrders")
-end
-
-
-function StoreFrontOrdersHistoryStatisticsInterface:getSubTotal()
-    error("abstract method getSubTotal")
-end
-
-
-function StoreFrontOrdersHistoryStatisticsInterface:getShippingCost()
-    error("abstract method getShippingCost")
-end
+(define (StoreFrontOrdersHistoryStatisticsInterface.jinit_0 this)
+  (void))
+(define (StoreFrontOrdersHistoryStatisticsInterface.jnew_0)
+  (define this (new StoreFrontOrdersHistoryStatisticsInterface% [jclass "StoreFrontOrdersHistoryStatisticsInterface"]))
+  (StoreFrontOrdersHistoryStatisticsInterface.jinit_0 this)
+  this)
 
 
-function StoreFrontOrdersHistoryStatisticsInterface:getTaxes()
-    error("abstract method getTaxes")
-end
-
-
-function StoreFrontOrdersHistoryStatisticsInterface:getTotal()
-    error("abstract method getTotal")
-end
-
-return StoreFrontOrdersHistoryStatisticsInterface
 

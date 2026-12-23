@@ -23,9 +23,11 @@
 (define DemoLockedWithCostLayerInterfaceFactoryInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.layer.DemoLockedWithCostLayerInterfaceFactoryInterface")
     (define/public (jm_isDemoLocked_0)
       (raise (JR.newException "AbstractMethodError" "isDemoLocked")))))
 (define (DemoLockedWithCostLayerInterfaceFactoryInterface.jclassValue) DemoLockedWithCostLayerInterfaceFactoryInterface%)
+(JR.registerType "DemoLockedWithCostLayerInterfaceFactoryInterface" DemoLockedWithCostLayerInterfaceFactoryInterface%)
 
 (define (DemoLockedWithCostLayerInterfaceFactoryInterface.jinit_0 this)
   (void))

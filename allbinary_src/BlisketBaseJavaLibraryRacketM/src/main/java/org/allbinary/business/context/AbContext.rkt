@@ -1,73 +1,68 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.business.context
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.business.context
 
--- local HashMap = require("java.util.HashMap")
--- local PageContext = require("javax.servlet.jsp.PageContext")
-local WeblisketSession = require("org.allbinary.logic.communication.http.request.session.WeblisketSession")
-local WeblisketSessionInterface = require("org.allbinary.logic.communication.http.request.session.WeblisketSessionInterface")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
+(require racket/class racket/lazy-require
+  "../../../../allbinary_java.rkt"
+  "../../../../java/util/HashMap.rkt")
+(lazy-require ["../../../../org/allbinary/logic/communication/http/request/session/WeblisketSession.rkt" (WeblisketSession.jnew_2)])
+(lazy-require ["../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.rkt" (LogConfigTypeFactory.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.rkt" (LogConfigTypes.jstatic_LOGGING)])
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define AbContext%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.business.context.AbContext")
+    (field [f_logUtil JR.null])
+    (field [f_commonStrings JR.null])
+    (field [f_propertiesHashMap JR.null])
+    (field [f_pageContext JR.null])
+    (define/public (jm_getWeblisketSession_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (WeblisketSession.jnew_2 (JR.get-field f_propertiesHashMap this) (JR.get-field f_pageContext this))))))
+    (define/public (jm_getPageContext_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_pageContext this)))))
+    (define/public (jm_getPropertiesHashMap_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_propertiesHashMap this)))))))
+(define (AbContext.jclassValue) AbContext%)
+(JR.registerType "AbContext" AbContext%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local AbContext = {}
-AbContext.__index = AbContext
-AbContext.className = "AbContext"
-
-function AbContext:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.commonStrings = CommonStrings.getInstance()
-    self.propertiesHashMap = nil
-    self.pageContext = nil
-end
-
-
-function AbContext.new(propertiesHashMap, pageContext)
-    local self = setmetatable({}, AbContext)
-    self:_init_fields()
-        if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().VIEW) then
-            self.logUtil:putF("Properties HashMap: " .. tostring(propertiesHashMap), self, self.commonStrings.CONSTRUCTOR)
-        end
-        self.propertiesHashMap = propertiesHashMap
-        self.pageContext = pageContext
-    return self
-end
-
-
-function AbContext:getWeblisketSession()
-        return WeblisketSession.new(self.propertiesHashMap, self.pageContext)
-end
-
-
-function AbContext:getPageContext()
-        return self.pageContext
-end
+(define (AbContext.jinit_2 this _propertiesHashMap _pageContext)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    
+    
+    (let ()
+      (let/ec jreturn
+        (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_VIEW (LogConfigTypeFactory.jm_getInstance_0)))
+            (begin
+            (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat "Properties HashMap: " (JR.send _propertiesHashMap jm_toString_0)) this (JR.get-field f_CONSTRUCTOR (JR.get-field f_commonStrings this)))))
+        (JR.set-field! f_propertiesHashMap this _propertiesHashMap)
+        (JR.set-field! f_pageContext this _pageContext))))
+(define (AbContext.jnew_2 _propertiesHashMap _pageContext)
+  (define this (new AbContext% [jclass "AbContext"]))
+  (AbContext.jinit_2 this _propertiesHashMap _pageContext)
+  this)
 
 
-function AbContext:getPropertiesHashMap()
-        return self.propertiesHashMap
-end
-
-return AbContext
 

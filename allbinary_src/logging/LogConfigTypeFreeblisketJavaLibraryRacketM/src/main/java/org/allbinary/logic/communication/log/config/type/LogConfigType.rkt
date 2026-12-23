@@ -1,74 +1,70 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.logic.communication.log.config.type
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.communication.log.config.type
 
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
+(require racket/class racket/lazy-require
+  "../../../../../../../allbinary_java.rkt")
+(lazy-require ["../../../../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../../org/allbinary/util/BasicArrayListD.rkt" (BasicArrayListD.jnew_0)])
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define LogConfigType%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.communication.log.config.type.LogConfigType")
+    (field [f_logUtil JR.null])
+    (field [f_name JR.null])
+    (field [f_description JR.null])
+    (define/public (jm_getName_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_name this)))))
+    (define/public (jm_getDescription_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.get-field f_description this)))))
+    (define/public (jm_setName_1 _value)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_name this _value))))
+    (define/public (jm_setDescription_1 _value)
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_description this _value))))))
+(define (LogConfigType.jclassValue) LogConfigType%)
+(JR.registerType "LogConfigType" LogConfigType%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define LogConfigType.jcell_availableLogConfigTypes 'jnone)
+(define (LogConfigType.jstatic_availableLogConfigTypes)
+  (when (eq? LogConfigType.jcell_availableLogConfigTypes 'jnone) (set! LogConfigType.jcell_availableLogConfigTypes (BasicArrayListD.jnew_0)))
+  LogConfigType.jcell_availableLogConfigTypes)
+(define (LogConfigType.jsetstatic_availableLogConfigTypes value) (set! LogConfigType.jcell_availableLogConfigTypes value))
 
-local LogConfigType = {}
-LogConfigType.__index = LogConfigType
-LogConfigType.className = "LogConfigType"
-
-function LogConfigType:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.name = nil
-    self.description = nil
-end
-
-
-function LogConfigType.new(name, description)
-    local self = setmetatable({}, LogConfigType)
-    self:_init_fields()
-        self.name = name
-        self.description = description
-        LogConfigType.availableLogConfigTypes:add(self)
-    return self
-end
+(define (LogConfigType.jinit_2 this _name _description)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    
+    
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_name this _name)
+        (JR.set-field! f_description this _description)
+        (JR.send (LogConfigType.jstatic_availableLogConfigTypes) jm_add_1 this))))
+(define (LogConfigType.jnew_2 _name _description)
+  (define this (new LogConfigType% [jclass "LogConfigType"]))
+  (LogConfigType.jinit_2 this _name _description)
+  this)
 
 
-function LogConfigType:getName()
-        return self.name
-end
-
-
-function LogConfigType:getDescription()
-        return self.description
-end
-
-
-function LogConfigType:setName(value)
-        self.name = value
-end
-
-
-function LogConfigType:setDescription(value)
-        self.description = value
-end
-
-LogConfigType.availableLogConfigTypes = BasicArrayListD.new()
-
-return LogConfigType
 

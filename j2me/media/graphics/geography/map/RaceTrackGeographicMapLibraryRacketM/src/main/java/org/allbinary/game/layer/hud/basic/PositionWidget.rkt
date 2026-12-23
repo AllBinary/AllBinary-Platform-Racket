@@ -27,35 +27,37 @@
 (define PositionWidget%
   (class BasicHud%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.layer.hud.basic.PositionWidget")
     (inherit/super jm_paintString_2)
     (field [f_position 0])
     (field [f_positionString JR.null])
     (define/public (jm_get_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_position this)))))
+        (jreturn (JR.get-field f_position this)))))
     (define/public (jm_set_1 _position)
     (let ()
       (let/ec jreturn
-        (set-field! f_position this _position)
-        (set-field! f_positionString this (PositionWidget.jm_toString_1 (send this jm_get_0))))))
+        (JR.set-field! f_position this _position)
+        (JR.set-field! f_positionString this (PositionWidget.jm_toString_1 (JR.send this jm_get_0))))))
     (define/public (jm_paint_1 _graphics)
     (let ()
       (let/ec jreturn
-        (super jm_paintString_2 _graphics (get-field f_positionString this)))))))
+        (super jm_paintString_2 _graphics (JR.get-field f_positionString this)))))))
 (define (PositionWidget.jclassValue) PositionWidget%)
+(JR.registerType "PositionWidget" PositionWidget%)
 
 (JR.registerClass! PositionWidget% BasicHud% #f)
 
 (define (PositionWidget.jinit_4 this _position _location _direction _basicColor)
   (BasicHud.jinit_4 this _location _direction 2 _basicColor)
     
-    (set-field! f_positionString this (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
+    (set-field! f_positionString this (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
     (let ()
       (let/ec jreturn
         (void)
-        (set-field! f_updateMaxHeight this 10)
-        (set-field! f_updateMaxWidth this 40))))
+        (JR.set-field! f_updateMaxHeight this 10)
+        (JR.set-field! f_updateMaxWidth this 40))))
 (define (PositionWidget.jnew_4 _position _location _direction _basicColor)
   (JR.clinitChain BasicHud%)
   (define this (new PositionWidget% [jclass "PositionWidget"]))
@@ -67,19 +69,19 @@
     (let ([_stringBuffer JR.null])
       (let/ec jreturn
         (set! _stringBuffer (StringMaker.jnew_0))
-        (send _stringBuffer jm_append_1 (JR.str _position))
+        (JR.send _stringBuffer jm_append_1 (JR.str _position))
         (if (= _position 1)
             (begin
-            (send _stringBuffer jm_append_1 "st"))
+            (JR.send _stringBuffer jm_append_1 "st"))
             (if (= _position 2)
             (begin
-            (send _stringBuffer jm_append_1 "nd"))
+            (JR.send _stringBuffer jm_append_1 "nd"))
             (if (= _position 3)
             (begin
-            (send _stringBuffer jm_append_1 "rd"))
+            (JR.send _stringBuffer jm_append_1 "rd"))
             (begin
-            (send _stringBuffer jm_append_1 "th")))))
-        (jreturn (send _stringBuffer jm_toString_0)))))
+            (JR.send _stringBuffer jm_append_1 "th")))))
+        (jreturn (JR.send _stringBuffer jm_toString_0)))))
 
 
 

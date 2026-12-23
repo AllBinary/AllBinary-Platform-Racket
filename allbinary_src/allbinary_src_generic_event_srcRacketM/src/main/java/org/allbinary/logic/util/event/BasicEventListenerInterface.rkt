@@ -22,8 +22,10 @@
 
 (define BasicEventListenerInterface%
   (class JObject%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.util.event.BasicEventListenerInterface")))
 (define (BasicEventListenerInterface.jclassValue) BasicEventListenerInterface%)
+(JR.registerType "BasicEventListenerInterface" BasicEventListenerInterface%)
 
 (define (BasicEventListenerInterface.jinit_0 this)
   (void))

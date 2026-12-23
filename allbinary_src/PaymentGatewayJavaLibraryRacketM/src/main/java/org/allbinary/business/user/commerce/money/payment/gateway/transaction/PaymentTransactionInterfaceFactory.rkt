@@ -1,93 +1,72 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.business.user.commerce.money.payment.gateway.transaction
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.business.user.commerce.money.payment.gateway.transaction
 
-local OrderHistory = require("org.allbinary.business.user.commerce.inventory.order.OrderHistory")
-local PaymentType = require("org.allbinary.business.user.commerce.money.payment.types.PaymentType")
-local PaymentTypeUtil = require("org.allbinary.business.user.commerce.money.payment.types.PaymentTypeUtil")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
+(require racket/class racket/lazy-require
+  "../../../../../../../../../allbinary_java.rkt")
+(lazy-require ["../../../../../../../../../org/allbinary/business/user/commerce/money/payment/types/PaymentTypeUtil.rkt" (PaymentTypeUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.rkt" (LogConfigTypeFactory.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.rkt" (LogConfigTypes.jstatic_LOGGING)])
+(provide (all-defined-out))
 
--- Java library Throwable. tostring gives the message like Java getMessage.
-local function java_exception(className, message, cause)
-    if cause == nil and type(message) == "table" then
-        cause = message
-        message = tostring(message)
-    end
-    local exception = {className = className, message = message, cause = cause}
-    function exception:getMessage() return self.message end
-    function exception:getCause() return self.cause end
-    function exception:printStackTrace() print(debug.traceback(tostring(self))) end
-    return setmetatable(exception, {__tostring = function(self) if self.message ~= nil then return tostring(self.message) end return self.className end})
-end
+(define PaymentTransactionInterfaceFactory%
+  (class JObject%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.business.user.commerce.money.payment.gateway.transaction.PaymentTransactionInterfaceFactory")
+    (field [f_logUtil JR.null])
+    (define/public (jm_getInstance_1 _orderReview)
+    (let ([_gatewayName JR.null][_paymentType JR.null][_paymentTransactionInterfaceFactoryInterface JR.null][_paymentTransactionInterface JR.null][_commonStrings JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_PAYMENTERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (set! _commonStrings (CommonStrings.jm_getInstance_0))
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 "Failed to generate test data" this (JR.get-field f_GET_INSTANCE _commonStrings) _e)))
+            (raise _e)))])
+            (set! _gatewayName (JR.send _orderReview jm_getPaymentMethod_0))
+            (when (not (JR.null? _gatewayName))
+                (begin
+                (set! _paymentType (JR.send (PaymentTypeUtil.jm_getInstance_0) jm_get_1 _gatewayName))
+                (set! _paymentTransactionInterfaceFactoryInterface (JR.send _paymentType jm_getPaymentTransactionInterfaceFactoryInterface_0))
+                (set! _paymentTransactionInterface (JR.send _paymentTransactionInterfaceFactoryInterface jm_getInstance_1 _orderReview))
+                (jreturn _paymentTransactionInterface)))
+            (raise (JR.newException "Exception" (JR.concat (JR.concat "Failed to create PaymentTransactionInterface: " "GatewayName is: ") _gatewayName)))))))))
+(define (PaymentTransactionInterfaceFactory.jclassValue) PaymentTransactionInterfaceFactory%)
+(JR.registerType "PaymentTransactionInterfaceFactory" PaymentTransactionInterfaceFactory%)
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define PaymentTransactionInterfaceFactory.jcell_instance 'jnone)
+(define (PaymentTransactionInterfaceFactory.jstatic_instance)
+  (when (eq? PaymentTransactionInterfaceFactory.jcell_instance 'jnone) (set! PaymentTransactionInterfaceFactory.jcell_instance (PaymentTransactionInterfaceFactory.jnew_0)))
+  PaymentTransactionInterfaceFactory.jcell_instance)
+(define (PaymentTransactionInterfaceFactory.jsetstatic_instance value) (set! PaymentTransactionInterfaceFactory.jcell_instance value))
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define (PaymentTransactionInterfaceFactory.jinit_0 this)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (let ()
+      (let/ec jreturn (void))))
+(define (PaymentTransactionInterfaceFactory.jnew_0)
+  (define this (new PaymentTransactionInterfaceFactory% [jclass "PaymentTransactionInterfaceFactory"]))
+  (PaymentTransactionInterfaceFactory.jinit_0 this)
+  this)
 
-local PaymentTransactionInterfaceFactory = {}
-PaymentTransactionInterfaceFactory.__index = PaymentTransactionInterfaceFactory
-PaymentTransactionInterfaceFactory.className = "PaymentTransactionInterfaceFactory"
-
-function PaymentTransactionInterfaceFactory:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-end
-
-
-function PaymentTransactionInterfaceFactory.getInstance()
-        return PaymentTransactionInterfaceFactory.instance
-end
+(define (PaymentTransactionInterfaceFactory.jm_getInstance_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (PaymentTransactionInterfaceFactory.jstatic_instance)))))
 
 
-function PaymentTransactionInterfaceFactory.new()
-    local self = setmetatable({}, PaymentTransactionInterfaceFactory)
-    self:_init_fields()
-    return self
-end
-
-
--- throws Exception
--- Java overloaded method: Lua keeps the last definition
-function PaymentTransactionInterfaceFactory:getInstance(orderReview)
-        local try_ok, try_error = pcall(function()
-            local gatewayName = orderReview:getPaymentMethod()
-            if gatewayName ~= nil then
-                local paymentType = PaymentTypeUtil.getInstance():get(gatewayName)
-                local paymentTransactionInterfaceFactoryInterface = paymentType:getPaymentTransactionInterfaceFactoryInterface()
-                local paymentTransactionInterface = paymentTransactionInterfaceFactoryInterface:getInstance(orderReview)
-                return paymentTransactionInterface
-            end
-            error(java_exception("Exception", "Failed to create PaymentTransactionInterface: " .. "GatewayName is: " .. gatewayName), 0)
-        end)
-        if not try_ok then
-            local e = try_error
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().PAYMENTERROR) then
-                local commonStrings = CommonStrings.getInstance()
-                self.logUtil:put("Failed to generate test data", self, commonStrings.GET_INSTANCE, e)
-            end
-            error(e, 0)
-        end
-end
-
-PaymentTransactionInterfaceFactory.instance = PaymentTransactionInterfaceFactory.new()
-
-return PaymentTransactionInterfaceFactory
 

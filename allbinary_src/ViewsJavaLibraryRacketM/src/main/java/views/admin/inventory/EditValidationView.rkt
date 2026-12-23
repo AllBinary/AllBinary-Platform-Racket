@@ -1,132 +1,105 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package views.admin.inventory
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package views.admin.inventory
 
--- local HashMap = require("java.util.HashMap")
-local BasicItemData = require("org.allbinary.business.user.commerce.inventory.item.BasicItemData")
-local MoneyException = require("org.allbinary.business.user.commerce.money.MoneyException")
-local InventoryEntityFactory = require("org.allbinary.data.tables.user.commerce.inventory.item.InventoryEntityFactory")
-local DownloadItemsEntity = require("org.allbinary.data.tables.user.commerce.inventory.item.downloads.DownloadItemsEntity")
-local DownloadItemsEntityFactory = require("org.allbinary.data.tables.user.commerce.inventory.item.downloads.DownloadItemsEntityFactory")
-local RequestParams = require("org.allbinary.logic.communication.http.request.RequestParams")
-local ValidationComponentInterface = require("org.allbinary.logic.control.validate.ValidationComponentInterface")
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local StringUtil = require("org.allbinary.logic.string.StringUtil")
-local StringValidationUtil = require("org.allbinary.logic.string.StringValidationUtil")
-local TransformInfoInterface = require("org.allbinary.logic.visual.transform.info.TransformInfoInterface")
-local Document = require("org.w3c.dom.Document")
-local Node = require("org.w3c.dom.Node")
-local InventoryItemView = require("views.admin.inventory.InventoryItemView")
+(require racket/class racket/lazy-require
+  "../../../allbinary_java.rkt"
+  "../../../java/util/HashMap.rkt"
+  "../../../org/allbinary/logic/control/validate/ValidationComponentInterface.rkt"
+  "../../../java/lang/Integer.rkt"
+  "../../../java/lang/Boolean.rkt"
+  "./InventoryItemView.rkt")
+(lazy-require ["../../../org/allbinary/data/tables/user/commerce/inventory/item/InventoryEntityFactory.rkt" (InventoryEntityFactory.jm_getInstance_0)])
+(lazy-require ["../../../org/allbinary/data/tables/user/commerce/inventory/item/downloads/DownloadItemsEntityFactory.rkt" (DownloadItemsEntityFactory.jm_getInstance_0)])
+(lazy-require ["../../../org/allbinary/logic/communication/http/request/RequestParams.rkt" (RequestParams.jnew_1)])
+(lazy-require ["../../../org/allbinary/logic/string/StringMaker.rkt" (StringMaker.jnew_0)])
+(lazy-require ["../../../org/allbinary/logic/string/StringUtil.rkt" (StringUtil.jm_getInstance_0)])
+(lazy-require ["../../../org/allbinary/logic/string/StringValidationUtil.rkt" (StringValidationUtil.jm_getInstance_0)])
+(provide (all-defined-out))
+(provide (all-from-out "./InventoryItemView.rkt"))
+(provide (all-from-out "../../../org/allbinary/logic/control/validate/ValidationComponentInterface.rkt"))
 
--- Java library Throwable. tostring gives the message like Java getMessage.
-local function java_exception(className, message, cause)
-    if cause == nil and type(message) == "table" then
-        cause = message
-        message = tostring(message)
-    end
-    local exception = {className = className, message = message, cause = cause}
-    function exception:getMessage() return self.message end
-    function exception:getCause() return self.cause end
-    function exception:printStackTrace() print(debug.traceback(tostring(self))) end
-    return setmetatable(exception, {__tostring = function(self) if self.message ~= nil then return tostring(self.message) end return self.className end})
-end
+(define EditValidationView%
+  (class InventoryItemView%
+    (super-new)
+    (define/override (jm_getClass_0) "views.admin.inventory.EditValidationView")
+    (field [f_id JR.null])
+    (define/override (jm_getFormData_0)
+    (let ([_hashMap JR.null])
+      (let/ec jreturn
+        (set! _hashMap (JR.send (RequestParams.jnew_1 (JR.get-field f_request this)) jm_toHashMap_0))
+        (when (JR.null? _hashMap)
+            (begin
+            (raise (JR.newException "Exception" "No Request Params Found"))))
+        (JR.set-field! f_id this (JR.send _hashMap jm_get_1 (JR.get-field f_ID (JR.get-field f_basicItemData this)))))))
+    (define/public (jm_isValid_0)
+    (let ([_downloadable JR.null][_downloadItemsEntity JR.null])
+      (let/ec jreturn
+        (when (or (JR.null? (JR.get-field f_id this)) (not (JR.send (StringValidationUtil.jm_getInstance_0) jm_isNumber_1 (JR.get-field f_id this))))
+            (begin
+            (jreturn #f)))
+        (JR.set-field! f_itemInterface this (JR.send (JR.send (InventoryEntityFactory.jm_getInstance_0) jm_getInventoryEntityInstance_0) jm_getItem_1 (JR.get-field f_id this)))
+        (when (JR.null? (JR.get-field f_itemInterface this))
+            (begin
+            (jreturn #f)))
+        (set! _downloadable (Integer.jm_parseInt_1 (JR.send (JR.get-field f_itemInterface this) jm_getDownloads_0)))
+        (when (not (= _downloadable 0))
+            (begin
+            (set! _downloadItemsEntity (JR.send (DownloadItemsEntityFactory.jm_getInstance_0) jm_getDownloadItemsEntityInstance_0))
+            (JR.set-field! f_downloadableItemVector this (JR.send _downloadItemsEntity jm_getForItem_1 (JR.send (JR.get-field f_itemInterface this) jm_getId_0)))))
+        (jreturn #t))))
+    (define/public (jm_toValidationInfoDoc_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn JR.null))))
+    (define/public (jm_toValidationInfoNode_1 _document)
+    (let ()
+      (let/ec jreturn
+        (jreturn JR.null))))
+    (define/public (jm_validationInfo_0)
+    (let ([_stringBuffer JR.null])
+      (let/ec jreturn
+        (set! _stringBuffer (StringMaker.jnew_0))
+        (when (or (JR.null? (JR.get-field f_id this)) (not (JR.send (StringValidationUtil.jm_getInstance_0) jm_isNumber_1 (JR.get-field f_id this))))
+            (begin
+            (JR.send _stringBuffer jm_append_1 "Id is not valid.<br />")))
+        (when (JR.null? (JR.send (JR.send (InventoryEntityFactory.jm_getInstance_0) jm_getInventoryEntityInstance_0) jm_getItem_1 (JR.get-field f_id this)))
+            (begin
+            (JR.send _stringBuffer jm_append_1 "Item does not exist.<br />")))
+        (jreturn (JR.send _stringBuffer jm_toString_0)))))
+    (define/override (jm_getTransformInfoInterface_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (super jm_getTransformInfoInterface_0)))))))
+(define (EditValidationView.jclassValue) EditValidationView%)
+(JR.registerType "EditValidationView" EditValidationView%)
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(JR.registerClass! EditValidationView% InventoryItemView% #f)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local EditValidationView = {}
-EditValidationView.__index = EditValidationView
-EditValidationView.className = "EditValidationView"
-setmetatable(EditValidationView, {__index = InventoryItemView})
-
-function EditValidationView:_init_fields()
-    self.id = nil
-end
-
-
-function EditValidationView.new(transformInfoInterface)
-    local self = setmetatable(InventoryItemView.new(transformInfoInterface, StringUtil.getInstance().EMPTY_STRING), EditValidationView)
-    self:_init_fields()
-        -- super(...) made self above
-        self:getFormData()
-    return self
-end
-
-
--- throws Exception
-function EditValidationView:getFormData()
-        local hashMap = RequestParams.new(self.request):toHashMap()
-        if hashMap == nil then
-            error(java_exception("Exception", "No Request Params Found"), 0)
-        end
-        self.id = hashMap:get(self.basicItemData.ID)
-end
-
-
--- throws Exception
-function EditValidationView:isValid()
-        if self.id == nil or not StringValidationUtil.getInstance():isNumber(self.id) then
-            return false
-        end
-        self.itemInterface = InventoryEntityFactory.getInstance():getInventoryEntityInstance():getItem(self.id)
-        if self.itemInterface == nil then
-            return false
-        end
-        local downloadable = math.tointeger(tonumber(self.itemInterface:getDownloads()))
-        if downloadable ~= 0 then
-            local downloadItemsEntity = DownloadItemsEntityFactory.getInstance():getDownloadItemsEntityInstance()
-            self.downloadableItemVector = downloadItemsEntity:getForItem(self.itemInterface:getId())
-        end
-        return true
-end
-
-
-function EditValidationView:toValidationInfoDoc()
-        return nil
-end
+(define (EditValidationView.jinit_1 this _transformInfoInterface)
+  (InventoryItemView.jinit_2 this _transformInfoInterface (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
+    
+    (let ()
+      (let/ec jreturn
+        (void)
+        (JR.send this jm_getFormData_0))))
+(define (EditValidationView.jnew_1 _transformInfoInterface)
+  (JR.clinitChain InventoryItemView%)
+  (define this (new EditValidationView% [jclass "EditValidationView"]))
+  (EditValidationView.jinit_1 this _transformInfoInterface)
+  this)
 
 
-function EditValidationView:toValidationInfoNode(document)
-        return nil
-end
-
-
--- throws MoneyException
-function EditValidationView:validationInfo()
-        local stringBuffer = StringMaker.new()
-        if self.id == nil or not StringValidationUtil.getInstance():isNumber(self.id) then
-            stringBuffer:append("Id is not valid.<br />")
-        end
-        if InventoryEntityFactory.getInstance():getInventoryEntityInstance():getItem(self.id) == nil then
-            stringBuffer:append("Item does not exist.<br />")
-        end
-        return tostring(stringBuffer)
-end
-
-
--- throws Exception
-function EditValidationView:getTransformInfoInterface()
-        return InventoryItemView.getTransformInfoInterface(self)
-end
-
-return EditValidationView
 

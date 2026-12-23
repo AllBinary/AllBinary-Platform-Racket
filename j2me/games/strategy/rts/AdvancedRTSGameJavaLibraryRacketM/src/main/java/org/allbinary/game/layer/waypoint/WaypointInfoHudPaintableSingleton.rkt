@@ -21,8 +21,10 @@
 
 (define WaypointInfoHudPaintableSingleton%
   (class JObject%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.layer.waypoint.WaypointInfoHudPaintableSingleton")))
 (define (WaypointInfoHudPaintableSingleton.jclassValue) WaypointInfoHudPaintableSingleton%)
+(JR.registerType "WaypointInfoHudPaintableSingleton" WaypointInfoHudPaintableSingleton%)
 
 (define WaypointInfoHudPaintableSingleton.jcell_instance 'jnone)
 (define (WaypointInfoHudPaintableSingleton.jstatic_instance)

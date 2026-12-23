@@ -1,219 +1,213 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.logic.visual.transform.template.customizer.widgets.logo
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.visual.transform.template.customizer.widgets.logo
 
--- local HashMap = require("java.util.HashMap")
-local DomNodeInterface = require("org.allbinary.data.tree.dom.DomNodeInterface")
-local DomSearchHelper = require("org.allbinary.data.tree.dom.DomSearchHelper")
-local ModDomHelper = require("org.allbinary.data.tree.dom.ModDomHelper")
-local StdUtil = require("org.allbinary.logic.StdUtil")
-local HttpRequestUtil = require("org.allbinary.logic.communication.http.request.HttpRequestUtil")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local Validation = require("org.allbinary.logic.control.validate.Validation")
-local FileData = require("org.allbinary.logic.io.file.FileData")
-local AbPath = require("org.allbinary.logic.io.path.AbPath")
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local StringUtil = require("org.allbinary.logic.string.StringUtil")
-local StringValidationUtil = require("org.allbinary.logic.string.StringValidationUtil")
-local FileItem = require("org.apache.commons.fileupload.FileItem")
-local Document = require("org.w3c.dom.Document")
-local Node = require("org.w3c.dom.Node")
+(require racket/class racket/lazy-require
+  "../../../../../../../../../allbinary_java.rkt"
+  "../../../../../../../../../java/util/HashMap.rkt"
+  "../../../../../../../../../org/allbinary/data/tree/dom/DomNodeInterface.rkt"
+  "../../../../../../../../../org/allbinary/logic/control/validate/Validation.rkt"
+  "../../../../../../../../../java/lang/Boolean.rkt")
+(lazy-require ["../../../../../../../../../org/allbinary/data/tree/dom/DomSearchHelper.rkt" (DomSearchHelper.jm_getNode_2)])
+(lazy-require ["../../../../../../../../../org/allbinary/data/tree/dom/ModDomHelper.rkt" (ModDomHelper.jm_createNameValueNodes_3)])
+(lazy-require ["../../../../../../../../../org/allbinary/logic/StdUtil.rkt" (StdUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../../org/allbinary/logic/communication/http/request/HttpRequestUtil.rkt" (HttpRequestUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../../org/allbinary/logic/io/file/FileData.rkt" (FileData.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../../org/allbinary/logic/io/path/AbPath.rkt" (AbPath.jnew_2)])
+(lazy-require ["../../../../../../../../../org/allbinary/logic/string/StringMaker.rkt" (StringMaker.jnew_0)])
+(lazy-require ["../../../../../../../../../org/allbinary/logic/string/StringUtil.rkt" (StringUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../../org/allbinary/logic/string/StringValidationUtil.rkt" (StringValidationUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.rkt" (LogConfigTypeFactory.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../../org/allbinary/logic/communication/log/config/type/LogConfigTypes.rkt" (LogConfigTypes.jstatic_LOGGING)])
+(lazy-require ["./LogoData.rkt" (LogoData.jm_getInstance_0)])
+(lazy-require ["./LogoImageFileUtil.rkt" (LogoImageFileUtil.jnew_2)])
+(provide (all-defined-out))
+(provide (all-from-out "../../../../../../../../../org/allbinary/logic/control/validate/Validation.rkt"))
+(provide (all-from-out "../../../../../../../../../org/allbinary/data/tree/dom/DomNodeInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define LogoValidation%
+  (class Validation%
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.visual.transform.template.customizer.widgets.logo.LogoValidation")
+    (field [f_logUtil JR.null])
+    (field [f_logoFileItem JR.null])
+    (field [f_logoAbPath JR.null])
+    (field [f_logoFile JR.null])
+    (field [f_isFile #f])
+    (define/public (jm_getFormData_1 _hashMap)
+    (let ([_stringBuffer JR.null])
+      (let/ec jreturn
+        (JR.set-field! f_logoFileItem this (JR.send _hashMap jm_get_1 (JR.get-field f_IMAGE (LogoData.jm_getInstance_0))))
+        (JR.set-field! f_logoAbPath this (AbPath.jnew_2 (JR.send _hashMap jm_get_1 (JR.get-field f_IMAGEPATH (LogoData.jm_getInstance_0))) (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0))))
+        (when (not (JR.null? (JR.get-field f_logoFileItem this)))
+            (begin
+            (JR.set-field! f_logoFile this (JR.send (HttpRequestUtil.jm_getInstance_0) jm_generateFileName_1 (JR.send (JR.get-field f_logoFileItem this) jm_getName_0)))))
+        (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_VIEW (LogConfigTypeFactory.jm_getInstance_0)))
+            (begin
+            (set! _stringBuffer (StringMaker.jnew_0))
+            (JR.send _stringBuffer jm_append_1 "HashMap: ")
+            (JR.send _stringBuffer jm_append_1 (JR.send _hashMap jm_toString_0))
+            (JR.send _stringBuffer jm_append_1 "\nLogoFileName: ")
+            (JR.send _stringBuffer jm_append_1 (JR.get-field f_logoFile this))
+            (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.send _stringBuffer jm_toString_0) this "getFormData()"))))))
+    (define/override (jm_isValid_0)
+    (let ([_valid JR.null][_fileData JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLTAGSERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 "Failed to validate form" this (JR.get-field f_IS_VALID (JR.get-field f_commonStrings this)) _e)))
+            (jreturn #f)))])
+            (set! _valid #t)
+            (set! _fileData (FileData.jm_getInstance_0))
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_VIEW (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_putF_3 "LogoValidation" this (JR.get-field f_IS_VALID (JR.get-field f_commonStrings this)))))
+            (when (not (JR.send (StringValidationUtil.jm_getInstance_0) jm_isValidRequired_3 (JR.send (JR.get-field f_logoAbPath this) jm_toString_0) 0 512))
+                (begin
+                (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_VIEW (LogConfigTypeFactory.jm_getInstance_0)))
+                    (begin
+                    (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat "logoPath is invalid: " (JR.send (JR.get-field f_logoAbPath this) jm_toString_0)) this (JR.get-field f_IS_VALID (JR.get-field f_commonStrings this)))))
+                (jreturn #f)))
+            (when (not (JR.send (StringValidationUtil.jm_getInstance_0) jm_isValidRequired_3 (JR.get-field f_logoFile this) (JR.get-field f_MINLEN _fileData) (JR.get-field f_MAXLEN _fileData)))
+                (begin
+                (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_VIEW (LogConfigTypeFactory.jm_getInstance_0)))
+                    (begin
+                    (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat "logoFile is invalid: " (JR.get-field f_logoFile this)) this (JR.get-field f_IS_VALID (JR.get-field f_commonStrings this)))))
+                (jreturn #f)))
+            (when (JR.get-field f_isFile this)
+                (begin
+                (when (JR.null? (JR.get-field f_logoFileItem this))
+                    (begin
+                    (jreturn #f)))
+                (when (or (> (JR.send (JR.get-field f_logoFileItem this) jm_getSize_0) (JR.get-field f_MAXIMAGEFILESIZE _fileData)) (< (JR.send (JR.get-field f_logoFileItem this) jm_getSize_0) (JR.get-field f_MINIMAGEFILESIZE _fileData)))
+                    (begin
+                    (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_VIEW (LogConfigTypeFactory.jm_getInstance_0)))
+                        (begin
+                        (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat (JR.concat (JR.concat "Image File Is Not The Right Size. " (JR.str (JR.get-field f_MINIMAGEFILESIZE _fileData))) "< > ") (JR.str (JR.get-field f_MAXIMAGEFILESIZE _fileData))) this (JR.get-field f_IS_VALID (JR.get-field f_commonStrings this)))))
+                    (jreturn #f)))))
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_VIEW (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat "Logo Validation: " (JR.str _valid)) this (JR.get-field f_IS_VALID (JR.get-field f_commonStrings this)))))
+            (jreturn _valid)))))
+    (define/override (jm_validationInfo_0)
+    (let ([_stringBuffer JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) (JR.catches? jerror "Exception")) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_SQLTAGSERROR (LogConfigTypeFactory.jm_getInstance_0)))
+                (begin
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 "Failed to generate validation error info" this "validationInfo()" _e)))
+            (jreturn "Error Validating Form")))])
+            (set! _stringBuffer (StringMaker.jnew_0))
+            (JR.send _stringBuffer jm_append_1 "Logo is not valid.")
+            (jreturn (JR.send _stringBuffer jm_toString_0))))))
+    (define/override (jm_toValidationInfoDoc_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn JR.null))))
+    (define/override (jm_toValidationInfoNode_1 _document)
+    (let ()
+      (let/ec jreturn
+        (jreturn JR.null))))
+    (define/public (jm_toHashMap_0)
+    (let ([_stringUtil JR.null][_hashMap JR.null])
+      (let/ec jreturn
+        (set! _stringUtil (StringUtil.jm_getInstance_0))
+        (set! _hashMap (JR.send (StdUtil.jm_getInstance_0) jm_createHashMap_0))
+        (JR.send _hashMap jm_put_2 (JR.get-field f_IMAGE (LogoData.jm_getInstance_0)) (JR.get-field f_EMPTY_STRING _stringUtil))
+        (if (not (JR.null? (JR.get-field f_logoFile this)))
+            (begin
+            (JR.send _hashMap jm_put_2 (JR.get-field f_IMAGEPATH (LogoData.jm_getInstance_0)) (JR.send (JR.get-field f_logoAbPath this) jm_toString_0))
+            (JR.send _hashMap jm_put_2 (JR.get-field f_IMAGEFILENAME (LogoData.jm_getInstance_0)) (JR.get-field f_logoFile this)))
+            (begin
+            (JR.send _hashMap jm_put_2 (JR.get-field f_IMAGEPATH (LogoData.jm_getInstance_0)) JR.null)
+            (JR.send _hashMap jm_put_2 (JR.get-field f_IMAGEFILENAME (LogoData.jm_getInstance_0)) (JR.get-field f_logoFile this))))
+        (jreturn _hashMap))))
+    (define/public (jm_toXmlNode_1 _document)
+    (let ([_hashMap JR.null])
+      (let/ec jreturn
+        (set! _hashMap (JR.send this jm_toHashMap_0))
+        (jreturn (ModDomHelper.jm_createNameValueNodes_3 _document (JR.get-field f_NAME (LogoData.jm_getInstance_0)) _hashMap)))))
+    (define/public (jm_processLogoFile_0)
+    (let ([_stringBuffer JR.null])
+      (let/ec jreturn
+        (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_VIEW (LogConfigTypeFactory.jm_getInstance_0)))
+            (begin
+            (set! _stringBuffer (StringMaker.jnew_0))
+            (JR.send _stringBuffer jm_append_1 "Processing logoFile: ")
+            (JR.send _stringBuffer jm_append_1 (JR.send (JR.get-field f_logoAbPath this) jm_toString_0))
+            (JR.send _stringBuffer jm_append_1 (JR.get-field f_logoFile this))
+            (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.send _stringBuffer jm_toString_0) this "processLogoFile()")))
+        (JR.send (LogoImageFileUtil.jnew_2 (JR.get-field f_logoAbPath this) (JR.get-field f_logoFile this)) jm_saveFiles_1 (JR.get-field f_logoFileItem this)))))))
+(define (LogoValidation.jclassValue) LogoValidation%)
+(JR.registerType "LogoValidation" LogoValidation%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(JR.registerClass! LogoValidation% Validation% #f)
 
-local LogoValidation = {}
-LogoValidation.__index = LogoValidation
-LogoValidation.className = "LogoValidation"
-setmetatable(LogoValidation, {__index = Validation})
+(define (LogoValidation.jinit_0 this)
+  (Validation.jinit_0 this)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    
+    
+    
+    
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_isFile this #f)
+        (JR.set-field! f_logoAbPath this JR.null)
+        (JR.set-field! f_logoFile this JR.null))))
+(define (LogoValidation.jnew_0)
+  (JR.clinitChain Validation%)
+  (define this (new LogoValidation% [jclass "LogoValidation"]))
+  (LogoValidation.jinit_0 this)
+  this)
 
-function LogoValidation:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.logoFileItem = nil
-    self.logoAbPath = nil
-    self.logoFile = nil
-    self.isFile = nil
-end
+(define (LogoValidation.jinit_1 this jp1)
+      (cond
+        [(and (JR.namedInstance? jp1 "Node"))
+         ((lambda (_node)
+  (Validation.jinit_0 this)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    
+    
+    
+    
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_isFile this #f)
+        (JR.set-field! f_logoAbPath this (AbPath.jnew_2 (JR.send (DomSearchHelper.jm_getNode_2 (JR.get-field f_IMAGEPATH (LogoData.jm_getInstance_0)) (JR.send _node jm_getChildNodes_0)) jm_getNodeValue_0) (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0))))
+        (JR.set-field! f_logoFile this (JR.send (DomSearchHelper.jm_getNode_2 (JR.get-field f_IMAGEFILENAME (LogoData.jm_getInstance_0)) (JR.send _node jm_getChildNodes_0)) jm_getNodeValue_0))))) jp1)]
+        [else
+         ((lambda (_hashMap)
+  (Validation.jinit_0 this)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    
+    
+    
+    
+    (let ()
+      (let/ec jreturn
+        (JR.set-field! f_isFile this #t)
+        (JR.send this jm_getFormData_1 _hashMap)))) jp1)]))
 
-function LogoValidation.new(...)
-    local count = select("#", ...)
-    if count == 0 then return LogoValidation._new0(...)
-    elseif count == 1 then return LogoValidation._new1(...)
-    elseif count == 1 then return LogoValidation._new1(...)
-    end
-end
-
-
-function LogoValidation._new0()
-    local self = setmetatable(Validation.new(), LogoValidation)
-    self:_init_fields()
-        self.isFile = false
-        self.logoAbPath = nil
-        self.logoFile = nil
-    return self
-end
-
-
-function LogoValidation._new1(node)
-    local self = setmetatable(Validation.new(), LogoValidation)
-    self:_init_fields()
-        self.isFile = false
-        self.logoAbPath = AbPath.new(DomSearchHelper.getNode(LogoData.getInstance().IMAGEPATH, node:getChildNodes()):getNodeValue(), StringUtil.getInstance().EMPTY_STRING)
-        self.logoFile = DomSearchHelper.getNode(LogoData.getInstance().IMAGEFILENAME, node:getChildNodes()):getNodeValue()
-    return self
-end
-
-
-function LogoValidation._new1(hashMap)
-    local self = setmetatable(Validation.new(), LogoValidation)
-    self:_init_fields()
-        self.isFile = true
-        self:getFormData(hashMap)
-    return self
-end
-
-
--- throws Exception
-function LogoValidation:getFormData(hashMap)
-        self.logoFileItem = hashMap:get(LogoData.getInstance().IMAGE)
-        self.logoAbPath = AbPath.new(hashMap:get(LogoData.getInstance().IMAGEPATH), StringUtil.getInstance().EMPTY_STRING)
-        if self.logoFileItem ~= nil then
-            self.logoFile = HttpRequestUtil.getInstance():generateFileName(self.logoFileItem:getName())
-        end
-        if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().VIEW) then
-            local stringBuffer = StringMaker.new()
-            stringBuffer:append("HashMap: ")
-            stringBuffer:append(tostring(hashMap))
-            stringBuffer:append("\nLogoFileName: ")
-            stringBuffer:append(self.logoFile)
-            self.logUtil:putF(tostring(stringBuffer), self, "getFormData()")
-        end
-end
+(define (LogoValidation.jnew_1 jp1)
+  (JR.clinitChain Validation%)
+  (define this (new LogoValidation% [jclass "LogoValidation"]))
+  (LogoValidation.jinit_1 this jp1)
+  this)
 
 
-function LogoValidation:isValid()
-        local try_ok, try_error = pcall(function()
-            local valid = true
-            local fileData = FileData.getInstance()
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().VIEW) then
-                self.logUtil:putF("LogoValidation", self, self.commonStrings.IS_VALID)
-            end
-            if not StringValidationUtil.getInstance():isValidRequired(tostring(self.logoAbPath), 0, 512) then
-                if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().VIEW) then
-                    self.logUtil:putF("logoPath is invalid: " .. tostring(self.logoAbPath), self, self.commonStrings.IS_VALID)
-                end
-                return false
-            end
-            if not StringValidationUtil.getInstance():isValidRequired(self.logoFile, fileData.MINLEN, fileData.MAXLEN) then
-                if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().VIEW) then
-                    self.logUtil:putF("logoFile is invalid: " .. self.logoFile, self, self.commonStrings.IS_VALID)
-                end
-                return false
-            end
-            if self.isFile then
-                if self.logoFileItem == nil then
-                    return false
-                end
-                if self.logoFileItem:getSize() > fileData.MAXIMAGEFILESIZE or self.logoFileItem:getSize() < fileData.MINIMAGEFILESIZE then
-                    if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().VIEW) then
-                        self.logUtil:putF("Image File Is Not The Right Size. " .. tostring(fileData.MINIMAGEFILESIZE) .. "< > " .. tostring(fileData.MAXIMAGEFILESIZE), self, self.commonStrings.IS_VALID)
-                    end
-                    return false
-                end
-            end
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().VIEW) then
-                self.logUtil:putF("Logo Validation: " .. tostring(valid), self, self.commonStrings.IS_VALID)
-            end
-            return valid
-        end)
-        if not try_ok then
-            local e = try_error
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLTAGSERROR) then
-                self.logUtil:put("Failed to validate form", self, self.commonStrings.IS_VALID, e)
-            end
-            return false
-        end
-end
-
-
-function LogoValidation:validationInfo()
-        local try_ok, try_error = pcall(function()
-            local stringBuffer = StringMaker.new()
-            stringBuffer:append("Logo is not valid.")
-            return tostring(stringBuffer)
-        end)
-        if not try_ok then
-            local e = try_error
-            if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().SQLTAGSERROR) then
-                self.logUtil:put("Failed to generate validation error info", self, "validationInfo()", e)
-            end
-            return "Error Validating Form"
-        end
-end
-
-
-function LogoValidation:toValidationInfoDoc()
-        return nil
-end
-
-
-function LogoValidation:toValidationInfoNode(document)
-        return nil
-end
-
-
-function LogoValidation:toHashMap()
-        local stringUtil = StringUtil.getInstance()
-        local hashMap = StdUtil.getInstance():createHashMap()
-        hashMap:put(LogoData.getInstance().IMAGE, stringUtil.EMPTY_STRING)
-        if self.logoFile ~= nil then
-            hashMap:put(LogoData.getInstance().IMAGEPATH, tostring(self.logoAbPath))
-            hashMap:put(LogoData.getInstance().IMAGEFILENAME, self.logoFile)
-        else
-            hashMap:put(LogoData.getInstance().IMAGEPATH, nil)
-            hashMap:put(LogoData.getInstance().IMAGEFILENAME, self.logoFile)
-        end
-        return hashMap
-end
-
-
--- throws Exception
-function LogoValidation:toXmlNode(document)
-        local hashMap = self:toHashMap()
-        return ModDomHelper.createNameValueNodes(document, LogoData.getInstance().NAME, hashMap)
-end
-
-
--- throws Exception
-function LogoValidation:processLogoFile()
-        if org.allbinary.logic.communication.log.config.type.LogConfigTypes.LOGGING:contains(org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory:getInstance().VIEW) then
-            local stringBuffer = StringMaker.new()
-            stringBuffer:append("Processing logoFile: ")
-            stringBuffer:append(tostring(self.logoAbPath))
-            stringBuffer:append(self.logoFile)
-            self.logUtil:putF(tostring(stringBuffer), self, "processLogoFile()")
-        end
-        LogoImageFileUtil.new(self.logoAbPath, self.logoFile):saveFiles(self.logoFileItem)
-end
-
-return LogoValidation
 

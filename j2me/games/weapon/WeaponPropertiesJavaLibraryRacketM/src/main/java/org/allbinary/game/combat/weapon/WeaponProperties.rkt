@@ -107,7 +107,6 @@
 
 (define WeaponProperties.jcell_DAMAGE 'jnone)
 (define (WeaponProperties.jstatic_DAMAGE)
-  (JR.clinitChain SimpleWeaponProperties%)
   (when (eq? WeaponProperties.jcell_DAMAGE 'jnone) (set! WeaponProperties.jcell_DAMAGE "Damage: "))
   WeaponProperties.jcell_DAMAGE)
 (define (WeaponProperties.jsetstatic_DAMAGE value)
@@ -115,7 +114,6 @@
 
 (define WeaponProperties.jcell_RANGE 'jnone)
 (define (WeaponProperties.jstatic_RANGE)
-  (JR.clinitChain SimpleWeaponProperties%)
   (when (eq? WeaponProperties.jcell_RANGE 'jnone) (set! WeaponProperties.jcell_RANGE "Range: "))
   WeaponProperties.jcell_RANGE)
 (define (WeaponProperties.jsetstatic_RANGE value)
@@ -123,7 +121,6 @@
 
 (define WeaponProperties.jcell_RELOAD 'jnone)
 (define (WeaponProperties.jstatic_RELOAD)
-  (JR.clinitChain SimpleWeaponProperties%)
   (when (eq? WeaponProperties.jcell_RELOAD 'jnone) (set! WeaponProperties.jcell_RELOAD "Reload: "))
   WeaponProperties.jcell_RELOAD)
 (define (WeaponProperties.jsetstatic_RELOAD value)

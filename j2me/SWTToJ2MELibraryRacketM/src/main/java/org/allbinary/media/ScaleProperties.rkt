@@ -23,6 +23,7 @@
 (define ScaleProperties%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.ScaleProperties")
     (field [f_scaleX 0.0])
     (field [f_scaleY 0.0])
     (field [f_scaleWidth 0])
@@ -31,8 +32,9 @@
     (define/override (jm_toString_0)
     (let ()
       (let/ec jreturn
-        (jreturn (send (send (send (send (send (send (send (send (send (send (send (StringMaker.jnew_0) jm_append_1 (get-field f_COLON_SEP (CommonLabels.jm_getInstance_0))) jm_appendboolean_1 (get-field f_shouldScale this)) jm_append_1 "scaleX: ") jm_appendfloat_1 (get-field f_scaleX this)) jm_append_1 "scaleY: ") jm_appendfloat_1 (get-field f_scaleY this)) jm_append_1 "scaleWidth: ") jm_appendint_1 (get-field f_scaleWidth this)) jm_append_1 "scaleHeight: ") jm_appendint_1 (get-field f_scaleHeight this)) jm_toString_0)))))))
+        (jreturn (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (StringMaker.jnew_0) jm_append_1 (JR.get-field f_COLON_SEP (CommonLabels.jm_getInstance_0))) jm_appendboolean_1 (JR.get-field f_shouldScale this)) jm_append_1 "scaleX: ") jm_appendfloat_1 (JR.get-field f_scaleX this)) jm_append_1 "scaleY: ") jm_appendfloat_1 (JR.get-field f_scaleY this)) jm_append_1 "scaleWidth: ") jm_appendint_1 (JR.get-field f_scaleWidth this)) jm_append_1 "scaleHeight: ") jm_appendint_1 (JR.get-field f_scaleHeight this)) jm_toString_0)))))))
 (define (ScaleProperties.jclassValue) ScaleProperties%)
+(JR.registerType "ScaleProperties" ScaleProperties%)
 
 (define ScaleProperties.jcell_instance 'jnone)
 (define (ScaleProperties.jstatic_instance)
